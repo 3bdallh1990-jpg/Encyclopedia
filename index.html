@@ -91,6 +91,35 @@
       font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", "Geeza Pro", Georgia, serif;
       line-height: 2.05;
     }
+    .hero-banner {
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 0%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 72%),
+        var(--sidebar);
+      border-top: 4px solid var(--primary);
+    }
+    .hero-title {
+      font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .hero-divider::before,
+    .hero-divider::after {
+      content: "";
+      height: 1.5px;
+      width: 5.5rem;
+      background: linear-gradient(to left, transparent, color-mix(in srgb, var(--primary) 55%, transparent), transparent);
+    }
+    .sticky-nav-bar {
+      background-color: color-mix(in srgb, var(--sidebar) 94%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
     .prose-ar {
       line-height: 1.9;
     }
@@ -121,75 +150,88 @@
       border-radius: 999px;
     }
   </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='34' font-weight='bold' fill='white'>أ</text></svg>" />
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-[var(--sidebar)] border-b border-[var(--border)]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tint-primary border text-[var(--primary)]">
-              إعداد: عبدالله أحمد الحريتي
-            </span>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium tint-success border text-[var(--success)]">
-              الطبعة التامة الموسّعة: مختصر التحرير كاملاً بجميع أبوابه وجزئياته (150 مسألة)
-            </span>
-          </div>
-          <h1 class="text-lg sm:text-xl font-bold mt-1.5 tracking-tight">
-            موسوعة الأصول الحنبلية
-          </h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            الشرح الموحّد لمتن «مختصر التحرير» — دمج: التحبير للمرداوي • شرح الكوكب المنير لابن النجار • الذخر الحرير للبعلي (مع المصادر الحنبلية الستة)
-          </p>
-        </div>
+  <!-- Centered Hero Header -->
+  <header class="hero-banner border-b border-[var(--card-border)]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-7 pb-6 sm:pt-9 sm:pb-7 text-center">
+      <!-- Main Centered Title -->
+      <h1 class="hero-title text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-tight text-[var(--foreground)] m-0">
+        موسوعة الأصول الحنبلية
+      </h1>
 
-        <!-- Global Search -->
-        <div class="flex items-center gap-2 w-full sm:w-80">
+      <!-- Ornamental Divider -->
+      <div class="hero-divider mt-3 mb-3.5" aria-hidden="true">
+        <span class="text-[var(--primary)] text-xs">◆</span>
+      </div>
+
+      <!-- Brief Project Overview -->
+      <p class="max-w-3xl mx-auto text-xs sm:text-sm md:text-base prose-ar text-[var(--muted-foreground)] m-0">
+        الشرح الموحّد لمتن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> في أصول الفقه على مذهب الإمام أحمد بن حنبل رحمه الله؛ يجمع ويحرّر زبدة الشروح الثلاثة الكبرى: <strong class="text-[var(--foreground)]">التحبير</strong> للمرداوي، و<strong class="text-[var(--foreground)]">شرح الكوكب المنير</strong> لابن النجار، و<strong class="text-[var(--foreground)]">الذخر الحرير</strong> للبعلي، مع التوثيق بالمصادر الحنبلية الستة في <strong class="text-[var(--primary)]">150 مسألة أصولية</strong> ومعجمٍ شاملٍ يضم <strong class="text-[var(--primary)]">526 مصطلحاً أصولياً</strong>.
+      </p>
+
+      <!-- Author Credit -->
+      <div class="mt-4 flex items-center justify-center">
+        <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold tint-primary border text-[var(--primary)] shadow-sm">
+          <span>إعداد: عبدالله أحمد الحريتي</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Tabs & Search Bar -->
+  <div class="sticky top-0 z-30 sticky-nav-bar border-b border-[var(--border)] shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+      <!-- Navigation Tabs (Fields) -->
+      <nav class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap" aria-label="الأقسام الرئيسية">
+        <button data-tab="analysis" class="nav-tab active-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          1. التحليل المقارن للكتب الثلاثة
+        </button>
+        <button data-tab="sharh" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          2. الشرح الموحّد الكامل (150 مسألة)
+        </button>
+        <button data-tab="comparator" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          3. مقارنة الشروح والمصادر
+        </button>
+        <button data-tab="roadmap" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          4. خريطة أبواب مختصر التحرير
+        </button>
+        <button data-tab="glossary" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          5. المصطلحات الأصولية (526 مصطلحاً)
+        </button>
+      </nav>
+
+      <!-- Utility Row: Global Search + Downloads -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2 pt-0.5">
+        <div class="flex items-center gap-1.5 w-full sm:w-96">
           <div class="relative flex-1">
             <input
               id="globalSearch"
               type="search"
-              placeholder="ابحث في المسائل، الأقوال، المعتمد، الأدلة..."
-              class="w-full text-xs sm:text-sm rounded-lg px-3 py-2 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              placeholder="ابحث في المسائل، المصطلحات، الأقوال، المعتمد، الأدلة..."
+              class="w-full text-xs sm:text-sm rounded-lg px-3 py-1.5 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             />
           </div>
           <button
             id="clearSearchBtn"
             type="button"
-            class="hidden px-2.5 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            class="hidden px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             title="مسح البحث"
           >مسح</button>
         </div>
+        <div class="flex items-center justify-center gap-2">
+          <a href="./الشرح_الموحد_لمختصر_التحرير_كاملا.pdf" download class="px-3 py-1.5 rounded-lg border text-xs font-semibold tint-warning text-[var(--warning)] hover:opacity-90 transition">
+            تحميل PDF (385 ص)
+          </a>
+          <a href="./الشرح_الموحد_لمختصر_التحرير_كاملا.docx" download class="px-3 py-1.5 rounded-lg border text-xs font-semibold tint-primary text-[var(--primary)] hover:opacity-90 transition">
+            تحميل Word (.docx)
+          </a>
+        </div>
       </div>
-
-      <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 sm:gap-2 mt-3 flex-wrap" aria-label="الأقسام الرئيسية">
-        <button data-tab="analysis" class="nav-tab active-tab px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          1. التحليل المقارن للكتب الثلاثة
-        </button>
-        <button data-tab="sharh" class="nav-tab inactive-tab px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          2. الشرح الموحّد الكامل (150 مسألة)
-        </button>
-        <button data-tab="comparator" class="nav-tab inactive-tab px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          3. مقارنة الشروح والمصادر
-        </button>
-        <button data-tab="roadmap" class="nav-tab inactive-tab px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          4. خريطة أبواب مختصر التحرير
-        </button>
-        <button data-tab="glossary" class="nav-tab inactive-tab px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          5. المصطلحات الأصولية (526 مصطلحاً)
-        </button>
-        <a href="./الشرح_الموحد_لمختصر_التحرير_كاملا.pdf" download class="px-2.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold tint-warning text-[var(--warning)] hover:opacity-90 transition">
-          تحميل PDF (385 ص)
-        </a>
-        <a href="./الشرح_الموحد_لمختصر_التحرير_كاملا.docx" download class="px-2.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold tint-primary text-[var(--primary)] hover:opacity-90 transition">
-          تحميل Word (.docx)
-        </a>
-      </nav>
     </div>
-  </header>
+  </div>
 
   <!-- Main Container -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5">
