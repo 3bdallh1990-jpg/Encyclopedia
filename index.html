@@ -745,6 +745,14 @@
                 إرسال الاقتراح / الملاحظة
               </button>
               <button
+                id="sugSendEmailBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-lg tint-chart1 border text-[var(--chart-1)] text-xs sm:text-sm font-semibold hover:opacity-90 transition"
+                title="فتح تطبيق البريد الإلكتروني لإرسال الملاحظة مباشرة إلى 3bdallh1990@gmail.com"
+              >
+                أو إرسال عبر البريد الإلكتروني
+              </button>
+              <button
                 id="sugResetBtn"
                 type="button"
                 class="px-4 py-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm font-semibold hover:border-[var(--primary)] transition"
@@ -758,8 +766,28 @@
           <div id="sugFeedbackBox" class="hidden rounded-xl border p-4 space-y-2 text-xs sm:text-sm"></div>
         </div>
 
-        <!-- Side Column: Weekly Process + Local Submitted Notes -->
+        <!-- Side Column: Direct Email + Weekly Process + Local Submitted Notes -->
         <aside class="space-y-4">
+          <!-- Direct Email Contact Card -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5">
+            <h3 class="text-sm sm:text-base font-bold text-[var(--primary)]">الإرسال المباشر عبر البريد الإلكتروني</h3>
+            <p class="text-xs prose-ar text-[var(--muted-foreground)] m-0">
+              يمكنك أيضاً إرسال ملاحظاتك أو مقترحاتك أو إرفاق ملفات مباشرةً على البريد الإلكتروني:
+            </p>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <a
+                href="mailto:3bdallh1990@gmail.com?subject=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%A3%D9%88%20%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD%20%E2%80%94%20%D9%85%D9%88%D8%B3%D9%88%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D8%AD%D9%86%D8%A8%D9%84%D9%8A%D8%A9"
+                dir="ltr"
+                class="text-xs sm:text-sm font-bold text-[var(--link)] hover:underline truncate"
+              >3bdallh1990@gmail.com</a>
+              <button
+                type="button"
+                onclick="copyContactEmail()"
+                class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-[11px] font-semibold hover:border-[var(--primary)] shrink-0 transition"
+              >نسخ</button>
+            </div>
+          </div>
+
           <!-- Weekly Review Mechanism -->
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
             <h3 class="text-sm sm:text-base font-bold text-[var(--primary)]">آلية جمع ومراجعة الملاحظات</h3>
@@ -803,6 +831,12 @@
   <footer class="max-w-7xl mx-auto px-3 sm:px-6 py-5 mt-4 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
     <div class="font-bold text-[var(--foreground)]">موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»</div>
     <div class="mt-1">إعداد: <strong class="text-[var(--primary)]">عبدالله أحمد الحريتي</strong> • جميع الأبواب الثمانية عشر وجزئياتها (150 مسألة أصولية • 415 مصطلحاً أصولياً معزواً للكتب الثلاثة)</div>
+    <div class="mt-1.5">
+      للاقتراحات والملاحظات:
+      <button type="button" onclick="switchTab('suggestions')" class="text-[var(--primary)] font-semibold hover:underline">صندوق الاقتراحات</button>
+      •
+      <a href="mailto:3bdallh1990@gmail.com?subject=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%A3%D9%88%20%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD%20%E2%80%94%20%D9%85%D9%88%D8%B3%D9%88%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%88%D9%84%20%D8%A7%D9%84%D8%AD%D9%86%D8%A8%D9%84%D9%8A%D8%A9" dir="ltr" class="text-[var(--link)] font-semibold hover:underline">3bdallh1990@gmail.com</a>
+    </div>
   </footer>
 
   <!-- Toast Notification -->
@@ -14083,10 +14117,54 @@ function getFeedbackConfig() {
   const cfg = window.ENCYCLOPEDIA_FEEDBACK_CONFIG || {};
   return {
     formspreeUrl: String(cfg.formspreeUrl || '').trim(),
+    contactEmail: String(cfg.contactEmail || '3bdallh1990@gmail.com').trim(),
     scriptUrl: String(cfg.scriptUrl || '').trim(),
     githubRepo: String(cfg.githubRepo || '3bdallh1990-jpg/Encyclopedia').trim(),
     weeklyReviewDay: String(cfg.weeklyReviewDay || 'مساء كل يوم سبت').trim()
   };
+}
+
+function buildMailtoUrl(record) {
+  const cfg = getFeedbackConfig();
+  const email = cfg.contactEmail || '3bdallh1990@gmail.com';
+  const subject = `[موسوعة الأصول الحنبلية] ${record.type} — ${record.target || record.section}`;
+  const body = formatRecordPlainText(record);
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function copyContactEmail() {
+  const email = getFeedbackConfig().contactEmail || '3bdallh1990@gmail.com';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(() => showToast(`تم نسخ البريد: ${email}`));
+  } else {
+    showToast(email);
+  }
+}
+
+function sendSuggestionViaEmail() {
+  const typeChecked = document.querySelector('input[name="sugType"]:checked');
+  const type = typeChecked ? typeChecked.value : 'ملاحظة عامة';
+  const section = document.getElementById('sugSection').value;
+  const pickerVisible = !document.getElementById('sugTargetPickerWrap').classList.contains('hidden');
+  const target = pickerVisible ? (document.getElementById('sugTargetSelect').value || '') : '';
+  const message = document.getElementById('sugMessage').value.trim();
+  const reference = document.getElementById('sugReference').value.trim();
+  const name = document.getElementById('sugName').value.trim();
+  const contact = document.getElementById('sugContact').value.trim();
+
+  const now = new Date();
+  const record = {
+    refId: generateLocalRefId(),
+    createdAtDisplay: formatArabicDateTime(now),
+    type,
+    section,
+    target,
+    message: message || '(اكتب ملاحظتك أو اقتراحك هنا)',
+    reference,
+    name,
+    contact
+  };
+  window.location.href = buildMailtoUrl(record);
 }
 
 function generateLocalRefId() {
@@ -14528,13 +14606,15 @@ async function handleSuggestionSubmit(e) {
       clearTimeout(timeoutId);
       saveLocalSuggestion(localRecord);
       renderLocalSuggestionsList();
+      const mailUrl = buildMailtoUrl(localRecord);
       const ghUrl = buildGithubIssueUrl(localRecord);
       showSuggestionFeedback('warning', `
         <div class="font-bold text-[var(--warning)]">تعذّر الإرسال المباشر حالياً، لكننا حفظنا ملاحظتك محلياً حتى لا تضيع.</div>
-        <p class="text-xs text-[var(--muted-foreground)] m-0 prose-ar">يمكنك إعادة المحاولة لاحقاً، أو نسخ الملاحظة، أو إرسالها مباشرة عبر GitHub:</p>
+        <p class="text-xs text-[var(--muted-foreground)] m-0 prose-ar">يمكنك إعادة المحاولة لاحقاً، أو إرسالها مباشرة عبر البريد الإلكتروني أو نسخها:</p>
         <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="${escapeHtml(mailUrl)}" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">إرسال عبر البريد (${escapeHtml(cfg.contactEmail)})</a>
           <button type="button" onclick="copySuggestionText('${escapeHtml(localRecord.refId)}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">نسخ نص الملاحظة</button>
-          <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">إرسال عبر GitHub</a>
+          <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">إرسال عبر GitHub</a>
         </div>
       `);
     } finally {
@@ -14542,18 +14622,20 @@ async function handleSuggestionSubmit(e) {
       submitBtn.textContent = origLabel;
     }
   } else {
-    // Endpoint not configured yet — save locally & offer GitHub / Copy / CSV export
+    // Endpoint not configured yet — save locally & offer Email / GitHub / Copy / CSV export
     saveLocalSuggestion(localRecord);
     renderLocalSuggestionsList();
+    const mailUrl = buildMailtoUrl(localRecord);
     const ghUrl = buildGithubIssueUrl(localRecord);
     resetSuggestionForm(true);
     showSuggestionFeedback('warning', `
       <div class="font-bold text-[var(--warning)]">تم حفظ ملاحظتك محلياً بنجاح (الرقم المرجعي: ${escapeHtml(localRecord.refId)}).</div>
       <p class="text-xs text-[var(--muted-foreground)] m-0 prose-ar">
-        الربط التلقائي بانتظار التفعيل من قِبل مدير الموقع؛ ويمكنك حالياً إرسال الملاحظة مباشرة عبر GitHub أو نسخها أو تنزيلها بصيغة Excel CSV:
+        يمكنك إرسال الملاحظة مباشرة عبر البريد الإلكتروني أو GitHub أو نسخها أو تنزيلها بصيغة Excel CSV:
       </p>
       <div class="flex flex-wrap items-center gap-2 pt-1">
-        <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">إرسال مباشر عبر GitHub</a>
+        <a href="${escapeHtml(mailUrl)}" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">إرسال عبر البريد (${escapeHtml(cfg.contactEmail)})</a>
+        <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">إرسال عبر GitHub</a>
         <button type="button" onclick="copySuggestionText('${escapeHtml(localRecord.refId)}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">نسخ نص الملاحظة</button>
         <button type="button" onclick="exportLocalSuggestionsCsv()" class="px-3 py-1.5 rounded-lg tint-success border text-[var(--success)] text-xs font-semibold hover:opacity-90">تصدير Excel CSV</button>
       </div>
@@ -14592,6 +14674,7 @@ function initSuggestionsTab() {
     populateSuggestionTargetPicker('');
   });
 
+  document.getElementById('sugSendEmailBtn').addEventListener('click', sendSuggestionViaEmail);
   document.getElementById('sugResetBtn').addEventListener('click', () => resetSuggestionForm(false));
   document.getElementById('suggestionForm').addEventListener('submit', handleSuggestionSubmit);
   document.getElementById('exportLocalCsvBtn').addEventListener('click', exportLocalSuggestionsCsv);

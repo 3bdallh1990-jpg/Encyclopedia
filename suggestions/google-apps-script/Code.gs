@@ -12,7 +12,7 @@ const CONFIG = {
   SHEET_NAME: 'الاقتراحات والملاحظات',
   TIMEZONE: 'Asia/Kuwait',
   // اتركه فارغاً ليُرسل التقرير إلى بريدك صاحب الجدول تلقائياً، أو اكتب بريدك المفضّل هنا:
-  OWNER_EMAIL: '',
+  OWNER_EMAIL: '3bdallh1990@gmail.com',
   // رمز سري للمزامنة مع GitHub Actions (يُنشأ تلقائياً عند تشغيل setupEncyclopediaFeedback إن تركته فارغاً)
   SYNC_TOKEN: '',
   // هل يُرسل بريد في الأسابيع التي لا توجد فيها أي ملاحظات جديدة ولا ملاحظات غير مراجعة؟
