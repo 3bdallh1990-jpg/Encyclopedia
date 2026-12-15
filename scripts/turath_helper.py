@@ -47,24 +47,32 @@ _RATE_LOCK = threading.Lock()
 _LAST_REQ_TS = 0.0
 
 
-def _http_get_json(url: str, retries: int = 6) -> dict:
+def _http_get_text(url: str, timeout: int = 12) -> str:
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def _http_get_json(url: str, retries: int = 2, timeout: int = 10) -> dict:
     global _LAST_REQ_TS
     last_err = None
     for attempt in range(retries):
         try:
             with _RATE_LOCK:
                 now = time.time()
-                wait = 0.18 - (now - _LAST_REQ_TS)
+                wait = 0.25 - (now - _LAST_REQ_TS)
                 if wait > 0:
                     time.sleep(wait)
                 _LAST_REQ_TS = time.time()
             req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:
             last_err = e
-            is_429 = "429" in str(e)
-            time.sleep((2.5 if is_429 else 0.7) * (attempt + 1))
+            if "429" in str(e):
+                time.sleep(1.5 * (attempt + 1))
+            else:
+                time.sleep(0.4)
     raise RuntimeError(f"Failed GET {url}: {last_err}")
 
 
@@ -72,6 +80,7 @@ def clean_turath_html(text: str) -> str:
     if not text:
         return ""
     text = re.sub(r"<span[^>]*class=\"hamesh\"[^>]*>.*?</span>", "", text, flags=re.S)
+    text = re.sub(r"<p[^>]*class=\"hamesh\"[^>]*>.*?</p>", "", text, flags=re.S)
     text = re.sub(r"<br\s*/?>", "\n", text)
     text = re.sub(r"</p>", "\n", text)
     text = re.sub(r"<[^>]+>", "", text)
@@ -86,13 +95,26 @@ def get_book_index(book_key: str) -> dict:
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
-    data = _http_get_json(f"https://api.turath.io/book?id={bid}&include=indexes&ver=3")
+    data = _http_get_json(f"https://api.turath.io/book?id={bid}&include=indexes&ver=3", retries=4, timeout=20)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
     return data
 
 
-def get_page_by_pg(book_key: str, pg: int) -> dict:
+def _fetch_shamela_page(bid: int, pg: int) -> str:
+    try:
+        raw = _http_get_text(f"https://shamela.ws/book/{bid}/{pg}", timeout=10)
+        m = re.search(r"<div[^>]*class=\"nass[^\"]*\"[^>]*>(.*?)</div>\s*<div", raw, re.S)
+        if not m:
+            m = re.search(r"<div[^>]*class=\"nass[^\"]*\"[^>]*>(.*?)</div>", raw, re.S)
+        if m:
+            return clean_turath_html(m.group(1))
+    except Exception:
+        pass
+    return ""
+
+
+def get_page_by_pg(book_key: str, pg: int, vol_hint: str = "1", page_hint: str = "") -> dict:
     bid = BOOKS[book_key]["id"]
     pdir = os.path.join(CACHE_DIR, f"pages_{bid}")
     os.makedirs(pdir, exist_ok=True)
@@ -100,17 +122,31 @@ def get_page_by_pg(book_key: str, pg: int) -> dict:
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
-    try:
-        data = _http_get_json(f"https://api.turath.io/page?book_id={bid}&pg={pg}&ver=3")
-    except Exception:
+
+    # 1. Fast Cloudflare-cached Shamela page first (zero 429s)
+    text = _fetch_shamela_page(bid, pg)
+    vol, page_str, headings = str(vol_hint), str(page_hint), []
+
+    # 2. Fallback to Turath API if Shamela returned empty
+    if not text:
+        try:
+            data = _http_get_json(f"https://api.turath.io/page?book_id={bid}&pg={pg}&ver=3", retries=2, timeout=10)
+            meta = json.loads(data["meta"]) if isinstance(data.get("meta"), str) else (data.get("meta") or {})
+            vol = str(meta.get("vol", vol_hint))
+            page_str = str(meta.get("page", page_hint))
+            headings = meta.get("headings", [])
+            text = clean_turath_html(data.get("text", ""))
+        except Exception:
+            return None
+
+    if not text:
         return None
-    meta = json.loads(data["meta"]) if isinstance(data.get("meta"), str) else (data.get("meta") or {})
     out = {
         "pg": pg,
-        "vol": meta.get("vol", "1"),
-        "page": meta.get("page", ""),
-        "headings": meta.get("headings", []),
-        "text": clean_turath_html(data.get("text", "")),
+        "vol": vol,
+        "page": page_str,
+        "headings": headings,
+        "text": text,
     }
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
@@ -125,14 +161,14 @@ def get_printed_page(book_key: str, vol: str, page: int):
         pg = p2p.get(f",{page}")
     if pg is None:
         return None
-    return get_page_by_pg(book_key, int(pg))
+    return get_page_by_pg(book_key, int(pg), vol_hint=str(vol), page_hint=str(page))
 
 
 def search_book(book_key: str, query: str, limit: int = 3) -> list:
     bid = BOOKS[book_key]["id"]
     q = urllib.parse.quote(query)
     try:
-        res = _http_get_json(f"https://api.turath.io/search?q={q}&book_id={bid}&ver=3")
+        res = _http_get_json(f"https://api.turath.io/search?q={q}&book_id={bid}&ver=3", retries=1, timeout=8)
     except Exception:
         return []
     hits = []
@@ -185,15 +221,22 @@ def parse_ref_pages(ref_str: str):
         return None, []
 
     ranges = []
-    # Match vol/start-end or vol/page
-    for m in re.finditer(r"(\d+)\s*/\s*(\d+)(?:\s*[–\-]\s*(\d+))?", ref_str):
+    # 1. Match direct ج3 ص1455–1505 or ج2، ص187–206
+    for m in re.finditer(r"ج\s*(\d+)\s*[،,]?\s*ص\s*(\d+)(?:\s*[–\-]\s*(\d+))?", ref_str):
         v, p1, p2 = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
         ranges.append((v, p1, p2))
+    # 2. Match vol/start-end or vol/page (e.g. 3/1455–1505)
     if not ranges:
-        # Match ص45-52 or ص45
+        for m in re.finditer(r"(\d+)\s*/\s*(\d+)(?:\s*[–\-]\s*(\d+))?", ref_str):
+            v, p1, p2 = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
+            ranges.append((v, p1, p2))
+    # 3. Match ص Y-Z (using جX if present earlier in ref_str, else vol "1")
+    if not ranges:
+        vol_m = re.search(r"ج\s*(\d+)", ref_str)
+        vol_hint = vol_m.group(1) if vol_m else "1"
         for m in re.finditer(r"ص\s*(\d+)(?:\s*[–\-]\s*(\d+))?", ref_str):
             p1, p2 = int(m.group(1)), int(m.group(2) or m.group(1))
-            ranges.append(("1", p1, p2))
+            ranges.append((vol_hint, p1, p2))
     return key, ranges
 
 
@@ -204,7 +247,6 @@ def find_matn_pages_in_book(book_key: str, matn: str, max_hits: int = 5) -> list
     words = [w for w in clean.split() if len(w) >= 3]
     if not words:
         return []
-    # Pick 3 anchor phrases (start, middle, end) of 4 words each
     anchors = []
     n = len(words)
     for pos in [0, n // 3, (2 * n) // 3]:
@@ -243,38 +285,50 @@ def build_issue_dossier(issue: dict, force: bool = False) -> dict:
         "supporting_hits": [],
     }
 
-    # 1. Fetch referenced pages (capped smartly so huge ranges sample start/mid/end + matn anchors)
+    # 1. Fetch referenced pages for BOTH primary commentaries and supporting Hanbali books via fast Shamela cache
+    seen_support = set()
     for ref in issue.get("refs", []):
         bkey, ranges = parse_ref_pages(ref)
-        if bkey not in ("kawkab", "tahbir", "dhukhr"):
+        if not bkey or not ranges:
             continue
-        target_list = dossier[f"{bkey}_pages"]
-        seen = {(p["vol"], str(p["page"])) for p in target_list}
+        is_primary = bkey in ("kawkab", "tahbir", "dhukhr")
+        max_sample = 5 if is_primary else 2
+        target_list = dossier[f"{bkey}_pages"] if is_primary else dossier["supporting_hits"]
+        seen = {(str(p["vol"]), str(p["page"])) for p in target_list} if is_primary else seen_support
         for vol, p1, p2 in ranges:
             span = p2 - p1 + 1
-            if span <= 5:
+            if span <= max_sample:
                 pages_to_fetch = list(range(p1, p2 + 1))
             else:
-                step = max(1, span // 4)
-                pages_to_fetch = list(range(p1, p2 + 1, step))[:4]
+                step = max(1, span // (max_sample - 1)) if max_sample > 1 else 1
+                pages_to_fetch = list(range(p1, p2 + 1, step))[:max_sample - 1]
                 if p2 not in pages_to_fetch:
                     pages_to_fetch.append(p2)
             for pnum in pages_to_fetch:
-                if (vol, str(pnum)) in seen:
+                sig = (bkey, str(vol), str(pnum)) if not is_primary else (str(vol), str(pnum))
+                if sig in seen:
                     continue
                 pg_obj = get_printed_page(bkey, vol, pnum)
                 if pg_obj and pg_obj.get("text"):
-                    seen.add((vol, str(pnum)))
-                    target_list.append({
-                        "vol": pg_obj["vol"],
-                        "page": pg_obj["page"],
-                        "text": pg_obj["text"][:2200],
-                    })
+                    seen.add(sig)
+                    if is_primary:
+                        target_list.append({
+                            "vol": pg_obj["vol"],
+                            "page": pg_obj["page"],
+                            "text": pg_obj["text"][:2200],
+                        })
+                    else:
+                        target_list.append({
+                            "book": BOOKS[bkey]["name"],
+                            "vol": pg_obj["vol"],
+                            "page": pg_obj["page"],
+                            "text": pg_obj["text"][:1500],
+                        })
 
-    # 2. Matn-anchored hits only if ref lookup yielded < 3 pages for a primary commentary
+    # 2. Matn-anchored hits only if ref lookup yielded < 2 pages for a primary commentary
     for bkey in ("kawkab", "tahbir", "dhukhr"):
         target_list = dossier[f"{bkey}_pages"]
-        if len(target_list) >= 3:
+        if len(target_list) >= 2:
             continue
         seen = {(str(p["vol"]), str(p["page"])) for p in target_list}
         for h in find_matn_pages_in_book(bkey, issue["matn"], max_hits=2):
@@ -287,22 +341,23 @@ def build_issue_dossier(issue: dict, force: bool = False) -> dict:
                     "text": h["text"][:1800],
                 })
 
-    # 3. Search supporting Hanbali Usul books using concise 2-word topic query
-    clean_title = strip_diacritics(issue["shortTitle"])
-    clean_title = re.sub(r"[\(\)«»،؛\.:\-—]", " ", clean_title)
-    stopwords = {"حكم", "حقيقة", "أقسام", "فصل", "باب", "بيان", "تتمة", "مسألة", "معاني", "شروط", "أحكام"}
-    terms = [w for w in clean_title.split() if len(w) >= 3 and w not in stopwords]
-    kw = " ".join(terms[:2]) if terms else " ".join(clean_title.split()[:2])
-    if kw:
-        for bkey in ("uddah", "tamhid", "musawwadah", "tufi"):
-            hits = search_book(bkey, kw, limit=1)
-            for h in hits:
-                dossier["supporting_hits"].append({
-                    "book": h["book"],
-                    "vol": h["vol"],
-                    "page": h["page"],
-                    "text": h["text"][:1200],
-                })
+    # 3. Search supporting Hanbali Usul books only if direct ref fetch yielded < 2 supporting hits
+    if len(dossier["supporting_hits"]) < 2:
+        clean_title = strip_diacritics(issue["shortTitle"])
+        clean_title = re.sub(r"[\(\)«»،؛\.:\-—]", " ", clean_title)
+        stopwords = {"حكم", "حقيقة", "أقسام", "فصل", "باب", "بيان", "تتمة", "مسألة", "معاني", "شروط", "أحكام"}
+        terms = [w for w in clean_title.split() if len(w) >= 3 and w not in stopwords]
+        kw = " ".join(terms[:2]) if terms else " ".join(clean_title.split()[:2])
+        if kw:
+            for bkey in ("uddah", "tamhid", "musawwadah", "tufi"):
+                hits = search_book(bkey, kw, limit=1)
+                for h in hits:
+                    dossier["supporting_hits"].append({
+                        "book": h["book"],
+                        "vol": h["vol"],
+                        "page": h["page"],
+                        "text": h["text"][:1200],
+                    })
 
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(dossier, f, ensure_ascii=False, indent=2)

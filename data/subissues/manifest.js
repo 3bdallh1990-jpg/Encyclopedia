@@ -1,7 +1,7 @@
 window.SUB_ISSUES_MANIFEST = {
-  "completedParentIssues": 38,
+  "completedParentIssues": 77,
   "totalParentIssues": 150,
-  "totalSubIssues": 163,
+  "totalSubIssues": 306,
   "waves": [
     {
       "id": "wave1_muqaddimat_lugha",
@@ -26,18 +26,18 @@ window.SUB_ISSUES_MANIFEST = {
       "label": "الأدلة الثلاثة: الكتاب والسنة والإجماع",
       "startIssue": 33,
       "endIssue": 54,
-      "completedIssues": 6,
+      "completedIssues": 22,
       "totalIssues": 22,
-      "subIssuesCount": 28
+      "subIssuesCount": 92
     },
     {
       "id": "wave4_amr_nahy_aam",
       "label": "الأمر والنهي والعام والخاص والتخصيص",
       "startIssue": 55,
       "endIssue": 85,
-      "completedIssues": 0,
+      "completedIssues": 23,
       "totalIssues": 31,
-      "subIssuesCount": 0
+      "subIssuesCount": 79
     },
     {
       "id": "wave5_dalalat_naskh",
