@@ -1,0 +1,70 @@
+window.SUB_ISSUES_MANIFEST = {
+  "completedParentIssues": 38,
+  "totalParentIssues": 150,
+  "totalSubIssues": 163,
+  "waves": [
+    {
+      "id": "wave1_muqaddimat_lugha",
+      "label": "المقدمات والمباحث اللغوية",
+      "startIssue": 1,
+      "endIssue": 15,
+      "completedIssues": 15,
+      "totalIssues": 15,
+      "subIssuesCount": 73
+    },
+    {
+      "id": "wave2_ahkam",
+      "label": "مقدمات الأحكام والأحكام التكليفية والوضعية",
+      "startIssue": 16,
+      "endIssue": 32,
+      "completedIssues": 17,
+      "totalIssues": 17,
+      "subIssuesCount": 62
+    },
+    {
+      "id": "wave3_adillah",
+      "label": "الأدلة الثلاثة: الكتاب والسنة والإجماع",
+      "startIssue": 33,
+      "endIssue": 54,
+      "completedIssues": 6,
+      "totalIssues": 22,
+      "subIssuesCount": 28
+    },
+    {
+      "id": "wave4_amr_nahy_aam",
+      "label": "الأمر والنهي والعام والخاص والتخصيص",
+      "startIssue": 55,
+      "endIssue": 85,
+      "completedIssues": 0,
+      "totalIssues": 31,
+      "subIssuesCount": 0
+    },
+    {
+      "id": "wave5_dalalat_naskh",
+      "label": "المطلق والمجمل والظاهر والمفهوم والنسخ",
+      "startIssue": 86,
+      "endIssue": 107,
+      "completedIssues": 0,
+      "totalIssues": 22,
+      "subIssuesCount": 0
+    },
+    {
+      "id": "wave6_qiyas",
+      "label": "القياس وقوادح العلة والجدل",
+      "startIssue": 108,
+      "endIssue": 128,
+      "completedIssues": 0,
+      "totalIssues": 21,
+      "subIssuesCount": 0
+    },
+    {
+      "id": "wave7_istidlal_ijtihad",
+      "label": "الاستدلال والاجتهاد والتقليد والتعارض والترجيح",
+      "startIssue": 129,
+      "endIssue": 150,
+      "completedIssues": 0,
+      "totalIssues": 22,
+      "subIssuesCount": 0
+    }
+  ]
+};

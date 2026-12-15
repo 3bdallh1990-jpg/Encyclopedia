@@ -450,6 +450,7 @@
             <option value="adillah">الأدلة والمناقشة فقط</option>
             <option value="athar">الأثر الفقهي والثمرة فقط</option>
             <option value="quyud">القيود والشروط فقط</option>
+            <option value="quotes">نصوص المصادر الحرفية فقط</option>
             <option value="shuruh">مقارنة الشروح الثلاثة والإحالات</option>
           </select>
           <button id="mobileListToggle" type="button" class="md:hidden px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">
@@ -1110,6 +1111,14 @@
 
 <script src="./suggestions-config.js"></script>
 <script src="./data/nizam-usul-data.js"></script>
+<script src="./data/subissues/wave1_muqaddimat_lugha.js"></script>
+<script src="./data/subissues/wave2_ahkam.js"></script>
+<script src="./data/subissues/wave3_adillah.js"></script>
+<script src="./data/subissues/wave4_amr_nahy_aam.js"></script>
+<script src="./data/subissues/wave5_dalalat_naskh.js"></script>
+<script src="./data/subissues/wave6_qiyas.js"></script>
+<script src="./data/subissues/wave7_istidlal_ijtihad.js"></script>
+<script src="./data/subissues/manifest.js"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -13662,6 +13671,8 @@ let state = {
   category: 'all',
   pillarFocus: 'all',
   selectedIssueId: 1,
+  selectedSubIssueId: null,
+  subIssueViewMode: 'single',
   searchQuery: '',
   glossaryCategory: 'all',
   glossaryLetter: 'all',
@@ -13754,12 +13765,43 @@ function renderAnalysis() {
   `).join('');
 }
 
-// ==================== RENDER TAB 2: UNIFIED SHARH ====================
+// ==================== RENDER TAB 2: UNIFIED SHARH (SUB-ISSUES ENGINE) ====================
+function getSubIssuesForParent(issueId) {
+  const store = window.SUB_ISSUES_BY_PARENT || {};
+  const list = store[String(issueId)] || store[issueId];
+  return Array.isArray(list) && list.length > 0 ? list : null;
+}
+
+function getSubIssueSearchBlob(sub) {
+  return [
+    sub.id, sub.title, sub.shortTitle, sub.matn, sub.matnUnlock, sub.madhhab, sub.athar,
+    ...(sub.suwar || []).map(s => (s.head || '') + ' ' + (s.body || '')),
+    ...(sub.aqwal || []).map(a => (a.title || '') + ' ' + (a.holders || '') + ' ' + (a.summary || '')),
+    ...(sub.adillah || []).map(d => (d.side || '') + ' ' + (d.evidence || '') + ' ' + (d.discussion || '')),
+    ...(sub.quyud || []),
+    sub.shuruh ? (sub.shuruh.tahbir + ' ' + sub.shuruh.kawkab + ' ' + sub.shuruh.dhukhr) : '',
+    ...(sub.sourceQuotes || []).map(sq => (sq.book || '') + ' ' + (sq.ref || '') + ' ' + (sq.quote || '')),
+    ...(sub.refs || [])
+  ].join(' ').toLowerCase();
+}
+
 function getFilteredIssues() {
   const q = state.searchQuery.trim().toLowerCase();
   return ISSUES.filter(item => {
-    if (state.category !== 'all' && item.category !== state.category) return false;
+    if (state.category !== 'all') {
+      if (state.category === 'amm_takhsis') {
+        if (!['amm_takhsis', 'aam_khass', 'takhsis_taqyid'].includes(item.category)) return false;
+      } else if (item.category !== state.category) {
+        return false;
+      }
+    }
     if (!q) return true;
+    const subs = getSubIssuesForParent(item.id);
+    if (subs) {
+      const parentMeta = (item.title + ' ' + item.shortTitle + ' ' + (item.bab || '')).toLowerCase();
+      if (parentMeta.includes(q)) return true;
+      return subs.some(sub => getSubIssueSearchBlob(sub).includes(q));
+    }
     const blob = [
       item.title, item.shortTitle, item.matn, item.matnUnlock, item.madhhab, item.athar,
       ...item.suwar.map(s => s.head + ' ' + s.body),
@@ -13779,6 +13821,7 @@ function renderIssueList() {
 
   if (filtered.length > 0 && !filtered.some(i => i.id === state.selectedIssueId)) {
     state.selectedIssueId = filtered[0].id;
+    state.selectedSubIssueId = null;
   }
 
   const listEl = document.getElementById('issueList');
@@ -13792,28 +13835,72 @@ function renderIssueList() {
     return;
   }
 
+  const selected = filtered.find(i => i.id === state.selectedIssueId) || filtered[0];
+  const activeSubs = getSubIssuesForParent(selected.id);
+  if (activeSubs) {
+    const q = state.searchQuery.trim().toLowerCase();
+    const validCurrent = activeSubs.some(s => s.id === state.selectedSubIssueId);
+    if (!validCurrent) {
+      const matched = q ? activeSubs.find(s => getSubIssueSearchBlob(s).includes(q)) : null;
+      state.selectedSubIssueId = (matched || activeSubs[0]).id;
+    }
+  } else {
+    state.selectedSubIssueId = null;
+  }
+
   listEl.innerHTML = filtered.map(item => {
-    const active = item.id === state.selectedIssueId;
+    const active = item.id === selected.id;
+    const subs = getSubIssuesForParent(item.id);
+    const subBadge = subs
+      ? `<span class="px-1.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[10px] font-bold">${subs.length} جزئية</span>`
+      : '';
+    const subTreeHtml = (active && subs) ? `
+      <div class="mt-1.5 mr-2 pr-2 border-r-2 border-[var(--primary)] space-y-1">
+        ${subs.map(s => {
+          const isSubActive = state.subIssueViewMode === 'single' && s.id === state.selectedSubIssueId;
+          return `
+            <button
+              type="button"
+              onclick="selectSubIssue(${item.id}, '${s.id}')"
+              class="w-full text-right px-2 py-1.5 rounded-md text-[11px] leading-snug transition flex items-start gap-1.5 ${
+                isSubActive
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold'
+                  : 'bg-[var(--card)] hover:bg-[var(--content)] text-[var(--foreground)] border border-[var(--card-border)]'
+              }"
+            >
+              <span class="shrink-0 font-bold opacity-85">${s.id}</span>
+              <span class="min-w-0">${highlight(s.shortTitle, state.searchQuery)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    ` : '';
+
     return `
-      <button
-        type="button"
-        onclick="selectIssue(${item.id})"
-        class="w-full text-right p-2.5 rounded-lg border transition ${
-          active
-            ? 'tint-primary border text-[var(--foreground)] font-bold'
-            : 'bg-[var(--content)] border-transparent hover:border-[var(--border)] text-[var(--foreground)]'
-        }"
-      >
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${item.id}</span>
-          <span class="text-[var(--muted-foreground)]">${item.categoryLabel}</span>
-        </div>
-        <div class="text-xs sm:text-sm mt-1 leading-snug">${highlight(item.shortTitle, state.searchQuery)}</div>
-      </button>
+      <div>
+        <button
+          type="button"
+          onclick="selectIssue(${item.id})"
+          class="w-full text-right p-2.5 rounded-lg border transition ${
+            active
+              ? 'tint-primary border text-[var(--foreground)] font-bold'
+              : 'bg-[var(--content)] border-transparent hover:border-[var(--border)] text-[var(--foreground)]'
+          }"
+        >
+          <div class="flex items-center justify-between gap-1.5 text-xs flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${item.id}</span>
+              ${subBadge}
+            </div>
+            <span class="text-[var(--muted-foreground)] text-[11px] truncate max-w-[140px]">${item.categoryLabel}</span>
+          </div>
+          <div class="text-xs sm:text-sm mt-1 leading-snug">${highlight(item.shortTitle, state.searchQuery)}</div>
+        </button>
+        ${subTreeHtml}
+      </div>
     `;
   }).join('');
 
-  const selected = filtered.find(i => i.id === state.selectedIssueId) || filtered[0];
   renderIssueDetail(selected, filtered);
 }
 
@@ -13821,44 +13908,20 @@ function shouldShowPillar(key) {
   return state.pillarFocus === 'all' || state.pillarFocus === key;
 }
 
-function renderIssueDetail(item, filteredList) {
-  const q = state.searchQuery;
-  const idx = filteredList.findIndex(i => i.id === item.id);
-  const prev = idx > 0 ? filteredList[idx - 1] : null;
-  const next = idx < filteredList.length - 1 ? filteredList[idx + 1] : null;
-
-  const detailEl = document.getElementById('issueDetail');
-  detailEl.innerHTML = `
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
-      <div class="space-y-1.5 min-w-0">
-        <div class="flex items-center gap-2 flex-wrap text-xs">
-          <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${item.categoryLabel}</span>
-          <span class="text-[var(--muted-foreground)]">مسألة ${item.id} من ${ISSUES.length}</span>
-        </div>
-        <h2 class="text-base sm:text-xl font-bold leading-snug">${highlight(item.title, q)}</h2>
-      </div>
-      <div class="flex items-center gap-2 flex-wrap shrink-0">
-        <button type="button" onclick="openSuggestionForIssue(${item.id})" class="px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition">
-          أرسل ملاحظة على المسألة
-        </button>
-        <button type="button" onclick="copyIssueMarkdown(${item.id})" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
-          نسخ المسألة (نص/Markdown)
-        </button>
-      </div>
-    </div>
-
+function renderFivePillarsBody(unit, q, isSubIssue) {
+  const quotes = Array.isArray(unit.sourceQuotes) ? unit.sourceQuotes : [];
+  return `
     <!-- Matn Box -->
     <div class="p-4 sm:p-5 rounded-xl tint-primary border space-y-2.5">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <span class="text-xs font-bold text-[var(--primary)]">متن «مختصر التحرير» (لابن النجار الفتوحي)</span>
-        <span class="text-xs text-[var(--muted-foreground)]">مشكولاً ومحققاً</span>
+        <span class="text-xs font-bold text-[var(--primary)]">${isSubIssue ? `قطعة متن «مختصر التحرير» — المسألة الجزئية (${unit.id})` : 'متن «مختصر التحرير» (لابن النجار الفتوحي)'}</span>
+        <span class="text-xs text-[var(--muted-foreground)]">مشكولاً ومطابقاً حرفياً</span>
       </div>
       <blockquote class="matn-text text-base sm:text-lg font-semibold text-[var(--foreground)] m-0">
-        ${highlight(item.matn, q)}
+        ${highlight(unit.matn, q)}
       </blockquote>
       <div class="pt-2 border-t border-[var(--card-border)] text-xs sm:text-sm prose-ar text-[var(--muted-foreground)]">
-        <strong class="text-[var(--foreground)]">فك العبارة ومقصود المتن:</strong> ${highlight(item.matnUnlock, q)}
+        <strong class="text-[var(--foreground)]">فك العبارة ومقصود المتن:</strong> ${highlight(unit.matnUnlock, q)}
       </div>
     </div>
 
@@ -13870,7 +13933,7 @@ function renderIssueDetail(item, filteredList) {
         <h3 class="text-sm sm:text-base font-bold">صور المسألة مع الأمثلة</h3>
       </div>
       <div class="grid grid-cols-1 gap-2.5">
-        ${item.suwar.map(s => `
+        ${unit.suwar.map(s => `
           <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
             <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">${highlight(s.head, q)}</div>
             <p class="text-xs sm:text-sm prose-ar m-0">${highlight(s.body, q)}</p>
@@ -13890,11 +13953,11 @@ function renderIssueDetail(item, filteredList) {
       <!-- Mu'tamad Highlight Callout -->
       <div class="p-3.5 sm:p-4 rounded-xl tint-success border space-y-1">
         <div class="text-xs font-bold text-[var(--success)]">★ معتمد المذهب الحنبلي</div>
-        <p class="text-xs sm:text-sm prose-ar m-0 font-medium">${highlight(item.madhhab, q)}</p>
+        <p class="text-xs sm:text-sm prose-ar m-0 font-medium">${highlight(unit.madhhab, q)}</p>
       </div>
 
       <div class="grid grid-cols-1 gap-2.5">
-        ${item.aqwal.map(a => `
+        ${unit.aqwal.map(a => `
           <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
             <div class="text-xs sm:text-sm font-bold">${highlight(a.title, q)}</div>
             <div class="text-xs text-[var(--muted-foreground)]"><strong>أصحابه:</strong> ${highlight(a.holders, q)}</div>
@@ -13912,7 +13975,7 @@ function renderIssueDetail(item, filteredList) {
         <h3 class="text-sm sm:text-base font-bold">أدلة الأقوال ومناقشتها</h3>
       </div>
       <div class="space-y-3">
-        ${item.adillah.map(d => `
+        ${unit.adillah.map(d => `
           <div class="p-3.5 sm:p-4 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
             <div class="text-xs sm:text-sm font-bold text-[var(--chart-1)]">${highlight(d.side, q)}</div>
             <div class="text-xs sm:text-sm prose-ar">
@@ -13934,7 +13997,7 @@ function renderIssueDetail(item, filteredList) {
         <h3 class="text-sm sm:text-base font-bold">الأثر (الثمرة الفقهية والأصولية) المبني على الخلاف</h3>
       </div>
       <div class="p-3.5 sm:p-4 rounded-xl tint-warning border">
-        <p class="text-xs sm:text-sm prose-ar m-0">${highlight(item.athar, q)}</p>
+        <p class="text-xs sm:text-sm prose-ar m-0">${highlight(unit.athar, q)}</p>
       </div>
     </div>` : ''}
 
@@ -13946,13 +14009,38 @@ function renderIssueDetail(item, filteredList) {
         <h3 class="text-sm sm:text-base font-bold">القيود والشروط ومحترزات المسألة</h3>
       </div>
       <ul class="space-y-2 m-0 p-0 list-none">
-        ${item.quyud.map(k => `
+        ${unit.quyud.map(k => `
           <li class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs sm:text-sm prose-ar flex items-start gap-2">
             <span class="text-[var(--chart-3)] font-bold mt-0.5">◆</span>
             <span>${highlight(k, q)}</span>
           </li>
         `).join('')}
       </ul>
+    </div>` : ''}
+
+    <!-- Verbatim Source Quotes (Turath / Shamela) -->
+    ${(quotes.length > 0 && shouldShowPillar('quotes')) ? `
+    <div class="space-y-2.5 pt-2 border-t border-[var(--card-border)]">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--chart-2)] text-[var(--primary-foreground)] text-xs font-bold">«»</span>
+          <h3 class="text-sm sm:text-base font-bold">نصوص العبارات الحرفية من المصادر (تطبيق تراث والمكتبة الشاملة)</h3>
+        </div>
+        <span class="text-[11px] text-[var(--muted-foreground)]">${quotes.length} نصّ موثّق</span>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5">
+        ${quotes.map(sq => `
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border-r-4 border-r-[var(--primary)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
+              <span class="font-bold text-[var(--primary)]">${highlight(sq.book, q)}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)] font-semibold">${highlight(sq.ref, q)}</span>
+            </div>
+            <blockquote class="text-xs sm:text-sm prose-ar m-0 text-[var(--foreground)] leading-relaxed">
+              «${highlight(sq.quote, q)}»
+            </blockquote>
+          </div>
+        `).join('')}
+      </div>
     </div>` : ''}
 
     <!-- Synthesis of the 3 Shuruh & 6 Hanbali Sources -->
@@ -13962,23 +14050,183 @@ function renderIssueDetail(item, filteredList) {
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
         <div class="p-3 rounded-lg tint-chart1 border space-y-1">
           <div class="font-bold text-[var(--chart-1)]">التحبير (المرداوي)</div>
-          <p class="prose-ar m-0">${highlight(item.shuruh.tahbir, q)}</p>
+          <p class="prose-ar m-0">${highlight(unit.shuruh.tahbir, q)}</p>
         </div>
         <div class="p-3 rounded-lg tint-chart2 border space-y-1">
           <div class="font-bold text-[var(--chart-2)]">شرح الكوكب المنير (ابن النجار)</div>
-          <p class="prose-ar m-0">${highlight(item.shuruh.kawkab, q)}</p>
+          <p class="prose-ar m-0">${highlight(unit.shuruh.kawkab, q)}</p>
         </div>
         <div class="p-3 rounded-lg tint-chart3 border space-y-1">
           <div class="font-bold text-[var(--chart-3)]">الذخر الحرير (البعلي)</div>
-          <p class="prose-ar m-0">${highlight(item.shuruh.dhukhr, q)}</p>
+          <p class="prose-ar m-0">${highlight(unit.shuruh.dhukhr, q)}</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 pt-1">
         <span class="text-xs font-bold text-[var(--muted-foreground)] ml-1">المراجع الموثّقة:</span>
-        ${item.refs.map(r => `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs">${highlight(r, q)}</span>`).join('')}
+        ${unit.refs.map(r => `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs">${highlight(r, q)}</span>`).join('')}
       </div>
     </div>` : ''}
+  `;
+}
+
+function renderIssueDetail(item, filteredList) {
+  const q = state.searchQuery;
+  const idx = filteredList.findIndex(i => i.id === item.id);
+  const prev = idx > 0 ? filteredList[idx - 1] : null;
+  const next = idx < filteredList.length - 1 ? filteredList[idx + 1] : null;
+  const subs = getSubIssuesForParent(item.id);
+  const detailEl = document.getElementById('issueDetail');
+
+  // Direct Sub-Issues Mode (Replaces holistic parent summary cleanly)
+  if (subs) {
+    let activeSubIdx = subs.findIndex(s => s.id === state.selectedSubIssueId);
+    if (activeSubIdx < 0) {
+      activeSubIdx = 0;
+      state.selectedSubIssueId = subs[0].id;
+    }
+    const activeSub = subs[activeSubIdx];
+    const prevSub = activeSubIdx > 0 ? subs[activeSubIdx - 1] : null;
+    const nextSub = activeSubIdx < subs.length - 1 ? subs[activeSubIdx + 1] : null;
+
+    const subPillsHtml = subs.map((s, sIdx) => {
+      const isCur = state.subIssueViewMode === 'single' && s.id === activeSub.id;
+      return `
+        <button
+          type="button"
+          onclick="selectSubIssue(${item.id}, '${s.id}')"
+          class="text-right px-3 py-2 rounded-lg border text-xs transition flex items-center gap-2 ${
+            isCur
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold shadow-sm'
+              : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'
+          }"
+        >
+          <span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${isCur ? 'bg-white/20' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${s.id}</span>
+          <span class="leading-snug">${highlight(s.shortTitle, q)}</span>
+        </button>
+      `;
+    }).join('');
+
+    const contentBodyHtml = state.subIssueViewMode === 'all'
+      ? subs.map((s, sIdx) => `
+          <section id="subissue-card-${s.id.replace('.', '-')}" class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">جزئية ${s.id}</span>
+                  <span class="text-[var(--muted-foreground)]">${sIdx + 1} من ${subs.length}</span>
+                </div>
+                <h3 class="text-sm sm:text-lg font-bold leading-snug">${highlight(s.title, q)}</h3>
+              </div>
+              <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition shrink-0">
+                نسخ هذه الجزئية
+              </button>
+            </div>
+            ${renderFivePillarsBody(s, q, true)}
+          </section>
+        `).join('')
+      : `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 text-xs flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">المسألة الجزئية ${activeSub.id}</span>
+                  <span class="text-[var(--muted-foreground)]">(${activeSubIdx + 1} من ${subs.length} في المسألة الأم ${item.id})</span>
+                </div>
+                <h3 class="text-sm sm:text-lg font-bold leading-snug">${highlight(activeSub.title, q)}</h3>
+              </div>
+              <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${activeSub.id}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition shrink-0">
+                نسخ هذه الجزئية
+              </button>
+            </div>
+            ${renderFivePillarsBody(activeSub, q, true)}
+          </div>
+        `;
+
+    // Bottom Navigation: Prev/Next Sub-Issue, seamlessly crossing to Prev/Next Parent Issue
+    let prevNavBtn = '<span></span>';
+    if (state.subIssueViewMode === 'single' && prevSub) {
+      prevNavBtn = `<button type="button" onclick="selectSubIssue(${item.id}, '${prevSub.id}')" class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold">→ الجزئية السابقة (${prevSub.id}): ${prevSub.shortTitle}</button>`;
+    } else if (prev) {
+      prevNavBtn = `<button type="button" onclick="selectIssue(${prev.id})" class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold">→ المسألة السابقة (${prev.id}): ${prev.shortTitle}</button>`;
+    }
+
+    let nextNavBtn = '<span></span>';
+    if (state.subIssueViewMode === 'single' && nextSub) {
+      nextNavBtn = `<button type="button" onclick="selectSubIssue(${item.id}, '${nextSub.id}')" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">الجزئية التالية (${nextSub.id}): ${nextSub.shortTitle} ←</button>`;
+    } else if (next) {
+      nextNavBtn = `<button type="button" onclick="selectIssue(${next.id})" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">المسألة التالية (${next.id}): ${next.shortTitle} ←</button>`;
+    }
+
+    detailEl.innerHTML = `
+      <!-- Parent Issue Header -->
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap text-xs">
+            <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${item.categoryLabel}</span>
+            <span class="text-[var(--muted-foreground)]">مسألة ${item.id} من ${ISSUES.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full tint-success border text-[var(--success)] font-bold">مقسّمة إلى ${subs.length} مسائل جزئية محقّقة</span>
+          </div>
+          <h2 class="text-base sm:text-xl font-bold leading-snug">${highlight(item.title, q)}</h2>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button type="button" onclick="openSuggestionForIssue(${item.id})" class="px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition">
+            أرسل ملاحظة
+          </button>
+          <button type="button" onclick="copyIssueMarkdown(${item.id})" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+            نسخ المسألة كاملةً
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct Sub-Issues Navigation Strip -->
+      <div class="p-3.5 rounded-xl bg-[var(--content)]/60 border border-[var(--card-border)] space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-bold text-[var(--foreground)]">التنقل المباشر بين المسائل الجزئية لمتن «مختصر التحرير» في هذه المسألة:</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden text-[11px] font-semibold">
+            <button type="button" onclick="setSubIssueViewMode('single')" class="px-2.5 py-1 transition ${state.subIssueViewMode === 'single' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">جزئية واحدة</button>
+            <button type="button" onclick="setSubIssueViewMode('all')" class="px-2.5 py-1 transition ${state.subIssueViewMode === 'all' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">عرض الكل (${subs.length})</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${subPillsHtml}
+        </div>
+      </div>
+
+      <!-- Direct Sub-Issue Content -->
+      ${contentBodyHtml}
+
+      <!-- Prev / Next Navigation -->
+      <div class="flex items-center justify-between gap-3 flex-wrap pt-4 border-t border-[var(--card-border)] text-xs">
+        ${prevNavBtn}
+        ${nextNavBtn}
+      </div>
+    `;
+    return;
+  }
+
+  // Fallback for parent issues still queued in upcoming waves
+  detailEl.innerHTML = `
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${item.categoryLabel}</span>
+          <span class="text-[var(--muted-foreground)]">مسألة ${item.id} من ${ISSUES.length}</span>
+        </div>
+        <h2 class="text-base sm:text-xl font-bold leading-snug">${highlight(item.title, q)}</h2>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <button type="button" onclick="openSuggestionForIssue(${item.id})" class="px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition">
+          أرسل ملاحظة على المسألة
+        </button>
+        <button type="button" onclick="copyIssueMarkdown(${item.id})" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+          نسخ المسألة (نص/Markdown)
+        </button>
+      </div>
+    </div>
+
+    ${renderFivePillarsBody(item, q, false)}
 
     <!-- Prev / Next Navigation -->
     <div class="flex items-center justify-between gap-3 pt-4 border-t border-[var(--card-border)] text-xs">
@@ -15789,11 +16037,28 @@ function switchTab(tabName) {
 
 function selectIssue(id) {
   state.selectedIssueId = id;
+  state.selectedSubIssueId = null;
   renderIssueList();
   if (window.innerWidth < 768) {
     document.getElementById('issueListPanel').classList.add('hidden');
   }
   document.getElementById('issueDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectSubIssue(parentId, subId) {
+  state.selectedIssueId = parentId;
+  state.selectedSubIssueId = subId;
+  state.subIssueViewMode = 'single';
+  renderIssueList();
+  if (window.innerWidth < 768) {
+    document.getElementById('issueListPanel').classList.add('hidden');
+  }
+  document.getElementById('issueDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setSubIssueViewMode(mode) {
+  state.subIssueViewMode = mode === 'all' ? 'all' : 'single';
+  renderIssueList();
 }
 
 function openIssueFromCompare(id) {
@@ -15806,22 +16071,46 @@ function openIssueFromCompare(id) {
     b.classList.toggle('inactive-tab', !active);
   });
   state.selectedIssueId = id;
+  state.selectedSubIssueId = null;
   switchTab('sharh');
+}
+
+function formatUnitMarkdown(unit) {
+  const quotesBlock = (Array.isArray(unit.sourceQuotes) && unit.sourceQuotes.length > 0)
+    ? `\n### نصوص العبارات الحرفية من المصادر\n` + unit.sourceQuotes.map(sq => `- **${sq.book} (${sq.ref}):** «${sq.quote}»`).join('\n')
+    : '';
+  return [
+    `## ${unit.title}`,
+    `\n### متن مختصر التحرير\n> ${unit.matn}\n\n**فك العبارة:** ${unit.matnUnlock}`,
+    `\n### 1. صور المسألة مع الأمثلة\n` + unit.suwar.map(s => `- **${s.head}:** ${s.body}`).join('\n'),
+    `\n### 2. أقوال العلماء ومعتمد المذهب الحنبلي\n**معتمد المذهب:** ${unit.madhhab}\n\n` + unit.aqwal.map(a => `- **${a.title}** (${a.holders}): ${a.summary}`).join('\n'),
+    `\n### 3. أدلة الأقوال ومناقشتها\n` + unit.adillah.map(d => `- **${d.side}:**\n  - الاستدلال: ${d.evidence}\n  - المناقشة: ${d.discussion}`).join('\n'),
+    `\n### 4. الأثر (الثمرة الفقهية والأصولية)\n${unit.athar}`,
+    `\n### 5. القيود والشروط\n` + unit.quyud.map(k => `- ${k}`).join('\n'),
+    quotesBlock,
+    `\n### خلاصة الشروح الثلاثة والإحالات\n- **التحبير (المرداوي):** ${unit.shuruh.tahbir}\n- **شرح الكوكب المنير (ابن النجار):** ${unit.shuruh.kawkab}\n- **الذخر الحرير (البعلي):** ${unit.shuruh.dhukhr}\n- **المراجع:** ${unit.refs.join('، ')}`
+  ].filter(Boolean).join('\n');
+}
+
+function copySubIssueMarkdown(parentId, subId) {
+  const subs = getSubIssuesForParent(parentId);
+  const sub = subs ? subs.find(s => s.id === subId) : null;
+  if (!sub) return;
+  const md = formatUnitMarkdown(sub);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => showToast(`تم نسخ المسألة الجزئية (${subId}) بصيغة Markdown`));
+  } else {
+    showToast('تعذّر النسخ التلقائي في هذا المتصفح');
+  }
 }
 
 function copyIssueMarkdown(id) {
   const item = ISSUES.find(i => i.id === id);
   if (!item) return;
-  const md = [
-    `# ${item.title}`,
-    `\n## متن مختصر التحرير\n> ${item.matn}\n\n**فك العبارة:** ${item.matnUnlock}`,
-    `\n## 1. صور المسألة مع الأمثلة\n` + item.suwar.map(s => `- **${s.head}:** ${s.body}`).join('\n'),
-    `\n## 2. أقوال العلماء ومعتمد المذهب الحنبلي\n**معتمد المذهب:** ${item.madhhab}\n\n` + item.aqwal.map(a => `- **${a.title}** (${a.holders}): ${a.summary}`).join('\n'),
-    `\n## 3. أدلة الأقوال ومناقشتها\n` + item.adillah.map(d => `- **${d.side}:**\n  - الاستدلال: ${d.evidence}\n  - المناقشة: ${d.discussion}`).join('\n'),
-    `\n## 4. الأثر (الثمرة الفقهية والأصولية)\n${item.athar}`,
-    `\n## 5. القيود والشروط\n` + item.quyud.map(k => `- ${k}`).join('\n'),
-    `\n## خلاصة الشروح الثلاثة والإحالات\n- **التحبير (المرداوي):** ${item.shuruh.tahbir}\n- **شرح الكوكب المنير (ابن النجار):** ${item.shuruh.kawkab}\n- **الذخر الحرير (البعلي):** ${item.shuruh.dhukhr}\n- **المراجع:** ${item.refs.join('، ')}`
-  ].join('\n');
+  const subs = getSubIssuesForParent(id);
+  const md = subs
+    ? `# ${item.title}\n\n` + subs.map(s => formatUnitMarkdown(s)).join('\n\n---\n\n')
+    : `# ${item.title}\n\n` + formatUnitMarkdown(item);
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(md).then(() => showToast('تم نسخ المسألة بصيغة Markdown بنجاح'));
