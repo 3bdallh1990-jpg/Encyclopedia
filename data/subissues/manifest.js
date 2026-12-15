@@ -1,7 +1,7 @@
 window.SUB_ISSUES_MANIFEST = {
-  "completedParentIssues": 139,
+  "completedParentIssues": 150,
   "totalParentIssues": 150,
-  "totalSubIssues": 535,
+  "totalSubIssues": 574,
   "waves": [
     {
       "id": "wave1_muqaddimat_lugha",
@@ -62,9 +62,9 @@ window.SUB_ISSUES_MANIFEST = {
       "label": "الاستدلال والاجتهاد والتقليد والتعارض والترجيح",
       "startIssue": 129,
       "endIssue": 150,
-      "completedIssues": 11,
+      "completedIssues": 22,
       "totalIssues": 22,
-      "subIssuesCount": 39
+      "subIssuesCount": 78
     }
   ]
 };
