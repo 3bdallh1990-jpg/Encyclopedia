@@ -1,11 +1,12 @@
 // إعدادات استقبال الاقتراحات والملاحظات — موسوعة الأصول الحنبلية
-// بعد نشر سكربت Google Apps Script كـ Web App (انظر: suggestions/SETUP_GUIDE_AR.md)،
-// الصق الرابط هنا بين علامتي التنصيص ثم احفظ الملف وارفعه إلى GitHub.
 window.ENCYCLOPEDIA_FEEDBACK_CONFIG = {
-  // مثال: "https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxxx/exec"
+  // رابط استقبال الاقتراحات المباشر عبر Formspree (مُفعّل)
+  formspreeUrl: "https://formspree.io/f/mkjbbvkg",
+
+  // خيار بديل مستقبلي: رابط Google Apps Script Web App إن رغبت لاحقاً
   scriptUrl: "",
 
-  // المستودع على GitHub (يُستخدم كخيار إضافي عند الرغبة في إرسال ملاحظة عبر GitHub Issues)
+  // المستودع على GitHub (خيار احتياطي)
   githubRepo: "3bdallh1990-jpg/Encyclopedia",
 
   // يوم المراجعة الأسبوعية المعروض للزوار

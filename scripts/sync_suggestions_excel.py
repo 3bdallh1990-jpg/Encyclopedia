@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import os
 import re
@@ -109,7 +110,7 @@ def redact_contact(val: Any) -> str:
     text = str(val or "").strip()
     if not text:
         return ""
-    return "محفوظ بخصوصية في Google Sheets"
+    return "محفوظ بخصوصية لدى المعدّ"
 
 
 def normalize_record(rec: dict[str, Any]) -> dict[str, str]:
@@ -145,6 +146,56 @@ def load_local_json() -> list[dict[str, str]]:
     except Exception as exc:
         print(f"[تحذير] تعذّرت قراءة الأرشيف المحلي: {exc}", file=sys.stderr)
         return []
+
+
+def load_formspree_csv_items() -> list[dict[str, str]]:
+    """استيراد أي ملف CSV مُصدَّر من Formspree أو من المتصفح وموضوع داخل مجلد suggestions/."""
+    if not SUGGESTIONS_DIR.exists():
+        return []
+    imported: list[dict[str, str]] = []
+    for csv_path in sorted(SUGGESTIONS_DIR.glob("*.csv")):
+        try:
+            with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
+                reader = csv.DictReader(fh)
+                for idx, row in enumerate(reader, start=1):
+                    msg = (row.get("message") or row.get("نص الاقتراح أو الملاحظة") or "").strip()
+                    if not msg:
+                        continue
+                    ref_id = (
+                        row.get("ref_id")
+                        or row.get("refId")
+                        or row.get("الرقم المرجعي")
+                        or f"FS-{csv_path.stem}-{idx:03d}"
+                    ).strip()
+                    created = (
+                        row.get("_date")
+                        or row.get("date")
+                        or row.get("created_at")
+                        or row.get("التاريخ والوقت")
+                        or ""
+                    ).strip()
+                    imported.append(
+                        normalize_record(
+                            {
+                                "refId": ref_id,
+                                "createdAt": created,
+                                "type": row.get("type") or row.get("نوع الملاحظة") or "ملاحظة عامة",
+                                "section": row.get("section") or row.get("القسم") or "الموسوعة عموماً",
+                                "target": row.get("target") or row.get("المسألة / المصطلح") or "",
+                                "message": msg,
+                                "reference": row.get("reference") or row.get("المرجع المؤيد") or "",
+                                "name": row.get("visitor_name") or row.get("name") or row.get("اسم الزائر") or "زائر",
+                                "contact": row.get("contact") or row.get("وسيلة التواصل") or "",
+                                "status": row.get("status") or row.get("حالة المراجعة") or "جديد",
+                                "reviewNote": row.get("reviewNote") or "",
+                            }
+                        )
+                    )
+        except Exception as exc:
+            print(f"[تحذير] تعذّر استيراد ملف CSV ({csv_path.name}): {exc}", file=sys.stderr)
+    if imported:
+        print(f"[نجاح] تم استيراد {len(imported)} ملاحظة من ملفات CSV.")
+    return imported
 
 
 def fetch_google_apps_script_items() -> list[dict[str, str]]:
@@ -534,10 +585,11 @@ def main() -> int:
     seven_days_ago = generated_at - timedelta(days=7)
 
     local_items = load_local_json()
+    csv_items = load_formspree_csv_items()
     gas_items = fetch_google_apps_script_items()
     gh_items = fetch_github_issues_items()
 
-    all_items = merge_records(local_items, gas_items, gh_items)
+    all_items = merge_records(local_items + csv_items, gas_items, gh_items)
 
     weekly_items = [
         r for r in all_items

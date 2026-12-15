@@ -766,7 +766,7 @@
             <ol class="space-y-2.5 m-0 p-0 list-none text-xs prose-ar text-[var(--muted-foreground)]">
               <li class="flex items-start gap-2.5">
                 <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold shrink-0 mt-0.5">1</span>
-                <span><strong class="text-[var(--foreground)]">الجمع التلقائي:</strong> تُسجَّل كل ملاحظة فوراً برقم مرجعي وتاريخ وتصنيف دقيق في جدول Google Sheets وملف Excel المنظّم.</span>
+                <span><strong class="text-[var(--foreground)]">الجمع التلقائي:</strong> تُسجَّل كل ملاحظة فوراً برقم مرجعي وتاريخ وتصنيف دقيق في سجل الملاحظات وملف Excel المنظّم.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--chart-1)] text-[var(--primary-foreground)] text-[11px] font-bold shrink-0 mt-0.5">2</span>
@@ -14082,6 +14082,7 @@ const SUGGESTIONS_STORAGE_KEY = 'hanbali_usul_suggestions_v1';
 function getFeedbackConfig() {
   const cfg = window.ENCYCLOPEDIA_FEEDBACK_CONFIG || {};
   return {
+    formspreeUrl: String(cfg.formspreeUrl || '').trim(),
     scriptUrl: String(cfg.scriptUrl || '').trim(),
     githubRepo: String(cfg.githubRepo || '3bdallh1990-jpg/Encyclopedia').trim(),
     weeklyReviewDay: String(cfg.weeklyReviewDay || 'مساء كل يوم سبت').trim()
@@ -14437,28 +14438,63 @@ async function handleSuggestionSubmit(e) {
     deliveryStatus: 'local'
   };
 
-  if (cfg.scriptUrl) {
+  const endpointUrl = cfg.formspreeUrl || cfg.scriptUrl;
+  const isFormspree = Boolean(cfg.formspreeUrl);
+
+  if (endpointUrl) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(cfg.scriptUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          refId: localRecord.refId,
+      let fetchOpts;
+      if (isFormspree) {
+        const fsPayload = {
+          ref_id: localRecord.refId,
+          created_at: localRecord.createdAtDisplay,
           type: localRecord.type,
           section: localRecord.section,
-          target: localRecord.target,
+          target: localRecord.target || 'عام',
           message: localRecord.message,
-          reference: localRecord.reference,
-          name: localRecord.name,
-          contact: localRecord.contact,
-          pageUrl: localRecord.pageUrl,
-          website: ''
-        }),
-        redirect: 'follow',
-        signal: controller.signal
-      });
+          reference: localRecord.reference || '',
+          visitor_name: localRecord.name || 'زائر',
+          contact: localRecord.contact || '',
+          page_url: localRecord.pageUrl,
+          _subject: `[موسوعة الأصول الحنبلية] ${localRecord.type} — ${localRecord.target || localRecord.section}`,
+          _gotcha: ''
+        };
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(localRecord.contact)) {
+          fsPayload._replyto = localRecord.contact;
+        }
+        fetchOpts = {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(fsPayload),
+          signal: controller.signal
+        };
+      } else {
+        fetchOpts = {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            refId: localRecord.refId,
+            type: localRecord.type,
+            section: localRecord.section,
+            target: localRecord.target,
+            message: localRecord.message,
+            reference: localRecord.reference,
+            name: localRecord.name,
+            contact: localRecord.contact,
+            pageUrl: localRecord.pageUrl,
+            website: ''
+          }),
+          redirect: 'follow',
+          signal: controller.signal
+        };
+      }
+
+      const response = await fetch(endpointUrl, fetchOpts);
       clearTimeout(timeoutId);
 
       let data = {};
@@ -14469,7 +14505,10 @@ async function handleSuggestionSubmit(e) {
       }
 
       if (!response.ok || data.ok === false) {
-        throw new Error(data.error || 'تعذّر تسجيل الملاحظة في الخادم');
+        const errMsg = Array.isArray(data.errors) && data.errors.length
+          ? data.errors.map(x => x.message).join(' — ')
+          : (data.error || 'تعذّر تسجيل الملاحظة في الخادم');
+        throw new Error(errMsg);
       }
 
       if (data.id) localRecord.refId = String(data.id);
@@ -14491,7 +14530,7 @@ async function handleSuggestionSubmit(e) {
       renderLocalSuggestionsList();
       const ghUrl = buildGithubIssueUrl(localRecord);
       showSuggestionFeedback('warning', `
-        <div class="font-bold text-[var(--warning)]">تعذّر الاتصال المباشر بسجل Google حالياً، لكننا حفظنا ملاحظتك محلياً حتى لا تضيع.</div>
+        <div class="font-bold text-[var(--warning)]">تعذّر الإرسال المباشر حالياً، لكننا حفظنا ملاحظتك محلياً حتى لا تضيع.</div>
         <p class="text-xs text-[var(--muted-foreground)] m-0 prose-ar">يمكنك إعادة المحاولة لاحقاً، أو نسخ الملاحظة، أو إرسالها مباشرة عبر GitHub:</p>
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <button type="button" onclick="copySuggestionText('${escapeHtml(localRecord.refId)}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">نسخ نص الملاحظة</button>
@@ -14503,7 +14542,7 @@ async function handleSuggestionSubmit(e) {
       submitBtn.textContent = origLabel;
     }
   } else {
-    // Google Apps Script URL not configured yet — save locally & offer GitHub / Copy / CSV export
+    // Endpoint not configured yet — save locally & offer GitHub / Copy / CSV export
     saveLocalSuggestion(localRecord);
     renderLocalSuggestionsList();
     const ghUrl = buildGithubIssueUrl(localRecord);
@@ -14511,7 +14550,7 @@ async function handleSuggestionSubmit(e) {
     showSuggestionFeedback('warning', `
       <div class="font-bold text-[var(--warning)]">تم حفظ ملاحظتك محلياً بنجاح (الرقم المرجعي: ${escapeHtml(localRecord.refId)}).</div>
       <p class="text-xs text-[var(--muted-foreground)] m-0 prose-ar">
-        الربط التلقائي مع Google Sheets بانتظار التفعيل من قِبل مدير الموقع؛ ويمكنك حالياً إرسال الملاحظة مباشرة عبر GitHub أو نسخها أو تنزيلها بصيغة Excel CSV:
+        الربط التلقائي بانتظار التفعيل من قِبل مدير الموقع؛ ويمكنك حالياً إرسال الملاحظة مباشرة عبر GitHub أو نسخها أو تنزيلها بصيغة Excel CSV:
       </p>
       <div class="flex flex-wrap items-center gap-2 pt-1">
         <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">إرسال مباشر عبر GitHub</a>
@@ -14529,7 +14568,7 @@ function initSuggestionsTab() {
   const cfg = getFeedbackConfig();
   const noticeEl = document.getElementById('suggestionConfigNotice');
   if (noticeEl) {
-    noticeEl.classList.toggle('hidden', Boolean(cfg.scriptUrl));
+    noticeEl.classList.toggle('hidden', Boolean(cfg.formspreeUrl || cfg.scriptUrl));
   }
 
   document.getElementById('sugSection').addEventListener('change', () => {
