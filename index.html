@@ -30,6 +30,8 @@
       --chart-1: #1d4ed8;
       --chart-2: #047857;
       --chart-3: #b45309;
+      --nizam-article-color: #0b5550;
+      --nizam-article-bg: color-mix(in srgb, var(--primary) 8%, var(--card));
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -53,6 +55,8 @@
         --chart-1: #60a5fa;
         --chart-2: #34d399;
         --chart-3: #fbbf24;
+        --nizam-article-color: #2dd4bf;
+        --nizam-article-bg: color-mix(in srgb, var(--primary) 13%, var(--content));
       }
     }
     body {
@@ -149,6 +153,38 @@
       background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
       border-radius: 999px;
     }
+    /* Tab 6: Nizam Usul Fiqh al-Hanabilah — Bold colored article vs normal explanation */
+    .nizam-article-box {
+      background-color: var(--nizam-article-bg);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+      border-right: 4px solid var(--primary);
+    }
+    .nizam-article-text {
+      font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      color: var(--nizam-article-color);
+      line-height: 2.05;
+      -webkit-text-stroke: 0.28px currentColor;
+    }
+    .nizam-sharh-text {
+      font-family: "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      color: var(--foreground);
+      line-height: 1.98;
+    }
+    .nizam-jump-highlight {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 75%, transparent);
+      border-color: var(--warning) !important;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .nizam-toc-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important;
+    }
+    .nizam-toc-active .nizam-toc-meta {
+      color: color-mix(in srgb, var(--primary-foreground) 88%, transparent) !important;
+    }
   </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='34' font-weight='bold' fill='white'>أ</text></svg>" />
 </head>
@@ -169,7 +205,7 @@
 
       <!-- Brief Project Overview -->
       <p class="max-w-3xl mx-auto text-xs sm:text-sm md:text-base prose-ar text-[var(--muted-foreground)] m-0">
-        الشرح الموحّد لمتن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> في أصول الفقه على مذهب الإمام أحمد بن حنبل رحمه الله؛ يجمع ويحرّر زبدة الشروح الثلاثة الكبرى: <strong class="text-[var(--foreground)]">التحبير</strong> للمرداوي، و<strong class="text-[var(--foreground)]">شرح الكوكب المنير</strong> لابن النجار، و<strong class="text-[var(--foreground)]">الذخر الحرير</strong> للبعلي، مع التوثيق بالمصادر الحنبلية الستة في <strong class="text-[var(--primary)]">150 مسألة أصولية</strong> ومعجمٍ شاملٍ يضم <strong class="text-[var(--primary)]">415 مصطلحاً أصولياً</strong>.
+        الشرح الموحّد لمتن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> في أصول الفقه على مذهب الإمام أحمد بن حنبل رحمه الله؛ يجمع ويحرّر زبدة الشروح الثلاثة الكبرى: <strong class="text-[var(--foreground)]">التحبير</strong> للمرداوي، و<strong class="text-[var(--foreground)]">شرح الكوكب المنير</strong> لابن النجار، و<strong class="text-[var(--foreground)]">الذخر الحرير</strong> للبعلي، مع التوثيق بالمصادر الحنبلية الستة في <strong class="text-[var(--primary)]">150 مسألة أصولية</strong>، ومعجمٍ شاملٍ يضم <strong class="text-[var(--primary)]">415 مصطلحاً أصولياً</strong>، وحقلٍ مستقلٍّ لكتاب <strong class="text-[var(--foreground)]">«نظام أصول فقه الحنابلة»</strong> (<strong class="text-[var(--primary)]">784 مادة</strong> مع شرحها من التحبير، جمع ومراجعة <strong class="text-[var(--foreground)]">أ.د. عبدالرحمن بن علي الحطّاب</strong>).
       </p>
 
       <!-- Author Credit -->
@@ -201,8 +237,11 @@
         <button data-tab="glossary" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
           5. المصطلحات الأصولية (415 مصطلحاً)
         </button>
+        <button data-tab="nizam" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          6. نظام أصول فقه الحنابلة (784 مادة)
+        </button>
         <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          6. الاقتراحات والملاحظات
+          7. الاقتراحات والملاحظات
         </button>
       </nav>
 
@@ -213,7 +252,7 @@
             <input
               id="globalSearch"
               type="search"
-              placeholder="ابحث في المسائل، المصطلحات، الأقوال، المعتمد، الأدلة..."
+              placeholder="ابحث في المسائل، المصطلحات، مواد النظام (784)، الأقوال، الأدلة..."
               class="w-full text-xs sm:text-sm rounded-lg px-3 py-1.5 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             />
           </div>
@@ -557,13 +596,237 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: VISITOR SUGGESTIONS & NOTES ==================== -->
+    <!-- ==================== TAB 6: NIZAM USUL FIQH AL-HANABILAH (784 ARTICLES) ==================== -->
+    <section id="tab-nizam" class="hidden space-y-5">
+      <!-- Scholarly Header Card with Author Attribution -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-[var(--card-border)] pb-4">
+          <div class="space-y-2.5">
+            <h2 id="nizamMainTitle" class="text-base sm:text-xl font-bold leading-snug text-[var(--foreground)]">
+              سادساً: نظام أصول فقه الحنابلة (قواعد أصول التحرير مع شرح التحبير للمرداوي)
+            </h2>
+
+            <!-- Prominent Author Attribution Badge -->
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl tint-primary border text-xs sm:text-sm">
+              <span id="nizamAuthorRole" class="font-semibold text-[var(--muted-foreground)]">جمع ومراجعة:</span>
+              <strong id="nizamAuthorName" class="text-[var(--primary)] font-bold">أ.د. عبدالرحمن بن علي الحطّاب</strong>
+              <span class="text-[var(--muted-foreground)] hidden sm:inline">—</span>
+              <span id="nizamAuthorAffil" class="text-[var(--foreground)] font-medium">عضو هيئة التدريس بالجامعة الإسلامية</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
+              صياغةٌ نظاميّةٌ متسلسلةٌ لقواعد أصول الفقه الحنبلي في <strong class="text-[var(--foreground)]">784 مادة أصولية</strong> منتزعةٍ من متن «التحرير» ومشروحةٍ من «التحبير شرح التحرير» للإمام علاء الدين المرداوي رحمه الله؛ تُعرض كلّ <strong class="text-[var(--primary)]">مادةٍ بلونٍ سميكٍ بارز</strong> ويليها <strong class="text-[var(--foreground)]">شرحها بخطٍّ عاديٍّ مريح</strong> مع فهرسٍ موضوعيٍّ تفاعليٍّ شجريٍّ وبحثٍ فوريٍّ وانتقالٍ مباشرٍ برقم المادة.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-start lg:items-end gap-2.5 shrink-0">
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span id="nizamStatArticles" class="px-2.5 py-1 rounded-md tint-primary border font-semibold text-[var(--primary)]">784 مادة أصولية</span>
+              <span class="px-2.5 py-1 rounded-md tint-success border font-semibold text-[var(--success)]">مع شرحها الكامل من التحبير للمرداوي</span>
+              <span id="nizamStatToc" class="px-2.5 py-1 rounded-md tint-chart1 border font-medium text-[var(--chart-1)]">فهرس موضوعي متسلسل</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="nizamIntroToggleBtn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition"
+                aria-expanded="false"
+                aria-controls="nizamIntroPanel"
+              >
+                قراءة مقدمة المؤلف
+              </button>
+              <a
+                id="nizamPdfLink"
+                href="./نظام_أصول_فقه_الحنابلة_قواعد_أصول_التحرير_مع_شرح_التحبير_للمرداوي.pdf"
+                download
+                class="px-3.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition"
+              >
+                تحميل الكتاب PDF (400 ص)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Author Introduction Panel -->
+        <div id="nizamIntroPanel" class="hidden rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+            <h3 id="nizamIntroTitle" class="text-sm sm:text-base font-bold text-[var(--primary)] m-0">مقدمة المؤلف</h3>
+            <button
+              id="nizamIntroCloseBtn"
+              type="button"
+              class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            >إغلاق ✕</button>
+          </div>
+          <div id="nizamIntroBody" class="space-y-2.5 text-xs sm:text-sm nizam-sharh-text"></div>
+        </div>
+
+        <!-- Controls Bar: Search, Quick Jump by Article #, View Toggles -->
+        <div class="flex flex-col xl:flex-row xl:items-center gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <input
+              id="nizamSearch"
+              type="search"
+              placeholder="ابحث في نص المواد 784 أو الشروح أو رقم المادة..."
+              class="w-full text-xs sm:text-sm rounded-lg px-3 py-2 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Quick Jump by Article Number -->
+            <div class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
+              <label for="nizamJumpInput" class="text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">الانتقال لمادة رقم:</label>
+              <input
+                id="nizamJumpInput"
+                type="text"
+                inputmode="numeric"
+                placeholder="1–784"
+                class="w-16 sm:w-20 text-xs text-center rounded-md px-2 py-1 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              />
+              <button
+                id="nizamJumpBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition"
+              >انتقال</button>
+            </div>
+
+            <!-- Toggle Explanation Visibility -->
+            <button
+              id="nizamToggleSharhBtn"
+              type="button"
+              class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition"
+              title="التبديل بين عرض المادة مع شرحها أو عرض نص المواد فقط للمراجعة السريعة"
+            >
+              إخفاء الشرح (المواد فقط)
+            </button>
+
+            <!-- Copy Visible Articles -->
+            <button
+              id="nizamCopyVisibleBtn"
+              type="button"
+              class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition"
+            >
+              نسخ المعروض
+            </button>
+
+            <!-- Reset Filters -->
+            <button
+              id="nizamResetBtn"
+              type="button"
+              class="hidden px-3 py-2 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition"
+            >
+              إعادة ضبط
+            </button>
+
+            <!-- Mobile TOC Toggle -->
+            <button
+              id="nizamMobileTocToggle"
+              type="button"
+              class="lg:hidden px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold"
+            >
+              عرض الفهرس الموضوعي
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: Sticky Hierarchical Thematic Index + Articles Feed -->
+      <div class="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-5 items-start">
+        <!-- Sticky Scrollable Thematic Index Sidebar (RTL Right Column) -->
+        <aside id="nizamTocPanel" class="hidden lg:block bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 lg:sticky lg:top-32 max-h-[78vh] overflow-y-auto">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">الفهرس الموضوعي</span>
+              <span id="nizamTocCountBadge" class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[11px] font-bold"></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="nizamTocExpandAllBtn" type="button" class="text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition" title="فتح جميع الفصول">فتح</button>
+              <span class="text-[var(--border)]">|</span>
+              <button id="nizamTocCollapseAllBtn" type="button" class="text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition" title="طي الفصول الفرعية">طي</button>
+              <button id="nizamCloseMobileToc" type="button" class="lg:hidden mr-1 text-xs font-bold text-[var(--link)]">إغلاق</button>
+            </div>
+          </div>
+
+          <!-- Quick TOC Filter -->
+          <div>
+            <input
+              id="nizamTocSearch"
+              type="search"
+              placeholder="تصفية عناوين الفهرس الموضوعي..."
+              class="w-full text-xs rounded-lg px-2.5 py-1.5 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            />
+          </div>
+
+          <!-- Top Button: All 784 Articles -->
+          <button
+            id="nizamTocAllBtn"
+            type="button"
+            onclick="selectNizamSection('all')"
+            class="w-full text-right px-3 py-2 rounded-lg border text-xs font-bold flex items-center justify-between gap-2 transition nizam-toc-active"
+          >
+            <span>جميع المواد</span>
+            <span id="nizamTocAllCount" class="nizam-toc-meta text-[11px] font-semibold">784 مادة</span>
+          </button>
+
+          <!-- Hierarchical TOC Tree -->
+          <nav id="nizamTocTree" class="space-y-1.5" aria-label="الفهرس الموضوعي لنظام أصول فقه الحنابلة"></nav>
+        </aside>
+
+        <!-- Main Articles Column -->
+        <div id="nizamArticlesWrap" class="min-w-0 space-y-4">
+          <!-- Fallback Notice (shown only if data file is unavailable) -->
+          <div id="nizamEmptyNotice" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-2">
+            <div class="text-base font-bold text-[var(--warning)]">جارٍ تجهيز بيانات «نظام أصول فقه الحنابلة» (784 مادة)</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
+              لم يُحمَّل ملف البيانات <code class="px-1.5 py-0.5 rounded bg-[var(--content)]">data/nizam-usul-data.js</code> بعد. يمكنك تحميل الكتاب بصيغة PDF من الزر أعلاه، أو إعادة تحديث الصفحة بعد توفر ملف البيانات.
+            </p>
+          </div>
+
+          <!-- Active Section Banner & Status Bar -->
+          <div id="nizamStatusBar" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="space-y-1 min-w-0">
+              <div id="nizamActiveSectionTitle" class="text-sm sm:text-base font-bold text-[var(--foreground)]">
+                جميع مواد نظام أصول فقه الحنابلة
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>يعرض الآن <strong id="nizamShowingCount" class="text-[var(--foreground)]">0</strong> من أصل <strong id="nizamFilteredTotal" class="text-[var(--primary)]">784</strong> مادة مطابقة (إجمالي النظام: <span id="nizamTotalArticlesCount">784</span> مادة)</span>
+                <button id="nizamExpandSearchAllBtn" type="button" class="hidden text-[var(--link)] font-bold hover:underline">
+                  توسيع البحث لكل المواد (784) ←
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] shrink-0 flex-wrap">
+              <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)]">
+                <strong style="color: var(--nizam-article-color);">المادة بلون سميك</strong> • <span class="text-[var(--muted-foreground)]">الشرح عادي</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Articles List -->
+          <div id="nizamArticlesList" class="space-y-4"></div>
+
+          <!-- Pagination Bar -->
+          <div id="nizamPager" class="hidden flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button id="nizamLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition">
+              عرض المزيد من المواد
+            </button>
+            <button id="nizamShowAllBtn" type="button" class="px-4 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm font-semibold hover:border-[var(--primary)] transition">
+              عرض الكل دفعةً واحدة
+            </button>
+          </div>
+
+          <!-- Section Prev/Next Navigation -->
+          <div id="nizamSectionNav" class="hidden flex items-center justify-between gap-3 pt-2 border-t border-[var(--card-border)]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: VISITOR SUGGESTIONS & NOTES ==================== -->
     <section id="tab-suggestions" class="hidden space-y-5">
       <!-- Overview Banner -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
           <div class="space-y-1">
-            <h2 class="text-base sm:text-lg font-bold">سادساً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
+            <h2 class="text-base sm:text-lg font-bold">سابعاً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
               نرحّب بملاحظات الباحثين وطلبة العلم والزوار الكرام: سواء كانت تصحيحاً علمياً، أو تنبيهاً على خطأ مطبعي أو تشكيل، أو إضافة فائدة أو عزوٍ من كتب الأصول، أو مقترحاً لتطوير واجهة الموسوعة. تُجمع جميع المشاركات تلقائياً في سجل Excel منظم، وتُعرض للمراجعة والتحقيق <strong class="text-[var(--foreground)]">مساء كل يوم سبت</strong> لاعتماد المناسب منها وتحديث الموسوعة به.
             </p>
@@ -653,6 +916,7 @@
                   <option value="الموسوعة عموماً">الموسوعة عموماً</option>
                   <option value="الشرح الموحّد (مسألة محددة)">الشرح الموحّد (مسألة محددة من 150 مسألة)</option>
                   <option value="معجم المصطلحات الأصولية">معجم المصطلحات الأصولية (مصطلح من 415 مصطلحاً)</option>
+                  <option value="نظام أصول فقه الحنابلة (784 مادة)">نظام أصول فقه الحنابلة (784 مادة)</option>
                   <option value="التحليل المقارن ومقارنة الشروح">التحليل المقارن ومقارنة الشروح</option>
                   <option value="خريطة الأبواب">خريطة أبواب مختصر التحرير</option>
                   <option value="نسخة PDF أو Word">نسخة PDF أو Word المحمّلة</option>
@@ -661,7 +925,7 @@
 
               <div id="sugTargetPickerWrap" class="hidden space-y-1.5">
                 <label for="sugTargetSelect" id="sugTargetPickerLabel" class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
-                  تحديد المسألة أو المصطلح
+                  تحديد المسألة أو المصطلح أو المادة
                 </label>
                 <div class="space-y-1.5">
                   <input
@@ -830,7 +1094,7 @@
 
   <footer class="max-w-7xl mx-auto px-3 sm:px-6 py-5 mt-4 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
     <div class="font-bold text-[var(--foreground)]">موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»</div>
-    <div class="mt-1">إعداد: <strong class="text-[var(--primary)]">عبدالله أحمد الحريتي</strong> • جميع الأبواب الثمانية عشر وجزئياتها (150 مسألة أصولية • 415 مصطلحاً أصولياً معزواً للكتب الثلاثة)</div>
+    <div class="mt-1">إعداد: <strong class="text-[var(--primary)]">عبدالله أحمد الحريتي</strong> • جميع الأبواب الثمانية عشر وجزئياتها (150 مسألة أصولية • 415 مصطلحاً أصولياً • 784 مادة في نظام أصول فقه الحنابلة — أ.د. عبدالرحمن بن علي الحطّاب)</div>
     <div class="mt-1.5">
       للاقتراحات والملاحظات:
       <button type="button" onclick="switchTab('suggestions')" class="text-[var(--primary)] font-semibold hover:underline">صندوق الاقتراحات</button>
@@ -845,6 +1109,7 @@
   </div>
 
 <script src="./suggestions-config.js"></script>
+<script src="./data/nizam-usul-data.js"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -13402,7 +13667,14 @@ let state = {
   glossaryLetter: 'all',
   glossaryQuery: '',
   glossarySort: 'book',
-  glossaryLimit: 60
+  glossaryLimit: 60,
+  nizamSection: 'all',
+  nizamQuery: '',
+  nizamTocQuery: '',
+  nizamLimit: 40,
+  nizamShowSharh: true,
+  nizamIntroOpen: false,
+  nizamCollapsedSections: {}
 };
 
 // ==================== HELPERS ====================
@@ -14110,7 +14382,792 @@ function copyFilteredTermsMarkdown() {
   }
 }
 
-// ==================== TAB 6: SUGGESTIONS & NOTES LOGIC ====================
+// ==================== RENDER TAB 6: NIZAM USUL FIQH AL-HANABILAH (784 ARTICLES) ====================
+let __nizamCache = null;
+
+function toAsciiDigits(str) {
+  return String(str || '')
+    .replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, ch => String(ch.charCodeAt(0) - 0x06F0));
+}
+
+function getNizamData() {
+  const raw = window.NIZAM_USUL_DATA;
+  const hasArticles = Boolean(raw && Array.isArray(raw.articles) && raw.articles.length > 0);
+  if (__nizamCache && (__nizamCache.ready || !hasArticles)) {
+    return __nizamCache;
+  }
+
+  const defaultMeta = {
+    title: 'نظام أصول فقه الحنابلة',
+    subtitle: 'قواعد أصول التحرير مع شرح التحبير للمرداوي',
+    authorRole: 'جمع ومراجعة',
+    author: 'أ.د. عبدالرحمن بن علي الحطّاب',
+    authorAffiliation: 'عضو هيئة التدريس بالجامعة الإسلامية',
+    totalArticles: 784,
+    totalPages: 400,
+    pdfFile: './نظام_أصول_فقه_الحنابلة_قواعد_أصول_التحرير_مع_شرح_التحبير_للمرداوي.pdf',
+    introTitle: 'مقدمة المؤلف',
+    intro: ''
+  };
+
+  const meta = Object.assign({}, defaultMeta, (raw && raw.meta) ? raw.meta : {});
+  const toc = (raw && Array.isArray(raw.toc)) ? raw.toc : [];
+  const articles = hasArticles ? raw.articles : [];
+  if (hasArticles && !meta.totalArticles) {
+    meta.totalArticles = articles.length;
+  }
+
+  const tocById = new Map();
+  toc.forEach(node => {
+    if (node && node.id) tocById.set(node.id, node);
+  });
+
+  const childrenByParent = new Map();
+  toc.forEach(node => {
+    if (!node || !node.id) return;
+    const pKey = (node.parentId && tocById.has(node.parentId)) ? node.parentId : '__root__';
+    if (!childrenByParent.has(pKey)) childrenByParent.set(pKey, []);
+    childrenByParent.get(pKey).push(node);
+  });
+
+  const descendantsById = new Map();
+  function collectDescendants(id, visited) {
+    if (descendantsById.has(id)) return descendantsById.get(id);
+    const set = new Set([id]);
+    const guard = visited || new Set();
+    if (guard.has(id)) return set;
+    guard.add(id);
+    const kids = childrenByParent.get(id) || [];
+    kids.forEach(k => {
+      const sub = collectDescendants(k.id, guard);
+      sub.forEach(sid => set.add(sid));
+    });
+    descendantsById.set(id, set);
+    return set;
+  }
+  toc.forEach(node => {
+    if (node && node.id) collectDescendants(node.id);
+  });
+
+  const ancestorsById = new Map();
+  toc.forEach(node => {
+    if (!node || !node.id) return;
+    const chain = [];
+    const seen = new Set([node.id]);
+    let cur = node.parentId;
+    while (cur && tocById.has(cur) && !seen.has(cur)) {
+      chain.push(cur);
+      seen.add(cur);
+      cur = tocById.get(cur).parentId;
+    }
+    ancestorsById.set(node.id, chain);
+  });
+
+  const articleById = new Map();
+  const searchBlobs = new Map();
+  articles.forEach(a => {
+    articleById.set(a.id, a);
+    const blob = normalizeArabicForSearch(toAsciiDigits([
+      a.id,
+      `المادة ${a.id}`,
+      a.label || '',
+      a.text || '',
+      a.sharh || '',
+      Array.isArray(a.breadcrumb) ? a.breadcrumb.join(' ') : ''
+    ].join(' ')));
+    searchBlobs.set(a.id, blob);
+  });
+
+  __nizamCache = {
+    ready: hasArticles,
+    meta,
+    toc,
+    articles,
+    tocById,
+    childrenByParent,
+    descendantsById,
+    ancestorsById,
+    articleById,
+    searchBlobs
+  };
+  return __nizamCache;
+}
+
+function renderNizamHeader() {
+  const data = getNizamData();
+  const m = data.meta;
+  const totalCount = data.ready ? data.articles.length : (m.totalArticles || 784);
+
+  const titleEl = document.getElementById('nizamMainTitle');
+  if (titleEl) {
+    titleEl.textContent = `سادساً: ${m.title}${m.subtitle ? ` (${m.subtitle})` : ''}`;
+  }
+  const roleEl = document.getElementById('nizamAuthorRole');
+  if (roleEl) roleEl.textContent = `${m.authorRole || 'جمع ومراجعة'}:`;
+  const authorEl = document.getElementById('nizamAuthorName');
+  if (authorEl) authorEl.textContent = m.author || 'أ.د. عبدالرحمن بن علي الحطّاب';
+  const affilEl = document.getElementById('nizamAuthorAffil');
+  if (affilEl) affilEl.textContent = m.authorAffiliation || 'عضو هيئة التدريس بالجامعة الإسلامية';
+
+  const statArticlesEl = document.getElementById('nizamStatArticles');
+  if (statArticlesEl) statArticlesEl.textContent = `${totalCount} مادة أصولية`;
+  const statTocEl = document.getElementById('nizamStatToc');
+  if (statTocEl) {
+    statTocEl.textContent = data.toc.length > 0
+      ? `فهرس موضوعي (${data.toc.length} عنواناً)`
+      : 'فهرس موضوعي متسلسل';
+  }
+
+  const pdfEl = document.getElementById('nizamPdfLink');
+  if (pdfEl) {
+    if (m.pdfFile) pdfEl.setAttribute('href', m.pdfFile);
+    pdfEl.textContent = `تحميل الكتاب PDF (${m.totalPages || 400} ص)`;
+  }
+
+  const introBtn = document.getElementById('nizamIntroToggleBtn');
+  const introTitleEl = document.getElementById('nizamIntroTitle');
+  const introBodyEl = document.getElementById('nizamIntroBody');
+  const introText = String(m.intro || '').trim();
+  if (introTitleEl) introTitleEl.textContent = m.introTitle || 'مقدمة المؤلف';
+  if (introText && introBodyEl) {
+    introBodyEl.innerHTML = introText
+      .split(/\n+/)
+      .map(p => p.trim())
+      .filter(Boolean)
+      .map(p => `<p class="m-0">${escapeHtml(p)}</p>`)
+      .join('');
+    if (introBtn) introBtn.classList.remove('hidden');
+  } else if (introBtn) {
+    introBtn.classList.add('hidden');
+  }
+
+  const tocBadge = document.getElementById('nizamTocCountBadge');
+  if (tocBadge) tocBadge.textContent = data.toc.length > 0 ? `${data.toc.length}` : '';
+  const allCountEl = document.getElementById('nizamTocAllCount');
+  if (allCountEl) allCountEl.textContent = `${totalCount} مادة`;
+  const totalCountSpan = document.getElementById('nizamTotalArticlesCount');
+  if (totalCountSpan) totalCountSpan.textContent = `${totalCount}`;
+  const expandBtn = document.getElementById('nizamExpandSearchAllBtn');
+  if (expandBtn) expandBtn.textContent = `توسيع البحث لكل المواد (${totalCount}) ←`;
+}
+
+function toggleNizamIntro(forceOpen) {
+  state.nizamIntroOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.nizamIntroOpen;
+  const panel = document.getElementById('nizamIntroPanel');
+  const btn = document.getElementById('nizamIntroToggleBtn');
+  if (panel) panel.classList.toggle('hidden', !state.nizamIntroOpen);
+  if (btn) {
+    btn.setAttribute('aria-expanded', state.nizamIntroOpen ? 'true' : 'false');
+    btn.textContent = state.nizamIntroOpen ? 'إخفاء مقدمة المؤلف' : 'قراءة مقدمة المؤلف';
+  }
+}
+
+function toggleNizamTocNode(ev, sectionId) {
+  if (ev) ev.stopPropagation();
+  state.nizamCollapsedSections[sectionId] = !state.nizamCollapsedSections[sectionId];
+  renderNizamToc();
+}
+
+function selectNizamSection(sectionId, opts) {
+  const options = opts || {};
+  state.nizamSection = sectionId || 'all';
+  state.nizamLimit = options.keepLimit ? state.nizamLimit : 40;
+
+  if (sectionId && sectionId !== 'all') {
+    const data = getNizamData();
+    const ancestors = data.ancestorsById.get(sectionId) || [];
+    ancestors.forEach(aid => { state.nizamCollapsedSections[aid] = false; });
+  }
+
+  renderNizamToc();
+  renderNizamArticles();
+
+  if (window.innerWidth < 1024 && !options.keepMobileOpen) {
+    const panel = document.getElementById('nizamTocPanel');
+    if (panel) panel.classList.add('hidden');
+  }
+  if (!options.skipScroll) {
+    const wrap = document.getElementById('nizamArticlesWrap');
+    if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function renderNizamToc() {
+  const data = getNizamData();
+  const treeEl = document.getElementById('nizamTocTree');
+  const allBtn = document.getElementById('nizamTocAllBtn');
+  if (!treeEl) return;
+
+  if (allBtn) {
+    const isAll = state.nizamSection === 'all';
+    allBtn.classList.toggle('nizam-toc-active', isAll);
+    allBtn.classList.toggle('inactive-tab', !isAll);
+  }
+
+  if (!data.toc.length) {
+    treeEl.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] px-2 py-3 m-0">الفهرس الموضوعي سيظهر فور تحميل ملف البيانات.</p>';
+    return;
+  }
+
+  const tocQRaw = state.nizamTocQuery.trim();
+  const tocQNorm = normalizeArabicForSearch(toAsciiDigits(tocQRaw));
+
+  let visibleIds = null;
+  if (tocQNorm) {
+    visibleIds = new Set();
+    data.toc.forEach(node => {
+      const matchTitle = normalizeArabicForSearch(toAsciiDigits(node.title || '')).includes(tocQNorm);
+      const matchRange = node.startArticle && (
+        String(node.startArticle).includes(tocQNorm) ||
+        String(node.endArticle || '').includes(tocQNorm)
+      );
+      if (matchTitle || matchRange) {
+        visibleIds.add(node.id);
+        (data.ancestorsById.get(node.id) || []).forEach(aid => visibleIds.add(aid));
+      }
+    });
+  }
+
+  function renderNodes(parentKey) {
+    const list = (data.childrenByParent.get(parentKey) || []).filter(n => !visibleIds || visibleIds.has(n.id));
+    return list.map(node => {
+      const kids = (data.childrenByParent.get(node.id) || []).filter(n => !visibleIds || visibleIds.has(n.id));
+      const hasKids = kids.length > 0;
+      const isCollapsed = !tocQNorm && Boolean(state.nizamCollapsedSections[node.id]);
+      const isActive = state.nizamSection === node.id;
+      const lvl = node.level || 1;
+      const count = node.totalCount || node.directCount || 0;
+      const rangeTxt = (node.startArticle && node.endArticle)
+        ? (node.startArticle === node.endArticle ? `م ${node.startArticle}` : `م ${node.startArticle}–${node.endArticle}`)
+        : '';
+      const safeId = escapeHtml(node.id).replace(/'/g, '&#39;');
+
+      let rowPadding = 'px-2.5 py-2';
+      let titleCls = 'text-xs font-bold';
+      if (lvl === 2) {
+        rowPadding = 'px-2.5 py-1.5';
+        titleCls = 'text-xs font-semibold';
+      } else if (lvl >= 3) {
+        rowPadding = 'px-2 py-1.5';
+        titleCls = 'text-[11px] font-medium';
+      }
+
+      const activeCls = isActive
+        ? 'nizam-toc-active shadow-sm'
+        : (lvl === 1
+          ? 'bg-[var(--content)] text-[var(--foreground)] border-[var(--card-border)] hover:border-[var(--primary)]'
+          : 'bg-transparent text-[var(--foreground)] border-transparent hover:bg-[var(--content)] hover:border-[var(--card-border)]');
+
+      const childrenWrapCls = lvl === 1
+        ? 'pr-2.5 mr-2 mt-1 space-y-1 border-r-2 border-[var(--card-border)]'
+        : 'pr-2.5 mr-2 mt-1 space-y-1 border-r border-dashed border-[var(--border)]';
+
+      return `
+        <div class="nizam-toc-branch">
+          <div class="flex items-stretch gap-1">
+            ${hasKids ? `
+              <button
+                type="button"
+                onclick="toggleNizamTocNode(event, '${safeId}')"
+                class="w-6 shrink-0 inline-flex items-center justify-center rounded-md border border-[var(--card-border)] bg-[var(--content)] text-[11px] text-[var(--muted-foreground)] hover:text-[var(--primary)] hover:border-[var(--primary)] transition"
+                title="${isCollapsed ? 'فتح الفرع' : 'طي الفرع'}"
+                aria-label="${isCollapsed ? 'فتح الفرع' : 'طي الفرع'}"
+              >${isCollapsed ? '◂' : '▾'}</button>
+            ` : ''}
+            <button
+              type="button"
+              data-toc-id="${safeId}"
+              onclick="selectNizamSection('${safeId}')"
+              class="flex-1 min-w-0 text-right rounded-lg border transition ${rowPadding} ${activeCls}"
+            >
+              <div class="flex items-start justify-between gap-1.5">
+                <span class="${titleCls} leading-snug break-words">${highlight(node.title || '', tocQRaw)}</span>
+                ${count ? `<span class="nizam-toc-meta shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--card)]/20 text-[var(--primary)]">${count}</span>` : ''}
+              </div>
+              ${rangeTxt ? `
+                <div class="nizam-toc-meta text-[10px] text-[var(--muted-foreground)] mt-0.5 flex items-center justify-between gap-2">
+                  <span>${rangeTxt}</span>
+                  ${node.page ? `<span>ص ${node.page}</span>` : ''}
+                </div>
+              ` : ''}
+            </button>
+          </div>
+          ${hasKids && !isCollapsed ? `<div class="${childrenWrapCls}">${renderNodes(node.id)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  const html = renderNodes('__root__');
+  treeEl.innerHTML = html || '<p class="text-xs text-[var(--muted-foreground)] px-2 py-3 m-0 text-center">لا توجد عناوين مطابقة في الفهرس.</p>';
+}
+
+function getFilteredNizamArticles() {
+  const data = getNizamData();
+  if (!data.ready) return [];
+
+  let list = data.articles;
+  if (state.nizamSection !== 'all') {
+    const desc = data.descendantsById.get(state.nizamSection);
+    const node = data.tocById.get(state.nizamSection);
+    let scoped = list.filter(a => {
+      if (desc && a.sectionId && desc.has(a.sectionId)) return true;
+      if (a.chapterId && a.chapterId === state.nizamSection) return true;
+      return false;
+    });
+    if (scoped.length === 0 && node && node.startArticle && node.endArticle) {
+      scoped = list.filter(a => a.id >= node.startArticle && a.id <= node.endArticle);
+    }
+    list = scoped;
+  }
+
+  const qRaw = state.nizamQuery.trim();
+  if (qRaw) {
+    const qAscii = toAsciiDigits(qRaw);
+    const qNorm = normalizeArabicForSearch(qAscii);
+    const exactNum = /^\d+$/.test(qAscii) ? parseInt(qAscii, 10) : null;
+    list = list.filter(a => {
+      if (exactNum !== null && a.id === exactNum) return true;
+      const blob = data.searchBlobs.get(a.id) || '';
+      return blob.includes(qNorm);
+    });
+    if (exactNum !== null) {
+      list = [...list].sort((a, b) => (a.id === exactNum ? -1 : b.id === exactNum ? 1 : a.id - b.id));
+    }
+  }
+  return list;
+}
+
+function renderNizamArticles() {
+  const data = getNizamData();
+  const emptyNotice = document.getElementById('nizamEmptyNotice');
+  const statusBar = document.getElementById('nizamStatusBar');
+  const listEl = document.getElementById('nizamArticlesList');
+  const pagerEl = document.getElementById('nizamPager');
+  const secNavEl = document.getElementById('nizamSectionNav');
+  if (!listEl) return;
+
+  if (!data.ready) {
+    if (emptyNotice) emptyNotice.classList.remove('hidden');
+    if (statusBar) statusBar.classList.add('hidden');
+    if (pagerEl) pagerEl.classList.add('hidden');
+    if (secNavEl) secNavEl.classList.add('hidden');
+    listEl.innerHTML = '';
+    return;
+  }
+
+  if (emptyNotice) emptyNotice.classList.add('hidden');
+  if (statusBar) statusBar.classList.remove('hidden');
+
+  const q = state.nizamQuery.trim();
+  const filtered = getFilteredNizamArticles();
+  const visible = filtered.slice(0, state.nizamLimit);
+
+  const showingEl = document.getElementById('nizamShowingCount');
+  const totalMatchEl = document.getElementById('nizamFilteredTotal');
+  if (showingEl) showingEl.textContent = visible.length;
+  if (totalMatchEl) totalMatchEl.textContent = filtered.length;
+
+  const hasFilters = state.nizamSection !== 'all' || q.length > 0;
+  const resetBtn = document.getElementById('nizamResetBtn');
+  if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
+
+  const activeSectionTitleEl = document.getElementById('nizamActiveSectionTitle');
+  const activeNode = state.nizamSection !== 'all' ? data.tocById.get(state.nizamSection) : null;
+  if (activeSectionTitleEl) {
+    if (activeNode) {
+      const rangePart = (activeNode.startArticle && activeNode.endArticle)
+        ? ` (المواد ${activeNode.startArticle}–${activeNode.endArticle})`
+        : '';
+      activeSectionTitleEl.textContent = `${activeNode.title}${rangePart}`;
+    } else {
+      activeSectionTitleEl.textContent = q ? `نتائج البحث في جميع المواد: «${q}»` : 'جميع مواد نظام أصول فقه الحنابلة';
+    }
+  }
+
+  const expandAllSearchBtn = document.getElementById('nizamExpandSearchAllBtn');
+  if (expandAllSearchBtn) {
+    expandAllSearchBtn.classList.toggle('hidden', !(q.length > 0 && state.nizamSection !== 'all'));
+  }
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-3">
+        <div class="text-base font-bold">لا توجد مواد مطابقة للتصفية الحالية</div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] m-0">
+          ${state.nizamSection !== 'all' && q
+            ? 'لم يُعثر على نتائج داخل هذا القسم؛ يمكنك توسيع البحث ليشمل جميع مواد النظام (784 مادة).'
+            : 'جرّب تعديل كلمة البحث أو اختيار قسم آخر من الفهرس الموضوعي.'}
+        </p>
+        <div class="flex items-center justify-center gap-2 pt-1 flex-wrap">
+          ${state.nizamSection !== 'all' && q ? `
+            <button type="button" onclick="selectNizamSection('all', { skipScroll: true })" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
+              البحث في جميع المواد (${data.articles.length} مادة)
+            </button>
+          ` : ''}
+          <button type="button" onclick="resetNizamFilters()" class="px-4 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+            إعادة ضبط الفلاتر
+          </button>
+        </div>
+      </div>`;
+    if (pagerEl) pagerEl.classList.add('hidden');
+    if (secNavEl) secNavEl.classList.add('hidden');
+    return;
+  }
+
+  listEl.innerHTML = visible.map(a => {
+    const breadcrumbTxt = Array.isArray(a.breadcrumb) && a.breadcrumb.length
+      ? a.breadcrumb.join(' › ')
+      : '';
+    const sharhRaw = String(a.sharh || '').trim();
+    const sharhParas = sharhRaw
+      ? sharhRaw.split(/\n+/).map(p => p.trim()).filter(Boolean)
+      : [];
+
+    return `
+      <article id="nizam-article-${a.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5 hover:border-[var(--primary)] transition">
+        <!-- Article Card Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+            <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">#${a.id}</span>
+            <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-xs font-bold">${highlight(a.label || `المادة ${a.id}`, q)}</span>
+            ${breadcrumbTxt ? `<span class="text-[11px] sm:text-xs text-[var(--muted-foreground)] font-medium">${escapeHtml(breadcrumbTxt)}</span>` : ''}
+            ${a.page ? `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)] font-semibold">ص ${a.page}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="openSuggestionForNizamArticle(${a.id})"
+              class="px-2.5 py-1 rounded-md tint-warning border text-xs text-[var(--warning)] font-semibold hover:opacity-90 transition"
+              title="إرسال ملاحظة أو تصحيح على هذه المادة"
+            >ملاحظة</button>
+            <button
+              type="button"
+              onclick="copyNizamArticle(${a.id})"
+              class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition"
+              title="نسخ المادة وشرحها"
+            >نسخ المادة وشرحها</button>
+          </div>
+        </div>
+
+        <!-- Bold Colored Article Rule Box (المادة بلون سميك) -->
+        <div class="nizam-article-box rounded-xl p-3.5 sm:p-4">
+          <div class="text-[11px] font-bold text-[var(--primary)] mb-1">نص المادة:</div>
+          <div class="nizam-article-text text-base sm:text-lg">${highlight(a.text || '', q)}</div>
+        </div>
+
+        <!-- Normal Weight Explanation (الشرح عادي) -->
+        ${state.nizamShowSharh && sharhParas.length > 0 ? `
+          <div class="pt-0.5 space-y-2">
+            <div class="text-xs font-bold text-[var(--warning)]">الشرح:</div>
+            <div class="space-y-2.5">
+              ${sharhParas.map(p => `<p class="nizam-sharh-text text-sm sm:text-[0.97rem] m-0">${highlight(p, q)}</p>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }).join('');
+
+  // Pagination Bar
+  const remaining = filtered.length - visible.length;
+  if (pagerEl) {
+    if (remaining > 0) {
+      pagerEl.classList.remove('hidden');
+      const moreBtn = document.getElementById('nizamLoadMoreBtn');
+      if (moreBtn) moreBtn.textContent = `عرض المزيد (متبقي ${remaining} مادة)`;
+    } else {
+      pagerEl.classList.add('hidden');
+    }
+  }
+
+  // Prev / Next Section Navigation when browsing a specific TOC section
+  if (secNavEl) {
+    if (activeNode && data.toc.length > 1) {
+      const idx = data.toc.findIndex(n => n.id === activeNode.id);
+      const prevNode = idx > 0 ? data.toc[idx - 1] : null;
+      const nextNode = idx >= 0 && idx < data.toc.length - 1 ? data.toc[idx + 1] : null;
+      const prevSafe = prevNode ? escapeHtml(prevNode.id).replace(/'/g, '&#39;') : '';
+      const nextSafe = nextNode ? escapeHtml(nextNode.id).replace(/'/g, '&#39;') : '';
+      secNavEl.classList.remove('hidden');
+      secNavEl.innerHTML = `
+        <div>
+          ${prevNode ? `
+            <button type="button" onclick="selectNizamSection('${prevSafe}')" class="px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+              → القسم السابق: ${escapeHtml(prevNode.title)}
+            </button>
+          ` : ''}
+        </div>
+        <div>
+          ${nextNode ? `
+            <button type="button" onclick="selectNizamSection('${nextSafe}')" class="px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+              القسم التالي: ${escapeHtml(nextNode.title)} ←
+            </button>
+          ` : ''}
+        </div>
+      `;
+    } else {
+      secNavEl.classList.add('hidden');
+      secNavEl.innerHTML = '';
+    }
+  }
+}
+
+function jumpToNizamArticle() {
+  const data = getNizamData();
+  if (!data.ready) {
+    showToast('بيانات المواد غير محمّلة بعد');
+    return;
+  }
+  const inputEl = document.getElementById('nizamJumpInput');
+  const rawVal = toAsciiDigits(inputEl ? inputEl.value.trim() : '');
+  const num = parseInt(rawVal, 10);
+  const maxArt = data.articles.length;
+
+  if (!rawVal || isNaN(num) || num < 1 || num > maxArt || !data.articleById.has(num)) {
+    showToast(`يرجى إدخال رقم مادة صحيح بين 1 و ${maxArt}`);
+    if (inputEl) inputEl.focus();
+    return;
+  }
+
+  const art = data.articleById.get(num);
+  state.nizamQuery = '';
+  const searchEl = document.getElementById('nizamSearch');
+  if (searchEl) searchEl.value = '';
+  if (state.activeTab === 'nizam') {
+    const gSearch = document.getElementById('globalSearch');
+    const cBtn = document.getElementById('clearSearchBtn');
+    if (gSearch) gSearch.value = '';
+    if (cBtn) cBtn.classList.add('hidden');
+  }
+
+  // Switch to the article's thematic section so DOM stays fast and TOC reflects exact context
+  const targetSection = (art.sectionId && data.tocById.has(art.sectionId)) ? art.sectionId : 'all';
+  state.nizamSection = targetSection;
+  if (targetSection !== 'all') {
+    (data.ancestorsById.get(targetSection) || []).forEach(aid => {
+      state.nizamCollapsedSections[aid] = false;
+    });
+  }
+
+  // Ensure the article is within the rendered limit
+  const filtered = getFilteredNizamArticles();
+  const pos = filtered.findIndex(x => x.id === num);
+  if (pos === -1) {
+    state.nizamSection = 'all';
+    const allPos = data.articles.findIndex(x => x.id === num);
+    state.nizamLimit = Math.max(40, allPos + 10);
+  } else {
+    state.nizamLimit = Math.max(40, pos + 15);
+  }
+
+  renderNizamToc();
+  renderNizamArticles();
+
+  requestAnimationFrame(() => {
+    const tocPanel = document.getElementById('nizamTocPanel');
+    const activeTocBtn = tocPanel ? tocPanel.querySelector('.nizam-toc-active') : null;
+    if (tocPanel && activeTocBtn) {
+      const targetTop = activeTocBtn.offsetTop - Math.max(0, (tocPanel.clientHeight - activeTocBtn.offsetHeight) / 2);
+      tocPanel.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    }
+    const card = document.getElementById(`nizam-article-${num}`);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('nizam-jump-highlight');
+      setTimeout(() => card.classList.remove('nizam-jump-highlight'), 2600);
+    }
+  });
+  showToast(`تم الانتقال إلى ${art.label || `المادة ${art.id}`} (#${art.id})`);
+}
+
+function toggleNizamSharh() {
+  state.nizamShowSharh = !state.nizamShowSharh;
+  const btn = document.getElementById('nizamToggleSharhBtn');
+  if (btn) {
+    btn.textContent = state.nizamShowSharh ? 'إخفاء الشرح (المواد فقط)' : 'إظهار الشرح الكامل';
+    btn.classList.toggle('active-tab', !state.nizamShowSharh);
+  }
+  renderNizamArticles();
+}
+
+function resetNizamFilters() {
+  state.nizamSection = 'all';
+  state.nizamQuery = '';
+  state.nizamTocQuery = '';
+  state.nizamLimit = 40;
+  const searchEl = document.getElementById('nizamSearch');
+  const tocSearchEl = document.getElementById('nizamTocSearch');
+  const jumpEl = document.getElementById('nizamJumpInput');
+  if (searchEl) searchEl.value = '';
+  if (tocSearchEl) tocSearchEl.value = '';
+  if (jumpEl) jumpEl.value = '';
+  if (state.activeTab === 'nizam') {
+    const gSearch = document.getElementById('globalSearch');
+    const cBtn = document.getElementById('clearSearchBtn');
+    if (gSearch) gSearch.value = '';
+    if (cBtn) cBtn.classList.add('hidden');
+  }
+  renderNizamToc();
+  renderNizamArticles();
+}
+
+function copyNizamArticle(id) {
+  const data = getNizamData();
+  const a = data.articleById.get(id);
+  if (!a) return;
+  const m = data.meta;
+  const lines = [
+    `### ${a.label || `المادة ${a.id}`} (#${a.id})`,
+    `- **الكتاب:** ${m.title} — ${m.authorRole}: ${m.author}`,
+    Array.isArray(a.breadcrumb) && a.breadcrumb.length ? `- **الموضوع:** ${a.breadcrumb.join(' › ')}` : '',
+    a.page ? `- **الصفحة:** ص ${a.page}` : '',
+    '',
+    `**نص المادة:** ${a.text || ''}`,
+    a.sharh ? `\n**الشرح:**\n${a.sharh}` : ''
+  ].filter(v => v !== '');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lines.join('\n')).then(() => showToast(`تم نسخ ${a.label || `المادة ${a.id}`} وشرحها`));
+  } else {
+    showToast('تعذّر النسخ التلقائي في هذا المتصفح');
+  }
+}
+
+function copyVisibleNizamArticles() {
+  const data = getNizamData();
+  const filtered = getFilteredNizamArticles();
+  if (!filtered.length) return;
+  const toCopy = filtered.slice(0, state.nizamLimit);
+  const m = data.meta;
+  const header = `# ${m.title} (${m.authorRole}: ${m.author}) — ${toCopy.length} مادة\n`;
+  const body = toCopy.map(a => [
+    `## ${a.label || `المادة ${a.id}`} (#${a.id})`,
+    Array.isArray(a.breadcrumb) && a.breadcrumb.length ? `- **الموضوع:** ${a.breadcrumb.join(' › ')}` : '',
+    `**نص المادة:** ${a.text || ''}`,
+    state.nizamShowSharh && a.sharh ? `\n**الشرح:**\n${a.sharh}` : ''
+  ].filter(Boolean).join('\n')).join('\n\n---\n\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(header + '\n' + body).then(() => showToast(`تم نسخ ${toCopy.length} مادة بصيغة Markdown`));
+  } else {
+    showToast('تعذّر النسخ التلقائي في هذا المتصفح');
+  }
+}
+
+function renderNizamTab() {
+  renderNizamHeader();
+  renderNizamToc();
+  renderNizamArticles();
+}
+
+function initNizamTab() {
+  const introToggleBtn = document.getElementById('nizamIntroToggleBtn');
+  if (introToggleBtn) introToggleBtn.addEventListener('click', () => toggleNizamIntro());
+
+  const introCloseBtn = document.getElementById('nizamIntroCloseBtn');
+  if (introCloseBtn) introCloseBtn.addEventListener('click', () => toggleNizamIntro(false));
+
+  const nizamSearchEl = document.getElementById('nizamSearch');
+  if (nizamSearchEl) {
+    nizamSearchEl.addEventListener('input', e => {
+      state.nizamQuery = e.target.value;
+      state.nizamLimit = 40;
+      renderNizamArticles();
+    });
+  }
+
+  const jumpBtn = document.getElementById('nizamJumpBtn');
+  if (jumpBtn) jumpBtn.addEventListener('click', jumpToNizamArticle);
+
+  const jumpInput = document.getElementById('nizamJumpInput');
+  if (jumpInput) {
+    jumpInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        jumpToNizamArticle();
+      }
+    });
+  }
+
+  const toggleSharhBtn = document.getElementById('nizamToggleSharhBtn');
+  if (toggleSharhBtn) toggleSharhBtn.addEventListener('click', toggleNizamSharh);
+
+  const copyVisBtn = document.getElementById('nizamCopyVisibleBtn');
+  if (copyVisBtn) copyVisBtn.addEventListener('click', copyVisibleNizamArticles);
+
+  const resetBtn = document.getElementById('nizamResetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', resetNizamFilters);
+
+  const expandSearchAllBtn = document.getElementById('nizamExpandSearchAllBtn');
+  if (expandSearchAllBtn) {
+    expandSearchAllBtn.addEventListener('click', () => selectNizamSection('all', { skipScroll: true }));
+  }
+
+  const tocSearchEl = document.getElementById('nizamTocSearch');
+  if (tocSearchEl) {
+    tocSearchEl.addEventListener('input', e => {
+      state.nizamTocQuery = e.target.value;
+      renderNizamToc();
+    });
+  }
+
+  const tocExpandAllBtn = document.getElementById('nizamTocExpandAllBtn');
+  if (tocExpandAllBtn) {
+    tocExpandAllBtn.addEventListener('click', () => {
+      state.nizamCollapsedSections = {};
+      renderNizamToc();
+    });
+  }
+
+  const tocCollapseAllBtn = document.getElementById('nizamTocCollapseAllBtn');
+  if (tocCollapseAllBtn) {
+    tocCollapseAllBtn.addEventListener('click', () => {
+      const data = getNizamData();
+      data.toc.forEach(n => {
+        if ((data.childrenByParent.get(n.id) || []).length > 0) {
+          state.nizamCollapsedSections[n.id] = true;
+        }
+      });
+      renderNizamToc();
+    });
+  }
+
+  const mobileTocToggle = document.getElementById('nizamMobileTocToggle');
+  if (mobileTocToggle) {
+    mobileTocToggle.addEventListener('click', () => {
+      const panel = document.getElementById('nizamTocPanel');
+      if (panel) panel.classList.toggle('hidden');
+    });
+  }
+
+  const closeMobileToc = document.getElementById('nizamCloseMobileToc');
+  if (closeMobileToc) {
+    closeMobileToc.addEventListener('click', () => {
+      const panel = document.getElementById('nizamTocPanel');
+      if (panel) panel.classList.add('hidden');
+    });
+  }
+
+  const loadMoreBtn = document.getElementById('nizamLoadMoreBtn');
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      state.nizamLimit += 40;
+      renderNizamArticles();
+    });
+  }
+
+  const showAllBtn = document.getElementById('nizamShowAllBtn');
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', () => {
+      state.nizamLimit = getFilteredNizamArticles().length || 800;
+      renderNizamArticles();
+    });
+  }
+
+  renderNizamTab();
+}
+
+// ==================== TAB 7: SUGGESTIONS & NOTES LOGIC ====================
 const SUGGESTIONS_STORAGE_KEY = 'hanbali_usul_suggestions_v1';
 
 function getFeedbackConfig() {
@@ -14252,7 +15309,7 @@ function populateSuggestionTargetPicker(preselectValue) {
   const wrap = document.getElementById('sugTargetPickerWrap');
   const label = document.getElementById('sugTargetPickerLabel');
   const selectEl = document.getElementById('sugTargetSelect');
-  const searchVal = normalizeArabicForSearch(document.getElementById('sugTargetSearch').value.trim());
+  const searchVal = normalizeArabicForSearch(toAsciiDigits(document.getElementById('sugTargetSearch').value.trim()));
 
   let items = [];
   if (sectionVal === 'الشرح الموحّد (مسألة محددة)') {
@@ -14269,6 +15326,17 @@ function populateSuggestionTargetPicker(preselectValue) {
       value: `مصطلح #${t.id}: ${t.term}`,
       label: `#${t.id} — ${t.term} (${t.categoryLabel})`
     }));
+  } else if (sectionVal === 'نظام أصول فقه الحنابلة (784 مادة)') {
+    const nizamArticles = getNizamData().articles;
+    wrap.classList.remove('hidden');
+    label.textContent = 'اختر المادة من نظام أصول فقه الحنابلة';
+    items = nizamArticles.map(a => {
+      const snippet = (a.text || '').slice(0, 65) + ((a.text || '').length > 65 ? '...' : '');
+      return {
+        value: `المادة ${a.id} (${a.label || `المادة ${a.id}`}): ${snippet}`,
+        label: `#${a.id} — ${a.label || `المادة ${a.id}`}: ${snippet}`
+      };
+    });
   } else {
     wrap.classList.add('hidden');
     selectEl.innerHTML = '';
@@ -14335,6 +15403,24 @@ function openSuggestionForTerm(termId) {
     'معجم المصطلحات الأصولية',
     targetVal,
     `مصطلح #${t.id}: ${t.term} (${t.categoryLabel})`
+  );
+  setTimeout(() => {
+    const msgEl = document.getElementById('sugMessage');
+    if (msgEl) msgEl.focus();
+  }, 120);
+}
+
+function openSuggestionForNizamArticle(articleId) {
+  const a = getNizamData().articleById.get(articleId);
+  if (!a) return;
+  const snippet = (a.text || '').slice(0, 65) + ((a.text || '').length > 65 ? '...' : '');
+  const targetVal = `المادة ${a.id} (${a.label || `المادة ${a.id}`}): ${snippet}`;
+  const crumb = Array.isArray(a.breadcrumb) && a.breadcrumb.length ? ` — ${a.breadcrumb.join(' › ')}` : '';
+  switchTab('suggestions');
+  setSuggestionContext(
+    'نظام أصول فقه الحنابلة (784 مادة)',
+    targetVal,
+    `نظام أصول فقه الحنابلة — ${a.label || `المادة ${a.id}`} (#${a.id})${crumb}`
   );
   setTimeout(() => {
     const msgEl = document.getElementById('sugMessage');
@@ -14690,12 +15776,13 @@ function switchTab(tabName) {
     btn.classList.toggle('active-tab', active);
     btn.classList.toggle('inactive-tab', !active);
   });
-  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'suggestions'].forEach(t => {
+  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'suggestions'].forEach(t => {
     document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
   });
   if (tabName === 'sharh') renderIssueList();
   if (tabName === 'comparator') renderComparatorTab();
   if (tabName === 'glossary') renderGlossary();
+  if (tabName === 'nizam') renderNizamTab();
   if (tabName === 'suggestions') renderLocalSuggestionsList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -14770,6 +15857,7 @@ document.getElementById('compareSelect').addEventListener('change', updateCompar
 const searchInput = document.getElementById('globalSearch');
 const clearBtn = document.getElementById('clearSearchBtn');
 const glossarySearchInput = document.getElementById('glossarySearch');
+const nizamSearchInput = document.getElementById('nizamSearch');
 
 searchInput.addEventListener('input', e => {
   const val = e.target.value;
@@ -14779,6 +15867,11 @@ searchInput.addEventListener('input', e => {
     glossarySearchInput.value = val;
     state.glossaryLimit = 60;
     renderGlossary();
+  } else if (state.activeTab === 'nizam') {
+    state.nizamQuery = val;
+    if (nizamSearchInput) nizamSearchInput.value = val;
+    state.nizamLimit = 40;
+    renderNizamArticles();
   } else {
     state.searchQuery = val;
     if (state.searchQuery.trim().length >= 2 && state.activeTab !== 'sharh') {
@@ -14798,6 +15891,11 @@ clearBtn.addEventListener('click', () => {
     glossarySearchInput.value = '';
     state.glossaryLimit = 60;
     renderGlossary();
+  } else if (state.activeTab === 'nizam') {
+    state.nizamQuery = '';
+    if (nizamSearchInput) nizamSearchInput.value = '';
+    state.nizamLimit = 40;
+    renderNizamArticles();
   } else {
     renderIssueList();
   }
@@ -14851,6 +15949,7 @@ renderIssueList();
 renderComparatorTab();
 renderRoadmap();
 renderGlossary();
+initNizamTab();
 initSuggestionsTab();
 </script>
 </body>
