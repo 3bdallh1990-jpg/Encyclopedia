@@ -1,7 +1,7 @@
 window.SUB_ISSUES_MANIFEST = {
-  "completedParentIssues": 77,
+  "completedParentIssues": 139,
   "totalParentIssues": 150,
-  "totalSubIssues": 306,
+  "totalSubIssues": 535,
   "waves": [
     {
       "id": "wave1_muqaddimat_lugha",
@@ -35,36 +35,36 @@ window.SUB_ISSUES_MANIFEST = {
       "label": "الأمر والنهي والعام والخاص والتخصيص",
       "startIssue": 55,
       "endIssue": 85,
-      "completedIssues": 23,
+      "completedIssues": 31,
       "totalIssues": 31,
-      "subIssuesCount": 79
+      "subIssuesCount": 109
     },
     {
       "id": "wave5_dalalat_naskh",
       "label": "المطلق والمجمل والظاهر والمفهوم والنسخ",
       "startIssue": 86,
       "endIssue": 107,
-      "completedIssues": 0,
+      "completedIssues": 22,
       "totalIssues": 22,
-      "subIssuesCount": 0
+      "subIssuesCount": 82
     },
     {
       "id": "wave6_qiyas",
       "label": "القياس وقوادح العلة والجدل",
       "startIssue": 108,
       "endIssue": 128,
-      "completedIssues": 0,
+      "completedIssues": 21,
       "totalIssues": 21,
-      "subIssuesCount": 0
+      "subIssuesCount": 78
     },
     {
       "id": "wave7_istidlal_ijtihad",
       "label": "الاستدلال والاجتهاد والتقليد والتعارض والترجيح",
       "startIssue": 129,
       "endIssue": 150,
-      "completedIssues": 0,
+      "completedIssues": 11,
       "totalIssues": 22,
-      "subIssuesCount": 0
+      "subIssuesCount": 39
     }
   ]
 };
