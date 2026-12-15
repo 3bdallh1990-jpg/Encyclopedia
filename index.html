@@ -201,6 +201,9 @@
         <button data-tab="glossary" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
           5. المصطلحات الأصولية (415 مصطلحاً)
         </button>
+        <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          6. الاقتراحات والملاحظات
+        </button>
       </nav>
 
       <!-- Utility Row: Global Search + Downloads -->
@@ -554,6 +557,247 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 6: VISITOR SUGGESTIONS & NOTES ==================== -->
+    <section id="tab-suggestions" class="hidden space-y-5">
+      <!-- Overview Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
+          <div class="space-y-1">
+            <h2 class="text-base sm:text-lg font-bold">سادساً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
+              نرحّب بملاحظات الباحثين وطلبة العلم والزوار الكرام: سواء كانت تصحيحاً علمياً، أو تنبيهاً على خطأ مطبعي أو تشكيل، أو إضافة فائدة أو عزوٍ من كتب الأصول، أو مقترحاً لتطوير واجهة الموسوعة. تُجمع جميع المشاركات تلقائياً في سجل Excel منظم، وتُعرض للمراجعة والتحقيق <strong class="text-[var(--foreground)]">مساء كل يوم سبت</strong> لاعتماد المناسب منها وتحديث الموسوعة به.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs shrink-0">
+            <span class="px-2.5 py-1 rounded-md tint-primary border font-semibold text-[var(--primary)]">لا يتطلب تسجيل دخول</span>
+            <span class="px-2.5 py-1 rounded-md tint-success border font-semibold text-[var(--success)]">مراجعة أسبوعية مساء السبت</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Status Notice (shown only when Google Apps Script URL is not yet configured) -->
+        <div id="suggestionConfigNotice" class="hidden p-3 rounded-lg tint-warning border text-xs prose-ar flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <strong class="text-[var(--warning)]">تنبيه إداري:</strong> لم يُربط رابط <code class="px-1 py-0.5 rounded bg-[var(--content)]">Google Apps Script</code> بعد في ملف <code class="px-1 py-0.5 rounded bg-[var(--content)]">suggestions-config.js</code>؛ ستُحفظ الملاحظة محلياً على جهازك مع إمكانية إرسالها عبر GitHub أو نسخها وتصديرها إلى Excel حتى إتمام الربط.
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-5 items-start">
+        <!-- Suggestion Submission Form Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-5">
+          <!-- Pre-selected Context Banner (shown when clicked from an Issue or Glossary Term) -->
+          <div id="suggestionContextBanner" class="hidden p-3.5 rounded-xl tint-primary border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="space-y-0.5 text-xs sm:text-sm">
+              <div class="font-bold text-[var(--primary)]">الموضع المحدّد للملاحظة:</div>
+              <div id="suggestionContextLabel" class="font-semibold text-[var(--foreground)]"></div>
+            </div>
+            <button type="button" id="clearSuggestionContextBtn" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] self-start sm:self-auto shrink-0 transition">
+              تغيير الموضع
+            </button>
+          </div>
+
+          <form id="suggestionForm" class="space-y-4" novalidate>
+            <!-- Honeypot anti-spam field -->
+            <div class="hidden" aria-hidden="true">
+              <label for="sugWebsite">الموقع الإلكتروني</label>
+              <input id="sugWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- 1. Suggestion Type -->
+            <div class="space-y-2">
+              <label class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                1. نوع الاقتراح أو الملاحظة <span class="text-[var(--error)]">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2" id="sugTypeGroup">
+                <label class="cursor-pointer">
+                  <input type="radio" name="sugType" value="تصحيح علمي أو منهجي" class="peer sr-only" checked />
+                  <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-center transition peer-checked:bg-[var(--primary)] peer-checked:text-[var(--primary-foreground)] peer-checked:border-[var(--primary)] hover:border-[var(--primary)]">
+                    تصحيح علمي أو منهجي
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="sugType" value="تصحيح مطبعي أو تشكيل" class="peer sr-only" />
+                  <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-center transition peer-checked:bg-[var(--primary)] peer-checked:text-[var(--primary-foreground)] peer-checked:border-[var(--primary)] hover:border-[var(--primary)]">
+                    تصحيح مطبعي أو تشكيل
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="sugType" value="إضافة فائدة أو مصدر وعزو" class="peer sr-only" />
+                  <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-center transition peer-checked:bg-[var(--primary)] peer-checked:text-[var(--primary-foreground)] peer-checked:border-[var(--primary)] hover:border-[var(--primary)]">
+                    إضافة فائدة أو مصدر وعزو
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="sugType" value="اقتراح تطويري للموقع" class="peer sr-only" />
+                  <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-center transition peer-checked:bg-[var(--primary)] peer-checked:text-[var(--primary-foreground)] peer-checked:border-[var(--primary)] hover:border-[var(--primary)]">
+                    اقتراح تطويري للموقع
+                  </div>
+                </label>
+                <label class="cursor-pointer sm:col-span-2 lg:col-span-2">
+                  <input type="radio" name="sugType" value="ملاحظة عامة" class="peer sr-only" />
+                  <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-center transition peer-checked:bg-[var(--primary)] peer-checked:text-[var(--primary-foreground)] peer-checked:border-[var(--primary)] hover:border-[var(--primary)]">
+                    ملاحظة عامة أو سؤال
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. Target Section & Specific Item Picker -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label for="sugSection" class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                  2. القسم المتعلق بالملاحظة
+                </label>
+                <select id="sugSection" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                  <option value="الموسوعة عموماً">الموسوعة عموماً</option>
+                  <option value="الشرح الموحّد (مسألة محددة)">الشرح الموحّد (مسألة محددة من 150 مسألة)</option>
+                  <option value="معجم المصطلحات الأصولية">معجم المصطلحات الأصولية (مصطلح من 415 مصطلحاً)</option>
+                  <option value="التحليل المقارن ومقارنة الشروح">التحليل المقارن ومقارنة الشروح</option>
+                  <option value="خريطة الأبواب">خريطة أبواب مختصر التحرير</option>
+                  <option value="نسخة PDF أو Word">نسخة PDF أو Word المحمّلة</option>
+                </select>
+              </div>
+
+              <div id="sugTargetPickerWrap" class="hidden space-y-1.5">
+                <label for="sugTargetSelect" id="sugTargetPickerLabel" class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                  تحديد المسألة أو المصطلح
+                </label>
+                <div class="space-y-1.5">
+                  <input
+                    id="sugTargetSearch"
+                    type="search"
+                    placeholder="تصفية سريعة برقم أو كلمة..."
+                    class="w-full px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                  />
+                  <select id="sugTargetSelect" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Message Textarea -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="sugMessage" class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                  3. نص الاقتراح أو الملاحظة <span class="text-[var(--error)]">*</span>
+                </label>
+                <span id="sugCharCount" class="text-[11px] text-[var(--muted-foreground)]">0 / 3000</span>
+              </div>
+              <textarea
+                id="sugMessage"
+                rows="5"
+                maxlength="3000"
+                required
+                placeholder="اكتب ملاحظتك أو اقتراحك بوضوح: مثل بيان موضع الخطأ والصواب المقترح، أو الفائدة المراد إضافتها، أو الفكرة التطويرية..."
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm prose-ar text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"
+              ></textarea>
+            </div>
+
+            <!-- 4. Supporting Reference (Optional) -->
+            <div class="space-y-1.5">
+              <label for="sugReference" class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                4. المصدر أو العزو المؤيّد <span class="text-xs font-normal text-[var(--muted-foreground)]">(اختياري)</span>
+              </label>
+              <input
+                id="sugReference"
+                type="text"
+                maxlength="400"
+                placeholder="مثال: التحبير شرح التحرير (ج2 ص140)، أو شرح الكوكب المنير (ج1 ص315)..."
+                class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              />
+            </div>
+
+            <!-- 5. Optional Visitor Details -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="space-y-1.5">
+                <label for="sugName" class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                  الاسم أو الكنية <span class="text-xs font-normal text-[var(--muted-foreground)]">(اختياري)</span>
+                </label>
+                <input
+                  id="sugName"
+                  type="text"
+                  maxlength="120"
+                  placeholder="مثال: د. فلان الفلاني أو طالب علم"
+                  class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                />
+              </div>
+              <div class="space-y-1.5">
+                <label for="sugContact" class="block text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                  البريد الإلكتروني أو وسيلة تواصل <span class="text-xs font-normal text-[var(--muted-foreground)]">(اختياري)</span>
+                </label>
+                <input
+                  id="sugContact"
+                  type="text"
+                  maxlength="160"
+                  placeholder="للرد عند الحاجة (لا يُنشر للعامة)"
+                  class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                />
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[var(--card-border)]">
+              <button
+                id="sugSubmitBtn"
+                type="submit"
+                class="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                إرسال الاقتراح / الملاحظة
+              </button>
+              <button
+                id="sugResetBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm font-semibold hover:border-[var(--primary)] transition"
+              >
+                مسح الحقول
+              </button>
+            </div>
+          </form>
+
+          <!-- Submission Feedback Area -->
+          <div id="sugFeedbackBox" class="hidden rounded-xl border p-4 space-y-2 text-xs sm:text-sm"></div>
+        </div>
+
+        <!-- Side Column: Weekly Process + Local Submitted Notes -->
+        <aside class="space-y-4">
+          <!-- Weekly Review Mechanism -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold text-[var(--primary)]">آلية جمع ومراجعة الملاحظات</h3>
+            <ol class="space-y-2.5 m-0 p-0 list-none text-xs prose-ar text-[var(--muted-foreground)]">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold shrink-0 mt-0.5">1</span>
+                <span><strong class="text-[var(--foreground)]">الجمع التلقائي:</strong> تُسجَّل كل ملاحظة فوراً برقم مرجعي وتاريخ وتصنيف دقيق في جدول Google Sheets وملف Excel المنظّم.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--chart-1)] text-[var(--primary-foreground)] text-[11px] font-bold shrink-0 mt-0.5">2</span>
+                <span><strong class="text-[var(--foreground)]">العرض الأسبوعي (مساء السبت):</strong> يُصدَر تقرير أسبوعي شامل مع ملف Excel محدّث لعرض جميع مقترحات الأسبوع على معدّ الموسوعة.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] text-[11px] font-bold shrink-0 mt-0.5">3</span>
+                <span><strong class="text-[var(--foreground)]">التحقيق والتحديث:</strong> ما يثبت صوابه وفائدته يُعتمد ويُعدَّل في الموقع ونسختَي PDF وWord بصفة دورية.</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Visitor's Own Recent Submissions (saved on this device) -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+              <h3 class="text-xs sm:text-sm font-bold">ملاحظاتك المُرسلة من هذا الجهاز (<span id="mySuggestionsCount">0</span>)</h3>
+              <button
+                id="exportLocalCsvBtn"
+                type="button"
+                class="hidden px-2.5 py-1 rounded-md tint-success border text-[var(--success)] text-[11px] font-semibold hover:opacity-90 transition"
+                title="تنزيل ملاحظاتك المحفوظة كملف متوافق مع Excel"
+              >تصدير Excel CSV</button>
+            </div>
+            <div id="mySuggestionsList" class="space-y-2 text-xs text-[var(--muted-foreground)]">
+              <p class="m-0">لم تُرسل أي ملاحظات من هذا المتصفح بعد.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
   </main>
 
   <footer class="max-w-7xl mx-auto px-3 sm:px-6 py-5 mt-4 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
@@ -566,6 +810,7 @@
     تم النسخ بنجاح
   </div>
 
+<script src="./suggestions-config.js"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -13287,7 +13532,10 @@ function renderIssueDetail(item, filteredList) {
         </div>
         <h2 class="text-base sm:text-xl font-bold leading-snug">${highlight(item.title, q)}</h2>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <button type="button" onclick="openSuggestionForIssue(${item.id})" class="px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition">
+          أرسل ملاحظة على المسألة
+        </button>
         <button type="button" onclick="copyIssueMarkdown(${item.id})" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
           نسخ المسألة (نص/Markdown)
         </button>
@@ -13492,9 +13740,14 @@ function updateCompareView() {
       <div class="flex flex-wrap gap-1.5">
         ${item.refs.map(r => `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-xs">${r}</span>`).join('')}
       </div>
-      <button type="button" onclick="openIssueFromCompare(${item.id})" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
-        فتح الشرح المنهجي الكامل للمسألة ←
-      </button>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="openSuggestionForIssue(${item.id})" class="px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition">
+          أرسل ملاحظة
+        </button>
+        <button type="button" onclick="openIssueFromCompare(${item.id})" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+          فتح الشرح المنهجي الكامل للمسألة ←
+        </button>
+      </div>
     </div>
   `;
 }
@@ -13691,12 +13944,20 @@ function renderGlossary() {
             <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">#${t.id}</span>
             <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-xs font-semibold">${escapeHtml(t.categoryLabel)}</span>
           </div>
-          <button
-            type="button"
-            onclick="copySingleTerm(${t.id})"
-            class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] shrink-0 transition"
-            title="نسخ المصطلح مع عزوه"
-          >نسخ</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="openSuggestionForTerm(${t.id})"
+              class="px-2 py-1 rounded-md tint-warning border text-xs text-[var(--warning)] font-semibold hover:opacity-90 shrink-0 transition"
+              title="إرسال ملاحظة أو تصحيح على هذا المصطلح"
+            >ملاحظة</button>
+            <button
+              type="button"
+              onclick="copySingleTerm(${t.id})"
+              class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] shrink-0 transition"
+              title="نسخ المصطلح مع عزوه"
+            >نسخ</button>
+          </div>
         </div>
 
         <h3 class="text-sm sm:text-base font-bold leading-snug text-[var(--foreground)]">
@@ -13815,6 +14076,490 @@ function copyFilteredTermsMarkdown() {
   }
 }
 
+// ==================== TAB 6: SUGGESTIONS & NOTES LOGIC ====================
+const SUGGESTIONS_STORAGE_KEY = 'hanbali_usul_suggestions_v1';
+
+function getFeedbackConfig() {
+  const cfg = window.ENCYCLOPEDIA_FEEDBACK_CONFIG || {};
+  return {
+    scriptUrl: String(cfg.scriptUrl || '').trim(),
+    githubRepo: String(cfg.githubRepo || '3bdallh1990-jpg/Encyclopedia').trim(),
+    weeklyReviewDay: String(cfg.weeklyReviewDay || 'مساء كل يوم سبت').trim()
+  };
+}
+
+function generateLocalRefId() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const rnd = Math.floor(1000 + Math.random() * 9000);
+  return `SUG-${y}${m}${d}-${rnd}`;
+}
+
+function formatArabicDateTime(dateObj) {
+  try {
+    return new Intl.DateTimeFormat('ar-KW', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(dateObj);
+  } catch (e) {
+    return dateObj.toISOString();
+  }
+}
+
+function loadLocalSuggestions() {
+  try {
+    const raw = localStorage.getItem(SUGGESTIONS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalSuggestion(record) {
+  try {
+    const list = loadLocalSuggestions();
+    list.unshift(record);
+    localStorage.setItem(SUGGESTIONS_STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+  } catch (e) {
+    // Ignore storage quota errors
+  }
+}
+
+function renderLocalSuggestionsList() {
+  const list = loadLocalSuggestions();
+  const countEl = document.getElementById('mySuggestionsCount');
+  const listEl = document.getElementById('mySuggestionsList');
+  const exportBtn = document.getElementById('exportLocalCsvBtn');
+
+  countEl.textContent = list.length;
+  exportBtn.classList.toggle('hidden', list.length === 0);
+
+  if (list.length === 0) {
+    listEl.innerHTML = '<p class="m-0">لم تُرسل أي ملاحظات من هذا المتصفح بعد.</p>';
+    return;
+  }
+
+  listEl.innerHTML = list.slice(0, 8).map(item => {
+    const sent = item.deliveryStatus === 'sent';
+    const badgeCls = sent
+      ? 'tint-success text-[var(--success)]'
+      : 'tint-warning text-[var(--warning)]';
+    const badgeTxt = sent ? 'أُرسلت للموسوعة' : 'محفوظة محلياً';
+    return `
+      <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+          <span class="font-bold text-[var(--foreground)]">${escapeHtml(item.type)}</span>
+          <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${badgeCls}">${badgeTxt}</span>
+        </div>
+        ${item.target ? `<div class="text-[11px] text-[var(--primary)] font-semibold">${escapeHtml(item.target)}</div>` : ''}
+        <p class="m-0 text-[11px] prose-ar text-[var(--foreground)] line-clamp-3">${escapeHtml(item.message)}</p>
+        <div class="flex items-center justify-between text-[10px] text-[var(--muted-foreground)] pt-0.5">
+          <span>${escapeHtml(item.refId)}</span>
+          <span>${escapeHtml(item.createdAtDisplay)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function populateSuggestionTargetPicker(preselectValue) {
+  const sectionVal = document.getElementById('sugSection').value;
+  const wrap = document.getElementById('sugTargetPickerWrap');
+  const label = document.getElementById('sugTargetPickerLabel');
+  const selectEl = document.getElementById('sugTargetSelect');
+  const searchVal = normalizeArabicForSearch(document.getElementById('sugTargetSearch').value.trim());
+
+  let items = [];
+  if (sectionVal === 'الشرح الموحّد (مسألة محددة)') {
+    wrap.classList.remove('hidden');
+    label.textContent = 'اختر المسألة الأصولية';
+    items = ISSUES.map(i => ({
+      value: `مسألة ${i.id}: ${i.shortTitle}`,
+      label: `مسألة ${i.id} — ${i.shortTitle} (${i.categoryLabel})`
+    }));
+  } else if (sectionVal === 'معجم المصطلحات الأصولية') {
+    wrap.classList.remove('hidden');
+    label.textContent = 'اختر المصطلح الأصولي';
+    items = USUL_TERMS.map(t => ({
+      value: `مصطلح #${t.id}: ${t.term}`,
+      label: `#${t.id} — ${t.term} (${t.categoryLabel})`
+    }));
+  } else {
+    wrap.classList.add('hidden');
+    selectEl.innerHTML = '';
+    return;
+  }
+
+  const filtered = searchVal
+    ? items.filter(it => normalizeArabicForSearch(it.label).includes(searchVal))
+    : items;
+
+  const currentVal = preselectValue !== undefined ? preselectValue : selectEl.value;
+  if (filtered.length === 0) {
+    selectEl.innerHTML = '<option value="">لا توجد نتائج مطابقة للتصفية</option>';
+  } else {
+    selectEl.innerHTML = filtered.map(it =>
+      `<option value="${escapeHtml(it.value)}">${escapeHtml(it.label)}</option>`
+    ).join('');
+    if (currentVal && filtered.some(it => it.value === currentVal)) {
+      selectEl.value = currentVal;
+    }
+  }
+}
+
+function setSuggestionContext(sectionVal, targetValue, bannerText) {
+  const sectionEl = document.getElementById('sugSection');
+  const searchEl = document.getElementById('sugTargetSearch');
+  const banner = document.getElementById('suggestionContextBanner');
+  const bannerLabel = document.getElementById('suggestionContextLabel');
+
+  sectionEl.value = sectionVal;
+  searchEl.value = '';
+  populateSuggestionTargetPicker(targetValue);
+
+  if (bannerText) {
+    bannerLabel.textContent = bannerText;
+    banner.classList.remove('hidden');
+  } else {
+    banner.classList.add('hidden');
+  }
+}
+
+function openSuggestionForIssue(issueId) {
+  const item = ISSUES.find(i => i.id === issueId);
+  if (!item) return;
+  const targetVal = `مسألة ${item.id}: ${item.shortTitle}`;
+  switchTab('suggestions');
+  setSuggestionContext(
+    'الشرح الموحّد (مسألة محددة)',
+    targetVal,
+    `مسألة ${item.id}: ${item.title} (${item.categoryLabel})`
+  );
+  setTimeout(() => {
+    const msgEl = document.getElementById('sugMessage');
+    if (msgEl) msgEl.focus();
+  }, 120);
+}
+
+function openSuggestionForTerm(termId) {
+  const t = USUL_TERMS.find(x => x.id === termId);
+  if (!t) return;
+  const targetVal = `مصطلح #${t.id}: ${t.term}`;
+  switchTab('suggestions');
+  setSuggestionContext(
+    'معجم المصطلحات الأصولية',
+    targetVal,
+    `مصطلح #${t.id}: ${t.term} (${t.categoryLabel})`
+  );
+  setTimeout(() => {
+    const msgEl = document.getElementById('sugMessage');
+    if (msgEl) msgEl.focus();
+  }, 120);
+}
+
+function buildGithubIssueUrl(record) {
+  const cfg = getFeedbackConfig();
+  const title = `[${record.type}] ${record.target || record.section}`.slice(0, 120);
+  const bodyLines = [
+    `### بيانات الملاحظة`,
+    `- **الرقم المرجعي:** ${record.refId}`,
+    `- **نوع الملاحظة:** ${record.type}`,
+    `- **القسم:** ${record.section}`,
+    record.target ? `- **المسألة / المصطلح:** ${record.target}` : '',
+    record.reference ? `- **المصدر أو العزو المؤيد:** ${record.reference}` : '',
+    record.name ? `- **اسم الزائر:** ${record.name}` : '',
+    '',
+    `### نص الاقتراح أو الملاحظة`,
+    record.message
+  ].filter(line => line !== '');
+  const params = new URLSearchParams({
+    title,
+    labels: 'اقتراح-زائر',
+    body: bodyLines.join('\n')
+  });
+  return `https://github.com/${cfg.githubRepo}/issues/new?${params.toString()}`;
+}
+
+function formatRecordPlainText(record) {
+  return [
+    `الرقم المرجعي: ${record.refId}`,
+    `التاريخ: ${record.createdAtDisplay}`,
+    `النوع: ${record.type}`,
+    `القسم: ${record.section}`,
+    record.target ? `الموضع: ${record.target}` : '',
+    `نص الملاحظة: ${record.message}`,
+    record.reference ? `المرجع المؤيد: ${record.reference}` : '',
+    record.name ? `الاسم: ${record.name}` : '',
+    record.contact ? `التواصل: ${record.contact}` : ''
+  ].filter(Boolean).join('\n');
+}
+
+function copySuggestionText(refId) {
+  const list = loadLocalSuggestions();
+  const rec = list.find(r => r.refId === refId);
+  if (!rec) return;
+  const txt = formatRecordPlainText(rec);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ نص الملاحظة بنجاح'));
+  } else {
+    showToast('تعذّر النسخ التلقائي في هذا المتصفح');
+  }
+}
+
+function exportLocalSuggestionsCsv() {
+  const list = loadLocalSuggestions();
+  if (list.length === 0) {
+    showToast('لا توجد ملاحظات محفوظة لتصديرها');
+    return;
+  }
+  const headers = [
+    'الرقم المرجعي',
+    'التاريخ والوقت',
+    'نوع الملاحظة',
+    'القسم',
+    'المسألة / المصطلح',
+    'نص الاقتراح أو الملاحظة',
+    'المرجع المؤيد',
+    'اسم الزائر',
+    'وسيلة التواصل',
+    'حالة الإرسال'
+  ];
+  const csvEscape = val => `"${String(val || '').replace(/"/g, '""')}"`;
+  const rows = list.map(r => [
+    r.refId,
+    r.createdAtDisplay,
+    r.type,
+    r.section,
+    r.target,
+    r.message,
+    r.reference,
+    r.name,
+    r.contact,
+    r.deliveryStatus === 'sent' ? 'تم الإرسال' : 'محفوظ محلياً'
+  ].map(csvEscape).join(','));
+
+  const bom = '\uFEFF';
+  const csvContent = bom + headers.map(csvEscape).join(',') + '\r\n' + rows.join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const today = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `ملاحظات_موسوعة_الأصول_الحنبلية_${today}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('تم تنزيل ملف Excel CSV بنجاح');
+}
+
+function showSuggestionFeedback(kind, htmlContent) {
+  const box = document.getElementById('sugFeedbackBox');
+  box.className = 'rounded-xl border p-4 space-y-2 text-xs sm:text-sm ';
+  if (kind === 'success') {
+    box.className += 'tint-success text-[var(--foreground)]';
+  } else if (kind === 'warning') {
+    box.className += 'tint-warning text-[var(--foreground)]';
+  } else {
+    box.className += 'tint-error text-[var(--foreground)]';
+  }
+  box.innerHTML = htmlContent;
+  box.classList.remove('hidden');
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function resetSuggestionForm(keepFeedback) {
+  document.getElementById('suggestionForm').reset();
+  document.getElementById('sugSection').value = 'الموسوعة عموماً';
+  document.getElementById('sugTargetSearch').value = '';
+  document.getElementById('sugCharCount').textContent = '0 / 3000';
+  document.getElementById('suggestionContextBanner').classList.add('hidden');
+  populateSuggestionTargetPicker('');
+  if (!keepFeedback) {
+    document.getElementById('sugFeedbackBox').classList.add('hidden');
+  }
+}
+
+async function handleSuggestionSubmit(e) {
+  e.preventDefault();
+
+  // Honeypot check
+  if (document.getElementById('sugWebsite').value.trim() !== '') {
+    resetSuggestionForm(true);
+    showSuggestionFeedback('success', '<div class="font-bold text-[var(--success)]">شكر الله لك! تم استلام مشاركتك بنجاح.</div>');
+    return;
+  }
+
+  const typeChecked = document.querySelector('input[name="sugType"]:checked');
+  const type = typeChecked ? typeChecked.value : 'ملاحظة عامة';
+  const section = document.getElementById('sugSection').value;
+  const pickerVisible = !document.getElementById('sugTargetPickerWrap').classList.contains('hidden');
+  const target = pickerVisible ? (document.getElementById('sugTargetSelect').value || '') : '';
+  const message = document.getElementById('sugMessage').value.trim();
+  const reference = document.getElementById('sugReference').value.trim();
+  const name = document.getElementById('sugName').value.trim();
+  const contact = document.getElementById('sugContact').value.trim();
+
+  if (message.length < 5) {
+    showSuggestionFeedback(
+      'error',
+      '<div class="font-bold text-[var(--error)]">يرجى كتابة نص الاقتراح أو الملاحظة (5 أحرف على الأقل) قبل الإرسال.</div>'
+    );
+    document.getElementById('sugMessage').focus();
+    return;
+  }
+
+  const submitBtn = document.getElementById('sugSubmitBtn');
+  const origLabel = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'جارٍ الإرسال...';
+
+  const now = new Date();
+  const cfg = getFeedbackConfig();
+  const localRecord = {
+    refId: generateLocalRefId(),
+    createdAtIso: now.toISOString(),
+    createdAtDisplay: formatArabicDateTime(now),
+    type,
+    section,
+    target,
+    message,
+    reference,
+    name,
+    contact,
+    pageUrl: window.location.href,
+    deliveryStatus: 'local'
+  };
+
+  if (cfg.scriptUrl) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(cfg.scriptUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          refId: localRecord.refId,
+          type: localRecord.type,
+          section: localRecord.section,
+          target: localRecord.target,
+          message: localRecord.message,
+          reference: localRecord.reference,
+          name: localRecord.name,
+          contact: localRecord.contact,
+          pageUrl: localRecord.pageUrl,
+          website: ''
+        }),
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      let data = {};
+      try {
+        data = await response.json();
+      } catch (parseErr) {
+        data = { ok: response.ok };
+      }
+
+      if (!response.ok || data.ok === false) {
+        throw new Error(data.error || 'تعذّر تسجيل الملاحظة في الخادم');
+      }
+
+      if (data.id) localRecord.refId = String(data.id);
+      localRecord.deliveryStatus = 'sent';
+      saveLocalSuggestion(localRecord);
+      renderLocalSuggestionsList();
+      resetSuggestionForm(true);
+
+      showSuggestionFeedback('success', `
+        <div class="font-bold text-[var(--success)]">جزاكم الله خيراً! تم استلام ملاحظتكم وحفظها في سجل الموسوعة بنجاح.</div>
+        <div class="text-xs text-[var(--muted-foreground)] prose-ar">
+          الرقم المرجعي: <strong class="text-[var(--foreground)]">${escapeHtml(localRecord.refId)}</strong> • ستُعرض ضمن تقرير المراجعة الأسبوعي (${escapeHtml(cfg.weeklyReviewDay)}).
+        </div>
+      `);
+      showToast('تم إرسال الملاحظة بنجاح');
+    } catch (err) {
+      clearTimeout(timeoutId);
+      saveLocalSuggestion(localRecord);
+      renderLocalSuggestionsList();
+      const ghUrl = buildGithubIssueUrl(localRecord);
+      showSuggestionFeedback('warning', `
+        <div class="font-bold text-[var(--warning)]">تعذّر الاتصال المباشر بسجل Google حالياً، لكننا حفظنا ملاحظتك محلياً حتى لا تضيع.</div>
+        <p class="text-xs text-[var(--muted-foreground)] m-0 prose-ar">يمكنك إعادة المحاولة لاحقاً، أو نسخ الملاحظة، أو إرسالها مباشرة عبر GitHub:</p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" onclick="copySuggestionText('${escapeHtml(localRecord.refId)}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">نسخ نص الملاحظة</button>
+          <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">إرسال عبر GitHub</a>
+        </div>
+      `);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origLabel;
+    }
+  } else {
+    // Google Apps Script URL not configured yet — save locally & offer GitHub / Copy / CSV export
+    saveLocalSuggestion(localRecord);
+    renderLocalSuggestionsList();
+    const ghUrl = buildGithubIssueUrl(localRecord);
+    resetSuggestionForm(true);
+    showSuggestionFeedback('warning', `
+      <div class="font-bold text-[var(--warning)]">تم حفظ ملاحظتك محلياً بنجاح (الرقم المرجعي: ${escapeHtml(localRecord.refId)}).</div>
+      <p class="text-xs text-[var(--muted-foreground)] m-0 prose-ar">
+        الربط التلقائي مع Google Sheets بانتظار التفعيل من قِبل مدير الموقع؛ ويمكنك حالياً إرسال الملاحظة مباشرة عبر GitHub أو نسخها أو تنزيلها بصيغة Excel CSV:
+      </p>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <a href="${escapeHtml(ghUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">إرسال مباشر عبر GitHub</a>
+        <button type="button" onclick="copySuggestionText('${escapeHtml(localRecord.refId)}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">نسخ نص الملاحظة</button>
+        <button type="button" onclick="exportLocalSuggestionsCsv()" class="px-3 py-1.5 rounded-lg tint-success border text-[var(--success)] text-xs font-semibold hover:opacity-90">تصدير Excel CSV</button>
+      </div>
+    `);
+    showToast('تم حفظ الملاحظة محلياً');
+    submitBtn.disabled = false;
+    submitBtn.textContent = origLabel;
+  }
+}
+
+function initSuggestionsTab() {
+  const cfg = getFeedbackConfig();
+  const noticeEl = document.getElementById('suggestionConfigNotice');
+  if (noticeEl) {
+    noticeEl.classList.toggle('hidden', Boolean(cfg.scriptUrl));
+  }
+
+  document.getElementById('sugSection').addEventListener('change', () => {
+    document.getElementById('sugTargetSearch').value = '';
+    document.getElementById('suggestionContextBanner').classList.add('hidden');
+    populateSuggestionTargetPicker('');
+  });
+
+  document.getElementById('sugTargetSearch').addEventListener('input', () => {
+    populateSuggestionTargetPicker();
+  });
+
+  document.getElementById('sugMessage').addEventListener('input', e => {
+    document.getElementById('sugCharCount').textContent = `${e.target.value.length} / 3000`;
+  });
+
+  document.getElementById('clearSuggestionContextBtn').addEventListener('click', () => {
+    document.getElementById('suggestionContextBanner').classList.add('hidden');
+    document.getElementById('sugSection').value = 'الموسوعة عموماً';
+    document.getElementById('sugTargetSearch').value = '';
+    populateSuggestionTargetPicker('');
+  });
+
+  document.getElementById('sugResetBtn').addEventListener('click', () => resetSuggestionForm(false));
+  document.getElementById('suggestionForm').addEventListener('submit', handleSuggestionSubmit);
+  document.getElementById('exportLocalCsvBtn').addEventListener('click', exportLocalSuggestionsCsv);
+
+  renderLocalSuggestionsList();
+}
+
 // ==================== INTERACTIONS ====================
 function switchTab(tabName) {
   state.activeTab = tabName;
@@ -13823,12 +14568,13 @@ function switchTab(tabName) {
     btn.classList.toggle('active-tab', active);
     btn.classList.toggle('inactive-tab', !active);
   });
-  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary'].forEach(t => {
+  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'suggestions'].forEach(t => {
     document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
   });
   if (tabName === 'sharh') renderIssueList();
   if (tabName === 'comparator') renderComparatorTab();
   if (tabName === 'glossary') renderGlossary();
+  if (tabName === 'suggestions') renderLocalSuggestionsList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -13983,6 +14729,7 @@ renderIssueList();
 renderComparatorTab();
 renderRoadmap();
 renderGlossary();
+initSuggestionsTab();
 </script>
 </body>
 </html>

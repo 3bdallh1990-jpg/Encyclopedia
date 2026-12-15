@@ -1,0 +1,74 @@
+name: التقرير الأسبوعي لاقتراحات الزوار (Excel)
+
+on:
+  schedule:
+    # كل يوم سبت الساعة 20:00 مساءً بتوقيت الكويت (17:00 UTC)
+    - cron: '0 17 * * 6'
+  workflow_dispatch:
+    inputs:
+      always_open_issue:
+        description: 'فتح تقرير مراجعة على GitHub حتى لو لم توجد ملاحظات جديدة؟'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  weekly-excel-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: استنساخ المستودع
+        uses: actions/checkout@v4
+
+      - name: إعداد Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تثبيت openpyxl لتوليد ملف Excel
+        run: pip install --quiet openpyxl
+
+      - name: مزامنة الاقتراحات وتوليد ملف Excel والتقرير الأسبوعي
+        id: sync
+        env:
+          SUGGESTIONS_EXPORT_URL: ${{ secrets.SUGGESTIONS_EXPORT_URL }}
+          SUGGESTIONS_SYNC_TOKEN: ${{ secrets.SUGGESTIONS_SYNC_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/sync_suggestions_excel.py
+
+      - name: حفظ ملف Excel المحدّث في المستودع عند وجود تغييرات
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add suggestions/اقتراحات_وملاحظات_الزوار.xlsx suggestions/suggestions_data.json suggestions/weekly_report_latest.md
+          if ! git diff --cached --quiet; then
+            git commit -m "تحديث ملف Excel والتقرير الأسبوعي لاقتراحات الزوار (${{ steps.sync.outputs.report_date }})"
+            git push
+          else
+            echo "لا توجد تغييرات جديدة في ملفات الاقتراحات."
+          fi
+
+      - name: فتح تقرير المراجعة الأسبوعية في GitHub Issues
+        if: >-
+          steps.sync.outputs.weekly_count != '0' ||
+          steps.sync.outputs.pending_count != '0' ||
+          github.event.inputs.always_open_issue == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_DATE: ${{ steps.sync.outputs.report_date }}
+          WEEKLY_COUNT: ${{ steps.sync.outputs.weekly_count }}
+          PENDING_COUNT: ${{ steps.sync.outputs.pending_count }}
+        run: |
+          gh label create "تقرير-أسبوعي" --color "0f766e" --description "تقرير المراجعة الأسبوعية لاقتراحات الزوار" --force || true
+          TITLE="تقرير المراجعة الأسبوعية لاقتراحات الزوار — ${REPORT_DATE} (${WEEKLY_COUNT} جديدة / ${PENDING_COUNT} قيد المراجعة)"
+          gh issue create \
+            --title "$TITLE" \
+            --label "تقرير-أسبوعي" \
+            --body-file suggestions/weekly_report_latest.md
