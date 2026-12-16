@@ -2,8 +2,8 @@
 """
 Generate publication-grade Arabic RTL Word (.docx) edition of
 موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»
-covering all 150 parent issues divided into 574 verified sub-issues
-with 1,971 verbatim Turath & Shamela source quotes.
+covering all 150 parent issues divided into 576 verified sub-issues
+with 3,540 verbatim source quotes (Turath, Shamela & Google Drive library).
 """
 
 import json
@@ -239,7 +239,7 @@ def build_docx():
     hdr_p = section.header.paragraphs[0]
     set_rtl_paragraph(hdr_p)
     hdr_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    hr = hdr_p.add_run("موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير» (150 مسألة • 574 مسألة جزئية)")
+    hr = hdr_p.add_run(f"موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير» (150 مسألة • {total_subs} مسألة جزئية)")
     set_rtl_run(hr, size_pt=9.0, color=C_MUTED)
 
     ftr_p = section.footer.paragraphs[0]
@@ -266,16 +266,16 @@ def build_docx():
         header_text="بطاقة الإصدار والتوثيق العلمي",
         header_color=C_PRIMARY,
         paragraphs_spec=[
-            {"label": "المتن المشروح: ", "body": "متن «مختصر التحرير» للإمام تقي الدين ابن النجار الفتوحي الحنبلي (ت 972 هـ) — مطابقاً حرفياً وبالتشكيل بنسبة 100%."},
-            {"label": "النطاق والإحصاء: ", "body": f"150 مسألة أصولية مقسَّمة إلى {total_subs} مسألة جزئية محقّقة، موثّقة بـ {total_quotes} نصّاً حرفياً من تطبيق تراث والمكتبة الشاملة وكتب قوقل درايف."},
-            {"label": "الشروح الثلاثة الكبرى: ", "body": "التحبير شرح التحرير (للمرداوي) مع قسم الدراسة، شرح الكوكب المنير (لابن النجار)، والذخر الحرير (للبعلي)."},
-            {"label": "المصادر الحنبلية المساندة (تراث وقوقل درايف): ", "body": "أصول الفقه (ابن مفلح)، إتحاف ذوي البصائر بشرح روضة الناظر (د. عبدالكريم النملة)، العدة (أبو يعلى)، التمهيد (أبو الخطاب)، الواضح (ابن عقيل)، المسودة (آل تيمية)، شرح مختصر الروضة (الطوفي)، المهذب (النملة)."},
+            {"label": "المتن المشروح: ", "body": "متن «مختصر التحرير» للإمام تقي الدين ابن النجار الفتوحي الحنبلي (ت 972 هـ) — مراجَعاً على النسخة المحقّقة (ت د. عبدالرحمن بن حمود المطيري) ومطابقاً حرفياً وبالتشكيل بنسبة 100% من البسملة حتى خاتمة الكتاب."},
+            {"label": "النطاق والإحصاء: ", "body": f"150 مسألة أصولية مقسَّمة إلى {total_subs} مسألة جزئية محقّقة، موثّقة بـ {total_quotes:,} نصّاً حرفياً من تطبيق تراث والمكتبة الشاملة ومكتبة قوقل درايف (17 مصدراً مصوّراً محقّقاً)."},
+            {"label": "الشروح الثلاثة الكبرى: ", "body": "التحبير شرح التحرير (للمرداوي) مع قسم الدراسة، شرح الكوكب المنير (لابن النجار، 4 مجلدات)، والذخر الحرير (للبعلي، ت الشنشوري)."},
+            {"label": "المصادر الحنبلية والشروح المساندة (تراث وقوقل درايف): ", "body": "أصول الفقه (ابن مفلح ت السدحان)، إتحاف ذوي البصائر بشرح روضة الناظر (د. عبدالكريم النملة، 8 مجلدات)، شرح مختصر التحرير (الشيخ أ.د. عياض بن نامي السلمي)، التشجير المختصر (حذيفة خليفة)، العدة (أبو يعلى)، التمهيد (أبو الخطاب)، الواضح (ابن عقيل)، المسودة (آل تيمية)، شرح مختصر الروضة (الطوفي)، المهذب (النملة)."},
             {"label": "المنهجية الخماسية لكل جزئية: ", "body": "1) فك العبارة ومقصود المتن — 2) صور المسألة والأمثلة — 3) أقوال العلماء ومعتمد المذهب الحنبلي — 4) الأدلة ومناقشتها — 5) الأثر والقيود والشروط + النصوص الحرفية وخلاصة الشروح الثلاثة."},
         ],
     )
 
     add_rtl_p(doc, "إعداد: عبدالله أحمد الحريتي", size_pt=16, bold=True, color=C_PRIMARY, space_before=30, space_after=8, align=WD_ALIGN_PARAGRAPH.CENTER)
-    add_rtl_p(doc, "نسخة Word المحقّقة — مخرجة آلياً من قاعدة بيانات الموسوعة المدقّقة 100%", size_pt=10.5, color=C_MUTED, space_before=4, space_after=10, align=WD_ALIGN_PARAGRAPH.CENTER)
+    add_rtl_p(doc, "نسخة Word المحقّقة والمدقّقة — مخرجة آلياً من قاعدة بيانات الموسوعة المدقّقة 100%", size_pt=10.5, color=C_MUTED, space_before=4, space_after=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 
     # ==================== OVERVIEW TABLE & SUMMARY INDEX ====================
     add_heading_rtl(doc, "ملخص أقسام الموسوعة وإحصاء المسائل الجزئية", level=1, size_pt=16, color=C_PRIMARY, space_before=4, space_after=8, page_break=True)
@@ -309,7 +309,7 @@ def build_docx():
             r = p.add_run(val)
             set_rtl_run(r, size_pt=10.0, bold=(ci == 0), color=C_TEXT)
 
-    tot_vals = ["الإجمالي العام لكامل «مختصر التحرير»", "150 مسألة", f"{total_subs} جزئية", f"{total_quotes} نقلاً"]
+    tot_vals = ["الإجمالي العام لكامل «مختصر التحرير»", "150 مسألة", f"{total_subs} جزئية", f"{total_quotes:,} نقلاً"]
     for ci, val in enumerate(tot_vals):
         cell = tbl.rows[len(WAVES) + 1].cells[ci]
         cell.width = col_widths[ci]
@@ -320,7 +320,7 @@ def build_docx():
         r = p.add_run(val)
         set_rtl_run(r, size_pt=10.5, bold=True, color=C_PRIMARY)
 
-    add_rtl_p(doc, "تنبيه: يمكنك استخدام جزء التنقل في Microsoft Word (Navigation Pane) للانتقال الفوري إلى أي قسم أو أي مسألة من الـ 150 أو أي مسألة جزئية من الـ 574.", size_pt=10.0, color=C_MUTED, space_before=10, space_after=8)
+    add_rtl_p(doc, f"تنبيه: يمكنك استخدام جزء التنقل في Microsoft Word (Navigation Pane) للانتقال الفوري إلى أي قسم أو أي مسألة من الـ 150 أو أي مسألة جزئية من الـ {total_subs}.", size_pt=10.0, color=C_MUTED, space_before=10, space_after=8)
 
     # Compact Master Index of all 150 Parent Issues
     add_heading_rtl(doc, "فهرس المسائل الأم الـ 150 ومقابلاتها من المسائل الجزئية", level=1, size_pt=15, color=C_PRIMARY, space_before=12, space_after=6)
@@ -332,7 +332,7 @@ def build_docx():
             rng = f"({subs[0]['id']} – {subs[-1]['id']}، {len(subs)} جزئيات)"
             add_label_body_p(doc, f"• المسألة ({iid}): ", f"{parent['shortTitle']}  {rng}", label_color=C_TEXT, size_pt=10.0, space_after=1.5)
 
-    # ==================== MAIN CONTENT: ALL 7 WAVES / 150 ISSUES / 574 SUB-ISSUES ====================
+    # ==================== MAIN CONTENT: ALL 7 WAVES / 150 ISSUES / ALL SUB-ISSUES ====================
     for w_idx, (_, wlabel, s_id, e_id) in enumerate(WAVES, 1):
         add_heading_rtl(doc, wlabel, level=1, size_pt=18, color=C_PRIMARY, space_before=6, space_after=8, page_break=True)
         w_sub_cnt = sum(len(subs_by_parent[i]) for i in range(s_id, e_id + 1))

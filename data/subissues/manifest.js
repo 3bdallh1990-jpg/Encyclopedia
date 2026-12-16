@@ -1,7 +1,7 @@
 window.SUB_ISSUES_MANIFEST = {
   "completedParentIssues": 150,
   "totalParentIssues": 150,
-  "totalSubIssues": 574,
+  "totalSubIssues": 576,
   "waves": [
     {
       "id": "wave1_muqaddimat_lugha",
@@ -64,7 +64,7 @@ window.SUB_ISSUES_MANIFEST = {
       "endIssue": 150,
       "completedIssues": 22,
       "totalIssues": 22,
-      "subIssuesCount": 78
+      "subIssuesCount": 80
     }
   ]
 };

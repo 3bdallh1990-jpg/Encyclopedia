@@ -2,17 +2,17 @@
 """
 Generate publication-grade Arabic RTL PDF edition of
 موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»
-covering all 150 parent issues divided into 574 verified sub-issues
-with 1,971 verbatim Turath & Shamela source quotes.
+covering all 150 parent issues divided into 576 verified sub-issues
+with 3,540 verbatim source quotes (Turath, Shamela & Google Drive library).
 
 Architecture:
 - Renders each of the 7 waves as crisp vector HTML -> PDF via Headless Chrome (Playwright)
   using locally installed Amiri & Noto Naskh Arabic fonts (zero external network dependency).
-- Measures exact starting page of every Section, Parent Issue (1-150), and Sub-Issue (1.1-150.3)
+- Measures exact starting page of every Section, Parent Issue (1-150), and Sub-Issue (1.1-150.4)
   directly from the rendered wave PDFs using invisible anchor markers via PyMuPDF (fitz).
 - Renders Cover + Methodology + Exact Table of Contents (with exact page numbers!) as frontmatter PDF.
 - Merges frontmatter + all 7 wave PDFs via PyMuPDF, stamps continuous RTL header & page numbers,
-  embeds full 3-level clickable PDF Bookmarks (Outline: 7 Sections -> 150 Issues -> 574 Sub-Issues),
+  embeds full 3-level clickable PDF Bookmarks (Outline: 7 Sections -> 150 Issues -> 576 Sub-Issues),
   sets Arabic PDF metadata, and saves with lossless compression (`garbage=4, deflate=True`).
 """
 
@@ -26,7 +26,10 @@ import sys
 import fitz  # PyMuPDF
 
 REPO_DIR = "/home/antigravity/3bdallh1990-jpg/Encyclopedia"
-SCRATCH_DIR = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/57be3114-0cfa-4284-ad0b-34ce570b1d7e/scratch/pdf_build"
+SCRATCH_DIR = os.environ.get(
+    "ENCYCLOPEDIA_PDF_SCRATCH",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/64ce51ad-b69a-4733-9b6e-6eaae6593eab/scratch/pdf_build",
+)
 OUT_PDF = os.path.join(REPO_DIR, "الشرح_الموحد_لمختصر_التحرير_كاملا.pdf")
 os.makedirs(SCRATCH_DIR, exist_ok=True)
 
@@ -578,10 +581,10 @@ def build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quote
       <div class="cover-subtitle">الشرح الموحّد الكامل لمتن «مختصر التحرير»</div>
       <div class="cover-tagline">الطبعة المفصّلة المقسَّمة إلى المسائل الجزئية بالمنهجية الخماسية والنقول الحرفية الموثّقة</div>
       <div class="cover-card">
-        <p><strong>المتن المشروح:</strong> متن «مختصر التحرير» للعلامة تقي الدين ابن النجار الفتوحي الحنبلي (ت 972 هـ) — مطابقاً حرفياً وبالتشكيل التام بنسبة 100%.</p>
-        <p><strong>الإحصاء الكلي:</strong> 150 مسألة أصولية مقسَّمة إلى <strong>{total_subs} مسألة جزئية محقّقة</strong>، وموثَّقة بـ <strong>{total_quotes} نصّاً حرفياً</strong> من تطبيق تراث والمكتبة الشاملة وكتب قوقل درايف، في <strong>{total_pages} صفحة</strong>.</p>
-        <p><strong>الشروح الثلاثة الكبرى:</strong> التحبير شرح التحرير (للمرداوي) مع قسم الدراسة، شرح الكوكب المنير (لابن النجار)، الذخر الحرير (للبعلي).</p>
-        <p><strong>المصادر الحنبلية المساندة (تراث وقوقل درايف):</strong> أصول الفقه (ابن مفلح)، إتحاف ذوي البصائر بشرح روضة الناظر (د. عبدالكريم النملة)، العدة (أبو يعلى)، التمهيد (أبو الخطاب)، الواضح (ابن عقيل)، المسودة (آل تيمية)، شرح مختصر الروضة (الطوفي)، المهذب (النملة).</p>
+        <p><strong>المتن المشروح:</strong> متن «مختصر التحرير» للعلامة تقي الدين ابن النجار الفتوحي الحنبلي (ت 972 هـ) — مراجَعاً على النسخة المحقّقة (ت د. عبدالرحمن بن حمود المطيري) ومطابقاً حرفياً وبالتشكيل التام بنسبة 100% من البسملة حتى خاتمة الكتاب.</p>
+        <p><strong>الإحصاء الكلي:</strong> 150 مسألة أصولية مقسَّمة إلى <strong>{total_subs} مسألة جزئية محقّقة</strong>، وموثَّقة بـ <strong>{total_quotes:,} نصّاً حرفياً</strong> من تطبيق تراث والمكتبة الشاملة ومكتبة قوقل درايف (17 مصدراً مصوّراً محقّقاً)، في <strong>{total_pages:,} صفحة</strong>.</p>
+        <p><strong>الشروح الثلاثة الكبرى:</strong> التحبير شرح التحرير (للمرداوي) مع قسم الدراسة، شرح الكوكب المنير (لابن النجار، 4 مجلدات)، الذخر الحرير (للبعلي، ت الشنشوري).</p>
+        <p><strong>المصادر الحنبلية والشروح المساندة (تراث وقوقل درايف):</strong> أصول الفقه (ابن مفلح ت السدحان)، إتحاف ذوي البصائر بشرح روضة الناظر (د. عبدالكريم النملة، 8 مجلدات)، شرح مختصر التحرير (الشيخ أ.د. عياض بن نامي السلمي)، التشجير المختصر (حذيفة خليفة)، العدة (أبو يعلى)، التمهيد (أبو الخطاب)، الواضح (ابن عقيل)، المسودة (آل تيمية)، شرح مختصر الروضة (الطوفي)، المهذب (النملة).</p>
         <p><strong>المنهجية الخماسية في كل جزئية:</strong> فك العبارة ومقصود المتن • صور المسألة والأمثلة • أقوال العلماء ومعتمد المذهب الحنبلي • الأدلة ومناقشتها • الأثر والقيود والشروط • النصوص الحرفية من المصادر وخلاصة الشروح الثلاثة.</p>
       </div>
     </div>
@@ -763,10 +766,10 @@ def build_pdf():
 
     master.set_toc(toc)
     master.set_metadata({
-        "title": "موسوعة الأصول الحنبلية — الشرح الموحّد لمتن مختصر التحرير (150 مسألة • 574 جزئية)",
+        "title": f"موسوعة الأصول الحنبلية — الشرح الموحّد لمتن مختصر التحرير (150 مسألة • {total_subs} جزئية)",
         "author": "عبدالله أحمد الحريتي",
-        "subject": "أصول الفقه الحنبلي — الشرح الموحّد لمتن مختصر التحرير مقسّماً إلى 574 مسألة جزئية مع النقول الحرفية من تراث والشاملة وكتب قوقل درايف",
-        "keywords": "أصول الفقه, الحنابلة, مختصر التحرير, التحبير, شرح الكوكب المنير, الذخر الحرير",
+        "subject": f"أصول الفقه الحنبلي — الشرح الموحّد لمتن مختصر التحرير مقسّماً إلى {total_subs} مسألة جزئية مع {total_quotes:,} نقلاً حرفياً من تراث والشاملة ومكتبة قوقل درايف",
+        "keywords": "أصول الفقه, الحنابلة, مختصر التحرير, التحبير, شرح الكوكب المنير, الذخر الحرير, عياض السلمي, إتحاف ذوي البصائر, ابن مفلح",
         "creator": "موسوعة الأصول الحنبلية",
     })
     master.save(OUT_PDF, garbage=4, deflate=True)

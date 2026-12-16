@@ -19,7 +19,10 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 REPO_DIR = "/home/antigravity/3bdallh1990-jpg/Encyclopedia"
-SCRATCH_DIR = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/57be3114-0cfa-4284-ad0b-34ce570b1d7e/scratch"
+SCRATCH_DIR = os.environ.get(
+    "ENCYCLOPEDIA_SCRATCH",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/64ce51ad-b69a-4733-9b6e-6eaae6593eab/scratch",
+)
 CACHE_DIR = os.path.join(SCRATCH_DIR, "turath_cache")
 DOSSIER_DIR = os.path.join(SCRATCH_DIR, "dossiers")
 os.makedirs(CACHE_DIR, exist_ok=True)
