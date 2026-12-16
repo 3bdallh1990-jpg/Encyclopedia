@@ -185,6 +185,23 @@
     .nizam-toc-active .nizam-toc-meta {
       color: color-mix(in srgb, var(--primary-foreground) 88%, transparent) !important;
     }
+    /* Tab 7: Haqibat al-Nazm al-Saghir min Mukhtasar al-Tahrir */
+    .haqiba-matn-inline {
+      font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      color: var(--nizam-article-color);
+      background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+      padding: 0.05rem 0.32rem;
+      border-radius: 0.35rem;
+    }
+    .haqiba-service-card {
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 5%, transparent);
+    }
+    .haqiba-services-banner {
+      background:
+        radial-gradient(ellipse 90% 80% at 15% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+        var(--card);
+    }
   </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='34' font-weight='bold' fill='white'>أ</text></svg>" />
 </head>
@@ -205,7 +222,7 @@
 
       <!-- Brief Project Overview -->
       <p class="max-w-3xl mx-auto text-xs sm:text-sm md:text-base prose-ar text-[var(--muted-foreground)] m-0">
-        الشرح الموحّد لمتن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> في أصول الفقه على مذهب الإمام أحمد بن حنبل رحمه الله؛ يجمع ويحرّر زبدة الشروح الثلاثة الكبرى: <strong class="text-[var(--foreground)]">التحبير</strong> للمرداوي، و<strong class="text-[var(--foreground)]">شرح الكوكب المنير</strong> لابن النجار، و<strong class="text-[var(--foreground)]">الذخر الحرير</strong> للبعلي، مع التوثيق بالنصوص الحرفية من تطبيق تراث والمكتبة الشاملة ومكتبة المصادر الحنبلية والأصولية المساندة (تحقيق د. المطيري للمتن، أصول الفقه لابن مفلح، العدة، التمهيد، الواضح، المسودة، شرح مختصر الروضة، إتحاف ذوي البصائر، شرح د. عياض السلمي، والتشجير المختصر) في <strong class="text-[var(--primary)]">150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة</strong>، ومعجمٍ شاملٍ يضم <strong class="text-[var(--primary)]">435 مصطلحاً أصولياً</strong>، وحقلٍ مستقلٍّ لكتاب <strong class="text-[var(--foreground)]">«نظام أصول فقه الحنابلة»</strong> (<strong class="text-[var(--primary)]">784 مادة</strong> مع شرحها من التحبير، جمع ومراجعة <strong class="text-[var(--foreground)]">أ.د. عبدالرحمن بن علي الحطّاب</strong>).
+        الشرح الموحّد لمتن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> في أصول الفقه على مذهب الإمام أحمد بن حنبل رحمه الله؛ يجمع ويحرّر زبدة الشروح الثلاثة الكبرى: <strong class="text-[var(--foreground)]">التحبير</strong> للمرداوي، و<strong class="text-[var(--foreground)]">شرح الكوكب المنير</strong> لابن النجار، و<strong class="text-[var(--foreground)]">الذخر الحرير</strong> للبعلي، مع التوثيق بالنصوص الحرفية من تطبيق تراث والمكتبة الشاملة ومكتبة المصادر الحنبلية والأصولية المساندة (تحقيق د. المطيري للمتن، أصول الفقه لابن مفلح، العدة، التمهيد، الواضح، المسودة، شرح مختصر الروضة، إتحاف ذوي البصائر، شرح د. عياض السلمي، والتشجير المختصر) في <strong class="text-[var(--primary)]">150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة</strong>، ومعجمٍ شاملٍ يضم <strong class="text-[var(--primary)]">435 مصطلحاً أصولياً</strong>، وحقلٍ مستقلٍّ لكتاب <strong class="text-[var(--foreground)]">«نظام أصول فقه الحنابلة»</strong> (<strong class="text-[var(--primary)]">784 مادة</strong> مع شرحها من التحبير، جمع ومراجعة <strong class="text-[var(--foreground)]">أ.د. عبدالرحمن بن علي الحطّاب</strong>)، وحقلٍ متكاملٍ لـ<strong class="text-[var(--foreground)]">«حقيبة النظم الصغير من مختصر التحرير»</strong> (إعداد <strong class="text-[var(--foreground)]">د. عامر بن محمد فداء بهجت</strong>، ومعه <strong class="text-[var(--foreground)]">فيض الخبير</strong> للشيخ <strong class="text-[var(--foreground)]">محمد الملحم</strong>، في <strong class="text-[var(--primary)]">8 أقسام فرعية</strong> وخدماتها الإلكترونية التفاعلية).
       </p>
 
       <!-- Author Credit -->
@@ -240,8 +257,11 @@
         <button data-tab="nizam" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
           6. نظام أصول فقه الحنابلة (784 مادة)
         </button>
+        <button data-tab="haqiba" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          7. حقيبة النظم الصغير من مختصر التحرير
+        </button>
         <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          7. الاقتراحات والملاحظات
+          8. الاقتراحات والملاحظات
         </button>
       </nav>
 
@@ -252,7 +272,7 @@
             <input
               id="globalSearch"
               type="search"
-              placeholder="ابحث في المسائل، المصطلحات، مواد النظام (784)، الأقوال، الأدلة..."
+              placeholder="ابحث في المسائل، المصطلحات، مواد النظام، حقيبة النظم الصغير..."
               class="w-full text-xs sm:text-sm rounded-lg px-3 py-1.5 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             />
           </div>
@@ -821,13 +841,201 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 7: VISITOR SUGGESTIONS & NOTES ==================== -->
+    <!-- ==================== TAB 7: HAQIBAT AL-NAZM AL-SAGHIR MIN MUKHTASAR AL-TAHRIR ==================== -->
+    <section id="tab-haqiba" class="hidden space-y-5">
+      <!-- 1. Scholarly Header Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-[var(--card-border)] pb-4">
+          <div class="space-y-2.5">
+            <h2 class="text-base sm:text-xl font-bold leading-snug text-[var(--foreground)] m-0">
+              سابعاً: حقيبة النظم الصغير من مختصر التحرير
+            </h2>
+
+            <!-- Author & Commentator Attribution Badges -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex flex-wrap items-center gap-1.5 px-3.5 py-1.5 rounded-xl tint-primary border text-xs sm:text-sm">
+                <span class="font-semibold text-[var(--muted-foreground)]">إعداد:</span>
+                <strong class="text-[var(--primary)] font-bold">د. عامر بن محمد فداء بهجت</strong>
+              </div>
+              <div class="inline-flex flex-wrap items-center gap-1.5 px-3.5 py-1.5 rounded-xl tint-chart1 border text-xs sm:text-sm">
+                <span class="font-semibold text-[var(--muted-foreground)]">فيض الخبير (الشرح المبسوط):</span>
+                <strong class="text-[var(--chart-1)] font-bold">الشيخ محمد بن عبد الله الملحم</strong>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
+              حقيبةٌ تعليميةٌ أصوليةٌ متكاملةٌ تشتمل على <strong class="text-[var(--foreground)]">«النظم الصغير في أصول الفقه» (٩٠ بيتاً)</strong> الملخَّص من متن «مختصر التحرير» لابن النجار الفتوحي رحمه الله، مقسّمةً إلى <strong class="text-[var(--primary)]">ثمانية أقسام فرعية</strong> كما رتّبها المؤلف في مقدمته: نصّ النظم مضبوطاً بالشكل، وتفقيره الذاتي، وشرحه المزجي المختصر في <strong class="text-[var(--foreground)]">٢٦ درساً</strong>، وحاشيته التطبيقية، وتشجيره المفاهيمي، وأسئلته النظرية، وأسئلته التطبيقية، وشرحه المبسوط <strong class="text-[var(--foreground)]">«فيض الخبير»</strong>، مرفقةً بمنصة <strong class="text-[var(--primary)]">الخدمات الإلكترونية التفاعلية</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-start lg:items-end gap-2.5 shrink-0">
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-md tint-primary border font-semibold text-[var(--primary)]">٨ أقسام فرعية بتقسيم المؤلف</span>
+              <span class="px-2.5 py-1 rounded-md tint-success border font-semibold text-[var(--success)]">٩٠ بيتاً • ٢٦ درساً • ٤٣٨ ص</span>
+              <span class="px-2.5 py-1 rounded-md tint-chart1 border font-medium text-[var(--chart-1)]">٤ خدمات إلكترونية • ٣٠ وحدة تفاعلية</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="haqibaIntroToggleBtn"
+                type="button"
+                onclick="toggleHaqibaIntro()"
+                class="px-3.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition"
+                aria-expanded="false"
+                aria-controls="haqibaIntroPanel"
+              >
+                قراءة مقدمة المؤلف ومنظومتها (٢١ بيتاً)
+              </button>
+              <a
+                href="./حقيبة_النظم_الصغير_من_مختصر_التحرير_إعداد_عامر_محمد_فداء_بهجت.pdf"
+                download
+                class="px-3.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition"
+              >
+                تحميل الكتاب PDF (٤٣٨ ص)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Author Introduction & Intro Poem Panel -->
+        <div id="haqibaIntroPanel" class="hidden rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+            <h3 class="text-sm sm:text-base font-bold text-[var(--primary)] m-0">مقدمة المؤلف ومنظومة مقدمة الحقيبة (ص ٧–١٠)</h3>
+            <button
+              type="button"
+              onclick="toggleHaqibaIntro(false)"
+              class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            >إغلاق ✕</button>
+          </div>
+          <div id="haqibaIntroBody"></div>
+        </div>
+      </div>
+
+      <!-- 2. Electronic Services Hub (الخدمات الإلكترونية المرافقة للحقيبة) -->
+      <div id="haqibaServicesHub" class="haqiba-services-banner border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[var(--card-border)] pb-3.5">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full tint-primary border text-[11px] font-bold text-[var(--primary)]">
+              <span>الخدمات الإلكترونية الرسمية على الشبكة (ص ٥ وص ٨ من الحقيبة)</span>
+            </div>
+            <h3 class="text-sm sm:text-lg font-bold text-[var(--foreground)] m-0">
+              منصة الخدمات الإلكترونية والأستوديو التفاعلي للحقيبة
+            </h3>
+            <p class="text-xs text-[var(--muted-foreground)] prose-ar m-0">
+              القراءة الصوتية الكاملة والمجزّأة للحفظ (٣٠ مقطعاً MP3)، وفيديوهات الشرح المختصر والموسّع، ومجالس شرح الحاشية التطبيقية، والنسخة التفاعلية ومختبر التقييم الذاتي الفوري.
+            </p>
+          </div>
+          <button
+            id="haqibaServicesToggleBtn"
+            type="button"
+            onclick="toggleHaqibaServices()"
+            class="px-3.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold hover:border-[var(--primary)] self-start sm:self-auto shrink-0 transition"
+          >
+            طيّ منصة الخدمات الإلكترونية
+          </button>
+        </div>
+
+        <div id="haqibaServicesBody" class="space-y-4"></div>
+      </div>
+
+      <!-- 3. The 8 Sub-Sections Selector Grid (الأقسام الثمانية الفرعية كما قسمها المؤلف) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+          <div>
+            <h3 class="text-sm sm:text-lg font-bold text-[var(--foreground)] m-0">
+              الأقسام الفرعية الثمانية للحقيبة التعليمية (كما قسّمها المؤلف في مقدمته ص ٧–٨)
+            </h3>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 mt-0.5">
+              اختر أي قسمٍ فرعيٍّ لاستعراض مادته المحقّقة كاملةً، مع التصفية المشتركة بالدروس الـ ٢٦ والمحاور الأصولية والانتقال المباشر برقم البيت (١–٩٠).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="copyCurrentHaqibaSectionMarkdown()"
+            class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] self-start sm:self-auto shrink-0 transition"
+          >
+            نسخ المعروض (Markdown)
+          </button>
+        </div>
+
+        <!-- 8 Cards Grid -->
+        <div id="haqibaEightSectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+        <!-- Unified Search, Lesson Filter, Axis Filter & Verse Jump Controls -->
+        <div class="pt-3 border-t border-[var(--card-border)] space-y-2.5">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-2.5">
+            <div class="relative flex-1">
+              <input
+                id="haqibaSearchInput"
+                type="search"
+                placeholder="ابحث داخل القسم المختار (في الأبيات، التفقير، الشرح، الحاشية، التشجير، الأسئلة، فيض الخبير)..."
+                class="w-full text-xs sm:text-sm rounded-lg px-3 py-2 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              />
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <select
+                id="haqibaLessonSelect"
+                class="px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] max-w-full sm:w-64"
+                aria-label="تصفية حسب الدرس"
+              >
+                <option value="all">جميع دروس الحقيبة (٢٦ درساً)</option>
+              </select>
+
+              <div class="flex items-center gap-1.5">
+                <label for="haqibaVerseJumpInput" class="text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">بيت رقم:</label>
+                <input
+                  id="haqibaVerseJumpInput"
+                  type="number"
+                  min="1"
+                  max="90"
+                  placeholder="1–90"
+                  class="w-20 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                />
+                <button
+                  type="button"
+                  onclick="jumpToHaqibaVerse()"
+                  class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition"
+                >انتقال</button>
+              </div>
+
+              <button
+                id="haqibaResetFiltersBtn"
+                type="button"
+                onclick="resetHaqibaFilters()"
+                class="hidden px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition"
+              >
+                إعادة ضبط الفلاتر
+              </button>
+            </div>
+          </div>
+
+          <!-- Axis Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap text-xs">
+            <span class="text-[var(--muted-foreground)] font-semibold ml-1">المحور الأصولي:</span>
+            <button type="button" data-axis="all" class="haqiba-axis-btn active-tab px-2.5 py-1 rounded-lg border font-semibold transition">الكل</button>
+            <button type="button" data-axis="المقدمة" class="haqiba-axis-btn inactive-tab px-2.5 py-1 rounded-lg border font-semibold transition">المقدمة</button>
+            <button type="button" data-axis="الأحكام" class="haqiba-axis-btn inactive-tab px-2.5 py-1 rounded-lg border font-semibold transition">الأحكام التكليفية والوضعية</button>
+            <button type="button" data-axis="الأدلة" class="haqiba-axis-btn inactive-tab px-2.5 py-1 rounded-lg border font-semibold transition">الأدلة والنسخ والقياس</button>
+            <button type="button" data-axis="الدلالة" class="haqiba-axis-btn inactive-tab px-2.5 py-1 rounded-lg border font-semibold transition">دلالات الألفاظ</button>
+            <button type="button" data-axis="الحكام" class="haqiba-axis-btn inactive-tab px-2.5 py-1 rounded-lg border font-semibold transition">الاجتهاد والتعارض والترجيح</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Active Sub-Section Content Display -->
+      <div id="haqibaActiveSectionWrap" class="space-y-4">
+        <div id="haqibaActiveSectionBanner" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5"></div>
+        <div id="haqibaActiveSectionContent" class="min-w-0"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: VISITOR SUGGESTIONS & NOTES ==================== -->
     <section id="tab-suggestions" class="hidden space-y-5">
       <!-- Overview Banner -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
           <div class="space-y-1">
-            <h2 class="text-base sm:text-lg font-bold">سابعاً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
+            <h2 class="text-base sm:text-lg font-bold">ثامناً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
               نرحّب بملاحظات الباحثين وطلبة العلم والزوار الكرام: سواء كانت تصحيحاً علمياً، أو تنبيهاً على خطأ مطبعي أو تشكيل، أو إضافة فائدة أو عزوٍ من كتب الأصول، أو مقترحاً لتطوير واجهة الموسوعة. تُجمع جميع المشاركات تلقائياً في سجل Excel منظم، وتُعرض للمراجعة والتحقيق <strong class="text-[var(--foreground)]">مساء كل يوم سبت</strong> لاعتماد المناسب منها وتحديث الموسوعة به.
             </p>
@@ -918,6 +1126,7 @@
                   <option value="الشرح الموحّد (مسألة محددة)">الشرح الموحّد (مسألة محددة من 150 مسألة)</option>
                   <option value="معجم المصطلحات الأصولية">معجم المصطلحات الأصولية (مصطلح من 435 مصطلحاً)</option>
                   <option value="نظام أصول فقه الحنابلة (784 مادة)">نظام أصول فقه الحنابلة (784 مادة)</option>
+                  <option value="حقيبة النظم الصغير من مختصر التحرير">حقيبة النظم الصغير من مختصر التحرير (8 أقسام فرعية)</option>
                   <option value="التحليل المقارن ومقارنة الشروح">التحليل المقارن ومقارنة الشروح</option>
                   <option value="خريطة الأبواب">خريطة أبواب مختصر التحرير</option>
                   <option value="نسخة PDF أو Word">نسخة PDF أو Word المحمّلة</option>
@@ -1095,7 +1304,7 @@
 
   <footer class="max-w-7xl mx-auto px-3 sm:px-6 py-5 mt-4 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
     <div class="font-bold text-[var(--foreground)]">موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»</div>
-    <div class="mt-1">إعداد: <strong class="text-[var(--primary)]">عبدالله أحمد الحريتي</strong> • جميع الأبواب الثمانية عشر وجزئياتها (150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة • 435 مصطلحاً أصولياً • 784 مادة في نظام أصول فقه الحنابلة — أ.د. عبدالرحمن بن علي الحطّاب)</div>
+    <div class="mt-1">إعداد: <strong class="text-[var(--primary)]">عبدالله أحمد الحريتي</strong> • جميع الأبواب الثمانية عشر وجزئياتها (150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة • 435 مصطلحاً أصولياً • 784 مادة في نظام أصول فقه الحنابلة — أ.د. عبدالرحمن بن علي الحطّاب • حقيبة النظم الصغير من مختصر التحرير — د. عامر بن محمد فداء بهجت وفيض الخبير للشيخ محمد الملحم)</div>
     <div class="mt-1.5">
       للاقتراحات والملاحظات:
       <button type="button" onclick="switchTab('suggestions')" class="text-[var(--primary)] font-semibold hover:underline">صندوق الاقتراحات</button>
@@ -1111,6 +1320,7 @@
 
 <script src="./suggestions-config.js"></script>
 <script src="./data/nizam-usul-data.js"></script>
+<script src="./data/haqiba-nazm-data.js"></script>
 <script src="./data/subissues/wave1_muqaddimat_lugha.js"></script>
 <script src="./data/subissues/wave2_ahkam.js"></script>
 <script src="./data/subissues/wave3_adillah.js"></script>
@@ -3287,6 +3497,12 @@ function populateSuggestionTargetPicker(preselectValue) {
         label: `#${a.id} — ${a.label || `المادة ${a.id}`}: ${snippet}`
       };
     });
+  } else if (sectionVal === 'حقيبة النظم الصغير من مختصر التحرير') {
+    wrap.classList.remove('hidden');
+    label.textContent = 'اختر البيت أو الدرس أو المبحث من حقيبة النظم الصغير';
+    items = typeof window.getHaqibaSuggestionTargets === 'function'
+      ? window.getHaqibaSuggestionTargets()
+      : [];
   } else {
     wrap.classList.add('hidden');
     selectEl.innerHTML = '';
@@ -3726,13 +3942,15 @@ function switchTab(tabName) {
     btn.classList.toggle('active-tab', active);
     btn.classList.toggle('inactive-tab', !active);
   });
-  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'suggestions'].forEach(t => {
-    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'suggestions'].forEach(t => {
+    const el = document.getElementById(`tab-${t}`);
+    if (el) el.classList.toggle('hidden', t !== tabName);
   });
   if (tabName === 'sharh') renderIssueList();
   if (tabName === 'comparator') renderComparatorTab();
   if (tabName === 'glossary') renderGlossary();
   if (tabName === 'nizam') renderNizamTab();
+  if (tabName === 'haqiba' && typeof window.renderHaqibaTab === 'function') window.renderHaqibaTab();
   if (tabName === 'suggestions') renderLocalSuggestionsList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -3863,6 +4081,8 @@ searchInput.addEventListener('input', e => {
     if (nizamSearchInput) nizamSearchInput.value = val;
     state.nizamLimit = 40;
     renderNizamArticles();
+  } else if (state.activeTab === 'haqiba' && typeof window.setHaqibaQueryFromGlobal === 'function') {
+    window.setHaqibaQueryFromGlobal(val);
   } else {
     state.searchQuery = val;
     if (state.searchQuery.trim().length >= 2 && state.activeTab !== 'sharh') {
@@ -3887,6 +4107,8 @@ clearBtn.addEventListener('click', () => {
     if (nizamSearchInput) nizamSearchInput.value = '';
     state.nizamLimit = 40;
     renderNizamArticles();
+  } else if (state.activeTab === 'haqiba' && typeof window.setHaqibaQueryFromGlobal === 'function') {
+    window.setHaqibaQueryFromGlobal('');
   } else {
     renderIssueList();
   }
@@ -3934,6 +4156,9 @@ document.getElementById('closeMobileList').addEventListener('click', () => {
   document.getElementById('issueListPanel').classList.add('hidden');
 });
 
+// Expose state reference for modular field scripts
+window.state = state;
+
 // Initial render
 renderAnalysis();
 renderIssueList();
@@ -3942,6 +4167,12 @@ renderRoadmap();
 renderGlossary();
 initNizamTab();
 initSuggestionsTab();
+</script>
+<script src="./data/haqiba-nazm-ui.js"></script>
+<script>
+if (typeof window.initHaqibaTab === 'function') {
+  window.initHaqibaTab();
+}
 </script>
 </body>
 </html>
