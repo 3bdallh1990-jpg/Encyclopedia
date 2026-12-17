@@ -202,6 +202,62 @@
         radial-gradient(ellipse 90% 80% at 15% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
         var(--card);
     }
+    /* Tab 8: Shuruh Mukhtasar al-Tahrir (8 Commentaries) */
+    .shuruh-matn-inline {
+      font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      color: var(--nizam-article-color);
+      background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+      padding: 0.04rem 0.3rem;
+      border-radius: 0.32rem;
+    }
+    .shuruh-ayah-inline {
+      font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+      font-weight: 700;
+      color: var(--success);
+      background-color: color-mix(in srgb, var(--success) 9%, transparent);
+      padding: 0.04rem 0.32rem;
+      border-radius: 0.35rem;
+    }
+    .shuruh-page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: "Noto Naskh Arabic", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 11%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+      padding: 0.08rem 0.5rem;
+      border-radius: 999px;
+      margin: 0 0.2rem;
+      vertical-align: baseline;
+    }
+    .shuruh-page-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.65rem 0;
+      color: var(--muted-foreground);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .shuruh-page-divider::before,
+    .shuruh-page-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--card-border);
+    }
+    .shuruh-lead-label {
+      font-weight: 700;
+      color: var(--chart-1);
+    }
+    .shuruh-card-open {
+      border-color: var(--primary) !important;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 10%, transparent);
+    }
   </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='34' font-weight='bold' fill='white'>أ</text></svg>" />
 </head>
@@ -222,7 +278,7 @@
 
       <!-- Brief Project Overview -->
       <p class="max-w-3xl mx-auto text-xs sm:text-sm md:text-base prose-ar text-[var(--muted-foreground)] m-0">
-        الشرح الموحّد لمتن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> في أصول الفقه على مذهب الإمام أحمد بن حنبل رحمه الله؛ يجمع ويحرّر زبدة الشروح الثلاثة الكبرى: <strong class="text-[var(--foreground)]">التحبير</strong> للمرداوي، و<strong class="text-[var(--foreground)]">شرح الكوكب المنير</strong> لابن النجار، و<strong class="text-[var(--foreground)]">الذخر الحرير</strong> للبعلي، مع التوثيق بالنصوص الحرفية من تطبيق تراث والمكتبة الشاملة ومكتبة المصادر الحنبلية والأصولية المساندة (تحقيق د. المطيري للمتن، أصول الفقه لابن مفلح، العدة، التمهيد، الواضح، المسودة، شرح مختصر الروضة، إتحاف ذوي البصائر، شرح د. عياض السلمي، والتشجير المختصر) في <strong class="text-[var(--primary)]">150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة</strong>، ومعجمٍ شاملٍ يضم <strong class="text-[var(--primary)]">435 مصطلحاً أصولياً</strong>، وحقلٍ مستقلٍّ لكتاب <strong class="text-[var(--foreground)]">«نظام أصول فقه الحنابلة»</strong> (<strong class="text-[var(--primary)]">784 مادة</strong> مع شرحها من التحبير، جمع ومراجعة <strong class="text-[var(--foreground)]">أ.د. عبدالرحمن بن علي الحطّاب</strong>)، وحقلٍ متكاملٍ لـ<strong class="text-[var(--foreground)]">«حقيبة النظم الصغير من مختصر التحرير»</strong> (إعداد <strong class="text-[var(--foreground)]">د. عامر بن محمد فداء بهجت</strong>، ومعه <strong class="text-[var(--foreground)]">فيض الخبير</strong> للشيخ <strong class="text-[var(--foreground)]">محمد الملحم</strong>، في <strong class="text-[var(--primary)]">8 أقسام فرعية</strong> وخدماتها الإلكترونية التفاعلية).
+        الشرح الموحّد لمتن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> في أصول الفقه على مذهب الإمام أحمد بن حنبل رحمه الله؛ يجمع ويحرّر زبدة الشروح الثلاثة الكبرى: <strong class="text-[var(--foreground)]">التحبير</strong> للمرداوي، و<strong class="text-[var(--foreground)]">شرح الكوكب المنير</strong> لابن النجار، و<strong class="text-[var(--foreground)]">الذخر الحرير</strong> للبعلي، مع التوثيق بالنصوص الحرفية من تطبيق تراث والمكتبة الشاملة ومكتبة المصادر الحنبلية والأصولية المساندة (تحقيق د. المطيري للمتن، أصول الفقه لابن مفلح، العدة، التمهيد، الواضح، المسودة، شرح مختصر الروضة، إتحاف ذوي البصائر، شرح د. عياض السلمي، والتشجير المختصر) في <strong class="text-[var(--primary)]">150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة</strong>، وحقلٍ مستقلٍّ يضمّ النصوص الكاملة لـ<strong class="text-[var(--foreground)]">«شروح مختصر التحرير الثمانية»</strong> (ابن النجار، البعلي، السعدي، ابن عثيمين، عياض السلمي، سليمان الرحيلي، حمد الحمد، وأحمد الحازمي) مفهرسةً على الـ<strong class="text-[var(--primary)]">576 جزئية</strong> بأرقام صفحاتها ومصوراتها، ومعجمٍ شاملٍ يضم <strong class="text-[var(--primary)]">435 مصطلحاً أصولياً</strong>، وحقلٍ لكتاب <strong class="text-[var(--foreground)]">«نظام أصول فقه الحنابلة»</strong> (<strong class="text-[var(--primary)]">784 مادة</strong> مع شرحها من التحبير، جمع ومراجعة <strong class="text-[var(--foreground)]">أ.د. عبدالرحمن بن علي الحطّاب</strong>)، وحقلٍ متكاملٍ لـ<strong class="text-[var(--foreground)]">«حقيبة النظم الصغير من مختصر التحرير»</strong> (إعداد <strong class="text-[var(--foreground)]">د. عامر بن محمد فداء بهجت</strong>، ومعه <strong class="text-[var(--foreground)]">فيض الخبير</strong> للشيخ <strong class="text-[var(--foreground)]">محمد الملحم</strong>، في <strong class="text-[var(--primary)]">8 أقسام فرعية</strong> وخدماتها الإلكترونية التفاعلية).
       </p>
 
       <!-- Author Credit -->
@@ -260,8 +316,11 @@
         <button data-tab="haqiba" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
           7. حقيبة النظم الصغير من مختصر التحرير
         </button>
+        <button data-tab="shuruh" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+          8. شروح مختصر التحرير (8 شروح • 576 جزئية)
+        </button>
         <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          8. الاقتراحات والملاحظات
+          9. الاقتراحات والملاحظات
         </button>
       </nav>
 
@@ -272,7 +331,7 @@
             <input
               id="globalSearch"
               type="search"
-              placeholder="ابحث في المسائل، المصطلحات، مواد النظام، حقيبة النظم الصغير..."
+              placeholder="ابحث في المسائل، شروح المختصر، المصطلحات، مواد النظام، حقيبة النظم..."
               class="w-full text-xs sm:text-sm rounded-lg px-3 py-1.5 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             />
           </div>
@@ -1029,13 +1088,138 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 8: VISITOR SUGGESTIONS & NOTES ==================== -->
+    <!-- ==================== TAB 8: SHURUH MUKHTASAR AL-TAHRIR (8 COMMENTARIES • 576 SUB-ISSUES) ==================== -->
+    <section id="tab-shuruh" class="hidden space-y-4">
+      <!-- 1. Scholarly Overview & 8 Books Directory Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
+          <div class="space-y-1.5">
+            <h2 class="text-base sm:text-xl font-bold leading-snug text-[var(--foreground)] m-0">
+              ثامناً: شروح مختصر التحرير (8 شروح معتمدة • 150 مسألة • 576 مسألة جزئية)
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
+              النصوص الكاملة غير المنقوصة لثمانية شروحٍ أصوليةٍ معتمدةٍ على متن <strong class="text-[var(--foreground)]">«مختصر التحرير»</strong> لابن النجار الفتوحي رحمه الله، مفهرسةً ومربوطةً بدقّةٍ على <strong class="text-[var(--primary)]">المسائل الـ 150 والمسائل الجزئية الـ 576</strong> نفسها في الشرح الموحّد؛ مع إبراز أرقام الصفحات المطبوعة وصفحات الـ PDF وروابط المصورات في قوقل درايف وإمكانية فتح عدة شروح معاً للمقارنة العلمية المباشرة.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-md tint-primary border font-semibold text-[var(--primary)]">8 شروح تراثية ومعاصرة</span>
+              <span class="px-2.5 py-1 rounded-md tint-success border font-semibold text-[var(--success)]">150 مسألة • 576 جزئية</span>
+            </div>
+            <button
+              id="shuruhBooksDirToggleBtn"
+              type="button"
+              onclick="toggleShuruhBooksDirectory()"
+              aria-expanded="false"
+              aria-controls="shuruhBooksDirectoryPanel"
+              class="px-3.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition"
+            >
+              بطاقات التعريف بالشروح الثمانية ومصوراتها (8)
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible 8 Books Metadata & Google Drive Links Shelf -->
+        <div id="shuruhBooksDirectoryPanel" class="hidden space-y-3 pt-1">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-bold text-[var(--primary)] m-0">الشروح الثمانية المعتمدة بترتيبها التاريخي والعلمي:</h3>
+            <button
+              type="button"
+              onclick="toggleShuruhBooksDirectory(false)"
+              class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            >إغلاق ✕</button>
+          </div>
+          <div id="shuruhBooksDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 2. Category Filters (Exact 12 Categories of Unified Sharh) & Search Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- 12 Category Pills -->
+        <div class="flex items-center gap-1.5 flex-wrap" id="shuruhCategoryFilters">
+          <button type="button" data-shuruh-cat="all" class="shuruh-cat-btn active-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">الكل (150)</button>
+          <button type="button" data-shuruh-cat="muqaddimat" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">المقدمات (6)</button>
+          <button type="button" data-shuruh-cat="lughawiyat" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">المباحث اللغوية (9)</button>
+          <button type="button" data-shuruh-cat="pre_ahkam" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">مقدمات الأحكام (2)</button>
+          <button type="button" data-shuruh-cat="taklifi" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">الأحكام التكليفية (11)</button>
+          <button type="button" data-shuruh-cat="wadai" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">الوضع والتكليف (4)</button>
+          <button type="button" data-shuruh-cat="adillah" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">الكتاب والسنة والإجماع (22)</button>
+          <button type="button" data-shuruh-cat="amr_nahy" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">الأمر والنهي (14)</button>
+          <button type="button" data-shuruh-cat="amm_takhsis" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">العام والتخصيص (17)</button>
+          <button type="button" data-shuruh-cat="dalalat_naskh" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">الدلالات والنسخ (22)</button>
+          <button type="button" data-shuruh-cat="qiyas" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">القياس والجدل (21)</button>
+          <button type="button" data-shuruh-cat="istidlal_ijtihad" class="shuruh-cat-btn inactive-tab px-3 py-1.5 rounded-lg border text-xs font-semibold">الاستدلال والاجتهاد والتعارض (22)</button>
+        </div>
+
+        <!-- Search & Mobile Index Row -->
+        <div class="flex flex-col lg:flex-row lg:items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <input
+              id="shuruhSearchInput"
+              type="search"
+              placeholder="ابحث برقم الجزئية (مثل 2.1)، أو في متن ومسائل المختصر، أو داخل شروح الجزئية الحالية..."
+              class="w-full text-xs sm:text-sm rounded-lg px-3 py-2 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button
+              id="shuruhDeepSearchBtn"
+              type="button"
+              onclick="runShuruhDeepSearch()"
+              class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] hover:border-[var(--primary)] transition"
+              title="البحث الشامل عن العبارة في كامل نصوص الشروح الثمانية عبر جميع الحزم الـ 15"
+            >
+              بحث شامل في نصوص الشروح الثمانية
+            </button>
+            <button
+              id="shuruhResetFiltersBtn"
+              type="button"
+              onclick="resetShuruhFilters()"
+              class="hidden px-3 py-2 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition"
+            >
+              إعادة ضبط
+            </button>
+            <button
+              id="shuruhMobileListToggle"
+              type="button"
+              class="md:hidden px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold"
+            >
+              فهرس المسائل
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Full-Corpus Deep Search Results Panel (shown on demand) -->
+      <div id="shuruhDeepSearchPanel" class="hidden bg-[var(--card)] border-2 border-[var(--primary)] rounded-xl"></div>
+
+      <!-- 4. Master-Detail Grid (Matches Tab 2 Unified Sharh 100%) -->
+      <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4 items-start">
+        <!-- Sidebar Issue & Sub-Issue Tree -->
+        <aside id="shuruhIssueListPanel" class="hidden md:block bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
+          <div class="flex items-center justify-between px-1 pb-2 border-b border-[var(--card-border)]">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">فهرس المسائل (<span id="shuruhFilteredCount">150</span>)</span>
+            <button id="shuruhCloseMobileList" type="button" class="md:hidden text-xs text-[var(--link)] font-bold">إغلاق</button>
+          </div>
+          <div id="shuruhIssueList" class="space-y-1.5"></div>
+        </aside>
+
+        <!-- Main Detail View: Sub-Issue Matn Card + 8 Commentaries -->
+        <article id="shuruhDetail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0 space-y-5">
+          <!-- Dynamically populated by data/shuruh-mukhtasar-ui.js -->
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: VISITOR SUGGESTIONS & NOTES ==================== -->
     <section id="tab-suggestions" class="hidden space-y-5">
       <!-- Overview Banner -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
           <div class="space-y-1">
-            <h2 class="text-base sm:text-lg font-bold">ثامناً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
+            <h2 class="text-base sm:text-lg font-bold">تاسعاً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
               نرحّب بملاحظات الباحثين وطلبة العلم والزوار الكرام: سواء كانت تصحيحاً علمياً، أو تنبيهاً على خطأ مطبعي أو تشكيل، أو إضافة فائدة أو عزوٍ من كتب الأصول، أو مقترحاً لتطوير واجهة الموسوعة. تُجمع جميع المشاركات تلقائياً في سجل Excel منظم، وتُعرض للمراجعة والتحقيق <strong class="text-[var(--foreground)]">مساء كل يوم سبت</strong> لاعتماد المناسب منها وتحديث الموسوعة به.
             </p>
@@ -1127,6 +1311,7 @@
                   <option value="معجم المصطلحات الأصولية">معجم المصطلحات الأصولية (مصطلح من 435 مصطلحاً)</option>
                   <option value="نظام أصول فقه الحنابلة (784 مادة)">نظام أصول فقه الحنابلة (784 مادة)</option>
                   <option value="حقيبة النظم الصغير من مختصر التحرير">حقيبة النظم الصغير من مختصر التحرير (8 أقسام فرعية)</option>
+                  <option value="شروح مختصر التحرير (8 شروح)">شروح مختصر التحرير (8 شروح • 576 جزئية)</option>
                   <option value="التحليل المقارن ومقارنة الشروح">التحليل المقارن ومقارنة الشروح</option>
                   <option value="خريطة الأبواب">خريطة أبواب مختصر التحرير</option>
                   <option value="نسخة PDF أو Word">نسخة PDF أو Word المحمّلة</option>
@@ -1304,7 +1489,7 @@
 
   <footer class="max-w-7xl mx-auto px-3 sm:px-6 py-5 mt-4 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
     <div class="font-bold text-[var(--foreground)]">موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»</div>
-    <div class="mt-1">إعداد: <strong class="text-[var(--primary)]">عبدالله أحمد الحريتي</strong> • جميع الأبواب الثمانية عشر وجزئياتها (150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة • 435 مصطلحاً أصولياً • 784 مادة في نظام أصول فقه الحنابلة — أ.د. عبدالرحمن بن علي الحطّاب • حقيبة النظم الصغير من مختصر التحرير — د. عامر بن محمد فداء بهجت وفيض الخبير للشيخ محمد الملحم)</div>
+    <div class="mt-1">إعداد: <strong class="text-[var(--primary)]">عبدالله أحمد الحريتي</strong> • جميع الأبواب الثمانية عشر وجزئياتها (150 مسألة أصولية مقسّمة إلى 576 مسألة جزئية محقّقة • شروح مختصر التحرير الثمانية الكاملة على الـ 576 جزئية • 435 مصطلحاً أصولياً • 784 مادة في نظام أصول فقه الحنابلة — أ.د. عبدالرحمن بن علي الحطّاب • حقيبة النظم الصغير من مختصر التحرير — د. عامر بن محمد فداء بهجت وفيض الخبير للشيخ محمد الملحم)</div>
     <div class="mt-1.5">
       للاقتراحات والملاحظات:
       <button type="button" onclick="switchTab('suggestions')" class="text-[var(--primary)] font-semibold hover:underline">صندوق الاقتراحات</button>
@@ -1329,6 +1514,7 @@
 <script src="./data/subissues/wave6_qiyas.js"></script>
 <script src="./data/subissues/wave7_istidlal_ijtihad.js"></script>
 <script src="./data/subissues/manifest.js"></script>
+<script src="./data/shuruh/manifest.js"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -2030,9 +2216,14 @@ function renderIssueDetail(item, filteredList) {
                 </div>
                 <h3 class="text-sm sm:text-lg font-bold leading-snug">${highlight(s.title, q)}</h3>
               </div>
-              <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition shrink-0">
-                نسخ هذه الجزئية
-              </button>
+              <div class="flex items-center gap-2 flex-wrap shrink-0">
+                <button type="button" onclick="openShuruhForSubIssue(${item.id}, '${s.id}')" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition">
+                  شروح مختصر التحرير (8) ←
+                </button>
+                <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                  نسخ هذه الجزئية
+                </button>
+              </div>
             </div>
             ${renderFivePillarsBody(s, q, true)}
           </section>
@@ -2047,9 +2238,14 @@ function renderIssueDetail(item, filteredList) {
                 </div>
                 <h3 class="text-sm sm:text-lg font-bold leading-snug">${highlight(activeSub.title, q)}</h3>
               </div>
-              <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${activeSub.id}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition shrink-0">
-                نسخ هذه الجزئية
-              </button>
+              <div class="flex items-center gap-2 flex-wrap shrink-0">
+                <button type="button" onclick="openShuruhForSubIssue(${item.id}, '${activeSub.id}')" class="px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition">
+                  شروح مختصر التحرير (8) ←
+                </button>
+                <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${activeSub.id}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                  نسخ هذه الجزئية
+                </button>
+              </div>
             </div>
             ${renderFivePillarsBody(activeSub, q, true)}
           </div>
@@ -3503,6 +3699,12 @@ function populateSuggestionTargetPicker(preselectValue) {
     items = typeof window.getHaqibaSuggestionTargets === 'function'
       ? window.getHaqibaSuggestionTargets()
       : [];
+  } else if (sectionVal === 'شروح مختصر التحرير (8 شروح)') {
+    wrap.classList.remove('hidden');
+    label.textContent = 'اختر المسألة الجزئية من شروح مختصر التحرير (576 جزئية)';
+    items = typeof window.getShuruhSuggestionTargets === 'function'
+      ? window.getShuruhSuggestionTargets()
+      : [];
   } else {
     wrap.classList.add('hidden');
     selectEl.innerHTML = '';
@@ -3942,7 +4144,7 @@ function switchTab(tabName) {
     btn.classList.toggle('active-tab', active);
     btn.classList.toggle('inactive-tab', !active);
   });
-  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'suggestions'].forEach(t => {
+  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'suggestions'].forEach(t => {
     const el = document.getElementById(`tab-${t}`);
     if (el) el.classList.toggle('hidden', t !== tabName);
   });
@@ -3951,6 +4153,7 @@ function switchTab(tabName) {
   if (tabName === 'glossary') renderGlossary();
   if (tabName === 'nizam') renderNizamTab();
   if (tabName === 'haqiba' && typeof window.renderHaqibaTab === 'function') window.renderHaqibaTab();
+  if (tabName === 'shuruh' && typeof window.renderShuruhTab === 'function') window.renderShuruhTab();
   if (tabName === 'suggestions') renderLocalSuggestionsList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -4083,6 +4286,8 @@ searchInput.addEventListener('input', e => {
     renderNizamArticles();
   } else if (state.activeTab === 'haqiba' && typeof window.setHaqibaQueryFromGlobal === 'function') {
     window.setHaqibaQueryFromGlobal(val);
+  } else if (state.activeTab === 'shuruh' && typeof window.setShuruhQueryFromGlobal === 'function') {
+    window.setShuruhQueryFromGlobal(val);
   } else {
     state.searchQuery = val;
     if (state.searchQuery.trim().length >= 2 && state.activeTab !== 'sharh') {
@@ -4109,6 +4314,8 @@ clearBtn.addEventListener('click', () => {
     renderNizamArticles();
   } else if (state.activeTab === 'haqiba' && typeof window.setHaqibaQueryFromGlobal === 'function') {
     window.setHaqibaQueryFromGlobal('');
+  } else if (state.activeTab === 'shuruh' && typeof window.setShuruhQueryFromGlobal === 'function') {
+    window.setShuruhQueryFromGlobal('');
   } else {
     renderIssueList();
   }
@@ -4156,8 +4363,10 @@ document.getElementById('closeMobileList').addEventListener('click', () => {
   document.getElementById('issueListPanel').classList.add('hidden');
 });
 
-// Expose state reference for modular field scripts
+// Expose state & core data references for modular field scripts
 window.state = state;
+window.ISSUES = ISSUES;
+window.getSubIssuesForParent = getSubIssuesForParent;
 
 // Initial render
 renderAnalysis();
@@ -4169,9 +4378,13 @@ initNizamTab();
 initSuggestionsTab();
 </script>
 <script src="./data/haqiba-nazm-ui.js"></script>
+<script src="./data/shuruh-mukhtasar-ui.js"></script>
 <script>
 if (typeof window.initHaqibaTab === 'function') {
   window.initHaqibaTab();
+}
+if (typeof window.initShuruhTab === 'function') {
+  window.initShuruhTab();
 }
 </script>
 </body>
