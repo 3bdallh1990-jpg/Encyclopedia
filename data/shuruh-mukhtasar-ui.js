@@ -17,6 +17,8 @@
     openBooks: {},          // { kawkab: true, dhukhr: true, ... }
     openUnavailableInfo: {},// { saadi: true } عند النقر على شرح غير متاح لمعرفة نطاق شرح المؤلف
     fontStep: 1,            // index in FONT_SIZES_REM (default 1.0rem)
+    showInlinePages: true,  // إظهار أو إخفاء شارات وفواصل الصفحات داخل السياق
+    wideLineSpacing: false, // التباعد بين السطور: false = مريح | true = واسع
     booksDirectoryOpen: false,
     loadingChunkFile: null,
     chunkError: null,
@@ -112,6 +114,8 @@
         if (typeof p.fontStep === 'number' && p.fontStep >= 0 && p.fontStep < FONT_SIZES_REM.length) {
           shuruhState.fontStep = p.fontStep;
         }
+        if (typeof p.showInlinePages === 'boolean') shuruhState.showInlinePages = p.showInlinePages;
+        if (typeof p.wideLineSpacing === 'boolean') shuruhState.wideLineSpacing = p.wideLineSpacing;
       }
     } catch (e) {
       // Ignore storage errors
@@ -122,10 +126,20 @@
     try {
       localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
         multiOpen: shuruhState.multiOpen,
-        fontStep: shuruhState.fontStep
+        fontStep: shuruhState.fontStep,
+        showInlinePages: shuruhState.showInlinePages,
+        wideLineSpacing: shuruhState.wideLineSpacing
       }));
     } catch (e) {
       // Ignore storage errors
+    }
+  }
+
+  function syncStickyHeaderOffset() {
+    if (typeof document === 'undefined') return;
+    const nav = document.querySelector('.sticky-nav-bar');
+    if (nav && nav.offsetHeight > 0) {
+      document.documentElement.style.setProperty('--shuruh-sticky-top', `${nav.offsetHeight}px`);
     }
   }
 
@@ -316,86 +330,594 @@
 
   /* -------------------- Scholarly Commentary Text Formatter (100% Verbatim) -------------------- */
 
-  const STANDALONE_PAGE_RE = /^\[(?:ج\s*[0-9٠-٩]+\s*\/\s*|الدرس\s*[0-9٠-٩]+\s*\/\s*)?ص\s*[0-9٠-٩]+(?:\s*[-–]\s*[0-9٠-٩]+)?\]$/;
+  const _DIAC_OPT = '[\\u064B-\\u065F\\u0670\\u0640]*';
+  const _BIDI_OPT = '[\\u200E\\u200F\\u202A-\\u202E]*';
 
-  const HONORIFIC_PAREN_RE = /^\((?:صلى الله عليه[^)]*|رضي الله عن[^)]*|رحمه الله[^)]*|رحمهم الله[^)]*|عز وجل|جل وعلا|سبحانه وتعالى|تعالى|عليه السلام|عليهم السلام|[0-9٠-٩\s،\-–]+)\)$/;
-
-  function classifyToken(token, bookKey) {
-    // 1. Inline page marker: [ج1 / ص 22] or [ص 44] or [الدرس 1 / ص 10]
-    if (/^\[(?:ج\s*[0-9٠-٩]+\s*\/\s*|الدرس\s*[0-9٠-٩]+\s*\/\s*)?ص\s*[0-9٠-٩]+(?:\s*[-–]\s*[0-9٠-٩]+)?\]$/.test(token)) {
-      return 'page';
-    }
-    // 2. Quranic verse brackets: ﴿...﴾ or {...} containing Arabic letters
-    if (token.startsWith('﴿') && token.endsWith('﴾')) {
-      return 'ayah';
-    }
-    if (token.startsWith('{') && token.endsWith('}') && /[\u0621-\u064A]/.test(token)) {
-      return 'ayah';
-    }
-    // 3. Guillemets «...» (primary Matn delimiter in Hamad, Uthaymeen, Dhukhr, Saadi, Ruhayli)
-    if (token.startsWith('«') && token.endsWith('»') && /[\u0621-\u064A]/.test(token)) {
-      return 'matn';
-    }
-    // 4. Double quotes "..." (primary Matn delimiter in Kawkab, also used in Sulami/Ruhayli/Hazimi)
-    if (token.startsWith('"') && token.endsWith('"') && /[\u0621-\u064A]/.test(token)) {
-      return 'matn';
-    }
-    // 5. Parentheses (...) (primary Matn delimiter in Dhukhr, Saadi, Hazimi, Sulami, Ruhayli)
-    if (token.startsWith('(') && token.endsWith(')')) {
-      if (HONORIFIC_PAREN_RE.test(token.trim())) return 'plain';
-      if (bookKey !== 'kawkab' && /[\u0621-\u064A]{2,}/.test(token)) {
-        return 'matn';
-      }
-    }
-    return 'plain';
+  function stripDiacritics(str) {
+    return String(str ?? '')
+      .replace(/[\u064B-\u065F\u0670\u0640\u200E\u200F\u202A-\u202E]/g, '')
+      .replace(/[أإآ]/g, 'ا');
   }
 
-  // Combined non-overlapping inline tokenizer preserving every single character
-  const INLINE_TOKEN_SPLIT_RE = /(\[(?:ج\s*[0-9٠-٩]+\s*\/\s*|الدرس\s*[0-9٠-٩]+\s*\/\s*)?ص\s*[0-9٠-٩]+(?:\s*[-–]\s*[0-9٠-٩]+)?\]|﴿[^﴾\n]{1,600}﴾|\{[^\{\}\n]{2,600}\}|«[^»\n]{1,260}»|"[^"\n]{1,260}"|\([^()\n]{2,260}\))/g;
+  function arPat(phrase) {
+    let out = '';
+    for (const ch of phrase) {
+      if (ch === ' ') {
+        out += '\\s+';
+      } else if ('أإآا'.includes(ch)) {
+        out += '[أإآا]' + _DIAC_OPT;
+      } else if (ch === 'ى') {
+        out += '[ىي]' + _DIAC_OPT;
+      } else if (/[\u0621-\u064A]/.test(ch)) {
+        out += ch + _DIAC_OPT;
+      } else {
+        out += ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+    }
+    return out;
+  }
 
-  const _D = '[\\u064B-\\u065F\\u0670]*';
-  const _QALA = '(?:ث' + _D + 'م' + _D + '\\s+)?(?:و' + _D + ')?(?:ق' + _D + 'ا' + _D + 'ل' + _D + '|ق' + _D + 'و' + _D + 'ل' + _D + 'ه' + _D + ')';
-  const _WHO = 'ا' + _D + 'ل' + _D + '(?:م' + _D + 'ص' + _D + 'ن' + _D + 'ف' + _D + '|م' + _D + 'ؤ' + _D + 'ل' + _D + 'ف' + _D + '|ش' + _D + 'ا' + _D + 'ر' + _D + 'ح' + _D + '|ن' + _D + 'ا' + _D + 'ظ' + _D + 'م' + _D + '|ش' + _D + 'ي' + _D + 'خ' + _D + ')';
-  const _RAH = 'ر' + _D + 'ح' + _D + 'م' + _D + 'ه' + _D + '\\s+ا' + _D + 'ل' + _D + 'ل' + _D + 'ه' + _D + '(?:\\s+ت' + _D + 'ع' + _D + 'ا' + _D + 'ل' + _D + 'ى' + _D + ')?';
-  const LEAD_LABEL_RE = new RegExp(
-    '^(' +
-      '\\((?:المتن|الشرح)\\)\\s*:?' +
-      '|الش' + _D + 'ر' + _D + 'ح' + _D + '\\s*:' +
-      '|' + _QALA + '\\s+' + _WHO + '(?:\\s+' + _RAH + ')?\\s*:?' +
-      '|' + _QALA + '\\s+' + _RAH + '\\s*:?' +
-      '|' + _QALA + '\\s*:' +
+  function arAlt(phrases) {
+    return '(?:' + phrases.map(arPat).join('|') + ')';
+  }
+
+  const PAGE_TAG_INNER = '\\[(?:(?:ج|مج|مجلد|الدرس)\\s*[0-9٠-٩]+\\s*\\/\\s*)?ص\\s*:?\\s*[0-9٠-٩]+(?:\\s*[-–]\\s*[0-9٠-٩]+)?\\]';
+  const STANDALONE_PAGE_RE = new RegExp('^' + _BIDI_OPT + PAGE_TAG_INNER + _BIDI_OPT + '$');
+  const INLINE_PAGE_GLOBAL_RE = new RegExp('(' + PAGE_TAG_INNER + ')', 'g');
+
+  // Footnote line: [حاشية: ...] or [حاشية ١: ...]
+  const FOOTNOTE_BRACKET_RE = new RegExp(
+    '^' + _BIDI_OPT + '\\[' + arPat('حاشية') + '(?:\\s*([^\\]:]{1,24}))?\\s*:\\s*([\\s\\S]+)\\]' + _BIDI_OPT + '$'
+  );
+
+  // Surah citation right after an ayah: [البقرة: 275] or [النساء: 31-32]
+  const LEADING_AYAH_REF_BRACKET_RE = /^(\s*)(\[(?!\s*(?:ج|مج|مجلد|الدرس|ص|حاشية|حاشيه)(?=$|[\s:/0-9٠-٩\-–\]]))[^\[\]:\n]{2,38}:\s*[0-9٠-٩]+(?:\s*[-–،,]\s*[0-9٠-٩]+)*\])/;
+  const PAREN_AYAH_REF_RE = /^\((?:سورة\s+)?(?!ص\s*:?)[أإآابتثجحخدذرزسشصضطظعغفقكلمنهويىئءؤة\u064B-\u065F\u0670\s]{2,30}:\s*[0-9٠-٩]+(?:\s*[-–،,]\s*[0-9٠-٩]+)*\)$/;
+
+  // Non-Matn parenthetical exclusions: prayers/honorifics, numbers, citations like (رواه مسلم), single letter
+  const _AR_END = '(?=$|[\\s:،,.\\-–/0-9٠-٩])';
+  const NON_MATN_PAREN_PLAIN_RE = new RegExp(
+    '^(?:' +
+      'صلى\\s+الله\\s+عليه[^)]*' +
+      '|عليه\\s+(?:الصلا[ةه]\\s+والسلام|السلام)' +
+      '|عليهم\\s+السلام|عليها\\s+السلام' +
+      '|رضي\\s+الله\\s+عن[^)]*' +
+      '|رحمه\\s+الله[^)]*|رحمهم\\s+الله[^)]*|رحمها\\s+الله[^)]*' +
+      '|حفظه\\s+الله[^)]*|غفر\\s+الله[^)]*|تغمده\\s+الله[^)]*|عفا\\s+الله[^)]*|قدس\\s+الله[^)]*' +
+      '|عز\\s+وجل|جل\\s+وعلا|جل\\s+ذكره|جل\\s+جلاله|سبحانه(?:\\s+وتعالى)?|تعالى|تبارك\\s+وتعالى' +
+      '|(?:رواه|اخرجه|اخرجاه|متفق\\s+عليه|انظر|ينظر|راجع|تقدم|سياتي|حاشي[ةه]|بتصرف|باختصار|اه|انتهى|صحيح\\s+البخاري|صحيح\\s+مسلم|البخاري|مسلم|ابو\\s+داود|الترمذي|النسائي|ابن\\s+ماجه|احمد|الدارقطني|البيهقي|الحاكم)' + _AR_END + '[^)]*' +
+      '|(?:ص|ج|مج|صفح[ةه]|رقم|ط|حديث\\s+رقم)' + _AR_END + '[^)]*' +
+      '|المتن|الشرح|فصل|باب|تنبيه|فائد[ةه]' +
+    ')$'
+  );
+
+  // Quranic context cues (after stripping scholar honorifics like "رحمه الله تعالى")
+  const SCHOLAR_HONORIFIC_TAALA_RE = /(?:رحمه|رحمهم|رحمها|حفظه|وفقه|تغمده|اثابه|غفر)\s+الله(?:\s+له)?\s+تعالى/g;
+  const QURAN_BEFORE_CUE_RE = /(?:تعالى|سبحانه|عز\s+وجل|جل\s+ذكره|جل\s+وعلا|ربنا\s+وعز|التنزيل|اي[ةه]|الاي[ةه]|الايات|سور[ةه]|القران|المصحف|كتابه|كقوله\s*:)/;
+
+  // Explicit Matn / Sharh Structural Headers
+  const EXPLICIT_MATN_HEADER_RE = new RegExp('^' + _BIDI_OPT + '(?:\\(' + arPat('المتن') + '\\)|\\[' + arPat('المتن') + '\\]|' + arPat('المتن') + '\\s*:)' + '\\s*:?\\s*$');
+  const QALA_MUSANNIF_STANDALONE_RE = new RegExp(
+    '^' + _BIDI_OPT + '(' + arPat('قال المصنف') + '(?:\\s+' + arPat('رحمه الله') + '(?:\\s+' + arPat('تعالى') + ')?)?\\s*:)' + '\\s*(.*)$'
+  );
+  const EXPLICIT_SHARH_HEADER_RE = new RegExp(
+    '^' + _BIDI_OPT + '(' + '\\(' + arPat('الشرح') + '\\)\\s*:?|\\[' + arPat('الشرح') + '\\]\\s*:?|' + arPat('الشرح') + '\\s*:' + ')\\s*(.*)$'
+  );
+
+  // Sub-headings: [خطبة الكتاب], (فَصْلٌ), فصل في ..., (الدرس الرابع), الدرس (5) من شرح ...
+  const SUB_HEADING_PLAIN_RE = /^(?:\(?\s*(?:فصل|باب|مقدمه|مقدمة|تمهيد|خاتمه|خاتمة)\s*\)?(?:\s*[:\-–]?\s*في\s+[^.؟]{2,60})?|\(?\s*(?:الدرس|المجلس)\s+(?:\(?[0-9٠-٩]+\)?|الاول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي\s+عشر|الثاني\s+عشر|الثالث\s+عشر|الرابع\s+عشر|الخامس\s+عشر)[^.؟]{0,85}\)?)$/;
+
+  // List & Division Markers at start of paragraph
+  const _ORDINAL_ADVERBS = [
+    'أولا', 'ثانيا', 'ثالثا', 'رابعا', 'خامسا', 'سادسا', 'سابعا', 'ثامنا', 'تاسعا', 'عاشرا',
+    'حادي عشر', 'ثاني عشر', 'الحادي عشر', 'الثاني عشر'
+  ];
+  const _ORDINALS_DEF = [
+    'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر',
+    'الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة'
+  ];
+  const _ORDINALS_PRON = [
+    'أحدها', 'أحدهما', 'إحداها', 'إحداهما', 'ثانيها', 'ثانيهما', 'ثالثها', 'ثالثهما', 'رابعها', 'خامسها', 'سادسها'
+  ];
+  const _DIVISION_NOUNS = [
+    'الوجه', 'الأمر', 'القسم', 'الشرط', 'الركن', 'النوع', 'المرتبة', 'المسألة', 'المقام', 'البحث', 'المبحث',
+    'الفرع', 'الضابط', 'الأصل', 'المعنى', 'القول', 'المذهب', 'الدليل', 'المثال', 'الصورة', 'الحال', 'الحالة', 'التقسيم'
+  ];
+
+  const LIST_MARKER_RE = new RegExp(
+    '^' + _BIDI_OPT + '(' +
+      '\\(\\([0-9٠-٩]{1,2}\\)\\)\\s*[-–:]?' +
+      '|\\([0-9٠-٩]{1,2}\\)\\s*[-–:]?' +
+      '|[0-9٠-٩]{1,2}\\s*[-–.)](?=\\s)' +
+      '|\\([أبجدهوزحطيك]\\)\\s*[-–:]' +
+      '|(?:[•●▪◆]\\s+)?' + arAlt(_DIVISION_NOUNS) + '\\s+' + arAlt(_ORDINALS_DEF) + '\\s*:' +
+      '|[•●▪◆](?=\\s)' +
+      '|' + arAlt(_ORDINAL_ADVERBS) + '\\s*[:\\-–]' +
+      '|' + arAlt([..._ORDINALS_DEF, ..._ORDINALS_PRON]) + '\\s*:' +
+    ')\\s+([\\s\\S]+)$'
+  );
+
+  // Lead Labels at start of paragraph: Expository vs Pivot/Dialectical
+  const _PIVOT_LEAD_PHRASES = [
+    'فإن قيل', 'إن قيل', 'فإن قلت', 'إن قلت', 'ويرد عليه', 'وقد يرد عليه', 'واعترض', 'فإن اعترض',
+    'قلنا', 'فقلنا', 'قلت', 'فقلت', 'والجواب', 'فالجواب', 'يجاب', 'ويجاب', 'وأجيب',
+    'تنبيه هام', 'تنبيهان', 'تنبيه', 'فائدتان', 'فوائد', 'فائدة', 'قاعدة', 'ضابط', 'لطيفة', 'تتمة', 'فرع',
+    'والحاصل', 'وحاصله', 'والخلاصة', 'وخلاصة ذلك', 'والصحيح', 'والصواب', 'والراجح', 'والمختار', 'والتحقيق', 'والأظهر', 'والأقرب'
+  ];
+
+  const _EXPOSITORY_LEAD_PHRASES = [
+    'يعني', 'أي', 'المعنى', 'ومعناه', 'معناه', 'والمراد', 'المراد', 'والمقصود', 'المقصود', 'ومراده',
+    'بيان ذلك', 'توضيح ذلك', 'ووجه ذلك', 'ودليل الحصر', 'ودليل ذلك', 'ودليله', 'الدليل',
+    'مثاله', 'ومثاله', 'مثال ذلك', 'ومثال ذلك', 'الشاهد', 'ومحل الشاهد', 'محل الشاهد', 'ووجه الدلالة', 'وجه الدلالة'
+  ];
+
+  const _QALA_VERB = '(?:' + arPat('ثم') + '\\s+)?(?:' + arAlt(['و', 'ف']) + ')?' + arAlt(['قال', 'قوله', 'يقول']);
+  const _QALA_ACTOR = arAlt(['المصنف', 'المؤلف', 'الشارح', 'الناظم', 'الشيخ', 'ابن النجار', 'المرداوي']);
+  const _QALA_RAH = arPat('رحمه الله') + '(?:\\s+' + arPat('تعالى') + ')?';
+
+  const PIVOT_LEAD_RE = new RegExp(
+    '^' + _BIDI_OPT + '(' + arAlt(_PIVOT_LEAD_PHRASES) + '\\s*:)'
+  );
+
+  const EXPOSITORY_LEAD_RE = new RegExp(
+    '^' + _BIDI_OPT + '(' +
+      _QALA_VERB + '\\s+' + _QALA_ACTOR + '(?:\\s+' + _QALA_RAH + ')?\\s*:?' +
+      '|' + _QALA_VERB + '\\s+' + _QALA_RAH + '\\s*:?' +
+      '|' + _QALA_VERB + '\\s*:' +
+      '|(?:' + arAlt(['وقوله', 'قوله', 'فإن قوله']) + ')(?=\\s*[«"(])' +
+      '|' + arAlt(_EXPOSITORY_LEAD_PHRASES) + '\\s*:' +
     ')'
   );
 
-  function formatParagraphInline(line, bookKey, rx) {
+  // Mid-paragraph Discourse Keys (only after start-of-post-quote segment or punctuation/whitespace boundary)
+  const _INLINE_PIVOT_KEYS = [
+    'فإن قيل', 'إن قيل', 'فإن قلت', 'إن قلت', 'قلنا', 'فقلنا', 'قلت',
+    'والجواب', 'فالجواب', 'وأجيب', 'ويجاب', 'تنبيه', 'فائدة',
+    'والحاصل', 'والخلاصة', 'والصحيح', 'والصواب', 'والراجح', 'والتحقيق'
+  ];
+  const _INLINE_EXPOSITORY_KEYS = [
+    'يعني', 'أي', 'والمراد', 'المراد', 'والمقصود', 'ومعناه',
+    'الشاهد', 'ومحل الشاهد', 'ووجه الدلالة', 'مثاله', 'ومثاله', 'مثال ذلك', 'وقوله', 'قوله'
+  ];
+
+  const INLINE_DISCOURSE_RE = new RegExp(
+    '(^|[\\s.،,؛:؟!ـ])(?:(' + arAlt(_INLINE_PIVOT_KEYS) + '\\s*:)|(' + arAlt(_INLINE_EXPOSITORY_KEYS) + '\\s*:))',
+    'g'
+  );
+
+  // Combined non-overlapping inline tokenizer preserving every character
+  const INLINE_TOKEN_SPLIT_RE = new RegExp(
+    '(' +
+      PAGE_TAG_INNER +
+      '|﴿[^﴾]{1,900}﴾' +
+      '|\\{[^\\{\\}]{2,900}\\}' +
+      '|\\(\\([^()]{2,650}\\)\\)' +
+      '|«[^»]{1,480}»' +
+      '|"[^"]{1,480}"' +
+      '|\\([^()]{1,480}\\)' +
+    ')',
+    'g'
+  );
+
+  function parseFootnoteLine(trimmed) {
+    const m = FOOTNOTE_BRACKET_RE.exec(trimmed);
+    if (!m) return null;
+    const numPart = (m[1] || '').trim();
+    const bodyPart = (m[2] || '').trim();
+    return numPart ? `(${numPart}) ${bodyPart}` : bodyPart;
+  }
+
+  function isSubHeadingLine(trimmed) {
+    if (!trimmed || trimmed.length > 95) return false;
+    if (STANDALONE_PAGE_RE.test(trimmed)) return false;
+    if (FOOTNOTE_BRACKET_RE.test(trimmed)) return false;
+    // Bracketed section heading like [خطبة الكتاب] or [(فَصْلٌ)]
+    if (/^\[[^\[\]]{2,80}\]$/.test(trimmed) && !trimmed.includes(':')) {
+      return true;
+    }
+    const plain = stripDiacritics(trimmed).trim();
+    if (/[.؟!]/.test(plain)) return false;
+    return SUB_HEADING_PLAIN_RE.test(plain);
+  }
+
+  function matchLeadLabel(text) {
+    const pm = PIVOT_LEAD_RE.exec(text);
+    if (pm) {
+      return { label: pm[1], rest: text.slice(pm[0].length), isPivot: true };
+    }
+    const em = EXPOSITORY_LEAD_RE.exec(text);
+    if (em) {
+      return { label: em[1], rest: text.slice(em[0].length), isPivot: false };
+    }
+    return null;
+  }
+
+  function isQuranicBraceToken(token, bookKey, beforeCtx, afterCtx, prevWasAyah) {
+    if (!/[\u0621-\u064A]/.test(token)) return false;
+    // Shamela texts (Kawkab & Dhukhr) exclusively encode Quranic verses in {...}
+    if (bookKey === 'kawkab' || bookKey === 'dhukhr') return true;
+    // Uthmani script markers inside {...}
+    if (/[ٱ۞۩\u06DF-\u06ED]/.test(token)) return true;
+    // Immediately followed by [سورة: رقم] or "الآية"
+    if (LEADING_AYAH_REF_BRACKET_RE.test(afterCtx)) return true;
+    const afterPlain = stripDiacritics(afterCtx).trim();
+    if (/^الاي[ةه](?=$|[\s.،,؛:؟!()\[\]])/.test(afterPlain)) return true;
+    // Chained directly after another Quranic verse
+    if (prevWasAyah && /^[\s0-9٠-٩()،,و]*$/.test(beforeCtx.slice(-14))) return true;
+    // Check 55 chars before (ignoring inline page tags and scholar honorifics like "رحمه الله تعالى")
+    const cleanedBefore = stripDiacritics(
+      beforeCtx.replace(INLINE_PAGE_GLOBAL_RE, ' ')
+    ).replace(SCHOLAR_HONORIFIC_TAALA_RE, ' ');
+    return QURAN_BEFORE_CUE_RE.test(cleanedBefore.slice(-55));
+  }
+
+  function isQuranicDoubleParenToken(token, beforeCtx, afterCtx) {
+    if (!/[\u0621-\u064A]{2,}/.test(token)) return false;
+    if (LEADING_AYAH_REF_BRACKET_RE.test(afterCtx)) return true;
+    const cleanedBefore = stripDiacritics(
+      beforeCtx.replace(INLINE_PAGE_GLOBAL_RE, ' ')
+    ).replace(SCHOLAR_HONORIFIC_TAALA_RE, ' ');
+    return QURAN_BEFORE_CUE_RE.test(cleanedBefore.slice(-50));
+  }
+
+  function isMatnParenToken(token, bookKey) {
+    if (bookKey === 'kawkab') return false;
+    const inner = token.slice(1, -1).trim();
+    if (!inner) return false;
+    const plain = stripDiacritics(inner).replace(/\s+/g, ' ').trim();
+    // Exclude numbers/punctuation-only or single Arabic base letter like (أ), (ب), (و)
+    const arabicLettersOnly = plain.replace(/[^أإآابتثجحخدذرزسشصضطظعغفقكلمنهويىئءؤة]/g, '');
+    if (arabicLettersOnly.length < 2) return false;
+    if (PAREN_AYAH_REF_RE.test(token.trim())) return false;
+    if (NON_MATN_PAREN_PLAIN_RE.test(plain)) return false;
+    return true;
+  }
+
+  function renderTextWithInlinePages(textSlice, rx) {
+    const parts = String(textSlice ?? '').split(INLINE_PAGE_GLOBAL_RE);
+    return parts.map(part => {
+      if (!part) return '';
+      if (STANDALONE_PAGE_RE.test(part)) {
+        const cleanLabel = part.trim().slice(1, -1).trim();
+        return `<span class="shuruh-page-badge shuruh-page-badge-inline" title="انتقال صفحة في المطبوع">${hiWithRegex(cleanLabel, rx)}</span>`;
+      }
+      return hiWithRegex(part, rx);
+    }).join('');
+  }
+
+  function renderProseWithDiscourseKeys(plainSeg, rx, allowLeadingDiscourse) {
+    if (!plainSeg) return '';
+    let out = '';
+    let lastIdx = 0;
+    INLINE_DISCOURSE_RE.lastIndex = 0;
+    let m;
+    while ((m = INLINE_DISCOURSE_RE.exec(plainSeg)) !== null) {
+      const boundary = m[1] || '';
+      const pivotKey = m[2] || '';
+      const expoKey = m[3] || '';
+      const keyTxt = pivotKey || expoKey;
+      // Only allow match at index 0 with empty boundary if preceded by a quote/token
+      if (m.index === 0 && !boundary && !allowLeadingDiscourse) {
+        continue;
+      }
+      const matchStart = m.index;
+      if (matchStart > lastIdx) {
+        out += hiWithRegex(plainSeg.slice(lastIdx, matchStart), rx);
+      }
+      if (boundary) {
+        out += hiWithRegex(boundary, rx);
+      }
+      const cls = pivotKey ? 'shuruh-discourse-key--pivot' : 'shuruh-discourse-key';
+      out += `<span class="${cls}">${hiWithRegex(keyTxt, rx)}</span>`;
+      lastIdx = matchStart + m[0].length;
+    }
+    if (lastIdx < plainSeg.length) {
+      out += hiWithRegex(plainSeg.slice(lastIdx), rx);
+    }
+    return out;
+  }
+
+  function formatParagraphInline(line, bookKey, rx, opts) {
+    const options = opts || {};
     let rest = line;
     let prefixHtml = '';
 
-    const leadMatch = LEAD_LABEL_RE.exec(rest);
-    if (leadMatch) {
-      const leadTxt = leadMatch[1];
-      prefixHtml = `<span class="shuruh-lead-label">${hiWithRegex(leadTxt, rx)}</span>`;
-      rest = rest.slice(leadTxt.length);
+    if (options.allowLeadLabel !== false) {
+      const lead = matchLeadLabel(rest);
+      if (lead) {
+        const cls = lead.isPivot
+          ? 'shuruh-lead-label shuruh-lead-label--pivot'
+          : 'shuruh-lead-label';
+        prefixHtml = `<span class="${cls}">${hiWithRegex(lead.label, rx)}</span>`;
+        rest = lead.rest;
+      }
     }
 
     const segments = rest.split(INLINE_TOKEN_SPLIT_RE);
-    const bodyHtml = segments.map(seg => {
+    let prevWasAyah = false;
+    let seenToken = false;
+
+    const bodyHtml = segments.map((seg, idx) => {
       if (!seg) return '';
-      const kind = classifyToken(seg, bookKey);
-      if (kind === 'page') {
-        const cleanLabel = seg.slice(1, -1).trim();
-        return `<span class="shuruh-page-badge" title="انتقال صفحة في المطبوع">${hiWithRegex(cleanLabel, rx)}</span>`;
+
+      // Even indices in String.prototype.split(capturingRegex) are plain prose segments
+      if (idx % 2 === 0) {
+        let prose = seg;
+        let refPrefixHtml = '';
+        if (prevWasAyah) {
+          const refMatch = LEADING_AYAH_REF_BRACKET_RE.exec(prose);
+          if (refMatch) {
+            refPrefixHtml = hiWithRegex(refMatch[1], rx) +
+              `<span class="shuruh-ayah-ref">${hiWithRegex(refMatch[2], rx)}</span>`;
+            prose = prose.slice(refMatch[0].length);
+          }
+          // Keep prevWasAyah alive across tiny footnote numbers/spaces/commas like " ٣ " or " (١)، "
+          if (!/^[\s0-9٠-٩()،,و]*$/.test(prose)) {
+            prevWasAyah = false;
+          }
+        }
+        return refPrefixHtml + renderProseWithDiscourseKeys(prose, rx, seenToken);
       }
-      if (kind === 'ayah') {
-        return `<span class="shuruh-ayah-inline">${hiWithRegex(seg, rx)}</span>`;
+
+      seenToken = true;
+      const beforeCtx = segments.slice(Math.max(0, idx - 3), idx).join('');
+      const afterCtx = segments.slice(idx + 1, Math.min(segments.length, idx + 4)).join('');
+
+      // 1. Inline Page Badge
+      if (STANDALONE_PAGE_RE.test(seg)) {
+        const cleanLabel = seg.trim().slice(1, -1).trim();
+        return `<span class="shuruh-page-badge shuruh-page-badge-inline" title="انتقال صفحة في المطبوع">${hiWithRegex(cleanLabel, rx)}</span>`;
       }
-      if (kind === 'matn') {
-        return `<span class="shuruh-matn-inline">${hiWithRegex(seg, rx)}</span>`;
+
+      // 2. Uthmani Quranic Verse ﴿...﴾
+      if (seg.startsWith('﴿') && seg.endsWith('﴾')) {
+        prevWasAyah = true;
+        return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
       }
-      return hiWithRegex(seg, rx);
+
+      // 3. Curly Braces {...}: distinguish Quranic verse vs Editorial/Commentary brace (e.g. Hazimi)
+      if (seg.startsWith('{') && seg.endsWith('}')) {
+        // Special Hazimi nested pattern: { ... قال تعالى: ((آية)) } [سورة: رقم]
+        if (/\(\([^()]{2,550}\)\)/.test(seg) && (LEADING_AYAH_REF_BRACKET_RE.test(afterCtx) || QURAN_BEFORE_CUE_RE.test(stripDiacritics(seg)))) {
+          prevWasAyah = LEADING_AYAH_REF_BRACKET_RE.test(afterCtx);
+          const innerParts = seg.split(/(\(\([^()]{2,550}\)\))/g).map((p, pIdx) => {
+            if (pIdx % 2 === 1) {
+              return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(p, rx)}</span>`;
+            }
+            return renderTextWithInlinePages(p, rx);
+          }).join('');
+          return `<span class="shuruh-editorial-brace">${innerParts}</span>`;
+        }
+        if (isQuranicBraceToken(seg, bookKey, beforeCtx, afterCtx, prevWasAyah)) {
+          prevWasAyah = true;
+          return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+        }
+        prevWasAyah = false;
+        return `<span class="shuruh-editorial-brace">${renderTextWithInlinePages(seg, rx)}</span>`;
+      }
+
+      // 4. Double Parentheses ((...)): Quranic verse when accompanied by Quranic cue or [Surah:Ayah]
+      if (seg.startsWith('((') && seg.endsWith('))')) {
+        if (isQuranicDoubleParenToken(seg, beforeCtx, afterCtx)) {
+          prevWasAyah = true;
+          return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+        }
+        prevWasAyah = false;
+        return renderTextWithInlinePages(seg, rx);
+      }
+
+      // 5. Guillemets «...»
+      if (seg.startsWith('«') && seg.endsWith('»') && /[\u0621-\u064A]/.test(seg)) {
+        prevWasAyah = false;
+        return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+      }
+
+      // 6. Double Quotes "..."
+      if (seg.startsWith('"') && seg.endsWith('"') && /[\u0621-\u064A]/.test(seg)) {
+        prevWasAyah = false;
+        return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+      }
+
+      // 7. Single Parentheses (...)
+      if (seg.startsWith('(') && seg.endsWith(')')) {
+        if (prevWasAyah && PAREN_AYAH_REF_RE.test(seg.trim())) {
+          prevWasAyah = false;
+          return `<span class="shuruh-ayah-ref">${hiWithRegex(seg, rx)}</span>`;
+        }
+        if (isMatnParenToken(seg, bookKey)) {
+          prevWasAyah = false;
+          return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+        }
+        if (!/^[\s0-9٠-٩()]+$/.test(seg)) {
+          prevWasAyah = false;
+        }
+        return renderTextWithInlinePages(seg, rx);
+      }
+
+      prevWasAyah = false;
+      return renderTextWithInlinePages(seg, rx);
     }).join('');
 
     return prefixHtml + bodyHtml;
+  }
+
+  /* ---- Smart Line Reflow & Block Structure Parser (Preserves 100% Verbatim Text) ---- */
+
+  function hasVerifiedOpenDelimiter(accText, rawLines, fromIdx) {
+    const pairs = [
+      ['{', '}'],
+      ['﴿', '﴾'],
+      ['«', '»'],
+      ['((', '))']
+    ];
+    for (const [openTok, closeTok] of pairs) {
+      const lastOpen = accText.lastIndexOf(openTok);
+      if (lastOpen === -1) continue;
+      const lastClose = accText.lastIndexOf(closeTok);
+      if (lastOpen > lastClose) {
+        // Verify matching closeTok actually exists within the next 4 non-empty lines before another openTok
+        let scanned = 0;
+        for (let k = fromIdx; k < rawLines.length && scanned < 5; k++) {
+          const t = rawLines[k].trim();
+          if (!t) continue;
+          if (EXPLICIT_MATN_HEADER_RE.test(t) || EXPLICIT_SHARH_HEADER_RE.test(t)) break;
+          scanned++;
+          const cPos = t.indexOf(closeTok);
+          const oPos = t.indexOf(openTok);
+          if (cPos !== -1 && (oPos === -1 || cPos < oPos)) {
+            return true;
+          }
+          if (oPos !== -1) break;
+        }
+      }
+    }
+    return false;
+  }
+
+  function hasSharhHeaderAhead(entries, startIdx, maxLookahead) {
+    let checked = 0;
+    for (let k = startIdx; k < entries.length && checked < maxLookahead; k++) {
+      const t = entries[k].text;
+      if (EXPLICIT_MATN_HEADER_RE.test(t)) return false;
+      if (EXPLICIT_SHARH_HEADER_RE.test(t)) return true;
+      checked++;
+    }
+    return false;
+  }
+
+  function isStructuralLineBoundary(trimmed, entries, entryIdx) {
+    if (!trimmed) return true;
+    if (STANDALONE_PAGE_RE.test(trimmed)) return true;
+    if (FOOTNOTE_BRACKET_RE.test(trimmed)) return true;
+    if (EXPLICIT_MATN_HEADER_RE.test(trimmed)) return true;
+    if (EXPLICIT_SHARH_HEADER_RE.test(trimmed)) return true;
+    const qm = QALA_MUSANNIF_STANDALONE_RE.exec(trimmed);
+    if (qm && (!qm[2].trim() || (entries && hasSharhHeaderAhead(entries, entryIdx + 1, 7)))) return true;
+    if (isSubHeadingLine(trimmed)) return true;
+    if (LIST_MARKER_RE.test(trimmed)) return true;
+    if (matchLeadLabel(trimmed)) return true;
+    return false;
+  }
+
+  function endsWithTerminalPunct(str) {
+    // Ends with . ؟ ! : … even if followed by closing quotes/parens/footnote digits
+    const cleaned = str.replace(/[\s»"')\][0-9٠-٩\u200E\u200F]+$/g, '');
+    return /[.؟!:…]$/.test(cleaned);
+  }
+
+  function reflowSegmentLines(rawLines) {
+    // Step 1: Collect non-empty lines with flag indicating whether a blank line preceded them
+    const entries = [];
+    let sawBlank = false;
+    for (let i = 0; i < rawLines.length; i++) {
+      const tr = rawLines[i].trim();
+      if (!tr) {
+        sawBlank = true;
+        continue;
+      }
+      entries.push({ text: tr, afterBlank: sawBlank });
+      sawBlank = false;
+    }
+
+    // Step 2: Merge PDF-wrapped visual lines while strictly preserving real paragraph & structural boundaries
+    const rawTexts = entries.map(e => e.text);
+    const merged = [];
+    let i = 0;
+
+    while (i < entries.length) {
+      let cur = entries[i].text;
+
+      // Special merge for split Hazimi lesson cover titles ("الدَّرْسُ (5) مِنْ" / "شَرْح مُخْتَصَرِ..." / "لِلشَّيْخِ" / ...)
+      if (/^الدرس\s*\(?[0-9٠-٩]+\)?\s*من$/i.test(stripDiacritics(cur))) {
+        let j = i + 1;
+        while (j < entries.length && j <= i + 4) {
+          const np = stripDiacritics(entries[j].text);
+          if (/^(?:شرح\s+مختصر|للشيخ|احمد\s+بن\s+عمر|حفظه\s+الله)/.test(np)) {
+            cur += ' ' + entries[j].text;
+            j++;
+          } else {
+            break;
+          }
+        }
+        merged.push(cur);
+        i = j;
+        continue;
+      }
+
+      // Do not merge onto standalone structural headers, footnotes, or standalone page dividers
+      if (
+        STANDALONE_PAGE_RE.test(cur) ||
+        FOOTNOTE_BRACKET_RE.test(cur) ||
+        EXPLICIT_MATN_HEADER_RE.test(cur) ||
+        EXPLICIT_SHARH_HEADER_RE.test(cur) ||
+        isSubHeadingLine(cur)
+      ) {
+        merged.push(cur);
+        i++;
+        continue;
+      }
+
+      const qmStart = QALA_MUSANNIF_STANDALONE_RE.exec(cur);
+      if (qmStart && (!qmStart[2].trim() || hasSharhHeaderAhead(entries, i + 1, 7))) {
+        merged.push(cur);
+        i++;
+        continue;
+      }
+
+      // Accumulate wrapped continuation lines belonging to the same paragraph
+      let j = i + 1;
+      while (j < entries.length) {
+        const nextEntry = entries[j];
+        const nextTxt = nextEntry.text;
+        const openDelim = hasVerifiedOpenDelimiter(cur, rawTexts, j);
+
+        // If an unclosed { / ﴿ / « / (( spans across a standalone [ص X] marker, absorb [ص X] inline so the verse/quote is unbroken!
+        if (STANDALONE_PAGE_RE.test(nextTxt)) {
+          if (
+            openDelim ||
+            (!endsWithTerminalPunct(cur) &&
+              !/[،؛]$/.test(cur) &&
+              cur.length >= 38 &&
+              j + 1 < entries.length &&
+              !isStructuralLineBoundary(entries[j + 1].text, entries, j + 1))
+          ) {
+            cur += ' ' + nextTxt;
+            j++;
+            continue;
+          }
+          break;
+        }
+
+        if (nextEntry.afterBlank && !openDelim) break;
+        if (!openDelim && isStructuralLineBoundary(nextTxt, entries, j)) break;
+        if (!openDelim && endsWithTerminalPunct(cur)) break;
+        // Gentle breathing break for long transcribed audio lectures at clause-ending comma/semicolon
+        if (!openDelim && cur.length >= 420 && /[،؛]$/.test(cur)) break;
+
+        cur += ' ' + nextTxt;
+        j++;
+      }
+
+      merged.push(cur);
+      i = j;
+    }
+
+    return merged;
+  }
+
+  function renderSingleParagraphBlock(paraText, bookKey, rx) {
+    const listMatch = LIST_MARKER_RE.exec(paraText);
+    if (listMatch) {
+      const markerTxt = listMatch[1].trim();
+      const restTxt = listMatch[2].trim();
+      return (
+        `<div class="shuruh-list-item">` +
+          `<span class="shuruh-list-marker">${hiWithRegex(markerTxt, rx)}</span>` +
+          `<div class="shuruh-list-content">${formatParagraphInline(restTxt, bookKey, rx, { allowLeadLabel: true })}</div>` +
+        `</div>`
+      );
+    }
+    return `<p class="m-0 shuruh-para">${formatParagraphInline(paraText, bookKey, rx, { allowLeadLabel: true })}</p>`;
   }
 
   function formatCommentaryBodyHtml(rawText, bookKey, rx) {
@@ -404,33 +926,151 @@
       return '<p class="text-xs text-[var(--muted-foreground)] m-0">لا يوجد نص متاح.</p>';
     }
 
-    const lines = text.split('\n');
+    const blocks = reflowSegmentLines(text.split('\n'));
     const htmlBlocks = [];
+    let i = 0;
 
-    for (let i = 0; i < lines.length; i++) {
-      const rawLine = lines[i];
-      const trimmed = rawLine.trim();
-      if (!trimmed) continue;
+    while (i < blocks.length) {
+      const trimmed = blocks[i];
 
+      // 1. Consecutive [حاشية: ...] lines grouped into a scholarly footnote box
+      if (FOOTNOTE_BRACKET_RE.test(trimmed)) {
+        const fnItems = [];
+        while (i < blocks.length && FOOTNOTE_BRACKET_RE.test(blocks[i])) {
+          const parsedFn = parseFootnoteLine(blocks[i]);
+          if (parsedFn) fnItems.push(parsedFn);
+          i++;
+        }
+        if (fnItems.length > 0) {
+          htmlBlocks.push(
+            `<aside class="shuruh-footnote-box" aria-label="حواشي وتعليقات">` +
+              `<div class="shuruh-footnote-header">حواشي المطبوع والتعليقات (${fnItems.length})</div>` +
+              `<div class="shuruh-footnote-list">` +
+                fnItems.map(fn => `<p class="shuruh-footnote-item">${formatParagraphInline(fn, bookKey, rx, { allowLeadLabel: false })}</p>`).join('') +
+              `</div>` +
+            `</aside>`
+          );
+        }
+        continue;
+      }
+
+      // 2. Quoted Matn Section: (المتن) or قال المصنف رحمه الله تعالى: followed by (الشرح) / الشرح:
+      const isExplicitMatn = EXPLICIT_MATN_HEADER_RE.test(trimmed);
+      const qalaMatnMatch = !isExplicitMatn ? QALA_MUSANNIF_STANDALONE_RE.exec(trimmed) : null;
+      let startsMatnBox = false;
+      let matnOriginLabel = '';
+      let firstMatnLine = '';
+
+      if (isExplicitMatn) {
+        startsMatnBox = true;
+        matnOriginLabel = trimmed;
+      } else if (qalaMatnMatch) {
+        // Check if (الشرح) / الشرح: appears ahead before another Matn header, or if in Ruhayli at end of short Matn-only cell
+        let sharhIdx = -1;
+        for (let k = i + 1; k < Math.min(blocks.length, i + 16); k++) {
+          if (EXPLICIT_MATN_HEADER_RE.test(blocks[k]) || QALA_MUSANNIF_STANDALONE_RE.test(blocks[k])) break;
+          if (EXPLICIT_SHARH_HEADER_RE.test(blocks[k])) {
+            sharhIdx = k;
+            break;
+          }
+        }
+        if (sharhIdx !== -1 || (bookKey === 'ruhayli' && !qalaMatnMatch[2].trim() && blocks.length - i <= 5)) {
+          startsMatnBox = true;
+          matnOriginLabel = qalaMatnMatch[1].trim();
+          firstMatnLine = (qalaMatnMatch[2] || '').trim();
+        }
+      } else if (i === 0 && (bookKey === 'ruhayli' || bookKey === 'sulami') && !EXPLICIT_SHARH_HEADER_RE.test(trimmed)) {
+        let sharhIdx = -1;
+        for (let k = 1; k < Math.min(blocks.length, 7); k++) {
+          if (EXPLICIT_MATN_HEADER_RE.test(blocks[k]) || QALA_MUSANNIF_STANDALONE_RE.test(blocks[k])) break;
+          if (EXPLICIT_SHARH_HEADER_RE.test(blocks[k])) {
+            sharhIdx = k;
+            break;
+          }
+        }
+        if (sharhIdx !== -1) {
+          startsMatnBox = true;
+          matnOriginLabel = 'متن المختصر';
+          firstMatnLine = trimmed;
+        }
+      }
+
+      if (startsMatnBox) {
+        const matnBodyLines = [];
+        if (firstMatnLine) matnBodyLines.push(firstMatnLine);
+        let k = i + 1;
+        while (k < blocks.length) {
+          if (EXPLICIT_SHARH_HEADER_RE.test(blocks[k]) || EXPLICIT_MATN_HEADER_RE.test(blocks[k])) break;
+          // Guard if (المتن) had no explicit (الشرح): stop after 12 blocks
+          if (k - i > 12) break;
+          matnBodyLines.push(blocks[k]);
+          k++;
+        }
+        if (matnBodyLines.length > 0) {
+          const matnJoinedHtml = reflowSegmentLines(matnBodyLines).map(mLine => {
+            if (STANDALONE_PAGE_RE.test(mLine)) {
+              const pLbl = mLine.slice(1, -1).trim();
+              return `<span class="shuruh-page-badge shuruh-page-badge-inline">${hiWithRegex(pLbl, rx)}</span>`;
+            }
+            return `<p class="m-0 shuruh-para">${renderTextWithInlinePages(mLine, rx)}</p>`;
+          }).join('');
+
+          htmlBlocks.push(
+            `<div class="shuruh-quoted-matn-box">` +
+              `<div class="shuruh-quoted-matn-head">` +
+                `<span class="shuruh-quoted-matn-badge">نص المتن المشروح</span>` +
+                `<span class="shuruh-quoted-matn-origin">${hiWithRegex(matnOriginLabel, rx)}</span>` +
+              `</div>` +
+              `<div class="shuruh-quoted-matn-body">${matnJoinedHtml}</div>` +
+            `</div>`
+          );
+          i = k;
+          continue;
+        }
+      }
+
+      // 3. Explicit Sharh Section Divider: (الشرح) or الشرح:
+      const sharhMatch = EXPLICIT_SHARH_HEADER_RE.exec(trimmed);
+      if (sharhMatch) {
+        const originLbl = sharhMatch[1].trim();
+        const trailingSharh = (sharhMatch[2] || '').trim();
+        htmlBlocks.push(
+          `<div class="shuruh-section-divider" role="separator">` +
+            `<span class="shuruh-section-chip">الشرح والتفصيل</span>` +
+            `<span class="shuruh-section-origin">${hiWithRegex(originLbl, rx)}</span>` +
+          `</div>`
+        );
+        if (trailingSharh) {
+          htmlBlocks.push(renderSingleParagraphBlock(trailingSharh, bookKey, rx));
+        }
+        i++;
+        continue;
+      }
+
+      // 4. Standalone Page Divider
       if (STANDALONE_PAGE_RE.test(trimmed)) {
         const label = trimmed.slice(1, -1).trim();
         htmlBlocks.push(
           `<div class="shuruh-page-divider" role="separator" aria-label="${esc(label)}">` +
-            `<span class="shuruh-page-badge">${hiWithRegex(label, rx)}</span>` +
+            `<span class="shuruh-page-badge shuruh-page-badge-inline">${hiWithRegex(label, rx)}</span>` +
           `</div>`
         );
+        i++;
         continue;
       }
 
-      // Section bracket headers like [خطبة الكتاب] or [(فَصْلٌ)]
-      if (/^\[[^\[\]]{2,70}\]$/.test(trimmed) && !trimmed.includes(':')) {
+      // 5. Sub-headings like [خطبة الكتاب], (فَصْلٌ), (الدرس الرابع)
+      if (isSubHeadingLine(trimmed)) {
         htmlBlocks.push(
-          `<div class="font-bold text-[var(--primary)] pt-1">${hiWithRegex(trimmed, rx)}</div>`
+          `<div class="shuruh-sub-heading">${hiWithRegex(trimmed, rx)}</div>`
         );
+        i++;
         continue;
       }
 
-      htmlBlocks.push(`<p class="m-0 shuruh-para">${formatParagraphInline(trimmed, bookKey, rx)}</p>`);
+      // 6. Standard Paragraph or Numbered/Divided List Item
+      htmlBlocks.push(renderSingleParagraphBlock(trimmed, bookKey, rx));
+      i++;
     }
 
     return htmlBlocks.join('');
@@ -506,6 +1146,7 @@
     const idx = getShuruhIndex();
     if (!idx.ready) return;
 
+    syncStickyHeaderOffset();
     renderCategoryButtons();
     renderBooksDirectory();
 
@@ -856,8 +1497,8 @@
 
               <!-- Full Unabridged Formatted Commentary Text -->
               <div
-                class="prose-ar text-[var(--foreground)] space-y-3 pt-1"
-                style="font-size: ${fontRem}rem; line-height: 2.05;"
+                class="prose-ar shuruh-reading-surface${shuruhState.wideLineSpacing ? ' shuruh-spacing-wide' : ''}${!shuruhState.showInlinePages ? ' shuruh-hide-inline-pages' : ''}"
+                style="font-size: ${fontRem}rem;"
               >
                 ${formatCommentaryBodyHtml(cell.text, book.key, rx)}
               </div>
@@ -884,7 +1525,7 @@
           `;
         }
 
-        // Card header styling
+        // Card header styling (sticky when open & available)
         const cardBorderCls = isOpen && isAvail
           ? 'shuruh-card-open bg-[var(--card)]'
           : (isAvail
@@ -897,16 +1538,21 @@
             : 'tint-primary border text-[var(--primary)]')
           : 'bg-[var(--secondary)] text-[var(--muted-foreground)]';
 
+        const stickyHeaderCls = isOpen && isAvail ? 'shuruh-open-sticky-header' : '';
+
         return `
           <div id="shuruh-book-card-${esc(book.key)}" class="rounded-xl border transition ${cardBorderCls}">
-            <button
-              type="button"
-              onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
-              aria-expanded="${isOpen ? 'true' : 'false'}"
-              class="w-full text-right p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer"
+            <div
+              onclick="if(!event.target.closest('button,a')){toggleShuruhBook('${esc(book.key)}', ${isAvail});}"
+              class="${stickyHeaderCls} p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer"
             >
               <!-- Right Side: Number 1..8 + Exact Title + Exact Commentator -->
-              <div class="flex items-start gap-3 min-w-0">
+              <button
+                type="button"
+                onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
+                aria-expanded="${isOpen ? 'true' : 'false'}"
+                class="flex-1 text-right flex items-start gap-3 min-w-0 bg-transparent border-0 p-0 cursor-pointer"
+              >
                 <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs sm:text-sm font-extrabold shrink-0 mt-0.5 ${orderBadgeCls}">
                   ${book.order}
                 </span>
@@ -918,10 +1564,10 @@
                     ${esc(book.author)}
                   </div>
                 </div>
-              </div>
+              </button>
 
-              <!-- Left Side: Page Citation Badge + Search Match Badge + Chevron -->
-              <div class="flex items-center gap-2 flex-wrap sm:justify-end shrink-0 mr-10 sm:mr-0">
+              <!-- Left Side: Page Citation Badge + Search Match Badge + Quick Copy (when open) + Collapse/Expand -->
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:justify-end shrink-0 mr-10 sm:mr-0">
                 ${matchCount > 0 ? `
                   <span class="px-2.5 py-1 rounded-full tint-warning border text-[var(--warning)] text-[11px] font-bold">
                     ${matchCount} ${matchCount === 1 ? 'مطابقة' : (matchCount === 2 ? 'مطابقتان' : 'مطابقات')}
@@ -938,16 +1584,30 @@
                   </span>
                 `}
 
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${
-                  isOpen
-                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                    : 'bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]'
-                }">
-                  <span>${isOpen ? 'إغلاق' : (isAvail ? 'عرض الشرح' : 'بيان النطاق')}</span>
-                  <span>${isOpen ? '▾' : '◂'}</span>
-                </span>
+                ${isOpen && isAvail ? `
+                  <button
+                    type="button"
+                    onclick="copySingleSharhWithCitation('${esc(sid)}', '${esc(book.key)}')"
+                    class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] hover:border-[var(--primary)] transition"
+                    title="نسخ نص الشرح الكامل مع العزو"
+                  >نسخ الشرح</button>
+                ` : ''}
+
+                <button
+                  type="button"
+                  onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
+                  aria-expanded="${isOpen ? 'true' : 'false'}"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition ${
+                    isOpen
+                      ? 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'
+                      : 'bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)]'
+                  }"
+                >
+                  <span>${isOpen ? 'طيّ الشرح' : (isAvail ? 'عرض الشرح' : 'بيان النطاق')}</span>
+                  <span>${isOpen ? '▴' : '◂'}</span>
+                </button>
               </div>
-            </button>
+            </div>
 
             ${expandedPanelHtml}
           </div>
@@ -1079,6 +1739,24 @@
               title="التبديل بين فتح عدة شروح معاً للمقارنة أو الاقتصار على فتح شرح واحد عند النقر"
             >
               وضع الفتح: <strong class="text-[var(--primary)]">${shuruhState.multiOpen ? 'متعدد (مقارنة)' : 'شرح واحد'}</strong>
+            </button>
+
+            <button
+              type="button"
+              onclick="toggleShuruhLineSpacing()"
+              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition"
+              title="التحكم في سعة المسافة بين الأسطر والفقرات لراحة العين أثناء القراءة المطولة"
+            >
+              التباعد: <strong class="text-[var(--primary)]">${shuruhState.wideLineSpacing ? 'واسع' : 'مريح'}</strong>
+            </button>
+
+            <button
+              type="button"
+              onclick="toggleShuruhInlinePages()"
+              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition"
+              title="إظهار أو إخفاء شارات انتقال الصفحات داخل نص الشرح دون المساس بعزو الصفحة الرئيسي"
+            >
+              فواصل الصفحات: <strong class="text-[var(--primary)]">${shuruhState.showInlinePages ? 'ظاهرة' : 'مخفية'}</strong>
             </button>
 
             <div dir="ltr" class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--card)] overflow-hidden" title="تكبير أو تصغير خط الشروح">
@@ -1413,6 +2091,18 @@
     renderShuruhTab();
   };
 
+  window.toggleShuruhInlinePages = function () {
+    shuruhState.showInlinePages = !shuruhState.showInlinePages;
+    savePrefs();
+    renderShuruhTab();
+  };
+
+  window.toggleShuruhLineSpacing = function () {
+    shuruhState.wideLineSpacing = !shuruhState.wideLineSpacing;
+    savePrefs();
+    renderShuruhTab();
+  };
+
   window.retryLoadCurrentShuruhChunk = function () {
     shuruhState.chunkError = null;
     renderShuruhTab();
@@ -1581,6 +2271,16 @@
 
   window.initShuruhTab = function () {
     loadPrefs();
+    syncStickyHeaderOffset();
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', syncStickyHeaderOffset, { passive: true });
+      const stickyNav = typeof document !== 'undefined' ? document.querySelector('.sticky-nav-bar') : null;
+      if (stickyNav && typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(() => syncStickyHeaderOffset());
+        ro.observe(stickyNav);
+      }
+    }
 
     document.querySelectorAll('.shuruh-cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
