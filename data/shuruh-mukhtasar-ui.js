@@ -1933,6 +1933,14 @@
 
     shuruhState.deepSearchRunning = false;
     shuruhState.deepSearchResults = results;
+    if (typeof window.trackEncyclopediaEvent === 'function') {
+      window.trackEncyclopediaEvent('search_query', {
+        search_term: qRaw,
+        search_scope: 'shuruh_deep',
+        book_filter: shuruhState.deepSearchBookFilter || 'all',
+        results_count: results.length
+      });
+    }
     renderDeepSearchPanel();
     // Refresh sidebar too since all chunks are now in memory!
     renderShuruhTab();
@@ -2042,6 +2050,16 @@
     shuruhState.selectedIssueId = Number(issueId);
     shuruhState.selectedSubIssueId = null;
     renderShuruhTab();
+    if (typeof window.trackEncyclopediaEvent === 'function') {
+      const idx = getShuruhIndex();
+      const parent = idx.ready ? idx.issueById.get(Number(issueId)) : null;
+      window.trackEncyclopediaEvent('issue_open', {
+        section: 'shuruh_eight',
+        issue_id: String(issueId),
+        sub_issue_id: shuruhState.selectedSubIssueId ? String(shuruhState.selectedSubIssueId) : '',
+        issue_title: parent ? (parent.shortTitle || parent.title || '') : ''
+      });
+    }
     if (typeof window.updateUrlHash === 'function') {
       window.updateUrlHash(`shuruh/${shuruhState.selectedSubIssueId || issueId}`);
     }
@@ -2062,6 +2080,17 @@
       shuruhState.openBooks[autoOpenBookKey] = true;
     }
     renderShuruhTab({ scrollToBookKey: autoOpenBookKey || null });
+    if (typeof window.trackEncyclopediaEvent === 'function') {
+      const idx = getShuruhIndex();
+      const entry = idx.ready ? idx.subById.get(String(subId)) : null;
+      window.trackEncyclopediaEvent('issue_open', {
+        section: 'shuruh_eight',
+        issue_id: String(parentId),
+        sub_issue_id: String(subId),
+        book_key: autoOpenBookKey || '',
+        issue_title: entry ? (entry.sub.shortTitle || entry.sub.title || '') : ''
+      });
+    }
     if (typeof window.updateUrlHash === 'function') {
       window.updateUrlHash(autoOpenBookKey ? `shuruh/${subId}/${autoOpenBookKey}` : `shuruh/${subId}`);
     }
@@ -2269,6 +2298,14 @@
     if (typeof window.switchTab === 'function') {
       window.switchTab('shuruh', { skipHash: true });
     }
+    if (typeof window.trackEncyclopediaEvent === 'function') {
+      window.trackEncyclopediaEvent('issue_open', {
+        section: 'shuruh_eight',
+        issue_id: String(parentId),
+        sub_issue_id: subId ? String(subId) : '',
+        source: 'sharh_crosslink'
+      });
+    }
     if (typeof window.updateUrlHash === 'function') {
       window.updateUrlHash(`shuruh/${subId || parentId}`);
     }
@@ -2290,6 +2327,14 @@
     window.state.subIssueViewMode = 'single';
     if (typeof window.switchTab === 'function') {
       window.switchTab('sharh');
+    }
+    if (typeof window.trackEncyclopediaEvent === 'function') {
+      window.trackEncyclopediaEvent('issue_open', {
+        section: 'unified_sharh',
+        issue_id: String(parentId),
+        sub_issue_id: subId ? String(subId) : '',
+        source: 'shuruh_crosslink'
+      });
     }
   };
 
@@ -2361,6 +2406,15 @@
     if (!shuruhState.multiOpen) shuruhState.openBooks = {};
     shuruhState.openBooks[bookKey] = true;
     renderShuruhTab({ scrollToBookKey: bookKey });
+    if (typeof window.trackEncyclopediaEvent === 'function') {
+      window.trackEncyclopediaEvent('issue_open', {
+        section: 'shuruh_eight',
+        issue_id: String(parentId),
+        sub_issue_id: String(subId),
+        book_key: bookKey || '',
+        source: 'shuruh_deep_search'
+      });
+    }
     if (typeof window.updateUrlHash === 'function') {
       window.updateUrlHash(`shuruh/${subId}/${bookKey}`);
     }
