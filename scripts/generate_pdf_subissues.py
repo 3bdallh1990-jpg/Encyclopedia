@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """
 Generate publication-grade Arabic RTL PDF edition of
-موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»
+موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير» (المسار الأول)
 covering all 150 parent issues divided into 576 verified sub-issues
-with 3,540 verbatim source quotes (Turath, Shamela & Google Drive library).
+synthesized strictly from Track 1 accredited sources under the Six-Element Methodology.
 
 Architecture:
-- Renders each of the 7 waves as crisp vector HTML -> PDF via Headless Chrome (Playwright)
+- Loads all 150 verified Stage 2 merged JSON files (`data/unified/stage2_merged/issue_001..150.json`).
+- Renders each of the 7 waves as crisp vector HTML -> PDF in parallel via Headless Chrome
   using locally installed Amiri & Noto Naskh Arabic fonts (zero external network dependency).
 - Measures exact starting page of every Section, Parent Issue (1-150), and Sub-Issue (1.1-150.4)
-  directly from the rendered wave PDFs using invisible anchor markers via PyMuPDF (fitz).
+  directly from the rendered wave PDFs via PyMuPDF (fitz).
 - Renders Cover + Methodology + Exact Table of Contents (with exact page numbers!) as frontmatter PDF.
-- Merges frontmatter + all 7 wave PDFs via PyMuPDF, stamps continuous RTL header & page numbers,
+- Merges frontmatter + all 7 wave PDFs via PyMuPDF, stamps continuous page numbers,
   embeds full 3-level clickable PDF Bookmarks (Outline: 7 Sections -> 150 Issues -> 576 Sub-Issues),
   sets Arabic PDF metadata, and saves with lossless compression (`garbage=4, deflate=True`).
 """
 
+import concurrent.futures
 import html
 import json
 import os
@@ -26,10 +28,8 @@ import sys
 import fitz  # PyMuPDF
 
 REPO_DIR = "/home/antigravity/3bdallh1990-jpg/Encyclopedia"
-SCRATCH_DIR = os.environ.get(
-    "ENCYCLOPEDIA_PDF_SCRATCH",
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/64ce51ad-b69a-4733-9b6e-6eaae6593eab/scratch/pdf_build",
-)
+STAGE2_DIR = os.path.join(REPO_DIR, "data", "unified", "stage2_merged")
+SCRATCH_DIR = os.environ.get("ENCYCLOPEDIA_PDF_SCRATCH", "/tmp/encyclopedia_pdf_build")
 OUT_PDF = os.path.join(REPO_DIR, "الشرح_الموحد_لمختصر_التحرير_كاملا.pdf")
 os.makedirs(SCRATCH_DIR, exist_ok=True)
 
@@ -53,21 +53,13 @@ html, body {
   direction: rtl;
   font-family: 'Amiri', 'Noto Naskh Arabic', serif;
   color: #1f2937;
-  font-size: 11.2pt;
-  line-height: 1.68;
+  font-size: 11.0pt;
+  line-height: 1.66;
   margin: 0;
   padding: 0;
   background: #ffffff;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
-}
-.anchor-tag {
-  font-size: 1pt;
-  color: #ffffff;
-  line-height: 1pt;
-  height: 1pt;
-  overflow: hidden;
-  user-select: none;
 }
 /* Cover */
 .cover {
@@ -77,7 +69,7 @@ html, body {
   justify-content: space-between;
   border: 2.5pt double #0f5132;
   border-radius: 10pt;
-  padding: 18mm 14mm;
+  padding: 16mm 13mm;
   background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 30%, #ffffff 78%, #fefce8 100%);
   page-break-after: always;
 }
@@ -86,7 +78,7 @@ html, body {
   font-size: 15pt;
   font-weight: 700;
   color: #0f5132;
-  margin-bottom: 10mm;
+  margin-bottom: 8mm;
 }
 .cover-title {
   text-align: center;
@@ -108,28 +100,28 @@ html, body {
   font-size: 12.5pt;
   font-weight: 700;
   color: #92400e;
-  margin: 0 0 10mm 0;
+  margin: 0 0 8mm 0;
 }
 .cover-card {
   background: #ffffff;
   border: 1pt solid #a7f3d0;
   border-right: 4pt solid #0f5132;
   border-radius: 8pt;
-  padding: 6mm 7mm;
-  font-size: 10.8pt;
-  line-height: 1.7;
+  padding: 5.5mm 6.5mm;
+  font-size: 10.4pt;
+  line-height: 1.68;
 }
-.cover-card p { margin: 0 0 3mm 0; }
+.cover-card p { margin: 0 0 2.8mm 0; }
 .cover-card p:last-child { margin-bottom: 0; }
 .cover-author {
   text-align: center;
-  margin-top: 10mm;
+  margin-top: 8mm;
 }
 .author-pill {
   display: inline-block;
   background: #0f5132;
   color: #ffffff;
-  padding: 3mm 10mm;
+  padding: 2.8mm 10mm;
   border-radius: 20pt;
   font-size: 14pt;
   font-weight: 700;
@@ -142,27 +134,27 @@ html, body {
 }
 /* Frontmatter Tables & TOC */
 h1.sec-title {
-  font-size: 17pt;
+  font-size: 16.5pt;
   color: #0f5132;
   border-bottom: 2pt solid #0f5132;
-  padding-bottom: 2.5mm;
+  padding-bottom: 2.2mm;
   margin: 0 0 5mm 0;
 }
 table.summary-tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10pt;
+  font-size: 9.8pt;
   margin-bottom: 6mm;
 }
 table.summary-tbl th {
   background: #0f5132;
   color: #ffffff;
-  padding: 2.5mm 3mm;
+  padding: 2.4mm 2.8mm;
   border: 0.6pt solid #0f5132;
   text-align: right;
 }
 table.summary-tbl td {
-  padding: 2mm 3mm;
+  padding: 1.9mm 2.8mm;
   border: 0.6pt solid #d1d5db;
 }
 table.summary-tbl tr:nth-child(even) td { background: #f9fafb; }
@@ -173,12 +165,12 @@ table.summary-tbl tr.total-row td {
   border-top: 1.2pt solid #0f5132;
 }
 .toc-wave {
-  font-size: 11.5pt;
+  font-size: 11.2pt;
   font-weight: 700;
   color: #0f5132;
   background: #ecfdf5;
   border-right: 3pt solid #0f5132;
-  padding: 1.5mm 3mm;
+  padding: 1.4mm 3mm;
   margin: 4mm 0 2mm 0;
   break-after: avoid;
 }
@@ -187,13 +179,13 @@ table.summary-tbl tr.total-row td {
   justify-content: space-between;
   align-items: baseline;
   gap: 3mm;
-  font-size: 9.6pt;
+  font-size: 9.5pt;
   line-height: 1.5;
   border-bottom: 0.4pt dotted #cbd5e1;
   padding: 0.7mm 0;
 }
 .toc-title { flex: 1; }
-.toc-meta { color: #6b7280; font-size: 8.8pt; white-space: nowrap; }
+.toc-meta { color: #6b7280; font-size: 8.7pt; white-space: nowrap; }
 .toc-pg { font-weight: 700; color: #0f5132; min-width: 10mm; text-align: left; }
 
 /* Wave Divider */
@@ -201,18 +193,18 @@ table.summary-tbl tr.total-row td {
   background: linear-gradient(135deg, #0f5132 0%, #14532d 100%);
   color: #ffffff;
   border-radius: 8pt;
-  padding: 10mm 8mm;
+  padding: 9mm 8mm;
   margin-bottom: 6mm;
   text-align: center;
 }
 .wave-divider h1 {
   margin: 0 0 2mm 0;
-  font-size: 19pt;
+  font-size: 18.5pt;
   color: #ffffff;
 }
 .wave-divider p {
   margin: 0;
-  font-size: 11pt;
+  font-size: 10.8pt;
   color: #d1fae5;
 }
 
@@ -223,20 +215,20 @@ table.summary-tbl tr.total-row td {
   border: 0.8pt solid #bfdbfe;
   border-right: 4pt solid #1e40af;
   border-radius: 6pt;
-  padding: 3.5mm 5mm;
+  padding: 3.2mm 4.8mm;
   margin: 0 0 4.5mm 0;
   break-after: avoid;
 }
 .parent-header.first-in-wave { page-break-before: auto; }
 .parent-meta {
-  font-size: 9pt;
+  font-size: 8.8pt;
   color: #1e40af;
   font-weight: 700;
   margin-bottom: 1mm;
 }
 .parent-header h2 {
   margin: 0;
-  font-size: 13.5pt;
+  font-size: 13.2pt;
   color: #111827;
   line-height: 1.45;
 }
@@ -252,15 +244,15 @@ table.summary-tbl tr.total-row td {
   background: #f3f4f6;
   border-right: 3.5pt solid #0f5132;
   border-radius: 4pt;
-  padding: 2.2mm 4mm;
-  margin: 0 0 3.2mm 0;
+  padding: 2.2mm 3.8mm;
+  margin: 0 0 3mm 0;
   break-after: avoid;
 }
 .sub-badge {
   display: inline-block;
   background: #0f5132;
   color: #ffffff;
-  font-size: 8.8pt;
+  font-size: 8.6pt;
   font-weight: 700;
   padding: 0.4mm 2.2mm;
   border-radius: 10pt;
@@ -268,7 +260,7 @@ table.summary-tbl tr.total-row td {
 }
 .sub-title-bar h3 {
   display: inline;
-  font-size: 12pt;
+  font-size: 11.8pt;
   color: #0f5132;
   margin: 0;
 }
@@ -279,40 +271,41 @@ table.summary-tbl tr.total-row td {
   border: 0.8pt solid #a7f3d0;
   border-right: 3.5pt solid #0f5132;
   border-radius: 6pt;
-  padding: 3.2mm 4.5mm;
-  margin: 0 0 3.5mm 0;
+  padding: 3mm 4.2mm;
+  margin: 0 0 3mm 0;
   break-inside: avoid;
 }
 .matn-label {
-  font-size: 8.8pt;
+  font-size: 8.6pt;
   font-weight: 700;
   color: #0f5132;
-  margin-bottom: 1.5mm;
+  margin-bottom: 1.2mm;
 }
 .matn-text {
-  font-size: 12.2pt;
+  font-size: 12pt;
   font-weight: 700;
   color: #111827;
-  line-height: 1.85;
-  margin: 0 0 2.5mm 0;
+  line-height: 1.82;
+  margin: 0 0 2.2mm 0;
 }
-.matn-unlock {
-  font-size: 10.4pt;
-  color: #374151;
+.matn-sub-p {
+  font-size: 10.2pt;
+  color: #1f2937;
   border-top: 0.5pt solid #a7f3d0;
-  padding-top: 2mm;
-  margin: 0;
+  padding-top: 1.8mm;
+  margin: 1.8mm 0 0 0;
 }
 
 /* Pillars */
 .pillar-h {
-  font-size: 11pt;
+  font-size: 10.8pt;
   font-weight: 700;
   color: #0f5132;
   margin: 3.5mm 0 1.8mm 0;
   break-after: avoid;
 }
 .pillar-h.blue { color: #1e40af; }
+.pillar-h.teal { color: #0f766e; }
 .pillar-h.amber { color: #92400e; }
 .pillar-h.purple { color: #5b21b6; }
 
@@ -320,23 +313,68 @@ table.summary-tbl tr.total-row td {
   background: #fafafa;
   border: 0.6pt solid #e5e7eb;
   border-radius: 5pt;
-  padding: 2.2mm 3.5mm;
+  padding: 2.2mm 3.4mm;
   margin: 0 0 2mm 0;
-  font-size: 10.3pt;
+  font-size: 10.1pt;
   break-inside: avoid;
 }
-.card-head { font-weight: 700; color: #111827; margin-bottom: 0.6mm; }
-.card-sub { font-size: 9.4pt; color: #4b5563; margin-bottom: 0.8mm; }
-.card p { margin: 0; }
+.card.muatamad-card {
+  background: #f0fdf4;
+  border-color: #86efac;
+  border-right: 3pt solid #15803d;
+}
+.card-head { font-weight: 700; color: #111827; margin-bottom: 0.7mm; }
+.card-sub { font-size: 9.3pt; color: #4b5563; margin-bottom: 0.9mm; }
+.card p { margin: 0 0 1.2mm 0; }
+.card p:last-child { margin-bottom: 0; }
+
+.badge {
+  display: inline-block;
+  font-size: 8.2pt;
+  font-weight: 700;
+  padding: 0.2mm 2mm;
+  border-radius: 8pt;
+  margin-left: 1.5mm;
+}
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-teal { background: #ccfbf1; color: #115e59; }
+.badge-amber { background: #fef3c7; color: #92400e; }
+.badge-purple { background: #f3e8ff; color: #6b21a8; }
 
 .madhhab-box {
   background: #f0fdf4;
   border: 0.8pt solid #86efac;
   border-right: 3.5pt solid #15803d;
   border-radius: 5pt;
-  padding: 2.5mm 3.8mm;
+  padding: 2.4mm 3.6mm;
   margin: 0 0 2.2mm 0;
-  font-size: 10.4pt;
+  font-size: 10.2pt;
+  break-inside: avoid;
+}
+.opinion-group-h {
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #1e40af;
+  background: #eff6ff;
+  border-right: 3pt solid #1e40af;
+  padding: 1.4mm 3mm;
+  border-radius: 4pt;
+  margin: 2.4mm 0 1.8mm 0;
+  break-after: avoid;
+}
+.proof-divider {
+  margin-top: 1.2mm;
+  padding-top: 1.2mm;
+  border-top: 0.5pt solid #e5e7eb;
+}
+.sabab-box {
+  background: #f0fdfa;
+  border: 0.8pt solid #99f6e4;
+  border-right: 3.5pt solid #0f766e;
+  border-radius: 5pt;
+  padding: 2.4mm 3.6mm;
+  margin: 0 0 2.2mm 0;
+  font-size: 10.1pt;
   break-inside: avoid;
 }
 .athar-box {
@@ -344,13 +382,18 @@ table.summary-tbl tr.total-row td {
   border: 0.8pt solid #fde68a;
   border-right: 3.5pt solid #b45309;
   border-radius: 5pt;
-  padding: 2.5mm 3.8mm;
+  padding: 2.4mm 3.6mm;
   margin: 0 0 2.2mm 0;
-  font-size: 10.4pt;
+  font-size: 10.1pt;
   break-inside: avoid;
 }
+.sabab-item, .fruit-item {
+  margin-top: 1.6mm;
+  padding-top: 1.4mm;
+  border-top: 0.4pt dashed #cbd5e1;
+}
 .quyud-list {
-  margin: 0 0 2.5mm 0;
+  margin: 0 0 2.2mm 0;
   padding: 0;
   list-style: none;
 }
@@ -360,51 +403,18 @@ table.summary-tbl tr.total-row td {
   border-radius: 4pt;
   padding: 1.8mm 3.2mm;
   margin-bottom: 1.5mm;
-  font-size: 10.2pt;
-  break-inside: avoid;
-}
-.quote-card {
-  background: #f8fafc;
-  border: 0.6pt solid #cbd5e1;
-  border-right: 3pt solid #0f5132;
-  border-radius: 5pt;
-  padding: 2.2mm 3.6mm;
-  margin-bottom: 2mm;
   font-size: 10pt;
   break-inside: avoid;
 }
-.quote-meta {
+.refs-box {
+  background: #f8fafc;
+  border: 0.5pt solid #cbd5e1;
+  border-radius: 4pt;
+  padding: 1.8mm 3mm;
   font-size: 9pt;
-  font-weight: 700;
-  color: #0f5132;
-  margin-bottom: 0.8mm;
-}
-.quote-body { margin: 0; color: #1f2937; line-height: 1.65; }
-
-.shuruh-grid {
-  display: table;
-  width: 100%;
-  border-spacing: 2mm 0;
-  margin: 0 -2mm 2mm -2mm;
-  table-layout: fixed;
+  color: #475569;
+  margin-top: 2mm;
   break-inside: avoid;
-}
-.shuruh-col {
-  display: table-cell;
-  width: 33.33%;
-  vertical-align: top;
-  background: #f9fafb;
-  border: 0.6pt solid #d1d5db;
-  border-radius: 5pt;
-  padding: 2.2mm 2.8mm;
-  font-size: 9.4pt;
-  line-height: 1.55;
-}
-.shuruh-col b { display: block; margin-bottom: 1mm; color: #0f5132; font-size: 9.6pt; }
-.refs-line {
-  font-size: 9.2pt;
-  color: #4b5563;
-  margin-top: 1.5mm;
 }
 """
 
@@ -413,22 +423,28 @@ def esc(s):
     return html.escape(str(s or ""))
 
 
-def load_data():
-    with open(os.path.join(REPO_DIR, "index.html"), "r", encoding="utf-8") as f:
-        text = f.read()
-    start = text.find("const ISSUES = ")
-    issues, _ = json.JSONDecoder().raw_decode(text, start + len("const ISSUES = "))
-    issues_by_id = {i["id"]: i for i in issues}
+def format_citation(c):
+    book = c.get("book", "")
+    vol = c.get("vol")
+    pages = c.get("pages", "")
+    parts = []
+    if vol not in (None, "", 0):
+        parts.append(f"ج{vol}")
+    if pages:
+        parts.append(f"ص {pages}")
+    loc = "، ".join(parts)
+    return f"{book} ({loc})" if loc else book
 
+
+def load_stage2_data():
+    issues_by_id = {}
     subs_by_parent = {}
-    for wave_id, _, _, _ in WAVES:
-        path = os.path.join(REPO_DIR, "data", "subissues", f"{wave_id}.js")
+    for iid in range(1, 151):
+        path = os.path.join(STAGE2_DIR, f"issue_{iid:03d}.json")
         with open(path, "r", encoding="utf-8") as f:
-            js = f.read()
-        m = re.search(r"Object\.assign\(window\.SUB_ISSUES_BY_PARENT,\s*(\{.*\})\);", js, re.S)
-        wave_map = json.loads(m.group(1))
-        for k, v in wave_map.items():
-            subs_by_parent[int(k)] = v
+            data = json.load(f)
+        issues_by_id[iid] = data["parentIssue"]
+        subs_by_parent[iid] = data["subIssues"]
     return issues_by_id, subs_by_parent
 
 
@@ -443,7 +459,7 @@ def render_html_to_pdf(html_path: str, pdf_path: str):
         f"--print-to-pdf={pdf_path}",
         f"file://{html_path}",
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
     if res.returncode != 0 or not os.path.exists(pdf_path):
         raise RuntimeError(f"Chrome PDF failed for {html_path}: {res.stderr}")
 
@@ -452,7 +468,7 @@ def build_wave_html(wave_idx, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by
     w_sub_cnt = sum(len(subs_by_parent[i]) for i in range(s_id, e_id + 1))
     parts = [
         f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{COMMON_CSS}</style></head><body>',
-        f'<div class="wave-divider"><h1>{esc(wlabel)}</h1><p>المسائل الأم ({s_id} إلى {e_id}) — مقسَّمة إلى ({w_sub_cnt}) مسألة جزئية محرّرة وموثّقة بالنصوص الحرفية</p></div>',
+        f'<div class="wave-divider"><h1>{esc(wlabel)}</h1><p>المسائل الأم ({s_id} إلى {e_id}) — مقسَّمة إلى ({w_sub_cnt}) مسألة جزئية محرّرة وفق المنهجية السداسية التفصيلية</p></div>',
     ]
 
     for iid in range(s_id, e_id + 1):
@@ -466,6 +482,14 @@ def build_wave_html(wave_idx, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by
             f'</div>'
         )
         for sub in subs:
+            el = sub["elements"]
+            e1 = el["fakk_wa_surah"]
+            e2 = el["aqwal_al_ulama"]
+            e3 = el["adillah_wa_munaqashah"]
+            e4 = el["sabab_al_khilaf"]
+            e5 = el["thamarat_al_khilaf"]
+            e6 = el["quyud_wa_shurut"]
+
             parts.append('<div class="sub-block">')
             parts.append(
                 f'<div class="sub-title-bar">'
@@ -473,85 +497,126 @@ def build_wave_html(wave_idx, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by
                 f'<h3>{esc(sub["title"])}</h3>'
                 f'</div>'
             )
-            # Matn & Unlock
+
+            # 1. فك العبارة وصورة المسألة والأمثلة
+            parts.append('<div class="pillar-h">1. فك العبارة وصورة المسألة والأمثلة</div>')
             parts.append(
                 f'<div class="matn-box">'
                 f'<div class="matn-label">قطعة متن «مختصر التحرير» — مشكولة ومطابقة حرفياً</div>'
-                f'<p class="matn-text">{esc(sub["matn"])}</p>'
-                f'<p class="matn-unlock"><strong>فك العبارة ومقصود المتن:</strong> {esc(sub["matnUnlock"])}</p>'
+                f'<p class="matn-text">{esc(e1["matn"])}</p>'
+                f'<p class="matn-sub-p"><strong>فك العبارة:</strong> {esc(e1["fakk_al_ibarah"])}</p>'
+                f'<p class="matn-sub-p"><strong>تحرير محل النزاع وصورة المسألة:</strong> {esc(e1["tahrir_mahall_al_niza"])}</p>'
                 f'</div>'
             )
-            # 1. Suwar
-            parts.append('<div class="pillar-h">1. صور المسألة مع الأمثلة</div>')
-            for sw in sub.get("suwar", []):
-                parts.append(f'<div class="card"><div class="card-head">{esc(sw["head"])}</div><p>{esc(sw["body"])}</p></div>')
-            # 2. Aqwal & Madhhab
-            parts.append('<div class="pillar-h">2. أقوال العلماء والتنبيه على معتمد المذهب الحنبلي</div>')
-            parts.append(f'<div class="madhhab-box"><strong>★ معتمد المذهب الحنبلي:</strong> {esc(sub["madhhab"])}</div>')
-            for aq in sub.get("aqwal", []):
+            for am in e1.get("amthilah", []):
                 parts.append(
                     f'<div class="card">'
-                    f'<div class="card-head">{esc(aq["title"])}</div>'
-                    f'<div class="card-sub"><strong>أصحابه:</strong> {esc(aq["holders"])}</div>'
-                    f'<p>{esc(aq["summary"])}</p>'
+                    f'<div class="card-head" style="color:#1e40af;">▪ {esc(am["title"])}</div>'
+                    f'<p>{esc(am["detail"])}</p>'
                     f'</div>'
                 )
-            # 3. Adillah
-            parts.append('<div class="pillar-h blue">3. أدلة الأقوال ومناقشتها</div>')
-            for ad in sub.get("adillah", []):
+
+            # 2. أقوال العلماء
+            parts.append('<div class="pillar-h">2. أقوال العلماء</div>')
+            parts.append(f'<div class="madhhab-box"><strong>★ القول المعتمد في المذهب الحنبلي:</strong> {esc(e2["muatamad"])}</div>')
+            for aq in e2.get("aqwal", []):
+                is_m = bool(aq.get("is_muatamad"))
+                m_cls = " muatamad-card" if is_m else ""
+                m_badge = '<span class="badge badge-green">★ المعتمد</span>' if is_m else ""
                 parts.append(
-                    f'<div class="card">'
-                    f'<div class="card-head" style="color:#1e40af;">{esc(ad["side"])}</div>'
-                    f'<p><strong>الاستدلال:</strong> {esc(ad["evidence"])}</p>'
-                    f'<p style="margin-top:1.2mm;padding-top:1.2mm;border-top:0.5pt solid #e5e7eb;"><strong style="color:#92400e;">المناقشة والتحقيق:</strong> {esc(ad["discussion"])}</p>'
+                    f'<div class="card{m_cls}">'
+                    f'<div class="card-head">{m_badge}{esc(aq["label"])}: {esc(aq["title"])}</div>'
+                    f'<div class="card-sub"><strong>القائلون به:</strong> {esc(aq["holders"])}</div>'
+                    f'<p>{esc(aq["position"])}</p>'
                     f'</div>'
                 )
-            # 4. Athar
-            parts.append('<div class="pillar-h amber">4. الأثر (الثمرة الفقهية والأصولية) المبني على الخلاف</div>')
-            parts.append(f'<div class="athar-box">{esc(sub["athar"])}</div>')
-            # 5. Quyud
-            parts.append('<div class="pillar-h purple">5. القيود والشروط ومحترزات المسألة</div>')
-            parts.append('<ul class="quyud-list">')
-            for qitem in sub.get("quyud", []):
-                parts.append(f'<li>◆ {esc(qitem)}</li>')
-            parts.append('</ul>')
-            # Verbatim Source Quotes
-            quotes = sub.get("sourceQuotes", [])
-            if quotes:
-                parts.append(f'<div class="pillar-h">«» نصوص العبارات الحرفية من المصادر (تطبيق تراث والمكتبة الشاملة وكتب قوقل درايف — {len(quotes)} نقول موثّقة)</div>')
-                for sq in quotes:
+
+            # 3. أدلة العلماء ومناقشة الأقوال
+            parts.append('<div class="pillar-h blue">3. أدلة العلماء ومناقشة الأقوال</div>')
+            for grp in e3:
+                parts.append(f'<div class="opinion-group-h">◆ {esc(grp["opinion_label"])}</div>')
+                for pr in grp.get("proofs", []):
                     parts.append(
-                        f'<div class="quote-card">'
-                        f'<div class="quote-meta">{esc(sq["book"])} — [{esc(sq["ref"])}]</div>'
-                        f'<p class="quote-body">«{esc(sq["quote"])}»</p>'
+                        f'<div class="card">'
+                        f'<div class="card-head" style="color:#1e40af;">▸ {esc(pr["proof_title"])}</div>'
+                        f'<p><strong>تقرير الدليل:</strong> {esc(pr["proof_statement"])}</p>'
+                        f'<p class="proof-divider"><strong style="color:#0f5132;">وجه الدلالة:</strong> {esc(pr["wajh_al_dalalah"])}</p>'
+                        f'<p class="proof-divider"><strong style="color:#92400e;">المناقشة والاعتراضات والردود:</strong> {esc(pr["objections_and_replies"])}</p>'
                         f'</div>'
                     )
-            # Shuruh & Refs
-            sh = sub.get("shuruh", {})
-            parts.append('<div class="pillar-h">خلاصة الشروح الثلاثة والإحالات المرجعية</div>')
+
+            # 4. سبب الخلاف
+            parts.append('<div class="pillar-h teal">4. سبب الخلاف</div>')
+            sabab_items = []
+            for r in e4.get("reasons", []):
+                cat_b = f'<span class="badge badge-teal">{esc(r["category"])}</span>' if r.get("category") else ""
+                sabab_items.append(
+                    f'<div class="sabab-item">{cat_b}<strong>{esc(r["title"])}:</strong> {esc(r["detail"])}</div>'
+                )
             parts.append(
-                f'<div class="shuruh-grid">'
-                f'<div class="shuruh-col"><b>التحبير (المرداوي)</b>{esc(sh.get("tahbir", ""))}</div>'
-                f'<div class="shuruh-col"><b>شرح الكوكب المنير (ابن النجار)</b>{esc(sh.get("kawkab", ""))}</div>'
-                f'<div class="shuruh-col"><b>الذخر الحرير (البعلي)</b>{esc(sh.get("dhukhr", ""))}</div>'
+                f'<div class="sabab-box">'
+                f'<div>{esc(e4.get("summary", ""))}</div>'
+                f'{"".join(sabab_items)}'
                 f'</div>'
             )
-            parts.append(f'<div class="refs-line"><strong>المراجع الموثّقة:</strong> {esc(" — ".join(sub.get("refs", [])))}</div>')
+
+            # 5. ثمرة الخلاف
+            parts.append('<div class="pillar-h amber">5. ثمرة الخلاف</div>')
+            fruit_items = []
+            for fr in e5.get("fruits", []):
+                dom_b = f'<span class="badge badge-amber">{esc(fr["domain"])}</span>' if fr.get("domain") else ""
+                fruit_items.append(
+                    f'<div class="fruit-item">{dom_b}<strong>{esc(fr["title"])}:</strong> {esc(fr["detail"])}</div>'
+                )
+            parts.append(
+                f'<div class="athar-box">'
+                f'<div>{esc(e5.get("summary", ""))}</div>'
+                f'{"".join(fruit_items)}'
+                f'</div>'
+            )
+
+            # 6. القيود والشروط
+            parts.append('<div class="pillar-h purple">6. القيود والشروط</div>')
+            parts.append('<ul class="quyud-list">')
+            for qy in e6:
+                t_b = f'<span class="badge badge-purple">{esc(qy["type"])}</span>' if qy.get("type") else ""
+                parts.append(f'<li>{t_b}<strong>{esc(qy["title"])}:</strong> {esc(qy["detail"])}</li>')
+            parts.append('</ul>')
+
+            # Programmatic Citations (no raw quotes)
+            cits = sub.get("documentation", {}).get("citations", [])
+            if cits:
+                cit_line = " — ".join(format_citation(c) for c in cits)
+                parts.append(f'<div class="refs-box"><strong>العزو والتوثيق المرجعي:</strong> {esc(cit_line)}</div>')
+
             parts.append('</div>')
 
     parts.append("</body></html>")
     return "\n".join(parts)
 
 
-def build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quotes, issue_page_map, wave_page_map, total_pages) -> str:
+def build_frontmatter_html(
+    issues_by_id,
+    subs_by_parent,
+    total_subs,
+    total_aqwal,
+    total_proofs,
+    total_citations,
+    issue_page_map,
+    wave_page_map,
+    total_pages,
+) -> str:
     rows_html = []
     for wi, (_, wlabel, s_id, e_id) in enumerate(WAVES, 1):
-        w_subs = sum(len(subs_by_parent[i]) for i in range(s_id, e_id + 1))
-        w_quotes = sum(len(s.get("sourceQuotes", [])) for i in range(s_id, e_id + 1) for s in subs_by_parent[i])
+        w_subs_list = [s for i in range(s_id, e_id + 1) for s in subs_by_parent[i]]
+        w_subs = len(w_subs_list)
+        w_proofs = sum(len(g["proofs"]) for s in w_subs_list for g in s["elements"]["adillah_wa_munaqashah"])
+        w_cits = sum(len(s.get("documentation", {}).get("citations", [])) for s in w_subs_list)
         pg = wave_page_map.get(wi, "")
         rows_html.append(
             f'<tr><td><strong>{esc(wlabel)}</strong></td><td style="text-align:center">{s_id} – {e_id}</td>'
-            f'<td style="text-align:center">{w_subs}</td><td style="text-align:center">{w_quotes}</td>'
+            f'<td style="text-align:center">{w_subs}</td><td style="text-align:center">{w_proofs}</td>'
+            f'<td style="text-align:center">{w_cits}</td>'
             f'<td style="text-align:center;font-weight:700;color:#0f5132">{pg}</td></tr>'
         )
 
@@ -579,13 +644,13 @@ def build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quote
       <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
       <h1 class="cover-title">موسوعة الأصول الحنبلية</h1>
       <div class="cover-subtitle">الشرح الموحّد الكامل لمتن «مختصر التحرير»</div>
-      <div class="cover-tagline">الطبعة المفصّلة المقسَّمة إلى المسائل الجزئية بالمنهجية الخماسية والنقول الحرفية الموثّقة</div>
+      <div class="cover-tagline">الطبعة المحرّرة وفق المنهجية السداسية التفصيلية — المسار الأول</div>
       <div class="cover-card">
         <p><strong>المتن المشروح:</strong> متن «مختصر التحرير» للعلامة تقي الدين ابن النجار الفتوحي الحنبلي (ت 972 هـ) — مراجَعاً على النسخة المحقّقة (ت د. عبدالرحمن بن حمود المطيري) ومطابقاً حرفياً وبالتشكيل التام بنسبة 100% من البسملة حتى خاتمة الكتاب.</p>
-        <p><strong>الإحصاء الكلي:</strong> 150 مسألة أصولية مقسَّمة إلى <strong>{total_subs} مسألة جزئية محقّقة</strong>، وموثَّقة بـ <strong>{total_quotes:,} نصّاً حرفياً</strong> من تطبيق تراث والمكتبة الشاملة ومكتبة قوقل درايف (17 مصدراً مصوّراً محقّقاً)، في <strong>{total_pages:,} صفحة</strong>.</p>
-        <p><strong>الشروح الثلاثة الكبرى:</strong> التحبير شرح التحرير (للمرداوي) مع قسم الدراسة، شرح الكوكب المنير (لابن النجار، 4 مجلدات)، الذخر الحرير (للبعلي، ت الشنشوري).</p>
-        <p><strong>المصادر الحنبلية والشروح المساندة (تراث وقوقل درايف):</strong> أصول الفقه (ابن مفلح ت السدحان)، إتحاف ذوي البصائر بشرح روضة الناظر (د. عبدالكريم النملة، 8 مجلدات)، شرح مختصر التحرير (الشيخ أ.د. عياض بن نامي السلمي)، التشجير المختصر (حذيفة خليفة)، العدة (أبو يعلى)، التمهيد (أبو الخطاب)، الواضح (ابن عقيل)، المسودة (آل تيمية)، شرح مختصر الروضة (الطوفي)، المهذب (النملة).</p>
-        <p><strong>المنهجية الخماسية في كل جزئية:</strong> فك العبارة ومقصود المتن • صور المسألة والأمثلة • أقوال العلماء ومعتمد المذهب الحنبلي • الأدلة ومناقشتها • الأثر والقيود والشروط • النصوص الحرفية من المصادر وخلاصة الشروح الثلاثة.</p>
+        <p><strong>نطاق المصادر الحصري المعتمد:</strong> استُخلصت المادة العلمية وصيغت حصراً من كتابَي <strong>«التحبير شرح التحرير في أصول الفقه» للمرداوي (8 مجلدات)</strong> و<strong>«إتحاف ذوي البصائر بشرح روضة الناظر» لعبد الكريم النملة (8 مجلدات)</strong>، إضافةً إلى المصادر الحنبلية المعتمدة في الموسوعة (<em>شرح الكوكب المنير، الذخر الحرير، أصول الفقه لابن مفلح، شرح مختصر الروضة للطوفي، العدة، التمهيد، الواضح، المسودة</em>).</p>
+        <p><strong>الإحصاء الكلي:</strong> 150 مسألة أصولية مقسَّمة إلى <strong>{total_subs} مسألة جزئية محرّرة</strong>، تضم <strong>{total_aqwal:,} قولاً</strong> و<strong>{total_proofs:,} دليلاً</strong> ببيان وجه الدلالة والمناقشة، وموثَّقة بـ <strong>{total_citations:,} عزواً مرجعياً</strong> بالجزء والصفحة، في <strong>{total_pages:,} صفحة</strong>.</p>
+        <p><strong>المنهجية السداسية التفصيلية في كل جزئية:</strong> (1) فك العبارة وصورة المسألة والأمثلة • (2) أقوال العلماء ومعتمد المذهب • (3) أدلة العلماء (ببيان وجه الدلالة) ومناقشة الأقوال • (4) سبب الخلاف • (5) ثمرة الخلاف • (6) القيود والشروط والضوابط والاستثناءات.</p>
+        <p><strong>ضابط العرض والتوثيق:</strong> شُيد النص بأسلوب موحّد متماسك خالٍ من التكرار ومن إرفاق النصوص الخام المقتبسة؛ مع حفظ العزو المرجعي الدقيق في ذيل كل جزئية، وتخصيص خانة «الشروح التوسعية الثمانية» المستقلة على الموقع لمن أراد النصوص الأصلية الكاملة.</p>
       </div>
     </div>
     <div class="cover-author">
@@ -594,14 +659,15 @@ def build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quote
     </div>
   </div>
 
-  <h1 class="sec-title">ملخص أقسام الموسوعة وإحصاء المسائل الجزئية</h1>
+  <h1 class="sec-title">ملخص أقسام الموسوعة وإحصاء الشرح الموحّد</h1>
   <table class="summary-tbl">
     <thead>
       <tr>
         <th>القسم</th>
         <th style="text-align:center">المسائل الأم</th>
         <th style="text-align:center">الجزئيات</th>
-        <th style="text-align:center">النقول الحرفية</th>
+        <th style="text-align:center">الأدلة</th>
+        <th style="text-align:center">العزو</th>
         <th style="text-align:center">الصفحة</th>
       </tr>
     </thead>
@@ -611,8 +677,9 @@ def build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quote
         <td>الإجمالي العام لكامل «مختصر التحرير»</td>
         <td style="text-align:center">150 مسألة</td>
         <td style="text-align:center">{total_subs} جزئية</td>
-        <td style="text-align:center">{total_quotes} نقلاً</td>
-        <td style="text-align:center">{total_pages} ص</td>
+        <td style="text-align:center">{total_proofs:,}</td>
+        <td style="text-align:center">{total_citations:,}</td>
+        <td style="text-align:center">{total_pages:,} ص</td>
       </tr>
     </tbody>
   </table>
@@ -623,17 +690,14 @@ def build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quote
 
 
 def scan_anchors(pdf_path: str, s_id: int, e_id: int, subs_by_parent: dict):
-    """Find exact 0-based page index of every Issue and Sub-Issue from the visible rendered text."""
     doc = fitz.open(pdf_path)
     anchors = {"WAVE": 0}
     n_pages = len(doc)
     page_texts = [doc[pno].get_text("text") for pno in range(n_pages)]
     doc.close()
 
-    # Scan in strict sequential order so page numbers are monotonically non-decreasing & 100% exact
     cur_p = 0
     for iid in range(s_id, e_id + 1):
-        # Parent header prints: "مسألة {iid} من 150" (in RTL text extraction may appear as "{iid} من 150" or "مسألة {iid}")
         pat_issue = re.compile(rf"(?:مسألة\s+{iid}\s+من\s+150|150\s+من\s+{iid}\s+مسألة|المسألة\s*\(\s*{iid}\s*\))")
         found_ip = None
         for pno in range(cur_p, n_pages):
@@ -664,25 +728,42 @@ def scan_anchors(pdf_path: str, s_id: int, e_id: int, subs_by_parent: dict):
     return n_pages, anchors
 
 
-def build_pdf():
-    issues_by_id, subs_by_parent = load_data()
-    total_subs = sum(len(subs_by_parent[i]) for i in range(1, 151))
-    total_quotes = sum(len(s.get("sourceQuotes", [])) for i in range(1, 151) for s in subs_by_parent[i])
+def render_wave_job(args):
+    wi, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent = args
+    hpath = os.path.join(SCRATCH_DIR, f"{wave_id}.html")
+    ppath = os.path.join(SCRATCH_DIR, f"{wave_id}.pdf")
+    html_str = build_wave_html(wi, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent)
+    with open(hpath, "w", encoding="utf-8") as f:
+        f.write(html_str)
+    render_html_to_pdf(hpath, ppath)
+    n_pages, anchors = scan_anchors(ppath, s_id, e_id, subs_by_parent)
+    print(f"[PDF Wave {wi}/7] {wave_id}: {n_pages} pages (first={anchors[f'ISSUE_{s_id}']+1}, last={anchors[f'ISSUE_{e_id}']+1})", flush=True)
+    return (wi, wave_id, wlabel, s_id, e_id, ppath, n_pages, anchors)
 
-    # Step 1: Render each of the 7 waves via Headless Chrome
-    wave_pdfs = []
-    wave_meta = []
-    for wi, (wave_id, wlabel, s_id, e_id) in enumerate(WAVES, 1):
-        hpath = os.path.join(SCRATCH_DIR, f"{wave_id}.html")
-        ppath = os.path.join(SCRATCH_DIR, f"{wave_id}.pdf")
-        html_str = build_wave_html(wi, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent)
-        with open(hpath, "w", encoding="utf-8") as f:
-            f.write(html_str)
-        render_html_to_pdf(hpath, ppath)
-        n_pages, anchors = scan_anchors(ppath, s_id, e_id, subs_by_parent)
-        wave_pdfs.append(ppath)
-        wave_meta.append((wi, wave_id, wlabel, s_id, e_id, n_pages, anchors))
-        print(f"[PDF Wave {wi}/7] {wave_id}: {n_pages} pages (first={anchors[f'ISSUE_{s_id}']+1}, last={anchors[f'ISSUE_{e_id}']+1})", flush=True)
+
+def build_pdf():
+    issues_by_id, subs_by_parent = load_stage2_data()
+    all_subs = [s for i in range(1, 151) for s in subs_by_parent[i]]
+    total_subs = len(all_subs)
+    total_aqwal = sum(len(s["elements"]["aqwal_al_ulama"]["aqwal"]) for s in all_subs)
+    total_proofs = sum(
+        len(g["proofs"]) for s in all_subs for g in s["elements"]["adillah_wa_munaqashah"]
+    )
+    total_citations = sum(len(s.get("documentation", {}).get("citations", [])) for s in all_subs)
+
+    # Step 1: Render each of the 7 waves in parallel via Headless Chrome
+    jobs = [
+        (wi, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent)
+        for wi, (wave_id, wlabel, s_id, e_id) in enumerate(WAVES, 1)
+    ]
+    results = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for res in ex.map(render_wave_job, jobs):
+            results.append(res)
+    results.sort(key=lambda x: x[0])
+
+    wave_pdfs = [r[5] for r in results]
+    wave_meta = [(r[0], r[1], r[2], r[3], r[4], r[6], r[7]) for r in results]
 
     # Step 2: Dry-run frontmatter to measure exact frontmatter page count
     dummy_issue_map = {i: 999 for i in range(1, 151)}
@@ -690,12 +771,17 @@ def build_pdf():
     fm_html_path = os.path.join(SCRATCH_DIR, "frontmatter.html")
     fm_pdf_path = os.path.join(SCRATCH_DIR, "frontmatter.pdf")
     with open(fm_html_path, "w", encoding="utf-8") as f:
-        f.write(build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quotes, dummy_issue_map, dummy_wave_map, 9999))
+        f.write(
+            build_frontmatter_html(
+                issues_by_id, subs_by_parent, total_subs, total_aqwal, total_proofs, total_citations,
+                dummy_issue_map, dummy_wave_map, 9999,
+            )
+        )
     render_html_to_pdf(fm_html_path, fm_pdf_path)
     fm_pages = len(fitz.open(fm_pdf_path))
     print(f"[PDF Frontmatter] {fm_pages} pages (Cover + Summary + TOC)", flush=True)
 
-    # Step 3: Compute exact 1-based global page numbers for every wave, issue, and sub-issue
+    # Step 3: Compute exact 1-based global page numbers
     wave_page_map = {}
     issue_page_map = {}
     sub_page_map = {}
@@ -709,9 +795,14 @@ def build_pdf():
         cursor += n_pages
     total_pages = cursor
 
-    # Re-render frontmatter with EXACT page numbers!
+    # Re-render frontmatter with EXACT page numbers
     with open(fm_html_path, "w", encoding="utf-8") as f:
-        f.write(build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quotes, issue_page_map, wave_page_map, total_pages))
+        f.write(
+            build_frontmatter_html(
+                issues_by_id, subs_by_parent, total_subs, total_aqwal, total_proofs, total_citations,
+                issue_page_map, wave_page_map, total_pages,
+            )
+        )
     render_html_to_pdf(fm_html_path, fm_pdf_path)
     fm_pages_final = len(fitz.open(fm_pdf_path))
     if fm_pages_final != fm_pages:
@@ -724,12 +815,19 @@ def build_pdf():
             sub_page_map[k] += delta
         total_pages += delta
         with open(fm_html_path, "w", encoding="utf-8") as f:
-            f.write(build_frontmatter_html(issues_by_id, subs_by_parent, total_subs, total_quotes, issue_page_map, wave_page_map, total_pages))
+            f.write(
+                build_frontmatter_html(
+                    issues_by_id, subs_by_parent, total_subs, total_aqwal, total_proofs, total_citations,
+                    issue_page_map, wave_page_map, total_pages,
+                )
+            )
         render_html_to_pdf(fm_html_path, fm_pdf_path)
 
     # Step 4: Merge frontmatter + 7 waves into one master PDF, stamp continuous page numbers
     master = fitz.open()
-    master.insert_pdf(fitz.open(fm_pdf_path))
+    fm_doc = fitz.open(fm_pdf_path)
+    master.insert_pdf(fm_doc)
+    fm_doc.close()
     for ppath in wave_pdfs:
         wdoc = fitz.open(ppath)
         master.insert_pdf(wdoc)
@@ -754,7 +852,7 @@ def build_pdf():
     # Step 5: Embed full 3-level clickable PDF Outline (Bookmarks)
     toc = [
         [1, "الغلاف وبطاقة الإصدار", 1],
-        [1, "الفهرس العام وإحصاء المسائل الجزئية", 2],
+        [1, "الفهرس العام وإحصاء الشرح الموحّد", 2],
     ]
     for wi, (_, wlabel, s_id, e_id) in enumerate(WAVES, 1):
         toc.append([1, wlabel, wave_page_map[wi]])
@@ -766,10 +864,10 @@ def build_pdf():
 
     master.set_toc(toc)
     master.set_metadata({
-        "title": f"موسوعة الأصول الحنبلية — الشرح الموحّد لمتن مختصر التحرير (150 مسألة • {total_subs} جزئية)",
+        "title": f"موسوعة الأصول الحنبلية — الشرح الموحّد لمتن مختصر التحرير (المنهجية السداسية • {total_subs} جزئية)",
         "author": "عبدالله أحمد الحريتي",
-        "subject": f"أصول الفقه الحنبلي — الشرح الموحّد لمتن مختصر التحرير مقسّماً إلى {total_subs} مسألة جزئية مع {total_quotes:,} نقلاً حرفياً من تراث والشاملة ومكتبة قوقل درايف",
-        "keywords": "أصول الفقه, الحنابلة, مختصر التحرير, التحبير, شرح الكوكب المنير, الذخر الحرير, عياض السلمي, إتحاف ذوي البصائر, ابن مفلح",
+        "subject": f"أصول الفقه الحنبلي — الشرح الموحّد لمتن مختصر التحرير وفق المنهجية السداسية التفصيلية من التحبير وإتحاف ذوي البصائر والمصادر الحنبلية المعتمدة ({total_subs} مسألة جزئية • {total_proofs:,} دليلاً • {total_citations:,} عزواً)",
+        "keywords": "أصول الفقه, الحنابلة, مختصر التحرير, التحبير, إتحاف ذوي البصائر, شرح الكوكب المنير, الذخر الحرير, ابن مفلح, المنهجية السداسية",
         "creator": "موسوعة الأصول الحنبلية",
     })
     master.save(OUT_PDF, garbage=4, deflate=True)
