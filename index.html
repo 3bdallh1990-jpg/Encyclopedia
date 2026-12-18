@@ -4,12 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>موسوعة الأصول الحنبلية — إعداد: عبدالله أحمد الحريتي</title>
+  <meta name="description" content="موسوعة علمية تفاعلية في أصول الفقه الحنبلي: الشرح الموحّد لمتن مختصر التحرير (150 مسألة • 576 جزئية)، شروح مختصر التحرير الثمانية الكاملة، نظام أصول فقه الحنابلة (784 مادة)، معجم المصطلحات (435 مصطلحاً)، وحقيبة النظم الصغير." />
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="موسوعة الأصول الحنبلية" />
+  <meta property="og:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
+  <meta property="og:description" content="بوابة علمية تفاعلية تجمع زبدة التحبير وشرح الكوكب المنير والذخر الحرير، والشروح الثمانية الكاملة، ونظام أصول فقه الحنابلة (784 مادة)، ومعجم المصطلحات (435 مصطلحاً)، وحقيبة النظم الصغير. إعداد: عبدالله أحمد الحريتي." />
+  <meta property="og:url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/" />
+  <meta property="og:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261218.1" />
+  <meta property="og:image:secure_url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261218.1" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="بطاقة معاينة موسوعة الأصول الحنبلية — إعداد: عبدالله أحمد الحريتي" />
+  <!-- Twitter / X Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
+  <meta name="twitter:description" content="576 مسألة جزئية محقّقة • 8 شروح كاملة لمختصر التحرير • 784 مادة في نظام الأصول • 435 مصطلحاً أصولياً • حقيبة النظم الصغير." />
+  <meta name="twitter:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261218.1" />
+  <script>
+    // Central Build Version for Automatic Cache Busting (updated via scripts/bump_build_version.py)
+    window.APP_BUILD_VERSION = '20261218.1';
+    window.withBuildVersion = function (url) {
+      if (!url) return url;
+      var v = encodeURIComponent(window.APP_BUILD_VERSION || '1');
+      if (/[?&]v=/.test(url)) return url;
+      return url + (url.indexOf('?') === -1 ? '?v=' : '&v=') + v;
+    };
+    // Early theme & reading font-scale bootstrap (prevents FOUC)
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('hanbali_usul_theme_v1');
+        var root = document.documentElement;
+        if (savedTheme === 'light' || savedTheme === 'sepia' || savedTheme === 'dark') {
+          root.setAttribute('data-theme', savedTheme);
+          root.classList.toggle('dark', savedTheme === 'dark');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('dark');
+        }
+        var savedScale = parseFloat(localStorage.getItem('hanbali_usul_font_scale_v1'));
+        if (!isNaN(savedScale) && savedScale >= 0.85 && savedScale <= 1.45) {
+          root.style.setProperty('--reading-font-scale', String(savedScale));
+          if (Math.abs(savedScale - 1) > 0.01) root.setAttribute('data-font-scaled', 'true');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
+    :root,
+    :root[data-theme="light"] {
       --background: #f8fafc;
       --content: #f1f5f9;
       --card: #ffffff;
@@ -32,9 +80,58 @@
       --chart-3: #b45309;
       --nizam-article-color: #0b5550;
       --nizam-article-bg: color-mix(in srgb, var(--primary) 8%, var(--card));
+      --reading-font-scale: 1;
+    }
+    :root[data-theme="sepia"] {
+      --background: #f4ecdc;
+      --content: #ebe0c9;
+      --card: #faf4e6;
+      --sidebar: #f6eedc;
+      --border: #d2c09d;
+      --card-border: #e1d2b3;
+      --foreground: #2b2117;
+      --muted-foreground: #62503e;
+      --placeholder: #8f7a62;
+      --primary: #0c695f;
+      --primary-foreground: #fffdf7;
+      --secondary: #e0d1b3;
+      --secondary-foreground: #31251a;
+      --link: #0b668f;
+      --success: #0c744f;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #1e4d86;
+      --chart-2: #0b6946;
+      --chart-3: #9a470a;
+      --nizam-article-color: #084d45;
+      --nizam-article-bg: color-mix(in srgb, var(--primary) 9%, var(--card));
+    }
+    :root[data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --sidebar: #0f172a;
+      --border: #334155;
+      --card-border: #273449;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #14b8a6;
+      --primary-foreground: #042f2e;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --link: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --nizam-article-color: #2dd4bf;
+      --nizam-article-bg: color-mix(in srgb, var(--primary) 13%, var(--content));
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme]) {
         --background: #0b1120;
         --content: #111827;
         --card: #1e293b;
@@ -238,16 +335,22 @@
       }
     }
     @media (prefers-color-scheme: dark) {
-      .shuruh-reading-surface {
+      :root:not([data-theme]) .shuruh-reading-surface {
         background-color: color-mix(in srgb, var(--card) 88%, var(--background));
         border-color: var(--card-border);
         box-shadow: none;
       }
     }
+    :root[data-theme="dark"] .shuruh-reading-surface,
     .dark .shuruh-reading-surface {
       background-color: color-mix(in srgb, var(--card) 88%, var(--background));
       border-color: var(--card-border);
       box-shadow: none;
+    }
+    :root[data-theme="sepia"] .shuruh-reading-surface {
+      background-color: #fdf8ec;
+      border-color: #d6c4a0;
+      box-shadow: inset 0 1px 0 rgba(255, 252, 244, 0.7);
     }
     .shuruh-reading-surface.shuruh-spacing-wide {
       line-height: 2.42 !important;
@@ -520,6 +623,189 @@
       height: 1px;
       background-color: var(--card-border);
     }
+    /* ==================== GLOBAL READING FONT SCALE ==================== */
+    html[data-font-scaled="true"] #issueDetail .prose-ar,
+    html[data-font-scaled="true"] #glossaryGrid .prose-ar,
+    html[data-font-scaled="true"] #compareResult .prose-ar,
+    html[data-font-scaled="true"] #haqibaActiveSectionContent .prose-ar,
+    html[data-font-scaled="true"] #nizamIntroBody .nizam-sharh-text {
+      font-size: calc(0.92rem * var(--reading-font-scale, 1)) !important;
+      line-height: 1.98;
+    }
+    html[data-font-scaled="true"] #issueDetail .matn-text,
+    html[data-font-scaled="true"] #compareResult .matn-text,
+    html[data-font-scaled="true"] #haqibaActiveSectionContent .matn-text {
+      font-size: calc(1.12rem * var(--reading-font-scale, 1)) !important;
+      line-height: 2.1;
+    }
+    html[data-font-scaled="true"] #glossaryGrid .matn-text {
+      font-size: calc(0.96rem * var(--reading-font-scale, 1)) !important;
+    }
+    html[data-font-scaled="true"] #nizamArticlesList .nizam-article-text {
+      font-size: calc(1.1rem * var(--reading-font-scale, 1)) !important;
+      line-height: 2.1;
+    }
+    html[data-font-scaled="true"] #nizamArticlesList .nizam-sharh-text {
+      font-size: calc(0.97rem * var(--reading-font-scale, 1)) !important;
+      line-height: 2.02;
+    }
+    /* ==================== HEADER CONTROLS & THEME SWITCHER ==================== */
+    .header-ctrl-group {
+      background-color: color-mix(in srgb, var(--card) 92%, var(--content));
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.16rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+    .header-ctrl-btn {
+      padding: 0.28rem 0.55rem;
+      border-radius: 0.48rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .header-ctrl-btn:hover {
+      color: var(--foreground);
+      background-color: color-mix(in srgb, var(--primary) 9%, transparent);
+    }
+    .header-ctrl-btn.is-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    /* ==================== MOBILE HORIZONTAL TABS & SCROLL HINT ==================== */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .mobile-nav-shell {
+      position: relative;
+    }
+    @media (max-width: 767px) {
+      #mainNavTabs {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        padding-left: 1.5rem;
+      }
+      #mainNavTabs .nav-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        scroll-snap-align: center;
+        padding: 0.42rem 0.72rem;
+        font-size: 0.76rem;
+      }
+      .mobile-nav-fade {
+        position: absolute;
+        top: 0;
+        bottom: 2px;
+        left: 0;
+        width: 2.2rem;
+        pointer-events: none;
+        background: linear-gradient(to right, var(--sidebar) 18%, transparent);
+        transition: opacity 0.2s ease;
+      }
+    }
+    /* ==================== MOBILE SLIDE-OVER INDEX DRAWER ==================== */
+    #mobileDrawerBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      transition: opacity 0.2s ease;
+    }
+    @media (max-width: 767px) {
+      .mobile-drawer-panel.is-mobile-drawer-open {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        width: min(88vw, 340px) !important;
+        max-height: 100dvh !important;
+        height: 100dvh !important;
+        z-index: 60 !important;
+        border-radius: 0 !important;
+        border-top: 0 !important;
+        border-bottom: 0 !important;
+        border-right: 0 !important;
+        box-shadow: -8px 0 32px rgba(0, 0, 0, 0.28) !important;
+        overflow-y: auto !important;
+        margin: 0 !important;
+        padding-bottom: 2.5rem !important;
+      }
+    }
+    @media (max-width: 1023px) {
+      #nizamTocPanel.is-mobile-drawer-open {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        width: min(88vw, 350px) !important;
+        max-height: 100dvh !important;
+        height: 100dvh !important;
+        z-index: 60 !important;
+        border-radius: 0 !important;
+        border-top: 0 !important;
+        border-bottom: 0 !important;
+        border-right: 0 !important;
+        box-shadow: -8px 0 32px rgba(0, 0, 0, 0.28) !important;
+        overflow-y: auto !important;
+        margin: 0 !important;
+        padding-bottom: 2.5rem !important;
+      }
+    }
+    #floatingMobileIndexBtn {
+      position: fixed;
+      bottom: 1.1rem;
+      right: 1rem;
+      z-index: 45;
+      box-shadow: 0 8px 24px -4px color-mix(in srgb, var(--primary) 45%, rgba(0, 0, 0, 0.35));
+    }
+    /* ==================== QUICK PATHS GATEWAY ==================== */
+    .quick-path-card {
+      background: linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--primary) 6%, var(--card)),
+        var(--card)
+      );
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .quick-path-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    /* ==================== GLOBAL SEARCH DROPDOWN ==================== */
+    #globalSearchDropdown {
+      max-height: min(72vh, 520px);
+      overflow-y: auto;
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.28);
+    }
+    /* ==================== DEEP-LINK HIGHLIGHT PULSE ==================== */
+    @keyframes deeplinkPulse {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warning) 75%, transparent); }
+      50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--warning) 55%, transparent); }
+      100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warning) 0%, transparent); }
+    }
+    .deeplink-highlight {
+      border-color: var(--warning) !important;
+      animation: deeplinkPulse 1.1s ease-in-out 2;
+    }
   </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='34' font-weight='bold' fill='white'>أ</text></svg>" />
 </head>
@@ -527,7 +813,32 @@
 
   <!-- Centered Hero Header -->
   <header class="hero-banner border-b border-[var(--card-border)]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-7 pb-6 sm:pt-9 sm:pb-7 text-center">
+    <!-- Top Reading Comfort & Appearance Bar -->
+    <div class="border-b border-[var(--card-border)]/80 bg-[var(--sidebar)]/70">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <!-- 3-Theme Manual Switcher -->
+        <div class="flex items-center gap-1.5" role="group" aria-label="اختيار مظهر القراءة">
+          <span class="hidden sm:inline text-[11px] font-bold text-[var(--muted-foreground)]">المظهر:</span>
+          <div class="header-ctrl-group">
+            <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="header-ctrl-btn" title="المظهر النهاري الفاتح">☀ نهاري</button>
+            <button type="button" data-theme-choice="sepia" onclick="setAppTheme('sepia')" class="header-ctrl-btn" title="المظهر الورقي الدافئ المريح للقراءة المطوّلة">📜 ورقي</button>
+            <button type="button" data-theme-choice="dark" onclick="setAppTheme('dark')" class="header-ctrl-btn" title="المظهر الليلي الداكن">☾ ليلي</button>
+          </div>
+        </div>
+
+        <!-- Global Reading Font-Size Controls -->
+        <div class="flex items-center gap-1.5" role="group" aria-label="التحكم بحجم خط القراءة">
+          <span class="hidden sm:inline text-[11px] font-bold text-[var(--muted-foreground)]">حجم الخط:</span>
+          <div class="header-ctrl-group" dir="ltr">
+            <button type="button" id="globalFontDecBtn" onclick="adjustGlobalFontScale(-1)" class="header-ctrl-btn" title="تصغير الخط العام" aria-label="تصغير الخط">A-</button>
+            <button type="button" id="globalFontResetBtn" onclick="resetGlobalFontScale()" class="header-ctrl-btn" title="إعادة ضبط حجم الخط للافتراضي" aria-label="إعادة ضبط حجم الخط">100%</button>
+            <button type="button" id="globalFontIncBtn" onclick="adjustGlobalFontScale(1)" class="header-ctrl-btn" title="تكبير الخط العام" aria-label="تكبير الخط">A+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-5 sm:pt-8 sm:pb-7 text-center">
       <!-- Main Centered Title -->
       <h1 class="hero-title text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-tight text-[var(--foreground)] m-0">
         موسوعة الأصول الحنبلية
@@ -554,62 +865,139 @@
 
   <!-- Sticky Navigation Tabs & Search Bar -->
   <div class="sticky top-0 z-30 sticky-nav-bar border-b border-[var(--border)] shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
-      <!-- Navigation Tabs (Fields) -->
-      <nav class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap" aria-label="الأقسام الرئيسية">
-        <button data-tab="analysis" class="nav-tab active-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          1. التحليل المقارن للكتب الثلاثة
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 space-y-2">
+      <!-- Navigation Tabs (Fields) — Responsive Mobile Scroll Strip + All-Tabs Menu -->
+      <div class="flex items-center gap-1.5">
+        <button
+          id="mobileTabsMenuBtn"
+          type="button"
+          onclick="toggleMobileTabsMenu()"
+          aria-expanded="false"
+          aria-controls="mobileTabsMenu"
+          class="md:hidden shrink-0 px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold flex items-center gap-1"
+          title="عرض جميع الأقسام التسعة"
+        >
+          <span>☰ الأقسام</span>
         </button>
-        <button data-tab="sharh" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          2. الشرح الموحّد الكامل (150 مسألة • 576 جزئية)
-        </button>
-        <button data-tab="comparator" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          3. مقارنة الشروح والمصادر
-        </button>
-        <button data-tab="roadmap" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          4. خريطة أبواب مختصر التحرير
-        </button>
-        <button data-tab="glossary" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          5. المصطلحات الأصولية (435 مصطلحاً)
-        </button>
-        <button data-tab="nizam" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          6. نظام أصول فقه الحنابلة (784 مادة)
-        </button>
-        <button data-tab="haqiba" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          7. حقيبة النظم الصغير من مختصر التحرير
-        </button>
-        <button data-tab="shuruh" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          8. شروح مختصر التحرير (8 شروح • 576 جزئية)
-        </button>
-        <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-          9. الاقتراحات والملاحظات
-        </button>
-      </nav>
 
-      <!-- Utility Row: Global Search + Downloads -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2 pt-0.5">
-        <div class="flex items-center gap-1.5 w-full sm:w-96">
-          <div class="relative flex-1">
-            <input
-              id="globalSearch"
-              type="search"
-              placeholder="ابحث في المسائل، شروح المختصر، المصطلحات، مواد النظام، حقيبة النظم..."
-              class="w-full text-xs sm:text-sm rounded-lg px-3 py-1.5 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-            />
-          </div>
-          <button
-            id="clearSearchBtn"
-            type="button"
-            class="hidden px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-            title="مسح البحث"
-          >مسح</button>
+        <div class="mobile-nav-shell flex-1 min-w-0">
+          <nav id="mainNavTabs" class="no-scrollbar flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap" aria-label="الأقسام الرئيسية">
+            <button data-tab="analysis" class="nav-tab active-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">1. التحليل المقارن للكتب الثلاثة</span>
+              <span class="md:hidden">1. التحليل المقارن</span>
+            </button>
+            <button data-tab="sharh" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">2. الشرح الموحّد الكامل (150 مسألة • 576 جزئية)</span>
+              <span class="md:hidden">2. الشرح الموحّد</span>
+            </button>
+            <button data-tab="comparator" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">3. مقارنة الشروح والمصادر</span>
+              <span class="md:hidden">3. مقارنة الشروح</span>
+            </button>
+            <button data-tab="roadmap" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">4. خريطة أبواب مختصر التحرير</span>
+              <span class="md:hidden">4. خريطة الأبواب</span>
+            </button>
+            <button data-tab="glossary" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">5. المصطلحات الأصولية (435 مصطلحاً)</span>
+              <span class="md:hidden">5. المصطلحات (435)</span>
+            </button>
+            <button data-tab="nizam" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">6. نظام أصول فقه الحنابلة (784 مادة)</span>
+              <span class="md:hidden">6. نظام الأصول</span>
+            </button>
+            <button data-tab="haqiba" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">7. حقيبة النظم الصغير من مختصر التحرير</span>
+              <span class="md:hidden">7. حقيبة النظم</span>
+            </button>
+            <button data-tab="shuruh" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">8. شروح مختصر التحرير (8 شروح • 576 جزئية)</span>
+              <span class="md:hidden">8. الشروح الثمانية</span>
+            </button>
+            <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">9. الاقتراحات والملاحظات</span>
+              <span class="md:hidden">9. الاقتراحات</span>
+            </button>
+          </nav>
+          <div id="mobileNavFade" class="mobile-nav-fade md:hidden" aria-hidden="true"></div>
         </div>
-        <div class="flex items-center justify-center gap-2">
-          <a href="./الشرح_الموحد_لمختصر_التحرير_كاملا.pdf" download class="px-3 py-1.5 rounded-lg border text-xs font-semibold tint-warning text-[var(--warning)] hover:opacity-90 transition">
-            تحميل PDF (1908 ص • 576 جزئية)
+      </div>
+
+      <!-- Mobile Collapsible 9-Tab Organized Menu -->
+      <div id="mobileTabsMenu" class="hidden md:hidden p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-[var(--card-border)] text-xs">
+          <span class="font-bold text-[var(--primary)]">الانتقال السريع لأقسام الموسوعة التسعة</span>
+          <button type="button" onclick="toggleMobileTabsMenu(false)" class="text-[var(--muted-foreground)] font-bold">إغلاق ✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <button type="button" data-mobile-tab="analysis" onclick="switchTab('analysis');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">1. التحليل المقارن</button>
+          <button type="button" data-mobile-tab="sharh" onclick="switchTab('sharh');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">2. الشرح الموحّد (576)</button>
+          <button type="button" data-mobile-tab="comparator" onclick="switchTab('comparator');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">3. مقارنة الشروح</button>
+          <button type="button" data-mobile-tab="roadmap" onclick="switchTab('roadmap');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">4. خريطة الأبواب</button>
+          <button type="button" data-mobile-tab="glossary" onclick="switchTab('glossary');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">5. المصطلحات (435)</button>
+          <button type="button" data-mobile-tab="nizam" onclick="switchTab('nizam');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">6. نظام الأصول (784)</button>
+          <button type="button" data-mobile-tab="haqiba" onclick="switchTab('haqiba');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">7. حقيبة النظم الصغير</button>
+          <button type="button" data-mobile-tab="shuruh" onclick="switchTab('shuruh');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">8. الشروح الثمانية</button>
+          <button type="button" data-mobile-tab="suggestions" onclick="switchTab('suggestions');toggleMobileTabsMenu(false)" class="mobile-menu-tab col-span-2 text-right px-2.5 py-2 rounded-lg border font-semibold">9. الاقتراحات والملاحظات</button>
+        </div>
+      </div>
+
+      <!-- Utility Row: Global Search (+ Suggested Chips & Live Dropdown) + Downloads with Sizes -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-start justify-center gap-2 pt-0.5">
+        <div id="globalSearchWrap" class="relative flex-1 max-w-2xl mx-auto lg:mx-0 w-full space-y-1.5">
+          <div class="flex items-center gap-1.5 w-full">
+            <div class="relative flex-1">
+              <input
+                id="globalSearch"
+                type="search"
+                autocomplete="off"
+                placeholder="ابحث في المسائل، شروح المختصر، المصطلحات، مواد النظام، حقيبة النظم..."
+                class="w-full text-xs sm:text-sm rounded-lg px-3 py-1.5 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              />
+            </div>
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0"
+              title="مسح البحث"
+            >مسح</button>
+          </div>
+
+          <!-- Suggested Search Tags -->
+          <div id="globalSearchSuggestions" class="flex items-center gap-1.5 flex-wrap text-[11px]">
+            <span class="text-[var(--muted-foreground)] font-semibold">جرّب البحث:</span>
+            <button type="button" onclick="applyGlobalSearchTag('الإجماع')" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition">الإجماع</button>
+            <button type="button" onclick="applyGlobalSearchTag('القياس')" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition">القياس</button>
+            <button type="button" onclick="applyGlobalSearchTag('الواجب الموسع')" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition">الواجب الموسع</button>
+            <button type="button" onclick="applyGlobalSearchTag('العام والخاص')" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition">العام والخاص</button>
+            <button type="button" onclick="applyGlobalSearchTag('النسخ')" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition">النسخ</button>
+          </div>
+
+          <!-- Global Search Live Dropdown Panel -->
+          <div
+            id="globalSearchDropdown"
+            class="hidden absolute left-0 right-0 top-10 z-50 rounded-xl bg-[var(--card)] border-2 border-[var(--primary)] p-3 space-y-3"
+            role="region"
+            aria-label="نتائج البحث الشامل"
+          ></div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 flex-wrap shrink-0">
+          <a
+            href="./الشرح_الموحد_لمختصر_التحرير_كاملا.pdf"
+            download
+            title="الشرح الموحّد كاملاً PDF — 1908 صفحة • 576 جزئية (37.7 MB)"
+            class="px-3 py-1.5 rounded-lg border text-xs font-semibold tint-warning text-[var(--warning)] hover:opacity-90 transition whitespace-nowrap"
+          >
+            الشرح الموحّد PDF — 37.7 MB
           </a>
-          <a href="./الشرح_الموحد_لمختصر_التحرير_كاملا.docx" download class="px-3 py-1.5 rounded-lg border text-xs font-semibold tint-primary text-[var(--primary)] hover:opacity-90 transition">
-            تحميل Word (.docx • 576 جزئية)
+          <a
+            href="./الشرح_الموحد_لمختصر_التحرير_كاملا.docx"
+            download
+            title="الشرح الموحّد كاملاً Word (.docx) — 576 جزئية (3.0 MB)"
+            class="px-3 py-1.5 rounded-lg border text-xs font-semibold tint-primary text-[var(--primary)] hover:opacity-90 transition whitespace-nowrap"
+          >
+            نسخة Word — 3.0 MB
           </a>
         </div>
       </div>
@@ -621,8 +1009,108 @@
 
     <!-- ==================== TAB 1: ANALYSIS ==================== -->
     <section id="tab-analysis" class="space-y-6">
+      <!-- Collapsible Quick Paths Gateway (اختر مسارك السريع) -->
+      <section id="quickPathsGateway" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm" aria-label="اختر مسارك السريع">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">✦</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">اختر مسارك السريع</h2>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full tint-primary border text-[11px] font-bold text-[var(--primary)]">دليل الزائر الجديد</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">
+              اختر المسار المناسب لهدفك العلمي لتصل مباشرةً إلى الحقول الملائمة دون تشتّت.
+            </p>
+          </div>
+          <button
+            id="quickPathsToggleBtn"
+            type="button"
+            onclick="toggleQuickPathsGateway()"
+            aria-expanded="true"
+            aria-controls="quickPathsBody"
+            class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] hover:border-[var(--primary)] transition shrink-0"
+          >
+            طيّ المسارات ▴
+          </button>
+        </div>
+
+        <div id="quickPathsBody" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Path 1: Foundation & Memorization -->
+          <div class="quick-path-card rounded-xl border border-[var(--card-border)] p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[11px] font-bold">المسار الأول</span>
+                <span class="text-[11px] text-[var(--muted-foreground)] font-semibold">للمبتدئ والحافظ</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">مسار التأسيس والحفظ</h3>
+              <p class="text-xs text-[var(--muted-foreground)] prose-ar m-0">
+                ابدأ بحفظ «النظم الصغير» وتدريبات التسميع والصوتيات، ثم تعرّف على الهيكل الكامل لأبواب «مختصر التحرير».
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" onclick="switchTab('haqiba')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
+                حقيبة النظم الصغير ←
+              </button>
+              <button type="button" onclick="switchTab('roadmap')" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                خريطة الأبواب
+              </button>
+            </div>
+          </div>
+
+          <!-- Path 2: Systematic Study & Precision -->
+          <div class="quick-path-card rounded-xl border border-[var(--card-border)] p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-bold">المسار الثاني</span>
+                <span class="text-[11px] text-[var(--muted-foreground)] font-semibold">لطالب العلم والضبط</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">مسار الدراسة المنهجية والضبط</h3>
+              <p class="text-xs text-[var(--muted-foreground)] prose-ar m-0">
+                ادرس المسائل الـ 576 بالأركان الخمسة في الشرح الموحّد، واستثمر قواعد «نظام الأصول» ومعجم المصطلحات المحقّق.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" onclick="switchTab('sharh')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
+                الشرح الموحّد ←
+              </button>
+              <button type="button" onclick="switchTab('nizam')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                نظام الأصول (784)
+              </button>
+              <button type="button" onclick="switchTab('glossary')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                معجم المصطلحات
+              </button>
+            </div>
+          </div>
+
+          <!-- Path 3: Comparative Research & Major Commentaries -->
+          <div class="quick-path-card rounded-xl border border-[var(--card-border)] p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full tint-chart1 border text-[var(--chart-1)] text-[11px] font-bold">المسار الثالث</span>
+                <span class="text-[11px] text-[var(--muted-foreground)] font-semibold">للباحث والمتخصّص</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">مسار البحث المقارن والمطوّلات</h3>
+              <p class="text-xs text-[var(--muted-foreground)] prose-ar m-0">
+                طالع النصوص الكاملة للشروح الثمانية وقارن بينها وبين المصادر الحنبلية المساندة مع الدراسة البنيوية المقارنة.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" onclick="switchTab('shuruh')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
+                الشروح الثمانية ←
+              </button>
+              <button type="button" onclick="switchTab('comparator')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                مقارنة الشروح
+              </button>
+              <button type="button" onclick="scrollToAnalysisOverview()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                التحليل المقارن
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Executive Overview Banner -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+      <div id="analysisOverviewCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
           <div>
             <h2 class="text-base sm:text-lg font-bold">أولاً: التحليل العلمي والمنهجي للكتب الثلاثة وسلسلة النسب الأصولي</h2>
@@ -794,19 +1282,25 @@
             <option value="quotes">نصوص المصادر الحرفية فقط</option>
             <option value="shuruh">مقارنة الشروح الثلاثة والإحالات</option>
           </select>
-          <button id="mobileListToggle" type="button" class="md:hidden px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">
-            فهرس المسائل
+          <button id="mobileListToggle" type="button" onclick="openMobileIndexDrawer('sharh')" class="md:hidden px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+            ☰ فهرس الأبواب والمسائل
           </button>
         </div>
       </div>
 
+      <!-- Subtle loading indicator while deferred subissues waves load -->
+      <div id="sharhLoadingBanner" class="hidden p-3 rounded-xl tint-primary border text-xs font-bold text-[var(--primary)] flex items-center justify-center gap-2">
+        <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></span>
+        <span>جارٍ تحميل تفاصيل المسائل الجزئية الـ 576 في الخلفية...</span>
+      </div>
+
       <!-- Master-Detail Grid -->
       <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4 items-start">
-        <!-- Sidebar Issue List -->
-        <aside id="issueListPanel" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
-          <div class="flex items-center justify-between px-1 pb-2 border-b border-[var(--card-border)]">
+        <!-- Sidebar Issue List (Desktop Sidebar / Mobile Slide-over Drawer) -->
+        <aside id="issueListPanel" class="hidden md:block mobile-drawer-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
+          <div class="flex items-center justify-between px-1 pb-2 border-b border-[var(--card-border)] shrink-0">
             <span class="text-xs font-bold text-[var(--muted-foreground)]">فهرس المسائل (<span id="filteredCount">150</span>)</span>
-            <button id="closeMobileList" type="button" class="md:hidden text-xs text-[var(--link)]">إغلاق</button>
+            <button id="closeMobileList" type="button" onclick="closeMobileIndexDrawer()" class="md:hidden px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">إغلاق ✕</button>
           </div>
           <div id="issueList" class="space-y-1.5"></div>
         </aside>
@@ -981,9 +1475,10 @@
                 id="nizamPdfLink"
                 href="./نظام_أصول_فقه_الحنابلة_قواعد_أصول_التحرير_مع_شرح_التحبير_للمرداوي.pdf"
                 download
+                title="تحميل نظام أصول فقه الحنابلة PDF — 400 صفحة (4.5 MB)"
                 class="px-3.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition"
               >
-                تحميل الكتاب PDF (400 ص)
+                نظام الأصول PDF — 4.5 MB (400 ص)
               </a>
             </div>
           </div>
@@ -1063,9 +1558,10 @@
             <button
               id="nizamMobileTocToggle"
               type="button"
+              onclick="openMobileIndexDrawer('nizam')"
               class="lg:hidden px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold"
             >
-              عرض الفهرس الموضوعي
+              ☰ فهرس الأبواب والمسائل
             </button>
           </div>
         </div>
@@ -1073,9 +1569,9 @@
 
       <!-- Two-Column Layout: Sticky Hierarchical Thematic Index + Articles Feed -->
       <div class="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-5 items-start">
-        <!-- Sticky Scrollable Thematic Index Sidebar (RTL Right Column) -->
-        <aside id="nizamTocPanel" class="hidden lg:block bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 lg:sticky lg:top-32 max-h-[78vh] overflow-y-auto">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+        <!-- Sticky Scrollable Thematic Index Sidebar (RTL Right Column / Mobile Drawer) -->
+        <aside id="nizamTocPanel" class="hidden lg:block mobile-drawer-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 lg:sticky lg:top-32 max-h-[78vh] overflow-y-auto">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] shrink-0">
             <div class="flex items-center gap-1.5">
               <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">الفهرس الموضوعي</span>
               <span id="nizamTocCountBadge" class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[11px] font-bold"></span>
@@ -1084,7 +1580,7 @@
               <button id="nizamTocExpandAllBtn" type="button" class="text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition" title="فتح جميع الفصول">فتح</button>
               <span class="text-[var(--border)]">|</span>
               <button id="nizamTocCollapseAllBtn" type="button" class="text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] transition" title="طي الفصول الفرعية">طي</button>
-              <button id="nizamCloseMobileToc" type="button" class="lg:hidden mr-1 text-xs font-bold text-[var(--link)]">إغلاق</button>
+              <button id="nizamCloseMobileToc" type="button" onclick="closeMobileIndexDrawer()" class="lg:hidden mr-1 px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">إغلاق ✕</button>
             </div>
           </div>
 
@@ -1115,11 +1611,14 @@
 
         <!-- Main Articles Column -->
         <div id="nizamArticlesWrap" class="min-w-0 space-y-4">
-          <!-- Fallback Notice (shown only if data file is unavailable) -->
-          <div id="nizamEmptyNotice" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-2">
-            <div class="text-base font-bold text-[var(--warning)]">جارٍ تجهيز بيانات «نظام أصول فقه الحنابلة» (784 مادة)</div>
+          <!-- Loading / Fallback Notice -->
+          <div id="nizamEmptyNotice" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[var(--primary)]">
+              <span class="inline-block w-4 h-4 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></span>
+              <span>جارٍ تحميل بيانات «نظام أصول فقه الحنابلة» (784 مادة)...</span>
+            </div>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
-              لم يُحمَّل ملف البيانات <code class="px-1.5 py-0.5 rounded bg-[var(--content)]">data/nizam-usul-data.js</code> بعد. يمكنك تحميل الكتاب بصيغة PDF من الزر أعلاه، أو إعادة تحديث الصفحة بعد توفر ملف البيانات.
+              تُحمّل المواد وشروحها عند الطلب في أجزاء من الثانية لتسريع الفتح الأول على الهاتف.
             </p>
           </div>
 
@@ -1209,9 +1708,10 @@
               <a
                 href="./حقيبة_النظم_الصغير_من_مختصر_التحرير_إعداد_عامر_محمد_فداء_بهجت.pdf"
                 download
+                title="تحميل حقيبة النظم الصغير PDF — 438 صفحة (14.7 MB)"
                 class="px-3.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition"
               >
-                تحميل الكتاب PDF (٤٣٨ ص)
+                حقيبة النظم PDF — 14.7 MB (٤٣٨ ص)
               </a>
             </div>
           </div>
@@ -1230,6 +1730,24 @@
           <div id="haqibaIntroBody"></div>
         </div>
       </div>
+
+      <!-- Loading Indicator while deferred Haqiba bundle loads -->
+      <div id="haqibaLoadingBanner" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-2">
+        <div class="inline-flex items-center gap-2 text-sm font-bold text-[var(--primary)]">
+          <span class="inline-block w-4 h-4 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></span>
+          <span>جارٍ تحميل بيانات «حقيبة النظم الصغير» (٩٠ بيتاً • ٢٦ درساً • ٨ أقسام)...</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] m-0">تُحمّل الحقيبة عند الطلب لسرعة الفتح الأول على شبكات الجوال.</p>
+      </div>
+
+      <!-- Mobile Slide-Over Index Drawer for Haqiba (8 Sections + 26 Lessons) -->
+      <aside id="haqibaMobileIndexDrawer" class="hidden mobile-drawer-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3 overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] shrink-0">
+          <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">فهرس الحقيبة (٨ أقسام • ٢٦ درساً)</span>
+          <button type="button" onclick="closeMobileIndexDrawer()" class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">إغلاق ✕</button>
+        </div>
+        <div id="haqibaMobileDrawerBody" class="space-y-3 text-xs"></div>
+      </aside>
 
       <!-- 2. Electronic Services Hub (الخدمات الإلكترونية المرافقة للحقيبة) -->
       <div id="haqibaServicesHub" class="haqiba-services-banner border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
@@ -1269,13 +1787,22 @@
               اختر أي قسمٍ فرعيٍّ لاستعراض مادته المحقّقة كاملةً، مع التصفية المشتركة بالدروس الـ ٢٦ والمحاور الأصولية والانتقال المباشر برقم البيت (١–٩٠).
             </p>
           </div>
-          <button
-            type="button"
-            onclick="copyCurrentHaqibaSectionMarkdown()"
-            class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] self-start sm:self-auto shrink-0 transition"
-          >
-            نسخ المعروض (Markdown)
-          </button>
+          <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0">
+            <button
+              type="button"
+              onclick="openMobileIndexDrawer('haqiba')"
+              class="md:hidden px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold"
+            >
+              ☰ فهرس الأبواب والمسائل
+            </button>
+            <button
+              type="button"
+              onclick="copyCurrentHaqibaSectionMarkdown()"
+              class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition"
+            >
+              نسخ المعروض (Markdown)
+            </button>
+          </div>
         </div>
 
         <!-- 8 Cards Grid -->
@@ -1446,12 +1973,19 @@
             <button
               id="shuruhMobileListToggle"
               type="button"
-              class="md:hidden px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold"
+              onclick="openMobileIndexDrawer('shuruh')"
+              class="md:hidden px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold"
             >
-              فهرس المسائل
+              ☰ فهرس الأبواب والمسائل
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- Subtle Loading Indicator while subissues index loads -->
+      <div id="shuruhLoadingBanner" class="hidden p-3 rounded-xl tint-primary border text-xs font-bold text-[var(--primary)] flex items-center justify-center gap-2">
+        <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></span>
+        <span>جارٍ تجهيز فهرس المسائل الجزئية الـ 576...</span>
       </div>
 
       <!-- 3. Full-Corpus Deep Search Results Panel (shown on demand) -->
@@ -1459,11 +1993,11 @@
 
       <!-- 4. Master-Detail Grid (Matches Tab 2 Unified Sharh 100%) -->
       <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4 items-start">
-        <!-- Sidebar Issue & Sub-Issue Tree -->
-        <aside id="shuruhIssueListPanel" class="hidden md:block bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
-          <div class="flex items-center justify-between px-1 pb-2 border-b border-[var(--card-border)]">
+        <!-- Sidebar Issue & Sub-Issue Tree (Desktop Sidebar / Mobile Drawer) -->
+        <aside id="shuruhIssueListPanel" class="hidden md:block mobile-drawer-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
+          <div class="flex items-center justify-between px-1 pb-2 border-b border-[var(--card-border)] shrink-0">
             <span class="text-xs font-bold text-[var(--muted-foreground)]">فهرس المسائل (<span id="shuruhFilteredCount">150</span>)</span>
-            <button id="shuruhCloseMobileList" type="button" class="md:hidden text-xs text-[var(--link)] font-bold">إغلاق</button>
+            <button id="shuruhCloseMobileList" type="button" onclick="closeMobileIndexDrawer()" class="md:hidden px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">إغلاق ✕</button>
           </div>
           <div id="shuruhIssueList" class="space-y-1.5"></div>
         </aside>
@@ -1760,23 +2294,29 @@
     </div>
   </footer>
 
+  <!-- Mobile Slide-Over Drawer Backdrop -->
+  <div id="mobileDrawerBackdrop" class="hidden" onclick="closeMobileIndexDrawer()" aria-hidden="true"></div>
+
+  <!-- Floating Mobile Index Trigger Button (Visible on <768px for sharh/haqiba/shuruh & <1024px for nizam) -->
+  <button
+    id="floatingMobileIndexBtn"
+    type="button"
+    onclick="openMobileIndexDrawer()"
+    class="hidden items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold border border-white/20 hover:opacity-95 transition"
+    aria-label="فتح فهرس الأبواب والمسائل"
+  >
+    <span>☰</span>
+    <span>فهرس الأبواب والمسائل</span>
+  </button>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 left-4 z-50 hidden px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-lg">
     تم النسخ بنجاح
   </div>
 
-<script src="./suggestions-config.js"></script>
-<script src="./data/nizam-usul-data.js"></script>
-<script src="./data/haqiba-nazm-data.js"></script>
-<script src="./data/subissues/wave1_muqaddimat_lugha.js"></script>
-<script src="./data/subissues/wave2_ahkam.js"></script>
-<script src="./data/subissues/wave3_adillah.js"></script>
-<script src="./data/subissues/wave4_amr_nahy_aam.js"></script>
-<script src="./data/subissues/wave5_dalalat_naskh.js"></script>
-<script src="./data/subissues/wave6_qiyas.js"></script>
-<script src="./data/subissues/wave7_istidlal_ijtihad.js"></script>
-<script src="./data/subissues/manifest.js"></script>
-<script src="./data/shuruh/manifest.js"></script>
+<script src="./suggestions-config.js?v=20261218.1"></script>
+<script src="./data/subissues/manifest.js?v=20261218.1"></script>
+<script src="./data/shuruh/manifest.js?v=20261218.1"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -2057,28 +2597,99 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function toAsciiDigits(str) {
+  return String(str || '')
+    .replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, ch => String(ch.charCodeAt(0) - 0x06F0));
+}
+
+function normalizeArabicForSearch(str) {
+  return toAsciiDigits(String(str || ''))
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200B-\u200F\u202A-\u202E\uFEFF]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
 function highlight(text, query) {
   const safe = escapeHtml(text);
   if (!query || query.trim().length < 2) return safe;
-  const cleanQ = query.trim().replace(/[\u064B-\u065F\u0670]/g, '');
+  const cleanQ = toAsciiDigits(query.trim()).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
   if (!cleanQ) return safe;
-  const diac = '[\\u064B-\\u065F\\u0670]*';
+  const diac = '[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]*';
   const pattern = Array.from(cleanQ).map(ch => {
-    if ('أإآا'.includes(ch)) return `[أإآا]${diac}`;
+    if ('أإآٱا'.includes(ch)) return `[أإآٱا]${diac}`;
     if ('ةه'.includes(ch)) return `[ةه]${diac}`;
     if ('ىي'.includes(ch)) return `[ىي]${diac}`;
     if (ch === ' ') return '\\s+';
     return ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/[\u0621-\u064A]/.test(ch) ? diac : '');
   }).join('');
-  return safe.replace(new RegExp(`(${pattern})`, 'gi'), '<mark class="hl">$1</mark>');
+  try {
+    return safe.replace(new RegExp(`(${pattern})`, 'gi'), '<mark class="hl">$1</mark>');
+  } catch (e) {
+    return safe;
+  }
 }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.remove('hidden');
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+  window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+}
+
+function copyTextReliable(text, successMsg) {
+  const done = () => showToast(successMsg || 'تم النسخ بنجاح');
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(done).catch(() => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {
+        showToast('تعذّر النسخ التلقائي في هذا المتصفح');
+      }
+    });
+  } else {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (e) {
+      showToast('تعذّر النسخ التلقائي في هذا المتصفح');
+    }
+  }
+}
+
+function buildDeepLinkUrl(hashPath) {
+  const clean = String(hashPath || '').replace(/^#/, '');
+  const base = window.location.href.split('#')[0];
+  return `${base}#${clean}`;
+}
+
+function copyDeepLink(hashPath, label) {
+  const url = buildDeepLinkUrl(hashPath);
+  if (typeof window.updateUrlHash === 'function') {
+    window.updateUrlHash(hashPath);
+  }
+  copyTextReliable(url, label ? `تم نسخ رابط الموضع: ${label}` : 'تم نسخ رابط الموضع بنجاح');
 }
 
 // ==================== RENDER TAB 1: ANALYSIS ====================
@@ -2126,6 +2737,9 @@ function renderAnalysis() {
 }
 
 // ==================== RENDER TAB 2: UNIFIED SHARH (SUB-ISSUES ENGINE) ====================
+const __subIssueBlobCache = new Map();
+const __parentIssueBlobCache = new Map();
+
 function getSubIssuesForParent(issueId) {
   const store = window.SUB_ISSUES_BY_PARENT || {};
   const list = store[String(issueId)] || store[issueId];
@@ -2133,7 +2747,9 @@ function getSubIssuesForParent(issueId) {
 }
 
 function getSubIssueSearchBlob(sub) {
-  return [
+  const key = String(sub.id);
+  if (__subIssueBlobCache.has(key)) return __subIssueBlobCache.get(key);
+  const blob = normalizeArabicForSearch([
     sub.id, sub.title, sub.shortTitle, sub.matn, sub.matnUnlock, sub.madhhab, sub.athar,
     ...(sub.suwar || []).map(s => (s.head || '') + ' ' + (s.body || '')),
     ...(sub.aqwal || []).map(a => (a.title || '') + ' ' + (a.holders || '') + ' ' + (a.summary || '')),
@@ -2142,11 +2758,28 @@ function getSubIssueSearchBlob(sub) {
     sub.shuruh ? (sub.shuruh.tahbir + ' ' + sub.shuruh.kawkab + ' ' + sub.shuruh.dhukhr) : '',
     ...(sub.sourceQuotes || []).map(sq => (sq.book || '') + ' ' + (sq.ref || '') + ' ' + (sq.quote || '')),
     ...(sub.refs || [])
-  ].join(' ').toLowerCase();
+  ].join(' '));
+  __subIssueBlobCache.set(key, blob);
+  return blob;
+}
+
+function getParentIssueSearchBlob(item) {
+  if (__parentIssueBlobCache.has(item.id)) return __parentIssueBlobCache.get(item.id);
+  const blob = normalizeArabicForSearch([
+    item.id, item.title, item.shortTitle, item.bab || '', item.matn, item.matnUnlock, item.madhhab, item.athar,
+    ...(item.suwar || []).map(s => s.head + ' ' + s.body),
+    ...(item.aqwal || []).map(a => a.title + ' ' + a.holders + ' ' + a.summary),
+    ...(item.adillah || []).map(d => d.side + ' ' + d.evidence + ' ' + d.discussion),
+    ...(item.quyud || []),
+    item.shuruh ? (item.shuruh.tahbir + ' ' + item.shuruh.kawkab + ' ' + item.shuruh.dhukhr) : '',
+    ...(item.refs || [])
+  ].join(' '));
+  __parentIssueBlobCache.set(item.id, blob);
+  return blob;
 }
 
 function getFilteredIssues() {
-  const q = state.searchQuery.trim().toLowerCase();
+  const qNorm = normalizeArabicForSearch(state.searchQuery);
   return ISSUES.filter(item => {
     if (state.category !== 'all') {
       if (state.category === 'amm_takhsis') {
@@ -2155,23 +2788,14 @@ function getFilteredIssues() {
         return false;
       }
     }
-    if (!q) return true;
+    if (!qNorm) return true;
     const subs = getSubIssuesForParent(item.id);
     if (subs) {
-      const parentMeta = (item.title + ' ' + item.shortTitle + ' ' + (item.bab || '')).toLowerCase();
-      if (parentMeta.includes(q)) return true;
-      return subs.some(sub => getSubIssueSearchBlob(sub).includes(q));
+      const parentMeta = normalizeArabicForSearch(`${item.id} ${item.title} ${item.shortTitle} ${item.bab || ''}`);
+      if (parentMeta.includes(qNorm)) return true;
+      return subs.some(sub => getSubIssueSearchBlob(sub).includes(qNorm));
     }
-    const blob = [
-      item.title, item.shortTitle, item.matn, item.matnUnlock, item.madhhab, item.athar,
-      ...item.suwar.map(s => s.head + ' ' + s.body),
-      ...item.aqwal.map(a => a.title + ' ' + a.holders + ' ' + a.summary),
-      ...item.adillah.map(d => d.side + ' ' + d.evidence + ' ' + d.discussion),
-      ...item.quyud,
-      item.shuruh.tahbir, item.shuruh.kawkab, item.shuruh.dhukhr,
-      ...item.refs
-    ].join(' ').toLowerCase();
-    return blob.includes(q);
+    return getParentIssueSearchBlob(item).includes(qNorm);
   });
 }
 
@@ -2198,10 +2822,10 @@ function renderIssueList() {
   const selected = filtered.find(i => i.id === state.selectedIssueId) || filtered[0];
   const activeSubs = getSubIssuesForParent(selected.id);
   if (activeSubs) {
-    const q = state.searchQuery.trim().toLowerCase();
+    const qNorm = normalizeArabicForSearch(state.searchQuery);
     const validCurrent = activeSubs.some(s => s.id === state.selectedSubIssueId);
     if (!validCurrent) {
-      const matched = q ? activeSubs.find(s => getSubIssueSearchBlob(s).includes(q)) : null;
+      const matched = qNorm ? activeSubs.find(s => getSubIssueSearchBlob(s).includes(qNorm)) : null;
       state.selectedSubIssueId = (matched || activeSubs[0]).id;
     }
   } else {
@@ -2482,6 +3106,9 @@ function renderIssueDetail(item, filteredList) {
                 <button type="button" onclick="openShuruhForSubIssue(${item.id}, '${s.id}')" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition">
                   شروح مختصر التحرير (8) ←
                 </button>
+                <button type="button" onclick="copyDeepLink('sharh/${s.id}', 'جزئية ${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition" title="نسخ رابط مباشر لهذه الجزئية">
+                  🔗 نسخ رابط الموضع
+                </button>
                 <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
                   نسخ هذه الجزئية
                 </button>
@@ -2503,6 +3130,9 @@ function renderIssueDetail(item, filteredList) {
               <div class="flex items-center gap-2 flex-wrap shrink-0">
                 <button type="button" onclick="openShuruhForSubIssue(${item.id}, '${activeSub.id}')" class="px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition">
                   شروح مختصر التحرير (8) ←
+                </button>
+                <button type="button" onclick="copyDeepLink('sharh/${activeSub.id}', 'جزئية ${activeSub.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition" title="نسخ رابط مباشر لهذه الجزئية">
+                  🔗 نسخ رابط الموضع
                 </button>
                 <button type="button" onclick="copySubIssueMarkdown(${item.id}, '${activeSub.id}')" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
                   نسخ هذه الجزئية
@@ -2540,6 +3170,9 @@ function renderIssueDetail(item, filteredList) {
           <h2 class="text-base sm:text-xl font-bold leading-snug">${highlight(item.title, q)}</h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button type="button" onclick="copyDeepLink('sharh/${activeSub.id}', 'مسألة ${activeSub.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition" title="نسخ رابط مباشر لهذا الموضع">
+            🔗 نسخ رابط الموضع
+          </button>
           <button type="button" onclick="openSuggestionForIssue(${item.id})" class="px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition">
             أرسل ملاحظة
           </button>
@@ -2587,6 +3220,9 @@ function renderIssueDetail(item, filteredList) {
         <h2 class="text-base sm:text-xl font-bold leading-snug">${highlight(item.title, q)}</h2>
       </div>
       <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <button type="button" onclick="copyDeepLink('sharh/${item.id}', 'مسألة ${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition" title="نسخ رابط مباشر لهذه المسألة">
+          🔗 نسخ رابط الموضع
+        </button>
         <button type="button" onclick="openSuggestionForIssue(${item.id})" class="px-3 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold hover:opacity-90 transition">
           أرسل ملاحظة على المسألة
         </button>
@@ -2732,15 +3368,6 @@ const GLOSSARY_CATEGORIES = [
 
 const ARABIC_LETTERS = ['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
 
-function normalizeArabicForSearch(str) {
-  return String(str || '')
-    .replace(/[\u064B-\u065F\u0670]/g, '')
-    .replace(/[أإآ]/g, 'ا')
-    .replace(/ة/g, 'ه')
-    .replace(/ى/g, 'ي')
-    .toLowerCase();
-}
-
 function getTermInitialLetter(term) {
   let clean = String(term || '')
     .replace(/[\u064B-\u065F\u0670]/g, '')
@@ -2861,14 +3488,20 @@ function renderGlossary() {
   }
 
   gridEl.innerHTML = visible.map(t => `
-    <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3 hover:border-[var(--primary)] transition">
+    <article id="glossary-term-${t.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3 hover:border-[var(--primary)] transition">
       <div class="space-y-2.5">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">#${t.id}</span>
             <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-xs font-semibold">${escapeHtml(t.categoryLabel)}</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+            <button
+              type="button"
+              onclick="copyDeepLink('glossary/${t.id}', 'مصطلح #${t.id}')"
+              class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] shrink-0 transition"
+              title="نسخ رابط مباشر لهذا المصطلح"
+            >🔗 رابط</button>
             <button
               type="button"
               onclick="openSuggestionForTerm(${t.id})"
@@ -3003,12 +3636,6 @@ function copyFilteredTermsMarkdown() {
 // ==================== RENDER TAB 6: NIZAM USUL FIQH AL-HANABILAH (784 ARTICLES) ====================
 let __nizamCache = null;
 
-function toAsciiDigits(str) {
-  return String(str || '')
-    .replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x0660))
-    .replace(/[\u06F0-\u06F9]/g, ch => String(ch.charCodeAt(0) - 0x06F0));
-}
-
 function getNizamData() {
   const raw = window.NIZAM_USUL_DATA;
   const hasArticles = Boolean(raw && Array.isArray(raw.articles) && raw.articles.length > 0);
@@ -3140,7 +3767,7 @@ function renderNizamHeader() {
   const pdfEl = document.getElementById('nizamPdfLink');
   if (pdfEl) {
     if (m.pdfFile) pdfEl.setAttribute('href', m.pdfFile);
-    pdfEl.textContent = `تحميل الكتاب PDF (${m.totalPages || 400} ص)`;
+    pdfEl.textContent = `نظام الأصول PDF — 4.5 MB (${m.totalPages || 400} ص)`;
   }
 
   const introBtn = document.getElementById('nizamIntroToggleBtn');
@@ -3202,6 +3829,7 @@ function selectNizamSection(sectionId, opts) {
   renderNizamArticles();
 
   if (window.innerWidth < 1024 && !options.keepMobileOpen) {
+    if (typeof window.closeMobileIndexDrawer === 'function') window.closeMobileIndexDrawer();
     const panel = document.getElementById('nizamTocPanel');
     if (panel) panel.classList.add('hidden');
   }
@@ -3453,7 +4081,13 @@ function renderNizamArticles() {
             ${breadcrumbTxt ? `<span class="text-[11px] sm:text-xs text-[var(--muted-foreground)] font-medium">${escapeHtml(breadcrumbTxt)}</span>` : ''}
             ${a.page ? `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)] font-semibold">ص ${a.page}</span>` : ''}
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onclick="copyDeepLink('nizam/${a.id}', 'المادة ${a.id}')"
+              class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition"
+              title="نسخ رابط مباشر لهذه المادة"
+            >🔗 رابط الموضع</button>
             <button
               type="button"
               onclick="openSuggestionForNizamArticle(${a.id})"
@@ -3532,20 +4166,23 @@ function renderNizamArticles() {
   }
 }
 
-function jumpToNizamArticle() {
+function jumpToNizamArticle(explicitNum, opts) {
+  const options = opts || {};
   const data = getNizamData();
   if (!data.ready) {
     showToast('بيانات المواد غير محمّلة بعد');
     return;
   }
   const inputEl = document.getElementById('nizamJumpInput');
-  const rawVal = toAsciiDigits(inputEl ? inputEl.value.trim() : '');
+  const rawVal = (explicitNum !== undefined && explicitNum !== null && typeof explicitNum !== 'object')
+    ? toAsciiDigits(String(explicitNum).trim())
+    : toAsciiDigits(inputEl ? inputEl.value.trim() : '');
   const num = parseInt(rawVal, 10);
   const maxArt = data.articles.length;
 
   if (!rawVal || isNaN(num) || num < 1 || num > maxArt || !data.articleById.has(num)) {
-    showToast(`يرجى إدخال رقم مادة صحيح بين 1 و ${maxArt}`);
-    if (inputEl) inputEl.focus();
+    if (!options.silent) showToast(`يرجى إدخال رقم مادة صحيح بين 1 و ${maxArt}`);
+    if (inputEl && !options.silent) inputEl.focus();
     return;
   }
 
@@ -3553,6 +4190,7 @@ function jumpToNizamArticle() {
   state.nizamQuery = '';
   const searchEl = document.getElementById('nizamSearch');
   if (searchEl) searchEl.value = '';
+  if (inputEl) inputEl.value = String(num);
   if (state.activeTab === 'nizam') {
     const gSearch = document.getElementById('globalSearch');
     const cBtn = document.getElementById('clearSearchBtn');
@@ -3582,6 +4220,9 @@ function jumpToNizamArticle() {
 
   renderNizamToc();
   renderNizamArticles();
+  if (typeof window.updateUrlHash === 'function' && !options.skipHash) {
+    window.updateUrlHash(`nizam/${num}`);
+  }
 
   requestAnimationFrame(() => {
     const tocPanel = document.getElementById('nizamTocPanel');
@@ -3593,11 +4234,11 @@ function jumpToNizamArticle() {
     const card = document.getElementById(`nizam-article-${num}`);
     if (card) {
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      card.classList.add('nizam-jump-highlight');
-      setTimeout(() => card.classList.remove('nizam-jump-highlight'), 2600);
+      card.classList.add('nizam-jump-highlight', 'deeplink-highlight');
+      setTimeout(() => card.classList.remove('nizam-jump-highlight', 'deeplink-highlight'), 2600);
     }
   });
-  showToast(`تم الانتقال إلى ${art.label || `المادة ${art.id}`} (#${art.id})`);
+  if (!options.silent) showToast(`تم الانتقال إلى ${art.label || `المادة ${art.id}`} (#${art.id})`);
 }
 
 function toggleNizamSharh() {
@@ -3750,21 +4391,7 @@ function initNizamTab() {
     });
   }
 
-  const mobileTocToggle = document.getElementById('nizamMobileTocToggle');
-  if (mobileTocToggle) {
-    mobileTocToggle.addEventListener('click', () => {
-      const panel = document.getElementById('nizamTocPanel');
-      if (panel) panel.classList.toggle('hidden');
-    });
-  }
-
-  const closeMobileToc = document.getElementById('nizamCloseMobileToc');
-  if (closeMobileToc) {
-    closeMobileToc.addEventListener('click', () => {
-      const panel = document.getElementById('nizamTocPanel');
-      if (panel) panel.classList.add('hidden');
-    });
-  }
+  // Mobile TOC drawer open/close is handled by unified openMobileIndexDrawer/closeMobileIndexDrawer
 
   const loadMoreBtn = document.getElementById('nizamLoadMoreBtn');
   if (loadMoreBtn) {
@@ -4372,6 +4999,14 @@ function initSuggestionsTab() {
   document.getElementById('sugSection').addEventListener('change', () => {
     document.getElementById('sugTargetSearch').value = '';
     document.getElementById('suggestionContextBanner').classList.add('hidden');
+    const secVal = document.getElementById('sugSection').value;
+    if (secVal === 'نظام أصول فقه الحنابلة (784 مادة)') {
+      EncyclopediaLoader.ensureNizamData().then(() => populateSuggestionTargetPicker(''));
+    } else if (secVal === 'حقيبة النظم الصغير من مختصر التحرير') {
+      EncyclopediaLoader.ensureHaqibaData().then(() => populateSuggestionTargetPicker(''));
+    } else if (secVal === 'شروح مختصر التحرير (8 شروح)') {
+      EncyclopediaLoader.ensureSubIssuesData().then(() => populateSuggestionTargetPicker(''));
+    }
     populateSuggestionTargetPicker('');
   });
 
@@ -4398,34 +5033,904 @@ function initSuggestionsTab() {
   renderLocalSuggestionsList();
 }
 
+// ==================== SMART DEFERRED DATA LOADER & CACHE BUSTING ====================
+const SUBISSUE_WAVE_FILES = [
+  './data/subissues/wave1_muqaddimat_lugha.js',
+  './data/subissues/wave2_ahkam.js',
+  './data/subissues/wave3_adillah.js',
+  './data/subissues/wave4_amr_nahy_aam.js',
+  './data/subissues/wave5_dalalat_naskh.js',
+  './data/subissues/wave6_qiyas.js',
+  './data/subissues/wave7_istidlal_ijtihad.js'
+];
+
+const EncyclopediaLoader = (function () {
+  const scriptPromises = {};
+  let subIssuesPromise = null;
+  let nizamPromise = null;
+  let haqibaPromise = null;
+
+  function loadScriptOnce(url) {
+    if (scriptPromises[url]) return scriptPromises[url];
+    const versioned = typeof window.withBuildVersion === 'function' ? window.withBuildVersion(url) : url;
+    scriptPromises[url] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = versioned;
+      s.async = true;
+      s.onload = () => resolve(url);
+      s.onerror = () => {
+        delete scriptPromises[url];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        reject(new Error(`تعذّر تحميل الملف: ${url}`));
+      };
+      document.head.appendChild(s);
+    });
+    return scriptPromises[url];
+  }
+
+  function isSubIssuesReady() {
+    const store = window.SUB_ISSUES_BY_PARENT;
+    return Boolean(store && Object.keys(store).length >= 150);
+  }
+
+  function isNizamReady() {
+    return Boolean(window.NIZAM_USUL_DATA && Array.isArray(window.NIZAM_USUL_DATA.articles) && window.NIZAM_USUL_DATA.articles.length > 0);
+  }
+
+  function isHaqibaReady() {
+    return Boolean(window.HAQIBA_NAZM_DATA && window.HAQIBA_NAZM_DATA.sections);
+  }
+
+  function ensureSubIssuesData() {
+    if (isSubIssuesReady()) return Promise.resolve();
+    if (subIssuesPromise) return subIssuesPromise;
+
+    const sharhBanner = document.getElementById('sharhLoadingBanner');
+    const shuruhBanner = document.getElementById('shuruhLoadingBanner');
+    if (sharhBanner && state.activeTab === 'sharh') sharhBanner.classList.remove('hidden');
+    if (shuruhBanner && state.activeTab === 'shuruh') shuruhBanner.classList.remove('hidden');
+
+    subIssuesPromise = Promise.all(SUBISSUE_WAVE_FILES.map(loadScriptOnce))
+      .then(() => {
+        __subIssueBlobCache.clear();
+        if (sharhBanner) sharhBanner.classList.add('hidden');
+        if (shuruhBanner) shuruhBanner.classList.add('hidden');
+        if (typeof window.onSubIssuesDataReady === 'function') {
+          window.onSubIssuesDataReady();
+        }
+        if (state.activeTab === 'sharh') renderIssueList();
+        if (state.activeTab === 'shuruh' && typeof window.renderShuruhTab === 'function') window.renderShuruhTab();
+        if (window.__globalSearchOpen) renderGlobalSearchDropdown(document.getElementById('globalSearch').value);
+      })
+      .catch(err => {
+        subIssuesPromise = null;
+        if (sharhBanner) sharhBanner.classList.add('hidden');
+        if (shuruhBanner) shuruhBanner.classList.add('hidden');
+        console.error(err);
+      });
+    return subIssuesPromise;
+  }
+
+  function ensureNizamData() {
+    if (isNizamReady()) return Promise.resolve();
+    if (nizamPromise) return nizamPromise;
+
+    nizamPromise = loadScriptOnce('./data/nizam-usul-data.js')
+      .then(() => {
+        __nizamCache = null;
+        if (state.activeTab === 'nizam') renderNizamTab();
+        if (window.__globalSearchOpen) renderGlobalSearchDropdown(document.getElementById('globalSearch').value);
+      })
+      .catch(err => {
+        nizamPromise = null;
+        console.error(err);
+      });
+    return nizamPromise;
+  }
+
+  function ensureHaqibaData() {
+    if (isHaqibaReady()) return Promise.resolve();
+    if (haqibaPromise) return haqibaPromise;
+
+    const banner = document.getElementById('haqibaLoadingBanner');
+    if (banner && state.activeTab === 'haqiba') banner.classList.remove('hidden');
+
+    haqibaPromise = loadScriptOnce('./data/haqiba-nazm-data.js')
+      .then(() => {
+        if (banner) banner.classList.add('hidden');
+        if (typeof window.initHaqibaTab === 'function') window.initHaqibaTab();
+        if (state.activeTab === 'haqiba' && typeof window.renderHaqibaTab === 'function') window.renderHaqibaTab();
+        if (window.__globalSearchOpen) renderGlobalSearchDropdown(document.getElementById('globalSearch').value);
+      })
+      .catch(err => {
+        haqibaPromise = null;
+        if (banner) banner.classList.add('hidden');
+        console.error(err);
+      });
+    return haqibaPromise;
+  }
+
+  function ensureAllDeferredData() {
+    return Promise.all([
+      ensureSubIssuesData(),
+      ensureNizamData(),
+      ensureHaqibaData()
+    ]);
+  }
+
+  return {
+    loadScriptOnce,
+    isSubIssuesReady,
+    isNizamReady,
+    isHaqibaReady,
+    ensureSubIssuesData,
+    ensureNizamData,
+    ensureHaqibaData,
+    ensureAllDeferredData
+  };
+})();
+window.EncyclopediaLoader = EncyclopediaLoader;
+
+// ==================== THEME SWITCHER (LIGHT / SEPIA / DARK) & GLOBAL FONT SCALE ====================
+const THEME_STORAGE_KEY = 'hanbali_usul_theme_v1';
+const FONT_SCALE_STORAGE_KEY = 'hanbali_usul_font_scale_v1';
+const GLOBAL_FONT_STEPS = [0.92, 1.0, 1.12, 1.24, 1.36];
+let currentGlobalFontStep = 1;
+
+function getEffectiveTheme() {
+  const explicit = document.documentElement.getAttribute('data-theme');
+  if (explicit === 'light' || explicit === 'sepia' || explicit === 'dark') return explicit;
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+  return 'light';
+}
+
+function updateThemeButtonsUI() {
+  const active = getEffectiveTheme();
+  document.querySelectorAll('[data-theme-choice]').forEach(btn => {
+    const isAct = btn.getAttribute('data-theme-choice') === active;
+    btn.classList.toggle('is-active', isAct);
+    btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+  });
+}
+
+function setAppTheme(mode, silent) {
+  if (!['light', 'sepia', 'dark'].includes(mode)) return;
+  const root = document.documentElement;
+  root.setAttribute('data-theme', mode);
+  root.classList.toggle('dark', mode === 'dark');
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, mode);
+  } catch (e) {}
+  updateThemeButtonsUI();
+  if (!silent) {
+    const labels = { light: 'المظهر النهاري الفاتح', sepia: 'المظهر الورقي الدافئ', dark: 'المظهر الليلي الداكن' };
+    showToast(`تم التبديل إلى ${labels[mode]}`);
+  }
+}
+
+function updateFontScaleButtonsUI() {
+  const scale = GLOBAL_FONT_STEPS[currentGlobalFontStep] || 1.0;
+  const pct = Math.round(scale * 100);
+  const resetBtn = document.getElementById('globalFontResetBtn');
+  const decBtn = document.getElementById('globalFontDecBtn');
+  const incBtn = document.getElementById('globalFontIncBtn');
+  if (resetBtn) {
+    resetBtn.textContent = `${pct}%`;
+    resetBtn.classList.toggle('is-active', currentGlobalFontStep === 1);
+  }
+  if (decBtn) decBtn.classList.toggle('opacity-40', currentGlobalFontStep <= 0);
+  if (incBtn) incBtn.classList.toggle('opacity-40', currentGlobalFontStep >= GLOBAL_FONT_STEPS.length - 1);
+}
+
+function setGlobalFontStep(stepIdx, opts) {
+  const options = opts || {};
+  const clamped = Math.max(0, Math.min(GLOBAL_FONT_STEPS.length - 1, Number(stepIdx)));
+  currentGlobalFontStep = clamped;
+  const scale = GLOBAL_FONT_STEPS[clamped];
+  const root = document.documentElement;
+  root.style.setProperty('--reading-font-scale', String(scale));
+  if (Math.abs(scale - 1) > 0.01) {
+    root.setAttribute('data-font-scaled', 'true');
+  } else {
+    root.removeAttribute('data-font-scaled');
+  }
+  try {
+    localStorage.setItem(FONT_SCALE_STORAGE_KEY, String(scale));
+  } catch (e) {}
+  updateFontScaleButtonsUI();
+  if (!options.fromShuruh && typeof window.syncShuruhFontStepFromGlobal === 'function') {
+    window.syncShuruhFontStepFromGlobal(clamped);
+  }
+}
+
+function adjustGlobalFontScale(delta) {
+  const next = currentGlobalFontStep + Number(delta);
+  if (next < 0 || next >= GLOBAL_FONT_STEPS.length) return;
+  setGlobalFontStep(next);
+}
+
+function resetGlobalFontScale() {
+  setGlobalFontStep(1);
+  showToast('تمت إعادة ضبط حجم الخط إلى 100%');
+}
+
+function initReadingComfortControls() {
+  updateThemeButtonsUI();
+  try {
+    const savedScale = parseFloat(localStorage.getItem(FONT_SCALE_STORAGE_KEY));
+    if (!isNaN(savedScale)) {
+      let bestIdx = 1;
+      let bestDiff = Infinity;
+      GLOBAL_FONT_STEPS.forEach((v, i) => {
+        const diff = Math.abs(v - savedScale);
+        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+      });
+      setGlobalFontStep(bestIdx, { fromShuruh: true });
+    } else {
+      updateFontScaleButtonsUI();
+    }
+  } catch (e) {
+    updateFontScaleButtonsUI();
+  }
+}
+
+window.setAppTheme = setAppTheme;
+window.adjustGlobalFontScale = adjustGlobalFontScale;
+window.resetGlobalFontScale = resetGlobalFontScale;
+window.setGlobalFontStep = setGlobalFontStep;
+window.GLOBAL_FONT_STEPS = GLOBAL_FONT_STEPS;
+
+// ==================== QUICK PATHS GATEWAY & MOBILE NAVIGATION / DRAWERS ====================
+const QUICK_PATHS_STORAGE_KEY = 'hanbali_usul_quick_paths_collapsed_v1';
+
+function toggleQuickPathsGateway(forceCollapsed) {
+  const body = document.getElementById('quickPathsBody');
+  const btn = document.getElementById('quickPathsToggleBtn');
+  if (!body || !btn) return;
+  const nextCollapsed = typeof forceCollapsed === 'boolean'
+    ? forceCollapsed
+    : !body.classList.contains('hidden');
+  body.classList.toggle('hidden', nextCollapsed);
+  btn.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+  btn.textContent = nextCollapsed ? 'عرض المسارات ▾' : 'طيّ المسارات ▴';
+  try {
+    localStorage.setItem(QUICK_PATHS_STORAGE_KEY, nextCollapsed ? '1' : '0');
+  } catch (e) {}
+}
+
+function initQuickPathsGateway() {
+  try {
+    if (localStorage.getItem(QUICK_PATHS_STORAGE_KEY) === '1') {
+      toggleQuickPathsGateway(true);
+    }
+  } catch (e) {}
+}
+
+function scrollToAnalysisOverview() {
+  switchTab('analysis');
+  requestAnimationFrame(() => {
+    const el = document.getElementById('analysisOverviewCard');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function toggleMobileTabsMenu(forceOpen) {
+  const menu = document.getElementById('mobileTabsMenu');
+  const btn = document.getElementById('mobileTabsMenuBtn');
+  if (!menu || !btn) return;
+  const open = typeof forceOpen === 'boolean' ? forceOpen : menu.classList.contains('hidden');
+  menu.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  syncMobileMenuActiveTab();
+}
+
+function syncMobileMenuActiveTab() {
+  document.querySelectorAll('.mobile-menu-tab').forEach(b => {
+    const active = b.dataset.mobileTab === state.activeTab;
+    b.classList.toggle('active-tab', active);
+    b.classList.toggle('inactive-tab', !active);
+  });
+}
+
+function updateFloatingMobileIndexBtn() {
+  const btn = document.getElementById('floatingMobileIndexBtn');
+  if (!btn) return;
+  const w = window.innerWidth;
+  const tab = state.activeTab;
+  const show = (w < 768 && ['sharh', 'haqiba', 'shuruh'].includes(tab)) || (w < 1024 && tab === 'nizam');
+  btn.classList.toggle('hidden', !show);
+  btn.classList.toggle('inline-flex', show);
+}
+
+function getMobileDrawerElementForTab(tabName) {
+  const t = tabName || state.activeTab;
+  if (t === 'sharh') return document.getElementById('issueListPanel');
+  if (t === 'nizam') return document.getElementById('nizamTocPanel');
+  if (t === 'haqiba') return document.getElementById('haqibaMobileIndexDrawer');
+  if (t === 'shuruh') return document.getElementById('shuruhIssueListPanel');
+  return null;
+}
+
+function openMobileIndexDrawer(tabOverride) {
+  const targetTab = tabOverride || state.activeTab;
+  closeMobileIndexDrawer();
+  const panel = getMobileDrawerElementForTab(targetTab);
+  const backdrop = document.getElementById('mobileDrawerBackdrop');
+  if (!panel) return;
+  if (targetTab === 'haqiba' && typeof window.renderHaqibaMobileDrawer === 'function') {
+    window.renderHaqibaMobileDrawer();
+  }
+  panel.classList.remove('hidden');
+  panel.classList.add('is-mobile-drawer-open');
+  if (backdrop) backdrop.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobileIndexDrawer() {
+  ['issueListPanel', 'nizamTocPanel', 'haqibaMobileIndexDrawer', 'shuruhIssueListPanel'].forEach(id => {
+    const p = document.getElementById(id);
+    if (!p) return;
+    if (p.classList.contains('is-mobile-drawer-open')) {
+      p.classList.remove('is-mobile-drawer-open');
+      p.classList.add('hidden');
+    }
+  });
+  const backdrop = document.getElementById('mobileDrawerBackdrop');
+  if (backdrop) backdrop.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+window.toggleQuickPathsGateway = toggleQuickPathsGateway;
+window.scrollToAnalysisOverview = scrollToAnalysisOverview;
+window.toggleMobileTabsMenu = toggleMobileTabsMenu;
+window.openMobileIndexDrawer = openMobileIndexDrawer;
+window.closeMobileIndexDrawer = closeMobileIndexDrawer;
+
+// ==================== GLOBAL SEARCH DROPDOWN & DEEP SHURUH INTEGRATION ====================
+window.__globalSearchOpen = false;
+
+function closeGlobalSearchDropdown() {
+  const dd = document.getElementById('globalSearchDropdown');
+  if (dd) dd.classList.add('hidden');
+  window.__globalSearchOpen = false;
+}
+
+function applyGlobalSearchTag(term) {
+  const inp = document.getElementById('globalSearch');
+  const cBtn = document.getElementById('clearSearchBtn');
+  if (!inp) return;
+  inp.value = term;
+  if (cBtn) cBtn.classList.remove('hidden');
+  inp.focus();
+  handleGlobalSearchInput(term);
+}
+
+function renderGlobalSearchDropdown(rawQuery) {
+  const dd = document.getElementById('globalSearchDropdown');
+  if (!dd) return;
+  const qRaw = String(rawQuery || '').trim();
+  const qNorm = normalizeArabicForSearch(qRaw);
+  if (qNorm.length < 2) {
+    closeGlobalSearchDropdown();
+    return;
+  }
+
+  window.__globalSearchOpen = true;
+  dd.classList.remove('hidden');
+
+  // Ensure deferred data starts loading right away for complete global results
+  EncyclopediaLoader.ensureAllDeferredData();
+
+  // 1. Unified Sharh (Sub-issues & Issues)
+  const sharhMatches = [];
+  for (let i = 0; i < ISSUES.length && sharhMatches.length < 6; i++) {
+    const iss = ISSUES[i];
+    const subs = getSubIssuesForParent(iss.id);
+    if (subs) {
+      for (const s of subs) {
+        if (getSubIssueSearchBlob(s).includes(qNorm)) {
+          sharhMatches.push({
+            parentId: iss.id,
+            subId: s.id,
+            title: s.shortTitle || s.title,
+            meta: `جزئية ${s.id} • ${iss.categoryLabel}`
+          });
+          if (sharhMatches.length >= 6) break;
+        }
+      }
+    } else if (getParentIssueSearchBlob(iss).includes(qNorm)) {
+      sharhMatches.push({
+        parentId: iss.id,
+        subId: null,
+        title: iss.shortTitle || iss.title,
+        meta: `مسألة ${iss.id} • ${iss.categoryLabel}`
+      });
+    }
+  }
+
+  // 2. Glossary Terms
+  const glossaryMatches = [];
+  for (let i = 0; i < USUL_TERMS.length && glossaryMatches.length < 5; i++) {
+    const t = USUL_TERMS[i];
+    const blob = normalizeArabicForSearch(`${t.term} ${t.bookText || ''} ${t.definition || ''} ${t.note || ''}`);
+    if (blob.includes(qNorm)) {
+      glossaryMatches.push(t);
+    }
+  }
+
+  // 3. Nizam Articles (if loaded)
+  const nizamReady = EncyclopediaLoader.isNizamReady();
+  const nizamMatches = [];
+  if (nizamReady) {
+    const nd = getNizamData();
+    const exactNum = /^\d+$/.test(qNorm) ? parseInt(qNorm, 10) : null;
+    for (let i = 0; i < nd.articles.length && nizamMatches.length < 5; i++) {
+      const a = nd.articles[i];
+      if ((exactNum !== null && a.id === exactNum) || (nd.searchBlobs.get(a.id) || '').includes(qNorm)) {
+        nizamMatches.push(a);
+      }
+    }
+  }
+
+  // 4. Haqiba (if loaded)
+  const haqibaReady = EncyclopediaLoader.isHaqibaReady();
+  const haqibaMatches = [];
+  if (haqibaReady) {
+    const raw = window.HAQIBA_NAZM_DATA;
+    const verses = (raw.sections && raw.sections.nazm && raw.sections.nazm.verses) || [];
+    for (let i = 0; i < verses.length && haqibaMatches.length < 3; i++) {
+      const v = verses[i];
+      if (normalizeArabicForSearch(`${v.num} ${v.sadr} ${v.ajuz} ${v.axis || ''}`).includes(qNorm)) {
+        haqibaMatches.push({
+          section: 'nazm',
+          verseNum: v.num,
+          title: `البيت ${v.num}: ${v.sadr} ...`,
+          meta: v.axis || 'النظم الصغير'
+        });
+      }
+    }
+    const lessons = (raw.sections && raw.sections.sharh_mazji && raw.sections.sharh_mazji.lessons) || [];
+    for (let i = 0; i < lessons.length && haqibaMatches.length < 5; i++) {
+      const l = lessons[i];
+      const text = `${l.lessonTitle} ${l.topicTitle} ${(l.segments || []).map(s => (s.sideHeading || '') + ' ' + (s.text || '')).join(' ')}`;
+      if (normalizeArabicForSearch(text).includes(qNorm)) {
+        haqibaMatches.push({
+          section: 'sharh_mazji',
+          lessonNum: l.lessonNum,
+          title: `${l.lessonTitle}: ${l.topicTitle}`,
+          meta: 'الشرح المزجي المختصر'
+        });
+      }
+    }
+  }
+
+  const totalQuick = sharhMatches.length + glossaryMatches.length + nizamMatches.length + haqibaMatches.length;
+  const safeQAttr = escapeHtml(qRaw).replace(/'/g, '&#39;');
+
+  const sectionHtml = (title, badge, itemsHtml) => `
+    <div class="space-y-1.5">
+      <div class="flex items-center justify-between text-[11px] font-bold text-[var(--primary)] px-1">
+        <span>${title}</span>
+        <span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)]">${badge}</span>
+      </div>
+      <div class="space-y-1">${itemsHtml}</div>
+    </div>
+  `;
+
+  let bodyHtml = '';
+
+  if (sharhMatches.length) {
+    bodyHtml += sectionHtml(
+      'الشرح الموحّد (مختصر التحرير)',
+      `${sharhMatches.length}+`,
+      sharhMatches.map(m => `
+        <button type="button" onclick="openGlobalResultSharh(${m.parentId}, ${m.subId ? `'${escapeHtml(m.subId)}'` : 'null'})" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:border-[var(--primary)] border border-[var(--card-border)] transition flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-[var(--foreground)] truncate">${highlight(m.title, qRaw)}</span>
+          <span class="text-[10px] text-[var(--muted-foreground)] shrink-0">${escapeHtml(m.meta)}</span>
+        </button>
+      `).join('')
+    );
+  }
+
+  if (glossaryMatches.length) {
+    bodyHtml += sectionHtml(
+      'معجم المصطلحات الأصولية',
+      `${glossaryMatches.length}+`,
+      glossaryMatches.map(t => `
+        <button type="button" onclick="openGlobalResultGlossary(${t.id})" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:border-[var(--primary)] border border-[var(--card-border)] transition flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-[var(--foreground)] truncate">${highlight(t.term, qRaw)}</span>
+          <span class="text-[10px] text-[var(--muted-foreground)] shrink-0">#${t.id} • ${escapeHtml(t.categoryLabel)}</span>
+        </button>
+      `).join('')
+    );
+  }
+
+  if (nizamReady && nizamMatches.length) {
+    bodyHtml += sectionHtml(
+      'نظام أصول فقه الحنابلة (784 مادة)',
+      `${nizamMatches.length}+`,
+      nizamMatches.map(a => `
+        <button type="button" onclick="openGlobalResultNizam(${a.id})" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:border-[var(--primary)] border border-[var(--card-border)] transition flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-[var(--foreground)] truncate">${highlight((a.text || '').slice(0, 80), qRaw)}</span>
+          <span class="text-[10px] text-[var(--primary)] font-bold shrink-0">مادة #${a.id}</span>
+        </button>
+      `).join('')
+    );
+  } else if (!nizamReady) {
+    bodyHtml += `<div class="text-[11px] text-[var(--muted-foreground)] px-1">جارٍ تحميل فهرس نظام الأصول (784 مادة) للبحث فيه...</div>`;
+  }
+
+  if (haqibaReady && haqibaMatches.length) {
+    bodyHtml += sectionHtml(
+      'حقيبة النظم الصغير',
+      `${haqibaMatches.length}+`,
+      haqibaMatches.map(h => `
+        <button type="button" onclick="openGlobalResultHaqiba('${h.section}', ${h.verseNum || 'null'}, ${h.lessonNum || 'null'})" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:border-[var(--primary)] border border-[var(--card-border)] transition flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-[var(--foreground)] truncate">${highlight(h.title, qRaw)}</span>
+          <span class="text-[10px] text-[var(--muted-foreground)] shrink-0">${escapeHtml(h.meta)}</span>
+        </button>
+      `).join('')
+    );
+  }
+
+  if (!bodyHtml || totalQuick === 0) {
+    bodyHtml = `
+      <div class="p-3 text-center text-xs text-[var(--muted-foreground)]">
+        لم يُعثر على مطابقات سريعة لعبارة «<strong class="text-[var(--foreground)]">${escapeHtml(qRaw)}</strong>» في العناوين والمختصرات؛ يمكنك البحث العميق داخل نصوص الشروح الثمانية الكاملة أدناه.
+      </div>
+    `;
+  }
+
+  dd.innerHTML = `
+    <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <span class="font-bold text-[var(--foreground)]">نتائج البحث الشامل عن «<span class="text-[var(--primary)]">${escapeHtml(qRaw)}</span>»</span>
+      <button type="button" onclick="closeGlobalSearchDropdown()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-bold">إغلاق ✕</button>
+    </div>
+    <div class="space-y-3">${bodyHtml}</div>
+    <div class="pt-2.5 border-t border-[var(--card-border)]">
+      <button
+        id="globalDeepShuruhSearchBtn"
+        type="button"
+        onclick="triggerDeepShuruhSearchFromGlobal('${safeQAttr}')"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-extrabold hover:opacity-95 transition flex items-center justify-center gap-2 shadow-sm"
+      >
+        <span>🔎</span>
+        <span>ابحث عن هذه العبارة داخل نصوص الشروح الثمانية الكاملة</span>
+      </button>
+    </div>
+  `;
+}
+
+function openGlobalResultSharh(parentId, subId) {
+  closeGlobalSearchDropdown();
+  state.category = 'all';
+  state.searchQuery = '';
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    const active = b.dataset.cat === 'all';
+    b.classList.toggle('active-tab', active);
+    b.classList.toggle('inactive-tab', !active);
+  });
+  state.selectedIssueId = Number(parentId);
+  state.selectedSubIssueId = subId ? String(subId) : null;
+  state.subIssueViewMode = 'single';
+  switchTab('sharh', { skipScroll: true });
+  EncyclopediaLoader.ensureSubIssuesData().then(() => {
+    state.selectedIssueId = Number(parentId);
+    if (subId) state.selectedSubIssueId = String(subId);
+    renderIssueList();
+    updateUrlHash(`sharh/${subId || parentId}`);
+    const detailEl = document.getElementById('issueDetail');
+    if (detailEl) detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function openGlobalResultGlossary(termId) {
+  closeGlobalSearchDropdown();
+  openGlossaryTermByIdOrName(String(termId));
+}
+
+function openGlobalResultNizam(articleId) {
+  closeGlobalSearchDropdown();
+  switchTab('nizam', { skipScroll: true });
+  EncyclopediaLoader.ensureNizamData().then(() => {
+    renderNizamTab();
+    jumpToNizamArticle(articleId);
+  });
+}
+
+function openGlobalResultHaqiba(sectionKey, verseNum, lessonNum) {
+  closeGlobalSearchDropdown();
+  switchTab('haqiba', { skipScroll: true });
+  EncyclopediaLoader.ensureHaqibaData().then(() => {
+    if (verseNum && typeof window.jumpToHaqibaVerse === 'function') {
+      window.jumpToHaqibaVerse(verseNum, sectionKey || 'nazm');
+    } else if (lessonNum && typeof window.openLessonInEightSections === 'function') {
+      if (typeof window.selectHaqibaSection === 'function') window.selectHaqibaSection(sectionKey || 'sharh_mazji', { skipScroll: true });
+      window.openLessonInEightSections(lessonNum);
+    } else if (typeof window.selectHaqibaSection === 'function') {
+      window.selectHaqibaSection(sectionKey || 'nazm');
+    }
+  });
+}
+
+function triggerDeepShuruhSearchFromGlobal(queryStr) {
+  const q = String(queryStr || document.getElementById('globalSearch').value || '').trim();
+  closeGlobalSearchDropdown();
+  if (q.length < 2) {
+    showToast('يرجى كتابة حرفين على الأقل للبحث في الشروح الثمانية');
+    return;
+  }
+  switchTab('shuruh', { skipScroll: true });
+  EncyclopediaLoader.ensureSubIssuesData().then(() => {
+    if (typeof window.setShuruhQueryFromGlobal === 'function') {
+      window.setShuruhQueryFromGlobal(q);
+    }
+    if (typeof window.runShuruhDeepSearch === 'function') {
+      window.runShuruhDeepSearch();
+    }
+    const panel = document.getElementById('shuruhDeepSearchPanel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function handleGlobalSearchInput(val) {
+  const cBtn = document.getElementById('clearSearchBtn');
+  if (cBtn) cBtn.classList.toggle('hidden', !val.trim());
+
+  if (val.trim().length >= 2) {
+    renderGlobalSearchDropdown(val);
+  } else {
+    closeGlobalSearchDropdown();
+  }
+
+  // Also live-filter the current active tab cleanly
+  if (state.activeTab === 'glossary') {
+    state.glossaryQuery = val;
+    glossarySearchInput.value = val;
+    state.glossaryLimit = 60;
+    renderGlossary();
+  } else if (state.activeTab === 'nizam') {
+    state.nizamQuery = val;
+    if (nizamSearchInput) nizamSearchInput.value = val;
+    state.nizamLimit = 40;
+    renderNizamArticles();
+  } else if (state.activeTab === 'haqiba' && typeof window.setHaqibaQueryFromGlobal === 'function') {
+    window.setHaqibaQueryFromGlobal(val);
+  } else if (state.activeTab === 'shuruh' && typeof window.setShuruhQueryFromGlobal === 'function') {
+    window.setShuruhQueryFromGlobal(val);
+  } else if (state.activeTab === 'sharh') {
+    state.searchQuery = val;
+    renderIssueList();
+  }
+}
+
+window.applyGlobalSearchTag = applyGlobalSearchTag;
+window.closeGlobalSearchDropdown = closeGlobalSearchDropdown;
+window.openGlobalResultSharh = openGlobalResultSharh;
+window.openGlobalResultGlossary = openGlobalResultGlossary;
+window.openGlobalResultNizam = openGlobalResultNizam;
+window.openGlobalResultHaqiba = openGlobalResultHaqiba;
+window.triggerDeepShuruhSearchFromGlobal = triggerDeepShuruhSearchFromGlobal;
+
+// ==================== URL HASH DEEP-LINK ROUTER ====================
+let __isApplyingHash = false;
+
+function updateUrlHash(hashPath) {
+  if (__isApplyingHash) return;
+  const clean = String(hashPath || '').replace(/^#/, '');
+  if (!clean) return;
+  const target = `#${clean}`;
+  if (window.location.hash === target) return;
+  try {
+    history.replaceState(null, '', target);
+  } catch (e) {
+    // Fallback for restricted file:// environments
+  }
+}
+window.updateUrlHash = updateUrlHash;
+
+function openGlossaryTermByIdOrName(identifier, opts) {
+  const options = opts || {};
+  const raw = decodeURIComponent(String(identifier || '').trim());
+  const num = /^\d+$/.test(toAsciiDigits(raw)) ? parseInt(toAsciiDigits(raw), 10) : null;
+  const norm = normalizeArabicForSearch(raw);
+
+  const found = num !== null
+    ? USUL_TERMS.find(t => t.id === num)
+    : USUL_TERMS.find(t => normalizeArabicForSearch(t.term) === norm || normalizeArabicForSearch(t.term).includes(norm));
+
+  switchTab('glossary', { skipScroll: true, skipHash: true });
+  if (!found) return;
+
+  state.glossaryCategory = 'all';
+  state.glossaryLetter = 'all';
+  state.glossaryQuery = '';
+  state.glossarySort = 'book';
+  const gInp = document.getElementById('glossarySearch');
+  if (gInp) gInp.value = '';
+  const gSort = document.getElementById('glossarySort');
+  if (gSort) gSort.value = 'book';
+
+  const idx = USUL_TERMS.findIndex(t => t.id === found.id);
+  state.glossaryLimit = Math.max(60, idx + 12);
+  renderGlossary();
+  if (!options.skipHash) updateUrlHash(`glossary/${found.id}`);
+
+  requestAnimationFrame(() => {
+    const card = document.getElementById(`glossary-term-${found.id}`);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('deeplink-highlight');
+      setTimeout(() => card.classList.remove('deeplink-highlight'), 2600);
+    }
+  });
+}
+window.openGlossaryTermByIdOrName = openGlossaryTermByIdOrName;
+
+function applyHashRoute(rawHash) {
+  const clean = String(rawHash !== undefined ? rawHash : window.location.hash).replace(/^#/, '').trim();
+  if (!clean) return false;
+  const parts = clean.split('/').map(p => {
+    try { return decodeURIComponent(p); } catch (e) { return p; }
+  }).filter(Boolean);
+  if (!parts.length) return false;
+
+  const validTabs = ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'suggestions'];
+  const tab = parts[0].toLowerCase();
+  if (!validTabs.includes(tab)) return false;
+
+  __isApplyingHash = true;
+  try {
+    if (tab === 'sharh') {
+      switchTab('sharh', { skipScroll: true, skipHash: true });
+      const target = parts[1] ? toAsciiDigits(parts[1]) : '';
+      if (target) {
+        const isSub = /^\d+\.\d+$/.test(target);
+        const parentId = isSub ? parseInt(target.split('.')[0], 10) : parseInt(target, 10);
+        if (!isNaN(parentId) && ISSUES.some(i => i.id === parentId)) {
+          state.category = 'all';
+          state.searchQuery = '';
+          state.selectedIssueId = parentId;
+          state.selectedSubIssueId = isSub ? target : null;
+          state.subIssueViewMode = 'single';
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            const active = b.dataset.cat === 'all';
+            b.classList.toggle('active-tab', active);
+            b.classList.toggle('inactive-tab', !active);
+          });
+          EncyclopediaLoader.ensureSubIssuesData().then(() => {
+            state.selectedIssueId = parentId;
+            if (isSub) state.selectedSubIssueId = target;
+            renderIssueList();
+            requestAnimationFrame(() => {
+              const det = document.getElementById('issueDetail');
+              if (det) {
+                det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                det.classList.add('deeplink-highlight');
+                setTimeout(() => det.classList.remove('deeplink-highlight'), 2400);
+              }
+            });
+          });
+        }
+      }
+    } else if (tab === 'shuruh') {
+      switchTab('shuruh', { skipScroll: true, skipHash: true });
+      const targetSid = parts[1] ? toAsciiDigits(parts[1]) : '';
+      const targetBook = parts[2] || '';
+      EncyclopediaLoader.ensureSubIssuesData().then(() => {
+        if (targetSid && typeof window.openShuruhFromHash === 'function') {
+          window.openShuruhFromHash(targetSid, targetBook);
+        } else if (typeof window.renderShuruhTab === 'function') {
+          window.renderShuruhTab();
+        }
+      });
+    } else if (tab === 'nizam') {
+      switchTab('nizam', { skipScroll: true, skipHash: true });
+      const targetArt = parts[1] ? toAsciiDigits(parts[1]) : '';
+      EncyclopediaLoader.ensureNizamData().then(() => {
+        renderNizamTab();
+        if (targetArt && /^\d+$/.test(targetArt)) {
+          jumpToNizamArticle(parseInt(targetArt, 10), { skipHash: true, silent: true });
+        }
+      });
+    } else if (tab === 'glossary') {
+      if (parts[1]) {
+        openGlossaryTermByIdOrName(parts.slice(1).join('/'), { skipHash: true });
+      } else {
+        switchTab('glossary', { skipHash: true });
+      }
+    } else if (tab === 'haqiba') {
+      switchTab('haqiba', { skipScroll: true, skipHash: true });
+      const arg1 = parts[1] || '';
+      const arg2 = parts[2] || '';
+      EncyclopediaLoader.ensureHaqibaData().then(() => {
+        if (typeof window.openHaqibaFromHash === 'function') {
+          window.openHaqibaFromHash(arg1, arg2);
+        } else if (typeof window.renderHaqibaTab === 'function') {
+          window.renderHaqibaTab();
+        }
+      });
+    } else {
+      switchTab(tab, { skipHash: true });
+    }
+  } finally {
+    setTimeout(() => { __isApplyingHash = false; }, 120);
+  }
+  return true;
+}
+window.applyHashRoute = applyHashRoute;
+
 // ==================== INTERACTIONS ====================
-function switchTab(tabName) {
+function switchTab(tabName, opts) {
+  const options = opts || {};
   state.activeTab = tabName;
+  closeMobileIndexDrawer();
+  closeGlobalSearchDropdown();
+
   document.querySelectorAll('.nav-tab').forEach(btn => {
     const active = btn.dataset.tab === tabName;
     btn.classList.toggle('active-tab', active);
     btn.classList.toggle('inactive-tab', !active);
+    if (active && window.innerWidth < 768) {
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
   });
+  syncMobileMenuActiveTab();
+
   ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'suggestions'].forEach(t => {
     const el = document.getElementById(`tab-${t}`);
     if (el) el.classList.toggle('hidden', t !== tabName);
   });
-  if (tabName === 'sharh') renderIssueList();
+
+  if (tabName === 'sharh') {
+    EncyclopediaLoader.ensureSubIssuesData();
+    renderIssueList();
+  }
   if (tabName === 'comparator') renderComparatorTab();
   if (tabName === 'glossary') renderGlossary();
-  if (tabName === 'nizam') renderNizamTab();
-  if (tabName === 'haqiba' && typeof window.renderHaqibaTab === 'function') window.renderHaqibaTab();
-  if (tabName === 'shuruh' && typeof window.renderShuruhTab === 'function') window.renderShuruhTab();
+  if (tabName === 'nizam') {
+    renderNizamTab();
+    EncyclopediaLoader.ensureNizamData();
+  }
+  if (tabName === 'haqiba') {
+    if (!EncyclopediaLoader.isHaqibaReady()) {
+      const b = document.getElementById('haqibaLoadingBanner');
+      if (b) b.classList.remove('hidden');
+      EncyclopediaLoader.ensureHaqibaData();
+    } else if (typeof window.renderHaqibaTab === 'function') {
+      window.renderHaqibaTab();
+    }
+  }
+  if (tabName === 'shuruh') {
+    EncyclopediaLoader.ensureSubIssuesData().then(() => {
+      if (typeof window.renderShuruhTab === 'function') window.renderShuruhTab();
+    });
+    if (typeof window.renderShuruhTab === 'function') window.renderShuruhTab();
+  }
   if (tabName === 'suggestions') renderLocalSuggestionsList();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  updateFloatingMobileIndexBtn();
+
+  if (!options.skipHash) {
+    if (tabName === 'sharh') {
+      updateUrlHash(`sharh/${state.selectedSubIssueId || state.selectedIssueId}`);
+    } else {
+      updateUrlHash(tabName);
+    }
+  }
+
+  if (!options.skipScroll) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function selectIssue(id) {
   state.selectedIssueId = id;
   state.selectedSubIssueId = null;
   renderIssueList();
+  updateUrlHash(`sharh/${state.selectedSubIssueId || id}`);
   if (window.innerWidth < 768) {
-    document.getElementById('issueListPanel').classList.add('hidden');
+    closeMobileIndexDrawer();
   }
   document.getElementById('issueDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -4435,8 +5940,9 @@ function selectSubIssue(parentId, subId) {
   state.selectedSubIssueId = subId;
   state.subIssueViewMode = 'single';
   renderIssueList();
+  updateUrlHash(`sharh/${subId}`);
   if (window.innerWidth < 768) {
-    document.getElementById('issueListPanel').classList.add('hidden');
+    closeMobileIndexDrawer();
   }
   document.getElementById('issueDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -4481,12 +5987,7 @@ function copySubIssueMarkdown(parentId, subId) {
   const subs = getSubIssuesForParent(parentId);
   const sub = subs ? subs.find(s => s.id === subId) : null;
   if (!sub) return;
-  const md = formatUnitMarkdown(sub);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(md).then(() => showToast(`تم نسخ المسألة الجزئية (${subId}) بصيغة Markdown`));
-  } else {
-    showToast('تعذّر النسخ التلقائي في هذا المتصفح');
-  }
+  copyTextReliable(formatUnitMarkdown(sub), `تم نسخ المسألة الجزئية (${subId}) بصيغة Markdown`);
 }
 
 function copyIssueMarkdown(id) {
@@ -4496,12 +5997,7 @@ function copyIssueMarkdown(id) {
   const md = subs
     ? `# ${item.title}\n\n` + subs.map(s => formatUnitMarkdown(s)).join('\n\n---\n\n')
     : `# ${item.title}\n\n` + formatUnitMarkdown(item);
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(md).then(() => showToast('تم نسخ المسألة بصيغة Markdown بنجاح'));
-  } else {
-    showToast('تعذّر النسخ التلقائي في هذا المتصفح');
-  }
+  copyTextReliable(md, 'تم نسخ المسألة بصيغة Markdown بنجاح');
 }
 
 // ==================== INIT EVENTS ====================
@@ -4534,29 +6030,19 @@ const glossarySearchInput = document.getElementById('glossarySearch');
 const nizamSearchInput = document.getElementById('nizamSearch');
 
 searchInput.addEventListener('input', e => {
-  const val = e.target.value;
-  clearBtn.classList.toggle('hidden', !val.trim());
-  if (state.activeTab === 'glossary') {
-    state.glossaryQuery = val;
-    glossarySearchInput.value = val;
-    state.glossaryLimit = 60;
-    renderGlossary();
-  } else if (state.activeTab === 'nizam') {
-    state.nizamQuery = val;
-    if (nizamSearchInput) nizamSearchInput.value = val;
-    state.nizamLimit = 40;
-    renderNizamArticles();
-  } else if (state.activeTab === 'haqiba' && typeof window.setHaqibaQueryFromGlobal === 'function') {
-    window.setHaqibaQueryFromGlobal(val);
-  } else if (state.activeTab === 'shuruh' && typeof window.setShuruhQueryFromGlobal === 'function') {
-    window.setShuruhQueryFromGlobal(val);
-  } else {
-    state.searchQuery = val;
-    if (state.searchQuery.trim().length >= 2 && state.activeTab !== 'sharh') {
-      switchTab('sharh');
-    } else if (state.activeTab === 'sharh') {
-      renderIssueList();
-    }
+  handleGlobalSearchInput(e.target.value);
+});
+
+searchInput.addEventListener('focus', e => {
+  if (e.target.value.trim().length >= 2) {
+    renderGlobalSearchDropdown(e.target.value);
+  }
+});
+
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeGlobalSearchDropdown();
+    searchInput.blur();
   }
 });
 
@@ -4564,6 +6050,7 @@ clearBtn.addEventListener('click', () => {
   searchInput.value = '';
   state.searchQuery = '';
   clearBtn.classList.add('hidden');
+  closeGlobalSearchDropdown();
   if (state.activeTab === 'glossary') {
     state.glossaryQuery = '';
     glossarySearchInput.value = '';
@@ -4581,6 +6068,30 @@ clearBtn.addEventListener('click', () => {
   } else {
     renderIssueList();
   }
+});
+
+document.addEventListener('click', e => {
+  const wrap = document.getElementById('globalSearchWrap');
+  if (window.__globalSearchOpen && wrap && !wrap.contains(e.target)) {
+    closeGlobalSearchDropdown();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeMobileIndexDrawer();
+    toggleMobileTabsMenu(false);
+    closeGlobalSearchDropdown();
+  }
+});
+
+window.addEventListener('resize', () => {
+  updateFloatingMobileIndexBtn();
+  if (window.innerWidth >= 1024) closeMobileIndexDrawer();
+}, { passive: true });
+
+window.addEventListener('hashchange', () => {
+  applyHashRoute(window.location.hash);
 });
 
 glossarySearchInput.addEventListener('input', e => {
@@ -4618,19 +6129,19 @@ document.getElementById('glossaryShowAllBtn').addEventListener('click', () => {
   renderGlossary();
 });
 
-document.getElementById('mobileListToggle').addEventListener('click', () => {
-  document.getElementById('issueListPanel').classList.toggle('hidden');
-});
-document.getElementById('closeMobileList').addEventListener('click', () => {
-  document.getElementById('issueListPanel').classList.add('hidden');
-});
-
-// Expose state & core data references for modular field scripts
+// Expose state & core helpers for modular field scripts
 window.state = state;
 window.ISSUES = ISSUES;
 window.getSubIssuesForParent = getSubIssuesForParent;
+window.normalizeArabicForSearch = normalizeArabicForSearch;
+window.toAsciiDigits = toAsciiDigits;
+window.copyTextReliable = copyTextReliable;
+window.copyDeepLink = copyDeepLink;
+window.buildDeepLinkUrl = buildDeepLinkUrl;
 
-// Initial render
+// Initial fast render (deferred bundles load quietly in idle time or on demand)
+initReadingComfortControls();
+initQuickPathsGateway();
 renderAnalysis();
 renderIssueList();
 renderComparatorTab();
@@ -4638,9 +6149,10 @@ renderRoadmap();
 renderGlossary();
 initNizamTab();
 initSuggestionsTab();
+updateFloatingMobileIndexBtn();
 </script>
-<script src="./data/haqiba-nazm-ui.js"></script>
-<script src="./data/shuruh-mukhtasar-ui.js"></script>
+<script src="./data/haqiba-nazm-ui.js?v=20261218.1"></script>
+<script src="./data/shuruh-mukhtasar-ui.js?v=20261218.1"></script>
 <script>
 if (typeof window.initHaqibaTab === 'function') {
   window.initHaqibaTab();
@@ -4648,6 +6160,23 @@ if (typeof window.initHaqibaTab === 'function') {
 if (typeof window.initShuruhTab === 'function') {
   window.initShuruhTab();
 }
+// Apply deep link hash on initial load (e.g., #sharh/149.5, #shuruh/149.5, #nizam/312, #glossary/1, #haqiba/nazm/15)
+if (window.location.hash && window.location.hash.length > 1) {
+  window.applyHashRoute(window.location.hash);
+}
+// Quiet background preload of heavy deferred bundles after initial paint
+(function scheduleBackgroundPreload() {
+  var runPreload = function () {
+    if (window.EncyclopediaLoader) {
+      window.EncyclopediaLoader.ensureAllDeferredData();
+    }
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(runPreload, { timeout: 2500 });
+  } else {
+    setTimeout(runPreload, 1200);
+  }
+})();
 </script>
 </body>
 </html>

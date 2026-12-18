@@ -6,7 +6,7 @@
   'use strict';
 
   const PREFS_STORAGE_KEY = 'hanbali_shuruh_mukhtasar_prefs_v1';
-  const FONT_SIZES_REM = [0.92, 1.0, 1.12, 1.24];
+  const FONT_SIZES_REM = [0.92, 1.0, 1.12, 1.24, 1.36];
 
   const shuruhState = {
     category: 'all',
@@ -60,10 +60,12 @@
       return window.normalizeArabicForSearch(toAscii(String(str ?? '')));
     }
     return toAscii(String(str ?? ''))
-      .replace(/[\u064B-\u065F\u0670]/g, '')
-      .replace(/[أإآ]/g, 'ا')
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200B-\u200F\u202A-\u202E\uFEFF]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
       .replace(/ة/g, 'ه')
       .replace(/ى/g, 'ي')
+      .replace(/\s+/g, ' ')
+      .trim()
       .toLowerCase();
   }
 
@@ -73,11 +75,11 @@
 
   function buildHighlightRegex(query) {
     if (!query || query.trim().length < 2) return null;
-    const cleanQ = query.trim().replace(/[\u064B-\u065F\u0670]/g, '');
+    const cleanQ = toAscii(query.trim()).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
     if (!cleanQ) return null;
-    const diac = '[\\u064B-\\u065F\\u0670]*';
+    const diac = '[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]*';
     const pattern = Array.from(cleanQ).map(ch => {
-      if ('أإآا'.includes(ch)) return `[أإآا]${diac}`;
+      if ('أإآٱا'.includes(ch)) return `[أإآٱا]${diac}`;
       if ('ةه'.includes(ch)) return `[ةه]${diac}`;
       if ('ىي'.includes(ch)) return `[ىي]${diac}`;
       if (ch === ' ') return '\\s+';
@@ -107,15 +109,27 @@
   function loadPrefs() {
     try {
       const raw = localStorage.getItem(PREFS_STORAGE_KEY);
-      if (!raw) return;
-      const p = JSON.parse(raw);
-      if (p && typeof p === 'object') {
-        if (typeof p.multiOpen === 'boolean') shuruhState.multiOpen = p.multiOpen;
-        if (typeof p.fontStep === 'number' && p.fontStep >= 0 && p.fontStep < FONT_SIZES_REM.length) {
-          shuruhState.fontStep = p.fontStep;
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          if (typeof p.multiOpen === 'boolean') shuruhState.multiOpen = p.multiOpen;
+          if (typeof p.fontStep === 'number' && p.fontStep >= 0 && p.fontStep < FONT_SIZES_REM.length) {
+            shuruhState.fontStep = p.fontStep;
+          }
+          if (typeof p.showInlinePages === 'boolean') shuruhState.showInlinePages = p.showInlinePages;
+          if (typeof p.wideLineSpacing === 'boolean') shuruhState.wideLineSpacing = p.wideLineSpacing;
         }
-        if (typeof p.showInlinePages === 'boolean') shuruhState.showInlinePages = p.showInlinePages;
-        if (typeof p.wideLineSpacing === 'boolean') shuruhState.wideLineSpacing = p.wideLineSpacing;
+      }
+      // Integrate smoothly with global reading font scale if present
+      const globalScale = parseFloat(localStorage.getItem('hanbali_usul_font_scale_v1'));
+      if (!isNaN(globalScale)) {
+        let bestIdx = shuruhState.fontStep;
+        let bestDiff = Infinity;
+        FONT_SIZES_REM.forEach((v, i) => {
+          const diff = Math.abs(v - globalScale);
+          if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+        });
+        shuruhState.fontStep = bestIdx;
       }
     } catch (e) {
       // Ignore storage errors
@@ -165,7 +179,8 @@
   function getShuruhIndex() {
     const issues = getIssuesList();
     const manifest = getManifest();
-    if (!issues.length || !manifest) return { ready: false };
+    const subStore = window.SUB_ISSUES_BY_PARENT || {};
+    if (!issues.length || !manifest || Object.keys(subStore).length === 0) return { ready: false };
     if (__indexCache && __indexCache.ready) return __indexCache;
 
     const issueById = new Map();
@@ -223,6 +238,10 @@
     return __indexCache;
   }
 
+  window.onSubIssuesDataReady = function () {
+    __indexCache = null;
+  };
+
   /* -------------------- Dynamic <script> Chunk Loader (CORS-free on file:// & https://) -------------------- */
 
   function isChunkLoadedForIssue(issueId) {
@@ -238,9 +257,12 @@
     if (!chunkFile) return Promise.reject(new Error('Missing chunk filename'));
     if (__chunkPromises[chunkFile]) return __chunkPromises[chunkFile];
 
+    const rawUrl = `./data/shuruh/${chunkFile}`;
+    const versionedUrl = typeof window.withBuildVersion === 'function' ? window.withBuildVersion(rawUrl) : rawUrl;
+
     __chunkPromises[chunkFile] = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = `./data/shuruh/${chunkFile}`;
+      script.src = versionedUrl;
       script.async = true;
       script.onload = () => {
         resolve(chunkFile);
@@ -1471,6 +1493,12 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="copyDeepLink('shuruh/${esc(sid)}/${esc(book.key)}', '${esc(book.title)} — ${esc(sid)}')"
+                    class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition"
+                    title="نسخ رابط مباشر لهذا الشرح في هذه الجزئية"
+                  >🔗 نسخ رابط الموضع</button>
                   ${book.driveUrl ? `
                     <a
                       href="${esc(book.driveUrl)}"
@@ -1679,6 +1707,14 @@
           </div>
 
           <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <button
+              type="button"
+              onclick="copyDeepLink('shuruh/${esc(sid)}', 'شروح الجزئية ${esc(sid)}')"
+              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition"
+              title="نسخ رابط مباشر لهذه الجزئية في حقل الشروح الثمانية"
+            >
+              🔗 نسخ رابط الموضع
+            </button>
             <button
               type="button"
               onclick="openUnifiedSharhFromShuruh(${selectedIssue.id}, '${esc(sid)}')"
@@ -2006,7 +2042,11 @@
     shuruhState.selectedIssueId = Number(issueId);
     shuruhState.selectedSubIssueId = null;
     renderShuruhTab();
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`shuruh/${shuruhState.selectedSubIssueId || issueId}`);
+    }
     if (window.innerWidth < 768) {
+      if (typeof window.closeMobileIndexDrawer === 'function') window.closeMobileIndexDrawer();
       const panel = document.getElementById('shuruhIssueListPanel');
       if (panel) panel.classList.add('hidden');
     }
@@ -2022,7 +2062,11 @@
       shuruhState.openBooks[autoOpenBookKey] = true;
     }
     renderShuruhTab({ scrollToBookKey: autoOpenBookKey || null });
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(autoOpenBookKey ? `shuruh/${subId}/${autoOpenBookKey}` : `shuruh/${subId}`);
+    }
     if (window.innerWidth < 768) {
+      if (typeof window.closeMobileIndexDrawer === 'function') window.closeMobileIndexDrawer();
       const panel = document.getElementById('shuruhIssueListPanel');
       if (panel) panel.classList.add('hidden');
     }
@@ -2088,7 +2132,20 @@
     if (next < 0 || next >= FONT_SIZES_REM.length) return;
     shuruhState.fontStep = next;
     savePrefs();
+    if (typeof window.setGlobalFontStep === 'function') {
+      window.setGlobalFontStep(next, { fromShuruh: true });
+    }
     renderShuruhTab();
+  };
+
+  window.syncShuruhFontStepFromGlobal = function (stepIdx) {
+    const clamped = Math.max(0, Math.min(FONT_SIZES_REM.length - 1, Number(stepIdx)));
+    if (shuruhState.fontStep === clamped) return;
+    shuruhState.fontStep = clamped;
+    savePrefs();
+    if (window.state && window.state.activeTab === 'shuruh') {
+      renderShuruhTab();
+    }
   };
 
   window.toggleShuruhInlinePages = function () {
@@ -2127,7 +2184,9 @@
     const sub = subs.find(s => String(s.id) === String(subId));
     if (!sub) return;
     const txt = `متن «مختصر التحرير» لابن النجار الفتوحي — المسألة الجزئية (${sub.id}: ${sub.shortTitle || sub.title}):\n${sub.matn}`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    if (typeof window.copyTextReliable === 'function') {
+      window.copyTextReliable(txt, `تم نسخ متن الجزئية (${sub.id})`);
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => notify(`تم نسخ متن الجزئية (${sub.id})`));
     } else {
       notify('تعذّر النسخ التلقائي في هذا المتصفح');
@@ -2156,7 +2215,9 @@
       cell.text
     ].join('\n');
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    if (typeof window.copyTextReliable === 'function') {
+      window.copyTextReliable(payload, `تم نسخ شرح «${book.title}» للجزئية (${subId}) مع عزوه`);
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(payload).then(() => {
         notify(`تم نسخ شرح «${book.title}» للجزئية (${subId}) مع عزوه`);
       });
@@ -2165,14 +2226,51 @@
     }
   };
 
-  /* -------------------- Bidirectional Cross-Jump (Tab 2 <-> Tab 8) -------------------- */
+  /* -------------------- Bidirectional Cross-Jump & Deep Linking (Tab 2 <-> Tab 8) -------------------- */
+
+  window.openShuruhFromHash = function (sidOrIssue, bookKey) {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
+    const raw = toAscii(String(sidOrIssue || '').trim());
+    shuruhState.category = 'all';
+    shuruhState.query = '';
+    const inp = document.getElementById('shuruhSearchInput');
+    if (inp) inp.value = '';
+
+    if (idx.subById.has(raw)) {
+      const entry = idx.subById.get(raw);
+      shuruhState.selectedIssueId = entry.parent.id;
+      shuruhState.selectedSubIssueId = raw;
+    } else if (/^\d+$/.test(raw) && idx.issueById.has(parseInt(raw, 10))) {
+      shuruhState.selectedIssueId = parseInt(raw, 10);
+      shuruhState.selectedSubIssueId = null;
+    }
+
+    if (bookKey && idx.bookByKey.has(bookKey)) {
+      if (!shuruhState.multiOpen) shuruhState.openBooks = {};
+      shuruhState.openBooks[bookKey] = true;
+    }
+
+    renderShuruhTab({ scrollToBookKey: (bookKey && idx.bookByKey.has(bookKey)) ? bookKey : null });
+    requestAnimationFrame(() => {
+      const det = document.getElementById('shuruhDetail');
+      if (det && !bookKey) {
+        det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        det.classList.add('deeplink-highlight');
+        setTimeout(() => det.classList.remove('deeplink-highlight'), 2400);
+      }
+    });
+  };
 
   window.openShuruhForSubIssue = function (parentId, subId) {
     shuruhState.category = 'all';
     shuruhState.selectedIssueId = Number(parentId);
     shuruhState.selectedSubIssueId = subId ? String(subId) : null;
     if (typeof window.switchTab === 'function') {
-      window.switchTab('shuruh');
+      window.switchTab('shuruh', { skipHash: true });
+    }
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`shuruh/${subId || parentId}`);
     }
   };
 
@@ -2263,6 +2361,9 @@
     if (!shuruhState.multiOpen) shuruhState.openBooks = {};
     shuruhState.openBooks[bookKey] = true;
     renderShuruhTab({ scrollToBookKey: bookKey });
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`shuruh/${subId}/${bookKey}`);
+    }
   };
 
   window.renderShuruhTab = renderShuruhTab;
@@ -2301,16 +2402,6 @@
           runShuruhDeepSearch();
         }
       });
-    }
-
-    const mobileBtn = document.getElementById('shuruhMobileListToggle');
-    const closeMobileBtn = document.getElementById('shuruhCloseMobileList');
-    const listPanel = document.getElementById('shuruhIssueListPanel');
-    if (mobileBtn && listPanel) {
-      mobileBtn.addEventListener('click', () => listPanel.classList.toggle('hidden'));
-    }
-    if (closeMobileBtn && listPanel) {
-      closeMobileBtn.addEventListener('click', () => listPanel.classList.add('hidden'));
     }
   };
 })();

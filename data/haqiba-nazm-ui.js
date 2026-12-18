@@ -48,10 +48,13 @@
     quizAnswers: {},
     quizSubmitted: false,
     // Verse cross-inspector modal/drawer
-    inspectedVerseNum: null
+    inspectedVerseNum: null,
+    // Memorization backup/restore panel toggle
+    memoBackupOpen: false
   };
 
   let __haqibaCache = null;
+  let __haqibaEventsBound = false;
 
   function esc(str) {
     if (typeof window.escapeHtml === 'function') return window.escapeHtml(String(str ?? ''));
@@ -68,10 +71,12 @@
       return window.normalizeArabicForSearch(String(str ?? ''));
     }
     return String(str ?? '')
-      .replace(/[\u064B-\u065F\u0670]/g, '')
-      .replace(/[أإآ]/g, 'ا')
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200B-\u200F\u202A-\u202E\uFEFF]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
       .replace(/ة/g, 'ه')
       .replace(/ى/g, 'ي')
+      .replace(/\s+/g, ' ')
+      .trim()
       .toLowerCase();
   }
 
@@ -111,6 +116,88 @@
     } catch (e) {
       // Ignore quota issues
     }
+  }
+
+  function getMemorizedListSorted() {
+    return Object.keys(haqibaState.memorizedVerses)
+      .filter(k => haqibaState.memorizedVerses[k])
+      .map(k => parseInt(k, 10))
+      .filter(n => !isNaN(n) && n >= 1 && n <= 90)
+      .sort((a, b) => a - b);
+  }
+
+  function encodeHaqibaProgressCode() {
+    const bytes = new Uint8Array(12); // 96 bits for 90 verses
+    getMemorizedListSorted().forEach(num => {
+      const idx = num - 1;
+      bytes[Math.floor(idx / 8)] |= (1 << (idx % 8));
+    });
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return `HNS1-${b64}`;
+  }
+
+  function decodeHaqibaProgressInput(rawInput) {
+    const txt = String(rawInput || '').trim();
+    if (!txt) return null;
+
+    // Format 1: Compact bitmask code HNS1-...
+    if (/^HNS1-[A-Za-z0-9_-]{8,32}$/.test(txt)) {
+      try {
+        let b64 = txt.slice(5).replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4 !== 0) b64 += '=';
+        const bin = atob(b64);
+        if (bin.length < 12) return null;
+        const result = {};
+        for (let num = 1; num <= 90; num++) {
+          const idx = num - 1;
+          const byteVal = bin.charCodeAt(Math.floor(idx / 8));
+          if ((byteVal & (1 << (idx % 8))) !== 0) {
+            result[num] = true;
+          }
+        }
+        return result;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Format 2: JSON backup object or verse array
+    try {
+      const parsed = JSON.parse(txt);
+      const result = {};
+      if (Array.isArray(parsed)) {
+        parsed.forEach(n => {
+          const num = parseInt(n, 10);
+          if (!isNaN(num) && num >= 1 && num <= 90) result[num] = true;
+        });
+        return result;
+      }
+      if (parsed && typeof parsed === 'object') {
+        const src = parsed.memorizedVerses || parsed.verses;
+        if (Array.isArray(src)) {
+          src.forEach(n => {
+            const num = parseInt(n, 10);
+            if (!isNaN(num) && num >= 1 && num <= 90) result[num] = true;
+          });
+          return result;
+        }
+        if (src && typeof src === 'object') {
+          Object.keys(src).forEach(k => {
+            const num = parseInt(k, 10);
+            if (src[k] && !isNaN(num) && num >= 1 && num <= 90) result[num] = true;
+          });
+          return result;
+        }
+        if (typeof parsed.code === 'string') {
+          return decodeHaqibaProgressInput(parsed.code);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
   }
 
   function canonicalAxisCategory(axisText) {
@@ -989,6 +1076,12 @@
     haqibaState.sectionLimit = 45;
     renderEightSectionsNav();
     renderActiveHaqibaSection();
+    if (typeof window.updateUrlHash === 'function' && (!opts || !opts.skipHash)) {
+      window.updateUrlHash(`haqiba/${haqibaState.activeSection}`);
+    }
+    if (typeof window.closeMobileIndexDrawer === 'function') {
+      window.closeMobileIndexDrawer();
+    }
     if (!opts || !opts.skipScroll) {
       const wrap = document.getElementById('haqibaActiveSectionWrap');
       if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1029,7 +1122,8 @@
               <button type="button" onclick="openVerseInSection(${num}, 'fayd_alkhabir')" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)]">فيض الخبير</button>
               <button type="button" onclick="playVerseMultimediaUnit(${num})" class="px-2 py-0.5 rounded tint-chart1 border text-[var(--chart-1)] font-semibold hover:opacity-90">صوت وفيديو البيت ▶</button>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="copyDeepLink('haqiba/nazm/${num}', 'البيت ${toArabicIndic(num)}')" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition" title="نسخ رابط مباشر لهذا البيت">🔗 رابط</button>
               ${hideMode !== 'none' ? `
                 <button type="button" onclick="toggleRevealHaqibaVerse(${num})" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-semibold">
                   ${isRevealed ? 'إخفاء للتسميع' : 'إظهار البيت'}
@@ -1070,6 +1164,79 @@
     renderActiveHaqibaSection();
   };
 
+  window.toggleHaqibaMemoBackupPanel = function (forceOpen) {
+    haqibaState.memoBackupOpen = typeof forceOpen === 'boolean' ? forceOpen : !haqibaState.memoBackupOpen;
+    renderActiveHaqibaSection();
+  };
+
+  window.copyHaqibaProgressCode = function () {
+    const code = encodeHaqibaProgressCode();
+    const cnt = getMemorizedListSorted().length;
+    if (typeof window.copyTextReliable === 'function') {
+      window.copyTextReliable(code, `تم نسخ كود التقدّم (${toArabicIndic(cnt)} بيتاً محفوظاً)`);
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => notify(`تم نسخ كود التقدّم (${toArabicIndic(cnt)} بيتاً)`));
+    }
+  };
+
+  window.downloadHaqibaProgressJson = function () {
+    const list = getMemorizedListSorted();
+    const payload = {
+      version: 1,
+      app: 'hanbali-haqiba-nazm-progress',
+      savedAt: new Date().toISOString(),
+      memorizedCount: list.length,
+      code: encodeHaqibaProgressCode(),
+      memorizedVerses: list
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `تقدم_حفظ_النظم_الصغير_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    notify(`تم تنزيل نسخة احتياطية JSON (${toArabicIndic(list.length)} بيتاً محفوظاً)`);
+  };
+
+  window.restoreHaqibaProgressFromCode = function () {
+    const inp = document.getElementById('haqibaRestoreCodeInput');
+    const val = inp ? inp.value.trim() : '';
+    const decoded = decodeHaqibaProgressInput(val);
+    if (!decoded) {
+      notify('الكود غير صالح؛ يرجى لصق كود يبدأ بـ HNS1- أو نص JSON صحيح');
+      if (inp) inp.focus();
+      return;
+    }
+    haqibaState.memorizedVerses = decoded;
+    saveMemorized();
+    const cnt = getMemorizedListSorted().length;
+    renderActiveHaqibaSection();
+    notify(`تمت استعادة تقدّمك بنجاح: ${toArabicIndic(cnt)} بيتاً محفوظاً`);
+  };
+
+  window.restoreHaqibaProgressFromFile = function (inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const decoded = decodeHaqibaProgressInput(String(ev.target.result || ''));
+      if (!decoded) {
+        notify('تعذّرت قراءة ملف النسخة الاحتياطية؛ تأكد أنه ملف JSON صحيح للحقيبة');
+        return;
+      }
+      haqibaState.memorizedVerses = decoded;
+      saveMemorized();
+      const cnt = getMemorizedListSorted().length;
+      renderActiveHaqibaSection();
+      notify(`تمت استعادة تقدّمك من الملف بنجاح: ${toArabicIndic(cnt)} بيتاً محفوظاً`);
+    };
+    reader.readAsText(file, 'UTF-8');
+    inputEl.value = '';
+  };
+
   window.openVerseInSection = function (verseNum, sectionKey) {
     const d = getHaqibaData();
     const lNum = d.verseToLesson.get(Number(verseNum));
@@ -1088,6 +1255,9 @@
     haqibaState.sectionLimit = 250;
     renderEightSectionsNav();
     renderActiveHaqibaSection();
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`haqiba/${sectionKey}/${verseNum}`);
+    }
 
     requestAnimationFrame(() => {
       let targetEl = null;
@@ -1118,8 +1288,9 @@
   function renderSection1Nazm(q, qNorm) {
     const d = getHaqibaData();
     const nazm = d.raw.sections.nazm;
-    const memoCount = Object.keys(haqibaState.memorizedVerses).length;
+    const memoCount = getMemorizedListSorted().length;
     const pct = Math.round((memoCount / 90) * 100);
+    const backupCode = encodeHaqibaProgressCode();
 
     let subBodyHtml = '';
 
@@ -1142,23 +1313,89 @@
       });
 
       subBodyHtml = `
-        <!-- Memorization & Self-Testing Bar -->
-        <div class="p-3.5 rounded-xl tint-primary border flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">
-              مدرّب الحفظ والتسميع الذاتي للنظم الصغير: محفوظاتك <strong class="text-[var(--foreground)]">${toArabicIndic(memoCount)} / ٩٠</strong> بيتاً (${toArabicIndic(pct)}٪)
+        <!-- Memorization & Self-Testing Bar + Backup/Restore Progress -->
+        <div class="p-3.5 rounded-xl tint-primary border space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">
+                مدرّب الحفظ والتسميع الذاتي للنظم الصغير: محفوظاتك <strong class="text-[var(--foreground)]">${toArabicIndic(memoCount)} / ٩٠</strong> بيتاً (${toArabicIndic(pct)}٪)
+              </div>
+              <div class="w-full sm:w-72 h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+                <div class="h-full bg-[var(--success)] transition-all" style="width:${pct}%"></div>
+              </div>
             </div>
-            <div class="w-full sm:w-72 h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
-              <div class="h-full bg-[var(--success)] transition-all" style="width:${pct}%"></div>
+            <div class="flex items-center gap-1.5 flex-wrap text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">وضع التسميع:</span>
+              <button type="button" onclick="setHaqibaMemoHideMode('none')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'none' ? 'active-tab' : 'inactive-tab'}">إظهار الكل</button>
+              <button type="button" onclick="setHaqibaMemoHideMode('ajuz')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'ajuz' ? 'active-tab' : 'inactive-tab'}">إخفاء العجز</button>
+              <button type="button" onclick="setHaqibaMemoHideMode('sadr')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'sadr' ? 'active-tab' : 'inactive-tab'}">إخفاء الصدر</button>
+              <button type="button" onclick="setHaqibaMemoHideMode('both')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'both' ? 'active-tab' : 'inactive-tab'}">إخفاء البيت كاملاً</button>
+              <button
+                id="haqibaMemoBackupToggleBtn"
+                type="button"
+                onclick="toggleHaqibaMemoBackupPanel()"
+                aria-expanded="${haqibaState.memoBackupOpen ? 'true' : 'false'}"
+                class="px-2.5 py-1 rounded-lg border font-bold transition ${haqibaState.memoBackupOpen ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'}"
+                title="حفظ نسخة احتياطية من تقدّم الحفظ أو استعادتها على جهاز آخر"
+              >💾 حفظ / استعادة تقدّمي</button>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap text-xs">
-            <span class="font-semibold text-[var(--muted-foreground)]">وضع التسميع:</span>
-            <button type="button" onclick="setHaqibaMemoHideMode('none')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'none' ? 'active-tab' : 'inactive-tab'}">إظهار الكل</button>
-            <button type="button" onclick="setHaqibaMemoHideMode('ajuz')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'ajuz' ? 'active-tab' : 'inactive-tab'}">إخفاء العجز</button>
-            <button type="button" onclick="setHaqibaMemoHideMode('sadr')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'sadr' ? 'active-tab' : 'inactive-tab'}">إخفاء الصدر</button>
-            <button type="button" onclick="setHaqibaMemoHideMode('both')" class="px-2.5 py-1 rounded-lg border font-bold ${haqibaState.memoHideMode === 'both' ? 'active-tab' : 'inactive-tab'}">إخفاء البيت كاملاً</button>
-          </div>
+
+          ${haqibaState.memoBackupOpen ? `
+            <div id="haqibaMemoBackupPanel" class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                <div class="font-bold text-[var(--primary)]">حفظ نسخة احتياطية من تقدّمي / استعادة تقدّمي</div>
+                <button type="button" onclick="toggleHaqibaMemoBackupPanel(false)" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-bold">إغلاق ✕</button>
+              </div>
+              <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">
+                احتفظ بكود التقدّم القصير أو نزّل ملف JSON صغيراً حتى لا يضيع حفظك عند تغيير الجهاز أو مسح بيانات المتصفح.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- Export / Backup -->
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                  <div class="font-bold text-[var(--foreground)]">1. حفظ نسخة احتياطية (تصدير):</div>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      id="haqibaBackupCodeOutput"
+                      type="text"
+                      readonly
+                      dir="ltr"
+                      value="${esc(backupCode)}"
+                      class="flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]"
+                    />
+                    <button type="button" onclick="copyHaqibaProgressCode()" class="px-2.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 shrink-0 transition">
+                      نسخ الكود
+                    </button>
+                  </div>
+                  <button type="button" onclick="downloadHaqibaProgressJson()" class="w-full px-3 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition">
+                    ⬇ تنزيل نسخة احتياطية (ملف JSON صغير)
+                  </button>
+                </div>
+
+                <!-- Import / Restore -->
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                  <div class="font-bold text-[var(--foreground)]">2. استعادة تقدّمي (استيراد):</div>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      id="haqibaRestoreCodeInput"
+                      type="text"
+                      dir="ltr"
+                      placeholder="الصق كود HNS1-... هنا"
+                      class="flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                    />
+                    <button type="button" onclick="restoreHaqibaProgressFromCode()" class="px-2.5 py-1.5 rounded-md tint-success border text-[var(--success)] font-bold hover:opacity-90 shrink-0 transition">
+                      استعادة
+                    </button>
+                  </div>
+                  <label class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition">
+                    <span>⬆ استعادة من ملف JSON</span>
+                    <input type="file" accept=".json,application/json" onchange="restoreHaqibaProgressFromFile(this)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
 
         ${groups.length === 0 ? renderEmptyFilteredState() : groups.map(g => `
@@ -2177,7 +2414,13 @@
           <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">${esc(secMeta.title)}</div>
           <div class="text-xs text-[var(--muted-foreground)] prose-ar">وصف المؤلف في المقدمة: «${esc(secMeta.authorQuote)}»</div>
         </div>
-        <div class="flex items-center gap-2 text-xs shrink-0">
+        <div class="flex items-center gap-2 flex-wrap text-xs shrink-0">
+          <button
+            type="button"
+            onclick="copyDeepLink('haqiba/${esc(secMeta.key)}', '${esc(secMeta.shortTitle)}')"
+            class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-semibold hover:border-[var(--primary)] transition"
+            title="نسخ رابط مباشر لهذا القسم في حقيبة النظم"
+          >🔗 نسخ رابط الموضع</button>
           <span class="px-2.5 py-1 rounded-md tint-primary border font-bold text-[var(--primary)]">${esc(secMeta.badge)}</span>
           <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(secMeta.pagesLabel)}</span>
         </div>
@@ -2226,8 +2469,9 @@
     container.innerHTML = html;
   }
 
-  // ==================== JUMP TO VERSE & FILTERS ====================
-  window.jumpToHaqibaVerse = function (explicitNum, forceSection) {
+  // ==================== JUMP TO VERSE, DEEP LINKING & MOBILE DRAWER ====================
+  window.jumpToHaqibaVerse = function (explicitNum, forceSection, opts) {
+    const options = opts || {};
     const d = getHaqibaData();
     if (!d.ready) return;
     const inputEl = document.getElementById('haqibaVerseJumpInput');
@@ -2235,8 +2479,8 @@
     const num = parseInt(rawVal, 10);
 
     if (!rawVal || isNaN(num) || num < 1 || num > 90) {
-      notify('يرجى إدخال رقم بيت صحيح بين ١ و ٩٠');
-      if (inputEl) inputEl.focus();
+      if (!options.silent) notify('يرجى إدخال رقم بيت صحيح بين ١ و ٩٠');
+      if (inputEl && !options.silent) inputEl.focus();
       return;
     }
 
@@ -2245,6 +2489,7 @@
     haqibaState.axisFilter = 'all';
     const searchEl = document.getElementById('haqibaSearchInput');
     if (searchEl) searchEl.value = '';
+    if (inputEl) inputEl.value = String(num);
 
     if (haqibaState.activeSection === 'nazm') {
       haqibaState.nazmSubView = 'matn';
@@ -2253,19 +2498,113 @@
       if (sel) sel.value = 'all';
       renderEightSectionsNav();
       renderActiveHaqibaSection();
+      if (typeof window.updateUrlHash === 'function' && !options.skipHash) {
+        window.updateUrlHash(`haqiba/nazm/${num}`);
+      }
       requestAnimationFrame(() => {
         const card = document.getElementById(`haqiba-verse-card-${num}`);
         if (card) {
           card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          card.classList.add('nizam-jump-highlight');
-          setTimeout(() => card.classList.remove('nizam-jump-highlight'), 2400);
+          card.classList.add('nizam-jump-highlight', 'deeplink-highlight');
+          setTimeout(() => card.classList.remove('nizam-jump-highlight', 'deeplink-highlight'), 2400);
         }
       });
-      notify(`تم الانتقال إلى البيت (${toArabicIndic(num)}) من النظم الصغير`);
+      if (!options.silent) notify(`تم الانتقال إلى البيت (${toArabicIndic(num)}) من النظم الصغير`);
     } else {
       window.openVerseInSection(num, haqibaState.activeSection);
-      notify(`تم عرض ما يتعلق بالبيت (${toArabicIndic(num)}) في القسم الحالي`);
+      if (!options.silent) notify(`تم عرض ما يتعلق بالبيت (${toArabicIndic(num)}) في القسم الحالي`);
     }
+  };
+
+  window.openHaqibaFromHash = function (arg1, arg2) {
+    const d = getHaqibaData();
+    if (!d.ready) return;
+    const validSections = (d.raw.eightSectionsMeta || []).map(s => s.key);
+    const a1 = toAscii(String(arg1 || '').trim());
+    const a2 = toAscii(String(arg2 || '').trim());
+
+    if (!a1) {
+      window.renderHaqibaTab();
+      return;
+    }
+    if (/^\d+$/.test(a1)) {
+      window.jumpToHaqibaVerse(parseInt(a1, 10), 'nazm', { skipHash: true, silent: true });
+      return;
+    }
+    if (a1 === 'verse' && /^\d+$/.test(a2)) {
+      window.jumpToHaqibaVerse(parseInt(a2, 10), 'nazm', { skipHash: true, silent: true });
+      return;
+    }
+    if (validSections.includes(a1)) {
+      if (a2 && /^\d+$/.test(a2)) {
+        window.jumpToHaqibaVerse(parseInt(a2, 10), a1, { skipHash: true, silent: true });
+      } else {
+        window.selectHaqibaSection(a1, { skipHash: true });
+      }
+      return;
+    }
+    window.renderHaqibaTab();
+  };
+
+  window.renderHaqibaMobileDrawer = function () {
+    const body = document.getElementById('haqibaMobileDrawerBody');
+    const d = getHaqibaData();
+    if (!body) return;
+    if (!d.ready) {
+      body.innerHTML = '<div class="p-3 text-center text-[var(--muted-foreground)]">جارٍ تحميل فهرس الحقيبة...</div>';
+      return;
+    }
+    const secHtml = (d.raw.eightSectionsMeta || []).map(sec => {
+      const active = haqibaState.activeSection === sec.key;
+      return `
+        <button
+          type="button"
+          onclick="selectHaqibaSection('${esc(sec.key)}')"
+          class="w-full text-right px-2.5 py-2 rounded-lg border transition flex items-center justify-between gap-2 ${active ? 'nizam-toc-active font-bold' : 'bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--primary)]'}"
+        >
+          <span>${toArabicIndic(sec.id)}. ${esc(sec.shortTitle)}</span>
+          <span class="nizam-toc-meta text-[10px] opacity-80">${esc(sec.pagesLabel)}</span>
+        </button>
+      `;
+    }).join('');
+
+    const lessonsHtml = (d.raw.lessonsIndex || []).map(l => {
+      const active = String(haqibaState.lessonFilter) === String(l.lessonNum);
+      return `
+        <button
+          type="button"
+          onclick="selectHaqibaLessonFromDrawer(${l.lessonNum})"
+          class="w-full text-right px-2.5 py-1.5 rounded-lg border transition ${active ? 'active-tab font-bold' : 'bg-[var(--card)] border-[var(--card-border)] hover:border-[var(--primary)]'}"
+        >
+          <div class="font-bold leading-snug">${esc(l.lessonTitle)}: ${esc(l.topicTitle)}</div>
+          <div class="text-[10px] opacity-80">الأبيات ${toArabicIndic(l.verseNums[0])}–${toArabicIndic(l.verseNums[l.verseNums.length - 1])}</div>
+        </button>
+      `;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="space-y-1.5">
+        <div class="font-bold text-[var(--primary)]">الأقسام الفرعية الثمانية:</div>
+        <div class="space-y-1">${secHtml}</div>
+      </div>
+      <div class="space-y-1.5 pt-2 border-t border-[var(--card-border)]">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-[var(--primary)]">دروس الحقيبة (٢٦ درساً):</span>
+          ${haqibaState.lessonFilter !== 'all' ? `<button type="button" onclick="selectHaqibaLessonFromDrawer('all')" class="text-[11px] font-bold text-[var(--warning)]">عرض الكل</button>` : ''}
+        </div>
+        <div class="space-y-1">${lessonsHtml}</div>
+      </div>
+    `;
+  };
+
+  window.selectHaqibaLessonFromDrawer = function (lessonNum) {
+    haqibaState.lessonFilter = lessonNum === 'all' ? 'all' : String(lessonNum);
+    const sel = document.getElementById('haqibaLessonSelect');
+    if (sel) sel.value = haqibaState.lessonFilter;
+    if (typeof window.closeMobileIndexDrawer === 'function') window.closeMobileIndexDrawer();
+    renderActiveHaqibaSection();
+    const wrap = document.getElementById('haqibaActiveSectionWrap');
+    if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   window.resetHaqibaFilters = function () {
@@ -2321,7 +2660,9 @@
       md += el ? el.innerText.slice(0, 25000) : '';
     }
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    if (typeof window.copyTextReliable === 'function') {
+      window.copyTextReliable(md, 'تم نسخ محتوى القسم المعروض بصيغة Markdown');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(md).then(() => notify('تم نسخ محتوى القسم المعروض بصيغة Markdown'));
     } else {
       notify('تعذّر النسخ التلقائي في هذا المتصفح');
@@ -2352,38 +2693,44 @@
         opt.textContent = `${l.lessonTitle} (الأبيات ${toArabicIndic(l.verseNums[0])}–${toArabicIndic(l.verseNums[l.verseNums.length - 1])}): ${l.topicTitle}`;
         lessonSel.appendChild(opt);
       });
-      lessonSel.addEventListener('change', e => {
-        haqibaState.lessonFilter = e.target.value || 'all';
-        renderActiveHaqibaSection();
-      });
     }
 
-    const searchEl = document.getElementById('haqibaSearchInput');
-    if (searchEl) {
-      searchEl.addEventListener('input', e => {
-        haqibaState.query = e.target.value;
-        haqibaState.sectionLimit = 60;
-        haqibaState.faydLimit = 25;
-        renderActiveHaqibaSection();
+    if (!__haqibaEventsBound) {
+      __haqibaEventsBound = true;
+      if (lessonSel) {
+        lessonSel.addEventListener('change', e => {
+          haqibaState.lessonFilter = e.target.value || 'all';
+          renderActiveHaqibaSection();
+        });
+      }
+
+      const searchEl = document.getElementById('haqibaSearchInput');
+      if (searchEl) {
+        searchEl.addEventListener('input', e => {
+          haqibaState.query = e.target.value;
+          haqibaState.sectionLimit = 60;
+          haqibaState.faydLimit = 25;
+          renderActiveHaqibaSection();
+        });
+      }
+
+      const jumpInput = document.getElementById('haqibaVerseJumpInput');
+      if (jumpInput) {
+        jumpInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            window.jumpToHaqibaVerse();
+          }
+        });
+      }
+
+      document.querySelectorAll('.haqiba-axis-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haqibaState.axisFilter = btn.dataset.axis || 'all';
+          renderActiveHaqibaSection();
+        });
       });
     }
-
-    const jumpInput = document.getElementById('haqibaVerseJumpInput');
-    if (jumpInput) {
-      jumpInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          window.jumpToHaqibaVerse();
-        }
-      });
-    }
-
-    document.querySelectorAll('.haqiba-axis-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        haqibaState.axisFilter = btn.dataset.axis || 'all';
-        renderActiveHaqibaSection();
-      });
-    });
 
     window.renderHaqibaTab();
   };
