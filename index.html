@@ -12,8 +12,8 @@
   <meta property="og:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
   <meta property="og:description" content="من التأسيسِ والحفظِ إلى التحقيقِ والمقارنة.. أصولُ الحنابلةِ بينَ يديك. منصةٌ علميةٌ تفاعليةٌ تجمعُ شتاتَ أصولِ الحنابلةِ حولَ متنِ «مختصرِ التحرير»؛ تصهرُ أمهاتِ الشروحِ في شرحٍ موحَّدٍ مُحرَّر، وتضعُ بينَ يديكَ تسعةَ شروحٍ معتمدة، ومعجمَ المصطلحات، ونظامَ القواعد، وحقيبةَ النظمِ والتدريب، في بيئةٍ بحثيةٍ ذكيةٍ متكاملة." />
   <meta property="og:url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/" />
-  <meta property="og:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1200" />
-  <meta property="og:image:secure_url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1200" />
+  <meta property="og:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1259" />
+  <meta property="og:image:secure_url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1259" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,10 +22,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
   <meta name="twitter:description" content="من التأسيسِ والحفظِ إلى التحقيقِ والمقارنة.. أصولُ الحنابلةِ بينَ يديك. منصةٌ علميةٌ تفاعليةٌ تجمعُ شتاتَ أصولِ الحنابلةِ حولَ متنِ «مختصرِ التحرير»؛ تصهرُ أمهاتِ الشروحِ في شرحٍ موحَّدٍ مُحرَّر، وتضعُ بينَ يديكَ تسعةَ شروحٍ معتمدة، ومعجمَ المصطلحات، ونظامَ القواعد، وحقيبةَ النظمِ والتدريب، في بيئةٍ بحثيةٍ ذكيةٍ متكاملة." />
-  <meta name="twitter:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1200" />
+  <meta name="twitter:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1259" />
   <script>
     // Central Build Version for Automatic Cache Busting (updated via scripts/bump_build_version.py)
-    window.APP_BUILD_VERSION = '20261219.1200';
+    window.APP_BUILD_VERSION = '20261219.1259';
     window.withBuildVersion = function (url) {
       if (!url) return url;
       var v = encodeURIComponent(window.APP_BUILD_VERSION || '1');
@@ -1153,6 +1153,46 @@
       background: color-mix(in srgb, var(--primary) 11%, transparent);
       border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
     }
+    /* ==================== TAHBIR INTERACTIVE AALAM & MASADIR LINKS ==================== */
+    .tahbir-ref-chip {
+      display: inline;
+      padding: 0 0.22em;
+      margin: 0 0.04em;
+      border: none;
+      border-radius: 0.28em;
+      font: inherit;
+      line-height: inherit;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tahbir-ref-scholar {
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+      border-bottom: 1.5px dotted color-mix(in srgb, var(--primary) 65%, transparent);
+      font-weight: 600;
+    }
+    .tahbir-ref-scholar:hover,
+    .tahbir-ref-scholar:focus-visible {
+      background: color-mix(in srgb, var(--primary) 18%, transparent);
+      border-bottom-style: solid;
+      outline: none;
+    }
+    .tahbir-ref-source {
+      color: var(--chart-1);
+      background: color-mix(in srgb, var(--chart-1) 9%, transparent);
+      border-bottom: 1.5px dashed color-mix(in srgb, var(--chart-1) 70%, transparent);
+      font-weight: 700;
+    }
+    .tahbir-ref-source:hover,
+    .tahbir-ref-source:focus-visible {
+      background: color-mix(in srgb, var(--chart-1) 20%, transparent);
+      border-bottom-style: solid;
+      outline: none;
+    }
+    .aalam-entry-card:hover {
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
   </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='34' font-weight='bold' fill='white'>أ</text></svg>" />
 </head>
@@ -1267,19 +1307,23 @@
               <span class="hidden md:inline">8. شروح مختصر التحرير (9 شروح • 576 جزئية)</span>
               <span class="md:hidden">8. الشروح التسعة</span>
             </button>
+            <button data-tab="aalam" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">9. الأعلام والمصادر الأصولية الحنبلية (104 علماً • 28 مصدراً)</span>
+              <span class="md:hidden">9. الأعلام والمصادر</span>
+            </button>
             <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
-              <span class="hidden md:inline">9. الاقتراحات والملاحظات</span>
-              <span class="md:hidden">9. الاقتراحات</span>
+              <span class="hidden md:inline">10. الاقتراحات والملاحظات</span>
+              <span class="md:hidden">10. الاقتراحات</span>
             </button>
           </nav>
           <div id="mobileNavFade" class="mobile-nav-fade md:hidden" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- Mobile Collapsible 9-Tab Organized Menu -->
+      <!-- Mobile Collapsible 10-Tab Organized Menu -->
       <div id="mobileTabsMenu" class="hidden md:hidden p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg">
         <div class="flex items-center justify-between pb-2 mb-2 border-b border-[var(--card-border)] text-xs">
-          <span class="font-bold text-[var(--primary)]">الانتقال السريع لأقسام الموسوعة التسعة</span>
+          <span class="font-bold text-[var(--primary)]">الانتقال السريع لأقسام الموسوعة العشرة</span>
           <button type="button" onclick="toggleMobileTabsMenu(false)" class="text-[var(--muted-foreground)] font-bold">إغلاق ✕</button>
         </div>
         <div class="grid grid-cols-2 gap-1.5 text-xs">
@@ -1291,7 +1335,8 @@
           <button type="button" data-mobile-tab="nizam" onclick="switchTab('nizam');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">6. نظام الأصول (784)</button>
           <button type="button" data-mobile-tab="haqiba" onclick="switchTab('haqiba');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">7. حقيبة النظم الصغير</button>
           <button type="button" data-mobile-tab="shuruh" onclick="switchTab('shuruh');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">8. الشروح التسعة</button>
-          <button type="button" data-mobile-tab="suggestions" onclick="switchTab('suggestions');toggleMobileTabsMenu(false)" class="mobile-menu-tab col-span-2 text-right px-2.5 py-2 rounded-lg border font-semibold">9. الاقتراحات والملاحظات</button>
+          <button type="button" data-mobile-tab="aalam" onclick="switchTab('aalam');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">9. الأعلام والمصادر</button>
+          <button type="button" data-mobile-tab="suggestions" onclick="switchTab('suggestions');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">10. الاقتراحات والملاحظات</button>
         </div>
       </div>
 
@@ -1450,6 +1495,9 @@
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--card-border)]">
               <button type="button" onclick="switchTab('shuruh')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
                 الشروح التسعة ←
+              </button>
+              <button type="button" onclick="switchTab('aalam')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
+                الأعلام والمصادر (132)
               </button>
               <button type="button" onclick="switchTab('comparator')" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
                 مقارنة الشروح
@@ -2365,13 +2413,20 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 9: VISITOR SUGGESTIONS & NOTES ==================== -->
+    <!-- ==================== TAB 9: HANBALI USUL SCHOLARS & SOURCES (AL-TAHBIR) ==================== -->
+    <section id="tab-aalam" class="hidden space-y-5">
+      <div id="aalamMasadirRoot" class="space-y-5">
+        <!-- Dynamically populated by data/tahbir-aalam-masadir-ui.js -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 10: VISITOR SUGGESTIONS & NOTES ==================== -->
     <section id="tab-suggestions" class="hidden space-y-5">
       <!-- Overview Banner -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
           <div class="space-y-1">
-            <h2 class="text-base sm:text-lg font-bold">تاسعاً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
+            <h2 class="text-base sm:text-lg font-bold">عاشراً: صندوق الاقتراحات والملاحظات العلمية والتطويرية</h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
               نرحّب بملاحظات الباحثين وطلبة العلم والزوار الكرام: سواء كانت تصحيحاً علمياً، أو تنبيهاً على خطأ مطبعي أو تشكيل، أو إضافة فائدة أو عزوٍ من كتب الأصول، أو مقترحاً لتطوير واجهة الموسوعة. تُجمع جميع المشاركات تلقائياً في سجل Excel منظم، وتُعرض للمراجعة والتحقيق <strong class="text-[var(--foreground)]">مساء كل يوم سبت</strong> لاعتماد المناسب منها وتحديث الموسوعة به.
             </p>
@@ -2689,10 +2744,10 @@
     تم النسخ بنجاح
   </div>
 
-<script src="./suggestions-config.js?v=20261219.1200"></script>
-<script src="./analytics-config.js?v=20261219.1200"></script>
-<script src="./data/subissues/manifest.js?v=20261219.1200"></script>
-<script src="./data/shuruh/manifest.js?v=20261219.1200"></script>
+<script src="./suggestions-config.js?v=20261219.1259"></script>
+<script src="./analytics-config.js?v=20261219.1259"></script>
+<script src="./data/subissues/manifest.js?v=20261219.1259"></script>
+<script src="./data/shuruh/manifest.js?v=20261219.1259"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -3889,7 +3944,7 @@ function updateCompareView() {
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
       <div class="p-4 rounded-xl tint-chart1 border space-y-1.5">
         <div class="text-sm font-bold text-[var(--chart-1)]">1. التحبير شرح التحرير (المرداوي)</div>
-        <p class="text-xs sm:text-sm prose-ar m-0">${renderEncText(item.shuruh.tahbir, '', fns, 'comparator', 'حاشية المقارنة — التحبير')}</p>
+        <p class="text-xs sm:text-sm prose-ar m-0">${(window.TAHBIR_AALAM_MASADIR_UI && window.TAHBIR_AALAM_MASADIR_UI.linkifyHtml) ? window.TAHBIR_AALAM_MASADIR_UI.linkifyHtml(renderEncText(item.shuruh.tahbir, '', fns, 'comparator', 'حاشية المقارنة — التحبير')) : renderEncText(item.shuruh.tahbir, '', fns, 'comparator', 'حاشية المقارنة — التحبير')}</p>
       </div>
       <div class="p-4 rounded-xl tint-chart2 border space-y-1.5">
         <div class="text-sm font-bold text-[var(--chart-2)]">2. شرح الكوكب المنير (ابن النجار)</div>
@@ -6216,7 +6271,11 @@ function renderGlobalSearchDropdown(rawQuery) {
     }
   }
 
-  const totalQuick = sharhMatches.length + glossaryMatches.length + nizamMatches.length + haqibaMatches.length + shuruhMatches.length;
+  const aalamMatches = (window.TAHBIR_AALAM_MASADIR_UI && typeof window.TAHBIR_AALAM_MASADIR_UI.searchForGlobal === 'function')
+    ? window.TAHBIR_AALAM_MASADIR_UI.searchForGlobal(qNorm)
+    : [];
+
+  const totalQuick = sharhMatches.length + glossaryMatches.length + nizamMatches.length + haqibaMatches.length + shuruhMatches.length + aalamMatches.length;
   const safeQAttr = escapeHtml(qRaw).replace(/'/g, '&#39;');
 
   const sectionHtml = (title, badge, itemsHtml) => `
@@ -6230,6 +6289,22 @@ function renderGlobalSearchDropdown(rawQuery) {
   `;
 
   let bodyHtml = '';
+
+  if (aalamMatches.length) {
+    bodyHtml += sectionHtml(
+      'الأعلام والمصادر الأصولية الحنبلية (التحبير)',
+      `${aalamMatches.length}`,
+      aalamMatches.map(a => `
+        <button type="button" onclick="closeGlobalSearchDropdown();window.openAalamEntry('${escapeHtml(a.type)}','${escapeHtml(a.id)}')" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:border-[var(--primary)] border border-[var(--card-border)] transition space-y-0.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--foreground)] truncate">${highlight(a.title, qRaw)}</span>
+            <span class="text-[10px] ${a.type === 'source' ? 'text-[var(--chart-1)]' : 'text-[var(--primary)]'} font-bold shrink-0">${escapeHtml(a.badge)}</span>
+          </div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(a.subtitle)}</div>
+        </button>
+      `).join('')
+    );
+  }
 
   if (sharhMatches.length) {
     bodyHtml += sectionHtml(
@@ -6563,7 +6638,7 @@ function applyHashRoute(rawHash) {
   }).filter(Boolean);
   if (!parts.length) return false;
 
-  const validTabs = ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'suggestions'];
+  const validTabs = ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'aalam', 'suggestions'];
   const tab = parts[0].toLowerCase();
   if (!validTabs.includes(tab)) return false;
 
@@ -6638,6 +6713,15 @@ function applyHashRoute(rawHash) {
           window.renderHaqibaTab();
         }
       });
+    } else if (tab === 'aalam') {
+      switchTab('aalam', { skipScroll: true, skipHash: true });
+      const arg1 = parts[1] || '';
+      const arg2 = parts[2] || '';
+      if (typeof window.openAalamFromHash === 'function') {
+        window.openAalamFromHash(arg1, arg2);
+      } else if (typeof window.renderAalamTab === 'function') {
+        window.renderAalamTab();
+      }
     } else {
       switchTab(tab, { skipHash: true });
     }
@@ -6679,7 +6763,7 @@ function switchTab(tabName, opts) {
   });
   syncMobileMenuActiveTab();
 
-  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'suggestions'].forEach(t => {
+  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'aalam', 'suggestions'].forEach(t => {
     const el = document.getElementById(`tab-${t}`);
     if (el) el.classList.toggle('hidden', t !== tabName);
   });
@@ -6708,6 +6792,9 @@ function switchTab(tabName, opts) {
       if (typeof window.renderShuruhTab === 'function') window.renderShuruhTab();
     });
     if (typeof window.renderShuruhTab === 'function') window.renderShuruhTab();
+  }
+  if (tabName === 'aalam' && typeof window.renderAalamTab === 'function') {
+    window.renderAalamTab();
   }
   if (tabName === 'suggestions') renderLocalSuggestionsList();
 
@@ -7292,9 +7379,14 @@ updateFloatingMobileIndexBtn();
   };
 })();
 </script>
-<script src="./data/haqiba-nazm-ui.js?v=20261219.1200"></script>
-<script src="./data/shuruh-mukhtasar-ui.js?v=20261219.1200"></script>
+<script src="./data/haqiba-nazm-ui.js?v=20261219.1259"></script>
+<script src="./data/tahbir-aalam-masadir-data.js?v=20261219.1259"></script>
+<script src="./data/tahbir-aalam-masadir-ui.js?v=20261219.1259"></script>
+<script src="./data/shuruh-mukhtasar-ui.js?v=20261219.1259"></script>
 <script>
+if (typeof window.initAalamTab === 'function') {
+  window.initAalamTab();
+}
 if (typeof window.initHaqibaTab === 'function') {
   window.initHaqibaTab();
 }

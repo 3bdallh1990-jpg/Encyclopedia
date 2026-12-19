@@ -1187,7 +1187,15 @@
       appendFootnoteButtonsToLastBlock(htmlBlocks, leftoverBtns);
     }
 
-    return htmlBlocks.join('');
+    let outHtml = htmlBlocks.join('');
+    if (
+      bookKey === 'tahbir' &&
+      window.TAHBIR_AALAM_MASADIR_UI &&
+      typeof window.TAHBIR_AALAM_MASADIR_UI.linkifyHtml === 'function'
+    ) {
+      outHtml = window.TAHBIR_AALAM_MASADIR_UI.linkifyHtml(outHtml);
+    }
+    return outHtml;
   }
 
   /* -------------------- Top 9-Books Directory Shelf (7 Primary + 2 Enrichment) -------------------- */
@@ -1662,6 +1670,9 @@
 
             ${sharedHtml}
             ${fnSearchMatchesHtml}
+            ${book.key === 'tahbir' && window.TAHBIR_AALAM_MASADIR_UI && typeof window.TAHBIR_AALAM_MASADIR_UI.renderTahbirLinkerBar === 'function'
+              ? window.TAHBIR_AALAM_MASADIR_UI.renderTahbirLinkerBar()
+              : ''}
 
             <!-- Full Unabridged Formatted Commentary Text -->
             <div
