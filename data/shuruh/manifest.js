@@ -8,7 +8,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
   "enrichmentBooksCount": 2,
   "totalCells": 5184,
   "totalAvailableCells": 4258,
-  "totalCharacters": 18603213,
+  "totalCharacters": 18562069,
   "books": [
     {
       "id": 1,
