@@ -1,6 +1,6 @@
 window.UNIFIED_SHARH_V2_MANIFEST = {
   "pipelineVersion": "2.0.0-track1-six-pillars",
-  "generatedAt": "2026-12-19T14:04:29.372037+00:00",
+  "generatedAt": "2026-12-19T14:59:44.480325+00:00",
   "completedParentIssues": 150,
   "totalParentIssues": 150,
   "completedSubIssues": 576,
@@ -70,7 +70,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "completedIssues": 21,
       "totalIssues": 21,
       "completedSubIssues": 78,
-      "sizeBytes": 1382953
+      "sizeBytes": 1386414
     },
     {
       "id": "wave7_istidlal_ijtihad",
