@@ -5,13 +5,21 @@ Generate publication-grade Arabic RTL Word (.docx) edition of
 covering all 150 parent issues divided into 576 verified sub-issues
 synthesized strictly from Track 1 accredited sources under the Six-Element Methodology.
 
-Uses O(N) direct lxml OOXML element construction inside a python-docx Document container
-so all 150 issues (576 sub-issues) generate in ~3-5 seconds with full RTL bidi,
-Heading 1/2/3 Navigation Pane bookmarks, shaded callout cards, and exact attribution.
+Features:
+- Full structural paragraphization (`\n`-split paragraphs rendered as independent OOXML `<w:p>` elements)
+- Separated enumeration rows (`(1)` `(2)`, `الأولى:` `الثانية:`, `أولاً:` `ثانياً:`, `الوجه الأول`, etc.)
+  with right accent bar, indentation, and bold primary marker runs
+- Extracted standalone sub-section headings and embedded introductory headings (`keepNext` enabled)
+- Separated & highlighted citations (Quranic verses `﴿...﴾` + `[سورة: آية]`, Prophetic Hadiths `«...»`,
+  Usuli Qawa'id & Quotes `«...»`, Matn lemmas `«...»`, and bold paragraph-opening discourse keys)
+- Comfortable scholarly reading typography (Amiri 11.2pt, spacious line height, generous paragraph spacing,
+  natural RTL right alignment preventing stretched word gaps)
+- 100% Verbatim Text Preservation guaranteed across all 576 sub-issues.
 """
 
 import json
 import os
+import sys
 import time
 
 from docx import Document
@@ -19,6 +27,12 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from unified_sharh_blocks import parse_sharh_blocks
 
 REPO_DIR = "/home/antigravity/3bdallh1990-jpg/Encyclopedia"
 STAGE2_DIR = os.path.join(REPO_DIR, "data", "unified", "stage2_merged")
@@ -38,6 +52,7 @@ WAVES = [
 HEX_PRIMARY = "0F5132"
 HEX_ACCENT = "1E40AF"
 HEX_TEAL = "0F766E"
+HEX_GREEN = "047857"
 HEX_AMBER = "92400E"
 HEX_PURPLE = "5B21B6"
 HEX_TEXT = "1F2937"
@@ -47,44 +62,6 @@ HEX_WHITE = "FFFFFF"
 C_MUTED = RGBColor(0x4B, 0x55, 0x63)
 FONT_BODY = "Amiri"
 
-# Precomputed XML tag names (fast O(1) lookups)
-T_P = qn("w:p")
-T_PPR = qn("w:pPr")
-T_PSTYLE = qn("w:pStyle")
-T_BIDI = qn("w:bidi")
-T_JC = qn("w:jc")
-T_SPACING = qn("w:spacing")
-T_KEEWNEXT = qn("w:keepNext")
-T_PAGEBREAK = qn("w:pageBreakBefore")
-T_R = qn("w:r")
-T_RPR = qn("w:rPr")
-T_RFONTS = qn("w:rFonts")
-T_B = qn("w:b")
-T_BCS = qn("w:bCs")
-T_COLOR = qn("w:color")
-T_SZ = qn("w:sz")
-T_SZCS = qn("w:szCs")
-T_RTL = qn("w:rtl")
-T_T = qn("w:t")
-T_TBL = qn("w:tbl")
-T_TBLPR = qn("w:tblPr")
-T_TBLW = qn("w:tblW")
-T_TBLJC = qn("w:jc")
-T_BIDIVISUAL = qn("w:bidiVisual")
-T_TBLLAYOUT = qn("w:tblLayout")
-T_TBLGRID = qn("w:tblGrid")
-T_GRIDCOL = qn("w:gridCol")
-T_TR = qn("w:tr")
-T_TC = qn("w:tc")
-T_TCPR = qn("w:tcPr")
-T_TCW = qn("w:tcW")
-T_SHD = qn("w:shd")
-T_TCBORDERS = qn("w:tcBorders")
-T_TCMAR = qn("w:tcMar")
-T_TOP = qn("w:top")
-T_LEFT = qn("w:left")
-T_BOTTOM = qn("w:bottom")
-T_RIGHT = qn("w:right")
 A_VAL = qn("w:val")
 A_SPACE = qn("xml:space")
 A_W = qn("w:w")
@@ -100,6 +77,8 @@ A_LINERULE = qn("w:lineRule")
 A_ASCII = qn("w:ascii")
 A_HANSI = qn("w:hAnsi")
 A_CS = qn("w:cs")
+A_RIGHT = qn("w:right")
+A_LEFT = qn("w:left")
 
 
 def load_stage2_data():
@@ -127,7 +106,7 @@ def format_citation(c):
     return f"{book} ({loc})" if loc else book
 
 
-def make_run(text, size_pt=11.0, bold=False, color_hex=HEX_TEXT, font_name=FONT_BODY):
+def make_run(text, size_pt=11.2, bold=False, color_hex=HEX_TEXT, font_name=FONT_BODY, shd_hex=None):
     r = OxmlElement("w:r")
     rPr = OxmlElement("w:rPr")
     rFonts = OxmlElement("w:rFonts")
@@ -146,6 +125,12 @@ def make_run(text, size_pt=11.0, bold=False, color_hex=HEX_TEXT, font_name=FONT_
         col = OxmlElement("w:color")
         col.set(A_VAL, color_hex)
         rPr.append(col)
+    if shd_hex:
+        shd = OxmlElement("w:shd")
+        shd.set(A_VAL, "clear")
+        shd.set(A_COLOR, "auto")
+        shd.set(A_FILL, shd_hex)
+        rPr.append(shd)
     hpt = str(int(round(size_pt * 2)))
     sz = OxmlElement("w:sz")
     sz.set(A_VAL, hpt)
@@ -168,11 +153,16 @@ def make_p(
     runs=None,
     align="right",
     space_before=0,
-    space_after=3.5,
-    line_mult=1.22,
+    space_after=5.5,
+    line_mult=1.38,
     style_id=None,
     keep_next=False,
     page_break_before=False,
+    indent_right_dxa=0,
+    indent_left_dxa=0,
+    right_border_hex=None,
+    right_border_sz="16",
+    fill_hex=None,
 ):
     p = OxmlElement("w:p")
     pPr = OxmlElement("w:pPr")
@@ -184,6 +174,28 @@ def make_p(
         pPr.append(OxmlElement("w:keepNext"))
     if page_break_before:
         pPr.append(OxmlElement("w:pageBreakBefore"))
+    if right_border_hex:
+        pBdr = OxmlElement("w:pBdr")
+        rb = OxmlElement("w:right")
+        rb.set(A_VAL, "single")
+        rb.set(A_SZ, right_border_sz)
+        rb.set(A_WSPACE, "6")
+        rb.set(A_COLOR, right_border_hex)
+        pBdr.append(rb)
+        pPr.append(pBdr)
+    if fill_hex:
+        shd = OxmlElement("w:shd")
+        shd.set(A_VAL, "clear")
+        shd.set(A_COLOR, "auto")
+        shd.set(A_FILL, fill_hex)
+        pPr.append(shd)
+    if indent_right_dxa or indent_left_dxa:
+        ind = OxmlElement("w:ind")
+        if indent_right_dxa:
+            ind.set(A_RIGHT, str(indent_right_dxa))
+        if indent_left_dxa:
+            ind.set(A_LEFT, str(indent_left_dxa))
+        pPr.append(ind)
     bidi = OxmlElement("w:bidi")
     bidi.set(A_VAL, "1")
     pPr.append(bidi)
@@ -203,16 +215,31 @@ def make_p(
     return p
 
 
-def p_text(text, size_pt=11.0, bold=False, color=HEX_TEXT, space_before=0, space_after=3.5, align="right"):
+def p_text(text, size_pt=11.2, bold=False, color=HEX_TEXT, space_before=0, space_after=5.0, align="right", keep_next=False):
     return make_p(
         runs=[make_run(text, size_pt=size_pt, bold=bold, color_hex=color)] if text else [],
         align=align,
         space_before=space_before,
         space_after=space_after,
+        keep_next=keep_next,
     )
 
 
-def p_label_body(label, body, label_color=HEX_PRIMARY, size_pt=10.6, space_after=3.0):
+def p_sub_banner(text, color_hex=HEX_PRIMARY, fill_hex="F0FDF4", space_before=4.5, space_after=3.5):
+    return make_p(
+        runs=[make_run(text, size_pt=11.0, bold=True, color_hex=color_hex)],
+        space_before=space_before,
+        space_after=space_after,
+        line_mult=1.28,
+        keep_next=True,
+        right_border_hex=color_hex,
+        right_border_sz="18",
+        fill_hex=fill_hex,
+        indent_right_dxa=80,
+    )
+
+
+def p_label_body(label, body, label_color=HEX_PRIMARY, size_pt=10.8, space_after=3.5):
     return make_p(
         runs=[
             make_run(label, size_pt=size_pt, bold=True, color_hex=label_color),
@@ -229,9 +256,111 @@ def p_heading(text, level, size_pt, color, space_before=10, space_after=4, page_
         style_id=f"Heading{level}",
         space_before=space_before,
         space_after=space_after,
+        line_mult=1.28,
         keep_next=True,
         page_break_before=page_break,
     )
+
+
+def inline_runs_to_ooxml(parsed_runs, base_size_pt=11.2):
+    out = []
+    for kind, txt in parsed_runs:
+        if not txt:
+            continue
+        if kind == "lead_pivot":
+            out.append(make_run(txt, size_pt=base_size_pt, bold=True, color_hex=HEX_AMBER, shd_hex="FEF3C7"))
+        elif kind == "lead_expo":
+            out.append(make_run(txt, size_pt=base_size_pt, bold=True, color_hex=HEX_ACCENT, shd_hex="EFF6FF"))
+        elif kind == "inline_pivot":
+            out.append(make_run(txt, size_pt=base_size_pt, bold=True, color_hex=HEX_AMBER))
+        elif kind == "inline_expo":
+            out.append(make_run(txt, size_pt=base_size_pt, bold=True, color_hex=HEX_ACCENT))
+        elif kind == "ayah":
+            out.append(make_run(txt, size_pt=base_size_pt + 0.3, bold=True, color_hex=HEX_GREEN))
+        elif kind == "ayah_ref":
+            out.append(make_run(txt, size_pt=base_size_pt - 0.8, bold=True, color_hex=HEX_TEAL))
+        elif kind == "hadith":
+            out.append(make_run(txt, size_pt=base_size_pt + 0.2, bold=True, color_hex=HEX_AMBER))
+        elif kind == "quote":
+            out.append(make_run(txt, size_pt=base_size_pt + 0.1, bold=True, color_hex=HEX_ACCENT))
+        elif kind == "matn":
+            out.append(make_run(txt, size_pt=base_size_pt + 0.2, bold=True, color_hex=HEX_PRIMARY))
+        else:
+            out.append(make_run(txt, size_pt=base_size_pt, bold=False, color_hex=HEX_TEXT))
+    return out
+
+
+def render_sharh_paragraphs(raw_text, field_kind="general", base_size_pt=11.2, indent_base_dxa=0):
+    """
+    Convert structured paragraphized Unified Commentary text into a list of rich OOXML `<w:p>` elements,
+    preserving 100% of verbatim text characters.
+    """
+    blocks = parse_sharh_blocks(raw_text, field_kind=field_kind)
+    ps = []
+    for idx, blk in enumerate(blocks):
+        is_last = (idx == len(blocks) - 1)
+        bkind = blk["kind"]
+
+        if bkind == "heading":
+            h_runs = [make_run("".join(t for _, t in blk["runs"]), size_pt=base_size_pt + 0.2, bold=True, color_hex=HEX_PRIMARY)]
+            ps.append(make_p(
+                runs=h_runs,
+                space_before=3.0 if idx > 0 else 1.0,
+                space_after=4.0,
+                line_mult=1.32,
+                keep_next=True,
+                indent_right_dxa=indent_base_dxa + 60,
+                right_border_hex=HEX_TEAL,
+                right_border_sz="14",
+                fill_hex="F0FDFA",
+            ))
+        elif bkind == "enum":
+            runs = [
+                make_run(blk["badge"], size_pt=base_size_pt, bold=True, color_hex=HEX_PRIMARY, shd_hex="ECFDF5"),
+                make_run(blk["sep"], size_pt=base_size_pt, bold=False, color_hex=HEX_TEXT),
+            ] + inline_runs_to_ooxml(blk["runs"], base_size_pt=base_size_pt)
+            ps.append(make_p(
+                runs=runs,
+                space_before=1.5,
+                space_after=3.0 if is_last else 4.8,
+                line_mult=1.38,
+                indent_right_dxa=indent_base_dxa + 210,
+                right_border_hex=HEX_TEAL,
+                right_border_sz="12",
+            ))
+        elif bkind == "citation":
+            ctype = blk["cite_type"]
+            if ctype == "ayah":
+                b_col, f_col = HEX_GREEN, "F0FDF4"
+            elif ctype == "hadith":
+                b_col, f_col = HEX_AMBER, "FFFBEB"
+            else:
+                b_col, f_col = HEX_ACCENT, "EFF6FF"
+            runs = inline_runs_to_ooxml(blk["runs"], base_size_pt=base_size_pt)
+            ps.append(make_p(
+                runs=runs,
+                space_before=2.0,
+                space_after=3.5 if is_last else 5.5,
+                line_mult=1.42,
+                indent_right_dxa=indent_base_dxa + 240,
+                indent_left_dxa=120,
+                right_border_hex=b_col,
+                right_border_sz="18",
+                fill_hex=f_col,
+            ))
+        else:
+            runs = inline_runs_to_ooxml(blk["runs"], base_size_pt=base_size_pt)
+            ps.append(make_p(
+                runs=runs,
+                space_before=0,
+                space_after=2.5 if is_last else 5.8,
+                line_mult=1.40,
+                indent_right_dxa=indent_base_dxa,
+            ))
+
+    if not ps:
+        ps.append(p_text("", size_pt=base_size_pt, space_after=2.0))
+    return ps
 
 
 def make_cell(width_dxa, fill_hex, border_hex, right_bar_hex, pad_lr, pad_tb, paragraphs):
@@ -307,10 +436,9 @@ def make_table(col_widths_dxa, rows_cells):
 
 
 def make_callout(fill_hex, border_hex, right_bar_hex, header_text, header_color, body_paragraphs):
-    # 16.6 cm = 9411 dxa
-    width_dxa = 9411
-    header_p = p_text(header_text, size_pt=10.5, bold=True, color=header_color, space_before=0, space_after=3)
-    cell = make_cell(width_dxa, fill_hex, border_hex, right_bar_hex, 160, 105, [header_p] + body_paragraphs)
+    width_dxa = 9411  # 16.6 cm
+    header_p = p_text(header_text, size_pt=10.8, bold=True, color=header_color, space_before=0, space_after=4.0, keep_next=True)
+    cell = make_cell(width_dxa, fill_hex, border_hex, right_bar_hex, 190, 125, [header_p] + body_paragraphs)
     return make_table([width_dxa], [[cell]])
 
 
@@ -345,7 +473,6 @@ def build_docx():
 
     doc = Document()
 
-    # Ensure Heading 1/2/3 styles exist in the styles part (touch once, then clear empty paragraphs)
     for lvl in (1, 2, 3):
         doc.add_heading("", level=lvl)
 
@@ -359,7 +486,6 @@ def build_docx():
     section.different_first_page_header_footer = True
     section._sectPr.append(OxmlElement("w:bidi"))
 
-    # Running Header & Footer (pages 2+)
     hdr_p = section.header.paragraphs[0]
     hdr_p._p.get_or_add_pPr().append(OxmlElement("w:bidi"))
     hdr_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -382,7 +508,6 @@ def build_docx():
     fr2.font.color.rgb = C_MUTED
     add_header_footer_field(ftr_p, "NUMPAGES")
 
-    # Detach sectPr and clear dummy heading paragraphs so all appends are O(1)
     body = doc._body._body
     sectPr = body.find(qn("w:sectPr"))
     for child in list(body):
@@ -391,14 +516,18 @@ def build_docx():
     def add(el):
         body.append(el)
 
-    def spacer(pt=3.0):
+    def add_all(els):
+        for el in els:
+            body.append(el)
+
+    def spacer(pt=3.5):
         body.append(make_p(runs=[], space_before=0, space_after=pt, line_mult=1.0))
 
     # ==================== COVER PAGE ====================
     add(p_text("بسم الله الرحمن الرحيم", size_pt=14, bold=True, color=HEX_PRIMARY, space_before=30, space_after=20, align="center"))
     add(p_text("موسوعة الأصول الحنبلية", size_pt=28, bold=True, color=HEX_PRIMARY, space_before=10, space_after=8, align="center"))
     add(p_text("الشرح الموحّد الكامل لمتن «مختصر التحرير»", size_pt=20, bold=True, color=HEX_TEXT, space_before=4, space_after=8, align="center"))
-    add(p_text("النسخة المحرّرة وفق المنهجية السداسية التفصيلية (المسار الأول)", size_pt=13.5, bold=True, color=HEX_AMBER, space_before=2, space_after=20, align="center"))
+    add(p_text("النسخة المحرّرة المفقّرة وفق المنهجية السداسية التفصيلية (المسار الأول)", size_pt=13.5, bold=True, color=HEX_AMBER, space_before=2, space_after=20, align="center"))
 
     add(make_callout(
         "ECFDF5", "A7F3D0", HEX_PRIMARY,
@@ -408,16 +537,16 @@ def build_docx():
             p_label_body("نطاق المصادر الحصري المعتمد: ", "صيغ هذا الشرح الموحّد واستُخلصت مادته حصراً من كتابَي «التحبير شرح التحرير في أصول الفقه» للمرداوي (8 مجلدات) و«إتحاف ذوي البصائر بشرح روضة الناظر» لعبد الكريم النملة (8 مجلدات)، مدمجاً مع المصادر الحنبلية المعتمدة في الموسوعة (شرح الكوكب المنير، الذخر الحرير، أصول الفقه لابن مفلح، شرح مختصر الروضة للطوفي، العدة، التمهيد، الواضح، المسودة).", label_color=HEX_PRIMARY, size_pt=10.8),
             p_label_body("الإحصاء الكلي: ", f"150 مسألة أصولية مقسَّمة إلى {total_subs} مسألة جزئية محرّرة، تضم {total_aqwal:,} قولاً أصولياً و{total_proofs:,} دليلاً ببيان وجه الدلالة والمناقشة والردود، وموثَّقة بـ {total_citations:,} عزواً مرجعياً دقيقاً بالجزء والصفحة.", label_color=HEX_PRIMARY, size_pt=10.8),
             p_label_body("المنهجية السداسية التفصيلية لكل جزئية: ", "1) فك العبارة وصورة المسألة والأمثلة — 2) أقوال العلماء ومعتمد المذهب — 3) أدلة العلماء (مع بيان وجه الدلالة) ومناقشة الأقوال — 4) سبب الخلاف — 5) ثمرة الخلاف — 6) القيود والشروط والضوابط والاستثناءات.", label_color=HEX_PRIMARY, size_pt=10.8),
-            p_label_body("ضابط العرض والتوثيق: ", "الشرح مصوغ بأسلوب موحّد متماسك خالٍ من التكرار ومن إرفاق النصوص الخام المقتبسة؛ مع حفظ بيانات العزو الدقيق بالجزء والصفحة في ذيل كل جزئية، وتخصيص خانة «الشروح التوسعية الثمانية» المستقلة على الموقع لمن أراد النصوص الأصلية الكاملة.", label_color=HEX_PRIMARY, size_pt=10.8, space_after=2),
+            p_label_body("التفقير الهيكلي والتايبوغرافيا: ", "قُسّمت المادة العلمية تفقيرياً عند كل انتقال معنوي أو علمي مع إفراد التعدادات والعناوين الفرعية وإبراز الآيات القرآنية والأحاديث والقواعد والمفاتيح اللفظية، دون مساس بحرف واحد من النص العلمي.", label_color=HEX_PRIMARY, size_pt=10.8, space_after=2),
         ],
     ))
     add(p_text("إعداد: عبدالله أحمد الحريتي", size_pt=16, bold=True, color=HEX_PRIMARY, space_before=24, space_after=6, align="center"))
-    add(p_text("نسخة Word المحقّقة — مخرجة آلياً من قاعدة بيانات المسار الأول المدقّقة 100%", size_pt=10.5, color=HEX_MUTED, space_before=4, space_after=8, align="center"))
+    add(p_text("نسخة Word المحقّقة المفقّرة — مخرجة آلياً من قاعدة بيانات المسار الأول المدقّقة 100%", size_pt=10.5, color=HEX_MUTED, space_before=4, space_after=8, align="center"))
 
     # ==================== OVERVIEW TABLE & INDEX ====================
     add(p_heading("ملخص أقسام الموسوعة وإحصاء الشرح الموحّد", 1, 16, HEX_PRIMARY, space_before=4, space_after=8, page_break=True))
 
-    col_w = [4422, 1247, 1134, 1304, 1304]  # total 9411 dxa = 16.6 cm
+    col_w = [4422, 1247, 1134, 1304, 1304]
     headers = ["القسم", "المسائل الأم", "الجزئيات", "الأدلة المحرّرة", "العزو الموثّق"]
     rows_cells = []
     hdr_row = []
@@ -460,12 +589,12 @@ def build_docx():
 
     add(p_heading("فهرس المسائل الأم الـ 150 ومقابلاتها من المسائل الجزئية", 1, 15, HEX_PRIMARY, space_before=12, space_after=6))
     for _, wlabel, s_id, e_id in WAVES:
-        add(p_text(wlabel, size_pt=11.5, bold=True, color=HEX_PRIMARY, space_before=8, space_after=3))
+        add(p_text(wlabel, size_pt=11.5, bold=True, color=HEX_PRIMARY, space_before=8, space_after=3, keep_next=True))
         for iid in range(s_id, e_id + 1):
             parent = issues_by_id[iid]
             subs = subs_by_parent[iid]
             rng = f"({subs[0]['id']} – {subs[-1]['id']}، {len(subs)} جزئيات)"
-            add(p_label_body(f"• المسألة ({iid}): ", f"{parent['shortTitle']}  {rng}", label_color=HEX_TEXT, size_pt=10.0, space_after=1.5))
+            add(p_label_body(f"• المسألة ({iid}): ", f"{parent['shortTitle']}  {rng}", label_color=HEX_TEXT, size_pt=10.0, space_after=1.8))
 
     # ==================== MAIN CONTENT: ALL 7 WAVES / 150 ISSUES / 576 SUB-ISSUES ====================
     for _, wlabel, s_id, e_id in WAVES:
@@ -481,11 +610,11 @@ def build_docx():
             subs = subs_by_parent[iid]
             add(p_heading(
                 f"{parent['title']}  [{len(subs)} مسائل جزئية]",
-                2, 14, HEX_ACCENT, space_before=12, space_after=4, page_break=(iid != s_id),
+                2, 14.5, HEX_ACCENT, space_before=12, space_after=4, page_break=(iid != s_id),
             ))
             add(p_text(
                 f"الباب/التصنيف: {parent.get('categoryLabel', '')}  |  نطاق الجزئيات: {subs[0]['id']} إلى {subs[-1]['id']}",
-                size_pt=9.5, color=HEX_MUTED, space_before=0, space_after=6,
+                size_pt=9.8, color=HEX_MUTED, space_before=0, space_after=6,
             ))
 
             for sub in subs:
@@ -497,81 +626,111 @@ def build_docx():
                 e5 = el["thamarat_al_khilaf"]
                 e6 = el["quyud_wa_shurut"]
 
-                add(p_heading(sub["title"], 3, 12.5, HEX_PRIMARY, space_before=10, space_after=4))
+                add(p_heading(sub["title"], 3, 13.0, HEX_PRIMARY, space_before=12, space_after=5))
 
-                # 1. فك العبارة وصورة المسألة والأمثلة
-                add(p_text("1. فك العبارة وصورة المسألة والأمثلة", size_pt=11.5, bold=True, color=HEX_PRIMARY, space_before=3, space_after=3))
+                # Matn Callout Box (dedicated strictly to the Matn quote for crisp visual separation)
                 add(make_callout(
                     "ECFDF5", "A7F3D0", HEX_PRIMARY,
                     f"قطعة متن «مختصر التحرير» — الجزئية ({sub['id']}) [مشكولاً ومطابقاً حرفياً]", HEX_PRIMARY,
                     [
-                        p_text(e1["matn"], size_pt=12.2, bold=True, color=HEX_TEXT, space_after=4.5),
-                        p_label_body("فك العبارة: ", e1["fakk_al_ibarah"], label_color=HEX_PRIMARY, size_pt=10.8, space_after=3.5),
-                        p_label_body("تحرير محل النزاع وصورة المسألة: ", e1["tahrir_mahall_al_niza"], label_color=HEX_ACCENT, size_pt=10.8, space_after=2),
+                        make_p(
+                            runs=[make_run(e1["matn"], size_pt=12.6, bold=True, color_hex=HEX_TEXT)],
+                            space_before=0,
+                            space_after=2.0,
+                            line_mult=1.45,
+                        )
                     ],
                 ))
-                spacer()
-                for am in e1.get("amthilah", []):
-                    add(p_label_body(f"▪ {am['title']}: ", am["detail"], label_color=HEX_ACCENT, size_pt=10.6, space_after=2.5))
+                spacer(4.0)
 
-                # 2. أقوال العلماء
-                add(p_text("2. أقوال العلماء", size_pt=11.5, bold=True, color=HEX_PRIMARY, space_before=5, space_after=3))
+                # 1. فك العبارة وصورة المسألة والأمثلة
+                add(p_text("1. فك العبارة وصورة المسألة والأمثلة", size_pt=12.0, bold=True, color=HEX_PRIMARY, space_before=4, space_after=3.5, keep_next=True))
+
+                add(p_sub_banner("فك العبارة وشرح ألفاظ المتن", color_hex=HEX_PRIMARY, fill_hex="F0FDF4"))
+                add_all(render_sharh_paragraphs(e1["fakk_al_ibarah"], field_kind="fakk", base_size_pt=11.2))
+
+                add(p_sub_banner("تصوير المسألة وتحرير محل النزاع", color_hex=HEX_ACCENT, fill_hex="EFF6FF", space_before=5.5))
+                add_all(render_sharh_paragraphs(e1["tahrir_mahall_al_niza"], field_kind="tahrir", base_size_pt=11.2))
+
+                amthilah = e1.get("amthilah", [])
+                if amthilah:
+                    add(p_sub_banner(f"الأمثلة التوضيحية والتطبيقية ({len(amthilah)})", color_hex=HEX_TEAL, fill_hex="F0FDFA", space_before=5.5))
+                    for am in amthilah:
+                        add(p_text(f"◆ {am['title']}", size_pt=11.0, bold=True, color=HEX_ACCENT, space_before=3.0, space_after=2.0, keep_next=True))
+                        add_all(render_sharh_paragraphs(am["detail"], field_kind="mithal", base_size_pt=11.0, indent_base_dxa=140))
+
+                # 2. أقوال العلماء ومعتمد المذهب
+                add(p_text("2. أقوال العلماء ومعتمد المذهب", size_pt=12.0, bold=True, color=HEX_PRIMARY, space_before=7, space_after=3.5, keep_next=True))
                 add(make_callout(
                     "F0FDF4", "BBF7D0", "15803D",
                     "★ القول المعتمد في المذهب الحنبلي", HEX_PRIMARY,
-                    [p_text(e2["muatamad"], size_pt=10.8, color=HEX_TEXT, space_after=2)],
+                    render_sharh_paragraphs(e2["muatamad"], field_kind="muatamad", base_size_pt=11.0),
                 ))
-                spacer()
+                spacer(3.5)
                 for aq in e2.get("aqwal", []):
                     is_m = bool(aq.get("is_muatamad"))
-                    star = " ★ [المعتمد]" if is_m else ""
-                    add(p_text(f"• {aq['label']}: {aq['title']}{star}", size_pt=10.8, bold=True, color=HEX_PRIMARY if is_m else HEX_TEXT, space_before=2, space_after=1))
-                    add(p_label_body("القائلون به: ", aq["holders"], label_color=HEX_MUTED, size_pt=10.5, space_after=1.5))
-                    add(p_label_body("تقرير القول: ", aq["position"], label_color=HEX_TEXT, size_pt=10.6, space_after=3))
+                    star = "  ★ [المعتمد]" if is_m else ""
+                    add(p_sub_banner(
+                        f"• {aq['label']} — {aq['title']}{star}",
+                        color_hex=HEX_PRIMARY if is_m else HEX_TEXT,
+                        fill_hex="ECFDF5" if is_m else "F8FAFC",
+                        space_before=4.5,
+                        space_after=2.5,
+                    ))
+                    add(p_text("القائلون به وأصحابه:", size_pt=10.5, bold=True, color=HEX_MUTED, space_before=1.0, space_after=1.5, keep_next=True))
+                    add_all(render_sharh_paragraphs(aq["holders"], field_kind="holders", base_size_pt=10.8, indent_base_dxa=140))
+                    add(p_text("تقرير القول وتحريره:", size_pt=10.6, bold=True, color=HEX_PRIMARY, space_before=2.0, space_after=1.5, keep_next=True))
+                    add_all(render_sharh_paragraphs(aq["position"], field_kind="position", base_size_pt=11.0, indent_base_dxa=140))
 
                 # 3. أدلة العلماء ومناقشة الأقوال
-                add(p_text("3. أدلة العلماء ومناقشة الأقوال", size_pt=11.5, bold=True, color=HEX_ACCENT, space_before=5, space_after=2))
+                add(p_text("3. أدلة العلماء ومناقشة الأقوال", size_pt=12.0, bold=True, color=HEX_ACCENT, space_before=7, space_after=3.5, keep_next=True))
                 for grp in e3:
-                    add(p_text(f"◆ {grp['opinion_label']}", size_pt=11.0, bold=True, color=HEX_ACCENT, space_before=3, space_after=1.5))
-                    for pr in grp.get("proofs", []):
-                        add(p_text(f"▸ {pr['proof_title']}", size_pt=10.6, bold=True, color=HEX_TEXT, space_before=1.5, space_after=1))
-                        add(p_label_body("تقرير الدليل: ", pr["proof_statement"], label_color=HEX_TEXT, size_pt=10.5, space_after=1.5))
-                        add(p_label_body("وجه الدلالة: ", pr["wajh_al_dalalah"], label_color=HEX_PRIMARY, size_pt=10.5, space_after=1.5))
-                        add(p_label_body("المناقشة والاعتراضات والردود: ", pr["objections_and_replies"], label_color=HEX_AMBER, size_pt=10.5, space_after=3.5))
+                    add(p_sub_banner(f"◆ {grp['opinion_label']}", color_hex=HEX_ACCENT, fill_hex="EFF6FF", space_before=5.0, space_after=3.0))
+                    for p_idx, pr in enumerate(grp.get("proofs", []), 1):
+                        add(p_text(f"{p_idx}. {pr['proof_title']}", size_pt=11.2, bold=True, color=HEX_TEXT, space_before=4.0, space_after=2.5, keep_next=True))
+                        add_all(render_sharh_paragraphs(pr["proof_statement"], field_kind="proof", base_size_pt=11.0, indent_base_dxa=120))
+
+                        add(p_sub_banner("وجه الدلالة", color_hex=HEX_PRIMARY, fill_hex="F0FDF4", space_before=3.0, space_after=2.5))
+                        add_all(render_sharh_paragraphs(pr["wajh_al_dalalah"], field_kind="wajh", base_size_pt=11.0, indent_base_dxa=120))
+
+                        add(p_sub_banner("المناقشة والاعتراضات والردود", color_hex=HEX_AMBER, fill_hex="FFFBEB", space_before=3.0, space_after=2.5))
+                        add_all(render_sharh_paragraphs(pr["objections_and_replies"], field_kind="obj", base_size_pt=11.0, indent_base_dxa=120))
 
                 # 4. سبب الخلاف
-                add(p_text("4. سبب الخلاف", size_pt=11.5, bold=True, color=HEX_TEAL, space_before=4, space_after=2))
-                sabab_ps = [p_text(e4.get("summary", ""), size_pt=10.6, color=HEX_TEXT, space_after=2.5)]
+                add(p_text("4. سبب الخلاف", size_pt=12.0, bold=True, color=HEX_TEAL, space_before=7, space_after=3.5, keep_next=True))
+                sabab_ps = list(render_sharh_paragraphs(e4.get("summary", ""), field_kind="sabab_sum", base_size_pt=11.0))
                 for r in e4.get("reasons", []):
                     cat = f"[{r['category']}] " if r.get("category") else ""
-                    sabab_ps.append(p_label_body(f"• {cat}{r['title']}: ", r["detail"], label_color=HEX_TEAL, size_pt=10.5, space_after=2.5))
+                    sabab_ps.append(p_text(f"• {cat}{r['title']}", size_pt=10.8, bold=True, color=HEX_TEAL, space_before=3.5, space_after=1.8, keep_next=True))
+                    sabab_ps.extend(render_sharh_paragraphs(r["detail"], field_kind="sabab_det", base_size_pt=10.8, indent_base_dxa=140))
                 add(make_callout("F0FDFA", "99F6E4", HEX_TEAL, "المأخذ الأصولي أو اللغوي أو العقلي للخلاف", HEX_TEAL, sabab_ps))
-                spacer()
+                spacer(3.5)
 
                 # 5. ثمرة الخلاف
-                add(p_text("5. ثمرة الخلاف", size_pt=11.5, bold=True, color=HEX_AMBER, space_before=4, space_after=2))
-                fruit_ps = [p_text(e5.get("summary", ""), size_pt=10.6, color=HEX_TEXT, space_after=2.5)]
+                add(p_text("5. ثمرة الخلاف", size_pt=12.0, bold=True, color=HEX_AMBER, space_before=7, space_after=3.5, keep_next=True))
+                fruit_ps = list(render_sharh_paragraphs(e5.get("summary", ""), field_kind="tham_sum", base_size_pt=11.0))
                 for fr in e5.get("fruits", []):
                     dom = f"[{fr['domain']}] " if fr.get("domain") else ""
-                    fruit_ps.append(p_label_body(f"• {dom}{fr['title']}: ", fr["detail"], label_color=HEX_AMBER, size_pt=10.5, space_after=2.5))
+                    fruit_ps.append(p_text(f"• {dom}{fr['title']}", size_pt=10.8, bold=True, color=HEX_AMBER, space_before=3.5, space_after=1.8, keep_next=True))
+                    fruit_ps.extend(render_sharh_paragraphs(fr["detail"], field_kind="tham_det", base_size_pt=10.8, indent_base_dxa=140))
                 add(make_callout("FFFBEB", "FDE68A", "B45309", "الثمرات والفروع المبنية على الخلاف", HEX_AMBER, fruit_ps))
-                spacer()
+                spacer(3.5)
 
                 # 6. القيود والشروط
-                add(p_text("6. القيود والشروط", size_pt=11.5, bold=True, color=HEX_PURPLE, space_before=4, space_after=2))
+                add(p_text("6. القيود والشروط", size_pt=12.0, bold=True, color=HEX_PURPLE, space_before=7, space_after=3.5, keep_next=True))
                 for qy in e6:
                     qtype = f"[{qy['type']}] " if qy.get("type") else ""
-                    add(p_label_body(f"◆ {qtype}{qy['title']}: ", qy["detail"], label_color=HEX_PURPLE, size_pt=10.5, space_after=2.5))
+                    add(p_text(f"◆ {qtype}{qy['title']}", size_pt=10.9, bold=True, color=HEX_PURPLE, space_before=3.0, space_after=1.8, keep_next=True))
+                    add_all(render_sharh_paragraphs(qy["detail"], field_kind="qayd_det", base_size_pt=10.9, indent_base_dxa=140))
 
                 # Compact Programmatic Attribution (No raw quotes)
                 cits = sub.get("documentation", {}).get("citations", [])
                 if cits:
                     cit_text = " — ".join(format_citation(c) for c in cits)
-                    add(p_label_body("العزو والتوثيق المرجعي: ", cit_text, label_color=HEX_MUTED, size_pt=9.6, space_after=8))
+                    add(p_label_body("العزو والتوثيق المرجعي: ", cit_text, label_color=HEX_MUTED, size_pt=9.8, space_after=10.0))
 
         print(f"[DOCX] Completed {wlabel} ({s_id}-{e_id}) [{time.time() - t0:.1f}s]", flush=True)
 
-    # Re-attach sectPr at end of body
     body.append(sectPr)
 
     doc.save(OUT_DOCX)
