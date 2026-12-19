@@ -66,12 +66,13 @@ BIDI_REV_FN_LINE_RE = re.compile(
     r')$'
 )
 
-# Inline-glued leaked footnote at end of a body line (e.g., "...في أصول ١( ينظر: «الإنصاف»..." or "...عمل به .533/1( انظر: «البرهان»: )١")
+# Inline-glued leaked footnote at end of a body line (including bare "انظر: «..." / "ينظر: «...")
 INLINE_GLUED_FN_RE = re.compile(
     r'(?:'
     r'\s+[0-9٠-٩]{1,2}\(\s*(?:ينظر|انظر)\b.*$|'
     r'\s+[.\s]*[0-9٠-٩/]{2,10}\(\s*(?:ينظر|انظر)\b.*$|'
-    r'\s+[0-9٠-٩]{1,2}\s+(?:أسقط\s+المؤلف|في\s*[«"(]الأصل|ينظر\s*:|انظر\s*:).*$'
+    r'\s+[0-9٠-٩]{1,2}\s+(?:أسقط\s+المؤلف|في\s*[«"(]الأصل|ينظر\s*:|انظر\s*:).*$|'
+    r'(?<=.{15})\s+(?:انظر|ينظر)\s*:\s*«[^\n]+$'
     r')'
 )
 
@@ -125,7 +126,9 @@ def repair_broken_brackets_deep(text: str, is_footnote: bool = False) -> tuple[s
 
     t = re.sub(r'\{\{FN:[0-9٠-٩]+\}\}|\[(?:ج\s*[0-9٠-٩]+\s*/\s*)?ص\s*[0-9٠-٩]+\]', _stash, text)
 
-    # 1. Fix broken Quranic verse citations: [التوبة:،]١17 or [الأنبياء: :]7١ or [البقرة: “770] -> [التوبة: 117]
+    # 1. Fix broken Quranic verse citations:
+    #    - [التوبة:،]١17 or [الأنبياء: :]7١ or [البقرة: “770] -> [التوبة: 117]
+    #    - [المجادلة»: ] or [الإسراء »: ] or [هود: »] or [الطلاق:؟] -> » [المجادلة] / [الطلاق]
     def _fix_verse_ref(m):
         nonlocal fixes
         surah = m.group(1).strip()
@@ -146,26 +149,43 @@ def repair_broken_brackets_deep(text: str, is_footnote: bool = False) -> tuple[s
         ),
         t
     )
+    # Fix [السورة»: ] / [السورة »: ] / [السورة: »] / [السورة:؟] -> move » outside before [ and clean empty :
+    t2, n = re.subn(rf'\[\s*({SURAH_NAMES})\s*»\s*[:،.\s؟]*\]', r'» [\1]', t)
+    t, fixes = t2, fixes + n
+    t2, n = re.subn(rf'\[\s*({SURAH_NAMES})\s*[:،.\s]*»\s*\]', r'» [\1]', t)
+    t, fixes = t2, fixes + n
+    t2, n = re.subn(rf'\[\s*({SURAH_NAMES})\s*[:،.\s]*[؟]+\s*\]', r'[\1]', t)
+    t, fixes = t2, fixes + n
 
-    # 2. Clean leading OCR garbage & fix all 6 exact reversed/corrupted citation paren patterns in footnotes
+    # 2. Clean leading OCR garbage & fix ALL reversed/corrupted citation paren patterns in footnotes
     if is_footnote:
         fn_fixes = [
             (r'(تتمة\s+حاشية\s+الصفحة\s+السابقة\s*:)\s*[-–—*\"\'`.,،؛:0-9٠-٩]{1,6}\s+', r'\1 '),
+            # Whole bidi-reversed short footnote: "01/50 انظر: «الإحكام»:" -> "انظر: «الإحكام»: (01/50)."
+            (r'^(تتمة\s+حاشية\s+الصفحة\s+السابقة:\s*)?[،,\.\s]*([0-9٠-٩\-\s]+/[0-9٠-٩\-\s]+)\s*\(?\s*((?:انظر|ينظر)\s*:\s*«[^»]+»|«[^»]+»)\s*:?\s*[0-9٠-٩]*\)?\s*$', r'\1\3: (\2).'),
             # Pattern 1: OCR misread «Book Title»: as (Book Title،: (e.g. (طبقات الإسنوي،: (418/1))
             (r'\(([^()«»\n]{2,45})[،؛؟]\s*:(?=\s*[\(0-9٠-٩])', r'«\1»:'),
-            # Pattern 2: (4)177/1 or (2)701/8 or (ص2)77/8 or 4)5١7/4 -> (177/1) etc.
+            # Pattern 2: (*/.)7١ or (/،)47٠١ -> (7١) / (47٠١)
+            (r'\(\s*[*/،.\-]+\s*\)\s*([0-9٠-٩]{1,5})', r'(\1)'),
+            # Pattern 3: (9/ 2)517 -> (9/2517) (closing paren jumped inside page number)
+            (r'\(\s*([0-9٠-٩]{1,3}\s*/\s*[0-9٠-٩]{1,3})\s*\)\s*([0-9٠-٩]{1,4})', r'(\1\2)'),
+            # Pattern 4: /9/١1( 111) or /1١( 057109 0) -> (9/111)
+            (r'/\s*([0-9٠-٩]{1,3}(?:/[0-9٠-٩]{1,3})?)\s*\(\s*([0-9٠-٩\s]{1,10})\)', r'(\1 / \2)'),
+            # Pattern 5: (4)177/1 or (2)701/8 or (ص2)77/8 or 4)5١7/4 -> (177/1) etc.
             (r'(?:\([ص\s]*[0-9٠-٩]{1,4}\)|[0-9٠-٩]{1,2}\))\s*([0-9٠-٩]{1,4}\s*/\s*[0-9٠-٩]{1,4}(?:/[0-9٠-٩]{1,4})?)', r'(\1)'),
-            # Pattern 3: Reversed ): before digits/digits: :.)١954/0 or :،)3١6/١ or ,)777/١ or 2،)8/١
+            # Pattern 6: Reversed ): before digits/digits: :.)١954/0 or :،)3١6/١ or ,)777/١ or 2،)8/١
             (r'[:،,\.\s]*[0-9٠-٩]?[،,\.\s]*\)\s*([0-9٠-٩]{1,4}\s*/\s*[0-9٠-٩]{1,4})', r': (\1)'),
-            # Pattern 4: Reversed ( after digits/digits: :544/١( or ،4/١( or :.94/1١(
+            # Pattern 7: Reversed ( after digits/digits: :544/١( or ،4/١( or :.94/1١(
             (r'[:،,\.\s]+([0-9٠-٩]{1,4}\s*/\s*[0-9٠-٩]{1,4})\s*\(', r': (\1) '),
-            # Pattern 5: (1/ :)٠١ or (0/.)١666 -> (1/٠١) / (0/١666)
+            # Pattern 8: (1/ :)٠١ or (0/.)١666 -> (1/٠١) / (0/١666)
             (r'\(\s*([0-9٠-٩]{1,4}\s*/)\s*[:\.\s]*\)\s*([0-9٠-٩]{1,4})', r'(\1\2)'),
-            # Pattern 6: stray ).( between two citations -> ).
+            # Pattern 9: stray ).( between two citations -> ).
             (r'\)\.\(\s*(?=و\s*«)', '). '),
             (r':\s*([0-9٠-٩]{1,4}\s*/\s*[0-9٠-٩]{1,4})\s*\)', r': (\1)'),
             (r'«([^»]{2,45})[؛؟]\s*:', r'«\1»:'),
             (r'\(([0-9٠-٩/\s]{2,14})»\.?\)', r'(\1).'),
+            # Clean OCR junk inside page-number parens like (ص>527١75) -> (ص 527175)
+            (r'\(\s*ص\s*[>“”"\'؟]+\s*([0-9٠-٩]{1,6})\s*\)', r'(ص \1)'),
             # Close unclosed citation paren before "و«" or "و(" or "؛"
             (r'\(\s*([0-9٠-٩ص/\-\s]{2,18}[0-9٠-٩])\s+(?=(?:و\s*[«"(]|؛\s*«))', r'(\1)، '),
             (r'\(\s*([0-9٠-٩ص/\-\s]{2,16}[0-9٠-٩])\.(?=\s|$)', r'(\1).'),
@@ -183,14 +203,18 @@ def repair_broken_brackets_deep(text: str, is_footnote: bool = False) -> tuple[s
                 fixes += n
 
     # 3. Clean corrupt OCR bracket clusters in BOTH body & footnotes:
-    #    0(", ر(", )(", (), (؟), [], [0], ('"“, (سئنه» :), (( -> (
     corrupt_subs = [
         (r'\)["“”\']*\(', ' '),                     # )(" or )(
         (r'\(\s*[؟\-*0٠]?\s*\)', ''),              # (), (؟), (0), (-)
         (r'\[\s*[0٠؟]?\s*\]', ''),                 # [], [0], [؟]
         (r'([0-9٠-٩])\(\s*["“”\']', ''),           # 0("
         (r'\([0-9٠-٩]{1,2}["“”\']', ''),           # (١"
-        (r'(?<=[\u0621-\u064A])\(\s*["“”\'](?=\s|،|\.)', ''),  # كأبي بكر("
+        # قالا(: -> قالا: (
+        (r'(?<=[\u0621-\u064A]{2})\(\s*:\s*', ': ('),
+        # Stray OCR '(' glued onto end of multi-letter Arabic word followed by quote/punct/space:
+        # e.g. مالك(": -> مالك: , الحنفية(، -> الحنفية، , ففيه( نظر -> ففيه نظر , يليها("" -> يليها
+        (r'(?<=[\u0621-\u064A]{2})\(["“”\']+(?=[:،؛\s\.])', ''),
+        (r'(?<=[\u0621-\u064A]{2})\((?=[،؛\s])', ''),
         (r'\(\s*["“”\']{2,}(?=[\u0621-\u064A])', ''),          # ('"“والعوارض
         (r'\(\(', '('),                            # (( -> (
         (r'\)\)', ')'),                            # )) -> )
@@ -309,16 +333,19 @@ def scrub_tahbir_body_ocr_digits(text: str, stats: Counter) -> str:
     )
     t = PROTECT_RE.sub(_stash, text)
 
-    # 1. Remove mid-sentence manuscript margin folio markers:
+    # 1. Remove mid-sentence manuscript margin folio markers & folio break slashes:
     folio_patterns = [
         r'(?:\s*/\s*)?[0-9٠-٩؟]{1,4}\s*/\s*[أاب]\b',
         r'(?:\s*/\s*)?[أاب]\s*/\s*[0-9٠-٩]{1,4}\s*/?',
         r'(?:\s*/\s*)?1\s*/\s*[0-9٠-٩]{1,3}(?=\s|$)',
         r'//\s*[0-9٠-٩]{1,3}',
+        r'/\s*[0-9٠-٩]{1,3}\s*/',
         r'(?<=[\u0621-\u064A])[0-9٠-٩]{1,2}/(?=\s|$)',
+        # Isolated manuscript page-turn slash "/" between words or right after a word/FN token (outside stashed [جX / ص Y])
+        r'(?<=[\s\u0621-\u064A\.،؛:\uE001])\s*/\s*(?=[\s\u0621-\u064A\)]|$)',
     ]
     for pat in folio_patterns:
-        t, n = re.subn(pat, '', t)
+        t, n = re.subn(pat, ' ', t)
         stats['tahbir_folio_marks_cleaned'] += n
 
     # 2. Remove OCR superscript clusters (now including quote-adjacent digits like 106", 0", (١", 2020, العمدة2،)
