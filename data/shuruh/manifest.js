@@ -8,7 +8,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
   "enrichmentBooksCount": 2,
   "totalCells": 5184,
   "totalAvailableCells": 4258,
-  "totalCharacters": 19100481,
+  "totalCharacters": 19284928,
   "books": [
     {
       "id": 1,
@@ -165,7 +165,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 47,
       "firstSubIssue": "1.1",
       "lastSubIssue": "10.4",
-      "sizeBytes": 3052399
+      "sizeBytes": 3562733
     },
     {
       "id": "chunk_02",
@@ -176,7 +176,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 43,
       "firstSubIssue": "11.1",
       "lastSubIssue": "20.4",
-      "sizeBytes": 3238993
+      "sizeBytes": 3834096
     },
     {
       "id": "chunk_03",
@@ -187,7 +187,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 37,
       "firstSubIssue": "21.1",
       "lastSubIssue": "30.4",
-      "sizeBytes": 2700634
+      "sizeBytes": 3122415
     },
     {
       "id": "chunk_04",
@@ -198,7 +198,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 45,
       "firstSubIssue": "31.1",
       "lastSubIssue": "40.4",
-      "sizeBytes": 3679066
+      "sizeBytes": 4494306
     },
     {
       "id": "chunk_05",
@@ -209,7 +209,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 41,
       "firstSubIssue": "41.1",
       "lastSubIssue": "50.5",
-      "sizeBytes": 2872642
+      "sizeBytes": 3391317
     },
     {
       "id": "chunk_06",
@@ -220,7 +220,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 31,
       "firstSubIssue": "51.1",
       "lastSubIssue": "60.3",
-      "sizeBytes": 1796948
+      "sizeBytes": 2040260
     },
     {
       "id": "chunk_07",
@@ -231,7 +231,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 37,
       "firstSubIssue": "61.1",
       "lastSubIssue": "70.4",
-      "sizeBytes": 1752892
+      "sizeBytes": 2001105
     },
     {
       "id": "chunk_08",
@@ -242,7 +242,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 37,
       "firstSubIssue": "71.1",
       "lastSubIssue": "80.4",
-      "sizeBytes": 2221973
+      "sizeBytes": 2595592
     },
     {
       "id": "chunk_09",
@@ -253,7 +253,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 40,
       "firstSubIssue": "81.1",
       "lastSubIssue": "90.4",
-      "sizeBytes": 1980446
+      "sizeBytes": 2312449
     },
     {
       "id": "chunk_10",
@@ -264,7 +264,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 35,
       "firstSubIssue": "91.1",
       "lastSubIssue": "100.4",
-      "sizeBytes": 1883477
+      "sizeBytes": 2143613
     },
     {
       "id": "chunk_11",
@@ -275,7 +275,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 36,
       "firstSubIssue": "101.1",
       "lastSubIssue": "110.4",
-      "sizeBytes": 1671111
+      "sizeBytes": 1942993
     },
     {
       "id": "chunk_12",
@@ -286,7 +286,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 37,
       "firstSubIssue": "111.1",
       "lastSubIssue": "120.3",
-      "sizeBytes": 3021929
+      "sizeBytes": 3452013
     },
     {
       "id": "chunk_13",
@@ -297,7 +297,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 36,
       "firstSubIssue": "121.1",
       "lastSubIssue": "130.3",
-      "sizeBytes": 1965341
+      "sizeBytes": 2234750
     },
     {
       "id": "chunk_14",
@@ -308,7 +308,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 38,
       "firstSubIssue": "131.1",
       "lastSubIssue": "140.4",
-      "sizeBytes": 1939206
+      "sizeBytes": 2409105
     },
     {
       "id": "chunk_15",
@@ -319,7 +319,7 @@ window.SHURUH_MUKHTASAR_MANIFEST = {
       "subIssueCount": 36,
       "firstSubIssue": "141.1",
       "lastSubIssue": "150.4",
-      "sizeBytes": 1658380
+      "sizeBytes": 1961822
     }
   ],
   "issueToChunk": {

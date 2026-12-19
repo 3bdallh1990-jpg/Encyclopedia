@@ -12,8 +12,8 @@
   <meta property="og:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
   <meta property="og:description" content="من التأسيسِ والحفظِ إلى التحقيقِ والمقارنة.. أصولُ الحنابلةِ بينَ يديك. منصةٌ علميةٌ تفاعليةٌ تجمعُ شتاتَ أصولِ الحنابلةِ حولَ متنِ «مختصرِ التحرير»؛ تصهرُ أمهاتِ الشروحِ في شرحٍ موحَّدٍ مُحرَّر، وتضعُ بينَ يديكَ تسعةَ شروحٍ معتمدة، ومعجمَ المصطلحات، ونظامَ القواعد، وحقيبةَ النظمِ والتدريب، في بيئةٍ بحثيةٍ ذكيةٍ متكاملة." />
   <meta property="og:url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/" />
-  <meta property="og:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0124" />
-  <meta property="og:image:secure_url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0124" />
+  <meta property="og:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1038" />
+  <meta property="og:image:secure_url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1038" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,10 +22,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
   <meta name="twitter:description" content="من التأسيسِ والحفظِ إلى التحقيقِ والمقارنة.. أصولُ الحنابلةِ بينَ يديك. منصةٌ علميةٌ تفاعليةٌ تجمعُ شتاتَ أصولِ الحنابلةِ حولَ متنِ «مختصرِ التحرير»؛ تصهرُ أمهاتِ الشروحِ في شرحٍ موحَّدٍ مُحرَّر، وتضعُ بينَ يديكَ تسعةَ شروحٍ معتمدة، ومعجمَ المصطلحات، ونظامَ القواعد، وحقيبةَ النظمِ والتدريب، في بيئةٍ بحثيةٍ ذكيةٍ متكاملة." />
-  <meta name="twitter:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0124" />
+  <meta name="twitter:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.1038" />
   <script>
     // Central Build Version for Automatic Cache Busting (updated via scripts/bump_build_version.py)
-    window.APP_BUILD_VERSION = '20261219.0124';
+    window.APP_BUILD_VERSION = '20261219.1038';
     window.withBuildVersion = function (url) {
       if (!url) return url;
       var v = encodeURIComponent(window.APP_BUILD_VERSION || '1');
@@ -676,6 +676,8 @@
       border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
       border-radius: 999px;
       cursor: pointer;
+      -webkit-user-select: none;
+      -moz-user-select: none;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
@@ -2662,10 +2664,10 @@
     تم النسخ بنجاح
   </div>
 
-<script src="./suggestions-config.js?v=20261219.0124"></script>
-<script src="./analytics-config.js?v=20261219.0124"></script>
-<script src="./data/subissues/manifest.js?v=20261219.0124"></script>
-<script src="./data/shuruh/manifest.js?v=20261219.0124"></script>
+<script src="./suggestions-config.js?v=20261219.1038"></script>
+<script src="./analytics-config.js?v=20261219.1038"></script>
+<script src="./data/subissues/manifest.js?v=20261219.1038"></script>
+<script src="./data/shuruh/manifest.js?v=20261219.1038"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -3281,7 +3283,7 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
         <span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-[11px] font-bold">الشرح الموحّد • المنهجية السداسية</span>
       </div>
       <blockquote class="matn-text text-base sm:text-lg font-semibold text-[var(--foreground)] m-0">
-        ${highlight(e1.matn || unit.matn || '', q)}
+        ${window.EncyclopediaFootnotes ? window.EncyclopediaFootnotes.renderInlineTokens(highlight(e1.matn || unit.matn || '', q), unit.footnotes, 'unified', 'حاشية متن مختصر التحرير') : highlight(e1.matn || unit.matn || '', q)}
       </blockquote>
     </div>
 
@@ -3455,7 +3457,7 @@ function renderFivePillarsBody(unit, q, isSubIssue) {
         <span class="text-xs text-[var(--muted-foreground)]">مشكولاً ومطابقاً حرفياً</span>
       </div>
       <blockquote class="matn-text text-base sm:text-lg font-semibold text-[var(--foreground)] m-0">
-        ${highlight(unit.matn, q)}
+        ${window.EncyclopediaFootnotes ? window.EncyclopediaFootnotes.renderInlineTokens(highlight(unit.matn, q), unit.footnotes, 'unified', 'حاشية متن مختصر التحرير') : highlight(unit.matn, q)}
       </blockquote>
       <div class="pt-2 border-t border-[var(--card-border)] text-xs sm:text-sm prose-ar text-[var(--muted-foreground)]">
         <strong class="text-[var(--foreground)]">فك العبارة ومقصود المتن:</strong> ${highlight(unit.matnUnlock, q)}
@@ -4659,7 +4661,7 @@ function renderNizamArticles() {
         <!-- Bold Colored Article Rule Box (المادة بلون سميك) -->
         <div class="nizam-article-box rounded-xl p-3.5 sm:p-4">
           <div class="text-[11px] font-bold text-[var(--primary)] mb-1">نص المادة:</div>
-          <div class="nizam-article-text text-base sm:text-lg">${highlight(a.text || '', q)}</div>
+          <div class="nizam-article-text text-base sm:text-lg">${window.EncyclopediaFootnotes ? window.EncyclopediaFootnotes.renderInlineTokens(highlight(a.text || '', q), a.footnotes, 'nizam', 'حاشية نظام أصول الفقه') : highlight(a.text || '', q)}</div>
         </div>
 
         <!-- Normal Weight Explanation (الشرح عادي) -->
@@ -4667,7 +4669,7 @@ function renderNizamArticles() {
           <div class="pt-0.5 space-y-2">
             <div class="text-xs font-bold text-[var(--warning)]">الشرح:</div>
             <div class="space-y-2.5">
-              ${sharhParas.map(p => `<p class="nizam-sharh-text text-sm sm:text-[0.97rem] m-0">${highlight(p, q)}</p>`).join('')}
+              ${sharhParas.map(p => `<p class="nizam-sharh-text text-sm sm:text-[0.97rem] m-0">${window.EncyclopediaFootnotes ? window.EncyclopediaFootnotes.renderInlineTokens(highlight(p, q), a.footnotes, 'nizam', 'حاشية نظام أصول الفقه') : highlight(p, q)}</p>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -6964,8 +6966,15 @@ updateFloatingMobileIndexBtn();
 
     const arNum = toArabicIndic(item.num);
     titleEl.textContent = arNum ? `هامش (${arNum})` : 'هامش';
-    metaEl.textContent = item.page ? `[ص ${toArabicIndic(item.page)}]` : '';
-    metaEl.style.display = item.page ? '' : 'none';
+    const pgStr = String(item.page || '').trim();
+    if (pgStr) {
+      const arPg = toArabicIndic(pgStr);
+      metaEl.textContent = /^(?:ج|ص|مج|مجلد|الدرس)/.test(pgStr) ? `[${arPg}]` : `[ص ${arPg}]`;
+      metaEl.style.display = '';
+    } else {
+      metaEl.textContent = '';
+      metaEl.style.display = 'none';
+    }
     if (item.html) {
       bodyEl.innerHTML = item.html;
     } else {
@@ -6996,6 +7005,31 @@ updateFloatingMobileIndexBtn();
     activeId = null;
   }
 
+  function renderInlineTokens(htmlStr, footnotes, scope, sourceTitle) {
+    const raw = String(htmlStr ?? '');
+    if (!raw.includes('{{FN:')) return raw;
+    const fns = Array.isArray(footnotes) ? footnotes : [];
+    const map = new Map();
+    const toAsc = s => String(s ?? '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    for (const f of fns) {
+      if (!f || !String(f.text || '').trim()) continue;
+      const n = String(f.num || '');
+      map.set(n, f);
+      map.set(toAsc(n), f);
+    }
+    return raw.replace(/\{\{FN:([0-9٠-٩]+)\}\}/g, function (_, numRaw) {
+      const entry = map.get(numRaw) || map.get(toAsc(numRaw));
+      if (!entry) return '';
+      const fnId = register(scope || 'matn', {
+        num: entry.num || numRaw,
+        text: entry.text,
+        page: entry.page || '',
+        source: sourceTitle || 'حاشية المتن'
+      });
+      return renderButton(fnId, entry.num || numRaw);
+    });
+  }
+
   // Delegated click/tap handler for all inline footnote badges across the entire Encyclopedia
   document.addEventListener('click', function onDocClickForFootnote(e) {
     const btn = e.target && e.target.closest ? e.target.closest('.enc-fn-btn[data-enc-fn-id]') : null;
@@ -7018,7 +7052,8 @@ updateFloatingMobileIndexBtn();
     copyBtn.addEventListener('click', function () {
       const item = activeId ? store.get(activeId) : null;
       if (!item) return;
-      const txt = (item.num ? `(${item.num}) ` : '') + item.text;
+      const pgPrefix = item.page ? `[${item.page}] ` : '';
+      const txt = (item.num ? `(${item.num}) ` : '') + pgPrefix + item.text;
       if (typeof window.copyTextReliable === 'function') {
         window.copyTextReliable(txt);
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -7056,13 +7091,14 @@ updateFloatingMobileIndexBtn();
     register,
     clearScope,
     renderButton,
+    renderInlineTokens,
     open,
     close
   };
 })();
 </script>
-<script src="./data/haqiba-nazm-ui.js?v=20261219.0124"></script>
-<script src="./data/shuruh-mukhtasar-ui.js?v=20261219.0124"></script>
+<script src="./data/haqiba-nazm-ui.js?v=20261219.1038"></script>
+<script src="./data/shuruh-mukhtasar-ui.js?v=20261219.1038"></script>
 <script>
 if (typeof window.initHaqibaTab === 'function') {
   window.initHaqibaTab();

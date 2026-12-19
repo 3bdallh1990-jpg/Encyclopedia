@@ -600,10 +600,32 @@
     return true;
   }
 
-  function renderTextWithInlinePages(textSlice, rx) {
-    const parts = String(textSlice ?? '').split(INLINE_PAGE_GLOBAL_RE);
+  const INLINE_PAGE_OR_FN_RE = new RegExp('(\\{\\{FN:[0-9٠-٩]+\\}\\}|' + PAGE_TAG_INNER + ')', 'g');
+
+  function renderSingleFnToken(fnNumRaw, fnCtx) {
+    if (fnCtx && fnCtx.map && window.EncyclopediaFootnotes) {
+      const entry = fnCtx.map.get(fnNumRaw) || fnCtx.map.get(toAscii(fnNumRaw));
+      if (entry) {
+        entry.used = true;
+        const fnId = window.EncyclopediaFootnotes.register('shuruh', {
+          num: entry.num,
+          text: entry.text,
+          page: entry.page || '',
+          source: fnCtx.sourceTitle || 'حاشية الشرح'
+        });
+        return window.EncyclopediaFootnotes.renderButton(fnId, entry.num);
+      }
+    }
+    return '';
+  }
+
+  function renderTextWithInlinePages(textSlice, rx, fnCtx) {
+    const parts = String(textSlice ?? '').split(INLINE_PAGE_OR_FN_RE);
     return parts.map(part => {
       if (!part) return '';
+      if (part.startsWith('{{FN:') && part.endsWith('}}')) {
+        return renderSingleFnToken(part.slice(5, -2).trim(), fnCtx);
+      }
       if (STANDALONE_PAGE_RE.test(part)) {
         const cleanLabel = part.trim().slice(1, -1).trim();
         return `<span class="shuruh-page-badge shuruh-page-badge-inline" title="انتقال صفحة في المطبوع">${hiWithRegex(cleanLabel, rx)}</span>`;
@@ -692,22 +714,7 @@
 
       // 0. Interactive Inline Footnote Anchor {{FN:n}}
       if (seg.startsWith('{{FN:') && seg.endsWith('}}')) {
-        const fnNumRaw = seg.slice(5, -2).trim();
-        const fnCtx = options.fnCtx;
-        if (fnCtx && fnCtx.map && window.EncyclopediaFootnotes) {
-          const entry = fnCtx.map.get(fnNumRaw) || fnCtx.map.get(toAscii(fnNumRaw));
-          if (entry) {
-            entry.used = true;
-            const fnId = window.EncyclopediaFootnotes.register('shuruh', {
-              num: entry.num,
-              text: entry.text,
-              page: entry.page || '',
-              source: fnCtx.sourceTitle || 'حاشية الشرح'
-            });
-            return window.EncyclopediaFootnotes.renderButton(fnId, entry.num);
-          }
-        }
-        return '';
+        return renderSingleFnToken(seg.slice(5, -2).trim(), options.fnCtx);
       }
 
       // 1. Inline Page Badge
@@ -719,7 +726,7 @@
       // 2. Uthmani Quranic Verse ﴿...﴾
       if (seg.startsWith('﴿') && seg.endsWith('﴾')) {
         prevWasAyah = true;
-        return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+        return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx, options.fnCtx)}</span>`;
       }
 
       // 3. Curly Braces {...}: distinguish Quranic verse vs Editorial/Commentary brace (e.g. Hazimi)
@@ -729,40 +736,40 @@
           prevWasAyah = LEADING_AYAH_REF_BRACKET_RE.test(afterCtx);
           const innerParts = seg.split(/(\(\([^()]{2,550}\)\))/g).map((p, pIdx) => {
             if (pIdx % 2 === 1) {
-              return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(p, rx)}</span>`;
+              return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(p, rx, options.fnCtx)}</span>`;
             }
-            return renderTextWithInlinePages(p, rx);
+            return renderTextWithInlinePages(p, rx, options.fnCtx);
           }).join('');
           return `<span class="shuruh-editorial-brace">${innerParts}</span>`;
         }
         if (isQuranicBraceToken(seg, bookKey, beforeCtx, afterCtx, prevWasAyah)) {
           prevWasAyah = true;
-          return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+          return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx, options.fnCtx)}</span>`;
         }
         prevWasAyah = false;
-        return `<span class="shuruh-editorial-brace">${renderTextWithInlinePages(seg, rx)}</span>`;
+        return `<span class="shuruh-editorial-brace">${renderTextWithInlinePages(seg, rx, options.fnCtx)}</span>`;
       }
 
       // 4. Double Parentheses ((...)): Quranic verse when accompanied by Quranic cue or [Surah:Ayah]
       if (seg.startsWith('((') && seg.endsWith('))')) {
         if (isQuranicDoubleParenToken(seg, beforeCtx, afterCtx)) {
           prevWasAyah = true;
-          return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+          return `<span class="shuruh-ayah-inline">${renderTextWithInlinePages(seg, rx, options.fnCtx)}</span>`;
         }
         prevWasAyah = false;
-        return renderTextWithInlinePages(seg, rx);
+        return renderTextWithInlinePages(seg, rx, options.fnCtx);
       }
 
       // 5. Guillemets «...»
       if (seg.startsWith('«') && seg.endsWith('»') && /[\u0621-\u064A]/.test(seg)) {
         prevWasAyah = false;
-        return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+        return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx, options.fnCtx)}</span>`;
       }
 
       // 6. Double Quotes "..."
       if (seg.startsWith('"') && seg.endsWith('"') && /[\u0621-\u064A]/.test(seg)) {
         prevWasAyah = false;
-        return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+        return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx, options.fnCtx)}</span>`;
       }
 
       // 7. Single Parentheses (...)
@@ -773,16 +780,16 @@
         }
         if (isMatnParenToken(seg, bookKey)) {
           prevWasAyah = false;
-          return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx)}</span>`;
+          return `<span class="shuruh-matn-inline">${renderTextWithInlinePages(seg, rx, options.fnCtx)}</span>`;
         }
         if (!/^[\s0-9٠-٩()]+$/.test(seg)) {
           prevWasAyah = false;
         }
-        return renderTextWithInlinePages(seg, rx);
+        return renderTextWithInlinePages(seg, rx, options.fnCtx);
       }
 
       prevWasAyah = false;
-      return renderTextWithInlinePages(seg, rx);
+      return renderTextWithInlinePages(seg, rx, options.fnCtx);
     }).join('');
 
     return prefixHtml + bodyHtml;
@@ -1144,7 +1151,7 @@
       // 5. Sub-headings like [خطبة الكتاب], (فَصْلٌ), (الدرس الرابع)
       if (isSubHeadingLine(trimmed)) {
         htmlBlocks.push(
-          `<div class="shuruh-sub-heading">${hiWithRegex(trimmed, rx)}</div>`
+          `<div class="shuruh-sub-heading">${renderTextWithInlinePages(trimmed, rx, fnCtx)}</div>`
         );
         i++;
         continue;
@@ -1696,6 +1703,11 @@
                 <span class="px-2.5 py-1 rounded-lg tint-success border text-[var(--success)] text-xs font-bold" title="رقم الصفحة في المطبوع">
                   ${esc(cell.pageCitation || 'متاح')}
                 </span>
+                ${Array.isArray(cell.footnotes) && cell.footnotes.length ? `
+                  <span class="px-2 py-1 rounded-lg tint-primary border text-[var(--primary)] text-[11px] font-bold" title="اضغط أو المس أرقام الهوامش داخل النص لعرض الحواشي المنبثقة">
+                    ${cell.footnotes.length} ${cell.footnotes.length === 1 ? 'هامش منبثق' : (cell.footnotes.length === 2 ? 'هامشَان منبثقان' : (cell.footnotes.length <= 10 ? 'هوامش منبثقة' : 'هامشاً منبثقاً'))}
+                  </span>
+                ` : ''}
               ` : `
                 <span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--muted-foreground)] text-[11px] font-semibold">
                   ${isEnrich ? 'غير مفرد بمبحث مقابل' : 'غير مشروح في هذه القطعة'}
@@ -1874,7 +1886,7 @@
         </div>
 
         <blockquote class="matn-text text-base sm:text-xl font-bold text-[var(--foreground)] m-0 leading-[2.15]">
-          ${hiWithRegex(activeSub.matn, rx)}
+          ${window.EncyclopediaFootnotes ? window.EncyclopediaFootnotes.renderInlineTokens(hiWithRegex(activeSub.matn, rx), activeSub.footnotes, 'shuruh', 'حاشية متن مختصر التحرير') : hiWithRegex(activeSub.matn, rx)}
         </blockquote>
       </div>
 
