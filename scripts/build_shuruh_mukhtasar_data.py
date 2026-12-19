@@ -216,6 +216,203 @@ def verify_js_syntax(js_files: list[Path]) -> None:
             raise RuntimeError(f"node --check failed on {jf}:\n{res.stderr}")
 
 
+# ==================== UTF-8, BRACKET & FOOTNOTE SANITIZER ====================
+
+CTRL_STRIP_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u00ad\u200b\u202a-\u202e\u2066-\u2069\ufeff\ufffc\ufffd]")
+UTH_FN_LINE_RE = re.compile(r"^\s*\[حاشية(?:\s*([^\]:]{1,20}))?\s*:\s*([\s\S]+)$")
+HAMAD_FN_LINE_RE = re.compile(
+    r"^\s*\(([0-9٠-٩]{1,2})\)\s*((?:رواه|أخرجه|أخرجاه|متفق\s+عليه|انظر|ينظر)[^\[\n]{0,240}?)(?=\s*\[(?:(?:ج|مج|مجلد|الدرس)\s*[0-9٠-٩]+\s*\/\s*)?ص\s*[0-9٠-٩]+\]|$)(.*)$"
+)
+TAHBIR_RESIDUAL_FN_RE = re.compile(
+    r"^\s*[\(\[«]?\s*[0-9٠-٩]{1,2}\s*[\)\]»]\s*(?:انظر|ينظر|أصول\s+الفقه|العدة|التمهيد|الواضح|المسودة|"
+    r"البحر\s+المحيط|الإحكام|المحصول|المنتهى|روضة\s+الناظر|البرهان|المستصفى|شرح\s+الكوكب|المعتمد|التلخيص|ساقطة|غير\s+واضحة|أخرجه|رواه)\b"
+)
+AR_INDIC_MAP = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+ASC_DIGIT_MAP = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def balance_line_delimiters(line: str) -> str:
+    """Balance (), [], {}, «», ﴿﴾ inside a single paragraph without altering the author's wording."""
+    if not line:
+        return line
+    s = line
+    # Collapse duplicated OCR guillemets like «...».».» -> «...».
+    s = re.sub(r"»(?:\s*\.?\s*»)+", "»", s)
+    s = re.sub(r"«(?:\s*«)+", "«", s)
+
+    # Check if line begins with a numbered list item like "1) " or "١) "
+    lead_list_prefix = ""
+    lm = re.match(r"^(\s*[0-9٠-٩]{1,2}\)\s+)", s)
+    if lm:
+        lead_list_prefix = lm.group(1)
+        s = s[len(lead_list_prefix):]
+
+    # Temporarily protect {{FN:n}} tokens so curly-brace balancer ignores them
+    fn_tokens = []
+    def _stash_fn(m):
+        idx = len(fn_tokens)
+        fn_tokens.append(m.group(0))
+        return f"\uE001{idx}\uE002"
+    s = re.sub(r"\{\{FN:[0-9٠-٩]+\}\}", _stash_fn, s)
+
+    for op, cl in [("«", "»"), ("﴿", "﴾"), ("{", "}"), ("[", "]"), ("(", ")")]:
+        if op not in s and cl not in s:
+            continue
+        # Remove any unmatched closing brackets via stack scan
+        out = []
+        open_positions = []
+        for ch in s:
+            if ch == op:
+                open_positions.append(len(out))
+                out.append(ch)
+            elif ch == cl:
+                if open_positions:
+                    open_positions.pop()
+                    out.append(ch)
+                # else: drop orphan closer
+            else:
+                out.append(ch)
+        # Drop any remaining unclosed openers (usually chunk-boundary orphan `{` or `(`)
+        if open_positions:
+            for pos in reversed(open_positions):
+                out[pos] = ""
+        s = "".join(out)
+
+    # Restore {{FN:n}} tokens
+    if fn_tokens:
+        s = re.sub(r"\uE001(\d+)\uE002", lambda m: fn_tokens[int(m.group(1))], s)
+
+    s = re.sub(r"[ \t]{2,}", " ", s).strip()
+    return (lead_list_prefix + s).strip()
+
+
+def anchor_fn_in_prev_lines(out_lines: list[str], num_str: str) -> bool:
+    """Try to anchor {{FN:num}} cleanly at matching inline (num) or end of last prose line."""
+    asc_n = num_str.translate(ASC_DIGIT_MAP)
+    ar_n = asc_n.translate(AR_INDIC_MAP)
+    token = f"{{{{FN:{asc_n}}}}}"
+
+    # Look back up to 6 non-empty prose lines for an inline (num) marker
+    checked = 0
+    for idx in range(len(out_lines) - 1, -1, -1):
+        ln = out_lines[idx]
+        if not ln.strip() or re.match(r"^\[(?:(?:ج|مج|مجلد|الدرس)\s*[0-9٠-٩]+\s*\/\s*)?ص\s*[0-9٠-٩]+\]$", ln.strip()):
+            continue
+        checked += 1
+        # Look for inline (num) not at start of line
+        pat = re.compile(rf"(?<!^)\(({re.escape(asc_n)}|{re.escape(ar_n)})\)")
+        m = pat.search(ln)
+        if m and m.start() > 2:
+            out_lines[idx] = ln[:m.start()] + token + ln[m.end():]
+            return True
+        if checked >= 6:
+            break
+
+    # Otherwise attach cleanly at end of the nearest preceding prose line
+    for idx in range(len(out_lines) - 1, -1, -1):
+        ln = out_lines[idx].strip()
+        if not ln or re.match(r"^\[(?:(?:ج|مج|مجلد|الدرس)\s*[0-9٠-٩]+\s*\/\s*)?ص\s*[0-9٠-٩]+\]$", ln):
+            continue
+        out_lines[idx] = out_lines[idx].rstrip() + token
+        return True
+
+    return False
+
+
+def sanitize_commentary_cell(book_key: str, sid: str, raw_text: str, existing_footnotes=None) -> tuple[str, list[dict]]:
+    """Clean control/corrupt chars, fix verified OCR defects, extract footnotes to interactive popups, and balance all brackets."""
+    txt = CTRL_STRIP_RE.sub("", raw_text or "")
+    footnotes = []
+    if isinstance(existing_footnotes, list):
+        for f in existing_footnotes:
+            if isinstance(f, dict) and str(f.get("text") or "").strip():
+                footnotes.append({
+                    "num": str(f.get("num") or len(footnotes) + 1),
+                    "text": balance_line_delimiters(CTRL_STRIP_RE.sub("", str(f.get("text")))),
+                })
+
+    # Verified targeted OCR corrections on primary commentaries
+    if book_key == "uthaymeen" and sid == "3.1":
+        txt = txt.replace("و راثم عم 0 8 وره", "")
+        txt = txt.replace("«إن» الاعمال بالنياتِ", "«إنما الأعمال بالنيات»")
+        txt = txt.replace("القراد والسُّنَِّ", "القرآن والسنة")
+        txt = txt.replace("دما لهال باليّة...، رقم (1400/،)100", "«إنما الأعمال بالنيات...»، رقم (1907 / 155)")
+    elif book_key == "ruhayli":
+        txt = txt.replace("ا«اب -كَمَا تَقَدّمَ -:", "الخطاب -كَمَا تَقَدّمَ -:")
+        txt = txt.replace("إحْدَا} ثُالِثٍ", "إِحْدَاثُ ثَالِثٍ")
+        txt = txt.replace("كَحد} الْعَالَم", "كَحُدُوثِ الْعَالَم")
+
+    # Normalize broken duplicate verse fragments in Ruhayli where stray ﴾ remained
+    if book_key == "ruhayli":
+        txt = re.sub(r"،\s*من السماء رزقثا﴾\s*\[غافر:\s*٣١\]", "", txt)
+        txt = re.sub(r"\.\s*وأهله\s*﴾\s*\[الأعراف:\s*٣\]\s*أي:\s*أنجيناه مع أهله\.", ".", txt)
+
+    lines = txt.splitlines()
+    out_lines = []
+    fn_seq = len(footnotes)
+
+    for ln in lines:
+        stripped = ln.strip()
+        if not stripped:
+            out_lines.append("")
+            continue
+
+        # 1. Extract Uthaymeen [حاشية: ...] lines into structured interactive popup footnotes
+        m_uth = UTH_FN_LINE_RE.match(stripped)
+        if m_uth:
+            lbl = (m_uth.group(1) or "").strip()
+            body = re.sub(r"\][\s»\)\.]*$", "", m_uth.group(2).strip()).strip()
+            num_m = re.match(r"^\(([0-9٠-٩]{1,3})\)\s*([\s\S]+)$", body)
+            if num_m:
+                raw_num = num_m.group(1).translate(ASC_DIGIT_MAP)
+                body = num_m.group(2).strip()
+            elif lbl and re.match(r"^[0-9٠-٩]{1,3}$", lbl):
+                raw_num = lbl.translate(ASC_DIGIT_MAP)
+            else:
+                fn_seq += 1
+                raw_num = str(fn_seq)
+            # Ensure unique footnote key inside this cell
+            existing_nums = {f["num"] for f in footnotes}
+            if raw_num in existing_nums:
+                fn_seq = max(fn_seq, len(footnotes)) + 1
+                raw_num = str(fn_seq)
+            else:
+                fn_seq = max(fn_seq, int(raw_num) if raw_num.isdigit() else fn_seq)
+            body_clean = balance_line_delimiters(body)
+            if body_clean:
+                footnotes.append({"num": raw_num, "text": body_clean})
+                anchor_fn_in_prev_lines(out_lines, raw_num)
+            continue
+
+        # 2. Extract Hamad standalone hadith/source footnote lines cleanly
+        if book_key == "hamad":
+            m_ham = HAMAD_FN_LINE_RE.match(stripped)
+            if m_ham:
+                raw_num = m_ham.group(1).translate(ASC_DIGIT_MAP)
+                fn_body = balance_line_delimiters(m_ham.group(2).strip())
+                tail_prose = m_ham.group(3).strip()
+                existing_nums = {f["num"] for f in footnotes}
+                if raw_num in existing_nums:
+                    fn_seq = max(fn_seq, len(footnotes)) + 1
+                    raw_num = str(fn_seq)
+                if fn_body:
+                    footnotes.append({"num": raw_num, "text": fn_body})
+                    anchor_fn_in_prev_lines(out_lines, raw_num)
+                if tail_prose:
+                    out_lines.append(balance_line_delimiters(tail_prose))
+                continue
+
+        # 3. Strip any residual bottom editor footnote lines in Tahbir
+        if book_key == "tahbir" and TAHBIR_RESIDUAL_FN_RE.match(stripped):
+            continue
+
+        out_lines.append(balance_line_delimiters(stripped))
+
+    # Collapse 3+ consecutive blank lines
+    clean_text = re.sub(r"\n{3,}", "\n\n", "\n".join(out_lines)).strip()
+    return clean_text, footnotes
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build Track 2 data/shuruh/ (7 primary + 2 enrichment)")
     parser.add_argument("--enrichment-dir", type=Path, default=DEFAULT_ENRICHMENT_DIR)
@@ -242,24 +439,31 @@ def main() -> None:
         assert set(sub_map.keys()) == expected_set, f"Sub-issue mismatch in {fp.name}"
         books_data[key] = sub_map
 
-    # 3. Normalize cells & build manifest book metadata
+    # 3. Normalize & sanitize cells + extract structured popup footnotes
     manifest_books = []
     total_input_chars = 0
+    total_popup_footnotes = 0
     for spec in OFFICIAL_BOOKS_SPEC:
         key = spec["key"]
         avail_count = 0
         book_chars = 0
+        book_fns = 0
         norm_map = {}
         for sid in ordered_sids:
             cell = books_data[key][sid]
             is_avail = bool(cell.get("available"))
-            txt = cell.get("text") if cell.get("text") is not None else ""
+            raw_txt = cell.get("text") if cell.get("text") is not None else ""
+            txt, fns = sanitize_commentary_cell(key, sid, raw_txt, cell.get("footnotes"))
             if is_avail:
                 avail_count += 1
             book_chars += len(txt)
+            book_fns += len(fns)
             shared_raw = cell.get("sharedWith")
             if isinstance(shared_raw, list) and len(shared_raw) > 0:
                 shared_clean = [str(x) for x in shared_raw if str(x) != sid]
+                shared_val = shared_clean if shared_clean else None
+            elif isinstance(shared_raw, str) and shared_raw.strip():
+                shared_clean = [x.strip() for x in re.split(r"[،,]", shared_raw) if x.strip() and x.strip() != sid]
                 shared_val = shared_clean if shared_clean else None
             else:
                 shared_val = None
@@ -271,11 +475,14 @@ def main() -> None:
                 "sharedWith": shared_val,
                 "text": txt,
             }
+            if fns:
+                out_cell["footnotes"] = fns
             if cell.get("driveUrl"):
                 out_cell["driveUrl"] = cell["driveUrl"]
             norm_map[sid] = out_cell
         books_data[key] = norm_map
         total_input_chars += book_chars
+        total_popup_footnotes += book_fns
 
         drive_id = spec["driveId"]
         manifest_books.append(
@@ -298,7 +505,7 @@ def main() -> None:
         )
         grp_lbl = "أساسي" if spec["group"] == "primary" else "استزادة"
         print(
-            f"  [{spec['order']}] ({grp_lbl} {spec['groupOrder']}) {key:<10} | available: {avail_count:>3}/576 | chars: {book_chars:>9,}"
+            f"  [{spec['order']}] ({grp_lbl} {spec['groupOrder']}) {key:<10} | available: {avail_count:>3}/576 | chars: {book_chars:>9,} | popup_fns: {book_fns:>3}"
         )
 
     avail_counts = {}

@@ -514,7 +514,8 @@
   // Combined non-overlapping inline tokenizer preserving every character
   const INLINE_TOKEN_SPLIT_RE = new RegExp(
     '(' +
-      PAGE_TAG_INNER +
+      '\\{\\{FN:[0-9٠-٩]+\\}\\}' +
+      '|' + PAGE_TAG_INNER +
       '|﴿[^﴾]{1,900}﴾' +
       '|\\{[^\\{\\}]{2,900}\\}' +
       '|\\(\\([^()]{2,650}\\)\\)' +
@@ -688,6 +689,26 @@
       seenToken = true;
       const beforeCtx = segments.slice(Math.max(0, idx - 3), idx).join('');
       const afterCtx = segments.slice(idx + 1, Math.min(segments.length, idx + 4)).join('');
+
+      // 0. Interactive Inline Footnote Anchor {{FN:n}}
+      if (seg.startsWith('{{FN:') && seg.endsWith('}}')) {
+        const fnNumRaw = seg.slice(5, -2).trim();
+        const fnCtx = options.fnCtx;
+        if (fnCtx && fnCtx.map && window.EncyclopediaFootnotes) {
+          const entry = fnCtx.map.get(fnNumRaw) || fnCtx.map.get(toAscii(fnNumRaw));
+          if (entry) {
+            entry.used = true;
+            const fnId = window.EncyclopediaFootnotes.register('shuruh', {
+              num: entry.num,
+              text: entry.text,
+              page: entry.page || '',
+              source: fnCtx.sourceTitle || 'حاشية الشرح'
+            });
+            return window.EncyclopediaFootnotes.renderButton(fnId, entry.num);
+          }
+        }
+        return '';
+      }
 
       // 1. Inline Page Badge
       if (STANDALONE_PAGE_RE.test(seg)) {
@@ -931,7 +952,7 @@
     return merged;
   }
 
-  function renderSingleParagraphBlock(paraText, bookKey, rx) {
+  function renderSingleParagraphBlock(paraText, bookKey, rx, fnCtx) {
     const listMatch = LIST_MARKER_RE.exec(paraText);
     if (listMatch) {
       const markerTxt = listMatch[1].trim();
@@ -939,44 +960,79 @@
       return (
         `<div class="shuruh-list-item">` +
           `<span class="shuruh-list-marker">${hiWithRegex(markerTxt, rx)}</span>` +
-          `<div class="shuruh-list-content">${formatParagraphInline(restTxt, bookKey, rx, { allowLeadLabel: true })}</div>` +
+          `<div class="shuruh-list-content">${formatParagraphInline(restTxt, bookKey, rx, { allowLeadLabel: true, fnCtx })}</div>` +
         `</div>`
       );
     }
-    return `<p class="m-0 shuruh-para">${formatParagraphInline(paraText, bookKey, rx, { allowLeadLabel: true })}</p>`;
+    return `<p class="m-0 shuruh-para">${formatParagraphInline(paraText, bookKey, rx, { allowLeadLabel: true, fnCtx })}</p>`;
   }
 
-  function formatCommentaryBodyHtml(rawText, bookKey, rx) {
+  function appendFootnoteButtonsToLastBlock(htmlBlocks, btnsHtml) {
+    if (!btnsHtml) return;
+    for (let idx = htmlBlocks.length - 1; idx >= 0; idx--) {
+      if (/<\/p>$/.test(htmlBlocks[idx])) {
+        htmlBlocks[idx] = htmlBlocks[idx].replace(/<\/p>$/, btnsHtml + '</p>');
+        return;
+      }
+      if (/<\/div><\/div>$/.test(htmlBlocks[idx]) && htmlBlocks[idx].includes('shuruh-list-item')) {
+        htmlBlocks[idx] = htmlBlocks[idx].replace(/<\/div><\/div>$/, btnsHtml + '</div></div>');
+        return;
+      }
+    }
+    htmlBlocks.push(`<p class="m-0 shuruh-para">${btnsHtml}</p>`);
+  }
+
+  function formatCommentaryBodyHtml(rawText, bookKey, rx, cellFootnotes, bookTitle) {
     const text = String(rawText ?? '');
     if (!text.trim()) {
       return '<p class="text-xs text-[var(--muted-foreground)] m-0">لا يوجد نص متاح.</p>';
     }
 
+    const fnList = Array.isArray(cellFootnotes)
+      ? cellFootnotes.map((f, idx) => ({
+          num: String(f.num || (idx + 1)),
+          text: String(f.text || '').trim(),
+          page: f.page ? String(f.page) : '',
+          used: false
+        })).filter(f => f.text)
+      : [];
+    const fnMap = new Map();
+    for (const entry of fnList) {
+      fnMap.set(entry.num, entry);
+      fnMap.set(toAscii(entry.num), entry);
+    }
+    const fnCtx = {
+      map: fnMap,
+      sourceTitle: bookTitle ? `حاشية «${bookTitle}»` : 'حاشية الشرح'
+    };
+
     const blocks = reflowSegmentLines(text.split('\n'));
     const htmlBlocks = [];
     let i = 0;
+    let fallbackSeq = fnList.length;
 
     while (i < blocks.length) {
       const trimmed = blocks[i];
 
-      // 1. Consecutive [حاشية: ...] lines grouped into a scholarly footnote box
+      // 1. Legacy [حاشية: ...] lines: never dump at bottom; hide & anchor as interactive popup button on preceding paragraph
       if (FOOTNOTE_BRACKET_RE.test(trimmed)) {
-        const fnItems = [];
+        let legacyBtns = '';
         while (i < blocks.length && FOOTNOTE_BRACKET_RE.test(blocks[i])) {
           const parsedFn = parseFootnoteLine(blocks[i]);
-          if (parsedFn) fnItems.push(parsedFn);
+          if (parsedFn && window.EncyclopediaFootnotes) {
+            const numMatch = /^\(([0-9٠-٩]{1,3})\)\s*([\s\S]+)$/.exec(parsedFn);
+            const fnNum = numMatch ? numMatch[1] : String(++fallbackSeq);
+            const fnBody = numMatch ? numMatch[2].trim() : parsedFn;
+            const fnId = window.EncyclopediaFootnotes.register('shuruh', {
+              num: fnNum,
+              text: fnBody,
+              source: fnCtx.sourceTitle
+            });
+            legacyBtns += window.EncyclopediaFootnotes.renderButton(fnId, fnNum);
+          }
           i++;
         }
-        if (fnItems.length > 0) {
-          htmlBlocks.push(
-            `<aside class="shuruh-footnote-box" aria-label="حواشي وتعليقات">` +
-              `<div class="shuruh-footnote-header">حواشي المطبوع والتعليقات (${fnItems.length})</div>` +
-              `<div class="shuruh-footnote-list">` +
-                fnItems.map(fn => `<p class="shuruh-footnote-item">${formatParagraphInline(fn, bookKey, rx, { allowLeadLabel: false })}</p>`).join('') +
-              `</div>` +
-            `</aside>`
-          );
-        }
+        appendFootnoteButtonsToLastBlock(htmlBlocks, legacyBtns);
         continue;
       }
 
@@ -1038,7 +1094,7 @@
               const pLbl = mLine.slice(1, -1).trim();
               return `<span class="shuruh-page-badge shuruh-page-badge-inline">${hiWithRegex(pLbl, rx)}</span>`;
             }
-            return `<p class="m-0 shuruh-para">${renderTextWithInlinePages(mLine, rx)}</p>`;
+            return `<p class="m-0 shuruh-para">${formatParagraphInline(mLine, bookKey, rx, { allowLeadLabel: false, fnCtx })}</p>`;
           }).join('');
 
           htmlBlocks.push(
@@ -1067,7 +1123,7 @@
           `</div>`
         );
         if (trailingSharh) {
-          htmlBlocks.push(renderSingleParagraphBlock(trailingSharh, bookKey, rx));
+          htmlBlocks.push(renderSingleParagraphBlock(trailingSharh, bookKey, rx, fnCtx));
         }
         i++;
         continue;
@@ -1095,8 +1151,26 @@
       }
 
       // 6. Standard Paragraph or Numbered/Divided List Item
-      htmlBlocks.push(renderSingleParagraphBlock(trimmed, bookKey, rx));
+      htmlBlocks.push(renderSingleParagraphBlock(trimmed, bookKey, rx, fnCtx));
       i++;
+    }
+
+    // Attach any structured cell.footnotes that had no inline {{FN:n}} anchor cleanly to the end of the last paragraph
+    if (window.EncyclopediaFootnotes) {
+      let leftoverBtns = '';
+      for (const entry of fnList) {
+        if (!entry.used) {
+          entry.used = true;
+          const fnId = window.EncyclopediaFootnotes.register('shuruh', {
+            num: entry.num,
+            text: entry.text,
+            page: entry.page || '',
+            source: fnCtx.sourceTitle
+          });
+          leftoverBtns += window.EncyclopediaFootnotes.renderButton(fnId, entry.num);
+        }
+      }
+      appendFootnoteButtonsToLastBlock(htmlBlocks, leftoverBtns);
     }
 
     return htmlBlocks.join('');
@@ -1404,6 +1478,10 @@
     const idx = getShuruhIndex();
     if (!detailEl || !idx.ready || !activeSubs.length) return;
 
+    if (window.EncyclopediaFootnotes) {
+      window.EncyclopediaFootnotes.clearScope('shuruh');
+    }
+
     let activeSubIdx = activeSubs.findIndex(s => String(s.id) === String(shuruhState.selectedSubIssueId));
     if (activeSubIdx < 0) {
       activeSubIdx = 0;
@@ -1537,8 +1615,9 @@
             <div
               class="prose-ar shuruh-reading-surface${shuruhState.wideLineSpacing ? ' shuruh-spacing-wide' : ''}${!shuruhState.showInlinePages ? ' shuruh-hide-inline-pages' : ''}"
               style="font-size: ${fontRem}rem;"
+              dir="rtl"
             >
-              ${formatCommentaryBodyHtml(cell.text, book.key, rx)}
+              ${formatCommentaryBodyHtml(cell.text, book.key, rx, cell.footnotes, book.title)}
             </div>
           </div>
         `;
@@ -1978,7 +2057,7 @@
           const start = Math.max(0, pos - 85);
           const end = Math.min(cell.text.length, pos + firstMatch[0].length + 115);
           const snippet = (start > 0 ? '... ' : '') +
-            cell.text.slice(start, end).replace(/\s+/g, ' ').trim() +
+            cell.text.slice(start, end).replace(/\{\{FN:([0-9٠-٩]+)\}\}/g, '($1)').replace(/\s+/g, ' ').trim() +
             (end < cell.text.length ? ' ...' : '');
 
           results.push({
@@ -2311,13 +2390,19 @@
       ? (cell.pdfPageStart === cell.pdfPageEnd ? ` (PDF ص ${cell.pdfPageStart})` : ` (PDF ص ${cell.pdfPageStart}–${cell.pdfPageEnd})`)
       : '';
 
+    const cleanCopyText = String(cell.text || '').replace(/\{\{FN:([0-9٠-٩]+)\}\}/g, '($1)');
+    const fnSection = Array.isArray(cell.footnotes) && cell.footnotes.length
+      ? ['----------------------------------------', 'الحواشي:', ...cell.footnotes.map(f => `(${f.num}) ${f.text}`)]
+      : [];
+
     const payload = [
       `【${book.title} — ${book.author}】`,
       `المسألة الجزئية (${entry.sub.id}): ${entry.sub.title}`,
       `متن مختصر التحرير: ${entry.sub.matn}`,
       `العزو: ${cell.pageCitation || ''}${pdfInfo}${book.edition ? ` | ${book.edition}` : ''}`,
       `----------------------------------------`,
-      cell.text
+      cleanCopyText,
+      ...fnSection
     ].join('\n');
 
     if (typeof window.copyTextReliable === 'function') {

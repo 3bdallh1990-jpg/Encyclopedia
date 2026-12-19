@@ -12,8 +12,8 @@
   <meta property="og:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
   <meta property="og:description" content="من التأسيسِ والحفظِ إلى التحقيقِ والمقارنة.. أصولُ الحنابلةِ بينَ يديك. منصةٌ علميةٌ تفاعليةٌ تجمعُ شتاتَ أصولِ الحنابلةِ حولَ متنِ «مختصرِ التحرير»؛ تصهرُ أمهاتِ الشروحِ في شرحٍ موحَّدٍ مُحرَّر، وتضعُ بينَ يديكَ تسعةَ شروحٍ معتمدة، ومعجمَ المصطلحات، ونظامَ القواعد، وحقيبةَ النظمِ والتدريب، في بيئةٍ بحثيةٍ ذكيةٍ متكاملة." />
   <meta property="og:url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/" />
-  <meta property="og:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0014" />
-  <meta property="og:image:secure_url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0014" />
+  <meta property="og:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0124" />
+  <meta property="og:image:secure_url" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0124" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,10 +22,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="موسوعة الأصول الحنبلية — الشرح الموحّد لمتن «مختصر التحرير»" />
   <meta name="twitter:description" content="من التأسيسِ والحفظِ إلى التحقيقِ والمقارنة.. أصولُ الحنابلةِ بينَ يديك. منصةٌ علميةٌ تفاعليةٌ تجمعُ شتاتَ أصولِ الحنابلةِ حولَ متنِ «مختصرِ التحرير»؛ تصهرُ أمهاتِ الشروحِ في شرحٍ موحَّدٍ مُحرَّر، وتضعُ بينَ يديكَ تسعةَ شروحٍ معتمدة، ومعجمَ المصطلحات، ونظامَ القواعد، وحقيبةَ النظمِ والتدريب، في بيئةٍ بحثيةٍ ذكيةٍ متكاملة." />
-  <meta name="twitter:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0014" />
+  <meta name="twitter:image" content="https://3bdallh1990-jpg.github.io/Encyclopedia/assets/og-preview.jpg?v=20261219.0124" />
   <script>
     // Central Build Version for Automatic Cache Busting (updated via scripts/bump_build_version.py)
-    window.APP_BUILD_VERSION = '20261219.0014';
+    window.APP_BUILD_VERSION = '20261219.0124';
     window.withBuildVersion = function (url) {
       if (!url) return url;
       var v = encodeURIComponent(window.APP_BUILD_VERSION || '1');
@@ -633,36 +633,231 @@
       text-align: justify;
       text-justify: inter-word;
     }
-    .shuruh-footnote-box {
-      margin-top: 0.15rem;
-      padding: 0.65rem 0.9rem;
-      border-radius: 0.6rem;
-      background-color: color-mix(in srgb, var(--content) 82%, var(--card));
-      border: 1px solid var(--card-border);
-      border-right: 3px solid color-mix(in srgb, var(--muted-foreground) 65%, var(--primary));
-      font-size: 0.85em;
-      line-height: 1.85;
-      color: var(--muted-foreground);
+    /* ==================== RTL & BRACKET BIDI PROTECTION ==================== */
+    .prose-ar,
+    .matn-text,
+    .nizam-article-text,
+    .nizam-sharh-text,
+    .shuruh-reading-surface,
+    .shuruh-para,
+    .shuruh-list-content,
+    .shuruh-quoted-matn-body,
+    .enc-fn-popover-body {
+      direction: rtl;
+      unicode-bidi: isolate;
     }
-    .shuruh-footnote-header {
+    .shuruh-matn-inline,
+    .shuruh-ayah-inline,
+    .shuruh-ayah-ref,
+    .shuruh-editorial-brace,
+    .shuruh-page-badge,
+    .haqiba-matn-inline,
+    .enc-fn-btn {
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    /* ==================== INTERACTIVE POPUP FOOTNOTES (DESKTOP POPOVER + MOBILE MODAL) ==================== */
+    .enc-fn-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.32rem;
+      height: 1.32rem;
+      padding: 0 0.34rem;
+      margin: 0 0.16rem;
+      vertical-align: super;
+      font-family: "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+      font-size: 0.72em;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 12%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    /* Expanded invisible touch hit-target for comfortable finger tapping without disturbing line height */
+    .enc-fn-btn::after {
+      content: "";
+      position: absolute;
+      inset: -7px -5px;
+      border-radius: 999px;
+    }
+    .enc-fn-btn:hover,
+    .enc-fn-btn:focus-visible {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .enc-fn-btn[aria-expanded="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+      transform: translateY(-0.5px);
+    }
+    .enc-fn-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9980;
+      background-color: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .enc-fn-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (min-width: 640px) {
+      .enc-fn-backdrop {
+        background-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        pointer-events: none !important;
+      }
+    }
+    .enc-fn-popover {
+      position: fixed;
+      z-index: 9990;
+      width: min(24.5rem, calc(100vw - 1.5rem));
+      max-width: calc(100vw - 1.25rem);
+      background-color: var(--card);
+      color: var(--foreground);
+      border: 1.5px solid color-mix(in srgb, var(--primary) 38%, var(--border));
+      border-radius: 0.95rem;
+      box-shadow:
+        0 18px 42px -12px rgba(15, 23, 42, 0.28),
+        0 6px 16px -4px rgba(15, 23, 42, 0.14);
+      direction: rtl;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .enc-fn-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    @media (max-width: 639.98px) {
+      .enc-fn-popover {
+        left: 0.75rem !important;
+        right: 0.75rem !important;
+        top: auto !important;
+        bottom: max(0.85rem, env(safe-area-inset-bottom)) !important;
+        width: auto !important;
+        max-width: none !important;
+        border-radius: 1.1rem;
+        transform: translateY(18px);
+      }
+      .enc-fn-popover.is-open {
+        transform: translateY(0);
+      }
+    }
+    .enc-fn-popover-head {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.84em;
-      font-weight: 700;
-      color: var(--foreground);
-      opacity: 0.85;
-      margin-bottom: 0.32rem;
-      padding-bottom: 0.24rem;
-      border-bottom: 1px dashed var(--card-border);
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background-color: color-mix(in srgb, var(--primary) 8%, var(--content));
+      border-bottom: 1px solid var(--card-border);
     }
-    .shuruh-footnote-list {
+    .enc-fn-popover-title-wrap {
       display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
+      align-items: center;
+      gap: 0.42rem;
+      flex-wrap: wrap;
+      min-width: 0;
     }
-    .shuruh-footnote-item {
-      margin: 0;
+    .enc-fn-popover-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .enc-fn-popover-meta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted-foreground);
+    }
+    .enc-fn-popover-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--foreground);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .enc-fn-popover-close:hover,
+    .enc-fn-popover-close:focus-visible {
+      background-color: color-mix(in srgb, var(--error) 12%, var(--card));
+      border-color: var(--error);
+      color: var(--error);
+      outline: none;
+    }
+    .enc-fn-popover-body {
+      padding: 0.85rem 1rem;
+      font-family: "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.95;
+      color: var(--foreground);
+      max-height: min(46vh, 19rem);
+      overflow-y: auto;
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: break-word;
+    }
+    .enc-fn-popover-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      background-color: var(--content);
+      border-top: 1px solid var(--card-border);
+      font-size: 0.72rem;
+      color: var(--muted-foreground);
+    }
+    .enc-fn-copy-btn {
+      padding: 0.22rem 0.6rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--foreground);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .enc-fn-copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
     .shuruh-page-badge {
       display: inline-flex;
@@ -2467,10 +2662,10 @@
     تم النسخ بنجاح
   </div>
 
-<script src="./suggestions-config.js?v=20261219.0014"></script>
-<script src="./analytics-config.js?v=20261219.0014"></script>
-<script src="./data/subissues/manifest.js?v=20261219.0014"></script>
-<script src="./data/shuruh/manifest.js?v=20261219.0014"></script>
+<script src="./suggestions-config.js?v=20261219.0124"></script>
+<script src="./analytics-config.js?v=20261219.0124"></script>
+<script src="./data/subissues/manifest.js?v=20261219.0124"></script>
+<script src="./data/shuruh/manifest.js?v=20261219.0124"></script>
 <script>
 // ==================== DATA: 3 CORE BOOKS ====================
 const CORE_BOOKS = [
@@ -6271,6 +6466,7 @@ function switchTab(tabName, opts) {
   state.activeTab = tabName;
   closeMobileIndexDrawer();
   closeGlobalSearchDropdown();
+  if (window.EncyclopediaFootnotes) window.EncyclopediaFootnotes.close();
 
   if (tabName && tabName !== __lastTrackedTab && typeof window.trackEncyclopediaEvent === 'function') {
     __lastTrackedTab = tabName;
@@ -6616,8 +6812,257 @@ initNizamTab();
 initSuggestionsTab();
 updateFloatingMobileIndexBtn();
 </script>
-<script src="./data/haqiba-nazm-ui.js?v=20261219.0014"></script>
-<script src="./data/shuruh-mukhtasar-ui.js?v=20261219.0014"></script>
+<!-- Global Interactive Footnote Popover / Mobile Modal -->
+<div id="encFootnoteBackdrop" class="enc-fn-backdrop" aria-hidden="true"></div>
+<div
+  id="encFootnotePopover"
+  class="enc-fn-popover"
+  role="dialog"
+  aria-modal="false"
+  aria-hidden="true"
+  aria-labelledby="encFnPopoverTitle"
+  dir="rtl"
+>
+  <div class="enc-fn-popover-head">
+    <div class="enc-fn-popover-title-wrap">
+      <span id="encFnPopoverTitle" class="enc-fn-popover-badge">هامش</span>
+      <span id="encFnPopoverMeta" class="enc-fn-popover-meta"></span>
+    </div>
+    <button
+      type="button"
+      id="encFnPopoverClose"
+      class="enc-fn-popover-close"
+      aria-label="إغلاق الهامش"
+      title="إغلاق"
+    >×</button>
+  </div>
+  <div id="encFnPopoverBody" class="enc-fn-popover-body"></div>
+  <div class="enc-fn-popover-foot">
+    <span id="encFnPopoverSource">حاشية</span>
+    <button type="button" id="encFnPopoverCopy" class="enc-fn-copy-btn">نسخ الهامش</button>
+  </div>
+</div>
+<script>
+(function initEncyclopediaFootnotesEngine() {
+  const store = new Map();
+  let seq = 0;
+  let activeId = null;
+  let activeTrigger = null;
+
+  const backdrop = document.getElementById('encFootnoteBackdrop');
+  const popover = document.getElementById('encFootnotePopover');
+  const titleEl = document.getElementById('encFnPopoverTitle');
+  const metaEl = document.getElementById('encFnPopoverMeta');
+  const bodyEl = document.getElementById('encFnPopoverBody');
+  const sourceEl = document.getElementById('encFnPopoverSource');
+  const closeBtn = document.getElementById('encFnPopoverClose');
+  const copyBtn = document.getElementById('encFnPopoverCopy');
+
+  function toArabicIndic(val) {
+    const digits = '٠١٢٣٤٥٦٧٨٩';
+    return String(val ?? '').replace(/[0-9]/g, d => digits[Number(d)]);
+  }
+
+  function escHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function register(scope, item) {
+    const id = 'fn_' + (++seq);
+    store.set(id, {
+      scope: String(scope || 'global'),
+      num: String(item.num || ''),
+      text: String(item.text || '').trim(),
+      html: item.html ? String(item.html) : '',
+      page: item.page ? String(item.page) : '',
+      source: item.source ? String(item.source) : ''
+    });
+    return id;
+  }
+
+  function clearScope(scope) {
+    const sc = String(scope || 'global');
+    if (activeId) {
+      const cur = store.get(activeId);
+      if (cur && cur.scope === sc) close();
+    }
+    for (const [k, v] of store.entries()) {
+      if (v.scope === sc) store.delete(k);
+    }
+  }
+
+  function renderButton(id, displayNum) {
+    const labelNum = toArabicIndic(displayNum || '');
+    return (
+      `<button type="button" class="enc-fn-btn" data-enc-fn-id="${escHtml(id)}" ` +
+      `aria-haspopup="dialog" aria-expanded="false" ` +
+      `aria-label="عرض الهامش (${escHtml(labelNum)})" title="اضغط لعرض الهامش">` +
+      `${escHtml(labelNum)}</button>`
+    );
+  }
+
+  function positionPopover(triggerEl) {
+    if (!popover || !triggerEl) return;
+    if (window.innerWidth < 640) {
+      popover.style.top = '';
+      popover.style.left = '';
+      popover.setAttribute('aria-modal', 'true');
+      return;
+    }
+    popover.setAttribute('aria-modal', 'false');
+    const rect = triggerEl.getBoundingClientRect();
+    const popW = Math.min(392, window.innerWidth - 24);
+    popover.style.width = popW + 'px';
+
+    // Temporarily measure height
+    const popH = Math.min(popover.offsetHeight || 220, window.innerHeight - 28);
+    const margin = 12;
+    const gap = 8;
+
+    // Horizontal: align right edge near trigger button, clamped inside viewport
+    let left = rect.right - popW + 24;
+    if (left < margin) left = margin;
+    if (left + popW > window.innerWidth - margin) {
+      left = Math.max(margin, window.innerWidth - popW - margin);
+    }
+
+    // Vertical: prefer below trigger; flip above if insufficient room below
+    let top = rect.bottom + gap;
+    if (top + popH > window.innerHeight - margin) {
+      const aboveTop = rect.top - popH - gap;
+      if (aboveTop >= margin) {
+        top = aboveTop;
+      } else {
+        top = Math.max(margin, window.innerHeight - popH - margin);
+      }
+    }
+
+    popover.style.left = Math.round(left) + 'px';
+    popover.style.top = Math.round(top) + 'px';
+  }
+
+  function open(id, triggerEl) {
+    const item = store.get(id);
+    if (!item || !popover) return;
+
+    if (activeId === id && popover.classList.contains('is-open')) {
+      close();
+      return;
+    }
+
+    if (activeTrigger && activeTrigger !== triggerEl) {
+      activeTrigger.setAttribute('aria-expanded', 'false');
+    }
+
+    activeId = id;
+    activeTrigger = triggerEl || null;
+    if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'true');
+
+    const arNum = toArabicIndic(item.num);
+    titleEl.textContent = arNum ? `هامش (${arNum})` : 'هامش';
+    metaEl.textContent = item.page ? `[ص ${toArabicIndic(item.page)}]` : '';
+    metaEl.style.display = item.page ? '' : 'none';
+    if (item.html) {
+      bodyEl.innerHTML = item.html;
+    } else {
+      bodyEl.textContent = item.text;
+    }
+    sourceEl.textContent = item.source || 'حاشية توثيقية';
+    copyBtn.textContent = 'نسخ الهامش';
+
+    popover.setAttribute('aria-hidden', 'false');
+    backdrop.setAttribute('aria-hidden', 'false');
+    popover.classList.add('is-open');
+    backdrop.classList.add('is-open');
+
+    positionPopover(activeTrigger);
+    requestAnimationFrame(() => positionPopover(activeTrigger));
+  }
+
+  function close() {
+    if (!popover) return;
+    popover.classList.remove('is-open');
+    backdrop.classList.remove('is-open');
+    popover.setAttribute('aria-hidden', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+    if (activeTrigger) {
+      activeTrigger.setAttribute('aria-expanded', 'false');
+      activeTrigger = null;
+    }
+    activeId = null;
+  }
+
+  // Delegated click/tap handler for all inline footnote badges across the entire Encyclopedia
+  document.addEventListener('click', function onDocClickForFootnote(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('.enc-fn-btn[data-enc-fn-id]') : null;
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      open(btn.getAttribute('data-enc-fn-id'), btn);
+      return;
+    }
+    if (popover && popover.classList.contains('is-open')) {
+      if (!popover.contains(e.target)) {
+        close();
+      }
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (backdrop) backdrop.addEventListener('click', close);
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      const item = activeId ? store.get(activeId) : null;
+      if (!item) return;
+      const txt = (item.num ? `(${item.num}) ` : '') + item.text;
+      if (typeof window.copyTextReliable === 'function') {
+        window.copyTextReliable(txt);
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      copyBtn.textContent = 'تم النسخ ✓';
+      setTimeout(() => { copyBtn.textContent = 'نسخ الهامش'; }, 1400);
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && popover && popover.classList.contains('is-open')) {
+      close();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (popover && popover.classList.contains('is-open') && activeTrigger) {
+      positionPopover(activeTrigger);
+    }
+  }, { passive: true });
+
+  window.addEventListener('scroll', function () {
+    if (popover && popover.classList.contains('is-open') && activeTrigger && window.innerWidth >= 640) {
+      const rect = activeTrigger.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        close();
+      } else {
+        positionPopover(activeTrigger);
+      }
+    }
+  }, { passive: true });
+
+  window.EncyclopediaFootnotes = {
+    register,
+    clearScope,
+    renderButton,
+    open,
+    close
+  };
+})();
+</script>
+<script src="./data/haqiba-nazm-ui.js?v=20261219.0124"></script>
+<script src="./data/shuruh-mukhtasar-ui.js?v=20261219.0124"></script>
 <script>
 if (typeof window.initHaqibaTab === 'function') {
   window.initHaqibaTab();
