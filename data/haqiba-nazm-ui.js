@@ -2193,12 +2193,28 @@
     const fns = Array.isArray(footnotes) ? footnotes : [];
     const fnEngine = window.EncyclopediaFootnotes;
     const toAsc = s => String(s ?? '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-    let fnCursor = 0;
+    const sourceTitle = 'حاشية «فيض الخبير على النظم الصغير»';
+    const hasExplicitTokens = (paragraphs || []).some(p => String(p ?? '').includes('{{FN:'));
 
+    if (hasExplicitTokens && fnEngine && typeof fnEngine.renderInlineTokens === 'function') {
+      const enrichedFns = fns.map(f => ({
+        num: String(f.num || ''),
+        text: String(f.text || ''),
+        html: q ? hi(String(f.text || ''), q) : '',
+        page: f.page || (f.bookPage ? String(f.bookPage) : '')
+      }));
+      return (paragraphs || []).map(para => {
+        const p = String(para ?? '');
+        const rendered = fnEngine.renderInlineTokens(hi(p, q), enrichedFns, 'haqiba', sourceTitle);
+        return `<p class="m-0 leading-loose whitespace-pre-line prose-ar">${rendered}</p>`;
+      }).join('');
+    }
+
+    let fnCursor = 0;
     const renderLine = (para) => {
       const p = String(para ?? '');
       if (!fns.length || !fnEngine) {
-        return `<p class="m-0 leading-loose whitespace-pre-line">${hi(p, q)}</p>`;
+        return `<p class="m-0 leading-loose whitespace-pre-line prose-ar">${hi(p, q)}</p>`;
       }
 
       const re = /\(([0-9٠-٩]{1,2})\)/g;
@@ -2208,7 +2224,6 @@
 
       while ((m = re.exec(p)) !== null) {
         const idx = m.index;
-        // Skip numbered list markers at line start, after whitespace, or after opening quote / و
         if (idx === 0) continue;
         const prev = p[idx - 1];
         if (/[\s(]/.test(prev)) continue;
@@ -2222,8 +2237,9 @@
           const fnId = fnEngine.register('haqiba', {
             num: fn.num,
             text: fn.text,
-            page: fn.bookPage,
-            source: 'حاشية «فيض الخبير على النظم الصغير»'
+            html: q ? hi(String(fn.text || ''), q) : '',
+            page: fn.page || fn.bookPage,
+            source: sourceTitle
           });
           out += hi(p.slice(lastIdx, idx), q);
           out += fnEngine.renderButton(fnId, fn.num);
@@ -2232,28 +2248,10 @@
       }
 
       out += hi(p.slice(lastIdx), q);
-      return `<p class="m-0 leading-loose whitespace-pre-line">${out}</p>`;
+      return `<p class="m-0 leading-loose whitespace-pre-line prose-ar">${out}</p>`;
     };
 
-    const htmlParts = (paragraphs || []).map(renderLine);
-
-    // Defensive fallback: if any footnote remained unmatched, attach its popup button cleanly at end of last paragraph
-    if (fnEngine && fnCursor < fns.length && htmlParts.length > 0) {
-      let extraBtns = '';
-      while (fnCursor < fns.length) {
-        const fn = fns[fnCursor++];
-        const fnId = fnEngine.register('haqiba', {
-          num: fn.num,
-          text: fn.text,
-          page: fn.bookPage,
-          source: 'حاشية «فيض الخبير على النظم الصغير»'
-        });
-        extraBtns += fnEngine.renderButton(fnId, fn.num);
-      }
-      htmlParts[htmlParts.length - 1] = htmlParts[htmlParts.length - 1].replace(/<\/p>$/, extraBtns + '</p>');
-    }
-
-    return htmlParts.join('');
+    return (paragraphs || []).map(renderLine).join('');
   }
 
   function renderSection8Fayd(q, qNorm) {
@@ -2289,7 +2287,7 @@
                 فيض الخبير على النظم الصغير — للشيخ الفاضل محمد بن عبد الله بن أحمد الملحم
               </h4>
               <p class="text-xs text-[var(--muted-foreground)] prose-ar m-0">
-                شرحٌ أصوليٌّ حنبليٌّ محرَّرٌ مبسوطٌ يعتني بتحرير المعتمد في مذهب الحنابلة من «شرح الكوكب المنير» و«التحبير»، وتفصيل القيود والأمثلة والأدلة، مع <strong>${toArabicIndic(fayd.totalFootnotes)}</strong> حاشية تحقيقية منبثقة داخل المتن.
+                شرحٌ أصوليٌّ حنبليٌّ محرَّرٌ مبسوطٌ يعتني بتحرير المعتمد في مذهب الحنابلة من «شرح الكوكب المنير» و«التحبير»، وتفصيل القيود والأمثلة والأدلة، مع <strong>${toArabicIndic(fayd.totalFootnotes)}</strong> حاشية تحقيقية منبثقة داخل المتن (مشمولة في البحث).
               </p>
             </div>
             <div class="flex items-center gap-2 flex-wrap shrink-0">
@@ -2328,7 +2326,7 @@
               <div class="font-bold text-[var(--chart-1)] pb-1.5 border-b border-[var(--card-border)]">
                 مقدمة الشيخ محمد الملحم وطريقته الثمانية في الشرح (ص ١٩٧–١٩٩)
               </div>
-              ${(fayd.sharhIntro.paragraphs || []).map(p => `<p class="m-0 leading-loose">${esc(p)}</p>`).join('')}
+              ${(fayd.sharhIntro.paragraphs || []).map(p => `<p class="m-0 leading-loose prose-ar">${esc(p)}</p>`).join('')}
             </div>
           ` : ''}
         </div>
@@ -2342,8 +2340,34 @@
             ${visible.map(u => {
               const uVerses = (u.verseNums || []).map(vn => d.verseByNum.get(vn)).filter(Boolean);
               const vTag = (u.verseNums || []).join(' ');
+              const matchedFns = qNorm
+                ? (u.footnotes || []).filter(fn => normAr(fn.text || '').includes(qNorm))
+                : [];
+              const fnMatchBannerHtml = matchedFns.length ? `
+                <div class="p-3 rounded-xl tint-warning border space-y-1.5 text-xs">
+                  <div class="font-bold text-[var(--warning)]">مطابقات البحث في هوامش هذا المبحث (${toArabicIndic(matchedFns.length)}):</div>
+                  <div class="space-y-1.5">
+                    ${matchedFns.slice(0, 5).map(fn => {
+                      const fnEngine = window.EncyclopediaFootnotes;
+                      const fnId = fnEngine ? fnEngine.register('haqiba', {
+                        num: fn.num,
+                        text: fn.text,
+                        html: hi(fn.text || '', q),
+                        page: fn.page || fn.bookPage,
+                        source: 'حاشية «فيض الخبير على النظم الصغير»'
+                      }) : '';
+                      return `
+                        <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] flex items-start gap-2 prose-ar">
+                          ${fnId ? fnEngine.renderButton(fnId, fn.num) : `<span class="font-bold text-[var(--primary)]">(${toArabicIndic(fn.num)})</span>`}
+                          <span class="flex-1 text-[var(--foreground)]">${hi(fn.text || '', q)}${fn.bookPage ? ` <span class="text-[11px] text-[var(--muted-foreground)]">[ص ${toArabicIndic(fn.bookPage)}]</span>` : ''}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : '';
               return `
-                <article data-fayd-verses="${esc(vTag)}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-3.5 hover:border-[var(--primary)] transition">
+                <article id="haqiba-fayd-unit-${u.id}" data-fayd-verses="${esc(vTag)}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-3.5 hover:border-[var(--primary)] transition">
                   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
                     <div class="space-y-1">
                       <div class="flex items-center gap-1.5 flex-wrap text-xs">
@@ -2366,6 +2390,8 @@
                       ${uVerses.map(v => renderBaytRowHtml(v.num, v.sadr, v.ajuz, q, { compact: true })).join('')}
                     </div>
                   ` : ''}
+
+                  ${fnMatchBannerHtml}
 
                   <div class="space-y-2.5 nizam-sharh-text text-sm sm:text-[0.98rem]">
                     ${renderFaydParagraphsWithPopupFootnotes(u.paragraphs, u.footnotes, q)}
@@ -2409,6 +2435,24 @@
     haqibaState.faydUnitFilter = val || 'all';
     haqibaState.faydLimit = 20;
     renderActiveHaqibaSection();
+  };
+
+  window.jumpToHaqibaFaydUnit = function (unitId, queryToKeep) {
+    haqibaState.activeSection = 'fayd_alkhabir';
+    haqibaState.lessonFilter = 'all';
+    haqibaState.axisFilter = 'all';
+    haqibaState.faydUnitFilter = String(unitId);
+    haqibaState.faydLimit = 20;
+    if (typeof queryToKeep === 'string') {
+      haqibaState.query = queryToKeep;
+      const inp = document.getElementById('haqibaSearchInput');
+      if (inp) inp.value = queryToKeep;
+    }
+    if (typeof window.renderHaqibaTab === 'function') window.renderHaqibaTab();
+    setTimeout(() => {
+      const el = document.getElementById(`haqiba-fayd-unit-${unitId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 90);
   };
 
   window.loadMoreHaqibaFayd = function (step) {

@@ -301,6 +301,11 @@
       const c = cellMap[k];
       if (c && c.available && c.text) {
         parts.push(c.pageCitation || '', c.text);
+        if (Array.isArray(c.footnotes) && c.footnotes.length) {
+          for (const fn of c.footnotes) {
+            if (fn && fn.text) parts.push(fn.text);
+          }
+        }
       }
     });
     const norm = normAr(parts.join(' '));
@@ -610,6 +615,7 @@
         const fnId = window.EncyclopediaFootnotes.register('shuruh', {
           num: entry.num,
           text: entry.text,
+          html: fnCtx.rx ? hiWithRegex(entry.text, fnCtx.rx) : '',
           page: entry.page || '',
           source: fnCtx.sourceTitle || 'حاشية الشرح'
         });
@@ -1010,6 +1016,7 @@
     }
     const fnCtx = {
       map: fnMap,
+      rx: rx || null,
       sourceTitle: bookTitle ? `حاشية «${bookTitle}»` : 'حاشية الشرح'
     };
 
@@ -1538,7 +1545,18 @@
         ? Boolean(shuruhState.openBooks[book.key])
         : Boolean(shuruhState.openUnavailableInfo[book.key]);
 
-      const matchCount = (isAvail && rx) ? countMatchesWithRegex(cell.text, rx) : 0;
+      const textMatchCount = (isAvail && rx) ? countMatchesWithRegex(cell.text, rx) : 0;
+      const matchedCellFootnotes = (isAvail && rx && Array.isArray(cell.footnotes) && cell.footnotes.length)
+        ? cell.footnotes.filter(fn => {
+            if (!fn || !fn.text) return false;
+            rx.lastIndex = 0;
+            return rx.test(fn.text);
+          })
+        : [];
+      const fnMatchCount = (isAvail && rx && matchedCellFootnotes.length)
+        ? matchedCellFootnotes.reduce((acc, fn) => acc + countMatchesWithRegex(fn.text, rx), 0)
+        : 0;
+      const matchCount = textMatchCount + fnMatchCount;
       const bookDriveUrl = cell.driveUrl || book.driveUrl || '';
       const dispNum = book.groupOrder || book.order;
 
@@ -1564,6 +1582,32 @@
               >الجزئية ${esc(partnerSid)} ←</button>
             `;
           }).join('')}
+        </div>
+      ` : '';
+
+      const fnSearchMatchesHtml = (isAvail && isOpen && matchedCellFootnotes.length > 0 && window.EncyclopediaFootnotes) ? `
+        <div class="px-3.5 py-2.5 rounded-xl tint-warning border space-y-1.5 text-xs">
+          <div class="font-bold text-[var(--warning)]">
+            مطابقات البحث داخل حواشي هذا الشرح (${matchedCellFootnotes.length} ${matchedCellFootnotes.length === 1 ? 'حاشية' : 'حواشٍ'}):
+          </div>
+          <div class="space-y-1.5">
+            ${matchedCellFootnotes.slice(0, 6).map(fn => {
+              const fnId = window.EncyclopediaFootnotes.register('shuruh', {
+                num: fn.num,
+                text: fn.text,
+                html: hiWithRegex(fn.text, rx),
+                page: fn.page || '',
+                source: `حاشية «${book.title}»`
+              });
+              return `
+                <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] flex items-start gap-2 prose-ar">
+                  ${window.EncyclopediaFootnotes.renderButton(fnId, fn.num)}
+                  <span class="flex-1 text-[var(--foreground)]">${hiWithRegex(fn.text, rx)}${fn.page ? ` <span class="text-[11px] text-[var(--muted-foreground)]">[${esc(fn.page)}]</span>` : ''}</span>
+                </div>
+              `;
+            }).join('')}
+            ${matchedCellFootnotes.length > 6 ? `<div class="text-[11px] text-[var(--muted-foreground)]">وهناك ${matchedCellFootnotes.length - 6} حواشٍ مطابقة أخرى داخل النص (تظهر مميّزة عند فتح رقم الهامش).</div>` : ''}
+          </div>
         </div>
       ` : '';
 
@@ -1617,6 +1661,7 @@
             </div>
 
             ${sharedHtml}
+            ${fnSearchMatchesHtml}
 
             <!-- Full Unabridged Formatted Commentary Text -->
             <div
@@ -2063,14 +2108,49 @@
 
         rx.lastIndex = 0;
         const firstMatch = rx.exec(cell.text);
-        if (firstMatch) {
-          const count = countMatchesWithRegex(cell.text, rx);
-          const pos = firstMatch.index;
-          const start = Math.max(0, pos - 85);
-          const end = Math.min(cell.text.length, pos + firstMatch[0].length + 115);
-          const snippet = (start > 0 ? '... ' : '') +
-            cell.text.slice(start, end).replace(/\{\{FN:([0-9٠-٩]+)\}\}/g, '($1)').replace(/\s+/g, ' ').trim() +
-            (end < cell.text.length ? ' ...' : '');
+        const textCount = firstMatch ? countMatchesWithRegex(cell.text, rx) : 0;
+
+        let fnCount = 0;
+        let firstFnMatch = null;
+        if (Array.isArray(cell.footnotes) && cell.footnotes.length) {
+          for (const fn of cell.footnotes) {
+            if (!fn || !fn.text) continue;
+            rx.lastIndex = 0;
+            const fm = rx.exec(fn.text);
+            if (fm) {
+              fnCount += countMatchesWithRegex(fn.text, rx);
+              if (!firstFnMatch) {
+                const fPos = fm.index;
+                const fStart = Math.max(0, fPos - 75);
+                const fEnd = Math.min(fn.text.length, fPos + fm[0].length + 105);
+                firstFnMatch = {
+                  num: String(fn.num || ''),
+                  page: fn.page ? String(fn.page) : '',
+                  snippet: (fStart > 0 ? '... ' : '') +
+                    fn.text.slice(fStart, fEnd).replace(/\s+/g, ' ').trim() +
+                    (fEnd < fn.text.length ? ' ...' : '')
+                };
+              }
+            }
+          }
+        }
+
+        if (textCount > 0 || fnCount > 0) {
+          let snippet = '';
+          if (firstMatch) {
+            const pos = firstMatch.index;
+            const start = Math.max(0, pos - 85);
+            const end = Math.min(cell.text.length, pos + firstMatch[0].length + 115);
+            snippet = (start > 0 ? '... ' : '') +
+              cell.text.slice(start, end).replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '').replace(/\s+/g, ' ').trim() +
+              (end < cell.text.length ? ' ...' : '');
+          } else if (firstFnMatch) {
+            snippet = firstFnMatch.snippet;
+          }
+
+          const matchScope = (textCount > 0 && fnCount > 0)
+            ? 'both'
+            : (fnCount > 0 ? 'footnotes' : 'text');
 
           results.push({
             parentId: entry.parent.id,
@@ -2082,7 +2162,11 @@
             bookTitle: book.title,
             bookAuthor: book.author,
             pageCitation: cell.pageCitation,
-            matchCount: count,
+            matchCount: textCount + fnCount,
+            textMatchCount: textCount,
+            fnMatchCount: fnCount,
+            matchScope,
+            firstFnMatch,
             snippet
           });
         }
@@ -2121,7 +2205,7 @@
       panel.innerHTML = `
         <div class="p-4 sm:p-5 space-y-2.5 text-center">
           <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">
-            جارٍ فحص نصوص الشروح التسعة كاملةً (${shuruhState.deepSearchLoadedCount} من ${shuruhState.deepSearchTotalChunks} حزمة — ${pct}%)...
+            جارٍ فحص نصوص الشروح التسعة وحواشيها كاملةً (${shuruhState.deepSearchLoadedCount} من ${shuruhState.deepSearchTotalChunks} حزمة — ${pct}%)...
           </div>
           <div class="w-full max-w-md mx-auto h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
             <div class="h-full bg-[var(--primary)] transition-all" style="width: ${pct}%"></div>
@@ -2157,7 +2241,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-3 border-b border-[var(--card-border)]">
           <div class="space-y-0.5">
             <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
-              نتائج البحث الشامل في نصوص الشروح التسعة عن «<span class="text-[var(--primary)]">${esc(q)}</span>»:
+              نتائج البحث الشامل في نصوص الشروح التسعة وحواشيها عن «<span class="text-[var(--primary)]">${esc(q)}</span>»:
               <span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-xs mr-1">${list.length} موضع</span>
             </div>
             ${list.length > 80 ? `<div class="text-[11px] text-[var(--muted-foreground)]">يُعرض أول 80 موضعاً مطابقاً؛ يمكنك تضييق البحث باختيار شرح محدّد.</div>` : ''}
@@ -2178,11 +2262,17 @@
 
         ${shown.length === 0 ? `
           <div class="p-4 text-center text-xs text-[var(--muted-foreground)]">
-            لم يُعثر على مطابقات لعبارة «${esc(q)}» في النطاق المحدد.
+            لم يُعثر على مطابقات لعبارة «${esc(q)}» في المتون أو الحواشي ضمن النطاق المحدد.
           </div>
         ` : `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1">
-            ${shown.map(r => `
+            ${shown.map(r => {
+              const scopeBadge = r.matchScope === 'footnotes'
+                ? `<span class="px-2 py-0.5 rounded tint-warning border text-[var(--warning)] font-bold">في الهامش (${esc(r.firstFnMatch ? r.firstFnMatch.num : '')})${r.firstFnMatch && r.firstFnMatch.page ? ` • ${esc(r.firstFnMatch.page)}` : ''}</span>`
+                : (r.matchScope === 'both'
+                  ? `<span class="px-2 py-0.5 rounded tint-chart1 border text-[var(--chart-1)] font-bold">في المتن (${r.textMatchCount}) والهوامش (${r.fnMatchCount})</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-semibold">في المتن</span>`);
+              return `
               <button
                 type="button"
                 onclick="openDeepSearchResult(${r.parentId}, '${esc(r.subId)}', '${esc(r.bookKey)}')"
@@ -2190,14 +2280,21 @@
               >
                 <div class="flex items-center justify-between gap-2 flex-wrap text-[11px]">
                   <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">جزئية ${esc(r.subId)}</span>
+                  ${scopeBadge}
                   <span class="font-bold text-[var(--success)]">${esc(r.pageCitation)}</span>
                   <span class="text-[var(--warning)] font-bold">${r.matchCount} مطابقة</span>
                 </div>
                 <div class="text-xs font-bold text-[var(--foreground)]">${r.bookOrder}. ${esc(r.bookTitle)} — <span class="text-[var(--primary)]">${esc(r.bookAuthor.split('(')[0].trim())}</span></div>
                 <div class="text-[11px] text-[var(--muted-foreground)]">${esc(r.subTitle)}</div>
                 <p class="text-xs prose-ar text-[var(--foreground)] m-0 pt-1 border-t border-[var(--card-border)]">${hiWithRegex(r.snippet, rx)}</p>
+                ${(r.matchScope === 'both' && r.firstFnMatch) ? `
+                  <p class="text-[11px] prose-ar text-[var(--muted-foreground)] m-0 pt-1 border-t border-dashed border-[var(--card-border)]">
+                    <strong class="text-[var(--warning)]">حاشية (${esc(r.firstFnMatch.num)}):</strong> ${hiWithRegex(r.firstFnMatch.snippet, rx)}
+                  </p>
+                ` : ''}
               </button>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `}
       </div>
@@ -2379,7 +2476,8 @@
     const subs = getSubsForParent(parentId) || [];
     const sub = subs.find(s => String(s.id) === String(subId));
     if (!sub) return;
-    const txt = `متن «مختصر التحرير» لابن النجار الفتوحي — المسألة الجزئية (${sub.id}: ${sub.shortTitle || sub.title}):\n${sub.matn}`;
+    const cleanMatn = String(sub.matn || '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
+    const txt = `متن «مختصر التحرير» لابن النجار الفتوحي — المسألة الجزئية (${sub.id}: ${sub.shortTitle || sub.title}):\n${cleanMatn}`;
     if (typeof window.copyTextReliable === 'function') {
       window.copyTextReliable(txt, `تم نسخ متن الجزئية (${sub.id})`);
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2402,15 +2500,16 @@
       ? (cell.pdfPageStart === cell.pdfPageEnd ? ` (PDF ص ${cell.pdfPageStart})` : ` (PDF ص ${cell.pdfPageStart}–${cell.pdfPageEnd})`)
       : '';
 
-    const cleanCopyText = String(cell.text || '').replace(/\{\{FN:([0-9٠-٩]+)\}\}/g, '($1)');
+    const cleanCopyText = String(cell.text || '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
+    const cleanMatn = String(entry.sub.matn || '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
     const fnSection = Array.isArray(cell.footnotes) && cell.footnotes.length
-      ? ['----------------------------------------', 'الحواشي:', ...cell.footnotes.map(f => `(${f.num}) ${f.text}`)]
+      ? ['----------------------------------------', 'الحواشي:', ...cell.footnotes.map(f => `(${f.num})${f.page ? ` [${f.page}]` : ''} ${f.text}`)]
       : [];
 
     const payload = [
       `【${book.title} — ${book.author}】`,
       `المسألة الجزئية (${entry.sub.id}): ${entry.sub.title}`,
-      `متن مختصر التحرير: ${entry.sub.matn}`,
+      `متن مختصر التحرير: ${cleanMatn}`,
       `العزو: ${cell.pageCitation || ''}${pdfInfo}${book.edition ? ` | ${book.edition}` : ''}`,
       `----------------------------------------`,
       cleanCopyText,
