@@ -1591,6 +1591,10 @@
               <span class="hidden md:inline">9. الأعلام والمصادر الأصولية الحنبلية (104 علماً • 28 مصدراً)</span>
               <span class="md:hidden">9. الأعلام والمصادر</span>
             </button>
+            <button data-tab="tatawwur" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
+              <span class="hidden md:inline">11. تطور المسائل الأصولية عند الحنابلة (502 مسألة • تجريبي)</span>
+              <span class="md:hidden">11. تطور المسائل</span>
+            </button>
             <button data-tab="suggestions" class="nav-tab inactive-tab px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition">
               <span class="hidden md:inline">10. الاقتراحات والملاحظات</span>
               <span class="md:hidden">10. الاقتراحات</span>
@@ -1616,6 +1620,7 @@
           <button type="button" data-mobile-tab="haqiba" onclick="switchTab('haqiba');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">7. حقيبة النظم الصغير</button>
           <button type="button" data-mobile-tab="shuruh" onclick="switchTab('shuruh');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">8. الشروح التسعة</button>
           <button type="button" data-mobile-tab="aalam" onclick="switchTab('aalam');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">9. الأعلام والمصادر</button>
+          <button type="button" data-mobile-tab="tatawwur" onclick="switchTab('tatawwur');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">11. تطور المسائل الأصولية</button>
           <button type="button" data-mobile-tab="suggestions" onclick="switchTab('suggestions');toggleMobileTabsMenu(false)" class="mobile-menu-tab text-right px-2.5 py-2 rounded-lg border font-semibold">10. الاقتراحات والملاحظات</button>
         </div>
       </div>
@@ -2698,6 +2703,11 @@
       <div id="aalamMasadirRoot" class="space-y-5">
         <!-- Dynamically populated by data/tahbir-aalam-masadir-ui.js -->
       </div>
+    </section>
+
+    <!-- ==================== TAB 11: EVOLUTION OF HANBALI USUL ISSUES ==================== -->
+    <section id="tab-tatawwur" class="hidden space-y-5">
+      <div id="tatawwurRoot" class="space-y-5"></div>
     </section>
 
     <!-- ==================== TAB 10: VISITOR SUGGESTIONS & NOTES ==================== -->
@@ -7391,7 +7401,7 @@ function applyHashRoute(rawHash) {
   }).filter(Boolean);
   if (!parts.length) return false;
 
-  const validTabs = ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'aalam', 'suggestions'];
+  const validTabs = ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'aalam', 'suggestions', 'tatawwur'];
   const tab = parts[0].toLowerCase();
   if (!validTabs.includes(tab)) return false;
 
@@ -7475,6 +7485,9 @@ function applyHashRoute(rawHash) {
       } else if (typeof window.renderAalamTab === 'function') {
         window.renderAalamTab();
       }
+    } else if (tab === 'tatawwur') {
+      switchTab('tatawwur', { skipScroll: true, skipHash: true });
+      if (typeof window.openTatawwurFromHash === 'function') window.openTatawwurFromHash(parts[1] || '');
     } else {
       switchTab(tab, { skipHash: true });
     }
@@ -7516,7 +7529,7 @@ function switchTab(tabName, opts) {
   });
   syncMobileMenuActiveTab();
 
-  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'aalam', 'suggestions'].forEach(t => {
+  ['analysis', 'sharh', 'comparator', 'roadmap', 'glossary', 'nizam', 'haqiba', 'shuruh', 'aalam', 'suggestions', 'tatawwur'].forEach(t => {
     const el = document.getElementById(`tab-${t}`);
     if (el) el.classList.toggle('hidden', t !== tabName);
   });
@@ -7549,6 +7562,7 @@ function switchTab(tabName, opts) {
   if (tabName === 'aalam' && typeof window.renderAalamTab === 'function') {
     window.renderAalamTab();
   }
+  if (tabName === 'tatawwur' && typeof window.renderTatawwurTab === 'function') window.renderTatawwurTab();
   if (tabName === 'suggestions') renderLocalSuggestionsList();
 
   updateFloatingMobileIndexBtn();
@@ -8135,6 +8149,7 @@ updateFloatingMobileIndexBtn();
 <script src="./data/haqiba-nazm-ui.js?v=20261219.1459"></script>
 <script src="./data/tahbir-aalam-masadir-data.js?v=20261219.1459"></script>
 <script src="./data/tahbir-aalam-masadir-ui.js?v=20261219.1459"></script>
+<script src="./data/tatawwur-ui.js?v=20261220.1"></script>
 <script src="./data/shuruh-mukhtasar-ui.js?v=20261219.1459"></script>
 <script>
 if (typeof window.initAalamTab === 'function') {
