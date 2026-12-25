@@ -1,8 +1,12 @@
-const CACHE_NAME = 'encyclopedia-v5';
+const CACHE_NAME = 'encyclopedia-v6';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
-  '/Encyclopedia/manifest.webmanifest'
+  '/Encyclopedia/manifest.webmanifest',
+  '/Encyclopedia/favicon.ico',
+  '/Encyclopedia/apple-touch-icon.png',
+  '/Encyclopedia/assets/logo-emblem.webp',
+  '/Encyclopedia/assets/logo-full.webp'
 ];
 
 self.addEventListener('install', (e) => {

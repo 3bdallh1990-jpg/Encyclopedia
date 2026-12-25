@@ -47,7 +47,7 @@ def bump_version(new_version: str, dry_run: bool = False) -> None:
     updated, count_var = ver_re.subn(rf"\g<1>{new_version}\g<3>", content, count=1)
 
     # 2. Update all local script/asset ?v=... query parameters referencing the build version
-    query_re = re.compile(r"(\.(?:js|css|jpg|png|svg)\?v=)([A-Za-z0-9._-]+)")
+    query_re = re.compile(r"(\.(?:js|css|jpg|png|svg|webp|ico)\?v=)([A-Za-z0-9._-]+)")
     updated, count_qs = query_re.subn(rf"\g<1>{new_version}", updated)
 
     if dry_run:

@@ -331,11 +331,18 @@
     return audioEl;
   }
 
+  function brandLogoUrl(file) {
+    const raw = './assets/' + file;
+    return typeof window.withBuildVersion === 'function' ? window.withBuildVersion(raw) : raw;
+  }
+
   function buildOverlayHtml(shot) {
     if (shot.heroCard) {
       return `
         <div class="iv-center-card iv-center-card--hero">
-          <div class="iv-crest-mark" aria-hidden="true">أ</div>
+          <div class="iv-brand-logo-wrap">
+            <img class="iv-brand-logo" src="${brandLogoUrl('logo-full.webp')}" alt="شعار موسوعة الأصول الحنبلية" width="160" height="169" decoding="async" />
+          </div>
           <div class="iv-card-kicker">${shot.heroCard.kicker}</div>
           <div class="iv-card-title">${shot.heroCard.title}</div>
           <div class="iv-card-divider" aria-hidden="true"><span>◆</span></div>
@@ -360,7 +367,9 @@
     if (shot.outroCard) {
       return `
         <div class="iv-center-card iv-center-card--hero">
-          <div class="iv-crest-mark" aria-hidden="true">أ</div>
+          <div class="iv-brand-logo-wrap">
+            <img class="iv-brand-logo" src="${brandLogoUrl('logo-full.webp')}" alt="شعار موسوعة الأصول الحنبلية" width="160" height="169" decoding="async" />
+          </div>
           <div class="iv-card-kicker">مجاناً لطلاب العلم والباحثين</div>
           <div class="iv-card-title">موسوعة الأصول الحنبلية</div>
           <div class="iv-card-divider" aria-hidden="true"><span>◆</span></div>
@@ -808,7 +817,9 @@
           <!-- Welcoming Poster Overlay before first Play -->
           <div id="ivPosterOverlay" class="iv-poster-overlay">
             <div class="iv-poster-card">
-              <div class="iv-crest-mark" aria-hidden="true">أ</div>
+              <div class="iv-brand-logo-wrap">
+                <img class="iv-brand-logo" src="${brandLogoUrl('logo-full.webp')}" alt="الشعار الرسمي لموسوعة الأصول الحنبلية" width="170" height="180" loading="lazy" decoding="async" />
+              </div>
               <div class="iv-card-kicker">الفيديو التعريفي والتعليمي الرسمي • ٣:٠٠</div>
               <div class="iv-card-title">موسوعة الأصول الحنبلية</div>
               <div class="iv-card-sub">التعريف بالموسوعة • آلية العمل • جولة مقربة في الأقسام الثمانية</div>

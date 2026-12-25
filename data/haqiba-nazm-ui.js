@@ -551,7 +551,7 @@
         </div>
 
         <!-- Embedded Video Stage (Click-to-Mount or Live iframe) -->
-        <div class="rounded-xl overflow-hidden border border-[var(--card-border)] bg-slate-950">
+        <div class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--card)]">
           ${haqibaState.playerMounted && activeYtId ? `
             <div class="aspect-video w-full">
               <iframe
@@ -563,14 +563,17 @@
               ></iframe>
             </div>
           ` : `
-            <div class="aspect-video w-full relative flex flex-col items-center justify-center p-5 text-center text-white bg-gradient-to-b from-slate-900 to-teal-950">
-              <div class="text-xs font-semibold text-teal-300 mb-1.5">المشغّل المرئي المدمج — الوحدة ${toArabicIndic(unit.unitNum)} من ٣٠</div>
-              <div class="text-sm sm:text-base font-bold max-w-lg mb-4 leading-relaxed">${esc(activeYtTitle)}</div>
+            <div class="aspect-video w-full relative flex flex-col items-center justify-center p-5 text-center text-[var(--foreground)]" style="background: radial-gradient(ellipse 80% 70% at 50% 15%, color-mix(in srgb, var(--brand-turquoise-soft, #66C2BA) 16%, transparent), transparent 72%), linear-gradient(160deg, var(--card) 0%, var(--background) 58%, var(--content) 100%);">
+              <div class="w-12 h-12 rounded-xl overflow-hidden border border-[#D4A347]/70 bg-[#FAF6EE] shadow-sm mb-2.5">
+                <img src="${typeof window.withBuildVersion === 'function' ? window.withBuildVersion('./assets/logo-emblem.webp') : './assets/logo-emblem.webp'}" alt="" aria-hidden="true" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+              </div>
+              <div class="text-xs font-bold text-[var(--primary)] mb-1">المشغّل المرئي المدمج — الوحدة ${toArabicIndic(unit.unitNum)} من ٣٠</div>
+              <div class="text-sm sm:text-base font-extrabold max-w-lg mb-4 leading-relaxed text-[var(--foreground)]">${esc(activeYtTitle)}</div>
               <div class="flex items-center gap-2.5 flex-wrap justify-center">
                 <button
                   type="button"
                   onclick="mountHaqibaVideoPlayer()"
-                  class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center gap-2 cursor-pointer"
+                  class="px-5 py-2.5 rounded-xl bg-[var(--primary)] hover:opacity-95 text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>▶ تشغيل المقطع داخل الصفحة</span>
                 </button>
@@ -1464,11 +1467,11 @@
     win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><title>إجازة النظم الصغير من مختصر التحرير</title>
       <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet"/>
       <style>
-        body{font-family:"Amiri",serif;padding:24px;color:#0f172a;direction:rtl;}
-        .box{border:3px double #0f766e;border-radius:16px;padding:28px;max-width:780px;margin:0 auto;}
-        h1,h2,h4{margin:6px 0;text-align:center;color:#0f766e;}
-        .haqiba-bayt-row{padding:5px 0;border-bottom:1px dashed #e2e8f0;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:700;}
-        @media print{body{padding:0;}}
+        body{font-family:"Amiri",serif;padding:24px;color:#2B231A;background:#FAF6EE;direction:rtl;}
+        .box{border:3px double #D4A347;background:#FAF6EE;border-radius:16px;padding:28px;max-width:780px;margin:0 auto;}
+        h1,h2,h4{margin:6px 0;text-align:center;color:#347E78;}
+        .haqiba-bayt-row{padding:5px 0;border-bottom:1px dashed #E5D1A8;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:700;}
+        @media print{body{padding:0;background:#fff;}}
       </style></head><body><div class="box">${sheet.innerHTML}</div><script>setTimeout(()=>window.print(),450);<\/script></body></html>`);
     win.document.close();
   };

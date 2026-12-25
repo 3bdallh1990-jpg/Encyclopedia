@@ -16,7 +16,7 @@
       num: 'المتن كاملاً',
       title: 'متن «مختصر التحرير» لابن النجار الفتوحي',
       subtitle: 'المشجرة الأصولية الجامعة للمقدمات والأبواب الثمانية عشر والخاتمة',
-      accent: '#0f766e',
+      accent: '#347E78',
       cats: null
     },
     {
@@ -25,7 +25,7 @@
       num: 'المقدمات',
       title: 'المقدمات ومبادئ أصول الفقه والمنطق الأصولي',
       subtitle: 'خطبة الكتاب، مبادئ الفن، الدليل، النظر، العلم، المعلوم، العقل، والحد',
-      accent: '#0d9488',
+      accent: '#469B94',
       cats: ['muqaddimat']
     },
     {
@@ -517,7 +517,7 @@
     const hasChildren = Array.isArray(node.children) && node.children.length > 0;
     const isCollapsed = hasChildren && mjState.collapsed.has(node.id);
     const clsExtra = `${isSelected ? ' is-selected' : ''}${isMatch ? ' is-match' : ''}`;
-    const accentStyle = `--mj-accent:${node.accent || '#0f766e'}`;
+    const accentStyle = `--mj-accent:${node.accent || '#347E78'}`;
 
     const toggleHtml = hasChildren
       ? `<button
@@ -671,7 +671,7 @@
 
         const cId = cb.getAttribute('data-branch-id');
         const cNode = mjState.nodeIndex.get(cId);
-        const color = (cNode && cNode.accent) || '#0f766e';
+        const color = (cNode && cNode.accent) || '#347E78';
 
         const cRect = childCard.getBoundingClientRect();
         const cx = isVert
