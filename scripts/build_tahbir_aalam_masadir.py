@@ -369,6 +369,17 @@ def main():
         clean_scholars.append(obj)
 
     clean_sources = []
+    optional_source_fields = [
+        "sourceScope",
+        "coreBadge",
+        "lineageBadge",
+        "lineageNote",
+        "encyclopediaRole",
+        "studyIntro",
+        "strengths",
+        "limitations",
+        "comparativeProfile",
+    ]
     for src in sources:
         obj = {
             "id": src["id"],
@@ -387,6 +398,9 @@ def main():
             "sampleSubissues": src["sampleSubissues"],
             "sampleCitations": src["sampleCitations"],
         }
+        for key in optional_source_fields:
+            if src.get(key):
+                obj[key] = src[key]
         clean_sources.append(obj)
 
     payload = {

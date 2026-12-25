@@ -329,9 +329,14 @@
         }
       }
       if (q) {
+        const compText = (b.comparativeProfile || []).map(c => `${c.axis} ${c.detail}`).join(' ');
+        const studyText = b.studyIntro ? `${b.studyIntro.title} ${b.studyIntro.authors} ${b.studyIntro.description}` : '';
         const blob = normAr([
           b.indexName, b.fullTitle, (b.tahbirShortNames || []).join(' '),
-          b.authorDisplay, b.subjectMethodology, b.stature, b.status, b.statusDetails
+          b.authorDisplay, b.coreBadge, b.lineageBadge, b.lineageNote,
+          b.subjectMethodology, b.stature, b.encyclopediaRole,
+          (b.strengths || []).join(' '), (b.limitations || []).join(' '),
+          compText, studyText, b.status, b.statusDetails
         ].join(' '));
         if (!blob.includes(q)) return false;
       }
@@ -528,9 +533,104 @@
       `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[11px] font-semibold">${esc(c)}</span>`
     ).join('');
 
+    const isNonTahbirOnly = (b.sourceScope === 'core' || b.sourceScope === 'encyclopedia') && !b.mentionsCount && !(b.tahbirShortNames && b.tahbirShortNames.length);
     const mentionsLabel = b.mentionsCount > 0
       ? `${b.mentionsCount.toLocaleString('ar-EG')} موضعاً في المتن`
-      : 'مذكور في مقدمة التحبير';
+      : (b.sourceScope === 'core'
+          ? 'مصدر محوري في الموسوعة'
+          : (b.sourceScope === 'encyclopedia' ? 'مصدر مساند في الموسوعة' : 'مذكور في مقدمة التحبير'));
+
+    const statureLabel = isNonTahbirOnly
+      ? 'مكانته في المكتبة الأصولية الحنبلية ودوره في الموسوعة:'
+      : 'مكانته في المكتبة الأصولية الحنبلية وعناية المرداوي به:';
+
+    const showEncyclopediaRole = Boolean(b.encyclopediaRole && b.encyclopediaRole.trim() !== String(b.subjectMethodology || '').trim());
+
+    const lineageHtml = b.lineageNote ? `
+      <div class="p-3 rounded-lg tint-primary border space-y-1.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-bold text-[var(--primary)]">موقعه في سلسلة النسب العلمي (شجرة التحرير وشروحه):</span>
+          ${b.lineageBadge ? `<span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold">${esc(b.lineageBadge)}</span>` : ''}
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] prose-ar m-0">${esc(b.lineageNote)}</p>
+      </div>
+    ` : '';
+
+    const encyclopediaRoleHtml = showEncyclopediaRole ? `
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+        <div class="text-xs font-bold text-[var(--chart-2)]">وظيفته ودوره المعتمد في الموسوعة والتحرير:</div>
+        <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] prose-ar m-0">${esc(b.encyclopediaRole)}</p>
+      </div>
+    ` : '';
+
+    const strengthsLimitationsHtml = ((b.strengths && b.strengths.length) || (b.limitations && b.limitations.length)) ? `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        ${(b.strengths && b.strengths.length) ? `
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--success)]">أبرز المزايا المنهجية:</div>
+            <ul class="list-disc pr-4 space-y-1 text-xs prose-ar text-[var(--foreground)] m-0">
+              ${b.strengths.map(s => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+        ${(b.limitations && b.limitations.length) ? `
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--warning)]">ملاحظات الاستعمال والتكامل:</div>
+            <ul class="list-disc pr-4 space-y-1 text-xs prose-ar text-[var(--muted-foreground)] m-0">
+              ${b.limitations.map(l => `<li>${esc(l)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      </div>
+    ` : '';
+
+    const comparativeProfileHtml = (b.comparativeProfile && b.comparativeProfile.length) ? `
+      <details open class="aalam-scholar-details rounded-lg bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">
+        <summary class="px-3 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[var(--chart-1)] hover:bg-[var(--card)]/60 transition cursor-pointer">
+          <span>التحليل المنهجي المفصّل للكتاب (${b.comparativeProfile.length} معايير علمية)</span>
+          <span class="aalam-chevron inline-flex items-center justify-center w-6 h-6 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] shrink-0" aria-hidden="true">▾</span>
+        </summary>
+        <dl class="px-3 pb-3 pt-2 border-t border-[var(--card-border)] space-y-2 m-0 text-xs">
+          ${b.comparativeProfile.map(row => `
+            <div class="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-2 pb-1.5 border-b border-[var(--card-border)] last:border-b-0 last:pb-0">
+              <dt class="font-bold text-[var(--foreground)]">${esc(row.axis)}:</dt>
+              <dd class="text-[var(--muted-foreground)] prose-ar m-0">${esc(row.detail)}</dd>
+            </div>
+          `).join('')}
+        </dl>
+      </details>
+    ` : '';
+
+    const studyIntroHtml = b.studyIntro ? `
+      <div class="p-3 rounded-lg tint-chart1 border space-y-1.5">
+        <div class="text-xs font-bold text-[var(--chart-1)]">${esc(b.studyIntro.title)}</div>
+        <div class="text-xs font-semibold text-[var(--foreground)]">${esc(b.studyIntro.authors)}</div>
+        <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] prose-ar m-0">${esc(b.studyIntro.description)}</p>
+      </div>
+    ` : '';
+
+    const tahbirMetaHtml = (!isNonTahbirOnly || shortNamesHtml || citsHtml || (b.sampleSubissues && b.sampleSubissues.length)) ? `
+      <div class="space-y-2 pt-1">
+        ${shortNamesHtml ? `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-[var(--muted-foreground)]">اسمه المختصر وصيغ وروده في التحبير:</span>
+            ${shortNamesHtml}
+          </div>
+        ` : ''}
+        ${citsHtml ? `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-[var(--muted-foreground)]">نماذج مواضع ذكره المطبوعة:</span>
+            ${citsHtml}
+          </div>
+        ` : ''}
+        ${!isNonTahbirOnly ? `
+          <div class="space-y-1 pt-1">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">الانتقال المباشر إلى مواضعه في نص «التحبير»:</div>
+            ${renderSubissueChips(b.sampleSubissues, b.subissueCount)}
+          </div>
+        ` : ''}
+      </div>
+    ` : '';
 
     return `
       <article id="${isModal ? 'modal-source-' : 'aalam-source-'}${esc(b.id)}" class="aalam-entry-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5 transition shadow-sm">
@@ -540,6 +640,7 @@
               <span class="w-7 h-7 rounded-lg bg-[var(--chart-1)] text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">${esc(b.letter)}</span>
               <h3 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">${esc(b.indexName)}</h3>
               ${getStatusBadgeHtml(b.status)}
+              ${b.coreBadge ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tint-primary border text-[var(--primary)]">${esc(b.coreBadge)}</span>` : ''}
             </div>
             <p class="text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] m-0">${esc(b.fullTitle)}</p>
           </div>
@@ -554,40 +655,32 @@
           ${authorsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${authorsHtml}</div>` : ''}
         </div>
 
+        ${lineageHtml}
+
         <div class="space-y-1">
           <div class="text-xs font-bold text-[var(--chart-1)]">موضوع الكتاب ومنهجه الأصولي:</div>
           <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] prose-ar m-0">${esc(b.subjectMethodology)}</p>
         </div>
 
         <div class="space-y-1">
-          <div class="text-xs font-bold text-[var(--primary)]">مكانته في المكتبة الأصولية الحنبلية وعناية المرداوي به:</div>
+          <div class="text-xs font-bold text-[var(--primary)]">${statureLabel}</div>
           <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] prose-ar m-0">${esc(b.stature)}</p>
         </div>
 
+        ${encyclopediaRoleHtml}
+        ${strengthsLimitationsHtml}
+        ${comparativeProfileHtml}
+        ${studyIntroHtml}
+
         <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-bold text-[var(--foreground)]">بيان حال الكتاب (الطباعة / المخطوط / الفقد):</span>
+            <span class="text-xs font-bold text-[var(--foreground)]">بيان حال الكتاب (الطباعة / التحقيق / المخطوط / الفقد):</span>
             ${getStatusBadgeHtml(b.status)}
           </div>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">${esc(b.statusDetails)}</p>
         </div>
 
-        <div class="space-y-2 pt-1">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold text-[var(--muted-foreground)]">اسمه المختصر وصيغ وروده في التحبير:</span>
-            ${shortNamesHtml}
-          </div>
-          ${citsHtml ? `
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">نماذج مواضع ذكره المطبوعة:</span>
-              ${citsHtml}
-            </div>
-          ` : ''}
-          <div class="space-y-1 pt-1">
-            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">الانتقال المباشر إلى مواضعه في نص «التحبير»:</div>
-            ${renderSubissueChips(b.sampleSubissues, b.subissueCount)}
-          </div>
-        </div>
+        ${tahbirMetaHtml}
 
         <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)] flex-wrap">
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -714,11 +807,11 @@
       <!-- 1. Overview & Compact Stats Header -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">عاشراً: الأعلام والمصادر الأصولية الحنبلية</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">ثامناً: الأعلام والمصادر الأصولية الحنبلية</h2>
           <details class="sec-info-disclosure">
             <summary>ℹ️ منهج القسم ونبذة عنه</summary>
             <div class="sec-info-body prose-ar">
-              فهرس علمي موثّق مبنيّ على جرد استقرائي كامل لكتاب «التحبير شرح التحرير» للمرداوي من مقدمته إلى خاتمته، يقتصر حصراً على <strong class="text-[var(--foreground)]">الأعلام والعلماء الحنابلة</strong> و<strong class="text-[var(--foreground)]">المصادر الأصولية الحنبلية</strong> مع توحيد الصيغ والكنى والألقاب، وربط تفاعلي مباشر بمواضع ورودهم في نص «التحبير».
+              فهرس علمي موثّق يجمع بين الجرد الاستقرائي الكامل لكتاب «التحبير شرح التحرير» للمرداوي من مقدمته إلى خاتمته (في <strong class="text-[var(--foreground)]">الأعلام والعلماء الحنابلة</strong> و<strong class="text-[var(--foreground)]">المصادر الأصولية الحنبلية</strong> مع توحيد الصيغ والكنى والألقاب والربط التفاعلي المباشر بنص «التحبير»)، وبين البطاقات التعريفية والتحليلية المفصّلة لمتن «مختصر التحرير» وشروحه المحورية وسائر المصادر الأصولية والوسائل المساندة المعتمدة في الموسوعة.
             </div>
           </details>
         </div>
@@ -1022,15 +1115,22 @@
     } else {
       const b = getSource(id);
       if (!b) return;
-      text = [
+      const parts = [
         `المصدر الأصولي: ${b.fullTitle}`,
-        `اسمه في التحبير: ${(b.tahbirShortNames || []).join('، ')}`,
+        (b.tahbirShortNames && b.tahbirShortNames.length) ? `اسمه في التحبير: ${b.tahbirShortNames.join('، ')}` : '',
         `المؤلف: ${b.authorDisplay}`,
+        b.lineageNote ? `موقعه في سلسلة النسب العلمي (${b.lineageBadge || ''}): ${b.lineageNote}` : '',
         `موضوعه ومنهجه: ${b.subjectMethodology}`,
         `مكانته: ${b.stature}`,
+        (b.encyclopediaRole && b.encyclopediaRole !== b.subjectMethodology) ? `وظيفته ودوره في الموسوعة: ${b.encyclopediaRole}` : '',
+        (b.strengths && b.strengths.length) ? `أبرز المزايا المنهجية:\n- ${b.strengths.join('\n- ')}` : '',
+        (b.limitations && b.limitations.length) ? `ملاحظات الاستعمال والتكامل:\n- ${b.limitations.join('\n- ')}` : '',
+        (b.comparativeProfile && b.comparativeProfile.length) ? `التحليل المنهجي المفصّل:\n` + b.comparativeProfile.map(r => `- ${r.axis}: ${r.detail}`).join('\n') : '',
+        b.studyIntro ? `${b.studyIntro.title} (${b.studyIntro.authors}): ${b.studyIntro.description}` : '',
         `حاله: ${b.status} — ${b.statusDetails}`,
-        `المصدر: موسوعة الأصول الحنبلية — فهرس الأعلام والمصادر الأصولية في «التحبير شرح التحرير»`,
-      ].join('\n');
+        `المصدر: موسوعة الأصول الحنبلية — فهرس الأعلام والمصادر الأصولية الحنبلية`,
+      ].filter(Boolean);
+      text = parts.join('\n');
     }
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1120,9 +1220,6 @@
     if (window.state && window.state.activeTab === 'aalam') {
       renderAalamTab();
     }
-    if (window.state && window.state.activeTab === 'comparator' && typeof window.updateCompareView === 'function') {
-      window.updateCompareView();
-    }
     if (typeof window.renderShuruhTab === 'function') {
       window.renderShuruhTab();
     }
@@ -1189,7 +1286,8 @@
         }
       }
       for (const b of data.sources) {
-        const hay = normAr([b.indexName, b.fullTitle, (b.tahbirShortNames || []).join(' '), b.authorDisplay].join(' '));
+        const studyTitle = b.studyIntro ? b.studyIntro.title : '';
+        const hay = normAr([b.indexName, b.fullTitle, (b.tahbirShortNames || []).join(' '), b.authorDisplay, b.coreBadge, studyTitle].join(' '));
         if (hay.includes(normQuery)) {
           hits.push({
             type: 'source',

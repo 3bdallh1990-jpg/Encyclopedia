@@ -10,6 +10,7 @@
 
   const shuruhState = {
     category: 'all',
+    showRoadmap: true,
     selectedIssueId: 1,
     selectedSubIssueId: '1.1',
     query: '',
@@ -1284,14 +1285,27 @@
     });
   }
 
+  function isShuruhRoadmapVisible() {
+    return Boolean(
+      shuruhState.showRoadmap &&
+      shuruhState.category === 'all' &&
+      !shuruhState.query.trim() &&
+      !shuruhState.deepSearchActive
+    );
+  }
+  window.isShuruhRoadmapVisible = isShuruhRoadmapVisible;
+
   function renderShuruhTab(opts) {
     const options = opts || {};
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-
     syncStickyHeaderOffset();
     renderCategoryButtons();
     renderBooksDirectory();
+
+    const showRoadmap = isShuruhRoadmapVisible();
+    const roadmapPanel = document.getElementById('shuruhRoadmapPanel');
+    const masterDetailGrid = document.getElementById('shuruhMasterDetailGrid');
+    if (roadmapPanel) roadmapPanel.classList.toggle('hidden', !showRoadmap);
+    if (masterDetailGrid) masterDetailGrid.classList.toggle('hidden', showRoadmap);
 
     const resetBtn = document.getElementById('shuruhResetFiltersBtn');
     const hasFilters = shuruhState.category !== 'all' || shuruhState.query.trim().length > 0;
@@ -1301,6 +1315,21 @@
     if (deepBtn) {
       deepBtn.classList.toggle('tint-primary', shuruhState.query.trim().length >= 2);
     }
+
+    if (showRoadmap) {
+      if (typeof window.renderRoadmapInto === 'function') {
+        window.renderRoadmapInto('shuruhRoadmapGrid', 'shuruh');
+      }
+      const countEl = document.getElementById('shuruhFilteredCount');
+      if (countEl) countEl.textContent = getIssuesList().length || 150;
+      if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
+      return;
+    }
+
+    if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
+
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
 
     const filtered = getFilteredIssues();
     const countEl = document.getElementById('shuruhFilteredCount');
@@ -2290,7 +2319,82 @@
     renderBooksDirectory();
   };
 
+  window.showShuruhRoadmapView = function (opts) {
+    const options = opts || {};
+    shuruhState.category = 'all';
+    shuruhState.showRoadmap = true;
+    shuruhState.query = '';
+    shuruhState.deepSearchActive = false;
+    const inp = document.getElementById('shuruhSearchInput');
+    if (inp) inp.value = '';
+    renderDeepSearchPanel();
+    if (!options.skipRender) {
+      renderShuruhTab();
+      if (typeof window.updateUrlHash === 'function') {
+        window.updateUrlHash('shuruh');
+      }
+    }
+  };
+
+  window.openShuruhCategoryFromMap = function (cat) {
+    shuruhState.category = cat || 'all';
+    shuruhState.showRoadmap = shuruhState.category === 'all';
+    renderShuruhTab();
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(
+        isShuruhRoadmapVisible() ? 'shuruh' : `shuruh/${shuruhState.selectedSubIssueId || shuruhState.selectedIssueId}`
+      );
+    }
+  };
+
+  window.openShuruhIssueFromMap = function (issueId) {
+    const numId = Number(issueId);
+    const issues = getIssuesList();
+    const iss = issues.find(i => i.id === numId);
+    const pillCat = typeof window.resolvePillCategoryForIssue === 'function'
+      ? window.resolvePillCategoryForIssue(iss)
+      : (iss && iss.category ? iss.category : 'all');
+    const hasPill = Boolean(document.querySelector(`.shuruh-cat-btn[data-shuruh-cat="${pillCat}"]`));
+    shuruhState.category = hasPill ? pillCat : 'all';
+    shuruhState.showRoadmap = false;
+    shuruhState.query = '';
+    shuruhState.deepSearchActive = false;
+    const inp = document.getElementById('shuruhSearchInput');
+    if (inp) inp.value = '';
+    renderDeepSearchPanel();
+    shuruhState.selectedIssueId = numId;
+    shuruhState.selectedSubIssueId = null;
+
+    const finishOpen = () => {
+      shuruhState.showRoadmap = false;
+      shuruhState.selectedIssueId = numId;
+      renderShuruhTab();
+      if (typeof window.trackEncyclopediaEvent === 'function') {
+        window.trackEncyclopediaEvent('issue_open', {
+          section: 'shuruh_eight',
+          issue_id: String(numId),
+          sub_issue_id: shuruhState.selectedSubIssueId ? String(shuruhState.selectedSubIssueId) : '',
+          issue_title: iss ? (iss.shortTitle || iss.title || '') : '',
+          source: 'shuruh_roadmap'
+        });
+      }
+      if (typeof window.updateUrlHash === 'function') {
+        window.updateUrlHash(`shuruh/${shuruhState.selectedSubIssueId || numId}`);
+      }
+      const detailEl = document.getElementById('shuruhDetail');
+      if (detailEl) detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    if (!getShuruhIndex().ready && window.EncyclopediaLoader && typeof window.EncyclopediaLoader.ensureSubIssuesData === 'function') {
+      renderShuruhTab();
+      window.EncyclopediaLoader.ensureSubIssuesData().then(finishOpen);
+    } else {
+      finishOpen();
+    }
+  };
+
   window.selectShuruhIssue = function (issueId) {
+    shuruhState.showRoadmap = false;
     shuruhState.selectedIssueId = Number(issueId);
     shuruhState.selectedSubIssueId = null;
     renderShuruhTab();
@@ -2317,6 +2421,7 @@
   };
 
   window.selectShuruhSubIssue = function (parentId, subId, autoOpenBookKey) {
+    shuruhState.showRoadmap = false;
     shuruhState.selectedIssueId = Number(parentId);
     shuruhState.selectedSubIssueId = String(subId);
     if (autoOpenBookKey) {
@@ -2472,7 +2577,9 @@
 
   window.resetShuruhFilters = function () {
     shuruhState.category = 'all';
+    shuruhState.showRoadmap = true;
     shuruhState.query = '';
+    shuruhState.deepSearchActive = false;
     const inp = document.getElementById('shuruhSearchInput');
     if (inp) inp.value = '';
     if (window.state && window.state.activeTab === 'shuruh') {
@@ -2481,7 +2588,11 @@
       if (gInp) gInp.value = '';
       if (cBtn) cBtn.classList.add('hidden');
     }
+    renderDeepSearchPanel();
     renderShuruhTab();
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash('shuruh');
+    }
   };
 
   window.copyShuruhMatnOnly = function (parentId, subId) {
@@ -2546,6 +2657,7 @@
     if (!idx.ready) return;
     const raw = toAscii(String(sidOrIssue || '').trim());
     shuruhState.category = 'all';
+    shuruhState.showRoadmap = false;
     shuruhState.query = '';
     const inp = document.getElementById('shuruhSearchInput');
     if (inp) inp.value = '';
@@ -2577,6 +2689,7 @@
 
   window.openShuruhForSubIssue = function (parentId, subId) {
     shuruhState.category = 'all';
+    shuruhState.showRoadmap = false;
     shuruhState.selectedIssueId = Number(parentId);
     shuruhState.selectedSubIssueId = subId ? String(subId) : null;
     if (typeof window.switchTab === 'function') {
@@ -2598,6 +2711,7 @@
   window.openUnifiedSharhFromShuruh = function (parentId, subId) {
     if (!window.state) return;
     window.state.category = 'all';
+    window.state.sharhShowRoadmap = false;
     window.state.pillarFocus = 'all';
     const pf = document.getElementById('pillarFocus');
     if (pf) pf.value = 'all';
@@ -2681,10 +2795,12 @@
   window.closeShuruhDeepSearch = function () {
     shuruhState.deepSearchActive = false;
     renderDeepSearchPanel();
+    renderShuruhTab();
   };
 
   window.openDeepSearchResult = function (parentId, subId, bookKey) {
     shuruhState.category = 'all';
+    shuruhState.showRoadmap = false;
     shuruhState.selectedIssueId = Number(parentId);
     shuruhState.selectedSubIssueId = String(subId);
     if (!shuruhState.multiOpen) shuruhState.openBooks = {};
@@ -2725,8 +2841,17 @@
 
     document.querySelectorAll('.shuruh-cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        shuruhState.category = btn.dataset.shuruhCat || 'all';
-        renderShuruhTab();
+        const cat = btn.dataset.shuruhCat || 'all';
+        if (cat === 'all') {
+          window.showShuruhRoadmapView();
+        } else {
+          shuruhState.category = cat;
+          shuruhState.showRoadmap = false;
+          renderShuruhTab();
+          if (typeof window.updateUrlHash === 'function') {
+            window.updateUrlHash(`shuruh/${shuruhState.selectedSubIssueId || shuruhState.selectedIssueId}`);
+          }
+        }
       });
     });
 

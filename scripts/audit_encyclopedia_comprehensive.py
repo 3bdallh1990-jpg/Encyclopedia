@@ -129,7 +129,7 @@ def main():
         html = f.read()
 
     print("[1/5] Auditing index.html embedded datasets ...")
-    for cname in ['CORE_BOOKS', 'COMPARISON_ROWS', 'USUL_TERMS', 'SIX_SOURCES', 'ROADMAP', 'ISSUES']:
+    for cname in ['USUL_TERMS', 'ROADMAP', 'ISSUES']:
         m = re.search(rf'const\s+{cname}\s*=\s*', html)
         obj, _ = dec.raw_decode(html, m.end())
         res = scan_hygiene(obj, f"index.html::{cname}")
