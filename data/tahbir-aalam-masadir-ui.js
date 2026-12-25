@@ -714,7 +714,7 @@
       <!-- 1. Overview & Compact Stats Header -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">تاسعاً: الأعلام والمصادر الأصولية الحنبلية</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">عاشراً: الأعلام والمصادر الأصولية الحنبلية</h2>
           <details class="sec-info-disclosure">
             <summary>ℹ️ منهج القسم ونبذة عنه</summary>
             <div class="sec-info-body prose-ar">
