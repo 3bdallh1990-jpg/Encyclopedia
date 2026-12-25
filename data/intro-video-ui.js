@@ -1,14 +1,14 @@
 /* ==========================================================================
- * المشغّل التفاعلي للفيديو التعريفي والتعليمي — موسوعة الأصول الحنبلية (03:08 / 188 ثانية)
- * - لوحات مائية فاتحة حقيقية (البيج العسلي والتركوازي الفاتح والذهبي الدافئ)
- * - الشعار الرسمي الجديد للموسوعة + «إعداد: عبد الله أحمد الحريتي» بلا ألقاب
- * - لقطات حية كاملة غير مقصوصة (contain) داخل إطار متصفح فاتح أنيق
+ * المشغّل التفاعلي للفيديو التعريفي والتعليمي — موسوعة الأصول الحنبلية (03:07 / 187 ثانية)
+ * - لوحات مائية فاتحة حقيقية تحيط بإطار متصفح فاتح بنسبة 16:9 صارمة (90% من الكادر)
+ * - لقطات 1440x810@2x تملأ إطار المتصفح بالكامل (100% object-fit: cover top center) بلا فراغات
+ * - الشعار الرسمي الجديد + «إعداد: عبد الله أحمد الحريتي» بلا ألقاب + «3. نظام الأصول»
  * - تعليق صوتي عربي فصيح مضبوط بالشكل بلا موسيقى إطلاقاً (narration.mp3)
  * ========================================================================== */
 (function () {
   'use strict';
 
-  const TOTAL_DURATION = 188.04;
+  const TOTAL_DURATION = 187.44;
   const ASSET_BASE = './assets/intro-video/';
 
   function assetUrl(file) {
@@ -22,19 +22,19 @@
   }
 
   const CHAPTERS = [
-    { id: 1, num: '١', start: 0.0, end: 29.84, label: 'المدخل وعن الموسوعة', fullTitle: 'المشهد الأول: المدخل وعن الموسوعة' },
-    { id: 2, num: '٢', start: 29.84, end: 54.96, label: 'المسارات والأقسام', fullTitle: 'المشهد الثاني: المسارات وبوابة الأقسام الثمانية' },
-    { id: 3, num: '٣', start: 54.96, end: 110.68, label: 'الأقسام ١ إلى ٥', fullTitle: 'المشهد الثالث: الأقسام التأسيسية والشروح (١ إلى ٥)' },
-    { id: 4, num: '٤', start: 110.68, end: 144.25, label: 'الأقسام ٦ إلى ٨', fullTitle: 'المشهد الرابع: أدوات البحث المعمّق والمرجعية (٦ إلى ٨)' },
-    { id: 5, num: '٥', start: 144.25, end: 170.7, label: 'رحلة الباحث', fullTitle: 'المشهد الخامس: التكامل العملي في رحلة الباحث' },
-    { id: 6, num: '٦', start: 170.7, end: 188.04, label: 'الخاتمة', fullTitle: 'المشهد السادس: الخاتمة' }
+    { id: 1, num: '١', start: 0.0, end: 30.38, label: 'المدخل والتعريف', fullTitle: 'المشهد الأول: المدخل وعن الموسوعة' },
+    { id: 2, num: '٢', start: 30.38, end: 55.15, label: 'المسارات والأقسام', fullTitle: 'المشهد الثاني: المسارات وبوابة الأقسام الثمانية' },
+    { id: 3, num: '٣', start: 55.15, end: 110.22, label: 'الأقسام ١ إلى ٥', fullTitle: 'المشهد الثالث: الأقسام التأسيسية والشروح (١ إلى ٥)' },
+    { id: 4, num: '٤', start: 110.22, end: 144.28, label: 'الأقسام ٦ إلى ٨', fullTitle: 'المشهد الرابع: أدوات البحث المعمّق والمرجعية (٦ إلى ٨)' },
+    { id: 5, num: '٥', start: 144.28, end: 170.03, label: 'رحلة الباحث', fullTitle: 'المشهد الخامس: التكامل العملي في رحلة الباحث' },
+    { id: 6, num: '٦', start: 170.03, end: 187.44, label: 'الخاتمة', fullTitle: 'المشهد السادس: الخاتمة' }
   ];
 
-  // 24 choreographed shots synced to the exact spoken duration of each scene (<= 1.35s transitions)
+  // 24 shots synced to exact v3 narration manifest (100% edge-to-edge inside 16:9 browser viewport)
   const SHOTS = [
-    // Scene 1: 0.00 - 29.84 (المدخل وعن الموسوعة)
+    // Scene 1: 0.00 - 30.38
     {
-      start: 0.0, end: 14.27, scene: 1, kind: 'watercolor', bg: 'wc_01_intro.webp', img: 'wc_01_intro.webp',
+      start: 0.0, end: 15.19, scene: 1, kind: 'watercolor', bg: 'wc_01_intro.webp', img: 'wc_01_intro.webp',
       from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.05, x: 0, y: -0.8 },
       heroCard: {
         kicker: 'الفيديو التعريفي والتعليمي الرسمي',
@@ -43,184 +43,184 @@
       }
     },
     {
-      start: 14.27, end: 19.91, scene: 1, kind: 'ui', bg: 'wc_01_intro.webp', img: 'ui_01_home_about.webp',
+      start: 15.19, end: 20.64, scene: 1, kind: 'ui', bg: 'wc_01_intro.webp', img: 'ui_01_home_about.webp',
       badge: 'الصفحة الرئيسة • الشعار الرسمي وعن الموسوعة',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0, y: -1.0 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.05, x: 0, y: -1.4 },
       cursor: { from: [65, 36], to: [50, 62], clickAt: 0.72 }
     },
     {
-      start: 19.91, end: 29.84, scene: 1, kind: 'ui', bg: 'wc_01_intro.webp', img: 'ui_01b_home_about_card.webp',
+      start: 20.64, end: 30.38, scene: 1, kind: 'ui', bg: 'wc_01_intro.webp', img: 'ui_01b_home_about_card.webp',
       badge: 'عن الموسوعة • الأصالة والتحقيق وسهولة الوصول',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0, y: -1.2 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0, y: -1.8 },
       cursor: { from: [72, 34], to: [38, 52], clickAt: 0.75 }
     },
 
-    // Scene 2: 29.84 - 54.96 (المسارات وبوابة الأقسام الثمانية)
+    // Scene 2: 30.38 - 55.15
     {
-      start: 29.84, end: 38.7, scene: 2, kind: 'ui', bg: 'wc_02_paths.webp', img: 'ui_02_home_paths.webp',
+      start: 30.38, end: 39.05, scene: 2, kind: 'ui', bg: 'wc_02_paths.webp', img: 'ui_02_home_paths.webp',
       badge: 'قسم المسارات • مسارات منهجية لمختلف المستويات',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0, y: 1.4 },
-      cursor: { from: [74, 42], to: [50, 44], clickAt: 0.68 }
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0, y: -0.8 },
+      cursor: { from: [74, 34], to: [50, 36], clickAt: 0.68 }
     },
     {
-      start: 38.7, end: 45.37, scene: 2, kind: 'ui', bg: 'wc_02_paths.webp', img: 'ui_02_home_paths.webp',
+      start: 39.05, end: 45.74, scene: 2, kind: 'ui', bg: 'wc_02_paths.webp', img: 'ui_02_home_paths.webp',
       badge: 'التأسيس والتدرّج • الدراسة المنهجية • البحث المقارن',
-      from: { s: 1.04, x: 1.2, y: 1.6 }, to: { s: 1.1, x: -1.2, y: 1.8 },
-      cursor: { from: [72, 43], to: [28, 44], clickAt: 0.7 }
+      from: { s: 1.05, x: 0.8, y: -0.6 }, to: { s: 1.09, x: -0.8, y: -1.2 },
+      cursor: { from: [72, 35], to: [28, 36], clickAt: 0.7 }
     },
     {
-      start: 45.37, end: 54.96, scene: 2, kind: 'ui', bg: 'wc_02_paths.webp', img: 'ui_03_home_sections.webp',
+      start: 45.74, end: 55.15, scene: 2, kind: 'ui', bg: 'wc_02_paths.webp', img: 'ui_03_home_sections.webp',
       badge: 'أقسام الموسوعة الأصولية الثمانية • شريط التنقّل وبطاقات الأقسام',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0, y: -2.2 },
-      cursor: { from: [78, 62], to: [26, 70], clickAt: 0.74 }
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0, y: -2.0 },
+      cursor: { from: [78, 56], to: [26, 62], clickAt: 0.74 }
     },
 
-    // Scene 3: 54.96 - 110.68 (الأقسام من الأول إلى الخامس)
+    // Scene 3: 55.15 - 110.22
     {
-      start: 54.96, end: 67.72, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_04_mushajjarat_tree.webp',
-      badge: '١. مشجّرات مختصر التحرير • أطلس بصري تفاعلي للأبواب والمسائل',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.08, x: 0.8, y: -1.6 },
+      start: 55.15, end: 68.02, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_04_mushajjarat_tree.webp',
+      badge: '١. مشجّرات مختصر التحرير • أطلس بصري تفاعلي للأبواب والتقاسيم',
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.5, y: -1.8 },
       cursor: { from: [64, 62], to: [44, 52], clickAt: 0.72 }
     },
     {
-      start: 67.72, end: 72.37, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_05_mushajjarat_zoom.webp',
+      start: 68.02, end: 72.49, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_05_mushajjarat_zoom.webp',
       badge: 'التكبير والتفرّع والانتقال المباشر إلى كل مسألة',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.09, x: 1.2, y: -1.0 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.6, y: -1.4 },
       cursor: { from: [56, 48], to: [40, 44], clickAt: 0.64 }
     },
     {
-      start: 72.37, end: 78.05, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_06_haqiba.webp',
+      start: 72.49, end: 77.98, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_06_haqiba.webp',
       badge: '٢. حقيبة النظم الصغير • ضبط الأصول الميسّرة حفظاً وفهماً',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: -0.8, y: -1.2 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.5 },
       cursor: { from: [70, 38], to: [46, 52], clickAt: 0.66 }
     },
     {
-      start: 78.05, end: 85.9, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_07_nizam.webp',
+      start: 77.98, end: 85.65, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_07_nizam.webp',
       badge: '٣. نظام الأصول • القواعد والضوابط الأصولية في موادّ نظامية محرّرة',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.8, y: -1.2 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.5, y: -1.5 },
       cursor: { from: [66, 40], to: [42, 56], clickAt: 0.68 }
     },
     {
-      start: 85.9, end: 94.81, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_08_sharh_intro.webp',
+      start: 85.65, end: 94.54, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_08_sharh_intro.webp',
       badge: '٤. الشرح الموحّد • المنهجية السداسية وتحميل PDF و Word',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 1.2, y: 1.4 },
-      cursor: { from: [60, 44], to: [30, 22], clickAt: 0.68 }
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.6, y: -1.2 },
+      cursor: { from: [60, 44], to: [26, 20], clickAt: 0.68 }
     },
     {
-      start: 94.81, end: 99.32, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_09_sharh_roadmap.webp',
+      start: 94.54, end: 98.86, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_09_sharh_roadmap.webp',
       badge: 'فهرس «خريطة الأبواب» الشامل لـ ١٥٠ مسألة',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: -0.8, y: -1.2 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.5 },
       cursor: { from: [76, 30], to: [56, 52], clickAt: 0.65 }
     },
     {
-      start: 99.32, end: 104.6, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_11_shuruh_roadmap.webp',
+      start: 98.86, end: 104.2, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_11_shuruh_roadmap.webp',
       badge: '٥. الشروح التسعة • خريطة الأبواب والانتقال الفوري',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: -0.8, y: -1.0 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.4 },
       cursor: { from: [74, 28], to: [52, 52], clickAt: 0.66 }
     },
     {
-      start: 104.6, end: 110.68, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_12_shuruh_detail.webp',
+      start: 104.2, end: 110.22, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_12_shuruh_detail.webp',
       badge: 'مقارنة مباشرة بين تسعةٍ من أمهات الشروح الحنبلية المعتمدة',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.08, x: 0.8, y: -1.4 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.5, y: -1.8 },
       cursor: { from: [60, 52], to: [42, 66], clickAt: 0.65 }
     },
 
-    // Scene 4: 110.68 - 144.25 (الأقسام من السادس إلى الثامن)
+    // Scene 4: 110.22 - 144.28
     {
-      start: 110.68, end: 119.82, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_13_tatawwur.webp',
+      start: 110.22, end: 119.35, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_13_tatawwur.webp',
       badge: '٦. تطور المسائل • تتبّع تاريخ المسألة الأصولية وتحريراتها عبر العصور',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: -0.8, y: -1.2 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.5 },
       cursor: { from: [70, 42], to: [44, 56], clickAt: 0.65 }
     },
     {
-      start: 119.82, end: 127.66, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_14_glossary.webp',
+      start: 119.35, end: 127.01, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_14_glossary.webp',
       badge: '٧. المصطلحات • معجم دقيق للحدود والتعريفات مع البحث الفوري',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.8, y: -1.2 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.5, y: -1.5 },
       cursor: { from: [68, 30], to: [46, 54], clickAt: 0.58 }
     },
     {
-      start: 127.66, end: 133.63, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_15_aalam_masadir.webp',
+      start: 127.01, end: 133.01, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_15_aalam_masadir.webp',
       badge: '٨. الأعلام والمصادر • تراجم أئمة المذهب الحنبلي',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.8, y: -1.0 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.5, y: -1.4 },
       cursor: { from: [68, 46], to: [36, 36], clickAt: 0.7 }
     },
     {
-      start: 133.63, end: 144.25, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_16_masadir_books.webp',
+      start: 133.01, end: 144.28, scene: 4, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_16_masadir_books.webp',
       badge: 'بطاقات المصادر الأصولية المعتمدة • التحبير وشرح الكوكب المنير والذخر الحرير',
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: -0.8, y: -1.6 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.8 },
       cursor: { from: [66, 62], to: [36, 66], clickAt: 0.64 }
     },
 
-    // Scene 5: 144.25 - 170.70 (التكامل العملي في رحلة الباحث)
+    // Scene 5: 144.28 - 170.03
     {
-      start: 144.25, end: 153.14, scene: 5, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_05_mushajjarat_zoom.webp',
-      badge: 'رحلة الباحث • ١) تصوّر المسألة بصرياً في مشجّرات مختصر التحرير',
+      start: 144.28, end: 153.15, scene: 5, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_05_mushajjarat_zoom.webp',
+      badge: 'رحلة الباحث • ١) تصوّر المسألة في مشجّرات مختصر التحرير',
       journeyStep: 1,
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.08, x: 1.0, y: -1.0 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.6, y: -1.4 },
       cursor: { from: [58, 48], to: [40, 44], clickAt: 0.66 }
     },
     {
-      start: 153.14, end: 158.34, scene: 5, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_10_sharh_detail.webp',
+      start: 153.15, end: 158.05, scene: 5, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_10_sharh_detail.webp',
       badge: 'رحلة الباحث • ٢) الخلاصة المحرّرة في الشرح الموحّد',
       journeyStep: 2,
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.8, y: -1.4 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.5, y: -1.8 },
       cursor: { from: [54, 42], to: [48, 58], clickAt: 0.64 }
     },
     {
-      start: 158.34, end: 162.04, scene: 5, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_12_shuruh_detail.webp',
+      start: 158.05, end: 161.56, scene: 5, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_12_shuruh_detail.webp',
       badge: 'رحلة الباحث • ٣) التوسّع في أقوال الشُرّاح عبر الشروح التسعة',
       journeyStep: 3,
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: -0.8, y: -1.4 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.8 },
       cursor: { from: [52, 52], to: [44, 66], clickAt: 0.6 }
     },
     {
-      start: 162.04, end: 166.1, scene: 5, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_14_glossary.webp',
+      start: 161.56, end: 165.45, scene: 5, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_14_glossary.webp',
       badge: 'رحلة الباحث • ٤) توثيق الحدود من قسم المصطلحات',
       journeyStep: 4,
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: 0.8, y: -1.2 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.5, y: -1.5 },
       cursor: { from: [64, 38], to: [48, 54], clickAt: 0.6 }
     },
     {
-      start: 166.1, end: 170.7, scene: 5, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_16_masadir_books.webp',
+      start: 165.45, end: 170.03, scene: 5, kind: 'ui', bg: 'wc_04_timeline.webp', img: 'ui_16_masadir_books.webp',
       badge: 'رحلة الباحث • ٥) توثيق المراجع من الأعلام والمصادر',
       journeyStep: 5,
-      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.07, x: -0.8, y: -1.4 },
+      from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.8 },
       cursor: { from: [62, 58], to: [36, 64], clickAt: 0.62 }
     },
 
-    // Scene 6: 170.70 - 188.04 (الخاتمة)
+    // Scene 6: 170.03 - 187.44
     {
-      start: 170.7, end: 188.04, scene: 6, kind: 'watercolor', bg: 'wc_06_outro.webp', img: 'wc_06_outro.webp',
+      start: 170.03, end: 187.44, scene: 6, kind: 'watercolor', bg: 'wc_06_outro.webp', img: 'wc_06_outro.webp',
       from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.05, x: 0, y: -0.6 },
       outroCard: true
     }
   ];
 
-  // Exact millisecond-verified Arabic subtitle cues aligned verbatim to assets/intro-video/narration.mp3
+  // Exact millisecond-verified Arabic subtitle cues aligned verbatim to v3 narration.mp3
   const SUBTITLES = [
-    { scene: 1, start: 0.85, end: 14.08, text: 'بسم الله الرحمن الرحيم. موسوعة الأصول الحنبلية منصّةٌ علميةٌ رقميةٌ متخصصة، تُعنى بجمع أصول فقه السادة الحنابلة وتحرير مسائله وتقريب متونه وشروحه،' },
-    { scene: 1, start: 14.46, end: 19.72, text: 'في بيئةٍ تفاعليةٍ تجمع بين دقة التحقيق العلميّ وسهولة الوصول.' },
-    { scene: 1, start: 20.1, end: 28.94, text: 'تستقبلك الصفحة الرئيسة بنبذةٍ وافيةٍ عن الموسوعة ورؤيتها في تذليل الصناعة الأصولية لطلاب العلم والباحثين.' },
-    { scene: 2, start: 30.29, end: 38.51, text: 'ومن الواجهة الرئيسة ينطلق الدارس عبر مساراتٍ منهجيةٍ مصمّمة بعناية لتناسب مختلف المستويات،' },
-    { scene: 2, start: 38.89, end: 45.18, text: 'سواءٌ أكان طالباً يبتغي التأسيس والتدرّج، أم باحثاً يقصد الاستقصاء والمقارنة،' },
-    { scene: 2, start: 45.56, end: 54.06, text: 'ثم تنتظم أمامه أقسام الموسوعة الأصولية الثمانية في شريط التنقّل وبطاقات الأقسام بتسلسلٍ علميٍّ محكم.' },
-    { scene: 3, start: 55.41, end: 67.53, text: 'يتصدّر هذه الأقسام قسم «مشجّرات مختصر التحرير»؛ وهو أطلسٌ بصريٌّ تفاعليٌّ يحوّل الأبواب والتقاسيم الأصولية إلى خرائط شجرية متمايزة الألوان،' },
-    { scene: 3, start: 67.91, end: 72.18, text: 'تدعم التكبير والتفرّع والانتقال المباشر إلى كل مسألة.' },
-    { scene: 3, start: 72.56, end: 77.86, text: 'ويليه قسم «حقيبة النظم الصغير» لضبط الأصول الميسّرة حفظاً وفهماً،' },
-    { scene: 3, start: 78.24, end: 85.71, text: 'ثم قسم «نظام الأصول» الذي يصوغ القواعد والضوابط الأصولية في موادَّ نظامية مرتّبة ومحرّرة.' },
-    { scene: 3, start: 86.09, end: 94.62, text: 'ثم يأتي قسم «الشرح الموحّد»، مستهلاً بالتعريف بمنهجيته وإتاحة تحميله كاملاً بصيغتَي PDF و Word،' },
-    { scene: 3, start: 95.0, end: 99.13, text: 'مع فهرس «خريطة الأبواب» الشامل لمائةٍ وخمسين مسألة.' },
-    { scene: 3, start: 99.51, end: 109.78, text: 'وإلى جانبه قسم «الشروح التسعة»، الذي يفتح آفاق المقارنة المباشرة بين تسعةٍ من أمهات الشروح الحنبلية المعتمدة بنقرة واحدة.' },
-    { scene: 4, start: 111.13, end: 119.63, text: 'وفي ميدان البحث المعمّق، يتيح قسم «تطور المسائل» تتبّع تاريخ المسألة الأصولية وتحريراتها عبر العصور،' },
-    { scene: 4, start: 120.01, end: 127.47, text: 'بينما يوفّر قسم «المصطلحات» معجماً دقيقاً للحدود والتعريفات الأصولية مع خاصية البحث الفوريّ.' },
-    { scene: 4, start: 127.85, end: 133.44, text: 'ويُتوّج ذلك بقسم «الأعلام والمصادر»، الذي يضم تراجم أئمة المذهب،' },
-    { scene: 4, start: 133.82, end: 143.35, text: 'وبطاقاتٍ تعريفيةً ثريةً بالمصادر الأصولية المعتمدة، كالتحبير، وشرح الكوكب المنير، والذخر الحرير، وغيرها.' },
-    { scene: 5, start: 144.7, end: 152.95, text: 'أما التكامل العمليّ في رحلة الباحث داخل الموسوعة، فيبدأ بتصوّر المسألة بصرياً في «مشجّرات مختصر التحرير»،' },
-    { scene: 5, start: 153.33, end: 158.15, text: 'ثم النقر عليها لمطالعة خلاصتها المحرّرة في «الشرح الموحّد»،' },
-    { scene: 5, start: 158.53, end: 161.85, text: 'والتوسّع في أقوال الشُرّاح عبر «الشروح التسعة»،' },
-    { scene: 5, start: 162.23, end: 169.8, text: 'ثم توثيق حدودها ومراجعها من قسمَي «المصطلحات» و«الأعلام والمصادر» في تجربةٍ بحثيةٍ مترابطة.' },
-    { scene: 6, start: 171.15, end: 180.81, text: 'موسوعة الأصول الحنبلية، إعداد عبد الله أحمد الحريتي، متاحةٌ مجاناً لخدمة الباحثين وطلاب العلم الشرعي في كل مكان.' },
-    { scene: 6, start: 181.19, end: 186.39, text: 'تصفّح أقسامها الثمانية الآن، واجعل أصول الحنابلة بين يديك.' }
+    { scene: 1, start: 0.85, end: 15.0, text: 'بسم الله الرحمن الرحيم. موسوعة الأصول الحنبلية منصّةٌ علميةٌ رقميةٌ متخصصة، تُعنى بجمع أصول فقه السادة الحنابلة وتحرير مسائله وتقريب متونه وشروحه،' },
+    { scene: 1, start: 15.38, end: 20.45, text: 'في بيئةٍ تفاعليةٍ تجمع بين دقة التحقيق العلميّ وسهولة الوصول.' },
+    { scene: 1, start: 20.83, end: 29.48, text: 'تستقبلك الصفحة الرئيسة بنبذةٍ وافيةٍ عن الموسوعة ورؤيتها في تذليل الصناعة الأصولية لطلاب العلم والباحثين.' },
+    { scene: 2, start: 30.83, end: 38.86, text: 'ومن الواجهة الرئيسة ينطلق الدارس عبر مساراتٍ منهجيةٍ مصمّمة بعناية لتناسب مختلف المستويات،' },
+    { scene: 2, start: 39.24, end: 45.55, text: 'سواءٌ أكان طالباً يبتغي التأسيس والتدرّج، أم باحثاً يقصد الاستقصاء والمقارنة،' },
+    { scene: 2, start: 45.93, end: 54.25, text: 'ثم تنتظم أمامه أقسام الموسوعة الأصولية الثمانية في شريط التنقّل وبطاقات الأقسام بتسلسلٍ علميٍّ محكم.' },
+    { scene: 3, start: 55.6, end: 67.83, text: 'يتصدّر هذه الأقسام قسم «مشجّرات مختصر التحرير»؛ وهو أطلسٌ بصريٌّ تفاعليٌّ يحوّل الأبواب والتقاسيم الأصولية إلى خرائط شجرية متمايزة الألوان،' },
+    { scene: 3, start: 68.21, end: 72.3, text: 'تدعم التكبير والتفرّع والانتقال المباشر إلى كل مسألة.' },
+    { scene: 3, start: 72.68, end: 77.79, text: 'ويليه قسم «حقيبة النظم الصغير» لضبط الأصول الميسّرة حفظاً وفهماً،' },
+    { scene: 3, start: 78.17, end: 85.46, text: 'ثم قسم «نظام الأصول» الذي يصوغ القواعد والضوابط الأصولية في موادَّ نظامية مرتّبة ومحرّرة.' },
+    { scene: 3, start: 85.84, end: 94.35, text: 'ثم يأتي قسم «الشرح الموحّد»، مستهلاً بالتعريف بمنهجيته وإتاحة تحميله كاملاً بصيغتَي PDF و Word،' },
+    { scene: 3, start: 94.73, end: 98.67, text: 'مع فهرس «خريطة الأبواب» الشامل لمائةٍ وخمسين مسألة.' },
+    { scene: 3, start: 99.05, end: 109.32, text: 'وإلى جانبه قسم «الشروح التسعة»، الذي يفتح آفاق المقارنة المباشرة بين تسعةٍ من أمهات الشروح الحنبلية المعتمدة بنقرة واحدة.' },
+    { scene: 4, start: 110.67, end: 119.16, text: 'وفي ميدان البحث المعمّق، يتيح قسم «تطور المسائل» تتبّع تاريخ المسألة الأصولية وتحريراتها عبر العصور،' },
+    { scene: 4, start: 119.54, end: 126.82, text: 'بينما يوفّر قسم «المصطلحات» معجماً دقيقاً للحدود والتعريفات الأصولية مع خاصية البحث الفوريّ.' },
+    { scene: 4, start: 127.2, end: 132.82, text: 'ويُتوّج ذلك بقسم «الأعلام والمصادر»، الذي يضم تراجم أئمة المذهب،' },
+    { scene: 4, start: 133.2, end: 143.38, text: 'وبطاقاتٍ تعريفيةً ثريةً بالمصادر الأصولية المعتمدة، كالتحبير، وشرح الكوكب المنير، والذخر الحرير، وغيرها.' },
+    { scene: 5, start: 144.73, end: 152.96, text: 'أما التكامل العمليّ في رحلة الباحث داخل الموسوعة، فيبدأ بتصوّر المسألة بصرياً في «مشجّرات مختصر التحرير»،' },
+    { scene: 5, start: 153.34, end: 157.86, text: 'ثم النقر عليها لمطالعة خلاصتها المحرّرة في «الشرح الموحّد»،' },
+    { scene: 5, start: 158.24, end: 161.37, text: 'والتوسّع في أقوال الشُرّاح عبر «الشروح التسعة»،' },
+    { scene: 5, start: 161.75, end: 169.13, text: 'ثم توثيق حدودها ومراجعها من قسمَي «المصطلحات» و«الأعلام والمصادر» في تجربةٍ بحثيةٍ مترابطة.' },
+    { scene: 6, start: 170.48, end: 180.32, text: 'موسوعة الأصول الحنبلية، إعداد عبد الله أحمد الحريتي، متاحةٌ مجاناً لخدمة الباحثين وطلاب العلم الشرعي في كل مكان.' },
+    { scene: 6, start: 180.7, end: 185.74, text: 'تصفّح أقسامها الثمانية الآن، واجعل أصول الحنابلة بين يديك.' }
   ];
 
   const JOURNEY_STEPS = [
@@ -396,6 +396,8 @@
     const bgB = document.getElementById('ivBgB');
     const imgA = document.getElementById('ivImgA');
     const imgB = document.getElementById('ivImgB');
+    const titleA = document.getElementById('ivTitleA');
+    const titleB = document.getElementById('ivTitleB');
     if (!layerA || !layerB || !bgA || !bgB || !imgA || !imgB) return;
 
     const nextLayerIdx = vState.activeLayer === 0 ? 1 : 0;
@@ -403,6 +405,7 @@
     const outLayer = nextLayerIdx === 0 ? layerB : layerA;
     const inBg = nextLayerIdx === 0 ? bgA : bgB;
     const inImg = nextLayerIdx === 0 ? imgA : imgB;
+    const inTitle = nextLayerIdx === 0 ? titleA : titleB;
 
     const bgFile = shot.bg || shot.img;
     if (inBg.getAttribute('data-file') !== bgFile) {
@@ -413,24 +416,15 @@
       inImg.src = assetUrl(shot.img);
       inImg.setAttribute('data-file', shot.img);
     }
+    if (inTitle) {
+      inTitle.textContent = shot.badge || 'موسوعة الأصول الحنبلية';
+    }
 
     inLayer.dataset.kind = shot.kind;
     inLayer.classList.add('is-active');
     outLayer.classList.remove('is-active');
     vState.activeLayer = nextLayerIdx;
 
-    // Corner scene badge
-    const badgeEl = document.getElementById('ivCornerBadge');
-    if (badgeEl) {
-      if (shot.badge) {
-        badgeEl.textContent = shot.badge;
-        badgeEl.classList.remove('hidden');
-      } else {
-        badgeEl.classList.add('hidden');
-      }
-    }
-
-    // Center title / outro overlay
     const centerEl = document.getElementById('ivCenterOverlay');
     if (centerEl) {
       const html = buildOverlayHtml(shot);
@@ -438,7 +432,6 @@
       centerEl.classList.toggle('hidden', !html);
     }
 
-    // Practical journey step ribbon (Scene 5)
     const journeyEl = document.getElementById('ivJourneyHost');
     if (journeyEl) {
       const jHtml = buildJourneyRibbonHtml(shot.journeyStep);
@@ -477,7 +470,6 @@
       activeBg.style.transform = 'scale(1.02) translate3d(0%, 0%, 0)';
     }
 
-    // Animated interactive pointer cursor on UI shots
     const cursorEl = document.getElementById('ivPointer');
     if (cursorEl) {
       if (shot.cursor && !prefersReduced && vState.started) {
@@ -730,9 +722,9 @@
         <img id="ivBg${suffix}" class="iv-layer-bg" src="${assetUrl(bgFile)}" data-file="${bgFile}" alt="" loading="lazy" decoding="async" />
         <div class="iv-browser-frame">
           <div class="iv-browser-chrome" aria-hidden="true">
-            <span class="iv-browser-dots"><span></span><span></span><span></span></span>
+            <span id="ivTitle${suffix}" class="iv-browser-title">موسوعة الأصول الحنبلية</span>
             <span class="iv-browser-url">3bdallh1990-jpg.github.io/Encyclopedia</span>
-            <span style="width:28px"></span>
+            <span class="iv-browser-dots"><span></span><span></span><span></span></span>
           </div>
           <div class="iv-browser-viewport">
             <img id="ivImg${suffix}" class="iv-layer-img" src="${assetUrl(uiFile)}" data-file="${uiFile}" alt="لقطة كاملة من واجهة موسوعة الأصول الحنبلية" loading="lazy" decoding="async" />
@@ -788,7 +780,6 @@
       </div>
 
       <div id="ivPlayerShell" class="iv-player-shell">
-        <!-- 16:9 Light Watercolor Cinema Stage -->
         <div id="ivStage" class="iv-stage" role="region" aria-label="عرض الفيديو التعريفي لموسوعة الأصول الحنبلية">
           ${layerHtml('A', true, 'watercolor', 'wc_01_intro.webp', 'ui_01_home_about.webp')}
           ${layerHtml('B', false, 'ui', 'wc_01_intro.webp', 'ui_01_home_about.webp')}
@@ -805,7 +796,6 @@
           <div id="ivCenterOverlay" class="iv-center-overlay hidden"></div>
           <div id="ivSubtitleBar" class="iv-subtitle-bar" aria-live="polite"></div>
 
-          <!-- Welcoming Light Watercolor Poster Overlay -->
           <div id="ivPosterOverlay" class="iv-poster-overlay">
             <div class="iv-poster-card">
               <div class="iv-brand-logo-wrap">
@@ -827,7 +817,6 @@
           </div>
         </div>
 
-        <!-- Professional Control Bar -->
         <div class="iv-controls" dir="ltr">
           <div class="iv-progress-wrap" id="ivProgressWrap">
             <div class="iv-progress-track">
@@ -881,7 +870,6 @@
         </div>
       </div>
 
-      <!-- 6 Interactive Chapter Quick-Jump Pills -->
       <div class="iv-chapters-strip" role="navigation" aria-label="فصول الفيديو التعريفي">
         ${chapterPillsHtml}
       </div>
