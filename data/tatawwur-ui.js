@@ -1,7 +1,7 @@
 /* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
 (function () {
   'use strict';
-  const V = '?v=20261225.5';
+  const V = '?v=20261225.6';
   const cache = {};
   const loading = {};
 
@@ -24,8 +24,8 @@
     category: 'all',
     vol: 0,
     q: '',
-    parentId: 16,      // 1..150 (defaults to first covered issue: 16)
-    sel: '16.1',       // active sub-issue ID within parentId (or '' for issues 1..15)
+    parentId: 16,      // defaults to first covered parent issue (16..150)
+    sel: '16.1',       // active sub-issue ID within parentId
     subTab: 'texts'    // 'texts' | 'analysis' | 'all'
   };
 
@@ -108,26 +108,28 @@
     });
 
     const parentList = issues.length
-      ? issues.map(it => {
-          const subs = subsByParent.get(it.id) || [];
-          const vols = Array.from(new Set(subs.map(s => s.vol)));
-          return {
-            id: it.id,
-            title: it.title || `المسألة (${it.id})`,
-            shortTitle: it.shortTitle || cleanTitle(it.title),
-            category: it.category || '',
-            categoryLabel: it.categoryLabel || '',
-            matn: it.matn || '',
-            subs,
-            vols,
-            covered: subs.length > 0,
-            totalTexts: subs.reduce((acc, s) => acc + s.n, 0),
-            searchBlob: norm(
-              `${it.id} ${it.title || ''} ${it.shortTitle || ''} ${it.categoryLabel || ''} ${it.matn || ''} ` +
-              subs.map(s => `${s.id} ${s.t} ${s.c}`).join(' ')
-            )
-          };
-        })
+      ? issues
+          .filter(it => (subsByParent.get(it.id) || []).length > 0)
+          .map(it => {
+            const subs = subsByParent.get(it.id) || [];
+            const vols = Array.from(new Set(subs.map(s => s.vol)));
+            return {
+              id: it.id,
+              title: it.title || `المسألة (${it.id})`,
+              shortTitle: it.shortTitle || cleanTitle(it.title),
+              category: it.category || '',
+              categoryLabel: it.categoryLabel || '',
+              matn: it.matn || '',
+              subs,
+              vols,
+              covered: true,
+              totalTexts: subs.reduce((acc, s) => acc + s.n, 0),
+              searchBlob: norm(
+                `${it.id} ${it.title || ''} ${it.shortTitle || ''} ${it.categoryLabel || ''} ${it.matn || ''} ` +
+                subs.map(s => `${s.id} ${s.t} ${s.c}`).join(' ')
+              )
+            };
+          })
       : Array.from(subsByParent.entries())
           .sort((a, b) => a[0] - b[0])
           .map(([pid, subs]) => ({
@@ -338,6 +340,7 @@
       const count = c.key === 'all'
         ? idx.parentList.length
         : idx.parentList.filter(p => issueMatchesCategory(p, c.key)).length;
+      if (c.key !== 'all' && count === 0) return '';
       const active = st.category === c.key;
       return `<button type="button" data-tw-cat="${esc(c.key)}" class="tw-cat-btn ${active ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">${esc(c.label)} (${count})</button>`;
     }).join('');
@@ -944,7 +947,7 @@
     const inp = document.getElementById('twJumpInput');
     const val = toAscii(String(rawInput !== undefined ? rawInput : (inp ? inp.value : '')).trim());
     if (!val) {
-      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة (1–150) أو جزئية مثل 29.1');
+      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة (16–150) أو جزئية مثل 29.1');
       if (inp) inp.focus();
       return;
     }
@@ -960,7 +963,7 @@
       if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى الجزئية (${sub.id})`);
       return;
     }
-    // Parent issue ID (1..150)
+    // Parent issue ID (16..150)
     if (/^\d+$/.test(val)) {
       const pid = parseInt(val, 10);
       if (idx.parentById.has(pid)) {
@@ -973,7 +976,7 @@
         return;
       }
     }
-    if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» (النطاق: 1–150 أو رقم جزئية مثل 16.1)`);
+    if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» ضمن مسائل التطور المدرجة (16–150)`);
     if (inp) inp.focus();
   }
 
@@ -995,7 +998,7 @@
             <details class="sec-info-disclosure">
               <summary>ℹ️ منهج القسم ونبذة عنه</summary>
               <div class="sec-info-body prose-ar space-y-2">
-                <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ) مرتّبة على <strong class="text-[var(--foreground)]">المسائل الأم الـ 150</strong> نفسها في الشرح الموحّد وشروح مختصر التحرير: لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن المبرد (ت 909 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
+                <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ) مرتّبة على أرقام <strong class="text-[var(--foreground)]">المسائل الأم</strong> نفسها في الشرح الموحّد وشروح مختصر التحرير: لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن المبرد (ت 909 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
                 <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--foreground)]/90 leading-relaxed">
                   <strong>تنبيه للمراجعة العلمية:</strong> هذه نسخة تجريبية منقولة حرفياً من طبعات منصة «تراث» وتغطّي المسائل من 16 إلى 150 (135 مسألة أم • 502 جزئية)، وقد تبقى فيها بعض رموز الحواشي الرقمية المطبوعة أو التصحيفات النادرة في أصل الطبعة (مثل 140.2 و143.2). كما تقلّ المصادر المتقدمة في بعض مسائل المجلد السادس (مثل 133.4 و144.3 و141.4). نرحب بإرسال أي تصويب عبر تبويب «1. عن الموسوعة والتواصل».
                 </div>
@@ -1014,7 +1017,7 @@
         </div>
 
         <div class="sec-stats-strip">
-          <span><strong>${idx.parentList.length}</strong> مسألة أم (${idx.coveredParentCount} مشمولة بالتطور)</span>
+          <span><strong>${idx.parentList.length}</strong> مسألة أم (16–150)</span>
           <span class="sec-stats-dot">•</span>
           <span><strong>${idx.totalSubIssues}</strong> جزئية</span>
           <span class="sec-stats-dot">•</span>
@@ -1026,7 +1029,7 @@
         </div>
       </div>
 
-      <!-- 2. 12 Category Pills (Exact Match with Unified Sharh & 9 Commentaries) + Search & Direct Jump -->
+      <!-- 2. Covered Category Pills + Search & Direct Jump -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 whitespace-nowrap lg:flex-wrap lg:whitespace-normal" id="twCategoryFilters"></div>
 
@@ -1035,8 +1038,8 @@
             <input
               id="twQ"
               type="search"
-              aria-label="بحث في المسائل الـ 150 وجزئيات التطور"
-              placeholder="ابحث برقم المسألة (مثل 29 أو 29.1) أو في عناوين المسائل الـ 150 وجزئياتها..."
+              aria-label="بحث في مسائل التطور وجزئياتها"
+              placeholder="ابحث برقم المسألة (مثل 29 أو 29.1) أو في عناوين المسائل وجزئياتها..."
               class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               value="${esc(st.q)}"
             />
@@ -1208,7 +1211,9 @@
     const r = root();
     if (!r) return;
     if (r.dataset.ready && window.TATAWWUR_MANIFEST) {
-      selectParentIssue(st.parentId, st.sel || null, true, false);
+      const idx = getMasterIndex();
+      const targetPid = idx.parentById.has(st.parentId) ? st.parentId : (idx.parentList[0] ? idx.parentList[0].id : 16);
+      selectParentIssue(targetPid, st.sel || null, true, false);
       return;
     }
     window.renderTatawwurTab();
