@@ -27,6 +27,7 @@ const GA_MEASUREMENT_ID = "";
   };
 
   const TAB_LABELS = {
+    home: "الصفحة الرئيسية",
     analysis: "التحليل المقارن للكتب الثلاثة",
     sharh: "الشرح الموحّد الكامل",
     comparator: "مقارنة الشروح والمصادر",
@@ -36,7 +37,8 @@ const GA_MEASUREMENT_ID = "";
     haqiba: "حقيبة النظم الصغير",
     shuruh: "شروح مختصر التحرير التسعة",
     aalam: "الأعلام والمصادر الأصولية الحنبلية",
-    suggestions: "الاقتراحات والملاحظات"
+    suggestions: "عن الموسوعة والتواصل",
+    tatawwur: "تطور المسائل الأصولية عند الحنابلة"
   };
 
   const KNOWN_BOOKS = [

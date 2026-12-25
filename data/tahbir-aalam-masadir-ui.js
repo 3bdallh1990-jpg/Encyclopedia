@@ -14,6 +14,7 @@
     era: 'all',
     status: 'all',
     sort: 'alpha',             // 'alpha' | 'mentions' | 'chronological'
+    scholarsExpanded: false,
     linkingEnabled: true,
     initialized: false,
     modalOpen: false,
@@ -409,81 +410,101 @@
     ).join('');
 
     const mentionsLabel = s.mentionsCount > 0
-      ? `${s.mentionsCount.toLocaleString('ar-EG')} موضعاً في المتن`
-      : 'مذكور في مقدمة/مواضع التحبير';
+      ? `${s.mentionsCount.toLocaleString('ar-EG')} موضعاً في التحبير`
+      : 'مذكور في التحبير';
 
-    return `
-      <article id="${isModal ? 'modal-scholar-' : 'aalam-scholar-'}${esc(s.id)}" class="aalam-entry-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5 transition shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 border-b border-[var(--card-border)] pb-3">
-          <div class="space-y-1">
+    const detailsBodyHtml = `
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <p class="text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] m-0">${esc(s.fullName)}</p>
+        <span class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[11px] font-bold text-[var(--muted-foreground)] shrink-0">${esc(s.era)}</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+          <span class="font-bold text-[var(--primary)]">الكنية:</span>
+          <span class="text-[var(--foreground)] font-medium mr-1">${esc(s.kunya || '—')}</span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+          <span class="font-bold text-[var(--primary)]">اللقب والشهرة:</span>
+          <span class="text-[var(--foreground)] font-medium mr-1">${esc(s.laqab || '—')}</span>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold text-[var(--primary)]">الترجمة والمكانة العلمية والأصولية:</div>
+        <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] prose-ar m-0">${esc(s.bio)}</p>
+      </div>
+
+      <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+        <div class="text-xs font-bold text-[var(--chart-1)]">إسهاماته ومصنفاته في أصول الفقه وما يتصل به:</div>
+        <p class="text-xs sm:text-sm text-[var(--foreground)] prose-ar m-0">${esc(s.usulWorks)}</p>
+        ${linkedBooksHtml}
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-[var(--muted-foreground)]">صيغ ذكره في التحبير:</span>
+          ${aliasesHtml}
+        </div>
+        ${citsHtml ? `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-[var(--muted-foreground)]">نماذج مواضعه المطبوعة:</span>
+            ${citsHtml}
+          </div>
+        ` : ''}
+        <div class="space-y-1 pt-1">
+          <div class="text-[11px] font-bold text-[var(--muted-foreground)]">الانتقال المباشر إلى مواضعه في نص «التحبير»:</div>
+          ${renderSubissueChips(s.sampleSubissues, s.subissueCount)}
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)] flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          ${isModal ? `
+            <button type="button" onclick="window.openAalamEntry('scholar','${esc(s.id)}')" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
+              فتح البطاقة في الفهرس ↗
+            </button>
+          ` : '<span></span>'}
+        </div>
+        <div class="card-actions-group mr-auto">
+          <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('aalam/scholar/${esc(s.id)}', '${esc(s.indexName)}')" class="card-action-icon" title="نسخ رابط البطاقة" aria-label="نسخ رابط البطاقة">🔗</button>
+          <button type="button" onclick="window.copyAalamCard('scholar','${esc(s.id)}')" class="card-action-icon" title="نسخ نص البطاقة" aria-label="نسخ نص البطاقة">📋</button>
+          <button type="button" onclick="window.suggestOnAalamEntry('scholar','${esc(s.id)}')" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة علمية" aria-label="إرسال ملاحظة علمية">💬</button>
+        </div>
+      </div>
+    `;
+
+    if (isModal) {
+      return `
+        <article id="modal-scholar-${esc(s.id)}" class="aalam-entry-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5 transition shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold inline-flex items-center justify-center shrink-0">${esc(s.letter)}</span>
               <h3 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">${esc(s.indexName)}</h3>
               <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-bold">ت ${esc(s.deathHijri)}</span>
             </div>
-            <p class="text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] m-0">${esc(s.fullName)}</p>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-            <span class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[11px] font-bold text-[var(--muted-foreground)]">${esc(s.era)}</span>
             <span class="px-2.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[11px] font-bold">${mentionsLabel}</span>
           </div>
-        </div>
+          ${detailsBodyHtml}
+        </article>
+      `;
+    }
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
-            <span class="font-bold text-[var(--primary)]">الكنية:</span>
-            <span class="text-[var(--foreground)] font-medium mr-1">${esc(s.kunya || '—')}</span>
-          </div>
-          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
-            <span class="font-bold text-[var(--primary)]">اللقب والشهرة:</span>
-            <span class="text-[var(--foreground)] font-medium mr-1">${esc(s.laqab || '—')}</span>
-          </div>
+    return `
+      <details id="aalam-scholar-${esc(s.id)}" class="aalam-entry-card aalam-scholar-details bg-[var(--card)] border border-[var(--border)] rounded-xl transition shadow-sm overflow-hidden" ${aalamState.scholarsExpanded ? 'open' : ''}>
+        <summary class="p-3.5 sm:p-4 flex items-center justify-between gap-2.5 hover:bg-[var(--content)]/50 transition">
+          <span class="flex items-center gap-2.5 min-w-0 flex-1 flex-wrap">
+            <span class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold inline-flex items-center justify-center shrink-0">${esc(s.letter)}</span>
+            <span class="text-sm sm:text-base font-extrabold text-[var(--foreground)] leading-snug">${esc(s.indexName)}</span>
+            <span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-bold shrink-0">ت ${esc(s.deathHijri)}</span>
+            <span class="px-2 py-0.5 rounded-full tint-success border text-[var(--success)] text-[11px] font-bold shrink-0">${mentionsLabel}</span>
+          </span>
+          <span class="aalam-chevron inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs shrink-0" aria-hidden="true">▾</span>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3.5 border-t border-[var(--card-border)] space-y-3.5">
+          ${detailsBodyHtml}
         </div>
-
-        <div class="space-y-1.5">
-          <div class="text-xs font-bold text-[var(--primary)]">الترجمة والمكانة العلمية والأصولية:</div>
-          <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] prose-ar m-0">${esc(s.bio)}</p>
-        </div>
-
-        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
-          <div class="text-xs font-bold text-[var(--chart-1)]">إسهاماته ومصنفاته في أصول الفقه وما يتصل به:</div>
-          <p class="text-xs sm:text-sm text-[var(--foreground)] prose-ar m-0">${esc(s.usulWorks)}</p>
-          ${linkedBooksHtml}
-        </div>
-
-        <div class="space-y-2 pt-1">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold text-[var(--muted-foreground)]">صيغ ذكره في التحبير:</span>
-            ${aliasesHtml}
-          </div>
-          ${citsHtml ? `
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">نماذج مواضعه المطبوعة:</span>
-              ${citsHtml}
-            </div>
-          ` : ''}
-          <div class="space-y-1 pt-1">
-            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">الانتقال المباشر إلى مواضعه في نص «التحبير»:</div>
-            ${renderSubissueChips(s.sampleSubissues, s.subissueCount)}
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)] flex-wrap">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="window.copyAalamCard('scholar','${esc(s.id)}')" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold transition">
-              نسخ البطاقة
-            </button>
-            ${isModal ? `
-              <button type="button" onclick="window.openAalamEntry('scholar','${esc(s.id)}')" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
-                فتح البطاقة في فهرس الأعلام والمصادر ↗
-              </button>
-            ` : ''}
-          </div>
-          <button type="button" onclick="window.suggestOnAalamEntry('scholar','${esc(s.id)}')" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] text-[11px] font-semibold text-[var(--muted-foreground)] transition">
-            إرسال ملاحظة علمية
-          </button>
-        </div>
-      </article>
+      </details>
     `;
   }
 
@@ -570,18 +591,17 @@
 
         <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)] flex-wrap">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="window.copyAalamCard('source','${esc(b.id)}')" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold transition">
-              نسخ البطاقة
-            </button>
             ${isModal ? `
               <button type="button" onclick="window.openAalamEntry('source','${esc(b.id)}')" class="px-3 py-1 rounded-lg bg-[var(--chart-1)] text-white text-xs font-bold hover:opacity-90 transition">
-                فتح البطاقة في فهرس الأعلام والمصادر ↗
+                فتح البطاقة في الفهرس ↗
               </button>
-            ` : ''}
+            ` : '<span></span>'}
           </div>
-          <button type="button" onclick="window.suggestOnAalamEntry('source','${esc(b.id)}')" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] text-[11px] font-semibold text-[var(--muted-foreground)] transition">
-            إرسال ملاحظة علمية
-          </button>
+          <div class="card-actions-group mr-auto">
+            <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('aalam/source/${esc(b.id)}', '${esc(b.indexName)}')" class="card-action-icon" title="نسخ رابط البطاقة" aria-label="نسخ رابط البطاقة">🔗</button>
+            <button type="button" onclick="window.copyAalamCard('source','${esc(b.id)}')" class="card-action-icon" title="نسخ نص البطاقة" aria-label="نسخ نص البطاقة">📋</button>
+            <button type="button" onclick="window.suggestOnAalamEntry('source','${esc(b.id)}')" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة علمية" aria-label="إرسال ملاحظة علمية">💬</button>
+          </div>
         </div>
       </article>
     `;
@@ -673,7 +693,7 @@
               <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[11px] font-bold text-[var(--muted-foreground)]">${arr.length}</span>
               <div class="flex-1 h-px bg-[var(--card-border)]"></div>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
               ${arr.map(it => isScholars ? renderScholarCard(it, false) : renderSourceCard(it, false)).join('')}
             </div>
           </div>
@@ -682,7 +702,7 @@
       listHtml = sections.join('');
     } else {
       listHtml = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
           ${items.map(it => isScholars ? renderScholarCard(it, false) : renderSourceCard(it, false)).join('')}
         </div>
       `;
@@ -691,48 +711,25 @@
     const hasActiveFilters = aalamState.query.trim() || aalamState.letter !== 'all' || (isScholars ? aalamState.era !== 'all' : aalamState.status !== 'all');
 
     root.innerHTML = `
-      <!-- 1. Overview & KPI Header -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-bold">حقل مرجعي مستقل • جرد استقرائي شامل</span>
-              <span class="px-2.5 py-0.5 rounded-full tint-chart1 border text-[var(--chart-1)] text-[11px] font-bold">التحبير شرح التحرير للمرداوي (8 مجلدات)</span>
-            </div>
-            <h2 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0">تاسعاً: الأعلام والمصادر الأصولية الحنبلية</h2>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
+      <!-- 1. Overview & Compact Stats Header -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">تاسعاً: الأعلام والمصادر الأصولية الحنبلية</h2>
+          <details class="sec-info-disclosure">
+            <summary>ℹ️ منهج القسم ونبذة عنه</summary>
+            <div class="sec-info-body prose-ar">
               فهرس علمي موثّق مبنيّ على جرد استقرائي كامل لكتاب «التحبير شرح التحرير» للمرداوي من مقدمته إلى خاتمته، يقتصر حصراً على <strong class="text-[var(--foreground)]">الأعلام والعلماء الحنابلة</strong> و<strong class="text-[var(--foreground)]">المصادر الأصولية الحنبلية</strong> مع توحيد الصيغ والكنى والألقاب، وربط تفاعلي مباشر بمواضع ورودهم في نص «التحبير».
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 flex-wrap">
-            <button type="button" onclick="window.toggleTahbirAutoLinking()" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${
-              aalamState.linkingEnabled
-                ? 'tint-success text-[var(--success)] border-[var(--success)]'
-                : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]'
-            }" title="تفعيل أو إيقاف الربط التفاعلي لأسماء الأعلام والمصادر داخل نص التحبير">
-              ${aalamState.linkingEnabled ? '✓ الربط التفاعلي في التحبير مفعّل' : '○ الربط التفاعلي في التحبير متوقف'}
-            </button>
-          </div>
+            </div>
+          </details>
         </div>
 
-        <!-- KPI Cards -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-center">
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-lg sm:text-xl font-extrabold text-[var(--primary)]">${data.stats.scholarsCount}</div>
-            <div class="text-[11px] sm:text-xs font-semibold text-[var(--muted-foreground)]">علماً وعالماً حنبلياً</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-lg sm:text-xl font-extrabold text-[var(--chart-1)]">${data.stats.sourcesCount}</div>
-            <div class="text-[11px] sm:text-xs font-semibold text-[var(--muted-foreground)]">مصدراً أصولياً حنبلياً</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-sm sm:text-base font-extrabold text-[var(--success)] pt-1">${data.stats.printedSources} مطبوع • ${data.stats.manuscriptSources} مخطوط • ${data.stats.lostSources} مفقود</div>
-            <div class="text-[11px] sm:text-xs font-semibold text-[var(--muted-foreground)]">حال المصادر الأصولية</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-lg sm:text-xl font-extrabold text-[var(--foreground)]">${data.stats.totalMentionsIndexed.toLocaleString('ar-EG')}+</div>
-            <div class="text-[11px] sm:text-xs font-semibold text-[var(--muted-foreground)]">موضعاً موثّقاً في التحبير</div>
-          </div>
+        <!-- Slim Compact Stats Strip -->
+        <div class="sec-stats-strip">
+          <span><strong>${data.stats.scholarsCount}</strong> علماً حنبلياً</span>
+          <span class="sec-stats-dot">•</span>
+          <span><strong class="text-[var(--chart-1)]">${data.stats.sourcesCount}</strong> مصدراً (${data.stats.printedSources} مطبوع، ${data.stats.manuscriptSources} مخطوط، ${data.stats.lostSources} مفقود)</span>
+          <span class="sec-stats-dot">•</span>
+          <span><strong>${data.stats.totalMentionsIndexed.toLocaleString('ar-EG')}+</strong> موضعاً موثّقاً في التحبير</span>
         </div>
 
         <!-- 2. Two Primary Tracks (Tabs) -->
@@ -776,6 +773,7 @@
             <input
               id="aalamSearchInput"
               type="search"
+              aria-label="بحث في الأعلام والمصادر"
               value="${esc(aalamState.query)}"
               oninput="window.setAalamQuery(this.value)"
               placeholder="${isScholars ? 'ابحث باسم العَلَم، الكنية، اللقب، صيغة التحبير، أو المصنف الأصولي (مثال: أبو الخطاب، الكلوذاني، ابن عقيل)...' : 'ابحث بعنوان المصدر، الاسم المختصر في التحبير، المؤلف، أو المنهج (مثال: التمهيد، العدة، المسودة، الواضح)...'}"
@@ -785,13 +783,25 @@
           <div class="flex flex-wrap items-center gap-2">
             ${secondaryFilterHtml}
             ${sortHtml}
+            ${isScholars ? `
+              <button
+                id="aalamScholarsViewToggleBtn"
+                type="button"
+                onclick="window.toggleAalamScholarsExpanded()"
+                aria-pressed="${aalamState.scholarsExpanded ? 'true' : 'false'}"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+                title="التبديل بين العرض الموجز والعرض المفصل لجميع بطاقات الأعلام"
+              >
+                ${aalamState.scholarsExpanded ? '<span aria-hidden="true">▴</span><span>عرض موجز للكل</span>' : '<span aria-hidden="true">▾</span><span>عرض مفصل للكل</span>'}
+              </button>
+            ` : ''}
             ${hasActiveFilters ? `<button type="button" onclick="window.resetAalamFilters()" class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--muted-foreground)]">مسح التصفية ✕</button>` : ''}
           </div>
         </div>
 
         <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
-          <div class="flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
-            <span class="font-bold">التصفية السريعة بالحروف الأبجدية (مع تجاهل «ال» التعريف وفق قواعد الفهرسة):</span>
+          <div class="flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] flex-wrap">
+            <span class="font-bold">التصفية السريعة بالحروف الأبجدية (مع تجاهل «ال» التعريف):</span>
             <span id="aalamShownCount" class="font-bold text-[var(--foreground)]">المعروض: ${items.length} من ${totalInSubTab}</span>
           </div>
           ${lettersBarHtml}
@@ -841,7 +851,7 @@
               <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[11px] font-bold text-[var(--muted-foreground)]">${arr.length}</span>
               <div class="flex-1 h-px bg-[var(--card-border)]"></div>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
               ${arr.map(it => isScholars ? renderScholarCard(it, false) : renderSourceCard(it, false)).join('')}
             </div>
           </div>
@@ -850,7 +860,7 @@
       gridEl.innerHTML = sections.join('');
     } else {
       gridEl.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
           ${items.map(it => isScholars ? renderScholarCard(it, false) : renderSourceCard(it, false)).join('')}
         </div>
       `;
@@ -949,12 +959,34 @@
     requestAnimationFrame(() => {
       const card = document.getElementById(`aalam-${type}-${id}`);
       if (card) {
+        if (card.tagName === 'DETAILS') card.open = true;
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         card.classList.add('ring-2', 'ring-[var(--primary)]');
         setTimeout(() => card.classList.remove('ring-2', 'ring-[var(--primary)]'), 2400);
       }
     });
   }
+
+  function syncAalamExpandToggleBtn() {
+    const btn = document.getElementById('aalamScholarsViewToggleBtn');
+    if (!btn) return;
+    const expanded = Boolean(aalamState.scholarsExpanded);
+    btn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+    btn.innerHTML = expanded
+      ? '<span aria-hidden="true">▴</span><span>عرض موجز للكل</span>'
+      : '<span aria-hidden="true">▾</span><span>عرض مفصل للكل</span>';
+  }
+
+  window.toggleAalamScholarsExpanded = function () {
+    aalamState.scholarsExpanded = !aalamState.scholarsExpanded;
+    const container = document.getElementById('aalamResultsContainer');
+    if (container) {
+      container.querySelectorAll('details.aalam-scholar-details').forEach(d => {
+        d.open = aalamState.scholarsExpanded;
+      });
+    }
+    syncAalamExpandToggleBtn();
+  };
 
   function jumpFromAalamToTahbir(parentId, subId) {
     closeTahbirRefModal();
@@ -1082,7 +1114,15 @@
     aalamState.linkingEnabled = !aalamState.linkingEnabled;
     savePrefs();
     notify(aalamState.linkingEnabled ? 'تم تفعيل الربط التفاعلي في نص «التحبير» ✓' : 'تم إيقاف الربط التفاعلي في نص «التحبير»');
-    renderAalamTab();
+    if (typeof window.syncUnifiedSettingsUI === 'function') {
+      window.syncUnifiedSettingsUI();
+    }
+    if (window.state && window.state.activeTab === 'aalam') {
+      renderAalamTab();
+    }
+    if (window.state && window.state.activeTab === 'comparator' && typeof window.updateCompareView === 'function') {
+      window.updateCompareView();
+    }
     if (typeof window.renderShuruhTab === 'function') {
       window.renderShuruhTab();
     }
@@ -1170,5 +1210,8 @@
     aalamState.initialized = true;
     loadPrefs();
     ensureMaps();
+    if (typeof window.syncUnifiedSettingsUI === 'function') {
+      window.syncUnifiedSettingsUI();
+    }
   };
 })();

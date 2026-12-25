@@ -1,3 +1,8 @@
 {
-  "name": "Encyclopedia",
-  "short_name":—
+  "name": "موسوعة الأصول الحنبلية",
+  "short_name": "الأصول الحنبلية",
+  "start_url": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar"
+}

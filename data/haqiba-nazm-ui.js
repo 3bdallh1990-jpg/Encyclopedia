@@ -393,160 +393,104 @@
     renderHaqibaIntroPanel();
   };
 
-  // ==================== ELECTRONIC SERVICES HUB ====================
+  // ==================== STREAMLINED ELECTRONIC SERVICES & 30-UNIT DROPDOWN BAR ====================
   function renderElectronicServicesHub() {
     const d = getHaqibaData();
-    const wrap = document.getElementById('haqibaServicesHub');
-    const toggleBtn = document.getElementById('haqibaServicesToggleBtn');
-    if (!wrap || !d.ready) return;
-
-    if (toggleBtn) {
-      toggleBtn.textContent = haqibaState.servicesOpen ? 'طيّ منصة الخدمات الإلكترونية' : 'فتح منصة الخدمات الإلكترونية';
-    }
     const bodyEl = document.getElementById('haqibaServicesBody');
-    if (!bodyEl) return;
-    bodyEl.classList.toggle('hidden', !haqibaState.servicesOpen);
-    if (!haqibaState.servicesOpen) return;
+    if (!bodyEl || !d.ready) return;
 
-    const es = d.raw.electronicServices;
-    const services = es.services || [];
+    const es = d.raw.electronicServices || {};
     const units = es.interactiveUnits || [];
     const currentUnit = units.find(u => u.unitNum === haqibaState.selectedUnitNum) || units[0];
+    if (!currentUnit) return;
 
-    const serviceMetaIcons = [
-      // 1. Audio recitation
-      `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>`,
-      // 2. Educational videos
-      `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/><polygon points="10 7 15 10 10 13 10 7" fill="currentColor"/></svg>`,
-      // 3. Hashiya commentary
-      `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>`,
-      // 4. Interactive file
-      `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>`
-    ];
-
-    const serviceTints = ['tint-primary', 'tint-chart1', 'tint-chart3', 'tint-success'];
-    const serviceAccents = ['text-[var(--primary)]', 'text-[var(--chart-1)]', 'text-[var(--chart-3)]', 'text-[var(--success)]'];
-
-    const fourCardsHtml = services.map((srv, idx) => {
-      let badgeLine = '';
-      let primaryActionHtml = '';
-      let secondaryUrl = srv.directUrl || srv.playlistUrl || srv.driveUrl || srv.qrShortUrl;
-
-      if (srv.id === 'nazm_recitation') {
-        badgeLine = `بصوت القارئ محمد بلال غنام الميداني + ٣٠ مقطعاً صوتياً MP3 للحفظ`;
-        primaryActionHtml = `
-          <button type="button" onclick="playHaqibaRecitationInStudio()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
-            استماع مباشر في المنصة
-          </button>`;
-      } else if (srv.id === 'educational_videos') {
-        badgeLine = `٣٠ حلقة للشرح المختصر الأساسي + ٢٩ حلقة للشرح الموسّع`;
-        secondaryUrl = 'https://www.youtube.com/playlist?list=PLF8wQ8_AW0LyjqNPJSOh7X9R1YhyKTa2-';
-        primaryActionHtml = `
-          <button type="button" onclick="openHaqibaStudio('units', 1, 'basic')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
-            مشاهدة الدروس المدمجة
-          </button>`;
-      } else if (srv.id === 'hashiya_videos') {
-        badgeLine = `١٤ مجلساً مرئياً في تطبيق القواعد الأصولية على فقه المرأة`;
-        secondaryUrl = 'https://www.youtube.com/playlist?list=PLF8wQ8_AW0Lwe-ydLjn8GeIchliziYndq';
-        primaryActionHtml = `
-          <button type="button" onclick="openHaqibaStudio('units', 2, 'hashiya')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
-            تشغيل مجالس الحاشية
-          </button>`;
-      } else {
-        badgeLine = `٣٢ شريحة تفاعلية • ٢٠ اختباراً إلكترونياً • ٥ ملفات رقمية مساندة`;
-        secondaryUrl = srv.driveUrl || 'https://drive.google.com/file/d/1tFa-eZmhUGu5VdRcB5Bwc6fxy24-jJSx/view';
-        primaryActionHtml = `
-          <button type="button" onclick="openHaqibaStudio('files')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition">
-            تصفح الملحقات والاختبارات
-          </button>`;
-      }
-
-      return `
-        <div class="haqiba-service-card rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
-          <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1.5 min-w-0">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${serviceTints[idx]} ${serviceAccents[idx]}">
-                ${serviceMetaIcons[idx]}
-                <span>الخدمة الإلكترونية (${toArabicIndic(idx + 1)})</span>
-              </div>
-              <h4 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0 leading-snug">
-                ${esc(srv.qrLabelInBook ? srv.qrLabelInBook.replace(':', '') : srv.title)}
-              </h4>
-              <p class="text-xs text-[var(--muted-foreground)] prose-ar m-0">
-                ${esc(srv.titleInIntro || 'قراءة النظم بصوتٍ عذب.')}
-              </p>
-              <div class="text-[11px] font-semibold ${serviceAccents[idx]} pt-0.5">
-                ${esc(badgeLine)}
-              </div>
-            </div>
-            <!-- Authentic Scannable Vector QR Code -->
-            <a
-              href="${esc(secondaryUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="امسح رمز الاستجابة السريعة (ص ٥ من الحقيبة) أو اضغط للفتح المباشر"
-              class="shrink-0 w-20 h-20 p-1.5 rounded-xl bg-white text-slate-900 border border-[var(--border)] shadow-sm hover:scale-105 transition flex flex-col items-center justify-center"
-            >
-              ${srv.qrSvg || ''}
-            </a>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 flex-wrap pt-2.5 border-t border-[var(--card-border)]">
-            ${primaryActionHtml}
-            <a
-              href="${esc(secondaryUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold text-[var(--link)] hover:border-[var(--primary)] transition"
-            >
-              فتح الرابط الخارجي ↗
-            </a>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    // Studio Tab Content
-    let studioContentHtml = '';
-    if (haqibaState.studioTab === 'units') {
-      studioContentHtml = renderMultimediaUnitsStudio(currentUnit, units, es);
-    } else if (haqibaState.studioTab === 'quiz') {
-      studioContentHtml = renderInstantInteractiveQuiz(es);
-    } else {
-      studioContentHtml = renderDigitalFilesAndIjazahHub(es);
-    }
+    const curIdx = units.findIndex(u => u.unitNum === currentUnit.unitNum);
+    const prevUnit = curIdx > 0 ? units[curIdx - 1] : null;
+    const nextUnit = curIdx < units.length - 1 ? units[curIdx + 1] : null;
+    const vRange = currentUnit.verseStart === currentUnit.verseEnd
+      ? `البيت ${toArabicIndic(currentUnit.verseStart)}`
+      : `الأبيات ${toArabicIndic(currentUnit.verseStart)}–${toArabicIndic(currentUnit.verseEnd)}`;
+    const lessonsTxt = (currentUnit.lessonNums || []).map(toArabicIndic).join('، ');
 
     bodyEl.innerHTML = `
-      <!-- 4 Official QR Electronic Services Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        ${fourCardsHtml}
-      </div>
-
-      <!-- Integrated Digital Studio (Units Player / Instant Self-Quiz / Helper Files & Quizzes) -->
-      <div id="haqibaInteractiveStudioBox" class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 sm:p-5 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-3 border-b border-[var(--card-border)]">
-          <div>
-            <h4 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">
-              الأستوديو التعليمي التفاعلي المدمج (٣٠ وحدة صوتية ومرئية • اختبارات ذاتية • ملفات مساندة)
-            </h4>
-            <p class="text-xs text-[var(--muted-foreground)] m-0 mt-0.5">
-              تفعيلٌ كاملٌ لمحتويات «النسخة التفاعلية للنظم الصغير — الإصدار الثالث» مباشرةً داخل الموسوعة دون مغادرة الصفحة.
-            </p>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="setHaqibaStudioTab('units')" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.studioTab === 'units' ? 'active-tab' : 'inactive-tab'}">
-              ١. مشغّل الوحدات الصوتي والمرئي (٣٠)
-            </button>
-            <button type="button" onclick="setHaqibaStudioTab('quiz')" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.studioTab === 'quiz' ? 'active-tab' : 'inactive-tab'}">
-              ٢. المختبر التفاعلي الفوري
-            </button>
-            <button type="button" onclick="setHaqibaStudioTab('files')" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.studioTab === 'files' ? 'active-tab' : 'inactive-tab'}">
-              ٣. المرفقات الرقمية والاختبارات الـ ٢٠
-            </button>
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <!-- Smart 30-Unit Dropdown + Prev / Next Quick Nav -->
+        <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap flex-1 min-w-0">
+          <span class="text-xs font-bold text-[var(--primary)] shrink-0">الوحدة التفاعلية:</span>
+          <select
+            id="haqibaUnitSelect"
+            aria-label="فهرس الوحدات التفاعلية (٣٠ وحدة)"
+            onchange="selectHaqibaInteractiveUnit(this.value, { syncLesson: true })"
+            class="flex-1 min-w-[12rem] px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          >
+            ${units.map(u => {
+              const r = u.verseStart === u.verseEnd
+                ? `بيت ${toArabicIndic(u.verseStart)}`
+                : `الأبيات ${toArabicIndic(u.verseStart)}–${toArabicIndic(u.verseEnd)}`;
+              return `<option value="${u.unitNum}" ${u.unitNum === currentUnit.unitNum ? 'selected' : ''}>${toArabicIndic(u.unitNum)}/٣٠: ${esc(u.title)} (${r})</option>`;
+            }).join('')}
+          </select>
+          <div class="inline-flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              ${prevUnit ? `onclick="selectHaqibaInteractiveUnit(${prevUnit.unitNum}, { syncLesson: true })"` : 'disabled'}
+              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold transition ${prevUnit ? 'hover:border-[var(--primary)] text-[var(--foreground)] cursor-pointer' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}"
+              title="${prevUnit ? `الوحدة السابقة (${toArabicIndic(prevUnit.unitNum)}): ${esc(prevUnit.title)}` : 'أول وحدة'}"
+            >→ السابقة</button>
+            <button
+              type="button"
+              ${nextUnit ? `onclick="selectHaqibaInteractiveUnit(${nextUnit.unitNum}, { syncLesson: true })"` : 'disabled'}
+              class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold transition ${nextUnit ? 'hover:opacity-90 cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+              title="${nextUnit ? `الوحدة التالية (${toArabicIndic(nextUnit.unitNum)}): ${esc(nextUnit.title)}` : 'آخر وحدة'}"
+            >التالية ←</button>
           </div>
         </div>
 
-        ${studioContentHtml}
+        <!-- Streamlined Direct Electronic Service Triggers (No QR Codes) -->
+        <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+          <button
+            type="button"
+            onclick="playHaqibaRecitationInStudio()"
+            class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] transition"
+            title="تشغيل القراءة الصوتية والمرئية الكاملة للنظم الصغير"
+          >▶ قراءة النظم</button>
+          <button
+            type="button"
+            onclick="openHaqibaStudio('quiz')"
+            class="px-2.5 py-1.5 rounded-lg tint-success border text-[var(--success)] text-xs font-bold hover:opacity-90 transition"
+            title="المختبر التفاعلي الذاتي الفوري"
+          >المختبر الذاتي</button>
+          <button
+            type="button"
+            onclick="openHaqibaStudio('files')"
+            class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] transition"
+            title="الملفات المساندة و٢٠ اختباراً إلكترونياً ومنظومة الإجازة"
+          >المرفقات (٢٠ اختباراً)</button>
+          <button
+            type="button"
+            onclick="copyCurrentHaqibaSectionMarkdown()"
+            class="card-action-icon"
+            title="نسخ القسم المعروض (Markdown)"
+            aria-label="نسخ المعروض"
+          >📋</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap text-[11px] text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-bold text-[var(--foreground)]">${esc(currentUnit.title)}</span>
+          <span class="sec-stats-dot">•</span>
+          <span>${vRange}</span>
+          ${lessonsTxt ? `<span class="sec-stats-dot">•</span><span>الدرس ${lessonsTxt}</span>` : ''}
+          ${currentUnit.audioTrackLabel ? `<span class="sec-stats-dot">•</span><span>${esc(currentUnit.audioTrackLabel)}</span>` : ''}
+        </div>
+        ${haqibaState.lessonFilter !== 'all' ? `
+          <button
+            type="button"
+            onclick="resetHaqibaFilters()"
+            class="text-[11px] font-bold text-[var(--primary)] hover:underline cursor-pointer"
+          >عرض جميع الدروس (٢٦) ✕</button>
+        ` : ''}
       </div>
     `;
   }
@@ -583,158 +527,106 @@
 
     const unitVerses = (unit.verseNums || []).map(vn => d.verseByNum.get(vn)).filter(Boolean);
     const quizUrl = unit.quizFormResolvedUrl || unit.coveredByQuizFormUrl || '';
-    const firstLesson = (unit.lessonNums && unit.lessonNums[0]) || 1;
 
     return `
-      <div class="grid grid-cols-1 lg:grid-cols-[290px_1fr] gap-4 items-start">
-        <!-- 30 Units Selector Sidebar -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 space-y-2 max-h-[430px] overflow-y-auto">
-          <div class="text-xs font-bold text-[var(--muted-foreground)] px-1.5 pb-1.5 border-b border-[var(--card-border)] flex items-center justify-between">
-            <span>فهرس الوحدات التفاعلية (٣٠ وحدة)</span>
-            <span class="text-[11px] text-[var(--primary)]">الأبيات ١–٩٠</span>
-          </div>
-          <div class="space-y-1">
-            ${units.map(u => {
-              const active = u.unitNum === unit.unitNum;
-              const vRange = u.verseStart === u.verseEnd
-                ? `بيت ${toArabicIndic(u.verseStart)}`
-                : `الأبيات ${toArabicIndic(u.verseStart)}–${toArabicIndic(u.verseEnd)}`;
-              return `
+      <div class="space-y-3.5 min-w-0">
+        <!-- Video Stream Mode Switcher -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="switchHaqibaVideoKind('basic')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.activeVideoKind === 'basic' ? 'active-tab' : 'inactive-tab'}">
+            الشرح المختصر الأساسي
+          </button>
+          ${hasExtended ? `
+            <button type="button" onclick="switchHaqibaVideoKind('extended')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.activeVideoKind === 'extended' ? 'active-tab' : 'inactive-tab'}">
+              الشرح الموسّع
+            </button>
+          ` : ''}
+          ${hasHashiya ? hashiyaVids.map((hv, hIdx) => `
+            <button type="button" onclick="switchHaqibaVideoKind('hashiya', ${hIdx})" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${(haqibaState.activeVideoKind === 'hashiya' && haqibaState.activeHashiyaEpIdx === hIdx) ? 'active-tab' : 'inactive-tab'}">
+              ★ مجلس الحاشية ${hashiyaVids.length > 1 ? `(${toArabicIndic(hIdx + 1)})` : ''}
+            </button>
+          `).join('') : ''}
+          <button type="button" onclick="switchHaqibaVideoKind('recitation')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.activeVideoKind === 'recitation' ? 'active-tab' : 'inactive-tab'}">
+            قراءة النظم كاملاً
+          </button>
+        </div>
+
+        <!-- Embedded Video Stage (Click-to-Mount or Live iframe) -->
+        <div class="rounded-xl overflow-hidden border border-[var(--card-border)] bg-slate-950">
+          ${haqibaState.playerMounted && activeYtId ? `
+            <div class="aspect-video w-full">
+              <iframe
+                class="w-full h-full border-0"
+                src="https://www.youtube-nocookie.com/embed/${esc(activeYtId)}?rel=0"
+                title="${esc(activeYtTitle)}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          ` : `
+            <div class="aspect-video w-full relative flex flex-col items-center justify-center p-5 text-center text-white bg-gradient-to-b from-slate-900 to-teal-950">
+              <div class="text-xs font-semibold text-teal-300 mb-1.5">المشغّل المرئي المدمج — الوحدة ${toArabicIndic(unit.unitNum)} من ٣٠</div>
+              <div class="text-sm sm:text-base font-bold max-w-lg mb-4 leading-relaxed">${esc(activeYtTitle)}</div>
+              <div class="flex items-center gap-2.5 flex-wrap justify-center">
                 <button
                   type="button"
-                  onclick="selectHaqibaInteractiveUnit(${u.unitNum})"
-                  class="w-full text-right px-2.5 py-2 rounded-lg border text-xs transition flex items-start justify-between gap-2 ${active ? 'nizam-toc-active shadow-sm' : 'bg-[var(--content)] border-transparent hover:border-[var(--primary)]'}"
+                  onclick="mountHaqibaVideoPlayer()"
+                  class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <div class="min-w-0">
-                    <div class="font-bold truncate">${toArabicIndic(u.unitNum)}. ${esc(u.title)}</div>
-                    <div class="nizam-toc-meta text-[10px] text-[var(--muted-foreground)] mt-0.5">${vRange} • ${esc(u.audioTrackLabel)}</div>
-                  </div>
-                  ${(u.hashiyaVideos && u.hashiyaVideos.length) ? `<span class="nizam-toc-meta text-[10px] font-bold text-[var(--warning)] shrink-0" title="تتضمن مجلس حاشية تطبيقية">★</span>` : ''}
+                  <span>▶ تشغيل المقطع داخل الصفحة</span>
                 </button>
-              `;
-            }).join('')}
+                <a
+                  href="${esc(activeExternalUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold transition"
+                >
+                  فتح في يوتيوب ↗
+                </a>
+              </div>
+            </div>
+          `}
+        </div>
+
+        <!-- Segmented Memorization MP3 + Official Unit Quiz Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[var(--primary)]">مقطع الحفظ الصوتي (${esc(unit.audioTrackLabel)})</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">أبيات الوحدة ${toArabicIndic(unit.unitNum)} للتكرار والحفظ (${esc(unit.audioFileSize)})</div>
+            </div>
+            <a
+              href="${esc(unit.audioMp3DirectViewUrl || unit.audioMp3Url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold shrink-0 hover:opacity-90 transition"
+            >
+              MP3 ↗
+            </a>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[var(--success)]">اختبار الوحدة الإلكتروني</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] truncate">${esc(unit.quizFormTitle || `تمارين الوحدة ${toArabicIndic(unit.unitNum)}`)}</div>
+            </div>
+            ${quizUrl ? `
+              <a
+                href="${esc(quizUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg tint-success border text-[var(--success)] text-xs font-bold shrink-0 hover:opacity-90 transition"
+              >
+                فتح الاختبار ↗
+              </a>
+            ` : ''}
           </div>
         </div>
 
-        <!-- Active Unit Multimedia Player & Controls -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3.5 min-w-0">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
-            <div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">الوحدة ${toArabicIndic(unit.unitNum)} من ٣٠</span>
-                <span class="px-2 py-0.5 rounded tint-primary border text-xs font-semibold text-[var(--primary)]">الأبيات ${toArabicIndic(unit.verseStart)}–${toArabicIndic(unit.verseEnd)}</span>
-                <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">الدرس المطبوع: ${(unit.lessonNums || []).map(toArabicIndic).join('، ')}</span>
-              </div>
-              <h5 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0 mt-1.5">${esc(unit.title)}</h5>
-              <p class="text-xs text-[var(--muted-foreground)] m-0 mt-0.5">${esc(unit.topic)}</p>
-            </div>
-            <button
-              type="button"
-              onclick="openLessonInEightSections(${firstLesson})"
-              class="px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 shrink-0 self-start sm:self-auto transition"
-            >
-              عرض الدرس في الأقسام الثمانية ↓
-            </button>
-          </div>
-
-          <!-- Video Stream Mode Switcher -->
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="switchHaqibaVideoKind('basic')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.activeVideoKind === 'basic' ? 'active-tab' : 'inactive-tab'}">
-              فيديو الدرس الأساسي (المختصر)
-            </button>
-            ${hasExtended ? `
-              <button type="button" onclick="switchHaqibaVideoKind('extended')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.activeVideoKind === 'extended' ? 'active-tab' : 'inactive-tab'}">
-                شرح الدرس بتوسّع
-              </button>
-            ` : ''}
-            ${hasHashiya ? hashiyaVids.map((hv, hIdx) => `
-              <button type="button" onclick="switchHaqibaVideoKind('hashiya', ${hIdx})" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${(haqibaState.activeVideoKind === 'hashiya' && haqibaState.activeHashiyaEpIdx === hIdx) ? 'active-tab' : 'inactive-tab'}">
-                ★ تعليق الحاشية التطبيقية ${hashiyaVids.length > 1 ? `(${toArabicIndic(hIdx + 1)})` : ''}
-              </button>
-            `).join('') : ''}
-            <button type="button" onclick="switchHaqibaVideoKind('recitation')" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${haqibaState.activeVideoKind === 'recitation' ? 'active-tab' : 'inactive-tab'}">
-              قراءة النظم كاملاً (صوتي/مرئي)
-            </button>
-          </div>
-
-          <!-- Embedded Video Stage (Click-to-Mount or Live iframe) -->
-          <div class="rounded-xl overflow-hidden border border-[var(--card-border)] bg-slate-950">
-            ${haqibaState.playerMounted && activeYtId ? `
-              <div class="aspect-video w-full">
-                <iframe
-                  class="w-full h-full border-0"
-                  src="https://www.youtube-nocookie.com/embed/${esc(activeYtId)}?rel=0"
-                  title="${esc(activeYtTitle)}"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            ` : `
-              <div class="aspect-video w-full relative flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-b from-slate-900 to-teal-950">
-                <div class="text-xs font-semibold text-teal-300 mb-1.5">المشغّل المرئي المدمج — بدون مغادرة الموسوعة</div>
-                <div class="text-sm sm:text-base font-bold max-w-lg mb-4 leading-relaxed">${esc(activeYtTitle)}</div>
-                <div class="flex items-center gap-2.5 flex-wrap justify-center">
-                  <button
-                    type="button"
-                    onclick="mountHaqibaVideoPlayer()"
-                    class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center gap-2"
-                  >
-                    <span>▶ تشغيل المقطع داخل الصفحة</span>
-                  </button>
-                  <a
-                    href="${esc(activeExternalUrl)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-semibold transition"
-                  >
-                    فتح في يوتيوب ↗
-                  </a>
-                </div>
-              </div>
-            `}
-          </div>
-
-          <!-- Segmented Memorization MP3 + Official Unit Quiz Row -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-[var(--primary)]">مقطع الحفظ الصوتي المقسّم (${esc(unit.audioTrackLabel)})</div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">قراءة أبيات الوحدة ${toArabicIndic(unit.unitNum)} للتكرار والحفظ (${esc(unit.audioFileSize)})</div>
-              </div>
-              <a
-                href="${esc(unit.audioMp3DirectViewUrl || unit.audioMp3Url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold shrink-0 hover:opacity-90 transition"
-              >
-                استماع MP3 ↗
-              </a>
-            </div>
-
-            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-[var(--success)]">اختبار وتمارين الوحدة الإلكتروني</div>
-                <div class="text-[11px] text-[var(--muted-foreground)] truncate">${esc(unit.quizFormTitle || `نموذج تمارين الوحدة ${toArabicIndic(unit.unitNum)}`)}</div>
-              </div>
-              ${quizUrl ? `
-                <a
-                  href="${esc(quizUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3 py-1.5 rounded-lg tint-success border text-[var(--success)] text-xs font-bold shrink-0 hover:opacity-90 transition"
-                >
-                  فتح الاختبار ↗
-                </a>
-              ` : ''}
-            </div>
-          </div>
-
-          <!-- Unit's Verses Preview -->
-          <div class="p-3 rounded-xl tint-primary border space-y-1.5">
-            <div class="text-[11px] font-bold text-[var(--primary)]">أبيات هذه الوحدة التفاعلية:</div>
-            <div class="space-y-1.5">
-              ${unitVerses.map(v => renderBaytRowHtml(v.num, v.sadr, v.ajuz, '', { compact: true })).join('')}
-            </div>
+        <!-- Unit's Verses Preview -->
+        <div class="p-3 rounded-xl tint-primary border space-y-1.5">
+          <div class="text-[11px] font-bold text-[var(--primary)]">أبيات الوحدة ${toArabicIndic(unit.unitNum)}:</div>
+          <div class="space-y-1.5">
+            ${unitVerses.map(v => renderBaytRowHtml(v.num, v.sadr, v.ajuz, '', { compact: true })).join('')}
           </div>
         </div>
       </div>
@@ -930,7 +822,15 @@
 
   window.setHaqibaStudioTab = function (tab) {
     haqibaState.studioTab = tab;
-    renderElectronicServicesHub();
+    if (tab === 'units') {
+      haqibaState.activeSection = 'media';
+    } else if (tab === 'quiz') {
+      haqibaState.activeSection = 'instant_quiz';
+    } else if (tab === 'files') {
+      haqibaState.activeSection = 'files';
+    }
+    renderEightSectionsNav();
+    renderActiveHaqibaSection();
   };
 
   window.openHaqibaStudio = function (tab, unitNum, videoKind) {
@@ -942,8 +842,17 @@
       haqibaState.activeHashiyaEpIdx = 0;
     }
     haqibaState.playerMounted = Boolean(videoKind);
+    if (tab === 'quiz') {
+      haqibaState.activeSection = 'instant_quiz';
+    } else if (tab === 'files') {
+      haqibaState.activeSection = 'files';
+    } else {
+      haqibaState.activeSection = 'media';
+    }
     renderElectronicServicesHub();
-    const box = document.getElementById('haqibaInteractiveStudioBox');
+    renderEightSectionsNav();
+    renderActiveHaqibaSection();
+    const box = document.getElementById('haqibaUnifiedWorkspace');
     if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
@@ -951,7 +860,7 @@
     window.openHaqibaStudio('units', haqibaState.selectedUnitNum || 1, 'recitation');
   };
 
-  window.selectHaqibaInteractiveUnit = function (unitNum) {
+  window.selectHaqibaInteractiveUnit = function (unitNum, opts) {
     haqibaState.selectedUnitNum = Number(unitNum) || 1;
     const d = getHaqibaData();
     const units = (d.raw.electronicServices && d.raw.electronicServices.interactiveUnits) || [];
@@ -963,25 +872,34 @@
       haqibaState.activeVideoKind = 'basic';
     }
     haqibaState.activeHashiyaEpIdx = 0;
+
+    if (opts && opts.syncLesson && u && Array.isArray(u.lessonNums) && u.lessonNums.length) {
+      haqibaState.lessonFilter = String(u.lessonNums[0]);
+      const sel = document.getElementById('haqibaLessonSelect');
+      if (sel) sel.value = haqibaState.lessonFilter;
+    }
     renderElectronicServicesHub();
+    renderEightSectionsNav();
+    renderActiveHaqibaSection();
   };
 
   window.switchHaqibaVideoKind = function (kind, epIdx) {
     haqibaState.activeVideoKind = kind;
     haqibaState.activeHashiyaEpIdx = Number(epIdx || 0);
     haqibaState.playerMounted = true;
-    renderElectronicServicesHub();
+    haqibaState.activeSection = 'media';
+    renderEightSectionsNav();
+    renderActiveHaqibaSection();
   };
 
   window.mountHaqibaVideoPlayer = function () {
     haqibaState.playerMounted = true;
-    renderElectronicServicesHub();
+    renderActiveHaqibaSection();
   };
 
   window.startHaqibaInstantQuiz = function (count) {
     const d = getHaqibaData();
     const allMcqs = [...((d.raw.sections.theoretical_qs.questions || []).filter(q => Array.isArray(q.choices) && q.choices.length > 0))];
-    // Shuffle
     for (let i = allMcqs.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [allMcqs[i], allMcqs[j]] = [allMcqs[j], allMcqs[i]];
@@ -992,18 +910,20 @@
     haqibaState.quizItems = allMcqs.slice(0, n);
     haqibaState.quizAnswers = {};
     haqibaState.quizSubmitted = false;
-    renderElectronicServicesHub();
+    haqibaState.activeSection = 'instant_quiz';
+    renderEightSectionsNav();
+    renderActiveHaqibaSection();
   };
 
   window.answerHaqibaInstantQuiz = function (qIdx, cIdx) {
     if (haqibaState.quizSubmitted) return;
     haqibaState.quizAnswers[qIdx] = cIdx;
-    renderElectronicServicesHub();
+    renderActiveHaqibaSection();
   };
 
   window.submitHaqibaInstantQuiz = function () {
     haqibaState.quizSubmitted = true;
-    renderElectronicServicesHub();
+    renderActiveHaqibaSection();
   };
 
   window.resetHaqibaInstantQuiz = function () {
@@ -1011,7 +931,7 @@
     haqibaState.quizItems = [];
     haqibaState.quizAnswers = {};
     haqibaState.quizSubmitted = false;
-    renderElectronicServicesHub();
+    renderActiveHaqibaSection();
   };
 
   window.openIjazahCertificateView = function () {
@@ -1027,48 +947,53 @@
     haqibaState.lessonFilter = String(lessonNum);
     const sel = document.getElementById('haqibaLessonSelect');
     if (sel) sel.value = String(lessonNum);
-    if (haqibaState.activeSection === 'nazm') {
+    if (haqibaState.activeSection === 'nazm' || haqibaState.activeSection === 'media') {
       haqibaState.activeSection = 'sharh_mazji';
     }
+    renderElectronicServicesHub();
     renderEightSectionsNav();
     renderActiveHaqibaSection();
     const secBox = document.getElementById('haqibaActiveSectionWrap');
-    if (secBox) secBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (secBox) secBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
-  // ==================== 8 SUB-SECTIONS SELECTOR GRID ====================
+  // ==================== UNIFIED SINGLE-ROW LESSON TABS ====================
+  const UNIFIED_TABS = [
+    { key: 'nazm', label: 'الأبيات (٩٠)', match: ['nazm'] },
+    { key: 'tafqir', label: 'التفقير', match: ['tafqir'] },
+    { key: 'sharh_mazji', label: 'الشرح المختصر', match: ['sharh_mazji'] },
+    { key: 'media', label: 'الفيديو والصوت', match: ['media'] },
+    { key: 'hashiya', label: 'الحاشية', match: ['hashiya'] },
+    { key: 'tashjir', label: 'التشجير التفاعلي', match: ['tashjir'] },
+    { key: 'theoretical_qs', label: 'الاختبارات', match: ['theoretical_qs', 'applied_qs', 'instant_quiz', 'files'] },
+    { key: 'fayd_alkhabir', label: 'فيض الخبير', match: ['fayd_alkhabir'] }
+  ];
+
   function renderEightSectionsNav() {
     const d = getHaqibaData();
-    const grid = document.getElementById('haqibaEightSectionsGrid');
-    if (!grid || !d.ready) return;
+    const tablist = document.getElementById('haqibaEightSectionsGrid');
+    if (!tablist || !d.ready) return;
 
-    grid.innerHTML = (d.raw.eightSectionsMeta || []).map(sec => {
-      const active = haqibaState.activeSection === sec.key;
+    tablist.innerHTML = UNIFIED_TABS.map(tab => {
+      const active = tab.match.includes(haqibaState.activeSection);
       return `
         <button
           type="button"
-          onclick="selectHaqibaSection('${esc(sec.key)}')"
-          class="text-right rounded-xl border p-3.5 transition flex flex-col justify-between gap-2 ${active ? 'nizam-toc-active shadow-sm' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}"
-        >
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-1.5">
-              <span class="nizam-toc-meta text-[11px] font-bold px-2 py-0.5 rounded ${active ? 'bg-white/20 text-white' : 'tint-primary text-[var(--primary)]'}">
-                القسم الفرعي (${toArabicIndic(sec.id)})
-              </span>
-              <span class="nizam-toc-meta text-[10px] font-semibold text-[var(--muted-foreground)]">${esc(sec.pagesLabel)}</span>
-            </div>
-            <div class="text-xs sm:text-sm font-bold leading-snug">${esc(sec.shortTitle)}</div>
-            <p class="nizam-toc-meta text-[11px] text-[var(--muted-foreground)] prose-ar m-0 line-clamp-2">
-              «${esc(sec.authorQuote)}»
-            </p>
-          </div>
-          <div class="pt-1.5 border-t ${active ? 'border-white/20' : 'border-[var(--card-border)]'} flex items-center justify-between text-[11px] font-bold">
-            <span class="nizam-toc-meta ${active ? '' : 'text-[var(--primary)]'}">${esc(sec.badge)}</span>
-            <span class="nizam-toc-meta">${active ? 'معروض الآن ●' : 'استعراض ←'}</span>
-          </div>
-        </button>
+          role="tab"
+          aria-selected="${active ? 'true' : 'false'}"
+          data-haqiba-tab="${esc(tab.key)}"
+          onclick="selectHaqibaSection('${esc(tab.key)}', { skipScroll: true })"
+          class="haqiba-unified-tab"
+        >${tab.label}</button>
       `;
     }).join('');
+
+    const activeBtn = tablist.querySelector('[aria-selected="true"]');
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      try {
+        activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      } catch (e) {}
+    }
   }
 
   window.selectHaqibaSection = function (sectionKey, opts) {
@@ -1076,7 +1001,8 @@
     haqibaState.sectionLimit = 45;
     renderEightSectionsNav();
     renderActiveHaqibaSection();
-    if (typeof window.updateUrlHash === 'function' && (!opts || !opts.skipHash)) {
+    const hashable = ['nazm', 'tafqir', 'sharh_mazji', 'hashiya', 'tashjir', 'theoretical_qs', 'applied_qs', 'fayd_alkhabir'];
+    if (typeof window.updateUrlHash === 'function' && (!opts || !opts.skipHash) && hashable.includes(haqibaState.activeSection)) {
       window.updateUrlHash(`haqiba/${haqibaState.activeSection}`);
     }
     if (typeof window.closeMobileIndexDrawer === 'function') {
@@ -1123,7 +1049,7 @@
               <button type="button" onclick="playVerseMultimediaUnit(${num})" class="px-2 py-0.5 rounded tint-chart1 border text-[var(--chart-1)] font-semibold hover:opacity-90">صوت وفيديو البيت ▶</button>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" onclick="copyDeepLink('haqiba/nazm/${num}', 'البيت ${toArabicIndic(num)}')" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition" title="نسخ رابط مباشر لهذا البيت">🔗 رابط</button>
+              <button type="button" onclick="copyDeepLink('haqiba/nazm/${num}', 'البيت ${toArabicIndic(num)}')" class="card-action-icon !w-7 !h-7 text-xs" title="نسخ رابط مباشر لهذا البيت" aria-label="نسخ رابط البيت">🔗</button>
               ${hideMode !== 'none' ? `
                 <button type="button" onclick="toggleRevealHaqibaVerse(${num})" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-semibold">
                   ${isRevealed ? 'إخفاء للتسميع' : 'إظهار البيت'}
@@ -1656,7 +1582,7 @@
                   <button type="button" onclick="jumpLessonToSection(${l.lessonNum}, 'theoretical_qs')" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] font-semibold hover:border-[var(--primary)]">الأسئلة النظرية</button>
                   <button type="button" onclick="jumpLessonToSection(${l.lessonNum}, 'applied_qs')" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] font-semibold hover:border-[var(--primary)]">الأسئلة التطبيقية</button>
                   <button type="button" onclick="openHaqibaStudio('units', ${uNum}, 'basic')" class="px-2.5 py-1 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90">فيديو وصوت الدرس ▶</button>
-                  <button type="button" onclick="openSuggestionForHaqiba('${esc(l.lessonTitle + ': ' + l.topicTitle)}', 'حقيبة النظم الصغير — ${esc(l.lessonTitle)}: ${esc(l.topicTitle)}')" class="px-2.5 py-1 rounded-lg tint-warning border text-[var(--warning)] font-semibold">ملاحظة</button>
+                  <button type="button" onclick="openSuggestionForHaqiba('${esc(l.lessonTitle + ': ' + l.topicTitle)}', 'حقيبة النظم الصغير — ${esc(l.lessonTitle)}: ${esc(l.topicTitle)}')" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذا الدرس" aria-label="إرسال ملاحظة">💬</button>
                 </div>
               </div>
 
@@ -2378,11 +2304,15 @@
                       </div>
                       <h5 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0 pt-0.5">${hi(u.title, q)}</h5>
                     </div>
-                    <button
-                      type="button"
-                      onclick="openSuggestionForHaqiba('فيض الخبير — مبحث #${u.id}: ${esc(u.title)}', 'فيض الخبير بشرح النظم الصغير — ${esc(u.title)} (ص ${u.bookPageStart})')"
-                      class="px-2.5 py-1 rounded-lg tint-warning border text-[var(--warning)] text-xs font-semibold self-start sm:self-auto"
-                    >ملاحظة</button>
+                    <div class="card-actions-group self-start sm:self-auto">
+                      <button
+                        type="button"
+                        onclick="openSuggestionForHaqiba('فيض الخبير — مبحث #${u.id}: ${esc(u.title)}', 'فيض الخبير بشرح النظم الصغير — ${esc(u.title)} (ص ${u.bookPageStart})')"
+                        class="card-action-icon card-action-icon--note"
+                        title="إرسال ملاحظة على هذا المبحث"
+                        aria-label="إرسال ملاحظة"
+                      >💬</button>
+                    </div>
                   </div>
 
                   ${uVerses.length ? `
@@ -2505,24 +2435,62 @@
     const hasFilters = haqibaState.query.trim().length > 0 || haqibaState.lessonFilter !== 'all' || haqibaState.axisFilter !== 'all';
     if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
 
-    const secMeta = (d.raw.eightSectionsMeta || []).find(s => s.key === haqibaState.activeSection) || d.raw.eightSectionsMeta[0];
-    if (titleBanner && secMeta) {
-      titleBanner.innerHTML = `
-        <div class="space-y-0.5">
-          <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">${esc(secMeta.title)}</div>
-          <div class="text-xs text-[var(--muted-foreground)] prose-ar">وصف المؤلف في المقدمة: «${esc(secMeta.authorQuote)}»</div>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap text-xs shrink-0">
-          <button
-            type="button"
-            onclick="copyDeepLink('haqiba/${esc(secMeta.key)}', '${esc(secMeta.shortTitle)}')"
-            class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-semibold hover:border-[var(--primary)] transition"
-            title="نسخ رابط مباشر لهذا القسم في حقيبة النظم"
-          >🔗 نسخ رابط الموضع</button>
-          <span class="px-2.5 py-1 rounded-md tint-primary border font-bold text-[var(--primary)]">${esc(secMeta.badge)}</span>
-          <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(secMeta.pagesLabel)}</span>
-        </div>
-      `;
+    const es = d.raw.electronicServices || {};
+    const units = es.interactiveUnits || [];
+    const currentUnit = units.find(u => u.unitNum === haqibaState.selectedUnitNum) || units[0];
+    const secKey = haqibaState.activeSection;
+    const isQuizGroup = ['theoretical_qs', 'applied_qs', 'instant_quiz', 'files'].includes(secKey);
+
+    const secMeta = (d.raw.eightSectionsMeta || []).find(s => s.key === secKey);
+    if (titleBanner) {
+      if (secKey === 'media' && currentUnit) {
+        titleBanner.innerHTML = `
+          <div class="space-y-0.5 min-w-0">
+            <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">الفيديو والصوت — الوحدة ${toArabicIndic(currentUnit.unitNum)}: ${esc(currentUnit.title)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${esc(currentUnit.topic || '')}</div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap text-xs shrink-0">
+            <span class="px-2.5 py-0.5 rounded-md tint-primary border font-bold text-[var(--primary)]">الأبيات ${toArabicIndic(currentUnit.verseStart)}–${toArabicIndic(currentUnit.verseEnd)}</span>
+            <button type="button" onclick="copyDeepLink('haqiba/nazm/${currentUnit.verseStart}', 'الوحدة ${toArabicIndic(currentUnit.unitNum)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
+          </div>
+        `;
+      } else if (secKey === 'instant_quiz') {
+        titleBanner.innerHTML = `
+          <div class="space-y-0.5">
+            <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">المختبر التفاعلي الذاتي الفوري</div>
+            <div class="text-xs text-[var(--muted-foreground)]">اختبار تلقائي من أسئلة الاختيار من متعدد المحقّقة مع التصحيح الفوري والتعليل الأصولي.</div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-md tint-success border font-bold text-[var(--success)] text-xs shrink-0">تصحيح آلي فوري</span>
+        `;
+      } else if (secKey === 'files') {
+        titleBanner.innerHTML = `
+          <div class="space-y-0.5">
+            <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">الملفات المساندة وفهرس الاختبارات الإلكترونية (٢٠ اختباراً)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">الملفات الرسمية المرافقة للحقيبة ونماذج التمارين الذاتية ومنظومة الإجازة.</div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-md tint-primary border font-bold text-[var(--primary)] text-xs shrink-0">٥ ملفات • ٢٠ اختباراً</span>
+        `;
+      } else if (secMeta) {
+        titleBanner.innerHTML = `
+          <div class="space-y-0.5 min-w-0">
+            <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">${esc(secMeta.title)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] prose-ar">وصف المؤلف: «${esc(secMeta.authorQuote)}»</div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap text-xs shrink-0">
+            <span class="px-2.5 py-0.5 rounded-md tint-primary border font-bold text-[var(--primary)]">${esc(secMeta.badge)}</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(secMeta.pagesLabel)}</span>
+            <div class="card-actions-group">
+              <button
+                type="button"
+                onclick="copyDeepLink('haqiba/${esc(secMeta.key)}', '${esc(secMeta.shortTitle)}')"
+                class="card-action-icon"
+                title="نسخ رابط مباشر لهذا القسم في حقيبة النظم"
+                aria-label="نسخ رابط الموضع"
+              >🔗</button>
+            </div>
+          </div>
+        `;
+      }
     }
 
     // Update axis pills state
@@ -2535,8 +2503,17 @@
     const q = haqibaState.query.trim();
     const qNorm = q ? normAr(toAscii(q)) : '';
 
+    const quizSubBar = isQuizGroup ? `
+      <div class="flex items-center gap-1.5 flex-wrap pb-3 mb-3 border-b border-[var(--card-border)]">
+        <button type="button" onclick="selectHaqibaSection('theoretical_qs', { skipScroll: true })" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${secKey === 'theoretical_qs' ? 'active-tab' : 'inactive-tab'}">الأسئلة النظرية</button>
+        <button type="button" onclick="selectHaqibaSection('applied_qs', { skipScroll: true })" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${secKey === 'applied_qs' ? 'active-tab' : 'inactive-tab'}">الأسئلة التطبيقية</button>
+        <button type="button" onclick="selectHaqibaSection('instant_quiz', { skipScroll: true, skipHash: true })" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${secKey === 'instant_quiz' ? 'active-tab' : 'inactive-tab'}">المختبر الذاتي الفوري</button>
+        <button type="button" onclick="selectHaqibaSection('files', { skipScroll: true, skipHash: true })" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${secKey === 'files' ? 'active-tab' : 'inactive-tab'}">الاختبارات الـ ٢٠ والمرفقات</button>
+      </div>
+    ` : '';
+
     let html = '';
-    switch (haqibaState.activeSection) {
+    switch (secKey) {
       case 'nazm':
         html = renderSection1Nazm(q, qNorm);
         break;
@@ -2546,6 +2523,9 @@
       case 'sharh_mazji':
         html = renderSection3SharhMazji(q, qNorm);
         break;
+      case 'media':
+        html = renderMultimediaUnitsStudio(currentUnit, units, es);
+        break;
       case 'hashiya':
         html = renderSection4Hashiya(q, qNorm);
         break;
@@ -2553,10 +2533,16 @@
         html = renderSection5Tashjir(q, qNorm);
         break;
       case 'theoretical_qs':
-        html = renderSection6TheoreticalQs(q, qNorm);
+        html = quizSubBar + renderSection6TheoreticalQs(q, qNorm);
         break;
       case 'applied_qs':
-        html = renderSection7AppliedQs(q, qNorm);
+        html = quizSubBar + renderSection7AppliedQs(q, qNorm);
+        break;
+      case 'instant_quiz':
+        html = quizSubBar + renderInstantInteractiveQuiz();
+        break;
+      case 'files':
+        html = quizSubBar + renderDigitalFilesAndIjazahHub(es);
         break;
       case 'fayd_alkhabir':
         html = renderSection8Fayd(q, qNorm);
@@ -2726,6 +2712,7 @@
       if (gSearch) gSearch.value = '';
       if (cBtn) cBtn.classList.add('hidden');
     }
+    renderElectronicServicesHub();
     renderActiveHaqibaSection();
   };
 
@@ -2798,6 +2785,11 @@
       if (lessonSel) {
         lessonSel.addEventListener('change', e => {
           haqibaState.lessonFilter = e.target.value || 'all';
+          if (haqibaState.lessonFilter !== 'all') {
+            const uNum = d.unitByLesson.get(Number(haqibaState.lessonFilter));
+            if (uNum) haqibaState.selectedUnitNum = uNum;
+          }
+          renderElectronicServicesHub();
           renderActiveHaqibaSection();
         });
       }

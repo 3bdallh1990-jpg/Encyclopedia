@@ -1513,7 +1513,7 @@
     const sid = String(activeSub.id);
     const { prevTarget, nextTarget } = computePrevNextSubIssue(selectedIssue, activeSubIdx, activeSubs, filteredIssues);
 
-    // Sub-issue pills bar
+    // Sub-issue pills bar (Uniform CSS Grid)
     const subPillsHtml = activeSubs.map(s => {
       const sIdStr = String(s.id);
       const isCur = sIdStr === sid;
@@ -1521,14 +1521,14 @@
         <button
           type="button"
           onclick="selectShuruhSubIssue(${selectedIssue.id}, '${esc(sIdStr)}')"
-          class="text-right px-3 py-2 rounded-lg border text-xs transition flex items-center gap-2 ${
+          class="h-full w-full text-right px-3 py-2.5 rounded-xl border text-xs transition flex items-start gap-2 ${
             isCur
               ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold shadow-sm'
               : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'
           }"
         >
-          <span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${isCur ? 'bg-white/20' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${esc(sIdStr)}</span>
-          <span class="leading-snug">${hiWithRegex(s.shortTitle || s.title, rx)}</span>
+          <span class="px-1.5 py-0.5 rounded text-[11px] font-bold shrink-0 mt-0.5 ${isCur ? 'bg-white/20' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${esc(sIdStr)}</span>
+          <span class="leading-snug flex-1 min-w-0">${hiWithRegex(s.shortTitle || s.title, rx)}</span>
         </button>
       `;
     }).join('');
@@ -1571,6 +1571,21 @@
       const pdfRangeLabel = (cell.pdfPageStart && cell.pdfPageEnd)
         ? (cell.pdfPageStart === cell.pdfPageEnd ? `PDF ص ${cell.pdfPageStart}` : `PDF ص ${cell.pdfPageStart}–${cell.pdfPageEnd}`)
         : (cell.pdfPageStart ? `PDF ص ${cell.pdfPageStart}` : '');
+
+      const fnCount = Array.isArray(cell.footnotes) ? cell.footnotes.length : 0;
+      const fnShortLabel = fnCount > 0
+        ? (fnCount === 1 ? 'هامش واحد' : (fnCount === 2 ? 'هامشَان' : (fnCount <= 10 ? `${fnCount} هوامش` : `${fnCount} هامشاً`)))
+        : '';
+      const inlineMetaParts = [];
+      if (isAvail) {
+        if (cell.pageCitation) inlineMetaParts.push(cell.pageCitation);
+        if (fnShortLabel) inlineMetaParts.push(fnShortLabel);
+      } else {
+        inlineMetaParts.push(isEnrich ? 'غير مفرد بمبحث مقابل' : 'غير مشروح في هذه القطعة');
+      }
+      const inlineMetaHtml = inlineMetaParts.length
+        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] font-semibold text-[var(--muted-foreground)]" title="${isAvail ? 'العزو وعدد الهوامش المنبثقة' : 'بيان النطاق'}">${esc(inlineMetaParts.join(' • '))}</span>`
+        : '';
 
       const sharedList = Array.isArray(cell.sharedWith) ? cell.sharedWith : [];
       const sharedHtml = (isAvail && isOpen && sharedList.length > 0) ? `
@@ -1624,13 +1639,13 @@
         expandedPanelHtml = `
           <div class="px-3.5 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[var(--card-border)] space-y-3.5 bg-[var(--card)] rounded-b-xl">
             <!-- Documentation & Actions Toolbar -->
-            <div class="p-2.5 sm:p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 text-xs">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-md ${isEnrich ? 'tint-chart1 text-[var(--chart-1)]' : 'tint-primary text-[var(--primary)]'} border font-bold">
+            <div class="p-2.5 sm:p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-md ${isEnrich ? 'tint-chart1 text-[var(--chart-1)]' : 'tint-primary text-[var(--primary)]'} border font-bold">
                   العزو: ${esc(cell.pageCitation || 'موثّق')}
                 </span>
                 ${pdfRangeLabel ? `
-                  <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--card-border)] font-semibold text-[var(--muted-foreground)]">
+                  <span class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--card-border)] font-semibold text-[var(--muted-foreground)]">
                     ${esc(pdfRangeLabel)}
                   </span>
                 ` : ''}
@@ -1639,32 +1654,39 @@
                 ` : ''}
               </div>
 
-              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onclick="copyDeepLink('shuruh/${esc(sid)}/${esc(book.key)}', '${esc(book.title)} — ${esc(sid)}')"
-                  class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition"
-                  title="نسخ رابط مباشر لهذا الشرح في هذه الجزئية"
-                >🔗 نسخ رابط الموضع</button>
+              <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
                 ${bookDriveUrl ? `
                   <a
                     href="${esc(bookDriveUrl)}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition"
+                    class="px-2.5 py-1 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition shrink-0"
                     title="فتح النسخة المصورة PDF في قوقل درايف (${esc(pdfRangeLabel)})"
-                  >فتح المصورة في قوقل درايف${pdfRangeLabel ? ` (${esc(pdfRangeLabel)})` : ''} ↗</a>
+                  >المصورة PDF ↗</a>
                 ` : ''}
-                <button
-                  type="button"
-                  onclick="copySingleSharhWithCitation('${esc(sid)}', '${esc(book.key)}')"
-                  class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-bold text-[var(--foreground)] hover:border-[var(--primary)] transition"
-                >نسخ الشرح مع العزو</button>
-                <button
-                  type="button"
-                  onclick="openSuggestionForShuruh('${esc(sid)}', '${esc(book.key)}')"
-                  class="px-2.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] font-semibold hover:opacity-90 transition"
-                >ملاحظة</button>
+                <div class="card-actions-group">
+                  <button
+                    type="button"
+                    onclick="copyDeepLink('shuruh/${esc(sid)}/${esc(book.key)}', '${esc(book.title)} — ${esc(sid)}')"
+                    class="card-action-icon"
+                    title="نسخ رابط مباشر لهذا الشرح في هذه الجزئية"
+                    aria-label="نسخ رابط الموضع"
+                  >🔗</button>
+                  <button
+                    type="button"
+                    onclick="copySingleSharhWithCitation('${esc(sid)}', '${esc(book.key)}')"
+                    class="card-action-icon"
+                    title="نسخ الشرح الكامل مع العزو"
+                    aria-label="نسخ الشرح مع العزو"
+                  >📋</button>
+                  <button
+                    type="button"
+                    onclick="openSuggestionForShuruh('${esc(sid)}', '${esc(book.key)}')"
+                    class="card-action-icon card-action-icon--note"
+                    title="إرسال ملاحظة على هذا الشرح"
+                    aria-label="إرسال ملاحظة"
+                  >💬</button>
+                </div>
               </div>
             </div>
 
@@ -1725,72 +1747,60 @@
         <div id="shuruh-book-card-${esc(book.key)}" class="rounded-xl border transition ${cardBorderCls}">
           <div
             onclick="if(!event.target.closest('button,a')){toggleShuruhBook('${esc(book.key)}', ${isAvail});}"
-            class="${stickyHeaderCls} p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer"
+            class="${stickyHeaderCls} p-3 sm:p-3.5 flex items-center justify-between gap-2.5 cursor-pointer"
           >
-            <!-- Right Side: Order + Exact Title + Exact Commentator -->
+            <!-- Right Side: Order + Exact Title + Author & Quiet Inline Page/Footnotes Badge -->
             <button
               type="button"
               onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
               aria-expanded="${isOpen ? 'true' : 'false'}"
-              class="flex-1 text-right flex items-start gap-3 min-w-0 bg-transparent border-0 p-0 cursor-pointer"
+              class="flex-1 text-right flex items-start gap-2.5 sm:gap-3 min-w-0 bg-transparent border-0 p-0 cursor-pointer"
             >
               <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs sm:text-sm font-extrabold shrink-0 mt-0.5 ${orderBadgeCls}">
                 ${dispNum}
               </span>
-              <div class="min-w-0 space-y-0.5">
+              <div class="min-w-0 space-y-1 flex-1">
                 <div class="text-xs sm:text-base font-bold text-[var(--foreground)] leading-snug">
                   ${esc(book.title)}
                 </div>
-                <div class="text-xs sm:text-[0.84rem] font-semibold ${isAvail ? (isEnrich ? 'text-[var(--chart-1)]' : 'text-[var(--primary)]') : 'text-[var(--muted-foreground)]'} leading-snug">
-                  ${esc(book.author)}
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs sm:text-[0.82rem] font-semibold ${isAvail ? (isEnrich ? 'text-[var(--chart-1)]' : 'text-[var(--primary)]') : 'text-[var(--muted-foreground)]'} leading-snug">
+                    ${esc(book.author)}
+                  </span>
+                  ${inlineMetaHtml}
+                  ${matchCount > 0 ? `
+                    <span class="px-2 py-0.5 rounded-full tint-warning border text-[var(--warning)] text-[11px] font-bold">
+                      ${matchCount} ${matchCount === 1 ? 'مطابقة' : (matchCount === 2 ? 'مطابقتان' : 'مطابقات')}
+                    </span>
+                  ` : ''}
                 </div>
               </div>
             </button>
 
-            <!-- Left Side: Page Citation Badge + Search Match Badge + Quick Copy (when open) + Collapse/Expand -->
-            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:justify-end shrink-0 mr-10 sm:mr-0">
-              ${matchCount > 0 ? `
-                <span class="px-2.5 py-1 rounded-full tint-warning border text-[var(--warning)] text-[11px] font-bold">
-                  ${matchCount} ${matchCount === 1 ? 'مطابقة' : (matchCount === 2 ? 'مطابقتان' : 'مطابقات')}
-                </span>
-              ` : ''}
-
-              ${isAvail ? `
-                <span class="px-2.5 py-1 rounded-lg tint-success border text-[var(--success)] text-xs font-bold" title="رقم الصفحة في المطبوع">
-                  ${esc(cell.pageCitation || 'متاح')}
-                </span>
-                ${Array.isArray(cell.footnotes) && cell.footnotes.length ? `
-                  <span class="px-2 py-1 rounded-lg tint-primary border text-[var(--primary)] text-[11px] font-bold" title="اضغط أو المس أرقام الهوامش داخل النص لعرض الحواشي المنبثقة">
-                    ${cell.footnotes.length} ${cell.footnotes.length === 1 ? 'هامش منبثق' : (cell.footnotes.length === 2 ? 'هامشَان منبثقان' : (cell.footnotes.length <= 10 ? 'هوامش منبثقة' : 'هامشاً منبثقاً'))}
-                  </span>
-                ` : ''}
-              ` : `
-                <span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--muted-foreground)] text-[11px] font-semibold">
-                  ${isEnrich ? 'غير مفرد بمبحث مقابل' : 'غير مشروح في هذه القطعة'}
-                </span>
-              `}
-
+            <!-- Left Side: Compact Quick Copy (when open) + Collapse/Expand Toggle -->
+            <div class="flex items-center gap-1.5 shrink-0">
               ${isOpen && isAvail ? `
                 <button
                   type="button"
                   onclick="copySingleSharhWithCitation('${esc(sid)}', '${esc(book.key)}')"
-                  class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] hover:border-[var(--primary)] transition"
+                  class="card-action-icon"
                   title="نسخ نص الشرح الكامل مع العزو"
-                >نسخ الشرح</button>
+                  aria-label="نسخ الشرح"
+                >📋</button>
               ` : ''}
 
               <button
                 type="button"
                 onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
                 aria-expanded="${isOpen ? 'true' : 'false'}"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition ${
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition shrink-0 ${
                   isOpen
                     ? (isEnrich ? 'bg-[var(--chart-1)] text-white hover:opacity-90' : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90')
                     : 'bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)]'
                 }"
               >
-                <span>${isOpen ? 'طيّ الشرح' : (isAvail ? 'عرض الشرح' : 'بيان النطاق')}</span>
-                <span>${isOpen ? '▴' : '◂'}</span>
+                <span>${isOpen ? 'طيّ' : (isAvail ? 'عرض' : 'النطاق')}</span>
+                <span aria-hidden="true">${isOpen ? '▴' : '◂'}</span>
               </button>
             </div>
           </div>
@@ -1829,25 +1839,20 @@
           ${primaryCardsHtml}
         </div>
         ${idx.enrichmentBooks.length ? `
-          <div class="mt-6 pt-5 border-t-2 border-dashed border-[var(--border)] space-y-3">
-            <div class="p-3.5 sm:p-4 rounded-xl tint-chart1 border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[var(--chart-1)] text-white text-[11px] font-bold">قسم الاستزادة المرجعية</span>
-                  <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">لمن أراد الاستزادة</h4>
-                </div>
-                <p class="text-xs text-[var(--muted-foreground)] m-0">
-                  النصوص الحرفية الأصلية الكاملة من «التحبير شرح التحرير» للمرداوي و«إتحاف ذوي البصائر» للنملة بأسلوب مؤلفيها دون تلخيص أو تصرف، مربوطةً على هذه الجزئية بعزوها الدقيق.
-                </p>
+          <section class="mt-5 rounded-2xl border border-[var(--chart-1)]/35 bg-[var(--content)]/45 p-3.5 sm:p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-[var(--card-border)]">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--chart-1)] text-white text-[11px] font-bold">قسم الاستزادة المرجعية</span>
+                <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">لمن أراد الاستزادة</h4>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--chart-1)] text-xs font-bold shrink-0 self-start sm:self-center">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--chart-1)] text-xs font-bold shrink-0">
                 ${enrichmentAvailCount} من ${idx.enrichmentBooks.length} متاح
               </span>
             </div>
             <div class="space-y-2.5">
               ${enrichmentCardsHtml}
             </div>
-          </div>
+          </section>
         ` : ''}
       `;
     }
@@ -1858,17 +1863,16 @@
 
     detailEl.innerHTML = `
       <!-- 1. Parent Issue Header -->
-      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--card-border)] pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--card-border)] pb-3.5">
         <div class="space-y-1.5 min-w-0">
           <div class="flex items-center gap-2 flex-wrap text-xs">
             <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${esc(selectedIssue.categoryLabel)}</span>
-            <span class="text-[var(--muted-foreground)]">مسألة ${selectedIssue.id} من ${idx.issues.length}</span>
-            <span class="px-2.5 py-0.5 rounded-full tint-success border text-[var(--success)] font-bold">مقسّمة إلى ${activeSubs.length} مسائل جزئية</span>
+            <span class="text-[var(--muted-foreground)]">مسألة ${selectedIssue.id} من ${idx.issues.length} • ${activeSubs.length} جزئيات</span>
           </div>
           <h2 class="text-base sm:text-xl font-bold leading-snug m-0">${hiWithRegex(selectedIssue.title, rx)}</h2>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
           ${prevTarget ? `
             <button
               type="button"
@@ -1888,56 +1892,62 @@
         </div>
       </div>
 
-      <!-- 2. Direct Sub-Issues Navigation Strip -->
+      <!-- 2. Direct Sub-Issues Navigation Strip (Uniform CSS Grid) -->
       <div class="p-3.5 rounded-xl bg-[var(--content)]/60 border border-[var(--card-border)] space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-xs font-bold text-[var(--foreground)]">المسائل الجزئية لمتن «مختصر التحرير» في هذه المسألة (${activeSubIdx + 1} من ${activeSubs.length}):</span>
-          <span class="text-[11px] text-[var(--muted-foreground)]">اختر الجزئية لاستعراض متنها وشروحها السبعة وخانتَي الاستزادة</span>
+          <span class="text-xs font-bold text-[var(--foreground)]">المسائل الجزئية لمتن «مختصر التحرير» (${activeSubIdx + 1} من ${activeSubs.length}):</span>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-stretch">
           ${subPillsHtml}
         </div>
       </div>
 
       <!-- 3. FIRST (ALWAYS AT TOP): Prominent Sub-Issue Matn Card -->
       <div class="p-4 sm:p-5 rounded-xl tint-primary border space-y-3 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-2.5 border-b border-[var(--card-border)]">
-          <div class="space-y-1 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-2.5 border-b border-[var(--card-border)]">
+          <div class="space-y-1 min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap text-xs">
               <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
                 المسألة الجزئية ${esc(sid)}
               </span>
-              <span class="font-bold text-[var(--primary)]">نص المسألة الجزئية من متن «مختصر التحرير»</span>
-              <span class="text-[var(--muted-foreground)]">(مشكولاً ومطابقاً حرفياً)</span>
+              <span class="font-bold text-[var(--primary)]">متن «مختصر التحرير»</span>
             </div>
             <h3 class="text-sm sm:text-lg font-bold text-[var(--foreground)] leading-snug m-0">
               ${hiWithRegex(activeSub.title, rx)}
             </h3>
           </div>
 
-          <div class="flex items-center gap-2 flex-wrap shrink-0">
-            <button
-              type="button"
-              onclick="copyDeepLink('shuruh/${esc(sid)}', 'شروح الجزئية ${esc(sid)}')"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition"
-              title="نسخ رابط مباشر لهذه الجزئية في حقل شروح مختصر التحرير"
-            >
-              🔗 نسخ رابط الموضع
-            </button>
+          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
             <button
               type="button"
               onclick="openUnifiedSharhFromShuruh(${selectedIssue.id}, '${esc(sid)}')"
-              class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition shadow-sm"
+              class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition shadow-sm shrink-0"
             >
-              الانتقال للشرح الموحّد لهذه الجزئية ←
+              الشرح الموحّد ←
             </button>
-            <button
-              type="button"
-              onclick="copyShuruhMatnOnly(${selectedIssue.id}, '${esc(sid)}')"
-              class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition"
-            >
-              نسخ متن الجزئية
-            </button>
+            <div class="card-actions-group">
+              <button
+                type="button"
+                onclick="copyDeepLink('shuruh/${esc(sid)}', 'شروح الجزئية ${esc(sid)}')"
+                class="card-action-icon"
+                title="نسخ رابط مباشر لهذه الجزئية في حقل شروح مختصر التحرير"
+                aria-label="نسخ رابط الموضع"
+              >🔗</button>
+              <button
+                type="button"
+                onclick="copyShuruhMatnOnly(${selectedIssue.id}, '${esc(sid)}')"
+                class="card-action-icon"
+                title="نسخ متن الجزئية"
+                aria-label="نسخ متن الجزئية"
+              >📋</button>
+              <button
+                type="button"
+                onclick="openSuggestionForIssue(${selectedIssue.id})"
+                class="card-action-icon card-action-icon--note"
+                title="إرسال ملاحظة على هذه الجزئية"
+                aria-label="إرسال ملاحظة"
+              >💬</button>
+            </div>
           </div>
         </div>
 
@@ -1949,108 +1959,67 @@
       <!-- 4. SECOND (DIRECTLY BELOW MATN): 7 Primary Commentaries + «لمن أراد الاستزادة» (2) -->
       <div class="space-y-3">
         <!-- Controls Bar above the Commentaries -->
-        <div class="p-3 sm:p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+        <div class="p-3 sm:p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
-              شروح مختصر التحرير على الجزئية (${esc(sid)}):
+              الشروح على الجزئية (${esc(sid)}):
             </span>
-            <span class="px-2.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-xs font-bold">
-              ${primaryAvailCount} من ${idx.primaryBooks.length} شروح متاحة
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">
+              ${primaryAvailCount}/${idx.primaryBooks.length} شروح${idx.enrichmentBooks.length ? ` • +${enrichmentAvailCount} للاستزادة` : ''}${openAvailCount > 0 ? ` • ${openAvailCount} مفتوح` : ''}
             </span>
-            ${idx.enrichmentBooks.length ? `
-              <span class="px-2.5 py-0.5 rounded-full tint-chart1 border text-[var(--chart-1)] text-xs font-bold">
-                + ${enrichmentAvailCount} للاستزادة
-              </span>
-            ` : ''}
-            ${openAvailCount > 0 ? `
-              <span class="text-xs text-[var(--muted-foreground)]">(${openAvailCount} مفتوح حالياً)</span>
-            ` : `
-              <span class="text-xs text-[var(--muted-foreground)]">(انقر على أي شرح لفتح نصّه الكامل)</span>
-            `}
           </div>
 
-          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+          <div class="flex items-center gap-1.5 flex-wrap text-xs shrink-0">
             <button
               type="button"
               onclick="expandAllAvailableShuruh('${esc(sid)}')"
               class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition"
-            >فتح جميع الشروح المتاحة (${availCount})</button>
+            >فتح المتاح (${availCount})</button>
 
             <button
               type="button"
               onclick="collapseAllShuruh()"
               class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition"
             >طيّ الكل</button>
-
-            <button
-              type="button"
-              onclick="toggleShuruhOpenMode()"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition"
-              title="التبديل بين فتح عدة شروح معاً للمقارنة أو الاقتصار على فتح شرح واحد عند النقر"
-            >
-              وضع الفتح: <strong class="text-[var(--primary)]">${shuruhState.multiOpen ? 'متعدد (مقارنة)' : 'شرح واحد'}</strong>
-            </button>
-
-            <button
-              type="button"
-              onclick="toggleShuruhLineSpacing()"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition"
-              title="التحكم في سعة المسافة بين الأسطر والفقرات لراحة العين أثناء القراءة المطولة"
-            >
-              التباعد: <strong class="text-[var(--primary)]">${shuruhState.wideLineSpacing ? 'واسع' : 'مريح'}</strong>
-            </button>
-
-            <button
-              type="button"
-              onclick="toggleShuruhInlinePages()"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition"
-              title="إظهار أو إخفاء شارات انتقال الصفحات داخل نص الشرح دون المساس بعزو الصفحة الرئيسي"
-            >
-              فواصل الصفحات: <strong class="text-[var(--primary)]">${shuruhState.showInlinePages ? 'ظاهرة' : 'مخفية'}</strong>
-            </button>
-
-            <div dir="ltr" class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--card)] overflow-hidden" title="تكبير أو تصغير خط الشروح">
-              <button
-                type="button"
-                onclick="adjustShuruhFont(-1)"
-                class="px-2.5 py-1.5 font-bold hover:bg-[var(--content)] transition ${shuruhState.fontStep <= 0 ? 'opacity-40 cursor-not-allowed' : ''}"
-                aria-label="تصغير الخط"
-              >A-</button>
-              <span class="text-[var(--border)]">|</span>
-              <button
-                type="button"
-                onclick="adjustShuruhFont(1)"
-                class="px-2.5 py-1.5 font-bold hover:bg-[var(--content)] transition ${shuruhState.fontStep >= FONT_SIZES_REM.length - 1 ? 'opacity-40 cursor-not-allowed' : ''}"
-                aria-label="تكبير الخط"
-              >A+</button>
-            </div>
           </div>
         </div>
 
-        <!-- The 8 Ordered Commentary Fields (1..8) -->
+        <!-- The 9 Ordered Commentary Fields (7 primary + 2 enrichment) -->
         <div class="space-y-2.5">
           ${commentariesHtml}
         </div>
       </div>
 
       <!-- 5. Bottom Sequential Navigation -->
-      <div class="flex items-center justify-between gap-3 flex-wrap pt-4 border-t border-[var(--card-border)] text-xs">
+      <nav aria-label="التنقل بين الجزئيات" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
         ${prevTarget ? `
           <button
             type="button"
             onclick="selectShuruhSubIssue(${prevTarget.parentId}, '${esc(prevTarget.subId)}')"
-            class="px-3.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold transition"
-          >→ ${esc(prevTarget.label)}</button>
-        ` : '<span></span>'}
+            class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer"
+          >
+            <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">الجزئية السابقة (${esc(prevTarget.subId)})</span>
+              <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(prevTarget.label.replace(/^الجزئية السابقة\s*\([^)]*\):\s*/, ''))}</span>
+            </span>
+          </button>
+        ` : '<div class="hidden sm:block"></div>'}
 
         ${nextTarget ? `
           <button
             type="button"
             onclick="selectShuruhSubIssue(${nextTarget.parentId}, '${esc(nextTarget.subId)}')"
-            class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition"
-          >${esc(nextTarget.label)} ←</button>
-        ` : '<span></span>'}
-      </div>
+            class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer"
+          >
+            <span class="min-w-0 flex-1 text-left">
+              <span class="block text-[11px] font-semibold opacity-85">الجزئية التالية (${esc(nextTarget.subId)})</span>
+              <span class="block text-xs sm:text-sm font-bold truncate">${esc(nextTarget.label.replace(/^الجزئية التالية\s*\([^)]*\):\s*/, ''))}</span>
+            </span>
+            <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
+          </button>
+        ` : '<div class="hidden sm:block"></div>'}
+      </nav>
     `;
   }
 
@@ -2419,6 +2388,30 @@
     renderShuruhTab();
   };
 
+  function applyGlobalReadingPrefAttrs() {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    if (shuruhState.wideLineSpacing) {
+      root.setAttribute('data-line-spacing', 'wide');
+    } else {
+      root.removeAttribute('data-line-spacing');
+    }
+    if (!shuruhState.showInlinePages) {
+      root.setAttribute('data-hide-inline-pages', 'true');
+    } else {
+      root.removeAttribute('data-hide-inline-pages');
+    }
+  }
+
+  window.getShuruhReadingPrefs = function () {
+    return {
+      multiOpen: Boolean(shuruhState.multiOpen),
+      wideLineSpacing: Boolean(shuruhState.wideLineSpacing),
+      showInlinePages: Boolean(shuruhState.showInlinePages),
+      fontStep: shuruhState.fontStep
+    };
+  };
+
   window.toggleShuruhOpenMode = function () {
     shuruhState.multiOpen = !shuruhState.multiOpen;
     if (!shuruhState.multiOpen) {
@@ -2428,7 +2421,9 @@
       }
     }
     savePrefs();
-    renderShuruhTab();
+    if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
+    notify(shuruhState.multiOpen ? 'وضع فتح الشروح: متعدد للمقارنة' : 'وضع فتح الشروح: شرح واحد (مفرد)');
+    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
   };
 
   window.adjustShuruhFont = function (delta) {
@@ -2439,7 +2434,7 @@
     if (typeof window.setGlobalFontStep === 'function') {
       window.setGlobalFontStep(next, { fromShuruh: true });
     }
-    renderShuruhTab();
+    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
   };
 
   window.syncShuruhFontStepFromGlobal = function (stepIdx) {
@@ -2455,13 +2450,19 @@
   window.toggleShuruhInlinePages = function () {
     shuruhState.showInlinePages = !shuruhState.showInlinePages;
     savePrefs();
-    renderShuruhTab();
+    applyGlobalReadingPrefAttrs();
+    if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
+    notify(shuruhState.showInlinePages ? 'تم إظهار فواصل الصفحات' : 'تم إخفاء فواصل الصفحات');
+    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
   };
 
   window.toggleShuruhLineSpacing = function () {
     shuruhState.wideLineSpacing = !shuruhState.wideLineSpacing;
     savePrefs();
-    renderShuruhTab();
+    applyGlobalReadingPrefAttrs();
+    if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
+    notify(shuruhState.wideLineSpacing ? 'تباعد الأسطر: واسع' : 'تباعد الأسطر: مريح');
+    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
   };
 
   window.retryLoadCurrentShuruhChunk = function () {
@@ -2709,6 +2710,8 @@
 
   window.initShuruhTab = function () {
     loadPrefs();
+    applyGlobalReadingPrefAttrs();
+    if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
     syncStickyHeaderOffset();
 
     if (typeof window !== 'undefined') {
