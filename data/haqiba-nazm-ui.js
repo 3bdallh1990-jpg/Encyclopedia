@@ -17,6 +17,7 @@
     ijazahRecipientName: '',
     lessonFilter: 'all',   // 'all' | 1..26
     axisFilter: 'all',     // 'all' | 'المقدمة' | 'الأحكام' | 'الأدلة' | 'الدلالة' | 'الحكام'
+    showRoadmap: true,     // true = خريطة أبواب النظم الصغير افتراضياً عند فتح القسم أو اختيار «الكل»
     query: '',
     introOpen: false,
     introTab: 'prose',     // 'prose' | 'poem'
@@ -203,13 +204,51 @@
   function canonicalAxisCategory(axisText) {
     const t = String(axisText || '');
     if (!t) return 'other';
-    if (t.includes('المقدمة') || t.includes('الخاتمة')) return 'المقدمة';
+    if (t.includes('المقدمة')) return 'المقدمة';
     if (t.includes('الأحكام') || t.includes('أقسام علم الأصول')) return 'الأحكام';
     if (t.includes('الأدلة') || t.includes('القياس') || t.includes('النسخ') || t.includes('الإجماع') || t.includes('السنة') || t.includes('الكتاب')) return 'الأدلة';
     if (t.includes('الدلالة') || t.includes('الدلالات') || t.includes('الأمر') || t.includes('النهي') || t.includes('العام') || t.includes('المطلق') || t.includes('المنطوق') || t.includes('المفهوم')) return 'الدلالة';
-    if (t.includes('الحكام') || t.includes('المجتهد') || t.includes('الاجتهاد') || t.includes('التعارض') || t.includes('الترجيح')) return 'الحكام';
+    if (t.includes('الحكام') || t.includes('المجتهد') || t.includes('الاجتهاد') || t.includes('التعارض') || t.includes('الترجيح') || t.includes('الخاتمة')) return 'الحكام';
     return 'other';
   }
+
+  const HAQIBA_ROADMAP_AXES = [
+    {
+      key: 'المقدمة',
+      num: 'المقدمة',
+      shortLabel: 'المقدمة',
+      title: 'مقدمة النظم الصغير وخطبته ومنهجه',
+      note: 'استهلال النظم وعلاقته بمختصر التحرير ومنهجه'
+    },
+    {
+      key: 'الأحكام',
+      num: 'المحور الأول',
+      shortLabel: 'الأحكام',
+      title: 'الأحكام (الأحكام التكليفية والأحكام الوضعية)',
+      note: 'محاور علم الأصول، الأحكام التكليفية الخمسة، والأحكام الوضعية'
+    },
+    {
+      key: 'الأدلة',
+      num: 'المحور الثاني',
+      shortLabel: 'الأدلة والقياس',
+      title: 'الأدلة الشرعية (المتفق عليها والمختلف فيها والقياس)',
+      note: 'الكتاب، السنة، النسخ، الإجماع، القياس والعلة، والأدلة المختلف فيها'
+    },
+    {
+      key: 'الدلالة',
+      num: 'المحور الثالث',
+      shortLabel: 'دلالات الألفاظ',
+      title: 'دلالات الألفاظ (الأمر والنهي والعام والمنطوق والمفهوم)',
+      note: 'تقسيم الدلالات، الأمر والنهي، العام والتخصيص، المطلق، المنطوق والمفهوم'
+    },
+    {
+      key: 'الحكام',
+      num: 'المحور الرابع',
+      shortLabel: 'الاجتهاد والترجيح',
+      title: 'الاجتهاد والتقليد والتعارض والترجيح والخاتمة',
+      note: 'شروط المجتهد وتجزؤ الاجتهاد، التعارض ومسالك دفعه، المرجحات، والخاتمة'
+    }
+  ];
 
   function getHaqibaData() {
     const raw = window.HAQIBA_NAZM_DATA;
@@ -231,14 +270,18 @@
 
     const unitByVerse = new Map();
     const unitByLesson = new Map();
+    const unitsByLesson = new Map();
     ((raw.electronicServices && raw.electronicServices.interactiveUnits) || []).forEach(u => {
       (u.verseNums || []).forEach(v => {
         if (!unitByVerse.has(v)) unitByVerse.set(v, u.unitNum);
       });
       (u.lessonNums || []).forEach(ln => {
         if (!unitByLesson.has(ln)) unitByLesson.set(ln, u.unitNum);
+        if (!unitsByLesson.has(ln)) unitsByLesson.set(ln, []);
+        if (!unitsByLesson.get(ln).includes(u.unitNum)) unitsByLesson.get(ln).push(u.unitNum);
       });
     });
+    unitsByLesson.forEach(arr => arr.sort((a, b) => a - b));
 
     // Build suggestion picker items across all 8 sections
     const suggestionTargets = [];
@@ -269,10 +312,523 @@
       verseByNum,
       unitByVerse,
       unitByLesson,
+      unitsByLesson,
       suggestionTargets
     };
     return __haqibaCache;
   }
+
+  function getHaqibaAxisMeta(axisKey) {
+    return HAQIBA_ROADMAP_AXES.find(a => a.key === axisKey) || null;
+  }
+
+  function getHaqibaLessonsForAxis(axisKey) {
+    const d = getHaqibaData();
+    if (!d.ready) return [];
+    const all = d.raw.lessonsIndex || [];
+    if (!axisKey || axisKey === 'all') return all;
+    return all.filter(l => canonicalAxisCategory(l.axis) === axisKey);
+  }
+
+  function formatHaqibaCountArabic(n, singular, dual, plural) {
+    if (n === 1) return `${toArabicIndic(1)} ${singular}`;
+    if (n === 2) return dual;
+    return `${toArabicIndic(n)} ${plural}`;
+  }
+
+  function formatHaqibaUnitsLabel(unitNums) {
+    if (!Array.isArray(unitNums) || !unitNums.length) return '';
+    if (unitNums.length === 1) return `الوحدة ${toArabicIndic(unitNums[0])}`;
+    if (unitNums.length === 2) return `الوحدتان ${toArabicIndic(unitNums[0])}–${toArabicIndic(unitNums[1])}`;
+    return `الوحدات ${toArabicIndic(unitNums[0])}–${toArabicIndic(unitNums[unitNums.length - 1])}`;
+  }
+
+  function formatHaqibaVerseRangeText(vStart, vEnd) {
+    if (vStart === vEnd) return `البيت ${toArabicIndic(vStart)}`;
+    return `من البيت ${toArabicIndic(vStart)} إلى البيت ${toArabicIndic(vEnd)}`;
+  }
+
+  function syncHaqibaAxisButtons() {
+    document.querySelectorAll('.haqiba-axis-btn').forEach(btn => {
+      const active = btn.dataset.axis === haqibaState.axisFilter;
+      btn.classList.toggle('active-tab', active);
+      btn.classList.toggle('inactive-tab', !active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function isHaqibaRoadmapVisible() {
+    return Boolean(
+      haqibaState.showRoadmap &&
+      haqibaState.axisFilter === 'all' &&
+      haqibaState.lessonFilter === 'all' &&
+      !String(haqibaState.query || '').trim()
+    );
+  }
+  window.isHaqibaRoadmapVisible = isHaqibaRoadmapVisible;
+
+  function renderHaqibaRoadmap(force) {
+    const d = getHaqibaData();
+    const grid = document.getElementById('haqibaRoadmapGrid');
+    if (!grid || !d.ready) return;
+    if (!force && grid.dataset.renderedHaqiba === 'true' && grid.children.length > 0) return;
+
+    grid.innerHTML = HAQIBA_ROADMAP_AXES.map(ax => {
+      const axisLessons = getHaqibaLessonsForAxis(ax.key);
+      if (!axisLessons.length) return '';
+      const firstLesson = axisLessons[0];
+      const lastLesson = axisLessons[axisLessons.length - 1];
+      const vStart = firstLesson.verseNums[0];
+      const vEnd = lastLesson.verseNums[lastLesson.verseNums.length - 1];
+      const vCount = vEnd - vStart + 1;
+
+      const unitSet = new Set();
+      axisLessons.forEach(l => {
+        (d.unitsByLesson.get(l.lessonNum) || []).forEach(u => unitSet.add(u));
+      });
+      const axisUnits = Array.from(unitSet).sort((a, b) => a - b);
+      const lessonsCountBadge = formatHaqibaCountArabic(axisLessons.length, 'درس', 'درسان', 'دروس');
+      const axisUnitsLabel = formatHaqibaUnitsLabel(axisUnits);
+
+      const lessonsListHtml = axisLessons.map(l => {
+        const lvStart = l.verseNums[0];
+        const lvEnd = l.verseNums[l.verseNums.length - 1];
+        const lUnits = d.unitsByLesson.get(l.lessonNum) || [];
+        const lUnitsTxt = formatHaqibaUnitsLabel(lUnits);
+        return `
+          <button
+            type="button"
+            onclick="openHaqibaLessonFromMap(${l.lessonNum})"
+            class="w-full text-right px-2.5 py-2 rounded-lg bg-[var(--content)] hover:bg-[var(--primary)]/10 border border-transparent hover:border-[var(--primary)]/40 text-xs transition flex items-start gap-2 cursor-pointer"
+          >
+            <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[10px] font-bold shrink-0 mt-0.5">د ${toArabicIndic(l.lessonNum)}</span>
+            <span class="leading-snug text-[var(--foreground)] flex-1 min-w-0 space-y-0.5">
+              <span class="block font-semibold">${esc(l.topicTitle)}</span>
+              <span class="flex items-center gap-1.5 flex-wrap text-[10px] text-[var(--muted-foreground)]">
+                <span>${formatHaqibaVerseRangeText(lvStart, lvEnd)}</span>
+                ${lUnitsTxt ? `<span aria-hidden="true">•</span><span class="text-[var(--primary)] font-semibold">${lUnitsTxt}</span>` : ''}
+              </span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <details class="roadmap-bab-card rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)]/45 transition overflow-hidden">
+          <summary class="p-4 flex items-start justify-between gap-2.5">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-[var(--primary)]">${esc(ax.num)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[11px] font-bold text-[var(--muted-foreground)]">${lessonsCountBadge}</span>
+                <span class="px-2 py-0.5 rounded-full tint-primary border text-[11px] font-semibold text-[var(--primary)]">الأبيات ${toArabicIndic(vStart)}–${toArabicIndic(vEnd)}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold leading-snug text-[var(--foreground)]">${esc(ax.title)}</div>
+            </div>
+            <span class="roadmap-chevron inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs shrink-0 mt-0.5" aria-hidden="true">▾</span>
+          </summary>
+          <div class="px-4 pb-4 pt-3 border-t border-[var(--card-border)] bg-[var(--card)]/70 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
+              <span class="text-[var(--muted-foreground)]">${formatHaqibaVerseRangeText(vStart, vEnd)} (${toArabicIndic(vCount)} ${vCount <= 10 ? 'أبيات' : 'بيتاً'}) • ${axisUnitsLabel}</span>
+              <button
+                type="button"
+                onclick="openHaqibaAxisFromMap('${esc(ax.key)}')"
+                class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition shrink-0 cursor-pointer"
+              >تصفح المحور كاملاً ←</button>
+            </div>
+            <div class="space-y-1 max-h-72 overflow-y-auto pl-1 pt-1 border-t border-[var(--card-border)]">
+              <div class="text-[11px] font-bold text-[var(--muted-foreground)] pb-1">أبواب ودروس هذا المحور (${toArabicIndic(axisLessons.length)}):</div>
+              ${lessonsListHtml}
+            </div>
+          </div>
+        </details>
+      `;
+    }).join('');
+
+    grid.dataset.renderedHaqiba = 'true';
+  }
+
+  function renderHaqibaLessonSidebar() {
+    const d = getHaqibaData();
+    const listEl = document.getElementById('haqibaLessonList');
+    const countEl = document.getElementById('haqibaFilteredLessonCount');
+    if (!listEl || !d.ready) return;
+
+    const axisLessons = getHaqibaLessonsForAxis(haqibaState.axisFilter);
+    const qNorm = normAr(toAscii(haqibaState.query.trim()));
+    let sidebarLessons = axisLessons;
+    if (qNorm) {
+      const matched = axisLessons.filter(l => {
+        const vBlob = (l.verseNums || []).map(vn => {
+          const v = d.verseByNum.get(vn);
+          return v ? `${v.num} ${v.sadr} ${v.ajuz}` : '';
+        }).join(' ');
+        return normAr(`${l.lessonNum} ${l.lessonTitle} ${l.topicTitle} ${l.axis} ${vBlob}`).includes(qNorm);
+      });
+      if (matched.length > 0) sidebarLessons = matched;
+    }
+
+    if (countEl) countEl.textContent = toArabicIndic(sidebarLessons.length);
+
+    const axMeta = getHaqibaAxisMeta(haqibaState.axisFilter);
+    let topAllBtnHtml = '';
+    if (haqibaState.axisFilter !== 'all' && axisLessons.length > 1) {
+      const vStart = axisLessons[0].verseNums[0];
+      const vEnd = axisLessons[axisLessons.length - 1].verseNums[axisLessons[axisLessons.length - 1].verseNums.length - 1];
+      const isAllAxis = haqibaState.lessonFilter === 'all';
+      topAllBtnHtml = `
+        <button
+          type="button"
+          onclick="selectHaqibaAxisAllLessons()"
+          class="w-full text-right px-2.5 py-2 rounded-lg border text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
+            isAllAxis
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold'
+              : 'bg-[var(--content)] border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] font-semibold'
+          }"
+        >
+          <span>عرض محور «${esc(axMeta ? axMeta.shortLabel : haqibaState.axisFilter)}» كاملاً</span>
+          <span class="text-[10px] opacity-85 shrink-0">الأبيات ${toArabicIndic(vStart)}–${toArabicIndic(vEnd)}</span>
+        </button>
+      `;
+    } else if (haqibaState.axisFilter === 'all' && haqibaState.lessonFilter !== 'all') {
+      topAllBtnHtml = `
+        <button
+          type="button"
+          onclick="selectHaqibaAxisAllLessons()"
+          class="w-full text-right px-2.5 py-2 rounded-lg border bg-[var(--content)] border-[var(--card-border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer"
+        >عرض جميع الدروس (${toArabicIndic(axisLessons.length)})</button>
+      `;
+    }
+
+    listEl.innerHTML = topAllBtnHtml + sidebarLessons.map(l => {
+      const active = String(haqibaState.lessonFilter) === String(l.lessonNum);
+      const lvStart = l.verseNums[0];
+      const lvEnd = l.verseNums[l.verseNums.length - 1];
+      const lUnits = d.unitsByLesson.get(l.lessonNum) || [];
+      const uBadge = lUnits.length
+        ? `<span class="px-1.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[10px] font-bold">${formatHaqibaUnitsLabel(lUnits)}</span>`
+        : '';
+      return `
+        <button
+          type="button"
+          data-haqiba-lesson-item="${l.lessonNum}"
+          ${active ? 'data-active-lesson="true"' : ''}
+          onclick="selectHaqibaLessonFromSidebar(${l.lessonNum})"
+          class="w-full text-right p-2.5 rounded-lg border transition cursor-pointer ${
+            active
+              ? 'tint-primary border text-[var(--foreground)] font-bold'
+              : 'bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--primary)]'
+          }"
+        >
+          <div class="flex items-center justify-between gap-1.5 flex-wrap mb-1">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">الدرس ${toArabicIndic(l.lessonNum)}</span>
+            <div class="flex items-center gap-1 flex-wrap">
+              ${uBadge}
+              <span class="text-[10px] text-[var(--muted-foreground)]">الأبيات ${toArabicIndic(lvStart)}–${toArabicIndic(lvEnd)}</span>
+            </div>
+          </div>
+          <div class="text-xs leading-snug text-[var(--foreground)]">${esc(l.topicTitle)}</div>
+        </button>
+      `;
+    }).join('');
+
+    const panel = document.getElementById('haqibaLessonListPanel');
+    const activeBtn = listEl.querySelector('[data-active-lesson="true"]');
+    if (panel && activeBtn) {
+      const btnTop = activeBtn.offsetTop;
+      const btnBottom = btnTop + activeBtn.offsetHeight;
+      if (btnTop < panel.scrollTop + 48 || btnBottom > panel.scrollTop + panel.clientHeight - 16) {
+        panel.scrollTop = Math.max(0, btnTop - Math.floor(panel.clientHeight / 3));
+      }
+    }
+  }
+
+  function renderHaqibaContextBar() {
+    const d = getHaqibaData();
+    const bar = document.getElementById('haqibaContextBar');
+    if (!bar || !d.ready) return;
+
+    const allLessons = d.raw.lessonsIndex || [];
+    const activeLessonNum = haqibaState.lessonFilter !== 'all' ? Number(haqibaState.lessonFilter) : null;
+    const activeLesson = activeLessonNum ? d.lessonByNum.get(activeLessonNum) : null;
+    const axMeta = getHaqibaAxisMeta(haqibaState.axisFilter);
+    const curIdx = activeLesson ? allLessons.findIndex(x => x.lessonNum === activeLesson.lessonNum) : -1;
+    const prevLesson = curIdx > 0 ? allLessons[curIdx - 1] : null;
+    const nextLesson = curIdx >= 0 && curIdx < allLessons.length - 1 ? allLessons[curIdx + 1] : null;
+
+    let statusPillHtml = '';
+    if (activeLesson) {
+      const lvStart = activeLesson.verseNums[0];
+      const lvEnd = activeLesson.verseNums[activeLesson.verseNums.length - 1];
+      const uTxt = formatHaqibaUnitsLabel(d.unitsByLesson.get(activeLesson.lessonNum) || []);
+      statusPillHtml = `
+        <span class="px-2.5 py-1 rounded-lg tint-primary border text-[var(--primary)] font-bold">
+          ${esc(activeLesson.lessonTitle)}: ${esc(activeLesson.topicTitle)}
+        </span>
+        <span class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-semibold">
+          الأبيات ${toArabicIndic(lvStart)}–${toArabicIndic(lvEnd)}${uTxt ? ` • ${uTxt}` : ''}
+        </span>
+      `;
+    } else if (axMeta) {
+      const axLessons = getHaqibaLessonsForAxis(axMeta.key);
+      const vStart = axLessons.length ? axLessons[0].verseNums[0] : 1;
+      const vEnd = axLessons.length ? axLessons[axLessons.length - 1].verseNums[axLessons[axLessons.length - 1].verseNums.length - 1] : 90;
+      statusPillHtml = `
+        <span class="px-2.5 py-1 rounded-lg tint-primary border text-[var(--primary)] font-bold">
+          ${esc(axMeta.num)}: ${esc(axMeta.shortLabel)}
+        </span>
+        <span class="px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-semibold">
+          ${formatHaqibaCountArabic(axLessons.length, 'درس', 'درسان', 'دروس')} • الأبيات ${toArabicIndic(vStart)}–${toArabicIndic(vEnd)}
+        </span>
+      `;
+    } else if (haqibaState.query.trim()) {
+      statusPillHtml = `
+        <span class="px-2.5 py-1 rounded-lg tint-primary border text-[var(--primary)] font-bold">
+          نتائج البحث في الحقيبة عن: «${esc(haqibaState.query.trim())}»
+        </span>
+      `;
+    }
+
+    bar.classList.remove('hidden');
+    bar.innerHTML = `
+      <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+        <button
+          type="button"
+          onclick="showHaqibaRoadmapView()"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] font-bold transition cursor-pointer shrink-0"
+        >
+          <span aria-hidden="true">↩</span>
+          <span>الكل / خريطة الأبواب</span>
+        </button>
+        ${statusPillHtml}
+      </div>
+      ${activeLesson ? `
+        <div class="inline-flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            ${prevLesson ? `onclick="selectHaqibaLessonFromSidebar(${prevLesson.lessonNum})"` : 'disabled'}
+            class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-bold transition ${prevLesson ? 'hover:border-[var(--primary)] text-[var(--foreground)] cursor-pointer' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}"
+            title="${prevLesson ? `${esc(prevLesson.lessonTitle)}: ${esc(prevLesson.topicTitle)}` : 'أول درس'}"
+          >→ الدرس السابق</button>
+          <button
+            type="button"
+            ${nextLesson ? `onclick="selectHaqibaLessonFromSidebar(${nextLesson.lessonNum})"` : 'disabled'}
+            class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold transition ${nextLesson ? 'hover:opacity-90 cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+            title="${nextLesson ? `${esc(nextLesson.lessonTitle)}: ${esc(nextLesson.topicTitle)}` : 'آخر درس'}"
+          >الدرس التالي ←</button>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function renderHaqibaLessonFooterNav() {
+    const d = getHaqibaData();
+    const footer = document.getElementById('haqibaLessonFooterNav');
+    if (!footer || !d.ready) return;
+
+    const allLessons = d.raw.lessonsIndex || [];
+    const activeLessonNum = haqibaState.lessonFilter !== 'all' ? Number(haqibaState.lessonFilter) : null;
+    if (!activeLessonNum) {
+      footer.classList.add('hidden');
+      footer.innerHTML = '';
+      return;
+    }
+
+    const curIdx = allLessons.findIndex(x => x.lessonNum === activeLessonNum);
+    const prevLesson = curIdx > 0 ? allLessons[curIdx - 1] : null;
+    const nextLesson = curIdx >= 0 && curIdx < allLessons.length - 1 ? allLessons[curIdx + 1] : null;
+
+    footer.classList.remove('hidden');
+    footer.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-stretch">
+        ${prevLesson ? `
+          <button
+            type="button"
+            onclick="selectHaqibaLessonFromSidebar(${prevLesson.lessonNum}, { scrollToTop: true })"
+            class="text-right p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer"
+          >
+            <span class="block text-[11px] text-[var(--muted-foreground)] font-semibold">→ الدرس السابق (${esc(prevLesson.lessonTitle)})</span>
+            <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate mt-0.5">${esc(prevLesson.topicTitle)}</span>
+          </button>
+        ` : '<div></div>'}
+        <button
+          type="button"
+          onclick="showHaqibaRoadmapView()"
+          class="p-3 rounded-xl tint-primary border text-[var(--primary)] hover:opacity-90 transition text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <span aria-hidden="true">↩</span>
+          <span>العودة إلى خريطة الأبواب</span>
+        </button>
+        ${nextLesson ? `
+          <button
+            type="button"
+            onclick="selectHaqibaLessonFromSidebar(${nextLesson.lessonNum}, { scrollToTop: true })"
+            class="text-left p-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer"
+          >
+            <span class="block text-[11px] opacity-90 font-semibold">الدرس التالي (${esc(nextLesson.lessonTitle)}) ←</span>
+            <span class="block text-xs sm:text-sm font-bold truncate mt-0.5">${esc(nextLesson.topicTitle)}</span>
+          </button>
+        ` : '<div></div>'}
+      </div>
+    `;
+  }
+
+  window.showHaqibaRoadmapView = function (opts) {
+    const options = opts || {};
+    haqibaState.axisFilter = 'all';
+    haqibaState.lessonFilter = 'all';
+    haqibaState.showRoadmap = true;
+    haqibaState.query = '';
+    haqibaState.faydUnitFilter = 'all';
+
+    const searchEl = document.getElementById('haqibaSearchInput');
+    const lessonEl = document.getElementById('haqibaLessonSelect');
+    const jumpEl = document.getElementById('haqibaVerseJumpInput');
+    if (searchEl) searchEl.value = '';
+    if (lessonEl) lessonEl.value = 'all';
+    if (jumpEl) jumpEl.value = '';
+    if (window.state && window.state.activeTab === 'haqiba') {
+      const gSearch = document.getElementById('globalSearch');
+      const cBtn = document.getElementById('clearSearchBtn');
+      if (gSearch) gSearch.value = '';
+      if (cBtn) cBtn.classList.add('hidden');
+    }
+    if (typeof window.closeMobileIndexDrawer === 'function') {
+      window.closeMobileIndexDrawer();
+    }
+    if (!options.skipRender) {
+      window.renderHaqibaTab();
+      if (typeof window.updateUrlHash === 'function' && !options.skipHash) {
+        window.updateUrlHash('haqiba');
+      }
+    }
+  };
+
+  window.openHaqibaAxisFromMap = function (axisKey, opts) {
+    const options = opts || {};
+    const key = axisKey || 'all';
+    if (key === 'all') {
+      window.showHaqibaRoadmapView(options);
+      return;
+    }
+    const d = getHaqibaData();
+    if (!d.ready) return;
+
+    haqibaState.axisFilter = key;
+    haqibaState.showRoadmap = false;
+    haqibaState.faydUnitFilter = 'all';
+
+    const axisLessons = getHaqibaLessonsForAxis(key);
+    const currentNum = haqibaState.lessonFilter !== 'all' ? Number(haqibaState.lessonFilter) : null;
+    const keepCurrent = Boolean(currentNum && axisLessons.some(l => l.lessonNum === currentNum));
+    if (!keepCurrent) {
+      if (axisLessons.length > 0) {
+        const firstLesson = axisLessons[0];
+        haqibaState.lessonFilter = String(firstLesson.lessonNum);
+        const uNum = d.unitByLesson.get(firstLesson.lessonNum);
+        if (uNum) haqibaState.selectedUnitNum = uNum;
+      } else {
+        haqibaState.lessonFilter = 'all';
+      }
+    }
+
+    const lessonEl = document.getElementById('haqibaLessonSelect');
+    if (lessonEl) lessonEl.value = haqibaState.lessonFilter;
+
+    window.renderHaqibaTab();
+    if (typeof window.updateUrlHash === 'function' && !options.skipHash) {
+      window.updateUrlHash(
+        haqibaState.lessonFilter !== 'all'
+          ? `haqiba/lesson/${haqibaState.lessonFilter}`
+          : `haqiba/${haqibaState.activeSection}`
+      );
+    }
+    if (!options.skipScroll) {
+      const ws = document.getElementById('haqibaUnifiedWorkspace');
+      if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.openHaqibaLessonFromMap = function (lessonNum, unitNum) {
+    const d = getHaqibaData();
+    if (!d.ready) return;
+    const num = Number(lessonNum);
+    const lesson = d.lessonByNum.get(num);
+    if (!lesson) return;
+
+    haqibaState.showRoadmap = false;
+    haqibaState.axisFilter = canonicalAxisCategory(lesson.axis);
+    haqibaState.lessonFilter = String(num);
+    haqibaState.query = '';
+    haqibaState.faydUnitFilter = 'all';
+    const targetUnit = unitNum ? Number(unitNum) : (d.unitByLesson.get(num) || 1);
+    haqibaState.selectedUnitNum = targetUnit;
+
+    const searchEl = document.getElementById('haqibaSearchInput');
+    const lessonEl = document.getElementById('haqibaLessonSelect');
+    if (searchEl) searchEl.value = '';
+    if (lessonEl) lessonEl.value = String(num);
+
+    window.renderHaqibaTab();
+    if (typeof window.trackEncyclopediaEvent === 'function') {
+      window.trackEncyclopediaEvent('haqiba_lesson_open', {
+        section: 'haqiba_nazm',
+        lesson_num: String(num),
+        unit_num: String(targetUnit),
+        axis: haqibaState.axisFilter,
+        source: 'haqiba_roadmap'
+      });
+    }
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`haqiba/lesson/${num}`);
+    }
+    const ws = document.getElementById('haqibaUnifiedWorkspace');
+    if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.selectHaqibaLessonFromSidebar = function (lessonNum, opts) {
+    const options = opts || {};
+    const d = getHaqibaData();
+    if (!d.ready) return;
+    const num = Number(lessonNum);
+    const lesson = d.lessonByNum.get(num);
+    if (!lesson) return;
+
+    haqibaState.showRoadmap = false;
+    haqibaState.lessonFilter = String(num);
+    haqibaState.axisFilter = canonicalAxisCategory(lesson.axis);
+    haqibaState.faydUnitFilter = 'all';
+    const uNum = d.unitByLesson.get(num);
+    if (uNum) haqibaState.selectedUnitNum = uNum;
+
+    const lessonEl = document.getElementById('haqibaLessonSelect');
+    if (lessonEl) lessonEl.value = String(num);
+
+    window.renderHaqibaTab();
+    if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`haqiba/lesson/${num}`);
+    }
+    if (options.scrollToTop || window.innerWidth < 768) {
+      const ws = document.getElementById('haqibaUnifiedWorkspace');
+      if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.selectHaqibaAxisAllLessons = function () {
+    haqibaState.showRoadmap = false;
+    haqibaState.lessonFilter = 'all';
+    haqibaState.faydUnitFilter = 'all';
+    const lessonEl = document.getElementById('haqibaLessonSelect');
+    if (lessonEl) lessonEl.value = 'all';
+    const d = getHaqibaData();
+    if (d.ready && haqibaState.axisFilter !== 'all') {
+      const axLessons = getHaqibaLessonsForAxis(haqibaState.axisFilter);
+      if (axLessons.length) {
+        const uNum = d.unitByLesson.get(axLessons[0].lessonNum);
+        if (uNum) haqibaState.selectedUnitNum = uNum;
+      }
+    }
+    window.renderHaqibaTab();
+  };
 
   window.getHaqibaSuggestionTargets = function () {
     const d = getHaqibaData();
@@ -484,12 +1040,12 @@
           ${lessonsTxt ? `<span class="sec-stats-dot">•</span><span>الدرس ${lessonsTxt}</span>` : ''}
           ${currentUnit.audioTrackLabel ? `<span class="sec-stats-dot">•</span><span>${esc(currentUnit.audioTrackLabel)}</span>` : ''}
         </div>
-        ${haqibaState.lessonFilter !== 'all' ? `
+        ${haqibaState.lessonFilter !== 'all' && haqibaState.axisFilter !== 'all' ? `
           <button
             type="button"
-            onclick="resetHaqibaFilters()"
+            onclick="selectHaqibaAxisAllLessons()"
             class="text-[11px] font-bold text-[var(--primary)] hover:underline cursor-pointer"
-          >عرض جميع الدروس (٢٦) ✕</button>
+          >عرض جميع دروس المحور</button>
         ` : ''}
       </div>
     `;
@@ -837,6 +1393,7 @@
   };
 
   window.openHaqibaStudio = function (tab, unitNum, videoKind) {
+    haqibaState.showRoadmap = false;
     haqibaState.servicesOpen = true;
     haqibaState.studioTab = tab || 'units';
     if (unitNum) haqibaState.selectedUnitNum = Number(unitNum);
@@ -852,9 +1409,7 @@
     } else {
       haqibaState.activeSection = 'media';
     }
-    renderElectronicServicesHub();
-    renderEightSectionsNav();
-    renderActiveHaqibaSection();
+    window.renderHaqibaTab();
     const box = document.getElementById('haqibaUnifiedWorkspace');
     if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
@@ -864,6 +1419,7 @@
   };
 
   window.selectHaqibaInteractiveUnit = function (unitNum, opts) {
+    haqibaState.showRoadmap = false;
     haqibaState.selectedUnitNum = Number(unitNum) || 1;
     const d = getHaqibaData();
     const units = (d.raw.electronicServices && d.raw.electronicServices.interactiveUnits) || [];
@@ -877,16 +1433,18 @@
     haqibaState.activeHashiyaEpIdx = 0;
 
     if (opts && opts.syncLesson && u && Array.isArray(u.lessonNums) && u.lessonNums.length) {
-      haqibaState.lessonFilter = String(u.lessonNums[0]);
+      const targetLessonNum = u.lessonNums[0];
+      haqibaState.lessonFilter = String(targetLessonNum);
+      const lObj = d.lessonByNum.get(Number(targetLessonNum));
+      if (lObj) haqibaState.axisFilter = canonicalAxisCategory(lObj.axis);
       const sel = document.getElementById('haqibaLessonSelect');
       if (sel) sel.value = haqibaState.lessonFilter;
     }
-    renderElectronicServicesHub();
-    renderEightSectionsNav();
-    renderActiveHaqibaSection();
+    window.renderHaqibaTab();
   };
 
   window.switchHaqibaVideoKind = function (kind, epIdx) {
+    haqibaState.showRoadmap = false;
     haqibaState.activeVideoKind = kind;
     haqibaState.activeHashiyaEpIdx = Number(epIdx || 0);
     haqibaState.playerMounted = true;
@@ -908,6 +1466,7 @@
       [allMcqs[i], allMcqs[j]] = [allMcqs[j], allMcqs[i]];
     }
     const n = Math.min(Number(count) || 10, allMcqs.length);
+    haqibaState.showRoadmap = false;
     haqibaState.quizStarted = true;
     haqibaState.quizModeCount = n;
     haqibaState.quizItems = allMcqs.slice(0, n);
@@ -938,24 +1497,28 @@
   };
 
   window.openIjazahCertificateView = function () {
+    haqibaState.showRoadmap = false;
     haqibaState.activeSection = 'nazm';
     haqibaState.nazmSubView = 'ijazah_male';
-    renderEightSectionsNav();
-    renderActiveHaqibaSection();
+    window.renderHaqibaTab();
     const secBox = document.getElementById('haqibaActiveSectionWrap');
     if (secBox) secBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   window.openLessonInEightSections = function (lessonNum) {
+    const d = getHaqibaData();
+    haqibaState.showRoadmap = false;
     haqibaState.lessonFilter = String(lessonNum);
+    const lObj = d.ready ? d.lessonByNum.get(Number(lessonNum)) : null;
+    if (lObj) haqibaState.axisFilter = canonicalAxisCategory(lObj.axis);
+    const uNum = d.ready ? d.unitByLesson.get(Number(lessonNum)) : null;
+    if (uNum) haqibaState.selectedUnitNum = uNum;
     const sel = document.getElementById('haqibaLessonSelect');
     if (sel) sel.value = String(lessonNum);
     if (haqibaState.activeSection === 'nazm' || haqibaState.activeSection === 'media') {
       haqibaState.activeSection = 'sharh_mazji';
     }
-    renderElectronicServicesHub();
-    renderEightSectionsNav();
-    renderActiveHaqibaSection();
+    window.renderHaqibaTab();
     const secBox = document.getElementById('haqibaActiveSectionWrap');
     if (secBox) secBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
@@ -975,14 +1538,20 @@
   function renderEightSectionsNav() {
     const d = getHaqibaData();
     const tablist = document.getElementById('haqibaEightSectionsGrid');
+    const panel = document.getElementById('haqibaActiveSectionWrap');
     if (!tablist || !d.ready) return;
 
+    let activeTabId = '';
     tablist.innerHTML = UNIFIED_TABS.map(tab => {
       const active = tab.match.includes(haqibaState.activeSection);
+      const tabId = `haqiba-tab-${tab.key}`;
+      if (active) activeTabId = tabId;
       return `
         <button
           type="button"
+          id="${tabId}"
           role="tab"
+          tabindex="${active ? '0' : '-1'}"
           aria-selected="${active ? 'true' : 'false'}"
           data-haqiba-tab="${esc(tab.key)}"
           onclick="selectHaqibaSection('${esc(tab.key)}', { skipScroll: true })"
@@ -990,6 +1559,10 @@
         >${tab.label}</button>
       `;
     }).join('');
+
+    if (panel && activeTabId) {
+      panel.setAttribute('aria-labelledby', activeTabId);
+    }
 
     const activeBtn = tablist.querySelector('[aria-selected="true"]');
     if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
@@ -1000,10 +1573,10 @@
   }
 
   window.selectHaqibaSection = function (sectionKey, opts) {
+    haqibaState.showRoadmap = false;
     haqibaState.activeSection = sectionKey || 'nazm';
     haqibaState.sectionLimit = 45;
-    renderEightSectionsNav();
-    renderActiveHaqibaSection();
+    window.renderHaqibaTab();
     const hashable = ['nazm', 'tafqir', 'sharh_mazji', 'hashiya', 'tashjir', 'theoretical_qs', 'applied_qs', 'fayd_alkhabir'];
     if (typeof window.updateUrlHash === 'function' && (!opts || !opts.skipHash) && hashable.includes(haqibaState.activeSection)) {
       window.updateUrlHash(`haqiba/${haqibaState.activeSection}`);
@@ -1169,21 +1742,31 @@
   window.openVerseInSection = function (verseNum, sectionKey) {
     const d = getHaqibaData();
     const lNum = d.verseToLesson.get(Number(verseNum));
+    const uNum = d.unitByVerse.get(Number(verseNum));
+    haqibaState.showRoadmap = false;
     haqibaState.activeSection = sectionKey;
+    if (uNum) haqibaState.selectedUnitNum = uNum;
     if (sectionKey !== 'fayd_alkhabir' && sectionKey !== 'tafqir' && lNum) {
       haqibaState.lessonFilter = String(lNum);
+      const lObj = d.lessonByNum.get(Number(lNum));
+      if (lObj) haqibaState.axisFilter = canonicalAxisCategory(lObj.axis);
       const sel = document.getElementById('haqibaLessonSelect');
       if (sel) sel.value = String(lNum);
     } else {
       haqibaState.lessonFilter = 'all';
+      if (lNum) {
+        const lObj = d.lessonByNum.get(Number(lNum));
+        if (lObj) haqibaState.axisFilter = canonicalAxisCategory(lObj.axis);
+      } else {
+        haqibaState.axisFilter = 'all';
+      }
       const sel = document.getElementById('haqibaLessonSelect');
       if (sel) sel.value = 'all';
     }
     haqibaState.faydUnitFilter = 'all';
     haqibaState.faydLimit = 80;
     haqibaState.sectionLimit = 250;
-    renderEightSectionsNav();
-    renderActiveHaqibaSection();
+    window.renderHaqibaTab();
     if (typeof window.updateUrlHash === 'function') {
       window.updateUrlHash(`haqiba/${sectionKey}/${verseNum}`);
     }
@@ -1629,7 +2212,13 @@
   }
 
   window.jumpLessonToSection = function (lessonNum, sectionKey) {
+    const d = getHaqibaData();
+    haqibaState.showRoadmap = false;
     haqibaState.lessonFilter = String(lessonNum);
+    const lObj = d.ready ? d.lessonByNum.get(Number(lessonNum)) : null;
+    if (lObj) haqibaState.axisFilter = canonicalAxisCategory(lObj.axis);
+    const uNum = d.ready ? d.unitByLesson.get(Number(lessonNum)) : null;
+    if (uNum) haqibaState.selectedUnitNum = uNum;
     const sel = document.getElementById('haqibaLessonSelect');
     if (sel) sel.value = String(lessonNum);
     window.selectHaqibaSection(sectionKey);
@@ -2371,11 +2960,14 @@
   };
 
   window.jumpToHaqibaFaydUnit = function (unitId, queryToKeep) {
+    haqibaState.showRoadmap = false;
     haqibaState.activeSection = 'fayd_alkhabir';
     haqibaState.lessonFilter = 'all';
     haqibaState.axisFilter = 'all';
     haqibaState.faydUnitFilter = String(unitId);
     haqibaState.faydLimit = 20;
+    const lessonEl = document.getElementById('haqibaLessonSelect');
+    if (lessonEl) lessonEl.value = 'all';
     if (typeof queryToKeep === 'string') {
       haqibaState.query = queryToKeep;
       const inp = document.getElementById('haqibaSearchInput');
@@ -2435,7 +3027,7 @@
     const resetBtn = document.getElementById('haqibaResetFiltersBtn');
     if (!container || !d.ready) return;
 
-    const hasFilters = haqibaState.query.trim().length > 0 || haqibaState.lessonFilter !== 'all' || haqibaState.axisFilter !== 'all';
+    const hasFilters = haqibaState.query.trim().length > 0 || haqibaState.lessonFilter !== 'all' || haqibaState.axisFilter !== 'all' || !isHaqibaRoadmapVisible();
     if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
 
     const es = d.raw.electronicServices || {};
@@ -2496,12 +3088,7 @@
       }
     }
 
-    // Update axis pills state
-    document.querySelectorAll('.haqiba-axis-btn').forEach(btn => {
-      const active = btn.dataset.axis === haqibaState.axisFilter;
-      btn.classList.toggle('active-tab', active);
-      btn.classList.toggle('inactive-tab', !active);
-    });
+    syncHaqibaAxisButtons();
 
     const q = haqibaState.query.trim();
     const qNorm = q ? normAr(toAscii(q)) : '';
@@ -2571,20 +3158,26 @@
       return;
     }
 
+    const lNum = d.verseToLesson.get(num);
+    const lObj = lNum ? d.lessonByNum.get(lNum) : null;
+    const uNum = d.unitByVerse.get(num);
+
+    haqibaState.showRoadmap = false;
     if (forceSection) haqibaState.activeSection = forceSection;
     haqibaState.query = '';
-    haqibaState.axisFilter = 'all';
+    if (uNum) haqibaState.selectedUnitNum = uNum;
+
     const searchEl = document.getElementById('haqibaSearchInput');
     if (searchEl) searchEl.value = '';
     if (inputEl) inputEl.value = String(num);
 
     if (haqibaState.activeSection === 'nazm') {
       haqibaState.nazmSubView = 'matn';
-      haqibaState.lessonFilter = 'all';
+      haqibaState.axisFilter = lObj ? canonicalAxisCategory(lObj.axis) : 'all';
+      haqibaState.lessonFilter = lNum ? String(lNum) : 'all';
       const sel = document.getElementById('haqibaLessonSelect');
-      if (sel) sel.value = 'all';
-      renderEightSectionsNav();
-      renderActiveHaqibaSection();
+      if (sel) sel.value = haqibaState.lessonFilter;
+      window.renderHaqibaTab();
       if (typeof window.updateUrlHash === 'function' && !options.skipHash) {
         window.updateUrlHash(`haqiba/nazm/${num}`);
       }
@@ -2611,8 +3204,30 @@
     const a2 = toAscii(String(arg2 || '').trim());
 
     if (!a1) {
-      window.renderHaqibaTab();
+      window.showHaqibaRoadmapView({ skipHash: true });
       return;
+    }
+    if (a1 === 'lesson' && /^\d+$/.test(a2)) {
+      const num = parseInt(a2, 10);
+      if (d.lessonByNum.has(num)) {
+        const lesson = d.lessonByNum.get(num);
+        haqibaState.showRoadmap = false;
+        haqibaState.axisFilter = canonicalAxisCategory(lesson.axis);
+        haqibaState.lessonFilter = String(num);
+        const uNum = d.unitByLesson.get(num);
+        if (uNum) haqibaState.selectedUnitNum = uNum;
+        const lessonEl = document.getElementById('haqibaLessonSelect');
+        if (lessonEl) lessonEl.value = String(num);
+        window.renderHaqibaTab();
+        return;
+      }
+    }
+    if (a1 === 'axis' && a2) {
+      const decodedAxis = decodeURIComponent(a2);
+      if (getHaqibaAxisMeta(decodedAxis)) {
+        window.openHaqibaAxisFromMap(decodedAxis, { skipHash: true, skipScroll: true });
+        return;
+      }
     }
     if (/^\d+$/.test(a1)) {
       window.jumpToHaqibaVerse(parseInt(a1, 10), 'nazm', { skipHash: true, silent: true });
@@ -2657,6 +3272,7 @@
 
     const lessonsHtml = (d.raw.lessonsIndex || []).map(l => {
       const active = String(haqibaState.lessonFilter) === String(l.lessonNum);
+      const uTxt = formatHaqibaUnitsLabel(d.unitsByLesson.get(l.lessonNum) || []);
       return `
         <button
           type="button"
@@ -2664,12 +3280,22 @@
           class="w-full text-right px-2.5 py-1.5 rounded-lg border transition ${active ? 'active-tab font-bold' : 'bg-[var(--card)] border-[var(--card-border)] hover:border-[var(--primary)]'}"
         >
           <div class="font-bold leading-snug">${esc(l.lessonTitle)}: ${esc(l.topicTitle)}</div>
-          <div class="text-[10px] opacity-80">الأبيات ${toArabicIndic(l.verseNums[0])}–${toArabicIndic(l.verseNums[l.verseNums.length - 1])}</div>
+          <div class="text-[10px] opacity-80">الأبيات ${toArabicIndic(l.verseNums[0])}–${toArabicIndic(l.verseNums[l.verseNums.length - 1])}${uTxt ? ` • ${uTxt}` : ''}</div>
         </button>
       `;
     }).join('');
 
     body.innerHTML = `
+      <div class="pb-2 border-b border-[var(--card-border)]">
+        <button
+          type="button"
+          onclick="showHaqibaRoadmapView()"
+          class="w-full px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold text-xs flex items-center justify-center gap-1.5 hover:opacity-90 transition cursor-pointer"
+        >
+          <span aria-hidden="true">↩</span>
+          <span>العودة إلى خريطة أبواب النظم الصغير</span>
+        </button>
+      </div>
       <div class="space-y-1.5">
         <div class="font-bold text-[var(--primary)]">الأقسام الفرعية الثمانية:</div>
         <div class="space-y-1">${secHtml}</div>
@@ -2685,38 +3311,30 @@
   };
 
   window.selectHaqibaLessonFromDrawer = function (lessonNum) {
-    haqibaState.lessonFilter = lessonNum === 'all' ? 'all' : String(lessonNum);
+    const d = getHaqibaData();
+    haqibaState.showRoadmap = false;
+    if (lessonNum === 'all') {
+      haqibaState.lessonFilter = 'all';
+    } else {
+      const num = Number(lessonNum);
+      haqibaState.lessonFilter = String(num);
+      const lObj = d.ready ? d.lessonByNum.get(num) : null;
+      if (lObj) haqibaState.axisFilter = canonicalAxisCategory(lObj.axis);
+      const uNum = d.ready ? d.unitByLesson.get(num) : null;
+      if (uNum) haqibaState.selectedUnitNum = uNum;
+    }
     const sel = document.getElementById('haqibaLessonSelect');
     if (sel) sel.value = haqibaState.lessonFilter;
     if (typeof window.closeMobileIndexDrawer === 'function') window.closeMobileIndexDrawer();
-    renderActiveHaqibaSection();
-    const wrap = document.getElementById('haqibaActiveSectionWrap');
+    window.renderHaqibaTab();
+    const wrap = document.getElementById('haqibaUnifiedWorkspace');
     if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   window.resetHaqibaFilters = function () {
-    haqibaState.query = '';
-    haqibaState.lessonFilter = 'all';
-    haqibaState.axisFilter = 'all';
-    haqibaState.faydUnitFilter = 'all';
     haqibaState.sectionLimit = 45;
     haqibaState.faydLimit = 12;
-
-    const searchEl = document.getElementById('haqibaSearchInput');
-    const lessonEl = document.getElementById('haqibaLessonSelect');
-    const jumpEl = document.getElementById('haqibaVerseJumpInput');
-    if (searchEl) searchEl.value = '';
-    if (lessonEl) lessonEl.value = 'all';
-    if (jumpEl) jumpEl.value = '';
-
-    if (window.state && window.state.activeTab === 'haqiba') {
-      const gSearch = document.getElementById('globalSearch');
-      const cBtn = document.getElementById('clearSearchBtn');
-      if (gSearch) gSearch.value = '';
-      if (cBtn) cBtn.classList.add('hidden');
-    }
-    renderElectronicServicesHub();
-    renderActiveHaqibaSection();
+    window.showHaqibaRoadmapView();
   };
 
   window.setHaqibaQueryFromGlobal = function (val) {
@@ -2727,7 +3345,7 @@
     }
     haqibaState.sectionLimit = 60;
     haqibaState.faydLimit = 25;
-    renderActiveHaqibaSection();
+    window.renderHaqibaTab();
   };
 
   window.copyCurrentHaqibaSectionMarkdown = function () {
@@ -2761,10 +3379,33 @@
   window.renderHaqibaTab = function () {
     const d = getHaqibaData();
     if (!d.ready) return;
+
+    syncHaqibaAxisButtons();
     renderHaqibaIntroPanel();
+
+    const showRoadmap = isHaqibaRoadmapVisible();
+    const roadmapPanel = document.getElementById('haqibaRoadmapPanel');
+    const masterDetailGrid = document.getElementById('haqibaMasterDetailGrid');
+    if (roadmapPanel) roadmapPanel.classList.toggle('hidden', !showRoadmap);
+    if (masterDetailGrid) masterDetailGrid.classList.toggle('hidden', showRoadmap);
+
+    const resetBtn = document.getElementById('haqibaResetFiltersBtn');
+    const hasFilters = !showRoadmap || haqibaState.query.trim().length > 0 || haqibaState.lessonFilter !== 'all' || haqibaState.axisFilter !== 'all';
+    if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
+
+    if (showRoadmap) {
+      renderHaqibaRoadmap();
+      if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
+      return;
+    }
+
+    renderHaqibaLessonSidebar();
+    renderHaqibaContextBar();
     renderElectronicServicesHub();
     renderEightSectionsNav();
     renderActiveHaqibaSection();
+    renderHaqibaLessonFooterNav();
+    if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
   };
 
   window.initHaqibaTab = function () {
@@ -2787,13 +3428,18 @@
       __haqibaEventsBound = true;
       if (lessonSel) {
         lessonSel.addEventListener('change', e => {
-          haqibaState.lessonFilter = e.target.value || 'all';
-          if (haqibaState.lessonFilter !== 'all') {
-            const uNum = d.unitByLesson.get(Number(haqibaState.lessonFilter));
-            if (uNum) haqibaState.selectedUnitNum = uNum;
+          const val = e.target.value || 'all';
+          if (val === 'all') {
+            haqibaState.lessonFilter = 'all';
+            if (haqibaState.axisFilter === 'all' && !haqibaState.query.trim()) {
+              haqibaState.showRoadmap = true;
+            } else {
+              haqibaState.showRoadmap = false;
+            }
+            window.renderHaqibaTab();
+          } else {
+            window.openHaqibaLessonFromMap(Number(val));
           }
-          renderElectronicServicesHub();
-          renderActiveHaqibaSection();
         });
       }
 
@@ -2803,7 +3449,7 @@
           haqibaState.query = e.target.value;
           haqibaState.sectionLimit = 60;
           haqibaState.faydLimit = 25;
-          renderActiveHaqibaSection();
+          window.renderHaqibaTab();
         });
       }
 
@@ -2819,10 +3465,40 @@
 
       document.querySelectorAll('.haqiba-axis-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          haqibaState.axisFilter = btn.dataset.axis || 'all';
-          renderActiveHaqibaSection();
+          const axis = btn.dataset.axis || 'all';
+          if (axis === 'all') {
+            window.showHaqibaRoadmapView();
+          } else {
+            window.openHaqibaAxisFromMap(axis);
+          }
         });
       });
+
+      const tablist = document.getElementById('haqibaEightSectionsGrid');
+      if (tablist) {
+        tablist.addEventListener('keydown', e => {
+          const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+          if (!tabs.length) return;
+          const idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          const isRtl = getComputedStyle(tablist).direction === 'rtl';
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + (isRtl ? -1 : 1) + tabs.length) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx + (isRtl ? 1 : -1) + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            const target = tabs[nextIdx];
+            const key = target.dataset.haqibaTab;
+            if (key) {
+              window.selectHaqibaSection(key, { skipScroll: true });
+              const refreshed = tablist.querySelector(`[data-haqiba-tab="${key}"]`);
+              if (refreshed) refreshed.focus();
+            }
+          }
+        });
+      }
     }
 
     window.renderHaqibaTab();
