@@ -1,7 +1,7 @@
 /* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
 (function () {
   'use strict';
-  const V = '?v=20261225.6';
+  const V = '?v=20261225.7';
   const cache = {};
   const loading = {};
 
@@ -22,10 +22,10 @@
 
   const st = {
     category: 'all',
-    vol: 0,
+    vol: -1,           // -1 = all volumes; >= 0 = specific volume number (supports future vol 0)
     q: '',
-    parentId: 16,      // defaults to first covered parent issue (16..150)
-    sel: '16.1',       // active sub-issue ID within parentId
+    parentId: 0,       // resolved dynamically to first covered parent issue (or hash target)
+    sel: '',           // active sub-issue ID within parentId
     subTab: 'texts'    // 'texts' | 'analysis' | 'all'
   };
 
@@ -109,10 +109,10 @@
 
     const parentList = issues.length
       ? issues
-          .filter(it => (subsByParent.get(it.id) || []).length > 0)
           .map(it => {
             const subs = subsByParent.get(it.id) || [];
             const vols = Array.from(new Set(subs.map(s => s.vol)));
+            const covered = subs.length > 0;
             return {
               id: it.id,
               title: it.title || `المسألة (${it.id})`,
@@ -122,7 +122,7 @@
               matn: it.matn || '',
               subs,
               vols,
-              covered: true,
+              covered,
               totalTexts: subs.reduce((acc, s) => acc + s.n, 0),
               searchBlob: norm(
                 `${it.id} ${it.title || ''} ${it.shortTitle || ''} ${it.categoryLabel || ''} ${it.matn || ''} ` +
@@ -148,6 +148,9 @@
 
     const parentById = new Map();
     parentList.forEach(p => parentById.set(p.id, p));
+    const coveredParents = parentList.filter(p => p.covered);
+    const firstCoveredParent = coveredParents[0] || null;
+    const lastCoveredParent = coveredParents[coveredParents.length - 1] || null;
 
     __indexCache = {
       ready: M.length > 0,
@@ -157,7 +160,10 @@
       subsByParent,
       subById,
       orderedSubs,
-      coveredParentCount: parentList.filter(p => p.covered).length,
+      coveredParentCount: coveredParents.length,
+      firstCoveredParentId: firstCoveredParent ? firstCoveredParent.id : 16,
+      firstCoveredSubId: firstCoveredParent && firstCoveredParent.subs[0] ? firstCoveredParent.subs[0].id : '16.1',
+      lastCoveredParentId: lastCoveredParent ? lastCoveredParent.id : 150,
       totalSubIssues: orderedSubs.length,
       totalEntries: orderedSubs.reduce((acc, s) => acc + s.n, 0)
     };
@@ -174,7 +180,7 @@
     if (exactSub && idx.subById.has(exactSub[0])) {
       const sub = idx.subById.get(exactSub[0]);
       const parent = idx.parentById.get(sub.p);
-      if (parent && issueMatchesCategory(parent, st.category) && (!st.vol || parent.vols.includes(st.vol))) {
+      if (parent && issueMatchesCategory(parent, st.category) && (st.vol < 0 || parent.vols.includes(st.vol))) {
         return [parent];
       }
     }
@@ -182,14 +188,14 @@
     const exactParentNum = /^\d+$/.exec(qAscii) ? parseInt(qAscii, 10) : null;
     if (exactParentNum && idx.parentById.has(exactParentNum)) {
       const parent = idx.parentById.get(exactParentNum);
-      if (issueMatchesCategory(parent, st.category) && (!st.vol || parent.vols.includes(st.vol))) {
+      if (issueMatchesCategory(parent, st.category) && (st.vol < 0 || parent.vols.includes(st.vol))) {
         return [parent];
       }
     }
 
     return idx.parentList.filter(p => {
       if (!issueMatchesCategory(p, st.category)) return false;
-      if (st.vol && !p.vols.includes(st.vol)) return false;
+      if (st.vol >= 0 && !p.vols.includes(st.vol)) return false;
       if (qNorm && !p.searchBlob.includes(qNorm)) return false;
       return true;
     });
@@ -210,7 +216,7 @@
     const parents = filteredParents && filteredParents.length ? filteredParents : getMasterIndex().parentList;
     parents.forEach(p => {
       p.subs.forEach(s => {
-        if (!st.vol || s.vol === st.vol) subs.push(s);
+        if (st.vol < 0 || s.vol === st.vol) subs.push(s);
       });
     });
     const list = subs.length ? subs : getMasterIndex().orderedSubs;
@@ -474,7 +480,7 @@
   function syncResetBtn() {
     const btn = document.getElementById('twResetBtn');
     if (!btn) return;
-    const active = st.category !== 'all' || st.vol !== 0 || st.q.trim().length > 0;
+    const active = st.category !== 'all' || st.vol >= 0 || st.q.trim().length > 0;
     btn.classList.toggle('hidden', !active);
   }
 
@@ -536,6 +542,7 @@
   }
 
   function uncoveredParentHtml(parent, filtered) {
+    const idx = getMasterIndex();
     const { prev, next } = prevNextParentFor(parent.id, filtered);
     return `
       <div class="space-y-4">
@@ -551,10 +558,10 @@
         <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5 space-y-3">
           <div class="text-sm font-bold text-[var(--foreground)]">هذه المسألة (${parent.id}: ${esc(parent.categoryLabel)}) غير مدرجة بعدُ في النسخة التجريبية لتطور المسائل</div>
           <p class="text-xs sm:text-sm prose-ar text-[var(--muted-foreground)] m-0 leading-relaxed">
-            تبدأ المصفوفة الاستقرائية التاريخية في هذه النسخة التجريبية من <strong class="text-[var(--foreground)]">المسألة رقم 16 (مقدمات الأحكام)</strong> حتى <strong class="text-[var(--foreground)]">المسألة رقم 150 (خاتمة الكتاب)</strong> بواقع <strong class="text-[var(--foreground)]">135 مسألة أم (502 جزئية)</strong>؛ بينما المسائل من 1 إلى 15 (المقدمات والمباحث اللغوية) متوفرة كاملةً في الشرح الموحّد وشروح مختصر التحرير التسعة.
+            تغطّي المصفوفة الاستقرائية التاريخية حالياً المسائل من <strong class="text-[var(--foreground)]">المسألة رقم ${idx.firstCoveredParentId}</strong> حتى <strong class="text-[var(--foreground)]">المسألة رقم ${idx.lastCoveredParentId}</strong> بواقع <strong class="text-[var(--foreground)]">${idx.coveredParentCount} مسألة أم (${idx.totalSubIssues} جزئية)</strong>؛ بينما سائر المسائل (ومنها المقدمات والمباحث اللغوية) متوفرة كاملةً في الشرح الموحّد وشروح مختصر التحرير التسعة وجارٍ استكمال إدراجها في هذا الحقل.
           </p>
           <div class="flex items-center gap-2 flex-wrap pt-1 text-xs">
-            <button type="button" data-tw-jump-first="16" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition cursor-pointer">الانتقال لأول مسألة مشمولة بالتطور (16.1) ←</button>
+            <button type="button" data-tw-jump-first="${idx.firstCoveredParentId}" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition cursor-pointer">الانتقال لأول مسألة مشمولة بالتطور (${esc(idx.firstCoveredSubId)}) ←</button>
             <a href="#sharh/${parent.id}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${parent.id}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">فتح المسألة (${parent.id}) في الشرح الموحّد</a>
             <a href="#shuruh/${parent.id}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${parent.id}');return false;}" class="px-3 py-2 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition">فتح المسألة (${parent.id}) في الشروح التسعة</a>
           </div>
@@ -789,7 +796,7 @@
       btn.addEventListener('click', () => {
         const pid = parseInt(btn.getAttribute('data-tw-jump-first'), 10) || 16;
         st.category = 'all';
-        st.vol = 0;
+        st.vol = -1;
         st.q = '';
         syncFilterInputs();
         selectParentIssue(pid, null, false, true);
@@ -947,7 +954,7 @@
     const inp = document.getElementById('twJumpInput');
     const val = toAscii(String(rawInput !== undefined ? rawInput : (inp ? inp.value : '')).trim());
     if (!val) {
-      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة (16–150) أو جزئية مثل 29.1');
+      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة (1–150) أو جزئية مثل 29.1');
       if (inp) inp.focus();
       return;
     }
@@ -956,19 +963,19 @@
     if (idx.subById.has(val)) {
       const sub = idx.subById.get(val);
       st.category = 'all';
-      st.vol = 0;
+      st.vol = -1;
       st.q = '';
       syncFilterInputs();
       selectParentIssue(sub.p, sub.id, false, true);
       if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى الجزئية (${sub.id})`);
       return;
     }
-    // Parent issue ID (16..150)
+    // Parent issue ID (1..150)
     if (/^\d+$/.test(val)) {
       const pid = parseInt(val, 10);
       if (idx.parentById.has(pid)) {
         st.category = 'all';
-        st.vol = 0;
+        st.vol = -1;
         st.q = '';
         syncFilterInputs();
         selectParentIssue(pid, null, false, true);
@@ -976,7 +983,7 @@
         return;
       }
     }
-    if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» ضمن مسائل التطور المدرجة (16–150)`);
+    if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» ضمن مسائل الموسوعة (1–150)`);
     if (inp) inp.focus();
   }
 
@@ -985,6 +992,10 @@
   function frame() {
     const idx = getMasterIndex();
     const M = idx.manifest;
+    const pdfVols = M.filter(v => v.pdf);
+    const parentStatLabel = idx.coveredParentCount < idx.parentList.length
+      ? `<strong>${idx.coveredParentCount}</strong> / ${idx.parentList.length} مسألة أم (${idx.firstCoveredParentId}–${idx.lastCoveredParentId})`
+      : `<strong>${idx.parentList.length}</strong> مسألة أم (1–${idx.parentList.length})`;
 
     root().innerHTML = `
       <!-- 1. Compact Header + Inline Info Disclosures + Stats Strip -->
@@ -998,18 +1009,18 @@
             <details class="sec-info-disclosure">
               <summary>ℹ️ منهج القسم ونبذة عنه</summary>
               <div class="sec-info-body prose-ar space-y-2">
-                <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ) مرتّبة على أرقام <strong class="text-[var(--foreground)]">المسائل الأم</strong> نفسها في الشرح الموحّد وشروح مختصر التحرير: لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن المبرد (ت 909 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
+                <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ) مرتّبة على أرقام <strong class="text-[var(--foreground)]">المسائل الأم</strong> نفسها في الشرح الموحّد وشروح مختصر التحرير: لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن النجار الفتوحي في «شرح الكوكب المنير» (ت 972 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
                 <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--foreground)]/90 leading-relaxed">
-                  <strong>تنبيه للمراجعة العلمية:</strong> هذه نسخة تجريبية منقولة حرفياً من طبعات منصة «تراث» وتغطّي المسائل من 16 إلى 150 (135 مسألة أم • 502 جزئية)، وقد تبقى فيها بعض رموز الحواشي الرقمية المطبوعة أو التصحيفات النادرة في أصل الطبعة (مثل 140.2 و143.2). كما تقلّ المصادر المتقدمة في بعض مسائل المجلد السادس (مثل 133.4 و144.3 و141.4). نرحب بإرسال أي تصويب عبر صفحة «التواصل والاقتراحات».
+                  <strong>تنبيه للمراجعة العلمية:</strong> تغطّي هذه النسخة حالياً المسائل من ${idx.firstCoveredParentId} إلى ${idx.lastCoveredParentId} (${idx.coveredParentCount} مسألة أم • ${idx.totalSubIssues} جزئية) مع استمرار استكمال المقدمات والمباحث اللغوية (1–15) وتقوية بعض مسائل المجلد السادس. نرحب بإرسال أي تصويب أو ملاحظة علمية عبر صفحة «التواصل والاقتراحات».
                 </div>
               </div>
             </details>
 
             <details class="sec-info-disclosure">
-              <summary>📥 مجلدات PDF (${M.length})</summary>
+              <summary>📥 مجلدات PDF (${pdfVols.length})</summary>
               <div class="sec-info-body">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                  ${M.map(v => `<a class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] transition flex items-center justify-between gap-2" href="./${encodeURI(v.pdf)}" target="_blank" rel="noopener" download><span>⬇ ${esc(v.label)}</span><span class="text-[11px] text-[var(--muted-foreground)]">${v.items.length} جزئية</span></a>`).join('')}
+                  ${pdfVols.map(v => `<a class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] transition flex items-center justify-between gap-2" href="./${encodeURI(v.pdf)}" target="_blank" rel="noopener" download><span>⬇ ${esc(v.label)}</span><span class="text-[11px] text-[var(--muted-foreground)]">${v.items.length} جزئية</span></a>`).join('')}
                 </div>
               </div>
             </details>
@@ -1017,15 +1028,15 @@
         </div>
 
         <div class="sec-stats-strip">
-          <span><strong>${idx.parentList.length}</strong> مسألة أم (16–150)</span>
+          <span>${parentStatLabel}</span>
           <span class="sec-stats-dot">•</span>
           <span><strong>${idx.totalSubIssues}</strong> جزئية</span>
           <span class="sec-stats-dot">•</span>
           <span><strong>${idx.totalEntries.toLocaleString('en-US')}</strong> نصاً موثقاً</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>23</strong> مصدراً حنبلياً</span>
+          <span><strong>24</strong> مصدراً حنبلياً</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>${M.length}</strong> مجلدات PDF</span>
+          <span><strong>${pdfVols.length}</strong> مجلدات PDF</span>
         </div>
       </div>
 
@@ -1050,7 +1061,7 @@
               aria-label="تصفية حسب المجلد"
               class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             >
-              <option value="0">كل المجلدات (${idx.totalSubIssues} جزئية)</option>
+              <option value="-1" ${st.vol < 0 ? 'selected' : ''}>كل المجلدات (${idx.totalSubIssues} جزئية)</option>
               ${M.map(v => `<option value="${v.vol}" ${st.vol === v.vol ? 'selected' : ''}>${esc(v.label)} (${v.items.length})</option>`).join('')}
             </select>
 
@@ -1111,7 +1122,7 @@
         const b = e.target.closest('[data-tw-cat]');
         if (!b) return;
         st.category = b.getAttribute('data-tw-cat') || 'all';
-        st.vol = 0;
+        st.vol = -1;
         syncFilterInputs();
         onFiltersUpdated(true);
       });
@@ -1126,8 +1137,9 @@
 
     if (volEl) {
       volEl.addEventListener('change', () => {
-        st.vol = Number(volEl.value) || 0;
-        if (st.vol) st.category = 'all';
+        const vNum = Number(volEl.value);
+        st.vol = isNaN(vNum) ? -1 : vNum;
+        if (st.vol >= 0) st.category = 'all';
         onFiltersUpdated(true);
       });
     }
@@ -1145,7 +1157,7 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         st.category = 'all';
-        st.vol = 0;
+        st.vol = -1;
         st.q = '';
         syncFilterInputs();
         if (jumpInp) jumpInp.value = '';
