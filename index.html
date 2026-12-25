@@ -7811,7 +7811,7 @@ function updateFloatingMobileIndexBtn() {
   if (!btn) return;
   const w = window.innerWidth;
   const tab = state.activeTab;
-  const show = (w < 768 && ['sharh', 'haqiba', 'shuruh'].includes(tab)) || (w < 1024 && tab === 'nizam');
+  const show = (w < 768 && ['sharh', 'haqiba', 'shuruh', 'tatawwur'].includes(tab)) || (w < 1024 && tab === 'nizam');
   btn.classList.toggle('hidden', !show);
   btn.classList.toggle('inline-flex', show);
   document.body.classList.toggle('has-mobile-toc-fab', show);
@@ -7823,6 +7823,7 @@ function getMobileDrawerElementForTab(tabName) {
   if (t === 'nizam') return document.getElementById('nizamTocPanel');
   if (t === 'haqiba') return document.getElementById('haqibaMobileIndexDrawer');
   if (t === 'shuruh') return document.getElementById('shuruhIssueListPanel');
+  if (t === 'tatawwur') return document.getElementById('twIssueListPanel');
   return null;
 }
 
@@ -7842,7 +7843,7 @@ function openMobileIndexDrawer(tabOverride) {
 }
 
 function closeMobileIndexDrawer() {
-  ['issueListPanel', 'nizamTocPanel', 'haqibaMobileIndexDrawer', 'shuruhIssueListPanel'].forEach(id => {
+  ['issueListPanel', 'nizamTocPanel', 'haqibaMobileIndexDrawer', 'shuruhIssueListPanel', 'twIssueListPanel'].forEach(id => {
     const p = document.getElementById(id);
     if (!p) return;
     if (p.classList.contains('is-mobile-drawer-open')) {
@@ -9398,7 +9399,7 @@ syncUnifiedSettingsUI();
 <script src="./data/haqiba-nazm-ui.js?v=20261225.3"></script>
 <script src="./data/tahbir-aalam-masadir-data.js?v=20261219.1459"></script>
 <script src="./data/tahbir-aalam-masadir-ui.js?v=20261225.4"></script>
-<script src="./data/tatawwur-ui.js?v=20261225.4"></script>
+<script src="./data/tatawwur-ui.js?v=20261225.5"></script>
 <script src="./data/shuruh-mukhtasar-ui.js?v=20261225.3"></script>
 <script>
 if (typeof window.initAalamTab === 'function') {

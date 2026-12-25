@@ -1,19 +1,47 @@
-/* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة (نسخة تجريبية قيد المراجعة) */
+/* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
 (function () {
   'use strict';
-  const V = '?v=20261225.2';
+  const V = '?v=20261225.5';
   const cache = {};
   const loading = {};
-  const st = { vol: 0, q: '', sel: '', subTab: 'texts' }; // subTab: 'texts' | 'analysis' | 'all'
+
+  const CATEGORIES = [
+    { key: 'all', label: 'الكل' },
+    { key: 'muqaddimat', label: 'المقدمات' },
+    { key: 'lughawiyat', label: 'المباحث اللغوية' },
+    { key: 'pre_ahkam', label: 'مقدمات الأحكام' },
+    { key: 'taklifi', label: 'الأحكام التكليفية' },
+    { key: 'wadai', label: 'الوضع والتكليف' },
+    { key: 'adillah', label: 'الكتاب والسنة والإجماع' },
+    { key: 'amr_nahy', label: 'الأمر والنهي' },
+    { key: 'amm_takhsis', label: 'العام والتخصيص' },
+    { key: 'dalalat_naskh', label: 'الدلالات والنسخ' },
+    { key: 'qiyas', label: 'القياس والجدل' },
+    { key: 'istidlal_ijtihad', label: 'الاستدلال والاجتهاد والتعارض' }
+  ];
+
+  const st = {
+    category: 'all',
+    vol: 0,
+    q: '',
+    parentId: 16,      // 1..150 (defaults to first covered issue: 16)
+    sel: '16.1',       // active sub-issue ID within parentId (or '' for issues 1..15)
+    subTab: 'texts'    // 'texts' | 'analysis' | 'all'
+  };
+
   window.TATAWWUR_REGISTER = function (n, arr) { cache[n] = arr; };
+
+  let __indexCache = null;
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
-  const toAscii = s => String(s || '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  const toAscii = s => String(s || '')
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
   const norm = s => toAscii(String(s || ''))
-    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-    .replace(/[أإآ]/g, 'ا')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
     .replace(/ى/g, 'ي')
     .replace(/ة/g, 'ه')
     .replace(/ؤ/g, 'و')
@@ -39,111 +67,160 @@
     if (!loading[n]) loading[n] = loadScript('./data/tatawwur/vol_' + n + '.js' + V);
     return loading[n];
   }
-  function volOf(id) {
-    const M = window.TATAWWUR_MANIFEST || [];
-    return M.find(v => v.items.some(i => i.id === id));
-  }
-
-  function getFilteredGroups() {
-    const M = window.TATAWWUR_MANIFEST || [];
-    const q = norm(st.q.trim());
-    const groups = [];
-    M.forEach(v => {
-      if (st.vol && st.vol !== v.vol) return;
-      const its = v.items.filter(i => !q || norm(i.t + ' ' + i.c + ' ' + i.pt + ' ' + i.id).includes(q));
-      if (its.length) groups.push({ vol: v.vol, label: v.label, items: its });
-    });
-    return groups;
-  }
 
   function cleanTitle(t) {
     return String(t || '').replace(/^المسألة \([^)]*\):\s*/, '');
   }
 
-  function listHtml() {
-    const groups = getFilteredGroups();
-    const q = norm(st.q.trim());
-    if (!groups.length) {
-      return '<p class="text-xs text-[var(--muted-foreground)] py-4 text-center">لا توجد نتائج مطابقة لعبارة البحث.</p>';
+  function issueMatchesCategory(item, cat) {
+    if (!cat || cat === 'all') return true;
+    if (cat === 'amm_takhsis') {
+      return ['amm_takhsis', 'aam_khass', 'takhsis_taqyid'].includes(item.category);
     }
-    const matched = groups.reduce((s, g) => s + g.items.length, 0);
-    let out = '';
-    groups.forEach(g => {
-      out += `<div class="mb-3">
-        <div class="text-xs font-bold text-[var(--primary)] mb-1.5 flex items-center justify-between gap-2">
-          <span>${esc(g.label)}</span>
-          <span class="text-[11px] font-normal text-[var(--muted-foreground)]">${g.items.length}</span>
-        </div>
-        <div class="space-y-1">` +
-        g.items.map(i => {
-          const active = i.id === st.sel;
-          return `<button type="button" data-tw-id="${esc(i.id)}" class="w-full text-right px-2.5 py-1.5 rounded-lg border text-xs transition flex items-start justify-between gap-2 ${active ? 'border-[var(--primary)] bg-[var(--content)] font-semibold shadow-sm' : 'border-[var(--border)] hover:border-[var(--primary)] hover:bg-[var(--content)]/50'}">
-            <span class="leading-relaxed"><span class="text-[var(--muted-foreground)] font-mono">${esc(i.id)}</span> ${esc(cleanTitle(i.t))}</span>
-            <span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${i.n}</span>
-          </button>`;
-        }).join('') +
-        '</div></div>';
-    });
-    return (q ? `<div class="text-[11px] text-[var(--muted-foreground)] mb-2 pb-1.5 border-b border-[var(--card-border)]">نتائج البحث: ${matched} مسألة</div>` : '') + out;
+    return item.category === cat;
   }
 
-  function renderQuickIssueSelectBar() {
-    const bar = document.getElementById('twQuickNavBar');
-    if (!bar) return;
-    const groups = getFilteredGroups();
-    const { prev, next } = prevNextFor(st.sel);
-    const totalFiltered = groups.reduce((s, g) => s + g.items.length, 0);
+  function getMasterIndex() {
+    if (__indexCache && __indexCache.ready) return __indexCache;
+    const M = window.TATAWWUR_MANIFEST || [];
+    const issues = Array.isArray(window.ISSUES) ? window.ISSUES : [];
+    const subsByParent = new Map();
+    const subById = new Map();
+    const orderedSubs = [];
 
-    const optionsHtml = groups.length
-      ? groups.map(g => `
-          <optgroup label="${esc(g.label)} (${g.items.length})">
-            ${g.items.map(i => `<option value="${esc(i.id)}" ${i.id === st.sel ? 'selected' : ''}>${esc(i.id)} — ${esc(cleanTitle(i.t))} (${i.n} نص)</option>`).join('')}
-          </optgroup>
-        `).join('')
-      : '<option value="">لا توجد مسائل مطابقة</option>';
-
-    bar.innerHTML = `
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-        <div class="flex items-center gap-1.5 flex-1 min-w-0">
-          <span class="text-xs font-bold text-[var(--primary)] shrink-0">المسألة (${totalFiltered}):</span>
-          <select
-            id="twIssueSelect"
-            aria-label="اختيار المسألة في تطور المسائل الأصولية"
-            class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-          >${optionsHtml}</select>
-        </div>
-        <div class="inline-flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-          <button
-            type="button"
-            id="twTopPrevBtn"
-            ${prev ? `data-tw-nav-id="${esc(prev.id)}"` : 'disabled'}
-            class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold transition ${prev ? 'hover:border-[var(--primary)] text-[var(--foreground)] cursor-pointer' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}"
-            title="${prev ? `المسألة السابقة (${esc(prev.id)}): ${esc(cleanTitle(prev.t))}` : 'أول مسألة'}"
-          >→ السابقة</button>
-          <button
-            type="button"
-            id="twTopNextBtn"
-            ${next ? `data-tw-nav-id="${esc(next.id)}"` : 'disabled'}
-            class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold transition ${next ? 'hover:opacity-90 cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
-            title="${next ? `المسألة التالية (${esc(next.id)}): ${esc(cleanTitle(next.t))}` : 'آخر مسألة'}"
-          >التالية ←</button>
-        </div>
-      </div>
-    `;
-
-    const sel = document.getElementById('twIssueSelect');
-    if (sel) {
-      sel.addEventListener('change', () => {
-        if (sel.value) openIssue(sel.value, false, false);
-      });
-    }
-    bar.querySelectorAll('[data-tw-nav-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tid = btn.getAttribute('data-tw-nav-id');
-        if (tid) openIssue(tid, false, false);
+    M.forEach(v => {
+      (v.items || []).forEach(raw => {
+        const pid = Number(raw.p || String(raw.id).split('.')[0]);
+        const item = {
+          id: String(raw.id),
+          p: pid,
+          c: raw.c || '',
+          t: raw.t || '',
+          n: Number(raw.n || 0),
+          vol: v.vol,
+          volLabel: v.label || ''
+        };
+        if (!subsByParent.has(pid)) subsByParent.set(pid, []);
+        subsByParent.get(pid).push(item);
+        subById.set(item.id, item);
+        orderedSubs.push(item);
       });
     });
+
+    const parentList = issues.length
+      ? issues.map(it => {
+          const subs = subsByParent.get(it.id) || [];
+          const vols = Array.from(new Set(subs.map(s => s.vol)));
+          return {
+            id: it.id,
+            title: it.title || `المسألة (${it.id})`,
+            shortTitle: it.shortTitle || cleanTitle(it.title),
+            category: it.category || '',
+            categoryLabel: it.categoryLabel || '',
+            matn: it.matn || '',
+            subs,
+            vols,
+            covered: subs.length > 0,
+            totalTexts: subs.reduce((acc, s) => acc + s.n, 0),
+            searchBlob: norm(
+              `${it.id} ${it.title || ''} ${it.shortTitle || ''} ${it.categoryLabel || ''} ${it.matn || ''} ` +
+              subs.map(s => `${s.id} ${s.t} ${s.c}`).join(' ')
+            )
+          };
+        })
+      : Array.from(subsByParent.entries())
+          .sort((a, b) => a[0] - b[0])
+          .map(([pid, subs]) => ({
+            id: pid,
+            title: subs[0].pt || `المسألة (${pid})`,
+            shortTitle: subs[0].pt || cleanTitle(subs[0].t),
+            category: '',
+            categoryLabel: subs[0].c || '',
+            matn: '',
+            subs,
+            vols: Array.from(new Set(subs.map(s => s.vol))),
+            covered: true,
+            totalTexts: subs.reduce((acc, s) => acc + s.n, 0),
+            searchBlob: norm(`${pid} ` + subs.map(s => `${s.id} ${s.t} ${s.c}`).join(' '))
+          }));
+
+    const parentById = new Map();
+    parentList.forEach(p => parentById.set(p.id, p));
+
+    __indexCache = {
+      ready: M.length > 0,
+      manifest: M,
+      parentList,
+      parentById,
+      subsByParent,
+      subById,
+      orderedSubs,
+      coveredParentCount: parentList.filter(p => p.covered).length,
+      totalSubIssues: orderedSubs.length,
+      totalEntries: orderedSubs.reduce((acc, s) => acc + s.n, 0)
+    };
+    return __indexCache;
   }
+
+  function getFilteredParents() {
+    const idx = getMasterIndex();
+    const qRaw = st.q.trim();
+    const qAscii = toAscii(qRaw);
+    const qNorm = norm(qAscii);
+
+    const exactSub = /^\d+\.\d+$/.exec(qAscii);
+    if (exactSub && idx.subById.has(exactSub[0])) {
+      const sub = idx.subById.get(exactSub[0]);
+      const parent = idx.parentById.get(sub.p);
+      if (parent && issueMatchesCategory(parent, st.category) && (!st.vol || parent.vols.includes(st.vol))) {
+        return [parent];
+      }
+    }
+
+    const exactParentNum = /^\d+$/.exec(qAscii) ? parseInt(qAscii, 10) : null;
+    if (exactParentNum && idx.parentById.has(exactParentNum)) {
+      const parent = idx.parentById.get(exactParentNum);
+      if (issueMatchesCategory(parent, st.category) && (!st.vol || parent.vols.includes(st.vol))) {
+        return [parent];
+      }
+    }
+
+    return idx.parentList.filter(p => {
+      if (!issueMatchesCategory(p, st.category)) return false;
+      if (st.vol && !p.vols.includes(st.vol)) return false;
+      if (qNorm && !p.searchBlob.includes(qNorm)) return false;
+      return true;
+    });
+  }
+
+  function prevNextParentFor(parentId, filtered) {
+    const list = filtered && filtered.length ? filtered : getMasterIndex().parentList;
+    const i = list.findIndex(p => p.id === parentId);
+    if (i < 0) return { prev: null, next: null };
+    return {
+      prev: i > 0 ? list[i - 1] : null,
+      next: i < list.length - 1 ? list[i + 1] : null
+    };
+  }
+
+  function prevNextSubFor(subId, filteredParents) {
+    const subs = [];
+    const parents = filteredParents && filteredParents.length ? filteredParents : getMasterIndex().parentList;
+    parents.forEach(p => {
+      p.subs.forEach(s => {
+        if (!st.vol || s.vol === st.vol) subs.push(s);
+      });
+    });
+    const list = subs.length ? subs : getMasterIndex().orderedSubs;
+    const i = list.findIndex(s => s.id === subId);
+    if (i < 0) return { prev: null, next: null };
+    return {
+      prev: i > 0 ? list[i - 1] : null,
+      next: i < list.length - 1 ? list[i + 1] : null
+    };
+  }
+
+  /* -------------------- Accordion State Persistence -------------------- */
 
   const TEXTS_MODE_KEY = 'hanbali_tatawwur_texts_mode_v2';
   const AXES_MODE_KEY = 'hanbali_tatawwur_axes_mode_v1';
@@ -182,34 +259,11 @@
       : `<span aria-hidden="true">▾</span><span>${esc(expandLabel)}</span>`;
   }
 
-  function flatItems() {
-    const groups = getFilteredGroups();
-    const out = [];
-    groups.forEach(g => {
-      g.items.forEach(i => out.push({ vol: g.vol, item: i }));
-    });
-    if (out.length) return out;
-    const M = window.TATAWWUR_MANIFEST || [];
-    M.forEach(v => {
-      (v.items || []).forEach(i => out.push({ vol: v.vol, item: i }));
-    });
-    return out;
-  }
-
-  function prevNextFor(id) {
-    const all = flatItems();
-    const idx = all.findIndex(x => x.item.id === id);
-    if (idx < 0) return { prev: null, next: null };
-    return {
-      prev: idx > 0 ? all[idx - 1].item : null,
-      next: idx < all.length - 1 ? all[idx + 1].item : null
-    };
-  }
+  /* -------------------- Clipboard & Suggestions Helpers -------------------- */
 
   function copyPlainText(payload, btn, toastMsg) {
     const orig = btn ? btn.textContent : '';
-    const ok = () => {
-      if (typeof window.showToast === 'function') window.showToast(toastMsg || 'تم النسخ بنجاح');
+    const flash = () => {
       if (btn) {
         btn.textContent = '✓';
         setTimeout(() => { btn.textContent = orig; }, 1500);
@@ -217,12 +271,13 @@
     };
     if (typeof window.copyTextReliable === 'function') {
       window.copyTextReliable(payload, toastMsg || 'تم النسخ بنجاح');
-      if (btn) {
-        btn.textContent = '✓';
-        setTimeout(() => { btn.textContent = orig; }, 1500);
-      }
+      flash();
       return;
     }
+    const ok = () => {
+      if (typeof window.showToast === 'function') window.showToast(toastMsg || 'تم النسخ بنجاح');
+      flash();
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(payload).then(ok).catch(() => {});
     } else {
@@ -273,55 +328,264 @@
     }, 120);
   }
 
-  function jumpToTatawwurIssue(rawInput) {
-    const inp = document.getElementById('twJumpInput');
-    const val = toAscii(String(rawInput !== undefined ? rawInput : (inp ? inp.value : '')).trim());
-    if (!val) {
-      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة مثل 16.1 أو 29');
-      if (inp) inp.focus();
+  /* -------------------- Sidebar Tree & Quick Parent Selector Bar -------------------- */
+
+  function renderCategoryPills() {
+    const wrap = document.getElementById('twCategoryFilters');
+    if (!wrap) return;
+    const idx = getMasterIndex();
+    wrap.innerHTML = CATEGORIES.map(c => {
+      const count = c.key === 'all'
+        ? idx.parentList.length
+        : idx.parentList.filter(p => issueMatchesCategory(p, c.key)).length;
+      const active = st.category === c.key;
+      return `<button type="button" data-tw-cat="${esc(c.key)}" class="tw-cat-btn ${active ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">${esc(c.label)} (${count})</button>`;
+    }).join('');
+  }
+
+  function renderSidebarTree(filtered) {
+    const listEl = document.getElementById('twList');
+    const countEl = document.getElementById('twFilteredCount');
+    if (countEl) countEl.textContent = String(filtered.length);
+    if (!listEl) return;
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] py-4 text-center">لا توجد مسائل مطابقة لعبارة البحث أو التصفية.</p>';
       return;
     }
-    const M = window.TATAWWUR_MANIFEST || [];
-    let found = null;
-    for (const v of M) {
-      found = v.items.find(i => i.id === val);
-      if (found) break;
+
+    listEl.innerHTML = filtered.map(p => {
+      const active = p.id === st.parentId;
+      const badge = p.covered
+        ? `<span class="px-1.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[10px] font-bold">${p.subs.length} ${p.subs.length <= 10 && p.subs.length >= 3 ? 'جزئيات' : 'جزئية'}</span>`
+        : '<span class="px-1.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] text-[10px] font-semibold">قريباً</span>';
+
+      const subTreeHtml = (active && p.subs.length) ? `
+        <div class="mt-1.5 mr-2 pr-2 border-r-2 border-[var(--primary)] space-y-1">
+          ${p.subs.map(s => {
+            const isSubActive = s.id === st.sel;
+            return `
+              <button
+                type="button"
+                data-tw-sub-id="${esc(s.id)}"
+                data-tw-parent-id="${p.id}"
+                class="w-full text-right px-2 py-1.5 rounded-md text-[11px] leading-snug transition flex items-start justify-between gap-1.5 cursor-pointer ${
+                  isSubActive
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold shadow-sm'
+                    : 'bg-[var(--card)] hover:bg-[var(--content)] text-[var(--foreground)] border border-[var(--card-border)]'
+                }"
+              >
+                <span class="flex items-start gap-1.5 min-w-0">
+                  <span class="shrink-0 font-bold font-mono opacity-90">${esc(s.id)}</span>
+                  <span class="min-w-0">${esc(cleanTitle(s.t))}</span>
+                </span>
+                <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold ${isSubActive ? 'bg-white/20 text-white' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}" title="${s.n} نصاً موثقاً">${s.n}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <div>
+          <button
+            type="button"
+            data-tw-select-parent="${p.id}"
+            class="w-full text-right p-2.5 rounded-lg border transition cursor-pointer ${
+              active
+                ? 'tint-primary border text-[var(--foreground)] font-bold'
+                : 'bg-[var(--content)] border-transparent hover:border-[var(--border)] text-[var(--foreground)]'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1.5 text-xs flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${p.id}</span>
+                ${badge}
+              </div>
+              <span class="text-[var(--muted-foreground)] text-[11px] truncate max-w-[135px]">${esc(p.categoryLabel)}</span>
+            </div>
+            <div class="text-xs sm:text-sm mt-1 leading-snug">${esc(p.shortTitle)}</div>
+          </button>
+          ${subTreeHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderQuickParentBar(filtered) {
+    const bar = document.getElementById('twQuickNavBar');
+    if (!bar) return;
+    const { prev, next } = prevNextParentFor(st.parentId, filtered);
+
+    const optionsHtml = filtered.length
+      ? filtered.map(p => {
+          const suffix = p.covered ? ` (${p.subs.length} جزئية)` : ' (خارج نطاق التطور التجريبي)';
+          return `<option value="${p.id}" ${p.id === st.parentId ? 'selected' : ''}>${p.id} — ${esc(p.shortTitle)}${suffix}</option>`;
+        }).join('')
+      : '<option value="">لا توجد مسائل مطابقة</option>';
+
+    bar.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="flex items-center gap-1.5 flex-1 min-w-0">
+          <label for="twParentSelect" class="text-xs font-bold text-[var(--primary)] shrink-0">المسألة الأم (${filtered.length}):</label>
+          <select
+            id="twParentSelect"
+            aria-label="اختيار المسألة الأم من المسائل الـ 150"
+            class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          >${optionsHtml}</select>
+        </div>
+        <div class="inline-flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
+          <button
+            type="button"
+            id="twTopPrevBtn"
+            ${prev ? `data-tw-parent-nav="${prev.id}"` : 'disabled'}
+            class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${prev ? 'hover:border-[var(--primary)] text-[var(--foreground)] cursor-pointer' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}"
+            title="${prev ? `المسألة السابقة (${prev.id}): ${esc(prev.shortTitle)}` : 'أول مسألة'}"
+          >→ السابقة</button>
+          <button
+            type="button"
+            id="twTopNextBtn"
+            ${next ? `data-tw-parent-nav="${next.id}"` : 'disabled'}
+            class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold transition ${next ? 'hover:opacity-90 cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+            title="${next ? `المسألة التالية (${next.id}): ${esc(next.shortTitle)}` : 'آخر مسألة'}"
+          >التالية ←</button>
+        </div>
+      </div>
+    `;
+
+    const sel = document.getElementById('twParentSelect');
+    if (sel) {
+      sel.addEventListener('change', () => {
+        const pid = parseInt(sel.value, 10);
+        if (!isNaN(pid)) selectParentIssue(pid, null, false, false);
+      });
     }
-    if (!found && /^\d+$/.test(val)) {
-      const prefix = val + '.';
-      for (const v of M) {
-        found = v.items.find(i => i.id.startsWith(prefix));
-        if (found) break;
-      }
-    }
-    if (!found) {
-      if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» في فهرس التطور`);
-      if (inp) inp.focus();
-      return;
-    }
-    st.vol = 0;
-    st.q = '';
-    const qEl = document.getElementById('twQ');
-    const vEl = document.getElementById('twVol');
-    if (qEl) qEl.value = '';
-    if (vEl) vEl.value = '0';
-    syncResetBtn();
-    openIssue(found.id, false, true);
-    if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى المسألة (${found.id})`);
+    bar.querySelectorAll('[data-tw-parent-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = parseInt(btn.getAttribute('data-tw-parent-nav'), 10);
+        if (!isNaN(pid)) selectParentIssue(pid, null, false, false);
+      });
+    });
   }
 
   function syncResetBtn() {
     const btn = document.getElementById('twResetBtn');
     if (!btn) return;
-    const active = st.vol !== 0 || st.q.trim().length > 0;
+    const active = st.category !== 'all' || st.vol !== 0 || st.q.trim().length > 0;
     btn.classList.toggle('hidden', !active);
   }
 
-  function detailHtml(x) {
+  /* -------------------- Parent Header + Sub-Issue Grid + Detail View -------------------- */
+
+  function parentBannerHtml(parent, activeSubId) {
+    const targetRef = activeSubId || String(parent.id);
+    const volLabels = parent.covered
+      ? Array.from(new Set(parent.subs.map(s => s.volLabel).filter(Boolean))).join(' • ')
+      : '';
+
+    const subGridHtml = parent.covered ? `
+      <div class="pt-2 space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-[var(--primary)]">التنقل المباشر بين المسائل الجزئية (${parent.subs.length})</span>
+          <span class="text-[11px] text-[var(--muted-foreground)]">${parent.totalTexts} نصاً موثقاً</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          ${parent.subs.map(s => {
+            const isCur = s.id === activeSubId;
+            return `
+              <button
+                type="button"
+                data-tw-sub-pill="${esc(s.id)}"
+                class="h-full w-full text-right px-3 py-2.5 rounded-xl border text-xs transition flex items-start gap-2 cursor-pointer ${
+                  isCur
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold shadow-sm'
+                    : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'
+                }"
+              >
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-bold font-mono shrink-0 mt-0.5 ${isCur ? 'bg-white/20' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${esc(s.id)}</span>
+                <span class="leading-snug flex-1 min-w-0">${esc(cleanTitle(s.t))}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    return `
+      <div class="border-b border-[var(--card-border)] pb-4 space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap text-xs">
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">المسألة ${parent.id}</span>
+              ${parent.categoryLabel ? `<span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-semibold">${esc(parent.categoryLabel)}</span>` : ''}
+              ${volLabels ? `<span class="text-[11px] text-[var(--muted-foreground)]">${esc(volLabels)}</span>` : ''}
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold leading-snug text-[var(--foreground)] m-0">${esc(parent.title)}</h3>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap shrink-0 self-end sm:self-start text-xs">
+            <a href="#sharh/${esc(targetRef)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(targetRef)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الموحّد ←</a>
+            <a href="#shuruh/${esc(targetRef)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(targetRef)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition whitespace-nowrap">الشروح التسعة ←</a>
+          </div>
+        </div>
+        ${subGridHtml}
+      </div>
+    `;
+  }
+
+  function uncoveredParentHtml(parent, filtered) {
+    const { prev, next } = prevNextParentFor(parent.id, filtered);
+    return `
+      <div class="space-y-4">
+        ${parentBannerHtml(parent, null)}
+
+        ${parent.matn ? `
+          <blockquote class="rounded-xl tint-primary border p-3.5 sm:p-4 space-y-1.5 m-0">
+            <div class="text-xs font-bold text-[var(--primary)]">موضع المسألة في «مختصر التحرير» لابن النجار الفتوحي (ت 972 هـ)</div>
+            <div class="matn-text text-sm sm:text-base leading-relaxed font-semibold text-[var(--foreground)]">${esc(parent.matn)}</div>
+          </blockquote>
+        ` : ''}
+
+        <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5 space-y-3">
+          <div class="text-sm font-bold text-[var(--foreground)]">هذه المسألة (${parent.id}: ${esc(parent.categoryLabel)}) غير مدرجة بعدُ في النسخة التجريبية لتطور المسائل</div>
+          <p class="text-xs sm:text-sm prose-ar text-[var(--muted-foreground)] m-0 leading-relaxed">
+            تبدأ المصفوفة الاستقرائية التاريخية في هذه النسخة التجريبية من <strong class="text-[var(--foreground)]">المسألة رقم 16 (مقدمات الأحكام)</strong> حتى <strong class="text-[var(--foreground)]">المسألة رقم 150 (خاتمة الكتاب)</strong> بواقع <strong class="text-[var(--foreground)]">135 مسألة أم (502 جزئية)</strong>؛ بينما المسائل من 1 إلى 15 (المقدمات والمباحث اللغوية) متوفرة كاملةً في الشرح الموحّد وشروح مختصر التحرير التسعة.
+          </p>
+          <div class="flex items-center gap-2 flex-wrap pt-1 text-xs">
+            <button type="button" data-tw-jump-first="16" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition cursor-pointer">الانتقال لأول مسألة مشمولة بالتطور (16.1) ←</button>
+            <a href="#sharh/${parent.id}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${parent.id}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">فتح المسألة (${parent.id}) في الشرح الموحّد</a>
+            <a href="#shuruh/${parent.id}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${parent.id}');return false;}" class="px-3 py-2 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition">فتح المسألة (${parent.id}) في الشروح التسعة</a>
+          </div>
+        </div>
+
+        <nav aria-label="التنقل بين المسائل الأم" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-[var(--card-border)]">
+          ${prev ? `
+            <button type="button" data-tw-parent-nav="${prev.id}" class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer">
+              <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">المسألة السابقة (${prev.id})</span>
+                <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(prev.shortTitle)}</span>
+              </span>
+            </button>
+          ` : '<div class="hidden sm:block"></div>'}
+          ${next ? `
+            <button type="button" data-tw-parent-nav="${next.id}" class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer">
+              <span class="min-w-0 flex-1 text-left">
+                <span class="block text-[11px] font-semibold opacity-85">المسألة التالية (${next.id})</span>
+                <span class="block text-xs sm:text-sm font-bold truncate">${esc(next.shortTitle)}</span>
+              </span>
+              <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
+            </button>
+          ` : '<div class="hidden sm:block"></div>'}
+        </nav>
+      </div>
+    `;
+  }
+
+  function detailHtml(parent, x, filtered) {
     const sorted = x.entries.slice().sort((a, b) => a.order - b.order);
     const textsAllOpen = shouldTextStartOpen();
     const axesAllOpen = getAccMode(AXES_MODE_KEY, 'default') === 'all';
-    const { prev, next } = prevNextFor(x.sub_id);
+    const { prev, next } = prevNextSubFor(x.sub_id, filtered);
 
     const sourceCards = sorted.map((e, k) => `
       <details class="sharh-pillar-accordion tw-text-accordion" ${textsAllOpen ? 'open' : ''}>
@@ -422,24 +686,23 @@
         : textsSectionHtml);
 
     return `<div class="space-y-4">
-      <!-- Issue Header -->
-      <div class="border-b border-[var(--card-border)] pb-3.5 space-y-2">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+      <!-- Parent Issue Header + Direct Sub-Issue CSS Grid -->
+      ${parentBannerHtml(parent, x.sub_id)}
+
+      <!-- Selected Sub-Issue Header & Actions -->
+      <div class="space-y-1.5">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
           <div class="space-y-1 min-w-0 flex-1">
             <div class="flex items-center gap-1.5 flex-wrap text-xs">
-              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold font-mono">${esc(x.sub_id)}</span>
-              <span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-semibold">${esc(x.category_label)}</span>
-              <span class="text-[var(--muted-foreground)]">${esc(x.parent_title || '')} • <strong class="text-[var(--foreground)]">${sorted.length}</strong> نصاً</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold font-mono">الجزئية ${esc(x.sub_id)}</span>
+              <span class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${sorted.length}</strong> نصاً حرفياً موثقاً</span>
             </div>
-            <h3 class="text-base sm:text-lg font-bold leading-snug m-0">${esc(x.title)}</h3>
+            <h4 class="text-sm sm:text-base font-bold leading-snug text-[var(--foreground)] m-0">${esc(x.title)}</h4>
           </div>
-          <div class="flex items-center gap-2 shrink-0 self-end sm:self-start">
-            <a href="#sharh/${esc(x.sub_id)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(x.sub_id)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition shrink-0">الشرح الموحّد ←</a>
-            <div class="card-actions-group">
-              <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('tatawwur/${esc(x.sub_id)}', 'تطور المسألة ${esc(x.sub_id)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
-              <button type="button" id="twCopyBtn" class="card-action-icon" title="نسخ نص المسألة كاملاً" aria-label="نسخ نص المسألة">📋</button>
-              <button type="button" id="twSuggestBtn" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
-            </div>
+          <div class="card-actions-group shrink-0 self-end sm:self-start">
+            <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('tatawwur/${esc(x.sub_id)}', 'تطور المسألة ${esc(x.sub_id)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
+            <button type="button" id="twCopyBtn" class="card-action-icon" title="نسخ نص المسألة كاملاً" aria-label="نسخ نص المسألة">📋</button>
+            <button type="button" id="twSuggestBtn" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
           </div>
         </div>
         <div class="text-xs leading-relaxed text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">موضعها:</strong> ${esc(x.mukhtasar_location)}</div>
@@ -456,7 +719,7 @@
         <strong class="text-[var(--primary)]">تحرير محل النزاع:</strong> ${esc(x.mahall_niza)}
       </div>
 
-      <!-- Unified Single-Row Scrollable Tabs for the Selected Issue -->
+      <!-- Unified Single-Row Scrollable Tabs for the Selected Sub-Issue -->
       <div class="space-y-3.5">
         <div class="haqiba-unified-tablist" role="tablist" aria-label="تبويبات عرض مسألة التطور">
           <button type="button" role="tab" data-tw-subtab="texts" aria-selected="${st.subTab === 'texts' ? 'true' : 'false'}" class="haqiba-unified-tab">النصوص الحرفية (${sorted.length})</button>
@@ -469,17 +732,17 @@
         </div>
       </div>
 
-      <!-- Bottom Sequential Navigation -->
-      <nav aria-label="التنقل بين مسائل التطور" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
+      <!-- Bottom Sequential Navigation across Sub-Issues -->
+      <nav aria-label="التنقل بين جزئيات التطور" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
         ${prev ? `
           <button
             type="button"
-            data-tw-nav-id="${esc(prev.id)}"
+            data-tw-sub-nav="${esc(prev.id)}"
             class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer"
           >
             <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
             <span class="min-w-0 flex-1">
-              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">المسألة السابقة (${esc(prev.id)})</span>
+              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">الجزئية السابقة (${esc(prev.id)})</span>
               <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(cleanTitle(prev.t))}</span>
             </span>
           </button>
@@ -488,11 +751,11 @@
         ${next ? `
           <button
             type="button"
-            data-tw-nav-id="${esc(next.id)}"
+            data-tw-sub-nav="${esc(next.id)}"
             class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer"
           >
             <span class="min-w-0 flex-1 text-left">
-              <span class="block text-[11px] font-semibold opacity-85">المسألة التالية (${esc(next.id)})</span>
+              <span class="block text-[11px] font-semibold opacity-85">الجزئية التالية (${esc(next.id)})</span>
               <span class="block text-xs sm:text-sm font-bold truncate">${esc(cleanTitle(next.t))}</span>
             </span>
             <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
@@ -502,172 +765,36 @@
     </div>`;
   }
 
-  function frame() {
-    const M = window.TATAWWUR_MANIFEST || [];
-    const totalIssues = M.reduce((s, v) => s + v.items.length, 0);
-    const totalEntries = M.reduce((s, v) => s + v.items.reduce((a, i) => a + (i.n || 0), 0), 0);
-    root().innerHTML = `
-      <!-- 1. Compact Header + Immediate Search, Volume Filter & Direct Jump -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-bold flex flex-wrap items-center gap-2 m-0">
-            <span>حادي عشر: تطور المسائل الأصولية عند الحنابلة</span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-200">نسخة تجريبية</span>
-          </h2>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <details class="sec-info-disclosure">
-              <summary>ℹ️ منهج القسم ونبذة عنه</summary>
-              <div class="sec-info-body prose-ar space-y-2">
-                <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ): لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن المبرد (ت 909 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
-                <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--foreground)]/90 leading-relaxed">
-                  <strong>تنبيه للمراجعة العلمية:</strong> هذه نسخة تجريبية منقولة حرفياً من طبعات منصة «تراث»، وقد تبقى فيها بعض رموز الحواشي الرقمية المطبوعة أو التصحيفات النادرة في أصل الطبعة (مثل 140.2 و143.2). كما تقلّ المصادر المتقدمة في بعض مسائل المجلد السادس (مثل 133.4 و144.3 و141.4). نرحب بإرسال أي تصويب عبر تبويب «1. عن الموسوعة والتواصل».
-                </div>
-              </div>
-            </details>
+  /* -------------------- Binding & Navigation Logic -------------------- */
 
-            <details class="sec-info-disclosure">
-              <summary>📥 مجلدات PDF (${M.length})</summary>
-              <div class="sec-info-body">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                  ${M.map(v => `<a class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] transition flex items-center justify-between gap-2" href="./${encodeURI(v.pdf)}" target="_blank" rel="noopener" download><span>⬇ ${esc(v.label)}</span><span class="text-[11px] text-[var(--muted-foreground)]">${v.items.length} مسألة</span></a>`).join('')}
-                </div>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <!-- Immediate Top Search, Volume Filter & Direct Jump by Issue Number -->
-        <div class="flex flex-col xl:flex-row xl:items-center gap-2.5">
-          <div class="relative flex-1 min-w-0">
-            <input
-              id="twQ"
-              type="search"
-              aria-label="بحث في مسائل التطور الأصولي"
-              placeholder="ابحث في عناوين أو أرقام المسائل الـ ${totalIssues}..."
-              class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-              value="${esc(st.q)}"
-            />
-          </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <select
-              id="twVol"
-              aria-label="تصفية حسب المجلد"
-              class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-            >
-              <option value="0">كل المجلدات (${totalIssues})</option>
-              ${M.map(v => `<option value="${v.vol}" ${st.vol === v.vol ? 'selected' : ''}>${esc(v.label)} (${v.items.length})</option>`).join('')}
-            </select>
-
-            <div class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
-              <label for="twJumpInput" class="text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">مسألة رقم:</label>
-              <input
-                id="twJumpInput"
-                type="text"
-                inputmode="decimal"
-                placeholder="16.1"
-                class="w-16 sm:w-20 text-xs text-center rounded-md px-2 py-1 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-              />
-              <button
-                id="twJumpBtn"
-                type="button"
-                class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-              >انتقال</button>
-            </div>
-
-            <button
-              id="twResetBtn"
-              type="button"
-              class="hidden px-2.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-            >إعادة ضبط</button>
-          </div>
-        </div>
-
-        <div class="sec-stats-strip">
-          <span><strong>${totalIssues}</strong> مسألة جزئية</span>
-          <span class="sec-stats-dot">•</span>
-          <span><strong>${totalEntries.toLocaleString('en-US')}</strong> نصاً موثقاً</span>
-          <span class="sec-stats-dot">•</span>
-          <span><strong>23</strong> مصدراً حنبلياً</span>
-          <span class="sec-stats-dot">•</span>
-          <span><strong>${M.length}</strong> مجلدات PDF</span>
-        </div>
-      </div>
-
-      <!-- 2. Workspace: Desktop Sticky Sidebar + Smart Mobile/Desktop Issue Dropdown & Unified Detail Card -->
-      <div class="grid lg:grid-cols-[21rem_1fr] gap-4 items-start">
-        <aside class="hidden lg:block bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 lg:sticky lg:top-16 lg:max-h-[82vh] overflow-y-auto">
-          <div class="text-xs font-bold text-[var(--primary)] pb-2 border-b border-[var(--card-border)]">فهرس مسائل التطور (${totalIssues})</div>
-          <div id="twList">${listHtml()}</div>
-        </aside>
-
-        <div class="min-w-0 space-y-3">
-          <!-- Smart Issue Selector Dropdown + Prev/Next Buttons -->
-          <div id="twQuickNavBar" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"></div>
-
-          <!-- Active Issue Unified Detail Card -->
-          <div id="twDetail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 min-h-[12rem] text-sm text-[var(--muted-foreground)]">جارٍ تحميل المسألة…</div>
-        </div>
-      </div>`;
-
-    const q = document.getElementById('twQ');
-    const vsel = document.getElementById('twVol');
-    const list = document.getElementById('twList');
-    const jumpInp = document.getElementById('twJumpInput');
-    const jumpBtn = document.getElementById('twJumpBtn');
-    const resetBtn = document.getElementById('twResetBtn');
-
-    const onFilterChange = () => {
-      if (list) list.innerHTML = listHtml();
-      renderQuickIssueSelectBar();
-      syncResetBtn();
-    };
-
-    q.addEventListener('input', () => { st.q = q.value; onFilterChange(); });
-    vsel.addEventListener('change', () => {
-      st.vol = +vsel.value;
-      onFilterChange();
-      const groups = getFilteredGroups();
-      if (groups.length && !groups.some(g => g.items.some(i => i.id === st.sel))) {
-        openIssue(groups[0].items[0].id, false, false);
-      }
+  function bindDetailEvents(d, parent, x, filtered) {
+    d.querySelectorAll('[data-tw-sub-pill]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sid = btn.getAttribute('data-tw-sub-pill');
+        if (sid) selectParentIssue(parent.id, sid, false, false);
+      });
     });
-    if (jumpBtn) jumpBtn.addEventListener('click', () => jumpToTatawwurIssue());
-    if (jumpInp) {
-      jumpInp.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          jumpToTatawwurIssue();
-        }
+
+    d.querySelectorAll('[data-tw-parent-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = parseInt(btn.getAttribute('data-tw-parent-nav'), 10);
+        if (!isNaN(pid)) selectParentIssue(pid, null, false, true);
       });
-    }
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        st.q = '';
+    });
+
+    d.querySelectorAll('[data-tw-jump-first]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = parseInt(btn.getAttribute('data-tw-jump-first'), 10) || 16;
+        st.category = 'all';
         st.vol = 0;
-        q.value = '';
-        vsel.value = '0';
-        if (jumpInp) jumpInp.value = '';
-        onFilterChange();
+        st.q = '';
+        syncFilterInputs();
+        selectParentIssue(pid, null, false, true);
       });
-    }
-    if (list) {
-      list.addEventListener('click', e => {
-        const b = e.target.closest('[data-tw-id]');
-        if (b) openIssue(b.getAttribute('data-tw-id'), false, true);
-      });
-    }
+    });
 
-    renderQuickIssueSelectBar();
-    syncResetBtn();
+    if (!x) return;
 
-    if (st.sel) {
-      openIssue(st.sel, true, false);
-    } else if (M.length && M[0].items && M[0].items.length) {
-      openIssue(M[0].items[0].id, true, false);
-    }
-  }
-
-  function bindDetailEvents(d, x) {
     const sorted = x.entries.slice().sort((a, b) => a.order - b.order);
     const copyBtn = document.getElementById('twCopyBtn');
     if (copyBtn) copyBtn.addEventListener('click', () => copyIssueText(x, copyBtn));
@@ -679,8 +806,8 @@
         const nextTab = tabBtn.getAttribute('data-tw-subtab') || 'texts';
         if (nextTab === st.subTab) return;
         st.subTab = nextTab;
-        d.innerHTML = detailHtml(x);
-        bindDetailEvents(d, x);
+        d.innerHTML = detailHtml(parent, x, filtered);
+        bindDetailEvents(d, parent, x, filtered);
         const activeTab = d.querySelector('[data-tw-subtab][aria-selected="true"]');
         if (activeTab && typeof activeTab.scrollIntoView === 'function') {
           try { activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
@@ -722,43 +849,338 @@
       syncGroupToggleBtn(group);
     });
 
-    d.querySelectorAll('[data-tw-nav-id]').forEach(btn => {
+    d.querySelectorAll('[data-tw-sub-nav]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-tw-nav-id');
-        if (targetId) openIssue(targetId, false, true);
+        const sid = btn.getAttribute('data-tw-sub-nav');
+        const sub = getMasterIndex().subById.get(sid);
+        if (sub) selectParentIssue(sub.p, sub.id, false, true);
       });
     });
   }
 
-  function openIssue(id, noHash, doScroll) {
-    const v = volOf(id);
-    if (!v) return;
-    st.sel = id;
-    renderQuickIssueSelectBar();
+  function selectParentIssue(parentId, subId, noHash, doScroll) {
+    const idx = getMasterIndex();
+    const parent = idx.parentById.get(Number(parentId));
+    if (!parent) return;
+
+    st.parentId = parent.id;
+    let targetSub = null;
+    if (parent.covered) {
+      if (subId && parent.subs.some(s => s.id === String(subId))) {
+        targetSub = parent.subs.find(s => s.id === String(subId));
+      } else {
+        targetSub = parent.subs[0];
+      }
+      st.sel = targetSub.id;
+    } else {
+      st.sel = '';
+    }
+
+    const filtered = getFilteredParents();
+    renderCategoryPills();
+    renderSidebarTree(filtered);
+    renderQuickParentBar(filtered);
+    syncResetBtn();
+
+    if (typeof window.closeMobileIndexDrawer === 'function') {
+      window.closeMobileIndexDrawer();
+    }
+
     const d = document.getElementById('twDetail');
     if (!d) return;
-    d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 min-h-[12rem] text-sm text-[var(--muted-foreground)]';
-    d.textContent = 'جارٍ تحميل بيانات المجلد…';
-    ensureVol(v.vol).then(() => {
-      const x = (cache[v.vol] || []).find(i => i.sub_id === id);
+
+    if (!parent.covered || !targetSub) {
+      d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0';
+      d.innerHTML = uncoveredParentHtml(parent, filtered);
+      bindDetailEvents(d, parent, null, filtered);
+      if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + parent.id);
+      if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+
+    const expectedSubId = targetSub.id;
+    d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0 min-h-[12rem] text-sm text-[var(--muted-foreground)]';
+    d.textContent = 'جارٍ تحميل بيانات المسألة…';
+
+    ensureVol(targetSub.vol).then(() => {
+      if (st.sel !== expectedSubId) return;
+      const x = (cache[targetSub.vol] || []).find(i => i.sub_id === expectedSubId);
       if (!x) {
-        d.textContent = 'لم يُعثر على هذه المسألة.';
+        d.textContent = 'لم يُعثر على بيانات هذه الجزئية.';
         return;
       }
-      d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5';
-      d.innerHTML = detailHtml(x);
-      bindDetailEvents(d, x);
-      const l = document.getElementById('twList');
-      if (l) l.innerHTML = listHtml();
-      renderQuickIssueSelectBar();
-      if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + id);
+      const curFiltered = getFilteredParents();
+      d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0';
+      d.innerHTML = detailHtml(parent, x, curFiltered);
+      bindDetailEvents(d, parent, x, curFiltered);
+      if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + expectedSubId);
       if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }).catch(() => {
       d.textContent = 'تعذّر تحميل بيانات هذا المجلد.';
     });
   }
 
+  function syncFilterInputs() {
+    const qEl = document.getElementById('twQ');
+    const vEl = document.getElementById('twVol');
+    if (qEl && qEl.value !== st.q) qEl.value = st.q;
+    if (vEl && Number(vEl.value) !== st.vol) vEl.value = String(st.vol);
+  }
+
+  function onFiltersUpdated(autoSelectFirstIfOutOfView) {
+    const filtered = getFilteredParents();
+    renderCategoryPills();
+    renderSidebarTree(filtered);
+    renderQuickParentBar(filtered);
+    syncResetBtn();
+
+    if (autoSelectFirstIfOutOfView && filtered.length && !filtered.some(p => p.id === st.parentId)) {
+      const firstCovered = filtered.find(p => p.covered) || filtered[0];
+      selectParentIssue(firstCovered.id, null, false, false);
+    }
+  }
+
+  function jumpToTatawwurIssue(rawInput) {
+    const inp = document.getElementById('twJumpInput');
+    const val = toAscii(String(rawInput !== undefined ? rawInput : (inp ? inp.value : '')).trim());
+    if (!val) {
+      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة (1–150) أو جزئية مثل 29.1');
+      if (inp) inp.focus();
+      return;
+    }
+    const idx = getMasterIndex();
+    // Exact sub-issue ID (e.g. 29.2)
+    if (idx.subById.has(val)) {
+      const sub = idx.subById.get(val);
+      st.category = 'all';
+      st.vol = 0;
+      st.q = '';
+      syncFilterInputs();
+      selectParentIssue(sub.p, sub.id, false, true);
+      if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى الجزئية (${sub.id})`);
+      return;
+    }
+    // Parent issue ID (1..150)
+    if (/^\d+$/.test(val)) {
+      const pid = parseInt(val, 10);
+      if (idx.parentById.has(pid)) {
+        st.category = 'all';
+        st.vol = 0;
+        st.q = '';
+        syncFilterInputs();
+        selectParentIssue(pid, null, false, true);
+        if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى المسألة (${pid})`);
+        return;
+      }
+    }
+    if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» (النطاق: 1–150 أو رقم جزئية مثل 16.1)`);
+    if (inp) inp.focus();
+  }
+
+  /* -------------------- Main Frame Layout (Twin of Tab 3 Sharh & Tab 9 Shuruh) -------------------- */
+
+  function frame() {
+    const idx = getMasterIndex();
+    const M = idx.manifest;
+
+    root().innerHTML = `
+      <!-- 1. Compact Header + Inline Info Disclosures + Stats Strip -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold flex flex-wrap items-center gap-2 m-0">
+            <span>حادي عشر: تطور المسائل الأصولية عند الحنابلة</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-200">نسخة تجريبية</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <details class="sec-info-disclosure">
+              <summary>ℹ️ منهج القسم ونبذة عنه</summary>
+              <div class="sec-info-body prose-ar space-y-2">
+                <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ) مرتّبة على <strong class="text-[var(--foreground)]">المسائل الأم الـ 150</strong> نفسها في الشرح الموحّد وشروح مختصر التحرير: لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن المبرد (ت 909 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
+                <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--foreground)]/90 leading-relaxed">
+                  <strong>تنبيه للمراجعة العلمية:</strong> هذه نسخة تجريبية منقولة حرفياً من طبعات منصة «تراث» وتغطّي المسائل من 16 إلى 150 (135 مسألة أم • 502 جزئية)، وقد تبقى فيها بعض رموز الحواشي الرقمية المطبوعة أو التصحيفات النادرة في أصل الطبعة (مثل 140.2 و143.2). كما تقلّ المصادر المتقدمة في بعض مسائل المجلد السادس (مثل 133.4 و144.3 و141.4). نرحب بإرسال أي تصويب عبر تبويب «1. عن الموسوعة والتواصل».
+                </div>
+              </div>
+            </details>
+
+            <details class="sec-info-disclosure">
+              <summary>📥 مجلدات PDF (${M.length})</summary>
+              <div class="sec-info-body">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${M.map(v => `<a class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] transition flex items-center justify-between gap-2" href="./${encodeURI(v.pdf)}" target="_blank" rel="noopener" download><span>⬇ ${esc(v.label)}</span><span class="text-[11px] text-[var(--muted-foreground)]">${v.items.length} جزئية</span></a>`).join('')}
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="sec-stats-strip">
+          <span><strong>${idx.parentList.length}</strong> مسألة أم (${idx.coveredParentCount} مشمولة بالتطور)</span>
+          <span class="sec-stats-dot">•</span>
+          <span><strong>${idx.totalSubIssues}</strong> جزئية</span>
+          <span class="sec-stats-dot">•</span>
+          <span><strong>${idx.totalEntries.toLocaleString('en-US')}</strong> نصاً موثقاً</span>
+          <span class="sec-stats-dot">•</span>
+          <span><strong>23</strong> مصدراً حنبلياً</span>
+          <span class="sec-stats-dot">•</span>
+          <span><strong>${M.length}</strong> مجلدات PDF</span>
+        </div>
+      </div>
+
+      <!-- 2. 12 Category Pills (Exact Match with Unified Sharh & 9 Commentaries) + Search & Direct Jump -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 whitespace-nowrap lg:flex-wrap lg:whitespace-normal" id="twCategoryFilters"></div>
+
+        <div class="flex flex-col xl:flex-row xl:items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <input
+              id="twQ"
+              type="search"
+              aria-label="بحث في المسائل الـ 150 وجزئيات التطور"
+              placeholder="ابحث برقم المسألة (مثل 29 أو 29.1) أو في عناوين المسائل الـ 150 وجزئياتها..."
+              class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              value="${esc(st.q)}"
+            />
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select
+              id="twVol"
+              aria-label="تصفية حسب المجلد"
+              class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            >
+              <option value="0">كل المجلدات (${idx.totalSubIssues} جزئية)</option>
+              ${M.map(v => `<option value="${v.vol}" ${st.vol === v.vol ? 'selected' : ''}>${esc(v.label)} (${v.items.length})</option>`).join('')}
+            </select>
+
+            <div class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
+              <label for="twJumpInput" class="text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">مسألة رقم:</label>
+              <input
+                id="twJumpInput"
+                type="text"
+                inputmode="decimal"
+                placeholder="29 أو 29.1"
+                class="w-20 text-xs text-center rounded-md px-2 py-1 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              />
+              <button
+                id="twJumpBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+              >انتقال</button>
+            </div>
+
+            <button
+              id="twResetBtn"
+              type="button"
+              class="hidden px-2.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+            >إعادة ضبط</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Master-Detail Grid (Matches Tab 3 Unified Sharh & Tab 9 Shuruh 100%) -->
+      <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4 items-start">
+        <!-- Sidebar Parent Issues (1..150) Expanding into Sub-Issues (Desktop Sidebar / Mobile Slide-over Drawer) -->
+        <aside id="twIssueListPanel" class="hidden md:block mobile-drawer-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
+          <div class="flex items-center justify-between px-1 pb-2 border-b border-[var(--card-border)] shrink-0">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">فهرس المسائل (<span id="twFilteredCount">${idx.parentList.length}</span>)</span>
+            <button id="twCloseMobileList" type="button" onclick="window.closeMobileIndexDrawer && window.closeMobileIndexDrawer()" class="md:hidden px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">إغلاق ✕</button>
+          </div>
+          <div id="twList" class="space-y-1.5"></div>
+        </aside>
+
+        <!-- Main Detail Column -->
+        <div class="min-w-0 space-y-3">
+          <div id="twQuickNavBar" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"></div>
+          <article id="twDetail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0 min-h-[12rem] text-sm text-[var(--muted-foreground)]">جارٍ تحميل المسألة…</article>
+        </div>
+      </div>
+    `;
+
+    const catWrap = document.getElementById('twCategoryFilters');
+    const qEl = document.getElementById('twQ');
+    const volEl = document.getElementById('twVol');
+    const jumpInp = document.getElementById('twJumpInput');
+    const jumpBtn = document.getElementById('twJumpBtn');
+    const resetBtn = document.getElementById('twResetBtn');
+    const listEl = document.getElementById('twList');
+
+    if (catWrap) {
+      catWrap.addEventListener('click', e => {
+        const b = e.target.closest('[data-tw-cat]');
+        if (!b) return;
+        st.category = b.getAttribute('data-tw-cat') || 'all';
+        st.vol = 0;
+        syncFilterInputs();
+        onFiltersUpdated(true);
+      });
+    }
+
+    if (qEl) {
+      qEl.addEventListener('input', () => {
+        st.q = qEl.value;
+        onFiltersUpdated(false);
+      });
+    }
+
+    if (volEl) {
+      volEl.addEventListener('change', () => {
+        st.vol = Number(volEl.value) || 0;
+        if (st.vol) st.category = 'all';
+        onFiltersUpdated(true);
+      });
+    }
+
+    if (jumpBtn) jumpBtn.addEventListener('click', () => jumpToTatawwurIssue());
+    if (jumpInp) {
+      jumpInp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          jumpToTatawwurIssue();
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        st.category = 'all';
+        st.vol = 0;
+        st.q = '';
+        syncFilterInputs();
+        if (jumpInp) jumpInp.value = '';
+        onFiltersUpdated(false);
+      });
+    }
+
+    if (listEl) {
+      listEl.addEventListener('click', e => {
+        const subBtn = e.target.closest('[data-tw-sub-id]');
+        if (subBtn) {
+          const sid = subBtn.getAttribute('data-tw-sub-id');
+          const pid = parseInt(subBtn.getAttribute('data-tw-parent-id'), 10);
+          if (!isNaN(pid) && sid) selectParentIssue(pid, sid, false, true);
+          return;
+        }
+        const pBtn = e.target.closest('[data-tw-select-parent]');
+        if (pBtn) {
+          const pid = parseInt(pBtn.getAttribute('data-tw-select-parent'), 10);
+          if (!isNaN(pid)) selectParentIssue(pid, null, false, true);
+        }
+      });
+    }
+
+    // Open initial target (from hash or default Issue 16.1)
+    if (st.sel && idx.subById.has(st.sel)) {
+      const sub = idx.subById.get(st.sel);
+      selectParentIssue(sub.p, sub.id, true, false);
+    } else if (st.parentId && idx.parentById.has(st.parentId)) {
+      selectParentIssue(st.parentId, null, true, false);
+    } else {
+      const firstCovered = idx.parentList.find(p => p.covered) || idx.parentList[0];
+      if (firstCovered) selectParentIssue(firstCovered.id, null, true, false);
+    }
+  }
+
   window.jumpToTatawwurIssue = jumpToTatawwurIssue;
+  window.selectTatawwurParent = (pid, sid) => selectParentIssue(pid, sid || null, false, true);
 
   window.renderTatawwurTab = function () {
     const r = root();
@@ -766,6 +1188,7 @@
     if (r.dataset.ready) return;
     r.textContent = 'جارٍ تحميل الفهرس…';
     ensureManifest().then(() => {
+      __indexCache = null;
       r.dataset.ready = '1';
       frame();
     }).catch(() => {
@@ -774,11 +1197,18 @@
   };
 
   window.openTatawwurFromHash = function (id) {
-    st.sel = id || '';
+    const clean = toAscii(String(id || '').trim());
+    if (clean.includes('.')) {
+      st.sel = clean;
+      st.parentId = parseInt(clean.split('.')[0], 10) || 16;
+    } else if (/^\d+$/.test(clean)) {
+      st.parentId = parseInt(clean, 10) || 16;
+      st.sel = '';
+    }
     const r = root();
     if (!r) return;
     if (r.dataset.ready && window.TATAWWUR_MANIFEST) {
-      if (st.sel) openIssue(st.sel, true, false);
+      selectParentIssue(st.parentId, st.sel || null, true, false);
       return;
     }
     window.renderTatawwurTab();
