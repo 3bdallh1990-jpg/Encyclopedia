@@ -1,7 +1,7 @@
 /* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
 (function () {
   'use strict';
-  const V = '?v=20261225.7';
+  const V = '?v=20261225.9';
   const cache = {};
   const loading = {};
 
@@ -161,8 +161,8 @@
       subById,
       orderedSubs,
       coveredParentCount: coveredParents.length,
-      firstCoveredParentId: firstCoveredParent ? firstCoveredParent.id : 16,
-      firstCoveredSubId: firstCoveredParent && firstCoveredParent.subs[0] ? firstCoveredParent.subs[0].id : '16.1',
+      firstCoveredParentId: firstCoveredParent ? firstCoveredParent.id : 1,
+      firstCoveredSubId: firstCoveredParent && firstCoveredParent.subs[0] ? firstCoveredParent.subs[0].id : '1.1',
       lastCoveredParentId: lastCoveredParent ? lastCoveredParent.id : 150,
       totalSubIssues: orderedSubs.length,
       totalEntries: orderedSubs.reduce((acc, s) => acc + s.n, 0)
@@ -794,7 +794,7 @@
 
     d.querySelectorAll('[data-tw-jump-first]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const pid = parseInt(btn.getAttribute('data-tw-jump-first'), 10) || 16;
+        const pid = parseInt(btn.getAttribute('data-tw-jump-first'), 10) || getMasterIndex().firstCoveredParentId || 1;
         st.category = 'all';
         st.vol = -1;
         st.q = '';
@@ -993,9 +993,17 @@
     const idx = getMasterIndex();
     const M = idx.manifest;
     const pdfVols = M.filter(v => v.pdf);
-    const parentStatLabel = idx.coveredParentCount < idx.parentList.length
-      ? `<strong>${idx.coveredParentCount}</strong> / ${idx.parentList.length} مسألة أم (${idx.firstCoveredParentId}–${idx.lastCoveredParentId})`
-      : `<strong>${idx.parentList.length}</strong> مسألة أم (1–${idx.parentList.length})`;
+    const allCovered = idx.coveredParentCount >= idx.parentList.length;
+    const parentStatLabel = allCovered
+      ? `<strong>${idx.parentList.length}</strong> مسألة أم (1–${idx.parentList.length})`
+      : `<strong>${idx.coveredParentCount}</strong> / ${idx.parentList.length} مسألة أم`;
+    const coverageNoteHtml = allCovered
+      ? `<strong>ملاحظة علمية:</strong> تغطّي هذه النسخة جميع مسائل «مختصر التحرير» (${idx.parentList.length} مسألة أم • ${idx.totalSubIssues} جزئية). نرحب بإرسال أي تصويب أو ملاحظة علمية عبر صفحة «التواصل والاقتراحات».`
+      : `<strong>تنبيه للمراجعة العلمية:</strong> تغطّي هذه النسخة حالياً ${idx.coveredParentCount} مسألة أم من أصل ${idx.parentList.length} (${idx.totalSubIssues} جزئية) مع استمرار استكمال بقية مسائل المقدمات والمباحث اللغوية في المجلد التمهيدي. نرحب بإرسال أي تصويب أو ملاحظة علمية عبر صفحة «التواصل والاقتراحات».`;
+
+    const statusBadgeHtml = allCovered
+      ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">تغطية كاملة (${idx.totalSubIssues} جزئية)</span>`
+      : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-200">نسخة تجريبية</span>`;
 
     root().innerHTML = `
       <!-- 1. Compact Header + Inline Info Disclosures + Stats Strip -->
@@ -1003,7 +1011,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-bold flex flex-wrap items-center gap-2 m-0">
             <span>سادساً: تطور المسائل الأصولية عند الحنابلة</span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-200">نسخة تجريبية</span>
+            ${statusBadgeHtml}
           </h2>
           <div class="flex flex-wrap items-center gap-1.5">
             <details class="sec-info-disclosure">
@@ -1011,7 +1019,7 @@
               <div class="sec-info-body prose-ar space-y-2">
                 <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ) مرتّبة على أرقام <strong class="text-[var(--foreground)]">المسائل الأم</strong> نفسها في الشرح الموحّد وشروح مختصر التحرير: لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن النجار الفتوحي في «شرح الكوكب المنير» (ت 972 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
                 <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--foreground)]/90 leading-relaxed">
-                  <strong>تنبيه للمراجعة العلمية:</strong> تغطّي هذه النسخة حالياً المسائل من ${idx.firstCoveredParentId} إلى ${idx.lastCoveredParentId} (${idx.coveredParentCount} مسألة أم • ${idx.totalSubIssues} جزئية) مع استمرار استكمال المقدمات والمباحث اللغوية (1–15) وتقوية بعض مسائل المجلد السادس. نرحب بإرسال أي تصويب أو ملاحظة علمية عبر صفحة «التواصل والاقتراحات».
+                  ${coverageNoteHtml}
                 </div>
               </div>
             </details>
@@ -1050,7 +1058,7 @@
               id="twQ"
               type="search"
               aria-label="بحث في مسائل التطور وجزئياتها"
-              placeholder="ابحث برقم المسألة (مثل 29 أو 29.1) أو في عناوين المسائل وجزئياتها..."
+              placeholder="ابحث برقم المسألة (مثل 1.1 أو 29.1) أو في عناوين المسائل وجزئياتها..."
               class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               value="${esc(st.q)}"
             />
@@ -1071,7 +1079,7 @@
                 id="twJumpInput"
                 type="text"
                 inputmode="decimal"
-                placeholder="29 أو 29.1"
+                placeholder="1.1 أو 29"
                 class="w-20 text-xs text-center rounded-md px-2 py-1 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               />
               <button
@@ -1182,7 +1190,7 @@
       });
     }
 
-    // Open initial target (from hash or default Issue 16.1)
+    // Open initial target (from hash or default Issue 1.1)
     if (st.sel && idx.subById.has(st.sel)) {
       const sub = idx.subById.get(st.sel);
       selectParentIssue(sub.p, sub.id, true, false);
@@ -1194,8 +1202,186 @@
     }
   }
 
+  /* -------------------- Global Search Integration API -------------------- */
+
+  const AXIS_LABELS = [
+    ['tahrir_evolution', 'تطور الصياغة والتحرير'],
+    ['aqwal_evolution', 'تطور الأقوال والروايات'],
+    ['influences', 'الأثر والتأثير'],
+    ['madhhab_stability', 'خلاصة استقرار المذهب']
+  ];
+
+  function makeSnippet(rawText, qNorm) {
+    const s = String(rawText || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    const idx = norm(s).indexOf(qNorm);
+    if (idx < 0) return s.slice(0, 120) + (s.length > 120 ? '...' : '');
+    const start = Math.max(0, idx - 35);
+    const end = Math.min(s.length, idx + 95);
+    return (start > 0 ? '...' : '') + s.slice(start, end) + (end < s.length ? '...' : '');
+  }
+
+  let __allVolsLoading = null;
+  function ensureAllVolumesForSearch() {
+    if (__allVolsLoading) return __allVolsLoading;
+    __allVolsLoading = ensureManifest().then(() => {
+      const M = window.TATAWWUR_MANIFEST || [];
+      return Promise.all(M.map(v => ensureVol(v.vol).catch(() => {})));
+    }).then(() => {
+      if (typeof window.refreshActiveGlobalSearch === 'function') {
+        window.refreshActiveGlobalSearch();
+      }
+    });
+    return __allVolsLoading;
+  }
+
+  function searchForGlobal(qNormRaw, limit) {
+    const maxItems = limit || 6;
+    const qNorm = norm(qNormRaw);
+    if (qNorm.length < 2) {
+      return { ready: Boolean(window.TATAWWUR_MANIFEST), allVolsLoaded: false, loadedVols: 0, totalVols: 7, items: [] };
+    }
+    if (!window.TATAWWUR_MANIFEST) {
+      ensureManifest().then(() => {
+        __indexCache = null;
+        if (typeof window.refreshActiveGlobalSearch === 'function') {
+          window.refreshActiveGlobalSearch();
+        }
+      }).catch(() => {});
+      return { ready: false, allVolsLoaded: false, loadedVols: 0, totalVols: 7, items: [] };
+    }
+
+    const idx = getMasterIndex();
+    const M = idx.manifest || [];
+    const loadedVolNums = M.filter(v => Array.isArray(cache[v.vol])).map(v => v.vol);
+    const allVolsLoaded = M.length > 0 && loadedVolNums.length === M.length;
+    const items = [];
+    const seen = new Set();
+
+    // 1. Search loaded full volume records first (title, mahall_niza, futuhi_matn, 4 analysis axes)
+    for (let vi = 0; vi < loadedVolNums.length && items.length < maxItems; vi++) {
+      const vNum = loadedVolNums[vi];
+      const arr = cache[vNum] || [];
+      for (let i = 0; i < arr.length && items.length < maxItems; i++) {
+        const x = arr[i];
+        if (!x || seen.has(x.sub_id)) continue;
+        let matchField = '';
+        let snippet = '';
+        let openSubTab = 'texts';
+
+        if (norm(`${x.sub_id} ${x.title || ''} ${x.parent_title || ''} ${x.category_label || ''}`).includes(qNorm)) {
+          matchField = 'عنوان المسألة';
+          snippet = String(x.mahall_niza || '').slice(0, 120) + (String(x.mahall_niza || '').length > 120 ? '...' : '');
+        } else if (norm(x.mahall_niza || '').includes(qNorm)) {
+          matchField = 'تحرير محل النزاع';
+          snippet = makeSnippet(x.mahall_niza, qNorm);
+        } else if (norm(x.futuhi_matn || '').includes(qNorm)) {
+          matchField = 'نص المتن';
+          snippet = makeSnippet(x.futuhi_matn, qNorm);
+        } else if (x.analysis) {
+          for (let ai = 0; ai < AXIS_LABELS.length; ai++) {
+            const [ak, alabel] = AXIS_LABELS[ai];
+            const aval = x.analysis[ak] || '';
+            if (aval && norm(aval).includes(qNorm)) {
+              matchField = alabel;
+              snippet = makeSnippet(aval, qNorm);
+              openSubTab = 'analysis';
+              break;
+            }
+          }
+        }
+
+        if (matchField) {
+          seen.add(x.sub_id);
+          items.push({
+            subId: x.sub_id,
+            parentId: Number(x.parent_id || String(x.sub_id).split('.')[0]),
+            title: cleanTitle(x.title),
+            category: x.category_label || '',
+            entriesCount: Array.isArray(x.entries) ? x.entries.length : 0,
+            matchField,
+            snippet,
+            openSubTab
+          });
+        }
+      }
+    }
+
+    // 2. Search manifest index across all 576 sub-issues (titles, IDs, categories)
+    for (let i = 0; i < idx.orderedSubs.length && items.length < maxItems; i++) {
+      const s = idx.orderedSubs[i];
+      if (seen.has(s.id)) continue;
+      const parent = idx.parentById.get(s.p);
+      const blob = norm(`${s.id} ${s.t} ${s.c} ${parent ? parent.title : ''}`);
+      if (blob.includes(qNorm)) {
+        seen.add(s.id);
+        items.push({
+          subId: s.id,
+          parentId: s.p,
+          title: cleanTitle(s.t),
+          category: s.c || (parent ? parent.categoryLabel : ''),
+          entriesCount: s.n,
+          matchField: 'عنوان الجزئية',
+          snippet: '',
+          openSubTab: 'texts'
+        });
+      }
+    }
+
+    return {
+      ready: true,
+      allVolsLoaded,
+      loadedVols: loadedVolNums.length,
+      totalVols: M.length || 7,
+      loadingAll: Boolean(__allVolsLoading && !allVolsLoaded),
+      items
+    };
+  }
+
+  function openSubIssueFromGlobal(subId, preferredSubTab) {
+    const clean = toAscii(String(subId || '').trim());
+    if (!clean) return;
+    if (preferredSubTab === 'analysis' || preferredSubTab === 'texts' || preferredSubTab === 'all') {
+      st.subTab = preferredSubTab;
+    }
+    st.category = 'all';
+    st.vol = -1;
+    st.q = '';
+    if (clean.includes('.')) {
+      st.sel = clean;
+      st.parentId = parseInt(clean.split('.')[0], 10) || 1;
+    } else if (/^\d+$/.test(clean)) {
+      st.parentId = parseInt(clean, 10) || 1;
+      st.sel = '';
+    }
+    if (typeof window.switchTab === 'function') {
+      window.switchTab('tatawwur', { skipScroll: true });
+    }
+    const r = root();
+    if (!r) return;
+    if (r.dataset.ready && window.TATAWWUR_MANIFEST) {
+      syncFilterInputs();
+      const idx = getMasterIndex();
+      const sub = idx.subById.get(clean);
+      if (sub) {
+        selectParentIssue(sub.p, sub.id, false, true);
+      } else {
+        selectParentIssue(st.parentId, st.sel || null, false, true);
+      }
+      return;
+    }
+    window.renderTatawwurTab();
+  }
+
   window.jumpToTatawwurIssue = jumpToTatawwurIssue;
   window.selectTatawwurParent = (pid, sid) => selectParentIssue(pid, sid || null, false, true);
+  window.TATAWWUR_UI = {
+    ensureManifest,
+    ensureVol,
+    ensureAllVolumesForSearch,
+    searchForGlobal,
+    openSubIssue: openSubIssueFromGlobal
+  };
 
   window.renderTatawwurTab = function () {
     const r = root();
@@ -1215,16 +1401,16 @@
     const clean = toAscii(String(id || '').trim());
     if (clean.includes('.')) {
       st.sel = clean;
-      st.parentId = parseInt(clean.split('.')[0], 10) || 16;
+      st.parentId = parseInt(clean.split('.')[0], 10) || 1;
     } else if (/^\d+$/.test(clean)) {
-      st.parentId = parseInt(clean, 10) || 16;
+      st.parentId = parseInt(clean, 10) || 1;
       st.sel = '';
     }
     const r = root();
     if (!r) return;
     if (r.dataset.ready && window.TATAWWUR_MANIFEST) {
       const idx = getMasterIndex();
-      const targetPid = idx.parentById.has(st.parentId) ? st.parentId : (idx.parentList[0] ? idx.parentList[0].id : 16);
+      const targetPid = idx.parentById.has(st.parentId) ? st.parentId : (idx.firstCoveredParentId || 1);
       selectParentIssue(targetPid, st.sel || null, true, false);
       return;
     }

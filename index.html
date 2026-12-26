@@ -3665,7 +3665,7 @@
     <div id="modalGlobalSearchResults" class="p-3.5 sm:p-4 overflow-y-auto flex-1 space-y-3 text-xs">
       <div class="text-center py-6 text-[var(--muted-foreground)] space-y-1">
         <div class="font-bold text-[var(--foreground)]">اكتب كلمتين أو أكثر للبحث الفوري في كامل الموسوعة</div>
-        <p class="m-0 text-[11px]">يشمل البحث: الشرح الموحّد، الشروح التسعة وحواشيها، المعجم، نظام الأصول، حقيبة النظم، والأعلام والمصادر.</p>
+        <p class="m-0 text-[11px]">يشمل البحث: الشرح الموحّد، الشروح التسعة وحواشيها، تطور المسائل الأصولية، المعجم، نظام الأصول، حقيبة النظم، والأعلام والمصادر.</p>
       </div>
     </div>
   </dialog>
@@ -3894,7 +3894,7 @@
           <button type="button" onclick="switchTab('tatawwur')" class="home-section-card rounded-xl p-3 sm:p-3.5 text-right flex flex-col justify-between gap-1.5">
             <div class="flex items-center justify-between gap-1">
               <span class="inline-flex items-center justify-center w-6 h-6 rounded-md tint-chart3 border text-[var(--chart-3)] text-xs font-extrabold">6</span>
-              <span class="text-[10px] font-semibold text-[var(--warning)]">502 مسألة • تجريبي</span>
+              <span class="text-[10px] font-semibold text-[var(--success)]">576 جزئية • 24 مصدراً</span>
             </div>
             <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">تطور المسائل</div>
             <div class="text-[11px] text-[var(--muted-foreground)]">تتبّع تاريخي موثّق لصياغة المسائل والأقوال</div>
@@ -3930,7 +3930,7 @@
                   id="globalSearch"
                   type="search"
                   autocomplete="off"
-                  placeholder="ابحث في المسائل، شروح المختصر، المصطلحات، مواد نظام الأصول، حقيبة النظم، الأعلام..."
+                  placeholder="ابحث في المسائل، شروح المختصر، تطور المسائل، المصطلحات، مواد نظام الأصول، حقيبة النظم، الأعلام..."
                   class="w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                 />
               </div>
@@ -9789,7 +9789,12 @@ function renderGlobalSearchDropdown(rawQuery, opts) {
     ? window.TAHBIR_AALAM_MASADIR_UI.searchForGlobal(qNorm)
     : [];
 
-  const totalQuick = sharhMatches.length + glossaryMatches.length + nizamMatches.length + haqibaMatches.length + shuruhMatches.length + aalamMatches.length;
+  const tatawwurRes = (window.TATAWWUR_UI && typeof window.TATAWWUR_UI.searchForGlobal === 'function')
+    ? window.TATAWWUR_UI.searchForGlobal(qNorm, 6)
+    : { ready: false, allVolsLoaded: false, loadedVols: 0, totalVols: 7, loadingAll: false, items: [] };
+  const tatawwurMatches = Array.isArray(tatawwurRes.items) ? tatawwurRes.items : [];
+
+  const totalQuick = sharhMatches.length + tatawwurMatches.length + glossaryMatches.length + nizamMatches.length + haqibaMatches.length + shuruhMatches.length + aalamMatches.length;
   const safeQAttr = escapeHtml(qRaw).replace(/'/g, '&#39;');
 
   const sectionHtml = (title, badge, itemsHtml) => `
@@ -9834,6 +9839,27 @@ function renderGlobalSearchDropdown(rawQuery, opts) {
         </button>
       `).join('')
     );
+  }
+
+  if (tatawwurRes.ready && tatawwurMatches.length) {
+    const twBadge = tatawwurRes.allVolsLoaded
+      ? `${tatawwurMatches.length}+ • كل المجلدات`
+      : `${tatawwurMatches.length}+ • فهرس${tatawwurRes.loadedVols ? ` (${tatawwurRes.loadedVols}/${tatawwurRes.totalVols})` : ''}`;
+    bodyHtml += sectionHtml(
+      'تطور المسائل الأصولية عند الحنابلة (576 جزئية)',
+      twBadge,
+      tatawwurMatches.map(t => `
+        <button type="button" onclick="openGlobalResultTatawwur('${escapeHtml(t.subId)}', '${escapeHtml(t.openSubTab || 'texts')}')" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--content)] hover:border-[var(--primary)] border border-[var(--card-border)] transition space-y-1 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--foreground)] truncate">${highlight(t.title, qRaw)}</span>
+            <span class="text-[10px] text-[var(--primary)] font-semibold shrink-0">جزئية ${escapeHtml(t.subId)} • ${escapeHtml(t.matchField)}${t.entriesCount ? ` (${t.entriesCount} نصاً)` : ''}</span>
+          </div>
+          ${t.snippet ? `<div class="text-[11px] text-[var(--muted-foreground)] prose-ar truncate">${highlight(t.snippet, qRaw)}</div>` : (t.category ? `<div class="text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(t.category)}</div>` : '')}
+        </button>
+      `).join('')
+    );
+  } else if (!tatawwurRes.ready) {
+    bodyHtml += `<div class="text-[11px] text-[var(--muted-foreground)] px-1">جارٍ تحميل فهرس تطور المسائل الأصولية (576 جزئية) للبحث فيه...</div>`;
   }
 
   if (glossaryMatches.length) {
@@ -9906,10 +9932,23 @@ function renderGlobalSearchDropdown(rawQuery, opts) {
   if (!bodyHtml || totalQuick === 0) {
     bodyHtml = `
       <div class="p-3 text-center text-xs text-[var(--muted-foreground)]">
-        لم يُعثر على مطابقات سريعة لعبارة «<strong class="text-[var(--foreground)]">${escapeHtml(qRaw)}</strong>» في الفهارس المحمّلة؛ يمكنك البحث العميق داخل جميع نصوص وحواشي الشروح التسعة أدناه.
+        لم يُعثر على مطابقات سريعة لعبارة «<strong class="text-[var(--foreground)]">${escapeHtml(qRaw)}</strong>» في الفهارس المحمّلة؛ يمكنك البحث المعمّق في محاور «تطور المسائل الأصولية» أو داخل نصوص وحواشي الشروح التسعة أدناه.
       </div>
     `;
   }
+
+  const deepTatawwurBtnHtml = (tatawwurRes.ready && !tatawwurRes.allVolsLoaded) ? `
+      <button
+        id="globalDeepTatawwurSearchBtn"
+        type="button"
+        onclick="triggerDeepTatawwurSearchFromGlobal()"
+        ${tatawwurRes.loadingAll ? 'disabled' : ''}
+        class="w-full px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--primary)]/40 text-[var(--primary)] text-xs font-bold hover:bg-[var(--primary)]/10 transition flex items-center justify-center gap-2 ${tatawwurRes.loadingAll ? 'opacity-70 cursor-wait' : ''}"
+      >
+        <span>📜</span>
+        <span>${tatawwurRes.loadingAll ? 'جارٍ تحميل مجلدات التطور السبعة للبحث المعمّق...' : 'بحث معمّق في محل النزاع ومحاور تحليل «تطور المسائل الأصولية» (7 مجلدات)'}</span>
+      </button>
+  ` : '';
 
   const innerMarkup = `
     ${!inModal ? `
@@ -9923,7 +9962,8 @@ function renderGlobalSearchDropdown(rawQuery, opts) {
     </div>
     `}
     <div class="space-y-3">${bodyHtml}</div>
-    <div class="pt-2.5 border-t border-[var(--card-border)]">
+    <div class="pt-2.5 border-t border-[var(--card-border)] space-y-2">
+      ${deepTatawwurBtnHtml}
       <button
         id="globalDeepShuruhSearchBtn"
         type="button"
@@ -10013,6 +10053,44 @@ function openGlobalResultShuruh(parentId, subId, bookKey, queryStr) {
   });
 }
 window.openGlobalResultShuruh = openGlobalResultShuruh;
+
+function openGlobalResultTatawwur(subId, openSubTab) {
+  closeGlobalSearchDropdown();
+  if (window.TATAWWUR_UI && typeof window.TATAWWUR_UI.openSubIssue === 'function') {
+    window.TATAWWUR_UI.openSubIssue(subId, openSubTab || 'texts');
+  } else if (typeof window.jumpToTatawwurIssue === 'function') {
+    window.jumpToTatawwurIssue(subId);
+  }
+  if (typeof window.trackEncyclopediaEvent === 'function') {
+    const parentId = String(subId || '').split('.')[0] || '';
+    window.trackEncyclopediaEvent('issue_open', {
+      section: 'tatawwur',
+      issue_id: parentId,
+      sub_issue_id: String(subId || ''),
+      source: 'global_search'
+    });
+  }
+}
+window.openGlobalResultTatawwur = openGlobalResultTatawwur;
+
+function triggerDeepTatawwurSearchFromGlobal() {
+  if (!window.TATAWWUR_UI || typeof window.TATAWWUR_UI.ensureAllVolumesForSearch !== 'function') return;
+  const btn = document.getElementById('globalDeepTatawwurSearchBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span>📜</span><span>جارٍ تحميل مجلدات التطور السبعة للبحث المعمّق...</span>';
+  }
+  window.TATAWWUR_UI.ensureAllVolumesForSearch().then(() => {
+    if (typeof window.refreshActiveGlobalSearch === 'function') {
+      window.refreshActiveGlobalSearch();
+    }
+  }).catch(() => {
+    if (typeof showToast === 'function') {
+      showToast('تعذّر تحميل بعض مجلدات التطور للبحث المعمّق');
+    }
+  });
+}
+window.triggerDeepTatawwurSearchFromGlobal = triggerDeepTatawwurSearchFromGlobal;
 
 function triggerDeepShuruhSearchFromGlobal(queryStr) {
   const modalInp = document.getElementById('modalGlobalSearch');
@@ -11070,7 +11148,7 @@ syncUnifiedSettingsUI();
 <script src="./data/haqiba-nazm-ui.js?v=20261225.1815"></script>
 <script src="./data/tahbir-aalam-masadir-data.js?v=20261225.1815"></script>
 <script src="./data/tahbir-aalam-masadir-ui.js?v=20261225.1815"></script>
-<script src="./data/tatawwur-ui.js?v=20261225.1815"></script>
+<script src="./data/tatawwur-ui.js?v=20261225.2400"></script>
 <script src="./data/shuruh-mukhtasar-ui.js?v=20261225.1815"></script>
 <script src="./data/mushajjarat-ui.js?v=20261225.1815"></script>
 <script src="./data/intro-video-ui.js?v=20261225.1815"></script>

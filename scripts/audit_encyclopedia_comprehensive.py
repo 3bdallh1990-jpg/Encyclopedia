@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Comprehensive Automated Verification Audit for the Hanbali Usul Encyclopedia (all 9 sections).
+Comprehensive Automated Verification Audit for the Hanbali Usul Encyclopedia (all 10 sections).
 
 Checks:
 1. Exact 1-to-1 bijection between {{FN:1..k}} inline tokens and footnotes arrays across:
@@ -8,11 +8,16 @@ Checks:
    - data/haqiba-nazm-data.js (Fayd al-Khabir 74 units + all other sections)
    - data/subissues/wave1..7.js, data/unified/bundles/wave1..7.js, data/nizam-usul-data.js
    - index.html embedded datasets (CORE_BOOKS, COMPARISON_ROWS, USUL_TERMS, SIX_SOURCES, ROADMAP, ISSUES)
-2. Zero hidden control characters / invisible bidi overrides / replacement chars across all strings.
-3. Full bracket pair balance (), [], {}, «», ﴿﴾ across all main texts and footnotes.
-4. Frontend CSS/JS wiring checks (EncyclopediaFootnotes, user-select: none, unicode-bidi: isolate,
-   footnote search indexing in Global Search / Shuruh / Haqiba / Nizam / Glossary / Unified).
-5. JavaScript syntax verification via `node --check` on all JS files and inline scripts from index.html.
+2. Full Section 6 (Tatawwur) audit across data/tatawwur/vol_0..6.js and data/tatawwur/manifest.js:
+   - 7 volumes, 150 parents (1..150), 576 sub-issues matching manifest.js 1-to-1
+   - 100% exact futuhi_matn match against data/subissues/wave1..7.js
+   - 24 canonical sources, ascending unique order, 100% Tahbir (21) & Sharh al-Kawkab (24) coverage
+   - Zero _NUM_, {{FN:}}, {{PFN:}}, control chars; full analysis paragraphing; strict bracket balance
+3. Zero hidden control characters / invisible bidi overrides / replacement chars across all strings.
+4. Full bracket pair balance (), [], {}, «», ﴿﴾ across all main texts and footnotes.
+5. Frontend CSS/JS wiring checks (EncyclopediaFootnotes, user-select: none, unicode-bidi: isolate,
+   footnote search indexing + Tatawwur Global Search integration).
+6. JavaScript syntax verification via `node --check` on all JS files (incl. tatawwur & sw.js) and inline scripts from index.html.
 """
 
 import glob
@@ -120,7 +125,7 @@ def main():
     report = {}
 
     print("=================================================================")
-    print("  COMPREHENSIVE ENCYCLOPEDIA AUDIT (ALL 9 SECTIONS)")
+    print("  COMPREHENSIVE ENCYCLOPEDIA AUDIT (ALL 10 SECTIONS)")
     print("=================================================================\n")
 
     # 1. Audit index.html embedded constants
@@ -128,7 +133,7 @@ def main():
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    print("[1/5] Auditing index.html embedded datasets ...")
+    print("[1/6] Auditing index.html embedded datasets ...")
     for cname in ['USUL_TERMS', 'ROADMAP', 'ISSUES']:
         m = re.search(rf'const\s+{cname}\s*=\s*', html)
         obj, _ = dec.raw_decode(html, m.end())
@@ -139,7 +144,8 @@ def main():
             failures.append(f"{cname}: ctrl={res['control_chars']}, unbal={len(res['unbalanced'])}")
 
     # 2. Audit data/subissues, data/unified/bundles, data/nizam-usul-data.js
-    print("\n[2/5] Auditing data/subissues, data/unified/bundles, data/nizam-usul-data.js ...")
+    print("\n[2/6] Auditing data/subissues, data/unified/bundles, data/nizam-usul-data.js ...")
+    ref_matn = {}
     for name, pattern in [
         ('data/subissues (7 waves)', 'data/subissues/wave*.js'),
         ('data/unified/bundles (7 waves)', 'data/unified/bundles/wave*.js'),
@@ -149,7 +155,14 @@ def main():
             with open(p, 'r', encoding='utf-8') as f:
                 s = f.read()
             m = re.search(r'Object\.assign\([^,]+,\s*(\{)', s)
-            agg[os.path.basename(p)] = dec.raw_decode(s, m.start(1))[0]
+            parsed = dec.raw_decode(s, m.start(1))[0]
+            agg[os.path.basename(p)] = parsed
+            if pattern.startswith('data/subissues/'):
+                for _pid, arr in parsed.items():
+                    if isinstance(arr, list):
+                        for it in arr:
+                            if isinstance(it, dict) and 'id' in it:
+                                ref_matn[str(it['id'])] = it.get('matn', '')
         res = scan_hygiene(agg, name)
         report[name] = res
         print(f"  - {name:32s}: strings={res['strings']:6d}, ctrl={res['control_chars']}, unbal={len(res['unbalanced'])}")
@@ -167,7 +180,7 @@ def main():
         failures.append(f"nizam: ctrl={res_n['control_chars']}, unbal={len(res_n['unbalanced'])}")
 
     # 3. Audit data/haqiba-nazm-data.js (including strict {{FN:n}} == footnotes check on all 74 Fayd units!)
-    print("\n[3/5] Auditing data/haqiba-nazm-data.js (Section 7 — all 8 sub-sections + 656 Fayd footnotes) ...")
+    print("\n[3/6] Auditing data/haqiba-nazm-data.js (Section 7 — all 8 sub-sections + 656 Fayd footnotes) ...")
     with open(os.path.join(REPO, 'data/haqiba-nazm-data.js'), 'r', encoding='utf-8') as f:
         s = f.read()
     haqiba = dec.raw_decode(s, s.index('{'))[0]
@@ -192,7 +205,7 @@ def main():
         failures.append(f"haqiba hygiene: ctrl={res_h['control_chars']}, unbal={len(res_h['unbalanced'])}")
 
     # 4. Audit data/shuruh/chunk_01..15.js (all 9 books, 5,184 cells, 25,680 footnotes!)
-    print("\n[4/5] Auditing data/shuruh/chunk_01..15.js (Section 8 — 9 commentaries, 5,184 cells) ...")
+    print("\n[4/6] Auditing data/shuruh/chunk_01..15.js (Section 8 — 9 commentaries, 5,184 cells) ...")
     per_book = {}
     shuruh_mismatches = 0
     shuruh_nested = 0
@@ -262,8 +275,127 @@ def main():
     if any([shuruh_mismatches, shuruh_nested, shuruh_pfn, shuruh_ctrl, shuruh_unbal_txt, shuruh_unbal_fn]):
         failures.append("Shuruh integrity check failed")
 
-    # 5. Frontend CSS/JS wiring & Node syntax validation
-    print("\n[5/5] Auditing frontend CSS/JS wiring & syntax (node --check) ...")
+    # 5. Audit data/tatawwur/ (Section 6 — 7 volumes, 150 parents, 576 sub-issues, 24 canonical sources)
+    print("\n[5/6] Auditing data/tatawwur/ (Section 6 — 7 volumes, 150 parents, 576 sub-issues) ...")
+    tw_manifest_path = os.path.join(REPO, 'data/tatawwur/manifest.js')
+    with open(tw_manifest_path, 'r', encoding='utf-8') as f:
+        ms = f.read()
+    tw_manifest = dec.raw_decode(ms, ms.index('['))[0]
+    tw_manifest_subs = {}
+    for mv in tw_manifest:
+        for ms_item in mv.get('items', []):
+            tw_manifest_subs[str(ms_item['id'])] = (mv['vol'], ms_item.get('n', 0))
+
+    tw_req_fields = [
+        'sub_id', 'parent_id', 'category_label', 'title', 'mukhtasar_location',
+        'futuhi_matn', 'mahall_niza', 'entries', 'analysis', 'volume_key',
+    ]
+    tw_axes = ['tahrir_evolution', 'aqwal_evolution', 'influences', 'madhhab_stability']
+    tw_parents = set()
+    tw_sub_ids = []
+    tw_sources = set()
+    tw_total_entries = 0
+    tw_matn_mismatches = 0
+    tw_kawkab_missing = 0
+    tw_tahbir_missing = 0
+    tw_order_issues = 0
+    tw_schema_issues = 0
+    tw_manifest_mismatches = 0
+    tw_ctrl = 0
+    tw_num = 0
+    tw_fn = 0
+    tw_pfn = 0
+    tw_unpara_items = 0
+    tw_strict_unbal = 0
+    tw_editorial_paren_unbal = 0
+
+    tw_vol_files = sorted(glob.glob(os.path.join(REPO, 'data/tatawwur/vol_*.js')))
+    if len(tw_vol_files) != 7:
+        failures.append(f"tatawwur: expected 7 volume files, found {len(tw_vol_files)}")
+
+    for vp in tw_vol_files:
+        vnum = int(re.search(r'vol_(\d+)\.js$', vp).group(1))
+        with open(vp, 'r', encoding='utf-8') as f:
+            vs = f.read()
+        m = re.search(r'window\.TATAWWUR_REGISTER\(\s*(\d+)\s*,\s*(\[)', vs)
+        if not m or int(m.group(1)) != vnum:
+            failures.append(f"tatawwur: invalid register header in {os.path.basename(vp)}")
+            continue
+        v_items = dec.raw_decode(vs, m.start(2))[0]
+        v_entries = 0
+        for x in v_items:
+            sid = str(x.get('sub_id', ''))
+            tw_sub_ids.append(sid)
+            tw_parents.add(int(x.get('parent_id', 0)))
+            for rf in tw_req_fields:
+                if rf not in x or x[rf] in (None, ''):
+                    tw_schema_issues += 1
+            if ref_matn and x.get('futuhi_matn') != ref_matn.get(sid):
+                tw_matn_mismatches += 1
+            entries = x.get('entries') or []
+            v_entries += len(entries)
+            tw_total_entries += len(entries)
+            if tw_manifest_subs.get(sid) != (vnum, len(entries)):
+                tw_manifest_mismatches += 1
+            orders = [e.get('order') for e in entries]
+            if orders != sorted(orders) or len(orders) != len(set(orders)):
+                tw_order_issues += 1
+            if not any(e.get('source_key') == 'sharh_kawkab' and e.get('order') == 24 for e in entries):
+                tw_kawkab_missing += 1
+            if not any(e.get('source_key') == 'tahbir' and e.get('order') == 21 for e in entries):
+                tw_tahbir_missing += 1
+            for e in entries:
+                tw_sources.add(e.get('source_key'))
+            an = x.get('analysis') or {}
+            if any(not str(an.get(ak, '')).strip() for ak in tw_axes):
+                tw_schema_issues += 1
+            if not any('\n\n' in str(an.get(ak, '')) for ak in tw_axes):
+                tw_unpara_items += 1
+            # Hygiene checks across metadata, analysis, and entries
+            meta_fields = [
+                ('title', str(x.get('title', ''))),
+                ('futuhi_matn', str(x.get('futuhi_matn', ''))),
+                ('mahall_niza', str(x.get('mahall_niza', ''))),
+                ('mukhtasar_location', str(x.get('mukhtasar_location', ''))),
+            ] + [(f'analysis.{ak}', str(an.get(ak, ''))) for ak in tw_axes]
+            for fname, fval in meta_fields:
+                if CONTROL_RE.search(fval): tw_ctrl += 1
+                if '_NUM_' in fval: tw_num += 1
+                if FN_RE.search(fval): tw_fn += 1
+                if PFN_RE.search(fval): tw_pfn += 1
+                ub = check_brackets_stack(fval, allow_list_paren=True)
+                if ub:
+                    tw_strict_unbal += 1
+                    failures.append(f"tatawwur unbal {sid}.{fname}: {ub}")
+            for ei, e in enumerate(entries):
+                vt = str(e.get('verbatim_text', ''))
+                if CONTROL_RE.search(vt): tw_ctrl += 1
+                if '_NUM_' in vt: tw_num += 1
+                if FN_RE.search(vt): tw_fn += 1
+                if PFN_RE.search(vt): tw_pfn += 1
+                ub = check_brackets_stack(vt, allow_list_paren=True)
+                if ub:
+                    # Enforce 0 unbalanced brackets in vol_0 and 0 non-paren imbalances everywhere
+                    non_paren = [u for u in ub if not u.startswith('()')]
+                    if vnum == 0 or non_paren:
+                        tw_strict_unbal += 1
+                        failures.append(f"tatawwur entry unbal vol_{vnum} {sid}[{ei}]: {ub}")
+                    else:
+                        tw_editorial_paren_unbal += 1
+        print(f"  - vol_{vnum}.js  : subs={len(v_items):3d}, entries={v_entries:4d}")
+
+    print(f"  => TOTAL TATAWWUR: volumes={len(tw_vol_files)}, parents={len(tw_parents)}/150, subs={len(tw_sub_ids)}/576 (unique={len(set(tw_sub_ids))}), entries={tw_total_entries:,}, sources={len(tw_sources)}/24")
+    print(f"  => INTEGRITY     : manifest_mismatch={tw_manifest_mismatches}, matn_mismatch={tw_matn_mismatches}, kawkab_missing={tw_kawkab_missing}, tahbir_missing={tw_tahbir_missing}, order={tw_order_issues}, schema={tw_schema_issues}")
+    print(f"  => HYGIENE       : ctrl={tw_ctrl}, _NUM_={tw_num}, raw_fn={tw_fn}, raw_pfn={tw_pfn}, unpara_items={tw_unpara_items}, strict_unbal={tw_strict_unbal} (editorial_excerpt_parens={tw_editorial_paren_unbal})")
+    if len(tw_parents) != 150 or len(tw_sub_ids) != 576 or len(set(tw_sub_ids)) != 576 or len(tw_sources) != 24:
+        failures.append(f"Tatawwur coverage mismatch: parents={len(tw_parents)}, subs={len(tw_sub_ids)}, sources={len(tw_sources)}")
+    if any([tw_manifest_mismatches, tw_matn_mismatches, tw_kawkab_missing, tw_tahbir_missing, tw_order_issues, tw_schema_issues, tw_ctrl, tw_num, tw_fn, tw_pfn, tw_unpara_items, tw_strict_unbal]):
+        failures.append("Tatawwur integrity/hygiene check failed")
+    if tw_editorial_paren_unbal > 23:
+        failures.append(f"Tatawwur editorial paren regression: {tw_editorial_paren_unbal} > 23")
+
+    # 6. Frontend CSS/JS wiring & Node syntax validation
+    print("\n[6/6] Auditing frontend CSS/JS wiring & syntax (node --check) ...")
     css_checks = [
         ('direction: rtl', 'direction: rtl;' in html),
         ('unicode-bidi: isolate', 'unicode-bidi: isolate;' in html),
@@ -271,6 +403,7 @@ def main():
         ('window.EncyclopediaFootnotes', 'window.EncyclopediaFootnotes =' in html),
         ('stripTokens exported', 'stripTokens,' in html),
         ('Global Search indexes footnotes', 'findFnMatch' in html and 'fayd_alkhabir' in html and 'shuruhMatches' in html),
+        ('Global Search indexes Tatawwur', 'tatawwurRes' in html and 'openGlobalResultTatawwur' in html and 'triggerDeepTatawwurSearchFromGlobal' in html),
     ]
     for label, ok in css_checks:
         print(f"  - {label:40s}: {'PASS' if ok else 'FAIL'}")
@@ -279,13 +412,17 @@ def main():
 
     # Node syntax check on all JS files + inline scripts from index.html
     js_files = [
+        'sw.js',
         'data/haqiba-nazm-ui.js',
         'data/shuruh-mukhtasar-ui.js',
+        'data/tatawwur-ui.js',
+        'data/tatawwur/manifest.js',
         'data/haqiba-nazm-data.js',
         'data/nizam-usul-data.js',
         'data/shuruh/manifest.js',
         'data/subissues/manifest.js',
-    ] + sorted(glob.glob(os.path.join(REPO, 'data/shuruh/chunk_*.js'))) \
+    ] + sorted(glob.glob(os.path.join(REPO, 'data/tatawwur/vol_*.js'))) \
+      + sorted(glob.glob(os.path.join(REPO, 'data/shuruh/chunk_*.js'))) \
       + sorted(glob.glob(os.path.join(REPO, 'data/subissues/wave*.js'))) \
       + sorted(glob.glob(os.path.join(REPO, 'data/unified/bundles/wave*.js')))
 
@@ -322,6 +459,7 @@ def main():
     grand_fns = total_shuruh_fns + haqiba_fn_total
     grand_toks = total_shuruh_toks + haqiba_tok_total
     print(f"  GRAND TOTAL UNIFIED FOOTNOTES : {grand_fns:,} (matching {grand_toks:,} {{{{FN:n}}}} tokens 1-to-1)")
+    print(f"  GRAND TOTAL TATAWWUR COVERAGE : {len(tw_sub_ids)}/576 sub-issues ({len(tw_parents)}/150 parents, {tw_total_entries:,} entries, {len(tw_sources)}/24 sources)")
     print(f"  FAILURES / EXCEPTIONS         : {len(failures)}")
     if failures:
         for fl in failures[:20]:
