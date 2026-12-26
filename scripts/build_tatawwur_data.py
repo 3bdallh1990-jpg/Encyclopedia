@@ -274,7 +274,30 @@ def build_manifest(by_key: dict) -> list:
     return manifest
 
 
+PRINTED_PLAN_PATH = os.path.join(DATA_DIR, "printed_volumes_plan.json")
+
+
+def _load_printed_plan() -> dict | None:
+    if os.path.exists(PRINTED_PLAN_PATH):
+        return json.load(open(PRINTED_PLAN_PATH, encoding="utf-8"))
+    return None
+
+
 def build_index_vol_meta() -> dict:
+    plan = _load_printed_plan()
+    if plan and plan.get("volumes"):
+        iv = next((v for v in plan["volumes"] if v.get("is_index_volume")), None)
+        if iv:
+            pdf_rel = "tatawwur_pdf/" + iv["base_name"] + ".pdf"
+            docx_rel = "tatawwur_docx/" + iv["base_name"] + ".docx"
+            return {
+                "vol": int(iv["vol"]),
+                "key": iv["key"],
+                "label": iv["title"],
+                "subtitle": "٦ كشافات علمية محققة + الثبت العام",
+                "pdf": pdf_rel if os.path.exists(os.path.join(REPO_DIR, pdf_rel)) else "",
+                "docx": docx_rel if os.path.exists(os.path.join(REPO_DIR, docx_rel)) else "",
+            }
     pdf_rel = "tatawwur_pdf/" + VOL8_INDEX_SPEC["pdf_name"]
     docx_rel = "tatawwur_docx/" + VOL8_INDEX_SPEC["docx_name"]
     return {
@@ -303,45 +326,43 @@ def _file_mb(abs_path: str) -> float:
     return round(os.path.getsize(abs_path) / (1024 * 1024), 2)
 
 
-PRINTED_VOL_EXTRAS = {
-    0: {"badge": "المجلد التمهيدي", "subject": "المقدمات والمباحث اللغوية", "issueRange": "1.1–15.5"},
-    1: {"badge": "المجلد الأول", "subject": "الأحكام", "issueRange": "16.1–32.3"},
-    2: {"badge": "المجلد الثاني", "subject": "الكتاب والسنة والإجماع", "issueRange": "33.1–54.4"},
-    3: {"badge": "المجلد الثالث", "subject": "الأمر والنهي والعام والتخصيص", "issueRange": "55.1–79.2"},
-    4: {"badge": "المجلد الرابع", "subject": "المطلق والمجمل والمفهوم والنسخ", "issueRange": "86.1–107.3"},
-    5: {"badge": "المجلد الخامس", "subject": "القياس وقوادح العلة والجدل", "issueRange": "108.1–128.3"},
-    6: {"badge": "المجلد السادس", "subject": "الاستدلال والاجتهاد والتعارض والترجيح", "issueRange": "129.1–150.4"},
-    8: {"badge": "المجلد الثامن", "subject": "الكشافات العلمية الجامعة", "issueRange": "٦ كشافات + الثبت العام"},
-}
-
-
 def build_printed_library(by_key: dict) -> list:
-    """Build TATAWWUR_PRINTED_LIBRARY metadata array for all 8 printed volumes (vol_0..vol_6 + vol_8)."""
+    """Build TATAWWUR_PRINTED_LIBRARY metadata array dynamically from printed_volumes_plan.json
+    (balanced ~600-page volumes 1..K + Index volume K+1).
+    """
+    plan = _load_printed_plan()
+    if not plan or not plan.get("volumes"):
+        return []
+
     lib = []
-    for vol_num, key, label, pdf_name in VOL_SPECS:
-        items = by_key.get(key) or []
-        if not items:
-            continue
-        pdf_rel = "tatawwur_pdf/" + pdf_name
+    for v in plan["volumes"]:
+        vn = int(v["vol"])
+        is_idx = bool(v.get("is_index_volume"))
+        base = v["base_name"]
+        pdf_rel = "tatawwur_pdf/" + base + ".pdf"
         pdf_abs = os.path.join(REPO_DIR, pdf_rel)
-        docx_rel = "tatawwur_docx/" + re.sub(r"\.pdf$", ".docx", pdf_name)
+        docx_rel = "tatawwur_docx/" + base + ".docx"
         docx_abs = os.path.join(REPO_DIR, docx_rel)
-        cover_webp = f"assets/covers/tatawwur/vol_{vol_num}.webp"
-        cover_png = f"assets/covers/tatawwur/vol_{vol_num}.png"
-        extra = PRINTED_VOL_EXTRAS[vol_num]
-        entries_count = sum(len(x.get("entries") or []) for x in items)
-        first_sub = str(items[0]["sub_id"])
-        last_sub = str(items[-1]["sub_id"])
+        cover_webp = f"assets/covers/tatawwur/vol_{vn}.webp"
+        cover_png = f"assets/covers/tatawwur/vol_{vn}.png"
+        issue_range = (
+            "٦ كشافات + الثبت العام"
+            if is_idx
+            else f"{v['first_sub_id']}–{v['last_sub_id']}"
+        )
         lib.append(
             {
-                "vol": vol_num,
-                "key": key,
-                "badge": extra["badge"],
-                "title": label,
-                "subject": extra["subject"],
-                "issueRange": f"{first_sub}–{last_sub}",
-                "subCount": len(items),
-                "entriesCount": entries_count,
+                "vol": vn,
+                "key": v["key"],
+                "badge": v["vol_label"],
+                "title": v["title"],
+                "subject": v["subject"],
+                "categories": v.get("categories", []),
+                "parentStart": int(v.get("parent_start", 1)),
+                "parentEnd": int(v.get("parent_end", 150)),
+                "issueRange": issue_range,
+                "subCount": int(v.get("sub_count", 0)),
+                "entriesCount": int(v.get("entries_count", 0)),
                 "pages": _pdf_page_count(pdf_abs),
                 "pdf": pdf_rel if os.path.exists(pdf_abs) else "",
                 "pdfSizeMB": _file_mb(pdf_abs),
@@ -349,39 +370,10 @@ def build_printed_library(by_key: dict) -> list:
                 "docxSizeMB": _file_mb(docx_abs),
                 "coverWebp": cover_webp if os.path.exists(os.path.join(REPO_DIR, cover_webp)) else "",
                 "coverPng": cover_png if os.path.exists(os.path.join(REPO_DIR, cover_png)) else "",
-                "firstSubId": first_sub,
-                "isIndexVolume": False,
+                "firstSubId": str(v.get("first_sub_id", "")),
+                "isIndexVolume": is_idx,
             }
         )
-
-    # Volume 8: Master Scholarly Indexes
-    v8_pdf_rel = "tatawwur_pdf/" + VOL8_INDEX_SPEC["pdf_name"]
-    v8_pdf_abs = os.path.join(REPO_DIR, v8_pdf_rel)
-    v8_docx_rel = "tatawwur_docx/" + VOL8_INDEX_SPEC["docx_name"]
-    v8_docx_abs = os.path.join(REPO_DIR, v8_docx_rel)
-    v8_webp = "assets/covers/tatawwur/vol_8.webp"
-    v8_png = "assets/covers/tatawwur/vol_8.png"
-    lib.append(
-        {
-            "vol": 8,
-            "key": VOL8_INDEX_SPEC["key"],
-            "badge": PRINTED_VOL_EXTRAS[8]["badge"],
-            "title": VOL8_INDEX_SPEC["label"],
-            "subject": PRINTED_VOL_EXTRAS[8]["subject"],
-            "issueRange": PRINTED_VOL_EXTRAS[8]["issueRange"],
-            "subCount": 0,
-            "entriesCount": 0,
-            "pages": _pdf_page_count(v8_pdf_abs),
-            "pdf": v8_pdf_rel if os.path.exists(v8_pdf_abs) else "",
-            "pdfSizeMB": _file_mb(v8_pdf_abs),
-            "docx": v8_docx_rel if os.path.exists(v8_docx_abs) else "",
-            "docxSizeMB": _file_mb(v8_docx_abs),
-            "coverWebp": v8_webp if os.path.exists(os.path.join(REPO_DIR, v8_webp)) else "",
-            "coverPng": v8_png if os.path.exists(os.path.join(REPO_DIR, v8_png)) else "",
-            "firstSubId": "",
-            "isIndexVolume": True,
-        }
-    )
     return lib
 
 
@@ -419,6 +411,11 @@ def main() -> int:
         manifest = build_manifest(by_key)
         index_vol = build_index_vol_meta()
         printed_library = build_printed_library(by_key)
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        if script_dir not in sys.path:
+            sys.path.insert(0, script_dir)
+        from tatawwur_intros import PROJECT_INTRO
+
         manifest_path = os.path.join(DATA_DIR, "manifest.js")
         with open(manifest_path, "w", encoding="utf-8") as f:
             f.write("window.TATAWWUR_MANIFEST=")
@@ -427,11 +424,13 @@ def main() -> int:
             json.dump(index_vol, f, ensure_ascii=False, separators=(",", ":"))
             f.write(";\nwindow.TATAWWUR_PRINTED_LIBRARY=")
             json.dump(printed_library, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(";\nwindow.TATAWWUR_PROJECT_INTRO=")
+            json.dump(PROJECT_INTRO, f, ensure_ascii=False, separators=(",", ":"))
             f.write(";\n")
         print(
             f"OK: Built manifest.js | {summary['volumes']} volumes | {summary['parents']} parents | "
             f"{summary['sub_issues']} sub-issues | {summary['entries']} entries | {summary['unique_sources']} sources | "
-            f"{len(printed_library)} printed volumes"
+            f"{len(printed_library)} printed volumes | project intro included"
         )
     else:
         print(

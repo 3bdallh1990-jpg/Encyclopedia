@@ -31,16 +31,21 @@ if SCRIPT_DIR not in sys.path:
 from tatawwur_print_common import (
     DOCX_DIR,
     PDF_DIR,
+    PRINTED_PLAN_PATH,
     REPO_DIR,
     VOL8_SPEC,
     VOL_SPECS,
     DocxBookBuilder,
     ar_sort_key,
+    ar_vol_ordinal,
     build_chicago_bib_html,
     build_cover_html,
     build_running_headers_html,
+    build_volume_intro_html,
     esc,
     get_shared_css,
+    load_all_items_continuous,
+    load_printed_plan,
     load_vol_items,
     to_ar_num,
 )
@@ -57,10 +62,11 @@ SCRATCH_DIR = (
     "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
     "e3da3731-b5a1-4c37-b0d6-c74398ee37fd/scratch"
 )
-DEFAULT_PAGE_MAP = os.path.join(SCRATCH_DIR, "page_map_7vols.json")
+DEFAULT_PAGE_MAP = os.path.join(SCRATCH_DIR, "page_map_balanced.json")
 QURAN_CLEAN_PATH = os.path.join(SCRATCH_DIR, "quran_clean.json")
 QURAN_SIMPLE_PATH = os.path.join(SCRATCH_DIR, "quran_simple.json")
 
+# Dynamic volume symbol lookup populated from printed_volumes_plan.json at runtime
 VOL_SYM = {s["vol"]: s["short_sym"] for s in VOL_SPECS}
 NBSP = "\u00A0"
 
@@ -537,8 +543,8 @@ def build_all_indexes(page_map: dict) -> dict:
     athar_canon_norm = [(canon, [norm_ar(p) for p in pats]) for canon, pats in CANONICAL_ATHAR if pats]
     maxim_canon_norm = [(canon, [norm_ar(p) for p in pats]) for canon, pats in CANONICAL_MAXIMS if pats]
 
-    # Collect all 576 sub-issues & 150 parents for Index 6
-    all_vols_data = {}
+    # Collect all 576 sub-issues grouped by their balanced printed volume number
+    all_vols_data = collections.defaultdict(list)
     sub_map = page_map["subs"]
     witness_map = page_map["witnesses"]
 
@@ -551,132 +557,128 @@ def build_all_indexes(page_map: dict) -> dict:
         r"(?:نص\s+الإمام\s+أحمد|قال\s+الإمام\s+أحمد|قال\s+أحمد)\s*(?:في\s+رواية\s+[\u0621-\u064A\s]{2,20})?[:،]?\s*«([^»]{10,120})»"
     )
 
-    for spec in VOL_SPECS:
-        vn = spec["vol"]
-        items = load_vol_items(vn)
-        all_vols_data[vn] = items
+    all_items = load_all_items_continuous()
+    for it in all_items:
+        sid = str(it["sub_id"])
+        sinfo = sub_map.get(sid) or {"vol": 1, "start_page": 1, "analysis_page": 1}
+        vn = int(sinfo["vol"])
+        all_vols_data[vn].append(it)
+        start_pg = sinfo["start_page"]
+        ana_pg = sinfo["analysis_page"]
 
-        for it in items:
-            sid = str(it["sub_id"])
-            sinfo = sub_map.get(sid) or {"vol": vn, "start_page": 1, "analysis_page": 1}
-            start_pg = sinfo["start_page"]
-            ana_pg = sinfo["analysis_page"]
+        # Build list of (text_blob, exact_page, source_key_or_None)
+        segments = [
+            (str(it.get("futuhi_matn") or ""), start_pg, None),
+            (str(it.get("mahall_niza") or ""), start_pg, None),
+        ]
+        for e in it.get("entries") or []:
+            sk = str(e.get("source_key") or "")
+            w_rec = witness_map.get(f"{sid}|{sk}") or witness_map.get(f"{sid}::{sk}") or {}
+            w_pg = w_rec.get("page", start_pg)
+            segments.append((str(e.get("verbatim_text") or ""), w_pg, sk))
+            # Directly record witness's own source book & primary author!
+            if sk in book_by_sk:
+                btitle, bauth = book_by_sk[sk]
+                rec = book_index.setdefault(btitle, {"author": bauth, "refs": collections.defaultdict(set)})
+                rec["refs"][vn].add(w_pg)
 
-            # Build list of (text_blob, exact_page, source_key_or_None)
-            segments = [
-                (str(it.get("futuhi_matn") or ""), start_pg, None),
-                (str(it.get("mahall_niza") or ""), start_pg, None),
-            ]
-            for e in it.get("entries") or []:
-                sk = str(e.get("source_key") or "")
-                w_pg = (witness_map.get(f"{sid}::{sk}") or {}).get("page", start_pg)
-                segments.append((str(e.get("verbatim_text") or ""), w_pg, sk))
-                # Directly record witness's own source book & primary author!
-                if sk in book_by_sk:
-                    btitle, bauth = book_by_sk[sk]
-                    rec = book_index.setdefault(btitle, {"author": bauth, "refs": collections.defaultdict(set)})
-                    rec["refs"][vn].add(w_pg)
+        ana = it.get("analysis") or {}
+        ana_blob = "\n".join(str(ana.get(k) or "") for k in ("tahrir_evolution", "aqwal_evolution", "influences", "madhhab_stability"))
+        segments.append((ana_blob, ana_pg, None))
 
-            ana = it.get("analysis") or {}
-            ana_blob = "\n".join(str(ana.get(k) or "") for k in ("tahrir_evolution", "aqwal_evolution", "influences", "madhhab_stability"))
-            segments.append((ana_blob, ana_pg, None))
+        # Scan each segment with its exact printed page
+        for seg_text, pg, _sk in segments:
+            if not seg_text:
+                continue
+            seg_norm = norm_ar(seg_text)
 
-            # Scan each segment with its exact printed page
-            for seg_text, pg, _sk in segments:
-                if not seg_text:
+            # 1. Quranic Verses
+            for qm in QURAN_RE.finditer(seg_text):
+                frag = qm.group(1).strip()
+                matched = match_quran_fragment(frag, ayahs, q_word_idx)
+                if matched:
+                    quran_matched_occ += 1
+                    snum, sname, anum, _nt, simp_txt = matched
+                    key = (snum, anum)
+                    qrec = quran_index.get(key)
+                    if qrec is None:
+                        qrec = {
+                            "surah_num": snum,
+                            "surah_name": sname,
+                            "ayah_num": anum,
+                            "text": simp_txt,
+                            "refs": collections.defaultdict(set),
+                            "subs": set(),
+                        }
+                        quran_index[key] = qrec
+                    qrec["refs"][vn].add(pg)
+                    qrec["subs"].add(sid)
+                else:
+                    quran_unmatched_occ += 1
+
+            # 2A. Canonical Hadiths
+            matched_hadith_norms = []
+            for canon, npats in hadith_canon_norm:
+                for np in npats:
+                    if np in seg_norm:
+                        hadith_index[canon][vn].add(pg)
+                        matched_hadith_norms.append(np)
+                        break
+
+            # Also check strictly filtered additional quoted hadiths not already in canonical list
+            for hm in QUOTED_HADITH_RE.finditer(seg_text):
+                cand = hm.group(1).strip()
+                if not is_valid_quoted_hadith(cand):
                     continue
-                seg_norm = norm_ar(seg_text)
+                cn = norm_ar(cand)
+                if any(np in cn or cn in np for _c, nps in hadith_canon_norm for np in nps):
+                    continue
+                cand_clean = cand.strip(" .،؛:")
+                hadith_index[cand_clean][vn].add(pg)
 
-                # 1. Quranic Verses
-                for qm in QURAN_RE.finditer(seg_text):
-                    frag = qm.group(1).strip()
-                    matched = match_quran_fragment(frag, ayahs, q_word_idx)
-                    if matched:
-                        quran_matched_occ += 1
-                        snum, sname, anum, _nt, simp_txt = matched
-                        key = (snum, anum)
-                        qrec = quran_index.get(key)
-                        if qrec is None:
-                            qrec = {
-                                "surah_num": snum,
-                                "surah_name": sname,
-                                "ayah_num": anum,
-                                "text": simp_txt,
-                                "refs": collections.defaultdict(set),
-                                "subs": set(),
-                            }
-                            quran_index[key] = qrec
-                        qrec["refs"][vn].add(pg)
-                        qrec["subs"].add(sid)
-                    else:
-                        quran_unmatched_occ += 1
+            # 2B. Companion/Tabi'i Athar & Imam Ahmad Narrations
+            for canon, npats in athar_canon_norm:
+                for np in npats:
+                    if np in seg_norm:
+                        athar_index[canon][vn].add(pg)
+                        break
+            for am in QUOTED_AHMAD_RE.finditer(seg_text):
+                qtxt = am.group(1).strip(" .،؛:")
+                if len(qtxt) >= 12 and not re.search(r"(?:ص\s|ج\s|المرداوي|ابن\s+مفلح)", qtxt):
+                    qn = norm_ar(qtxt)
+                    if not any(np in qn or qn in np for _c, nps in athar_canon_norm for np in nps):
+                        athar_index[f"أثر الإمام أحمد بن حنبل رحمه الله: «{qtxt}»"][vn].add(pg)
 
-                # 2A. Canonical Hadiths
-                matched_hadith_norms = []
-                for canon, npats in hadith_canon_norm:
-                    for np in npats:
-                        if np in seg_norm:
-                            hadith_index[canon][vn].add(pg)
-                            matched_hadith_norms.append(np)
-                            break
+            # 3A. Scholars (strict alias unification)
+            for sname, sdeath, srx in compiled_scholars:
+                if srx.search(seg_text):
+                    srec = scholar_index.get(sname)
+                    if srec is None:
+                        srec = {"death": sdeath, "refs": collections.defaultdict(set)}
+                        scholar_index[sname] = srec
+                    srec["refs"][vn].add(pg)
 
-                # Also check strictly filtered additional quoted hadiths not already in canonical list
-                for hm in QUOTED_HADITH_RE.finditer(seg_text):
-                    cand = hm.group(1).strip()
-                    if not is_valid_quoted_hadith(cand):
-                        continue
-                    cn = norm_ar(cand)
-                    if any(np in cn or cn in np for _c, nps in hadith_canon_norm for np in nps):
-                        continue
-                    # Clean trailing punctuation
-                    cand_clean = cand.strip(" .،؛:")
-                    hadith_index[cand_clean][vn].add(pg)
+            # 3B. Sects & Schools
+            for sect_name, srx in compiled_sects:
+                if srx.search(seg_text):
+                    sect_index[sect_name][vn].add(pg)
 
-                # 2B. Companion/Tabi'i Athar & Imam Ahmad Narrations
-                for canon, npats in athar_canon_norm:
-                    for np in npats:
-                        if np in seg_norm:
-                            athar_index[canon][vn].add(pg)
-                            break
-                for am in QUOTED_AHMAD_RE.finditer(seg_text):
-                    qtxt = am.group(1).strip(" .،؛:")
-                    if len(qtxt) >= 12 and not re.search(r"(?:ص\s|ج\s|المرداوي|ابن\s+مفلح)", qtxt):
-                        qn = norm_ar(qtxt)
-                        if not any(np in qn or qn in np for _c, nps in athar_canon_norm for np in nps):
-                            athar_index[f"أثر الإمام أحمد بن حنبل رحمه الله: «{qtxt}»"][vn].add(pg)
+            # 4. Books (strict whitelist — ZERO blind guillemets!)
+            for btitle, bauth, _bsk, brx in compiled_books:
+                if brx.search(seg_text):
+                    brec = book_index.get(btitle)
+                    if brec is None:
+                        brec = {"author": bauth, "refs": collections.defaultdict(set)}
+                        book_index[btitle] = brec
+                    brec["refs"][vn].add(pg)
 
-                # 3A. Scholars (strict alias unification)
-                for sname, sdeath, srx in compiled_scholars:
-                    if srx.search(seg_text):
-                        srec = scholar_index.get(sname)
-                        if srec is None:
-                            srec = {"death": sdeath, "refs": collections.defaultdict(set)}
-                            scholar_index[sname] = srec
-                        srec["refs"][vn].add(pg)
+            # 5. Usuli & Fiqh Maxims
+            for mcanon, mpats in maxim_canon_norm:
+                for mp in mpats:
+                    if mp in seg_norm:
+                        maxim_index[mcanon][vn].add(pg)
+                        break
 
-                # 3B. Sects & Schools
-                for sect_name, srx in compiled_sects:
-                    if srx.search(seg_text):
-                        sect_index[sect_name][vn].add(pg)
-
-                # 4. Books (strict whitelist — ZERO blind guillemets!)
-                for btitle, bauth, _bsk, brx in compiled_books:
-                    if brx.search(seg_text):
-                        brec = book_index.get(btitle)
-                        if brec is None:
-                            brec = {"author": bauth, "refs": collections.defaultdict(set)}
-                            book_index[btitle] = brec
-                        brec["refs"][vn].add(pg)
-
-                # 5. Usuli & Fiqh Maxims
-                for mcanon, mpats in maxim_canon_norm:
-                    for mp in mpats:
-                        if mp in seg_norm:
-                            maxim_index[mcanon][vn].add(pg)
-                            break
-
-    # Prune one-off noisy quoted hadiths if they duplicate a substring of another
-    # (keep all canonical hadiths with >=1 hit + quoted hadiths with clean wording)
     cleaned_hadiths = {}
     for k, vmap in hadith_index.items():
         if vmap:
@@ -684,7 +686,7 @@ def build_all_indexes(page_map: dict) -> dict:
 
     elapsed = round(time.time() - t0, 1)
     print(
-        f"Indexed all 7 volumes in {elapsed}s:\n"
+        f"Indexed all {len(all_vols_data)} balanced content volumes in {elapsed}s:\n"
         f"  1. Quranic ayahs   : {len(quran_index)} unique ayahs (matched {quran_matched_occ}, filtered/unmatched {quran_unmatched_occ})\n"
         f"  2A. Prophetic hadith: {len(cleaned_hadiths)} entries\n"
         f"  2B. Athar & Ahmad  : {len(athar_index)} entries\n"
@@ -727,7 +729,7 @@ def strip_issue_prefix(title: str) -> str:
     return re.sub(r"^المسألة\s*\([0-9٠-٩.\-]+\)\s*:\s*", "", str(title or "")).strip()
 
 
-def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
+def build_vol8_html_and_docx(data: dict, plan: dict) -> tuple[str, list, DocxBookBuilder]:
     quran_idx = data["quran"]
     hadiths_idx = data["hadiths"]
     athar_idx = data["athar"]
@@ -738,9 +740,16 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
     all_vols = data["all_vols_data"]
     pmap = data["page_map"]
 
-    total_pages_7vols = sum(v["total_pages"] for v in pmap["volumes"].values())
+    content_specs = [v for v in plan["volumes"] if not v.get("is_index_volume")]
+    idx_spec = next(v for v in plan["volumes"] if v.get("is_index_volume"))
+    K = len(content_specs)
+    idx_label = idx_spec["vol_label"]
+    idx_title = idx_spec["title"]
+    idx_sub = idx_spec["subtitle"]
+
+    total_pages_content = sum(v["total_pages"] for v in pmap["volumes"].values())
     stats_line = (
-        f"كشافات جامعة للمجلدات السبعة ({to_ar_num(total_pages_7vols)} صفحة مطبوعة) • "
+        f"كشافات جامعة لمجلدات المتن الـ {to_ar_num(K)} ({to_ar_num(total_pages_content)} صفحة مطبوعة) • "
         f"{to_ar_num(len(quran_idx))} آية قرآنية • "
         f"{to_ar_num(len(hadiths_idx) + len(athar_idx))} حديثاً وأثراً • "
         f"{to_ar_num(len(scholars_idx))} علماً • "
@@ -750,54 +759,29 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
 
     parts = [
         '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">',
-        f"<title>{esc(VOL8_SPEC['title'])}</title>",
+        f"<title>{esc(idx_title)}</title>",
         f"<style>{get_shared_css()}</style>",
         "</head><body>",
-        build_cover_html(VOL8_SPEC["title"], VOL8_SPEC["subtitle"], stats_line),
+        build_cover_html(idx_title, idx_sub, stats_line),
         build_running_headers_html(),
     ]
 
     docx = DocxBookBuilder(
-        vol_title=VOL8_SPEC["title"],
-        subtitle=VOL8_SPEC["subtitle"],
+        vol_title=idx_title,
+        subtitle=idx_sub,
         stats_line=stats_line,
-        running_title=VOL8_SPEC["title"],
+        running_title=idx_title,
     )
 
     toc_meta = []
 
-    # --- Introduction ---
-    parts.append(
-        '<div id="v8-intro" class="chapter-banner" data-chap="تصدير المجلد الثامن ومنهج الكشافات">'
-        '<h1>تصدير المجلد الثامن ومنهج الكشافات</h1>'
-        '<div class="chapter-sub">دليل استخدام الكشافات العلمية الستة ورموز الإحالة</div>'
-        '</div>'
-    )
-    toc_meta.append((1, "v8-intro", "تصدير المجلد الثامن ومنهج الكشافات"))
-    docx.add_chapter_heading("تصدير المجلد الثامن ومنهج الكشافات", "دليل استخدام الكشافات العلمية الستة ورموز الإحالة", page_break=False)
-
-    intro_paras = [
-        "الحمد لله رب العالمين، والصلاة والسلام على أشرف الأنبياء والمرسلين نبينا محمد وعلى آله وصحبه أجمعين. "
-        "أمّا بعد: فهذا هو المجلد الثامن والأخير من سلسلة «تطور المسائل الأصولية عند الحنابلة» ضمن «موسوعة الأصول الحنبلية»، "
-        "وقد خُصّص للكشافات العلمية الجامعة التي تيسّر للباحث والمتخصص الوصول السريع والدقيق إلى شواهد المجلدات السبعة "
-        "(١٥٠ مسألة أم، ٥٧٦ مسألة جزئية، ٧٦١١ نصاً حرفياً موثقاً من ٢٤ مصدراً حنبلياً).",
-        "رُوعيت في بناء هذه الكشافات الستة الضوابط العلمية الدقيقة: فرتّب «كشاف الآيات القرآنية» على ترتيب سور المصحف الشريف "
-        "وآياته (من سورة الفاتحة إلى سورة الناس) بعد توحيد المقتبسات المتعددة للآية الواحدة؛ ورُتّب «كشاف الأحاديث النبوية والآثار» "
-        "هجائياً بحسب مطالعها في فصلين مستقلين للمرفوع والموقوف وآثار الإمام أحمد؛ ووحّدت ألقاب الأعلام وكناهم في «كشاف الأعلام» "
-        "(نحو توحيد القاضي وأبي يعلى وابن الفراء، وتوحيد شيخ الإسلام وتقي الدين وأبي العباس ابن تيمية، وتوحيد ابن النجار والفتوحي) "
-        "مع إثبات سنة الوفاة الهجرية وإفراد فصل خاص للفرق والمدارس؛ وضُبط «كشاف الكتب والمصنفات» بمعجم معتمد مقترن باسم المؤلف "
-        "منعاً لتداخل عبارات الاقتباس العادية مع عناوين الكتب؛ كما أُفرد كشاف خاص للقواعد والضوابط الأصولية والفقهية، وكشاف جامع "
-        "للمسائل الأصولية هجائياً وموضوعياً، وذُيّل المجلد بالثبت العام للمصادر الـ ٢٤ على نمط شيكاغو.",
-        "رموز الإحالة المعتمدة في الكشافات: يُرمز للمجلد التمهيدي (المقدمات والمباحث اللغوية) بـ «تمهيدي»، "
-        "وللمجلد الأول (الأحكام) بـ «مج١»، وللمجلد الثاني (الكتاب والسنة والإجماع) بـ «مج٢»، "
-        "وللمجلد الثالث (الأمر والنهي والعام والتخصيص) بـ «مج٣»، وللمجلد الرابع (المطلق والمجمل والمفهوم والنسخ) بـ «مج٤»، "
-        "وللمجلد الخامس (القياس وقوادح العلة والجدل) بـ «مج٥»، وللمجلد السادس (الاستدلال والاجتهاد والتعارض والترجيح) بـ «مج٦»؛ "
-        "وجميع أرقام الصفحات مطابقة مطابقةً تامة للترقيم الفعلي المطبوع في ملفات المجلدات السبعة. "
-        "ويُراعى في الترتيب الهجائي إسقاط (ال) التعريف في أوائل الأسماء والكتب، وتوحيد الهمزات (أ، إ، آ) تحت حرف الألف.",
-    ]
-    for ptxt in intro_paras:
-        parts.append(f'<p class="body-p">{esc(ptxt)}</p>')
-        docx.add_body_paragraph(ptxt)
+    # --- Formatted Justified Volume Introduction + Signature (from tatawwur_intros.py) ---
+    from tatawwur_intros import build_index_volume_preface
+    intro_heading = f"مقدمة {idx_label}"
+    intro_paras = build_index_volume_preface(content_specs)
+    parts.append(build_volume_intro_html("v8-intro", intro_heading, intro_heading, intro_paras))
+    toc_meta.append((1, "v8-intro", intro_heading))
+    docx.add_volume_introduction(intro_heading, intro_paras)
 
     # =========================================================================
     # الباب الأول — كشاف الآيات القرآنية (Mushaf Order 1..114)
@@ -805,11 +789,11 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
     parts.append(
         '<div id="v8-b1" class="chapter-banner" data-chap="الباب الأول: كشاف الآيات القرآنية">'
         '<h1>الباب الأول: كشاف الآيات القرآنية</h1>'
-        f'<div class="chapter-sub">مرتّباً حسب ترتيب سور المصحف الشريف وآياته ({to_ar_num(len(quran_idx))} آية)</div>'
+        f'<div class="chapter-sub">مرتباً حسب ترتيب سور المصحف الشريف وآياته ({to_ar_num(len(quran_idx))} آية)</div>'
         '</div>'
     )
     toc_meta.append((1, "v8-b1", "الباب الأول: كشاف الآيات القرآنية"))
-    docx.add_chapter_heading("الباب الأول: كشاف الآيات القرآنية", f"مرتّباً حسب ترتيب سور المصحف الشريف وآياته ({to_ar_num(len(quran_idx))} آية)")
+    docx.add_chapter_heading("الباب الأول: كشاف الآيات القرآنية", f"مرتباً حسب ترتيب سور المصحف الشريف وآياته ({to_ar_num(len(quran_idx))} آية)")
 
     by_surah = collections.defaultdict(list)
     for (snum, anum), rec in sorted(quran_idx.items()):
@@ -826,7 +810,6 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
             anum_ar = to_ar_num(rec["ayah_num"])
             refs_html = format_refs_html(rec["refs"])
             refs_plain = format_refs_plain(rec["refs"])
-            # Include concise sub-issue numbers when <= 4 distinct sub-issues
             sub_note = ""
             if len(rec["subs"]) <= 4:
                 slist = sorted(rec["subs"], key=lambda x: [int(p) for p in x.split(".")])
@@ -838,7 +821,7 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
                 f'<span class="idx-refs">{refs_html}{esc(sub_note)}</span>'
                 '</p>'
             )
-            docx.add_hanging_entry(f"﴿{atxt}﴾ [{anum_ar}]", "", f"{refs_plain}{sub_note}")
+            docx.add_hanging_entry(f"﴿{atxt}﴾ [{anum_ar}]", "", f"{refs_plain}{sub_note}", head_quran=True)
 
     # =========================================================================
     # الباب الثاني — كشاف الأحاديث النبوية والآثار
@@ -852,7 +835,6 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
     toc_meta.append((1, "v8-b2", "الباب الثاني: كشاف الأحاديث النبوية والآثار"))
     docx.add_chapter_heading("الباب الثاني: كشاف الأحاديث النبوية والآثار", f"{to_ar_num(len(hadiths_idx))} حديثاً مرفوعاً و{to_ar_num(len(athar_idx))} أثراً ورواية")
 
-    # الفصل الأول: الأحاديث المرفوعة
     parts.append('<div id="v8-b2-1" class="idx-subchap">الفصل الأول: الأحاديث النبوية المرفوعة القولية والفعلية</div>')
     toc_meta.append((2, "v8-b2-1", "الفصل الأول: الأحاديث النبوية المرفوعة القولية والفعلية"))
     docx.add_parent_heading("الفصل الأول: الأحاديث النبوية المرفوعة القولية والفعلية")
@@ -871,7 +853,6 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
         )
         docx.add_hanging_entry(f"«{htxt}»", "", format_refs_plain(vmap))
 
-    # الفصل الثاني: الآثار الموقوفة وروايات الإمام أحمد
     parts.append('<div id="v8-b2-2" class="idx-subchap">الفصل الثاني: الآثار الموقوفة على الصحابة والتابعين وروايات الإمام أحمد</div>')
     toc_meta.append((2, "v8-b2-2", "الفصل الثاني: الآثار الموقوفة وروايات الإمام أحمد"))
     docx.add_parent_heading("الفصل الثاني: الآثار الموقوفة على الصحابة والتابعين وروايات الإمام أحمد")
@@ -895,7 +876,6 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
     toc_meta.append((1, "v8-b3", "الباب الثالث: كشاف الأعلام والمذاهب والفرق"))
     docx.add_chapter_heading("الباب الثالث: كشاف الأعلام والمذاهب والفرق", f"{to_ar_num(len(scholars_idx))} علماً و{to_ar_num(len(sects_idx))} مذهباً وفرقة ومدرسة")
 
-    # الفصل الأول: الأعلام
     parts.append('<div id="v8-b3-1" class="idx-subchap">الفصل الأول: الأعلام (الصحابة والأئمة وأصوليو الحنابلة وسائر العلماء)</div>')
     toc_meta.append((2, "v8-b3-1", "الفصل الأول: الأعلام"))
     docx.add_parent_heading("الفصل الأول: الأعلام (الصحابة والأئمة وأصوليو الحنابلة وسائر العلماء)")
@@ -916,7 +896,6 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
         )
         docx.add_hanging_entry(sname, death_str, format_refs_plain(srec["refs"]))
 
-    # الفصل الثاني: الفرق والمذاهب والمدارس
     parts.append('<div id="v8-b3-2" class="idx-subchap">الفصل الثاني: الفرق والطوائف والمدارس الأصولية والكلامية والنحوية</div>')
     toc_meta.append((2, "v8-b3-2", "الفصل الثاني: الفرق والطوائف والمدارس"))
     docx.add_parent_heading("الفصل الثاني: الفرق والطوائف والمدارس الأصولية والكلامية والنحوية")
@@ -938,7 +917,7 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
         '</div>'
     )
     toc_meta.append((1, "v8-b4", "الباب الرابع: كشاف الكتب والمصنفات"))
-    docx.add_chapter_heading("الباب الرابع: كشاف الكتب والمصنفات", f"{to_ar_num(len(books_idx))} كتاباً ومصنفاً مرتّبة هجائياً")
+    docx.add_chapter_heading("الباب الرابع: كشاف الكتب والمصنفات", f"{to_ar_num(len(books_idx))} كتاباً ومصنفاً مرتبة هجائياً")
 
     sorted_books = sorted(books_idx.items(), key=lambda kv: ar_sort_key(kv[0]))
     cur_letter = None
@@ -962,11 +941,11 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
     parts.append(
         '<div id="v8-b5" class="chapter-banner" data-chap="الباب الخامس: كشاف القواعد والضوابط الأصولية والفقهية">'
         '<h1>الباب الخامس: كشاف القواعد والضوابط الأصولية والفقهية</h1>'
-        f'<div class="chapter-sub">{to_ar_num(len(maxims_idx))} قاعدة وضابطاً مرتّبة هجائياً</div>'
+        f'<div class="chapter-sub">{to_ar_num(len(maxims_idx))} قاعدة وضابطاً مرتبة هجائياً</div>'
         '</div>'
     )
     toc_meta.append((1, "v8-b5", "الباب الخامس: كشاف القواعد والضوابط الأصولية والفقهية"))
-    docx.add_chapter_heading("الباب الخامس: كشاف القواعد والضوابط الأصولية والفقهية", f"{to_ar_num(len(maxims_idx))} قاعدة وضابطاً مرتّبة هجائياً")
+    docx.add_chapter_heading("الباب الخامس: كشاف القواعد والضوابط الأصولية والفقهية", f"{to_ar_num(len(maxims_idx))} قاعدة وضابطاً مرتبة هجائياً")
 
     sorted_maxims = sorted(maxims_idx.items(), key=lambda kv: ar_sort_key(kv[0]))
     cur_letter = None
@@ -988,13 +967,12 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
     parts.append(
         '<div id="v8-b6" class="chapter-banner" data-chap="الباب السادس: الكشاف الجامع للمسائل الأصولية">'
         '<h1>الباب السادس: الكشاف الجامع للمسائل الأصولية</h1>'
-        '<div class="chapter-sub">١٥٠ مسألة أم و٥٧٦ مسألة جزئية عبر المجلدات السبعة (هجائياً وموضوعياً)</div>'
+        f'<div class="chapter-sub">١٥٠ مسألة أم و٥٧٦ مسألة جزئية عبر مجلدات المتن الـ {to_ar_num(K)} (هجائياً وموضوعياً)</div>'
         '</div>'
     )
     toc_meta.append((1, "v8-b6", "الباب السادس: الكشاف الجامع للمسائل الأصولية"))
-    docx.add_chapter_heading("الباب السادس: الكشاف الجامع للمسائل الأصولية", "١٥٠ مسألة أم و٥٧٦ مسألة جزئية عبر المجلدات السبعة")
+    docx.add_chapter_heading("الباب السادس: الكشاف الجامع للمسائل الأصولية", f"١٥٠ مسألة أم و٥٧٦ مسألة جزئية عبر مجلدات المتن الـ {to_ar_num(K)}")
 
-    # الفصل الأول: الفهرس الهجائي للمسائل الأصولية والجزئيات
     parts.append('<div id="v8-b6-1" class="idx-subchap">الفصل الأول: الفهرس الهجائي للمسائل الأصولية والجزئيات (١٥٠ مسألة أم + ٥٧٦ جزئية)</div>')
     toc_meta.append((2, "v8-b6-1", "الفصل الأول: الفهرس الهجائي للمسائل الأصولية والجزئيات"))
     docx.add_parent_heading("الفصل الأول: الفهرس الهجائي للمسائل الأصولية والجزئيات")
@@ -1002,10 +980,10 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
     parent_titles_ref = load_parent_titles()
     alpha_issues = []
     seen_p = set()
-    for spec in VOL_SPECS:
+    for spec in content_specs:
         vn = spec["vol"]
         sym = spec["short_sym"]
-        for it in all_vols[vn]:
+        for it in all_vols.get(vn, []):
             pid = int(it["parent_id"])
             if pid not in seen_p:
                 seen_p.add(pid)
@@ -1035,12 +1013,11 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
         )
         docx.add_hanging_entry(to_ar_num(clean_t), f"[{kind_lbl}]", ref_plain)
 
-    # الفصل الثاني: الخطة الموضوعية الشاملة للموسوعة
     parts.append('<div id="v8-b6-2" class="idx-subchap">الفصل الثاني: الخطة الموضوعية الشاملة للموسوعة (من ١-١ إلى ١٥٠-٤)</div>')
     toc_meta.append((2, "v8-b6-2", "الفصل الثاني: الخطة الموضوعية الشاملة للموسوعة"))
     docx.add_parent_heading("الفصل الثاني: الخطة الموضوعية الشاملة للموسوعة (من ١-١ إلى ١٥٠-٤)")
 
-    for spec in VOL_SPECS:
+    for spec in content_specs:
         vn = spec["vol"]
         sym = spec["short_sym"]
         vinfo = pmap["volumes"].get(str(vn), {})
@@ -1050,7 +1027,7 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
 
         cur_cat = None
         cur_par = None
-        for it in all_vols[vn]:
+        for it in all_vols.get(vn, []):
             cat = str(it.get("category_label") or "").strip()
             pid = int(it["parent_id"])
             sid = str(it["sub_id"])
@@ -1081,15 +1058,16 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
             docx.add_body_paragraph(f"• {stitle} — {spg}", bold=False, indent_cm=0.6, size_pt=11.5)
 
     # =========================================================================
-    # القسم الختامي: الثبت العام للمصادر الـ ٢٤ + فهرس المجلد الثامن
+    # القسم الختامي: الثبت العام للمصادر الـ ٢٤ + فهرس مجلد الكشافات
     # =========================================================================
     parts.append(build_chicago_bib_html("v8-bib"))
     toc_meta.append((1, "v8-bib", "الثبت العام للمصادر والمراجع المعتمدة (٢٤ مصدراً)"))
     docx.add_chicago_bibliography()
 
+    toc_title = f"فهرس {idx_label}"
     parts.append(
-        '<div id="v8-toc" class="chapter-banner" data-chap="فهرس المجلد الثامن">'
-        '<h1>فهرس المجلد الثامن</h1>'
+        f'<div id="v8-toc" class="chapter-banner" data-chap="{esc(toc_title)}">'
+        f'<h1>{esc(toc_title)}</h1>'
         '<div class="chapter-sub">الكشافات العلمية الجامعة</div>'
         '</div>'
     )
@@ -1103,7 +1081,7 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
         )
     parts.append(
         '<div class="toc-entry toc-lvl1">'
-        '<span class="toc-txt">فهرس المجلد الثامن</span>'
+        f'<span class="toc-txt">{esc(toc_title)}</span>'
         '<a class="toc-pg" href="#v8-toc"></a>'
         '</div>'
     )
@@ -1114,31 +1092,43 @@ def build_vol8_html_and_docx(data: dict) -> tuple[str, list, DocxBookBuilder]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build and export Volume 8 (Master Scholarly Indexes) to PDF & DOCX.")
-    parser.add_argument("--page-map", default=DEFAULT_PAGE_MAP, help="Path to page_map_7vols.json")
+    parser = argparse.ArgumentParser(description="Build and export Final Index Volume (Master Scholarly Indexes) to PDF & DOCX.")
+    parser.add_argument("--page-map", default=DEFAULT_PAGE_MAP, help="Path to page_map_balanced.json")
     args = parser.parse_args()
 
+    plan = load_printed_plan()
+    if not plan:
+        print(f"ERROR: Printed volumes plan not found at {PRINTED_PLAN_PATH}. Run export_tatawwur_books.py first.", file=sys.stderr)
+        return 1
     if not os.path.exists(args.page_map):
         print(f"ERROR: Page map not found at {args.page_map}. Run export_tatawwur_books.py first.", file=sys.stderr)
         return 1
 
+    # Populate dynamic volume symbols (مج١ .. مجK)
+    VOL_SYM.clear()
+    for v in plan["volumes"]:
+        VOL_SYM[int(v["vol"])] = v["short_sym"]
+
+    idx_spec = next(v for v in plan["volumes"] if v.get("is_index_volume"))
+    idx_label = idx_spec["vol_label"]
+
     page_map = json.load(open(args.page_map, encoding="utf-8"))
     print(
-        f"Loaded page map: {len(page_map['volumes'])} volumes, "
-        f"{len(page_map['subs'])} subs, {len(page_map['witnesses'])} witnesses.",
+        f"Loaded balanced page map: {len(page_map['volumes'])} content volumes, "
+        f"{len(page_map['subs'])} subs, {len(page_map['witnesses'])} witnesses -> building {idx_spec['title']}",
         flush=True,
     )
 
     t0 = time.time()
     data = build_all_indexes(page_map)
-    html_str, toc_meta, docx_builder = build_vol8_html_and_docx(data)
+    html_str, toc_meta, docx_builder = build_vol8_html_and_docx(data, plan)
 
     os.makedirs(PDF_DIR, exist_ok=True)
     os.makedirs(DOCX_DIR, exist_ok=True)
-    pdf_path = os.path.join(PDF_DIR, VOL8_SPEC["base_name"] + ".pdf")
-    docx_path = os.path.join(DOCX_DIR, VOL8_SPEC["base_name"] + ".docx")
+    pdf_path = os.path.join(PDF_DIR, idx_spec["base_name"] + ".pdf")
+    docx_path = os.path.join(DOCX_DIR, idx_spec["base_name"] + ".docx")
 
-    print("Rendering Volume 8 PDF with WeasyPrint...", flush=True)
+    print(f"Rendering {idx_label} PDF with WeasyPrint...", flush=True)
     doc = weasyprint.HTML(string=html_str).render()
     total_pages = len(doc.pages)
     anchor_pages = {}
@@ -1149,14 +1139,21 @@ def main() -> int:
     doc.write_pdf(pdf_path)
     pdf_mb = os.path.getsize(pdf_path) / (1024 * 1024)
 
+    toc_title = f"فهرس {idx_label}"
     toc_rows = [(lvl, label, to_ar_num(anchor_pages.get(anc_id, ""))) for lvl, anc_id, label in toc_meta]
-    toc_rows.append((1, "فهرس المجلد الثامن", to_ar_num(anchor_pages.get("v8-toc", ""))))
-    docx_builder.add_toc_section("فهرس المجلد الثامن", toc_rows)
+    toc_rows.append((1, toc_title, to_ar_num(anchor_pages.get("v8-toc", ""))))
+    docx_builder.add_toc_section(toc_title, toc_rows)
     docx_builder.save(docx_path)
     docx_mb = os.path.getsize(docx_path) / (1024 * 1024)
 
-    # Save Vol 8 summary JSON for audit/reporting
+    # Update interior_pages in printed_volumes_plan.json
+    idx_spec["interior_pages"] = total_pages
+    with open(PRINTED_PLAN_PATH, "w", encoding="utf-8") as f:
+        json.dump(plan, f, ensure_ascii=False, indent=2)
+
     vol8_meta = {
+        "index_vol_num": idx_spec["vol"],
+        "title": idx_spec["title"],
         "total_pages": total_pages,
         "pdf_mb": round(pdf_mb, 2),
         "docx_mb": round(docx_mb, 2),
@@ -1174,13 +1171,13 @@ def main() -> int:
         },
         "section_pages": {anc: anchor_pages.get(anc) for _lvl, anc, _lbl in toc_meta} | {"v8-toc": anchor_pages.get("v8-toc")},
     }
-    meta_out = os.path.join(SCRATCH_DIR, "vol8_summary.json")
+    meta_out = os.path.join(SCRATCH_DIR, "vol_index_summary.json")
     with open(meta_out, "w", encoding="utf-8") as f:
         json.dump(vol8_meta, f, ensure_ascii=False, indent=2)
 
     elapsed = round(time.time() - t0, 1)
     print(
-        f"\nDONE Volume 8! {total_pages} pages | PDF {pdf_mb:.2f} MB | DOCX {docx_mb:.2f} MB | {elapsed}s\n"
+        f"\nDONE {idx_spec['title']}! {total_pages}p | PDF {pdf_mb:.2f} MB | DOCX {docx_mb:.2f} MB | {elapsed}s\n"
         f"Section pages: {vol8_meta['section_pages']}",
         flush=True,
     )

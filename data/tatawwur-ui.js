@@ -1,7 +1,7 @@
 /* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
 (function () {
   'use strict';
-  const V = '?v=20261226.14';
+  const V = '?v=20261226.15';
   const cache = {};
   const loading = {};
 
@@ -9,6 +9,10 @@
   const toArDigits = s => String(s == null ? '' : s).replace(/[0-9]/g, d => AR_DIGITS[Number(d)]);
   const fmtArInt = n => toArDigits(Number(n || 0).toLocaleString('en-US')).replace(/,/g, '٬');
   const fmtArDec = n => toArDigits(Number(n || 0).toFixed(2)).replace(/\./g, '٫');
+  const fmtVolCountAr = n => {
+    const num = Number(n || 0);
+    return `${fmtArInt(num)} ${num >= 11 ? 'مجلداً' : 'مجلدات'}`;
+  };
 
   const SVG_BOOKS_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>';
   const SVG_VOL_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>';
@@ -46,6 +50,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
+  const fmtQuranHtml = s => esc(s).replace(/﴿([^﴾]+)﴾/g, '<span class="tw-quran-ayah">﴿$1﴾</span>');
   const toAscii = s => String(s || '')
     .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
     .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
@@ -633,7 +638,7 @@
               aria-label="نسخ هذا النص"
             >📋</button>
           </div>
-          <div class="text-sm prose-ar leading-loose text-[var(--foreground)]" style="white-space:pre-wrap">${esc(e.verbatim_text)}</div>
+          <div class="text-sm prose-ar leading-loose text-[var(--foreground)]" style="white-space:pre-wrap">${fmtQuranHtml(e.verbatim_text)}</div>
         </div>
       </details>
     `).join('');
@@ -655,7 +660,7 @@
           <span class="pillar-chevron" aria-hidden="true">▾</span>
         </summary>
         <div class="pillar-accordion-body">
-          <div class="text-sm prose-ar leading-relaxed text-[var(--foreground)]" style="white-space:pre-wrap">${esc(p.body)}</div>
+          <div class="text-sm prose-ar leading-relaxed text-[var(--foreground)]" style="white-space:pre-wrap">${fmtQuranHtml(p.body)}</div>
         </div>
       </details>
     `).join('');
@@ -705,8 +710,7 @@
         ? `<div class="space-y-5">${textsSectionHtml}${analysisSectionHtml}</div>`
         : textsSectionHtml);
 
-    const subMeta = getMasterIndex().subById.get(String(x.sub_id));
-    const subVol = subMeta && typeof subMeta.vol === 'number' ? subMeta.vol : null;
+    const subPrintedVol = getPrintedVolForSub(x.sub_id, x.parent_id);
 
     return `<div class="space-y-4">
       <!-- Parent Issue Header + Direct Sub-Issue CSS Grid -->
@@ -723,7 +727,7 @@
             <h4 class="text-sm sm:text-base font-bold leading-snug text-[var(--foreground)] m-0">${esc(x.title)}</h4>
           </div>
           <div class="card-actions-group flex-wrap shrink-0 self-end sm:self-start">
-            ${subVol !== null ? `<button type="button" id="twSubVolLibBtn" class="tw-lib-sub-btn" data-vol="${subVol}" title="فتح المكتبة المطبوعة مع تسليط الضوء على مجلد هذه المسألة">${SVG_VOL_ICON}<span>تحميل مجلد المسألة</span></button>` : ''}
+            ${subPrintedVol !== null ? `<button type="button" id="twSubVolLibBtn" class="tw-lib-sub-btn" data-vol="${subPrintedVol}" title="فتح المكتبة المطبوعة مع تسليط الضوء على مجلد هذه المسألة">${SVG_VOL_ICON}<span>تحميل مجلد المسألة</span></button>` : ''}
             <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('tatawwur/${esc(x.sub_id)}', 'تطور المسألة ${esc(x.sub_id)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
             <button type="button" id="twCopyBtn" class="card-action-icon" title="نسخ نص المسألة كاملاً" aria-label="نسخ نص المسألة">📋</button>
             <button type="button" id="twSuggestBtn" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
@@ -735,12 +739,12 @@
       <!-- Matn Box -->
       <blockquote class="rounded-xl tint-primary border p-3.5 sm:p-4 space-y-1.5 m-0">
         <div class="text-xs font-bold text-[var(--primary)]">نص عبارة ابن النجار الفتوحي (ت 972 هـ) في «مختصر التحرير»</div>
-        <div class="matn-text text-sm sm:text-lg leading-relaxed font-semibold text-[var(--foreground)]">${esc(x.futuhi_matn)}</div>
+        <div class="matn-text text-sm sm:text-lg leading-relaxed font-semibold text-[var(--foreground)]">${fmtQuranHtml(x.futuhi_matn)}</div>
       </blockquote>
 
       <!-- Mahall al-Niza -->
       <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/45 p-3.5 text-sm prose-ar leading-relaxed">
-        <strong class="text-[var(--primary)]">تحرير محل النزاع:</strong> ${esc(x.mahall_niza)}
+        <strong class="text-[var(--primary)]">تحرير محل النزاع:</strong> ${fmtQuranHtml(x.mahall_niza)}
       </div>
 
       <!-- Unified Single-Row Scrollable Tabs for the Selected Sub-Issue -->
@@ -1064,12 +1068,32 @@
     return list;
   }
 
-  function getCurrentActiveVol() {
-    if (st.sel) {
-      const sub = getMasterIndex().subById.get(String(st.sel));
+  function getPrintedVolForSub(subId, parentId) {
+    const lib = getPrintedLibrary();
+    let pid = Number(parentId);
+    if (!pid && subId) {
+      pid = parseInt(String(subId).split('.')[0], 10);
+    }
+    if (pid && lib.length) {
+      const hit = lib.find(v => !v.isIndexVolume && typeof v.parentStart === 'number' && typeof v.parentEnd === 'number' && pid >= v.parentStart && pid <= v.parentEnd);
+      if (hit) return Number(hit.vol);
+    }
+    if (subId) {
+      const sub = getMasterIndex().subById.get(String(subId));
       if (sub && typeof sub.vol === 'number') return sub.vol;
     }
-    if (typeof st.vol === 'number' && st.vol >= 0) return st.vol;
+    return null;
+  }
+
+  function getCurrentActiveVol() {
+    if (st.sel) {
+      const pv = getPrintedVolForSub(st.sel, st.parentId);
+      if (pv !== null) return pv;
+    }
+    if (st.parentId) {
+      const pv = getPrintedVolForSub('', st.parentId);
+      if (pv !== null) return pv;
+    }
     return null;
   }
 
@@ -1136,6 +1160,7 @@
     const totalParents = idx.parentList.length || 150;
     const totalSubs = idx.totalSubIssues || 576;
     const totalEntries = idx.totalEntries || 7611;
+    const contentVolCount = lib.filter(v => !v.isIndexVolume).length || 11;
 
     const cardsHtml = lib.map(v => {
       const isActive = highlightVol !== null && highlightVol !== undefined && Number(v.vol) === Number(highlightVol);
@@ -1192,7 +1217,7 @@
             </div>
             ${!v.isIndexVolume && v.firstSubId
               ? `<button type="button" class="tw-lib-browse-btn" data-tw-lib-browse="${esc(v.firstSubId)}">تصفّح المسائل تفاعلياً ←</button>`
-              : '<div class="tw-lib-index-note">مرجع كشّافي شامل للمجلدات السبعة</div>'}
+              : `<div class="tw-lib-index-note">مرجع كشافي شامل لمجلدات المتن الـ ${fmtArInt(contentVolCount)}</div>`}
           </div>
         </article>
       `;
@@ -1203,7 +1228,7 @@
         <div class="min-w-0 flex-1">
           <h1 id="twPrintedLibTitle" class="tw-lib-title">تطور المسائل الأصولية عند الحنابلة — الطبعة المحققة المنسقة (٢١ × ٢٩٫٧ سم — A4)</h1>
           <div class="tw-lib-stats">
-            <span><strong>${fmtArInt(lib.length || 8)}</strong> مجلدات</span>
+            <span><strong>${fmtArInt(lib.length)}</strong> ${lib.length >= 11 ? 'مجلداً' : 'مجلدات'}</span>
             <span aria-hidden="true">•</span>
             <span><strong>${fmtArInt(totalParents)}</strong> مسألة أم</span>
             <span aria-hidden="true">•</span>
@@ -1247,6 +1272,113 @@
     });
   }
 
+  /* -------------------- Project Introduction & Methodology Modal -------------------- */
+
+  const SVG_INTRO_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+
+  function ensureProjectIntroDialog() {
+    let dlg = document.getElementById('twProjectIntroDialog');
+    if (dlg) return dlg;
+    dlg = document.createElement('dialog');
+    dlg.id = 'twProjectIntroDialog';
+    dlg.setAttribute('closedby', 'any');
+    dlg.setAttribute('aria-labelledby', 'twProjectIntroTitle');
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let downOutside = false;
+      const isOutside = (ev) => {
+        const r = dlg.getBoundingClientRect();
+        return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+      };
+      dlg.addEventListener('pointerdown', (ev) => {
+        downOutside = ev.target === dlg && isOutside(ev);
+      });
+      dlg.addEventListener('pointerup', (ev) => {
+        if (downOutside && ev.target === dlg && isOutside(ev)) {
+          dlg.close('dismiss');
+        }
+        downOutside = false;
+      });
+    }
+
+    dlg.addEventListener('close', () => {
+      dlg.returnValue = '';
+    });
+
+    dlg.addEventListener('click', (ev) => {
+      if (ev.target.closest('#twProjectIntroClose')) {
+        dlg.close('close');
+      }
+    });
+
+    document.body.appendChild(dlg);
+    return dlg;
+  }
+
+  function renderProjectIntroModal() {
+    const dlg = ensureProjectIntroDialog();
+    const intro = window.TATAWWUR_PROJECT_INTRO;
+    if (!intro) return dlg;
+
+    const renderP = (txt) => `<p class="tw-intro-p">${fmtQuranHtml(txt)}</p>`;
+    const openingHtml = (intro.opening_paragraphs || []).map(renderP).join('');
+    const sectionsHtml = (intro.sections || []).map(sec => `
+      <section class="tw-intro-sec">
+        <h2 class="tw-intro-subhead">${esc(sec.heading || '')}</h2>
+        ${(sec.paragraphs || []).map(renderP).join('')}
+      </section>
+    `).join('');
+    const closingHtml = (intro.closing_paragraphs || []).map(renderP).join('');
+
+    dlg.innerHTML = `
+      <header class="tw-lib-header">
+        <div class="min-w-0 flex-1">
+          <h1 id="twProjectIntroTitle" class="tw-lib-title">${esc(intro.title || 'مقدمة الكتاب ومنهج العمل')}</h1>
+          <div class="tw-lib-stats">
+            <span>تطور المسائل الأصولية عند الحنابلة</span>
+            <span aria-hidden="true">•</span>
+            <span>من الإمام أحمد (ت ٢٤١ هـ) إلى ابن النجار الفتوحي (ت ٩٧٢ هـ)</span>
+          </div>
+        </div>
+        <button type="button" id="twProjectIntroClose" class="tw-lib-close" title="إغلاق النافذة (Esc)" aria-label="إغلاق نافذة مقدمة الكتاب">✕</button>
+      </header>
+      <div class="tw-intro-body">
+        <article class="tw-intro-article">
+          ${intro.basmala ? `<div class="tw-intro-basmala">${esc(intro.basmala)}</div>` : ''}
+          ${openingHtml}
+          ${sectionsHtml}
+          ${closingHtml}
+          <footer class="tw-intro-sig">
+            <div class="tw-intro-sig-role">${esc(intro.signature_role || 'إعداد')}</div>
+            <div class="tw-intro-sig-name">${esc(intro.signature_name || 'عبدالله أحمد الحريتي')}</div>
+          </footer>
+        </article>
+      </div>
+    `;
+    return dlg;
+  }
+
+  function openProjectIntro() {
+    return ensureManifest().then(() => {
+      if (!window.TATAWWUR_PROJECT_INTRO) {
+        if (typeof window.showToast === 'function') {
+          window.showToast('مقدمة الكتاب غير متاحة حالياً.');
+        }
+        return;
+      }
+      const dlg = renderProjectIntroModal();
+      if (!dlg.open) {
+        dlg.showModal();
+      }
+      const body = dlg.querySelector('.tw-intro-body');
+      if (body) body.scrollTop = 0;
+    }).catch(() => {
+      if (typeof window.showToast === 'function') {
+        window.showToast('تعذّر تحميل مقدمة الكتاب.');
+      }
+    });
+  }
+
   /* -------------------- Main Frame Layout (Twin of Tab 3 Sharh & Tab 9 Shuruh) -------------------- */
 
   function frame() {
@@ -1267,7 +1399,7 @@
       : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-200">نسخة تجريبية</span>`;
 
     root().innerHTML = `
-      <!-- 1. Compact Header + Inline Info Disclosures + Printed Library Trigger + Stats Strip -->
+      <!-- 1. Compact Header + Book Intro Modal + Printed Library Trigger + Stats Strip -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-bold flex flex-wrap items-center gap-2 m-0">
@@ -1275,19 +1407,14 @@
             ${statusBadgeHtml}
           </h2>
           <div class="flex flex-wrap items-center gap-2">
-            <details class="sec-info-disclosure">
-              <summary>ℹ️ منهج القسم ونبذة عنه</summary>
-              <div class="sec-info-body prose-ar space-y-2">
-                <p class="m-0">مصفوفة استقرائية تاريخية مقارنة على متن «مختصر التحرير» للفتوحي (ت 972 هـ) مرتّبة على أرقام <strong class="text-[var(--foreground)]">المسائل الأم</strong> نفسها في الشرح الموحّد وشروح مختصر التحرير: لكل مسألة أصولية جدول نصوص حرفية مرتبة زمنياً من الإمام أحمد (ت 241 هـ) إلى ابن النجار الفتوحي في «شرح الكوكب المنير» (ت 972 هـ)، متبوعٌ بتحليل رباعي لتطور المسألة مستندٍ إلى النصوص المستخرجة.</p>
-                <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-[var(--foreground)]/90 leading-relaxed">
-                  ${coverageNoteHtml}
-                </div>
-              </div>
-            </details>
+            <button type="button" id="twOpenIntroBtn" class="tw-intro-trigger-btn">
+              ${SVG_INTRO_ICON}
+              <span>مقدمة الكتاب ومنهجه</span>
+            </button>
 
             <button type="button" id="twOpenLibBtn" class="tw-lib-trigger-btn">
               ${SVG_BOOKS_ICON}
-              <span>المكتبة المطبوعة (${toArDigits(totalPrintableVols)} مجلدات)</span>
+              <span>المكتبة المطبوعة (${fmtVolCountAr(totalPrintableVols)})</span>
             </button>
           </div>
         </div>
@@ -1301,7 +1428,7 @@
           <span class="sec-stats-dot">•</span>
           <span><strong>24</strong> مصدراً حنبلياً</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>${totalPrintableVols}</strong> مجلدات (PDF / Word)</span>
+          <span><strong>${totalPrintableVols}</strong> ${totalPrintableVols >= 11 ? 'مجلداً' : 'مجلدات'} (PDF / Word)</span>
         </div>
       </div>
 
@@ -1373,6 +1500,9 @@
         </div>
       </div>
     `;
+
+    const openIntroBtn = document.getElementById('twOpenIntroBtn');
+    if (openIntroBtn) openIntroBtn.addEventListener('click', () => openProjectIntro());
 
     const openLibBtn = document.getElementById('twOpenLibBtn');
     if (openLibBtn) openLibBtn.addEventListener('click', () => openPrintedLibrary());
@@ -1641,7 +1771,8 @@
     ensureAllVolumesForSearch,
     searchForGlobal,
     openSubIssue: openSubIssueFromGlobal,
-    openPrintedLibrary
+    openPrintedLibrary,
+    openProjectIntro
   };
 
   window.renderTatawwurTab = function () {

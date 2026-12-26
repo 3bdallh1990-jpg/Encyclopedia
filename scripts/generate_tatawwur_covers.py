@@ -20,6 +20,7 @@ Usage:
 
 import argparse
 import base64
+import glob
 import html as html_lib
 import json
 import os
@@ -47,6 +48,7 @@ from tatawwur_print_common import (
     REPO_DIR,
     VOL8_SPEC,
     VOL_SPECS,
+    load_printed_plan,
     to_ar_num,
 )
 
@@ -64,7 +66,7 @@ SLUG_MM = 10.0
 
 MAIN_TITLE_LINE1 = "تَطَوُّرُ المَسَائِلِ الأُصُولِيَّةِ"
 MAIN_TITLE_LINE2 = "عِنْدَ الحَنَابِلَةِ"
-SUBTITLE_TEXT = "دراسةٌ تاريخيَّةٌ تحليليَّةٌ موثَّقةٌ من أربعةٍ وعشرين مصدراً حنبليّاً"
+SUBTITLE_TEXT = "دراسة تاريخية تحليلية موثقة من أربعة وعشرين مصدراً حنبلياً"
 ENCYCLOPEDIA_HDR = "موسوعة الأصول الحنبلية"
 AUTHOR_LABEL = "إعداد"
 AUTHOR_NAME = "عبدالله أحمد الحريتي"
@@ -695,13 +697,28 @@ def build_back_panel_inner_html(vol_num: int, svg_prefix: str = "bc") -> str:
 
 def build_spine_html(vol_num: int, spine_mm: float, svg_prefix: str = "sp") -> str:
     """Build dynamically sized Spine panel (width = spine_mm, height = 297mm A4) with
-    FIXED Y-coordinates across all 8 volumes for unified library-shelf alignment!
+    FIXED Y-coordinates across all volumes for unified library-shelf alignment!
+    Includes clean proportional ultra-slim scaling for thin index volumes (< 15 mm).
     """
     meta = VOLUME_COVER_META[vol_num]
     cx = spine_mm / 2.0
     is_narrow = spine_mm < 40.0
-    shield_rx = min(15.0, max(7.5, spine_mm * 0.36))
-    shield_ry = 17.5
+    is_ultra_slim = spine_mm < 15.0
+    side_pad = 0.85 if is_ultra_slim else 2.2
+    if is_ultra_slim:
+        shield_rx = max(2.8, min(4.2, spine_mm * 0.36))
+        shield_ry = 13.5
+        inner_dx = 0.9
+        inner_dy = 1.6
+        stroke_outer = "0.85"
+        stroke_inner = "0.38"
+    else:
+        shield_rx = min(15.0, max(7.5, spine_mm * 0.36))
+        shield_ry = 17.5
+        inner_dx = 2.0
+        inner_dy = 2.4
+        stroke_outer = "1.3"
+        stroke_inner = "0.52"
 
     spine_svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {spine_mm:.2f} 297" width="{spine_mm:.2f}mm" height="297mm" preserveAspectRatio="none" class="cover-bg-svg">
@@ -710,17 +727,17 @@ def build_spine_html(vol_num: int, spine_mm: float, svg_prefix: str = "sp") -> s
   <rect x="0" y="0" width="{spine_mm:.2f}" height="297" fill="url(#{svg_prefix}_islamicGeo)"/>
 
   <!-- Subtle vertical side framing lines -->
-  <line x1="2.2" y1="10.5" x2="2.2" y2="286.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.55" opacity="0.72"/>
-  <line x1="{spine_mm - 2.2:.2f}" y1="10.5" x2="{spine_mm - 2.2:.2f}" y2="286.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.55" opacity="0.72"/>
+  <line x1="{side_pad:.2f}" y1="10.5" x2="{side_pad:.2f}" y2="286.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.45" opacity="0.72"/>
+  <line x1="{spine_mm - side_pad:.2f}" y1="10.5" x2="{spine_mm - side_pad:.2f}" y2="286.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.45" opacity="0.72"/>
 
-  <!-- FIXED TOP DECORATIVE BAND (y = 14..30mm across all 8 volumes — uniform gold!) -->
+  <!-- FIXED TOP DECORATIVE BAND (y = 14..30mm across all volumes — uniform gold!) -->
   <rect x="0" y="14.2" width="{spine_mm:.2f}" height="1.8" fill="#DFBB52"/>
   <rect x="0" y="14.2" width="{spine_mm:.2f}" height="0.45" fill="#FAF0C3" opacity="0.85"/>
   <rect x="0" y="17.3" width="{spine_mm:.2f}" height="9.2" fill="#2E050C" opacity="0.78"/>
   <rect x="0" y="27.8" width="{spine_mm:.2f}" height="1.8" fill="#DFBB52"/>
   <rect x="0" y="27.8" width="{spine_mm:.2f}" height="0.45" fill="#FAF0C3" opacity="0.85"/>
 
-  <!-- FIXED VOLUME SHIELD BAND (centered at y = 216.5mm across all 8 volumes!) -->
+  <!-- FIXED VOLUME SHIELD BAND (centered at y = 216.5mm across all volumes!) -->
   <rect x="0" y="193.5" width="{spine_mm:.2f}" height="1.15" fill="#E6C667"/>
   <rect x="0" y="238.8" width="{spine_mm:.2f}" height="1.15" fill="#E6C667"/>
   <path d="M {cx:.2f},{216.5 - shield_ry:.2f}
@@ -729,16 +746,16 @@ def build_spine_html(vol_num: int, spine_mm: float, svg_prefix: str = "sp") -> s
            L {cx:.2f},{216.5 + shield_ry:.2f}
            L {cx - shield_rx:.2f},{216.5 + shield_ry * 0.45:.2f}
            L {cx - shield_rx:.2f},{216.5 - shield_ry * 0.45:.2f} Z"
-        fill="url(#{svg_prefix}_medallionBg)" stroke="#E4C158" stroke-width="1.3"/>
-  <path d="M {cx:.2f},{216.5 - shield_ry + 2.4:.2f}
-           L {cx + shield_rx - 2.0:.2f},{216.5 - shield_ry * 0.45 + 1.2:.2f}
-           L {cx + shield_rx - 2.0:.2f},{216.5 + shield_ry * 0.45 - 1.2:.2f}
-           L {cx:.2f},{216.5 + shield_ry - 2.4:.2f}
-           L {cx - shield_rx + 2.0:.2f},{216.5 + shield_ry * 0.45 - 1.2:.2f}
-           L {cx - shield_rx + 2.0:.2f},{216.5 - shield_ry * 0.45 + 1.2:.2f} Z"
-        fill="none" stroke="#F5DF98" stroke-width="0.52" opacity="0.88"/>
+        fill="url(#{svg_prefix}_medallionBg)" stroke="#E4C158" stroke-width="{stroke_outer}"/>
+  <path d="M {cx:.2f},{216.5 - shield_ry + inner_dy:.2f}
+           L {cx + shield_rx - inner_dx:.2f},{216.5 - shield_ry * 0.45 + inner_dy * 0.5:.2f}
+           L {cx + shield_rx - inner_dx:.2f},{216.5 + shield_ry * 0.45 - inner_dy * 0.5:.2f}
+           L {cx:.2f},{216.5 + shield_ry - inner_dy:.2f}
+           L {cx - shield_rx + inner_dx:.2f},{216.5 + shield_ry * 0.45 - inner_dy * 0.5:.2f}
+           L {cx - shield_rx + inner_dx:.2f},{216.5 - shield_ry * 0.45 + inner_dy * 0.5:.2f} Z"
+        fill="none" stroke="#F5DF98" stroke-width="{stroke_inner}" opacity="0.88"/>
 
-  <!-- FIXED BOTTOM DECORATIVE BAND (y = 267..283mm across all 8 volumes — uniform gold!) -->
+  <!-- FIXED BOTTOM DECORATIVE BAND (y = 267..283mm across all volumes — uniform gold!) -->
   <rect x="0" y="267.3" width="{spine_mm:.2f}" height="1.65" fill="#DFBB52"/>
   <rect x="0" y="267.3" width="{spine_mm:.2f}" height="0.42" fill="#FAF0C3" opacity="0.85"/>
   <rect x="0" y="281.3" width="{spine_mm:.2f}" height="1.65" fill="#DFBB52"/>
@@ -746,15 +763,29 @@ def build_spine_html(vol_num: int, spine_mm: float, svg_prefix: str = "sp") -> s
 </svg>
 """
 
-    if is_narrow:
+    if is_ultra_slim:
+        title_block = f"""
+    <div class="sp-title-vertical" style="width:{spine_mm:.2f}mm;">
+      <div class="sp-v-main" style="font-size:11.5pt;">{esc(MAIN_TITLE_LINE1)} {esc(MAIN_TITLE_LINE2)}</div>
+    </div>
+"""
+        top_txt = "الموسوعة"
+        top_style = f"width:{spine_mm:.2f}mm;font-size:5.8pt;"
+        badge_font = "9pt"
+        author_block = (
+            f'<div class="sp-author" style="width:{spine_mm:.2f}mm;font-size:4.7pt;line-height:1.35;'
+            f'top:270.4mm;height:10mm;white-space:normal;">عبدالله أحمد<br>الحريتي</div>'
+        )
+    elif is_narrow:
         title_block = f"""
     <div class="sp-title-vertical" style="width:{spine_mm:.2f}mm;">
       <div class="sp-v-main">{esc(MAIN_TITLE_LINE1)} {esc(MAIN_TITLE_LINE2)}</div>
     </div>
 """
         top_txt = "الموسوعة"
-        auth_font = "7.5pt"
+        top_style = f"width:{spine_mm:.2f}mm;"
         badge_font = "14pt" if len(meta["spine_num"]) <= 2 else "9.5pt"
+        author_block = f'<div class="sp-author" style="width:{spine_mm:.2f}mm;font-size:7.5pt;">{esc(AUTHOR_NAME)}</div>'
     else:
         t_size = min(24.0, max(12.5, spine_mm * 0.22))
         s_size = min(14.0, max(9.5, spine_mm * 0.14))
@@ -766,16 +797,18 @@ def build_spine_html(vol_num: int, spine_mm: float, svg_prefix: str = "sp") -> s
     </div></div>
 """
         top_txt = ENCYCLOPEDIA_HDR
+        top_style = f"width:{spine_mm:.2f}mm;"
         auth_font = f"{min(12.0, max(8.5, spine_mm * 0.13)):.1f}pt"
         badge_font = "18pt" if len(meta["spine_num"]) <= 2 else "12pt"
+        author_block = f'<div class="sp-author" style="width:{spine_mm:.2f}mm;font-size:{auth_font};">{esc(AUTHOR_NAME)}</div>'
 
     return f"""
 <div class="spine-panel" style="width:{spine_mm:.2f}mm;">
   {spine_svg}
-  <div class="sp-top-lbl" style="width:{spine_mm:.2f}mm;">{esc(top_txt)}</div>
+  <div class="sp-top-lbl" style="{top_style}">{esc(top_txt)}</div>
   {title_block}
   <div class="sp-shield-txt" style="width:{spine_mm:.2f}mm;font-size:{badge_font};">{esc(meta["spine_num"])}</div>
-  <div class="sp-author" style="width:{spine_mm:.2f}mm;font-size:{auth_font};">{esc(AUTHOR_NAME)}</div>
+  {author_block}
 </div>
 """
 
@@ -1226,18 +1259,19 @@ def render_pdf_to_png(pdf_path: str, out_png_path: str, dpi: int = 300, page_num
 
 def build_previews(results: list[dict]) -> None:
     """Create composite visual preview sheets in tatawwur_covers/previews/:
-    1. all_8_front_covers_grid.png (2x4 RTL grid of all 8 front covers)
-    2. all_8_spines_shelf_preview.png (library-shelf alignment lineup of all 8 spines)
-    3. sample_print_spread_vol0.png & sample_print_spread_vol8.png (full spreads with bleed & marks)
+    1. all_front_covers_grid.png (RTL grid of all front covers in exact A4 aspect ratio)
+    2. all_spines_shelf_preview.png (library-shelf alignment lineup of all spines)
+    3. sample_print_spread_vol1.png & sample_print_spread_index.png (full spreads with bleed & marks)
     """
     os.makedirs(PREVIEWS_DIR, exist_ok=True)
+    n_vols = len(results)
 
     # 1. Composite grid of all available front covers (RTL reading order: right-to-left per row!)
-    if len(results) >= 2:
-        thumb_w, thumb_h = 520, int(520 * 240 / 170)
-        cols = min(4, len(results))
-        rows = (len(results) + cols - 1) // cols
-        pad = 36
+    if n_vols >= 2:
+        thumb_w, thumb_h = 460, int(round(460 * TRIM_H_MM / TRIM_W_MM))
+        cols = 4 if n_vols >= 8 else min(4, n_vols)
+        rows = (n_vols + cols - 1) // cols
+        pad = 32
         canvas_w = cols * thumb_w + (cols + 1) * pad
         canvas_h = rows * thumb_h + (rows + 1) * pad
         grid = Image.new("RGB", (canvas_w, canvas_h), (242, 237, 232))
@@ -1249,24 +1283,23 @@ def build_previews(results: list[dict]) -> None:
             c = (cols - 1) - (idx % cols)
             x = pad + c * (thumb_w + pad)
             y = pad + r * (thumb_h + pad)
-            # Subtle drop shadow
             shadow = Image.new("RGB", (thumb_w + 10, thumb_h + 10), (195, 188, 182))
             grid.paste(shadow, (x - 2, y + 4))
             grid.paste(img, (x, y))
 
-        grid_path = os.path.join(PREVIEWS_DIR, "all_8_front_covers_grid.png")
+        grid_path = os.path.join(PREVIEWS_DIR, "all_front_covers_grid.png")
         grid.save(grid_path, optimize=True)
-        print(f"Saved preview grid: {grid_path}", flush=True)
+        print(f"Saved preview grid ({n_vols} covers): {grid_path}", flush=True)
 
-    # 2. Sample full print spreads (vol_0 wide spine + vol_8 narrow spine)
-    for rec in results:
-        if rec["vol"] in (0, 8):
+    # 2. Sample full print spreads (first content vol + final index vol)
+    for idx_i, rec in enumerate(results):
+        if idx_i == 0 or idx_i == len(results) - 1:
             out_sp = os.path.join(PREVIEWS_DIR, f"sample_print_spread_vol{rec['vol']}.png")
             render_pdf_to_png(rec["spread_pdf"], out_sp, dpi=140, page_num=1)
             print(f"Saved spread preview: {out_sp}", flush=True)
 
-    # 3. Library-shelf spine alignment preview across all generated volumes (crop exact spine from each spread!)
-    if len(results) >= 2:
+    # 3. Library-shelf spine alignment preview across all generated volumes
+    if n_vols >= 2:
         spine_crops = []
         dpi_sp = 110
         mm_to_px = dpi_sp / 25.4
@@ -1282,7 +1315,6 @@ def build_previews(results: list[dict]) -> None:
             spine_crops.append(crop)
             os.remove(tmp_sp)
 
-        # Arrange RTL on shelf: Vol 0 on RIGHT -> Vol 8 on LEFT!
         gap_px = 6
         pad_px = 36
         h_max = max(c.height for c in spine_crops)
@@ -1293,26 +1325,24 @@ def build_previews(results: list[dict]) -> None:
             cur_x -= crop.width
             shelf.paste(crop, (cur_x, pad_px))
             cur_x -= gap_px
-        shelf_path = os.path.join(PREVIEWS_DIR, "all_8_spines_shelf_preview.png")
+        shelf_path = os.path.join(PREVIEWS_DIR, "all_spines_shelf_preview.png")
         shelf.save(shelf_path, optimize=True)
-        print(f"Saved 8-spine shelf lineup: {shelf_path}", flush=True)
+        print(f"Saved {n_vols}-spine shelf lineup: {shelf_path}", flush=True)
 
 
 WEB_THUMBS_DIR = os.path.join(ASSETS_COVERS_DIR, "tatawwur")
 
 
 def export_web_thumbnail(front_png_path: str, vol_num: int) -> tuple[str, str, float, float]:
-    """Generate lightweight 480x678 (17:24) WebP (<90 KB) and PNG fallback in assets/covers/tatawwur/."""
+    """Generate lightweight 480x678 (A4 ratio) WebP (<90 KB) and PNG fallback in assets/covers/tatawwur/."""
     os.makedirs(WEB_THUMBS_DIR, exist_ok=True)
     webp_path = os.path.join(WEB_THUMBS_DIR, f"vol_{vol_num}.webp")
     png_path = os.path.join(WEB_THUMBS_DIR, f"vol_{vol_num}.png")
     im = Image.open(front_png_path).convert("RGB").resize((480, 678), Image.Resampling.LANCZOS)
-    # Try high quality WebP first and step down slightly only if > 88 KB
     for q in (84, 78, 72, 66):
         im.save(webp_path, format="WEBP", quality=q, method=6)
         if os.path.getsize(webp_path) <= 88 * 1024:
             break
-    # Compact palette-quantized PNG fallback for maximum compatibility & small size
     im.quantize(colors=256, method=Image.Quantize.MEDIANCUT).save(png_path, format="PNG", optimize=True)
     return (
         webp_path,
@@ -1322,9 +1352,39 @@ def export_web_thumbnail(front_png_path: str, vol_num: int) -> tuple[str, str, f
     )
 
 
+def load_dynamic_cover_specs() -> list[dict]:
+    """Load specs from printed_volumes_plan.json if present and populate VOLUME_COVER_META dynamically."""
+    plan = load_printed_plan()
+    if not plan or not plan.get("volumes"):
+        return VOL_SPECS + [VOL8_SPEC]
+
+    VOLUME_COVER_META.clear()
+    specs = []
+    for v in plan["volumes"]:
+        vn = int(v["vol"])
+        if v.get("is_index_volume"):
+            scope = "٦ كشافات علمية محققة — الثبت العام للمصادر الـ ٢٤"
+        else:
+            scope = f"المسائل ({to_ar_num(v['parent_start'])}–{to_ar_num(v['parent_end'])}) — {to_ar_num(v['sub_count'])} مسألة جزئية"
+        VOLUME_COVER_META[vn] = {
+            "badge_title": v["vol_label"],
+            "subject": v["subject"],
+            "scope": scope,
+            "spine_num": v.get("spine_num", to_ar_num(vn)),
+            "spine_short_subj": v.get("spine_short_subj", v["subject"]),
+            "back_blurb": v.get("back_blurb", ""),
+        }
+        specs.append({
+            "vol": vn,
+            "title": v["title"],
+            "base_name": v["base_name"],
+        })
+    return specs
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate royal burgundy & gold covers for all 8 Tatawwur volumes.")
-    parser.add_argument("--vols", nargs="*", type=int, help="Optional subset of volumes (0,1,2,3,4,5,6,8)")
+    parser = argparse.ArgumentParser(description="Generate royal burgundy & gold A4 covers for all balanced Tatawwur volumes.")
+    parser.add_argument("--vols", nargs="*", type=int, help="Optional subset of volumes")
     parser.add_argument("--paper-thickness-mm", type=float, default=0.105, help="Single sheet thickness in mm (default: 0.105 for 80gsm chamois)")
     parser.add_argument("--custom-calligraphy", default=None, help="Optional path to custom SVG or transparent PNG for main title")
     parser.add_argument("--no-merge", action="store_true", help="Generate covers & spreads only without merging into PDF/DOCX")
@@ -1340,8 +1400,18 @@ def main() -> int:
     callig_asset = os.path.join(ASSETS_COVERS_DIR, "title_thuluth.svg")
     build_reusable_title_calligraphy_svg(callig_asset)
 
-    all_specs = VOL_SPECS + [VOL8_SPEC]
+    all_specs = load_dynamic_cover_specs()
     target_specs = [s for s in all_specs if (not args.vols or s["vol"] in args.vols)]
+
+    # Clean stale cover outputs on full regeneration
+    if not args.vols:
+        for folder, pat in (
+            (FRONT_DIR, "*.pdf"), (FRONT_DIR, "*.png"),
+            (SPREADS_DIR, "*.pdf"),
+            (WEB_THUMBS_DIR, "*.webp"), (WEB_THUMBS_DIR, "*.png"),
+        ):
+            for fp in glob.glob(os.path.join(folder, pat)):
+                os.remove(fp)
 
     results = []
     t0 = time.time()
@@ -1354,9 +1424,9 @@ def main() -> int:
 
         interior_pages = get_interior_page_count(target_pdf)
 
-        # 1. Digital Front Cover (PDF 17x24cm + PNG 300 DPI)
-        front_pdf = os.path.join(FRONT_DIR, f"cover_front_vol_{vn}_{base}.pdf")
-        front_png = os.path.join(FRONT_DIR, f"cover_front_vol_{vn}_{base}.png")
+        # 1. Digital Front Cover (PDF A4 210x297mm + PNG 300 DPI)
+        front_pdf = os.path.join(FRONT_DIR, f"cover_front_vol_{vn:02d}_{base}.pdf")
+        front_png = os.path.join(FRONT_DIR, f"cover_front_vol_{vn:02d}_{base}.png")
         front_html = build_front_digital_html(vn, args.custom_calligraphy)
         weasyprint.HTML(string=front_html).write_pdf(front_pdf)
         render_pdf_to_png(front_pdf, front_png, dpi=300, page_num=1)
@@ -1365,7 +1435,7 @@ def main() -> int:
         thumb_webp, thumb_png, thumb_webp_kb, thumb_png_kb = export_web_thumbnail(front_png, vn)
 
         # 2. Full Print Spread PDF (Front + Dynamic Spine + Back + 3mm Bleed + Crop/Fold Marks)
-        spread_pdf = os.path.join(SPREADS_DIR, f"cover_spread_vol_{vn}_{base}.pdf")
+        spread_pdf = os.path.join(SPREADS_DIR, f"cover_spread_vol_{vn:02d}_{base}.pdf")
         spread_html, spine_mm, trim_w, sheet_w = build_print_spread_html(
             vn, interior_pages, args.paper_thickness_mm, args.custom_calligraphy
         )
@@ -1402,7 +1472,7 @@ def main() -> int:
         }
         results.append(rec)
         print(
-            f"  [vol_{vn}] interior={interior_pages:4d}p | spine={spine_mm:6.2f}mm | "
+            f"  [vol_{vn:02d}] interior={interior_pages:4d}p | spine={spine_mm:5.2f}mm | "
             f"thumb={thumb_webp_kb}KB(webp)/{thumb_png_kb}KB(png) | "
             f"merged_pdf={merged_pdf_mb}MB ({merged_pdf_pages}p) | merged_docx={merged_docx_mb}MB",
             flush=True,
@@ -1410,7 +1480,6 @@ def main() -> int:
 
     build_previews(results)
 
-    # Save cover build manifest JSON in assets/covers/
     manifest_out = os.path.join(ASSETS_COVERS_DIR, "covers_manifest.json")
     with open(manifest_out, "w", encoding="utf-8") as f:
         json.dump(

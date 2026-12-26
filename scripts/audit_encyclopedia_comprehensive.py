@@ -308,6 +308,12 @@ def main():
     tw_unpara_items = 0
     tw_strict_unbal = 0
     tw_editorial_paren_unbal = 0
+    tw_q_marks = 0
+    tw_q_chars = 0
+    tw_prose_marks = 0
+    tw_prose_chars = 0
+    TASH_RE = re.compile(r'[\u064B-\u0652\u0670]')
+    QSPAN_RE = re.compile(r'﴿[^﴾]+﴾')
 
     tw_vol_files = sorted(glob.glob(os.path.join(REPO, 'data/tatawwur/vol_*.js')))
     if len(tw_vol_files) != 7:
@@ -330,7 +336,7 @@ def main():
             for rf in tw_req_fields:
                 if rf not in x or x[rf] in (None, ''):
                     tw_schema_issues += 1
-            if ref_matn and x.get('futuhi_matn') != ref_matn.get(sid):
+            if ref_matn and TASH_RE.sub('', str(x.get('futuhi_matn', ''))) != TASH_RE.sub('', str(ref_matn.get(sid, ''))):
                 tw_matn_mismatches += 1
             entries = x.get('entries') or []
             v_entries += len(entries)
@@ -377,30 +383,44 @@ def main():
                 if ub:
                     tw_strict_unbal += 1
                     failures.append(f"tatawwur entry unbal vol_{vnum} {sid}[{ei}]: {ub}")
+                for qm in QSPAN_RE.finditer(vt):
+                    tw_q_marks += len(TASH_RE.findall(qm.group(0)))
+                    tw_q_chars += len(qm.group(0))
+                vt_no_q = QSPAN_RE.sub('', vt)
+                tw_prose_marks += len(TASH_RE.findall(vt_no_q))
+                tw_prose_chars += len(vt_no_q)
         print(f"  - vol_{vnum}.js  : subs={len(v_items):3d}, entries={v_entries:4d}")
 
+    q_pct = 100.0 * tw_q_marks / max(1, tw_q_chars)
+    prose_pct = 100.0 * tw_prose_marks / max(1, tw_prose_chars)
     print(f"  => TOTAL TATAWWUR: volumes={len(tw_vol_files)}, parents={len(tw_parents)}/150, subs={len(tw_sub_ids)}/576 (unique={len(set(tw_sub_ids))}), entries={tw_total_entries:,}, sources={len(tw_sources)}/24")
-    print(f"  => INTEGRITY     : manifest_mismatch={tw_manifest_mismatches}, matn_mismatch={tw_matn_mismatches}, kawkab_missing={tw_kawkab_missing}, tahbir_missing={tw_tahbir_missing}, order={tw_order_issues}, schema={tw_schema_issues}")
+    print(f"  => INTEGRITY     : manifest_mismatch={tw_manifest_mismatches}, matn_base_mismatch={tw_matn_mismatches}, kawkab_missing={tw_kawkab_missing}, tahbir_missing={tw_tahbir_missing}, order={tw_order_issues}, schema={tw_schema_issues}")
     print(f"  => HYGIENE       : ctrl={tw_ctrl}, _NUM_={tw_num}, raw_fn={tw_fn}, raw_pfn={tw_pfn}, unpara_items={tw_unpara_items}, strict_unbal={tw_strict_unbal}")
+    print(f"  => TASHKEEL      : Quran ﴿...﴾={q_pct:.2f}% (full), Non-Quran prose={prose_pct:.2f}% (mushkil-only)")
+    if q_pct < 25.0 or prose_pct > 5.0:
+        failures.append(f"Tatawwur tashkeel ratio out of bounds: quran={q_pct:.2f}%, prose={prose_pct:.2f}%")
     if len(tw_parents) != 150 or len(tw_sub_ids) != 576 or len(set(tw_sub_ids)) != 576 or len(tw_sources) != 24:
         failures.append(f"Tatawwur coverage mismatch: parents={len(tw_parents)}, subs={len(tw_sub_ids)}, sources={len(tw_sources)}")
     if any([tw_manifest_mismatches, tw_matn_mismatches, tw_kawkab_missing, tw_tahbir_missing, tw_order_issues, tw_schema_issues, tw_ctrl, tw_num, tw_fn, tw_pfn, tw_unpara_items, tw_strict_unbal]):
         failures.append("Tatawwur integrity/hygiene check failed")
 
-    # 5b. Audit Printed Library (8 volumes: PDF, DOCX, WebP <= 90 KB, PNG fallback)
+    # 5b. Audit Dynamic Balanced Printed Library (K content vols ~600p + 1 Index vol: PDF, DOCX, WebP <= 90 KB, PNG)
     plib_match = re.search(r'window\.TATAWWUR_PRINTED_LIBRARY\s*=\s*(\[)', ms)
     plib_ok_count = 0
     if not plib_match:
         failures.append("Tatawwur Printed Library: window.TATAWWUR_PRINTED_LIBRARY missing in manifest.js")
     else:
         plib = dec.raw_decode(ms, plib_match.start(1))[0]
+        plan_path = os.path.join(REPO, 'data/tatawwur/printed_volumes_plan.json')
+        expected_vols = [int(v['vol']) for v in json.load(open(plan_path, encoding='utf-8'))['volumes']] if os.path.exists(plan_path) else list(range(1, len(plib) + 1))
         plib_vols = [int(v.get('vol', -1)) for v in plib]
-        if plib_vols != [0, 1, 2, 3, 4, 5, 6, 8]:
-            failures.append(f"Tatawwur Printed Library: expected vols [0,1,2,3,4,5,6,8], got {plib_vols}")
+        if plib_vols != expected_vols or len(plib_vols) < 8:
+            failures.append(f"Tatawwur Printed Library: expected vols {expected_vols}, got {plib_vols}")
         max_gh_bytes = 100 * 1024 * 1024
         max_webp_bytes = 90 * 1024
         max_webp_seen = 0
         max_pdf_seen = 0
+        content_pages = []
         for v in plib:
             vlabel = f"vol_{v.get('vol')}"
             entry_ok = True
@@ -422,9 +442,20 @@ def main():
                         entry_ok = False
                 if fk == 'pdf':
                     max_pdf_seen = max(max_pdf_seen, sz)
+            if not v.get('isIndexVolume'):
+                pgs = int(v.get('pages', 0))
+                content_pages.append(pgs)
+                if pgs < 450 or pgs > 740:
+                    failures.append(f"Printed Library {vlabel} unbalanced page count: {pgs}p (expected ~600p)")
+                    entry_ok = False
             if entry_ok:
                 plib_ok_count += 1
-        print(f"  => PRINTED LIB   : {plib_ok_count}/8 volumes verified (PDF + DOCX + WebP <= {max_webp_seen/1024:.1f} KB + PNG, max PDF {max_pdf_seen/(1024*1024):.2f} MB < 100 MB)")
+        min_p = min(content_pages) if content_pages else 0
+        max_p = max(content_pages) if content_pages else 0
+        print(
+            f"  => PRINTED LIB   : {plib_ok_count}/{len(expected_vols)} balanced volumes verified "
+            f"(content {min_p}–{max_p}p, WebP <= {max_webp_seen/1024:.1f} KB, max PDF {max_pdf_seen/(1024*1024):.2f} MB < 100 MB)"
+        )
 
     # 6. Frontend CSS/JS wiring & Node syntax validation
     print("\n[6/6] Auditing frontend CSS/JS wiring & syntax (node --check) ...")
@@ -441,6 +472,7 @@ def main():
         ('Global Search indexes footnotes', 'findFnMatch' in html and 'fayd_alkhabir' in html and 'shuruhMatches' in html),
         ('Global Search indexes Tatawwur', 'tatawwurRes' in html and 'openGlobalResultTatawwur' in html and 'triggerDeepTatawwurSearchFromGlobal' in html),
         ('Printed Library modal CSS/JS wired', '#twPrintedLibDialog' in html and 'openPrintedLibrary' in tw_ui_src and 'twPrintedLibDialog' in tw_ui_src),
+        ('Project Intro modal CSS/JS wired', '#twProjectIntroDialog' in html and 'openProjectIntro' in tw_ui_src and 'TATAWWUR_PROJECT_INTRO' in ms),
         ('Service Worker Network-Only PDF/DOCX', '/tatawwur_pdf/' in sw_src and '/tatawwur_docx/' in sw_src and '/tatawwur_covers/' in sw_src),
     ]
     for label, ok in css_checks:

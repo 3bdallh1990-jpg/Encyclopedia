@@ -29,13 +29,51 @@ DOCX_DIR = os.path.join(REPO_DIR, "tatawwur_docx")
 
 BURGUNDY_HEX = "800020"
 BURGUNDY_RGB = RGBColor(0x80, 0x00, 0x20)
+QURAN_HEX = "14532D"
+QURAN_RGB = RGBColor(0x14, 0x53, 0x2D)
 DARK_RGB = RGBColor(0x1A, 0x1A, 0x1A)
 MUTED_RGB = RGBColor(0x4A, 0x4A, 0x4A)
 
+PRINTED_PLAN_PATH = os.path.join(DATA_DIR, "printed_volumes_plan.json")
+
 AUTHOR_LINE = "إعداد: عبدالله أحمد الحريتي"
+AUTHOR_NAME_PLAIN = "عبدالله أحمد الحريتي"
 DATE_LINE = "١٤٤٨ هـ / ٢٠٢٦ م"
 ENCYCLOPEDIA_TITLE = "موسوعة الأصول الحنبلية"
 SERIES_TITLE = "تطور المسائل الأصولية عند الحنابلة"
+
+AR_ORDINALS = {
+    1: "الأول",
+    2: "الثاني",
+    3: "الثالث",
+    4: "الرابع",
+    5: "الخامس",
+    6: "السادس",
+    7: "السابع",
+    8: "الثامن",
+    9: "التاسع",
+    10: "العاشر",
+    11: "الحادي عشر",
+    12: "الثاني عشر",
+    13: "الثالث عشر",
+    14: "الرابع عشر",
+    15: "الخامس عشر",
+    16: "السادس عشر",
+    17: "السابع عشر",
+    18: "الثامن عشر",
+    19: "التاسع عشر",
+    20: "العشرون",
+}
+
+
+def ar_vol_ordinal(n: int) -> str:
+    return AR_ORDINALS.get(int(n), to_ar_num(n))
+
+
+def load_printed_plan(path: str = PRINTED_PLAN_PATH) -> dict | None:
+    if os.path.exists(path):
+        return json.load(open(path, encoding="utf-8"))
+    return None
 
 VOL_SPECS = [
     {
@@ -123,8 +161,26 @@ def to_ar_num(val) -> str:
     return s.translate(_AR_TRANS)
 
 
+QURAN_SPLIT_RE = re.compile(r"(﴿[^﴾]+﴾)")
+
+
 def esc(val: str) -> str:
     return html_lib.escape(str(val or ""), quote=True)
+
+
+def esc_with_quran(val: str) -> str:
+    """Escape HTML and style ﴿...﴾ Quranic spans with dignified Quranic typography & color."""
+    s = str(val or "")
+    if "﴿" not in s:
+        return esc(s)
+    parts = QURAN_SPLIT_RE.split(s)
+    out = []
+    for seg in parts:
+        if seg.startswith("﴿") and seg.endswith("﴾"):
+            out.append(f'<span class="quran-ayah">{esc(seg)}</span>')
+        else:
+            out.append(esc(seg))
+    return "".join(out)
 
 
 def ar_sort_key(text: str) -> str:
@@ -149,6 +205,20 @@ def load_vol_items(vol_num: int) -> list:
     if not raw.startswith(prefix) or not raw.endswith(");"):
         raise ValueError(f"Unexpected wrapper in {path}")
     return json.loads(raw[len(prefix):-2])
+
+
+def load_all_items_continuous() -> list:
+    """Load all 576 sub-issues across vol_0..vol_6 ordered strictly by (parent_id, sub_num)."""
+    all_items = []
+    for vn in range(7):
+        all_items.extend(load_vol_items(vn))
+
+    def _key(it):
+        parts = [int(p) for p in str(it.get("sub_id", "0.0")).split(".")]
+        return (int(it.get("parent_id", parts[0])), parts[1] if len(parts) > 1 else 0)
+
+    all_items.sort(key=_key)
+    return all_items
 
 
 # Canonical 24 classical Hanbali sources in Chicago Style,
@@ -307,6 +377,45 @@ CHICAGO_BIBLIOGRAPHY_24 = [
 ]
 # Guarantee strict alphabetical order by book title (ignoring leading ال)
 CHICAGO_BIBLIOGRAPHY_24.sort(key=lambda pair: ar_sort_key(pair[0]))
+
+SOURCE_KEY_TO_BIB_TITLE = {
+    "usul_ibn_muflih": "أصول الفقه",
+    "ilam_muwaqqiin": "إعلام الموقعين عن رب العالمين",
+    "bulbul": "البلبل في أصول الفقه (مختصر الروضة)",
+    "tahbir": "التحبير شرح التحرير في أصول الفقه",
+    "tahrir_manqul": "تحرير المنقول وتهذيب علم الأصول",
+    "qawaid_ibn_rajab": "تقرير القواعد وتحرير الفوائد (قواعد ابن رجب)",
+    "tamhid": "التمهيد في أصول الفقه",
+    "tahdhib_ajwibah": "تهذيب الأجوبة",
+    "jami_ahmad": "الجامع لعلوم الإمام أحمد — أصول الفقه",
+    "risalat_ukbari": "رسالة في أصول الفقه",
+    "rawdah": "روضة الناظر وجنة المناظر في أصول الفقه",
+    "sharh_kawkab": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+    "sharh_jarai": "شرح مختصر أصول الفقه",
+    "sharh_rawdah": "شرح مختصر الروضة",
+    "uddah": "العدة في أصول الفقه",
+    "ghayat_sul": "غاية السول إلى علم الأصول",
+    "majma_usul": "قواعد أصول الفقه التي يعلم منها حاله (مجمع الأصول)",
+    "qawaid_baghdadi": "قواعد الأصول ومعاقد الفصول",
+    "qawaid_lahham": "القواعد والفوائد الأصولية وما يتبعها من الأحكام الفرعية",
+    "majmu_fatawa": "مجموع الفتاوى",
+    "mukhtasar_lahham": "المختصر في أصول الفقه على مذهب الإمام أحمد بن حنبل",
+    "riwayatayn": "المسائل الأصولية من كتاب الروايتين والوجهين",
+    "musawwadah": "المسودة في أصول الفقه",
+    "wadih": "الواضح في أصول الفقه",
+}
+
+
+def get_chicago_bib_entries(used_source_keys: set[str] | None = None) -> list[tuple[str, str]]:
+    """Return Chicago-style bibliography entries sorted alphabetically by title,
+    filtered to used_source_keys when provided (or all 24 when None).
+    """
+    if not used_source_keys:
+        return list(CHICAGO_BIBLIOGRAPHY_24)
+    allowed_titles = {SOURCE_KEY_TO_BIB_TITLE[k] for k in used_source_keys if k in SOURCE_KEY_TO_BIB_TITLE}
+    if not allowed_titles:
+        return list(CHICAGO_BIBLIOGRAPHY_24)
+    return [pair for pair in CHICAGO_BIBLIOGRAPHY_24 if pair[0] in allowed_titles]
 
 
 def split_author_death(author_str: str) -> tuple[str, str]:
@@ -858,6 +967,96 @@ body {
   margin-bottom: 0;
 }
 
+/* Dignified Quranic verse styling (full Mushaf vocalization stands out clearly) */
+.quran-ayah {
+  font-family: "Amiri Quran", "Amiri", serif;
+  color: #14532D;
+  font-weight: 400;
+}
+
+/* Formatted Justified Volume Introduction & Author Signature */
+.intro-section {
+  width: 100%;
+  string-set: chap attr(data-chap);
+  padding: 0.25cm 0.1cm 0.2cm 0.1cm;
+}
+.intro-title {
+  font-size: 17pt;
+  font-weight: 700;
+  color: #6B1426;
+  text-align: center;
+  margin: 0 0 0.25cm 0;
+  padding-bottom: 6pt;
+  border-bottom: 1.4pt solid #C59B27;
+  line-height: 1.45;
+  page-break-after: avoid;
+}
+.intro-basmala {
+  font-family: "Amiri Quran", "Amiri", serif;
+  font-size: 15pt;
+  color: #14532D;
+  text-align: center;
+  margin: 0.35cm 0 0.45cm 0;
+  line-height: 1.8;
+  page-break-after: avoid;
+}
+.intro-subhead {
+  font-size: 13.5pt;
+  font-weight: 700;
+  color: #6B1426;
+  text-align: right;
+  margin: 0.45cm 0 0.2cm 0;
+  padding: 2pt 8pt 2pt 0;
+  border-right: 3pt solid #C59B27;
+  line-height: 1.5;
+  page-break-after: avoid;
+}
+p.intro-p {
+  direction: rtl;
+  font-size: 12.2pt;
+  text-align: justify;
+  text-align-last: right;
+  text-indent: 0.6cm;
+  line-height: 1.85;
+  margin: 0 0 10pt 0;
+  color: #141414;
+}
+.intro-tail {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.intro-signature-wrap {
+  margin-top: 0.65cm;
+  display: flex;
+  justify-content: flex-end;
+  direction: rtl;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.intro-signature {
+  display: inline-block;
+  text-align: center;
+  min-width: 5.8cm;
+  padding-top: 6pt;
+  border-top: 0.85pt solid #C59B27;
+}
+.intro-sig-role {
+  font-size: 12.2pt;
+  font-weight: 700;
+  color: #6B1426;
+  line-height: 1.6;
+  margin: 0;
+  text-align: center;
+}
+.intro-sig-name {
+  font-size: 13.5pt;
+  font-weight: 700;
+  color: #141414;
+  line-height: 1.65;
+  margin: 2pt 0 0 0;
+  text-align: center;
+}
+
 /* Preface body paragraphs */
 p.body-p {
   font-size: 12pt;
@@ -865,6 +1064,7 @@ p.body-p {
   text-indent: 0.5cm;
   margin: 0 0 5pt 0;
   text-align: justify;
+  text-align-last: right;
 }
 
 /* Bibliography */
@@ -935,7 +1135,7 @@ p.body-p {
   content: "ص " target-counter(attr(href), page, arabic-indic);
 }
 
-/* Volume 8 Index Styles (Full 18.4cm width, clean hanging indent) */
+/* Volume Index Styles (Full 18.4cm width, clean hanging indent) */
 .idx-section-intro {
   font-size: 11.5pt;
   color: #333333;
@@ -994,7 +1194,7 @@ p.body-p {
 .idx-quran-ayah {
   font-family: "Amiri Quran", "Amiri", serif;
   font-size: 11.5pt;
-  color: #141414;
+  color: #14532D;
 }
 .idx-surah-hdr {
   font-size: 12pt;
@@ -1071,15 +1271,98 @@ def build_cover_html(vol_title: str, subtitle: str, stats_line: str) -> str:
 """
 
 
-def build_chicago_bib_html(section_id: str = "sec-bib") -> str:
+def build_volume_intro_html(
+    section_id: str,
+    heading_title: str,
+    chap_hdr: str,
+    paragraphs: list[str],
+) -> str:
+    """Build formatted justified volume introduction with centered burgundy heading,
+    standalone Quranic Basmala, 4-5 justified RTL paragraphs, and left-aligned signature
+    ('إعداد' / 'عبدالله أحمد الحريتي') bound to the closing paragraph.
+    """
+    lead_ps = paragraphs[:-1] if len(paragraphs) > 1 else []
+    last_p = paragraphs[-1] if paragraphs else ""
+    lead_html = "\n".join(f'  <p class="intro-p">{esc_with_quran(p)}</p>' for p in lead_ps)
+    return f"""
+<section id="{esc(section_id)}" class="intro-section" data-chap="{esc(chap_hdr)}">
+  <h1 class="intro-title">{esc(heading_title)}</h1>
+  <div class="intro-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+{lead_html}
+  <div class="intro-tail">
+    <p class="intro-p">{esc_with_quran(last_p)}</p>
+    <div class="intro-signature-wrap">
+      <div class="intro-signature">
+        <p class="intro-sig-role">إعداد</p>
+        <p class="intro-sig-name">{esc(AUTHOR_NAME_PLAIN)}</p>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
+
+def build_project_intro_html(section_id: str, intro_data: dict) -> str:
+    """Build Volume 1 structured 'مقدمة المشروع ومنهج العمل' (4-5 pages) with centered burgundy title,
+    standalone Basmala, opening paragraphs, 5 serene subheadings with justified RTL paragraphs,
+    and bottom-left closing signature ('إعداد' / 'عبدالله أحمد الحريتي') bound to the closing paragraph.
+    """
+    title = intro_data["title"]
+    chap_hdr = intro_data.get("chap_hdr", title)
+    basmala = intro_data.get("basmala", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ")
+    opening = intro_data.get("opening_paragraphs", [])
+    sections = intro_data.get("sections", [])
+
+    body_parts = []
+    for p in opening:
+        body_parts.append(f'  <p class="intro-p">{esc_with_quran(p)}</p>')
+
+    for si, sec in enumerate(sections):
+        is_last_sec = si == len(sections) - 1
+        body_parts.append(f'  <h2 class="intro-subhead">{esc(sec["heading"])}</h2>')
+        ps = sec.get("paragraphs", [])
+        if not is_last_sec:
+            for p in ps:
+                body_parts.append(f'  <p class="intro-p">{esc_with_quran(p)}</p>')
+        else:
+            for p in ps[:-1]:
+                body_parts.append(f'  <p class="intro-p">{esc_with_quran(p)}</p>')
+            last_p = ps[-1] if ps else ""
+            body_parts.append(
+                '  <div class="intro-tail">\n'
+                f'    <p class="intro-p">{esc_with_quran(last_p)}</p>\n'
+                '    <div class="intro-signature-wrap">\n'
+                '      <div class="intro-signature">\n'
+                '        <p class="intro-sig-role">إعداد</p>\n'
+                f'        <p class="intro-sig-name">{esc(AUTHOR_NAME_PLAIN)}</p>\n'
+                '      </div>\n'
+                '    </div>\n'
+                '  </div>'
+            )
+
+    return (
+        f'<section id="{esc(section_id)}" class="intro-section" data-chap="{esc(chap_hdr)}">\n'
+        f'  <h1 class="intro-title">{esc(title)}</h1>\n'
+        f'  <div class="intro-basmala">{esc(basmala)}</div>\n'
+        + "\n".join(body_parts)
+        + "\n</section>\n"
+    )
+
+
+def build_chicago_bib_html(section_id: str = "sec-bib", used_source_keys: set[str] | None = None) -> str:
+    entries = get_chicago_bib_entries(used_source_keys)
+    sub_lbl = (
+        f"مصادر هذا المجلد التراثية ({to_ar_num(len(entries))} مصدراً حنبلياً) مرتبة هجائياً بحسب عنوان الكتاب (على نمط شيكاغو)"
+        if used_source_keys
+        else "أربعة وعشرون مصدراً حنبلياً تراثياً مرتبة هجائياً بحسب عنوان الكتاب (على نمط شيكاغو)"
+    )
     parts = [
         f'<div id="{section_id}" class="chapter-banner" data-chap="ثبت المصادر والمراجع">'
         '<h1>ثبت المصادر والمراجع المعتمدة</h1>'
-        '<div class="chapter-sub">أربعة وعشرون مصدراً حنبلياً تراثياً مرتّبة هجائياً بحسب عنوان الكتاب (على نمط شيكاغو)</div>'
+        f'<div class="chapter-sub">{esc(sub_lbl)}</div>'
         '</div>'
     ]
-    for i, (title, entry) in enumerate(CHICAGO_BIBLIOGRAPHY_24, 1):
-        # Highlight title inside entry
+    for i, (title, entry) in enumerate(entries, 1):
         highlighted = esc(entry)
         t_esc = esc(title.split(" (")[0])
         if t_esc in highlighted:
@@ -1090,8 +1373,8 @@ def build_chicago_bib_html(section_id: str = "sec-bib") -> str:
 
 # ===================== Word (DOCX) Builder =====================
 
-def _set_run_amiri(run, size_pt: float, bold: bool = False, color: RGBColor = DARK_RGB):
-    run.font.name = "Amiri"
+def _set_run_amiri(run, size_pt: float, bold: bool = False, color: RGBColor = DARK_RGB, font_name: str = "Amiri"):
+    run.font.name = font_name
     run.font.size = Pt(size_pt)
     run.bold = bold
     run.font.color.rgb = color
@@ -1100,10 +1383,10 @@ def _set_run_amiri(run, size_pt: float, bold: bool = False, color: RGBColor = DA
     if rFonts is None:
         rFonts = OxmlElement("w:rFonts")
         rPr.insert(0, rFonts)
-    rFonts.set(qn("w:ascii"), "Amiri")
-    rFonts.set(qn("w:hAnsi"), "Amiri")
-    rFonts.set(qn("w:cs"), "Amiri")
-    rFonts.set(qn("w:eastAsia"), "Amiri")
+    rFonts.set(qn("w:ascii"), font_name)
+    rFonts.set(qn("w:hAnsi"), font_name)
+    rFonts.set(qn("w:cs"), font_name)
+    rFonts.set(qn("w:eastAsia"), font_name)
     # Set complex script font size & bold so RTL Arabic renders at exact size in Word
     szCs = rPr.find(qn("w:szCs"))
     if szCs is None:
@@ -1127,6 +1410,35 @@ def _set_para_rtl(p):
     if bidi is None:
         bidi = OxmlElement("w:bidi")
         pPr.append(bidi)
+
+
+def _set_para_justify_rtl(p):
+    """Set RTL bidi and explicit OOXML justified alignment (<w:jc w:val='both'/>)."""
+    _set_para_rtl(p)
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    pPr = p._p.get_or_add_pPr()
+    jc = pPr.find(qn("w:jc"))
+    if jc is None:
+        jc = OxmlElement("w:jc")
+        pPr.append(jc)
+    jc.set(qn("w:val"), "both")
+
+
+def _add_runs_with_quran(p, text: str, size_pt: float, bold: bool = False, color: RGBColor = DARK_RGB):
+    """Add text runs to paragraph p, rendering ﴿...﴾ spans in dignified Quranic emerald & Amiri Quran."""
+    s = str(text or "")
+    if "﴿" not in s:
+        r = p.add_run(s)
+        _set_run_amiri(r, size_pt, bold=bold, color=color)
+        return
+    for seg in QURAN_SPLIT_RE.split(s):
+        if not seg:
+            continue
+        r = p.add_run(seg)
+        if seg.startswith("﴿") and seg.endswith("﴾"):
+            _set_run_amiri(r, size_pt, bold=False, color=QURAN_RGB, font_name="Amiri Quran")
+        else:
+            _set_run_amiri(r, size_pt, bold=bold, color=color)
 
 
 def _add_page_field_run(p, size_pt: float = 10.5):
@@ -1524,8 +1836,7 @@ class DocxBookBuilder:
         pm_txt.paragraph_format.space_before = Pt(0)
         pm_txt.paragraph_format.space_after = Pt(0)
         pm_txt.paragraph_format.line_spacing = 1.45
-        rm_txt = pm_txt.add_run(matn_joined)
-        _set_run_amiri(rm_txt, 13.5, bold=True, color=DARK_RGB)
+        _add_runs_with_quran(pm_txt, matn_joined, 13.5, bold=True, color=DARK_RGB)
         row_idx += 1
 
         # Row 3: Mahall al-Niza
@@ -1535,16 +1846,14 @@ class DocxBookBuilder:
         _set_cell_margins(c_niza, top_dxa=80, bottom_dxa=85, right_dxa=160, left_dxa=140)
         for idx_p, mp in enumerate(mahall_paras or [""]):
             pn = c_niza.paragraphs[0] if idx_p == 0 else c_niza.add_paragraph()
-            _set_para_rtl(pn)
-            pn.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            _set_para_justify_rtl(pn)
             pn.paragraph_format.space_before = Pt(0)
             pn.paragraph_format.space_after = Pt(3 if idx_p + 1 < len(mahall_paras) else 0)
             pn.paragraph_format.line_spacing = 1.4
             if idx_p == 0:
                 rn_lbl = pn.add_run("مراد المصنف وتحرير محل النزاع: ")
                 _set_run_amiri(rn_lbl, 11, bold=True, color=BURGUNDY_RGB)
-            rn_txt = pn.add_run(mp)
-            _set_run_amiri(rn_txt, 11, bold=False, color=DARK_RGB)
+            _add_runs_with_quran(pn, mp, 11, bold=False, color=DARK_RGB)
 
         sp = self.doc.add_paragraph()
         sp.paragraph_format.space_before = Pt(0)
@@ -1642,7 +1951,6 @@ class DocxBookBuilder:
                 p2b.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p2b.paragraph_format.space_before = Pt(0)
                 p2b.paragraph_format.space_after = Pt(0)
-                # Subtle cream highlight shading on citation paragraph
                 p2b._p.get_or_add_pPr().append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="FBF4E4"/>'))
                 r2b = p2b.add_run(rdata["citation"])
                 _set_run_amiri(r2b, 8.8, bold=True, color=BURGUNDY_RGB)
@@ -1655,13 +1963,11 @@ class DocxBookBuilder:
             paras = rdata["paras"] or [""]
             for pi, ptxt in enumerate(paras):
                 p3 = c3.paragraphs[0] if pi == 0 else c3.add_paragraph()
-                _set_para_rtl(p3)
-                p3.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                _set_para_justify_rtl(p3)
                 p3.paragraph_format.space_before = Pt(0)
                 p3.paragraph_format.space_after = Pt(3.5 if pi + 1 < len(paras) else 0)
                 p3.paragraph_format.line_spacing = 1.4
-                r3 = p3.add_run(ptxt)
-                _set_run_amiri(r3, 11, bold=False, color=DARK_RGB)
+                _add_runs_with_quran(p3, ptxt, 11, bold=False, color=DARK_RGB)
 
         sp = self.doc.add_paragraph()
         sp.paragraph_format.space_before = Pt(0)
@@ -1713,17 +2019,167 @@ class DocxBookBuilder:
 
             for pi, ap in enumerate(ax_paras):
                 pa = c.add_paragraph()
-                _set_para_rtl(pa)
-                pa.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                _set_para_justify_rtl(pa)
                 pa.paragraph_format.space_before = Pt(0)
                 pa.paragraph_format.space_after = Pt(3 if pi + 1 < len(ax_paras) else 0)
                 pa.paragraph_format.line_spacing = 1.4
-                ra = pa.add_run(ap)
-                _set_run_amiri(ra, 10.8, bold=False, color=DARK_RGB)
+                _add_runs_with_quran(pa, ap, 10.8, bold=False, color=DARK_RGB)
 
         sp = self.doc.add_paragraph()
         sp.paragraph_format.space_before = Pt(0)
         sp.paragraph_format.space_after = Pt(6)
+
+    def add_volume_introduction(self, heading_title: str, paragraphs: list[str]):
+        """Render formatted, justified Arabic RTL volume introduction with centered burgundy title,
+        centered Quranic Basmala, 4-5 justified indented paragraphs, and bottom-left signature
+        ('إعداد' / 'عبدالله أحمد الحريتي') bound to the last paragraph via keep_with_next.
+        """
+        ph = self.doc.add_paragraph(style="Heading 1")
+        _set_para_rtl(ph)
+        ph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        ph.paragraph_format.space_before = Pt(6)
+        ph.paragraph_format.space_after = Pt(8)
+        ph.paragraph_format.keep_with_next = True
+        pPr = ph._p.get_or_add_pPr()
+        pPr.append(parse_xml(
+            f'<w:pBdr {nsdecls("w")}>'
+            '<w:bottom w:val="single" w:sz="10" w:space="6" w:color="C59B27"/>'
+            '</w:pBdr>'
+        ))
+        rh = ph.add_run(heading_title)
+        _set_run_amiri(rh, 17, bold=True, color=BURGUNDY_RGB)
+
+        pb = self.doc.add_paragraph()
+        _set_para_rtl(pb)
+        pb.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pb.paragraph_format.space_before = Pt(8)
+        pb.paragraph_format.space_after = Pt(14)
+        pb.paragraph_format.keep_with_next = True
+        rb = pb.add_run("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ")
+        _set_run_amiri(rb, 15, bold=False, color=QURAN_RGB, font_name="Amiri Quran")
+
+        for idx_p, ptxt in enumerate(paragraphs):
+            is_last = idx_p == len(paragraphs) - 1
+            p = self.doc.add_paragraph()
+            _set_para_justify_rtl(p)
+            p.paragraph_format.first_line_indent = Cm(0.6)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(14 if is_last else 10)
+            p.paragraph_format.line_spacing = 1.55
+            if is_last:
+                p.paragraph_format.keep_with_next = True
+            _add_runs_with_quran(p, ptxt, 12.2, bold=False, color=DARK_RGB)
+
+        self._add_intro_signature()
+
+    def _add_intro_signature(self):
+        # Left-aligned 2-line signature table (keeps lines centered inside left block & never splits)
+        sig_tbl = self.doc.add_table(rows=1, cols=2)
+        _configure_rtl_fixed_table(sig_tbl, [12.4, 6.0], border_color="FFFFFF")
+        tblPr = sig_tbl._tbl.tblPr
+        old_bdr = tblPr.find(qn("w:tblBorders"))
+        if old_bdr is not None:
+            tblPr.remove(old_bdr)
+        tblPr.append(parse_xml(
+            f'<w:tblBorders {nsdecls("w")}>'
+            '<w:top w:val="none"/><w:bottom w:val="none"/><w:left w:val="none"/>'
+            '<w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>'
+            '</w:tblBorders>'
+        ))
+        trPr = sig_tbl.rows[0]._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+
+        _set_cell_width_dxa(sig_tbl.cell(0, 0), int(round(12.4 * 566.929)))
+        c_sig = sig_tbl.cell(0, 1)
+        _set_cell_width_dxa(c_sig, int(round(6.0 * 566.929)))
+        _set_cell_margins(c_sig, top_dxa=90, bottom_dxa=40, right_dxa=60, left_dxa=60)
+        c_sig._tc.get_or_add_tcPr().append(parse_xml(
+            f'<w:tcBorders {nsdecls("w")}>'
+            '<w:top w:val="single" w:sz="6" w:color="C59B27"/>'
+            '</w:tcBorders>'
+        ))
+        ps1 = c_sig.paragraphs[0]
+        _set_para_rtl(ps1)
+        ps1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        ps1.paragraph_format.space_before = Pt(0)
+        ps1.paragraph_format.space_after = Pt(2)
+        ps1.paragraph_format.keep_with_next = True
+        rs1 = ps1.add_run("إعداد")
+        _set_run_amiri(rs1, 12.2, bold=True, color=BURGUNDY_RGB)
+
+        ps2 = c_sig.add_paragraph()
+        _set_para_rtl(ps2)
+        ps2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        ps2.paragraph_format.space_before = Pt(0)
+        ps2.paragraph_format.space_after = Pt(0)
+        rs2 = ps2.add_run(AUTHOR_NAME_PLAIN)
+        _set_run_amiri(rs2, 13.5, bold=True, color=DARK_RGB)
+
+    def add_project_introduction(self, intro_data: dict):
+        """Render Volume 1 structured 'مقدمة المشروع ومنهج العمل' (4-5 pages) in DOCX."""
+        ph = self.doc.add_paragraph(style="Heading 1")
+        _set_para_rtl(ph)
+        ph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        ph.paragraph_format.space_before = Pt(6)
+        ph.paragraph_format.space_after = Pt(8)
+        ph.paragraph_format.keep_with_next = True
+        ph._p.get_or_add_pPr().append(parse_xml(
+            f'<w:pBdr {nsdecls("w")}>'
+            '<w:bottom w:val="single" w:sz="10" w:space="6" w:color="C59B27"/>'
+            '</w:pBdr>'
+        ))
+        rh = ph.add_run(intro_data["title"])
+        _set_run_amiri(rh, 17, bold=True, color=BURGUNDY_RGB)
+
+        pb = self.doc.add_paragraph()
+        _set_para_rtl(pb)
+        pb.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pb.paragraph_format.space_before = Pt(8)
+        pb.paragraph_format.space_after = Pt(14)
+        pb.paragraph_format.keep_with_next = True
+        rb = pb.add_run(intro_data.get("basmala", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"))
+        _set_run_amiri(rb, 15, bold=False, color=QURAN_RGB, font_name="Amiri Quran")
+
+        for ptxt in intro_data.get("opening_paragraphs", []):
+            p = self.doc.add_paragraph()
+            _set_para_justify_rtl(p)
+            p.paragraph_format.first_line_indent = Cm(0.6)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(10)
+            p.paragraph_format.line_spacing = 1.55
+            _add_runs_with_quran(p, ptxt, 12.2, bold=False, color=DARK_RGB)
+
+        sections = intro_data.get("sections", [])
+        for si, sec in enumerate(sections):
+            is_last_sec = si == len(sections) - 1
+            ps = self.doc.add_paragraph(style="Heading 2")
+            _set_para_rtl(ps)
+            ps.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            ps.paragraph_format.space_before = Pt(12)
+            ps.paragraph_format.space_after = Pt(6)
+            ps.paragraph_format.keep_with_next = True
+            ps._p.get_or_add_pPr().append(parse_xml(
+                f'<w:pBdr {nsdecls("w")}>'
+                '<w:right w:val="single" w:sz="18" w:space="6" w:color="C59B27"/>'
+                '</w:pBdr>'
+            ))
+            rs = ps.add_run(sec["heading"])
+            _set_run_amiri(rs, 13.5, bold=True, color=BURGUNDY_RGB)
+
+            plist = sec.get("paragraphs", [])
+            for pi, ptxt in enumerate(plist):
+                is_final_p = is_last_sec and (pi == len(plist) - 1)
+                p = self.doc.add_paragraph()
+                _set_para_justify_rtl(p)
+                p.paragraph_format.first_line_indent = Cm(0.6)
+                p.paragraph_format.space_before = Pt(0)
+                p.paragraph_format.space_after = Pt(14 if is_final_p else 10)
+                p.paragraph_format.line_spacing = 1.55
+                if is_final_p:
+                    p.paragraph_format.keep_with_next = True
+                _add_runs_with_quran(p, ptxt, 12.2, bold=False, color=DARK_RGB)
+
+        self._add_intro_signature()
 
     def add_sub_heading(self, title: str, loc: str = ""):
         p = self.doc.add_paragraph(style="Heading 3")
@@ -1755,14 +2211,12 @@ class DocxBookBuilder:
 
     def add_body_paragraph(self, text: str, bold: bool = False, indent_cm: float = 0.5, size_pt: float = 12):
         p = self.doc.add_paragraph()
-        _set_para_rtl(p)
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        _set_para_justify_rtl(p)
         p.paragraph_format.first_line_indent = Cm(indent_cm)
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(4)
         p.paragraph_format.line_spacing = 1.42
-        r = p.add_run(text)
-        _set_run_amiri(r, size_pt, bold=bold, color=DARK_RGB)
+        _add_runs_with_quran(p, text, size_pt, bold=bold, color=DARK_RGB)
 
     def add_witness_header(self, idx_ar: str, book: str, author: str, citation: str):
         p = self.doc.add_paragraph()
@@ -1779,18 +2233,20 @@ class DocxBookBuilder:
             r3 = p.add_run(f" ({citation})")
             _set_run_amiri(r3, 11.5, bold=False, color=MUTED_RGB)
 
-    def add_hanging_entry(self, head: str, meta: str, refs: str):
+    def add_hanging_entry(self, head: str, meta: str, refs: str, head_quran: bool = False):
         p = self.doc.add_paragraph()
-        _set_para_rtl(p)
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        _set_para_justify_rtl(p)
         p.paragraph_format.left_indent = Cm(0)
         p.paragraph_format.right_indent = Cm(0.55)
         p.paragraph_format.first_line_indent = Cm(-0.55)
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.line_spacing = 1.35
-        r1 = p.add_run(head)
-        _set_run_amiri(r1, 11, bold=True, color=BURGUNDY_RGB)
+        if head_quran:
+            _add_runs_with_quran(p, head, 11.2, bold=False, color=BURGUNDY_RGB)
+        else:
+            r1 = p.add_run(head)
+            _set_run_amiri(r1, 11, bold=True, color=BURGUNDY_RGB)
         if meta:
             r2 = p.add_run(f" {meta}")
             _set_run_amiri(r2, 11, bold=False, color=MUTED_RGB)
@@ -1798,16 +2254,21 @@ class DocxBookBuilder:
             r3 = p.add_run(f": {refs}")
             _set_run_amiri(r3, 11, bold=False, color=DARK_RGB)
 
-    def add_chicago_bibliography(self):
+    def add_chicago_bibliography(self, used_source_keys: set[str] | None = None):
+        entries = get_chicago_bib_entries(used_source_keys)
+        sub_lbl = (
+            f"مصادر هذا المجلد التراثية ({to_ar_num(len(entries))} مصدراً حنبلياً) مرتبة هجائياً بحسب عنوان الكتاب (على نمط شيكاغو)"
+            if used_source_keys
+            else "أربعة وعشرون مصدراً حنبلياً تراثياً مرتبة هجائياً بحسب عنوان الكتاب (على نمط شيكاغو)"
+        )
         self.add_chapter_heading(
             "ثبت المصادر والمراجع المعتمدة",
-            "أربعة وعشرون مصدراً حنبلياً تراثياً مرتّبة هجائياً بحسب عنوان الكتاب (على نمط شيكاغو)",
+            sub_lbl,
             page_break=True,
         )
-        for i, (_title, entry) in enumerate(CHICAGO_BIBLIOGRAPHY_24, 1):
+        for i, (_title, entry) in enumerate(entries, 1):
             p = self.doc.add_paragraph()
-            _set_para_rtl(p)
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            _set_para_justify_rtl(p)
             p.paragraph_format.right_indent = Cm(0.6)
             p.paragraph_format.first_line_indent = Cm(-0.6)
             p.paragraph_format.space_after = Pt(4)

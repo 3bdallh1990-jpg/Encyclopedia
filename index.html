@@ -3421,6 +3421,135 @@
       transform: translateY(-0.5px);
     }
 
+    .tw-intro-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.92rem;
+      border-radius: 0.7rem;
+      border: 1.5px solid rgba(197, 155, 39, 0.72);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+      box-shadow: 0 2px 8px rgba(76, 12, 25, 0.09);
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .tw-intro-trigger-btn:hover {
+      border-color: #C59B27;
+      background: rgba(197, 155, 39, 0.12);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(94, 17, 32, 0.14);
+    }
+    .tw-intro-trigger-btn:focus-visible {
+      outline: 2px solid #C59B27;
+      outline-offset: 2px;
+    }
+
+    #twProjectIntroDialog {
+      margin: auto;
+      padding: 0;
+      width: min(860px, 95vw);
+      max-height: 92dvh;
+      border: 2px solid #C59B27;
+      border-radius: 1.15rem;
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 24px 64px rgba(16, 3, 7, 0.58), 0 0 0 1px rgba(94, 17, 32, 0.35);
+      overflow: hidden;
+      direction: rtl;
+    }
+    #twProjectIntroDialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    #twProjectIntroDialog:modal {
+      overscroll-behavior: contain;
+    }
+    #twProjectIntroDialog::backdrop {
+      background: rgba(20, 4, 8, 0.72);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .tw-intro-body {
+      padding: 1.65rem 1.85rem 2rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+      background: var(--background);
+    }
+    @media (max-width: 640px) {
+      .tw-intro-body {
+        padding: 1.15rem 1.05rem 1.5rem;
+      }
+    }
+    .tw-intro-article {
+      max-width: 70ch;
+      margin: 0 auto;
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.08rem;
+      line-height: 1.95;
+      color: var(--foreground);
+    }
+    .tw-intro-basmala {
+      text-align: center;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #6B1426;
+      margin: 0 0 1.2rem;
+    }
+    html.dark .tw-intro-basmala {
+      color: #F2D88B;
+    }
+    .tw-intro-sec {
+      margin-top: 1.35rem;
+    }
+    .tw-intro-subhead {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: #6B1426;
+      margin: 0 0 0.55rem;
+      padding: 0 0.65rem 0 0;
+      border-right: 3.5px solid #C59B27;
+      line-height: 1.55;
+    }
+    html.dark .tw-intro-subhead {
+      color: #F2D88B;
+    }
+    .tw-intro-p {
+      margin: 0 0 0.85rem;
+      text-align: justify;
+      text-align-last: right;
+      text-indent: 1.35em;
+    }
+    .tw-intro-sig {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      padding-left: 0.75rem;
+    }
+    .tw-intro-sig-role {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #8C6914;
+      margin-bottom: 0.2rem;
+    }
+    html.dark .tw-intro-sig-role {
+      color: #E2C15A;
+    }
+    .tw-intro-sig-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #6B1426;
+    }
+    html.dark .tw-intro-sig-name {
+      color: #FFF4D0;
+    }
+
     /* Native modal dialog following Modern Web Guidance (top-layer, overscroll containment, dynamic viewport) */
     #twPrintedLibDialog {
       margin: auto;
@@ -3784,6 +3913,18 @@
       font-weight: 700;
       color: var(--muted-foreground);
       text-align: center;
+    }
+    .tw-quran-ayah {
+      font-family: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
+      color: #14532D;
+      font-weight: 500;
+    }
+    :root[data-theme="sepia"] .tw-quran-ayah {
+      color: #164E29;
+    }
+    :root[data-theme="dark"] .tw-quran-ayah,
+    .dark .tw-quran-ayah {
+      color: #86EFAC;
     }
   </style>
 </head>
@@ -11563,7 +11704,7 @@ syncUnifiedSettingsUI();
 <script src="./data/haqiba-nazm-ui.js?v=20261225.1815"></script>
 <script src="./data/tahbir-aalam-masadir-data.js?v=20261225.1815"></script>
 <script src="./data/tahbir-aalam-masadir-ui.js?v=20261225.1815"></script>
-<script src="./data/tatawwur-ui.js?v=20261226.14"></script>
+<script src="./data/tatawwur-ui.js?v=20261226.16"></script>
 <script src="./data/shuruh-mukhtasar-ui.js?v=20261225.1815"></script>
 <script src="./data/mushajjarat-ui.js?v=20261225.1815"></script>
 <script src="./data/intro-video-ui.js?v=20261225.1815"></script>
