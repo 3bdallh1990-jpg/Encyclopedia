@@ -57,8 +57,8 @@ FRONT_DIR = os.path.join(COVERS_ROOT, "front_digital")
 SPREADS_DIR = os.path.join(COVERS_ROOT, "print_spreads")
 PREVIEWS_DIR = os.path.join(COVERS_ROOT, "previews")
 
-TRIM_W_MM = 170.0
-TRIM_H_MM = 240.0
+TRIM_W_MM = 210.0
+TRIM_H_MM = 297.0
 BLEED_MM = 3.0
 SLUG_MM = 10.0
 
@@ -290,38 +290,41 @@ def _finial_divider_svg(cx: float, y: float, half_w: float = 34.0) -> str:
 
 
 def build_frame_svg_layer(w: float, h: float, prefix: str = "f", include_medallion: bool = True) -> str:
-    """Build full SVG ornamental frame + background + optional arched Shamsah medallion & cartouche."""
+    """Build full SVG ornamental frame + background + optional arched Shamsah medallion & cartouche.
+    Artwork is defined in 170x240 canonical design units and rendered cleanly to w x h mm (210x297mm A4).
+    """
+    vw, vh = 170.0, 240.0
     m1 = 8.5   # outer gold frame
     m2 = 11.8  # inner gold frame
-    iw1, ih1 = w - 2 * m1, h - 2 * m1
-    iw2, ih2 = w - 2 * m2, h - 2 * m2
-    cx = w / 2.0
+    iw1, ih1 = vw - 2 * m1, vh - 2 * m1
+    iw2, ih2 = vw - 2 * m2, vh - 2 * m2
+    cx = vw / 2.0
 
     c_paths = _corner_arabesque_paths()
     corners = f"""
     <g transform="translate({m1},{m1})">{c_paths}</g>
-    <g transform="translate({w - m1},{m1}) scale(-1,1)">{c_paths}</g>
-    <g transform="translate({m1},{h - m1}) scale(1,-1)">{c_paths}</g>
-    <g transform="translate({w - m1},{h - m1}) scale(-1,-1)">{c_paths}</g>
+    <g transform="translate({vw - m1},{m1}) scale(-1,1)">{c_paths}</g>
+    <g transform="translate({m1},{vh - m1}) scale(1,-1)">{c_paths}</g>
+    <g transform="translate({vw - m1},{vh - m1}) scale(-1,-1)">{c_paths}</g>
     """
 
     mid_orn = f"""
     <polygon points="{cx},{m1 - 1.6} {cx + 4.4},{m1} {cx},{m1 + 1.6} {cx - 4.4},{m1}" fill="#E8C974"/>
-    <polygon points="{cx},{h - m1 - 1.6} {cx + 4.4},{h - m1} {cx},{h - m1 + 1.6} {cx - 4.4},{h - m1}" fill="#E8C974"/>
-    <polygon points="{m1 - 1.5},{h/2} {m1},{h/2 - 3.8} {m1 + 1.5},{h/2} {m1},{h/2 + 3.8}" fill="#E8C974"/>
-    <polygon points="{w - m1 - 1.5},{h/2} {w - m1},{h/2 - 3.8} {w - m1 + 1.5},{h/2} {w - m1},{h/2 + 3.8}" fill="#E8C974"/>
+    <polygon points="{cx},{vh - m1 - 1.6} {cx + 4.4},{vh - m1} {cx},{vh - m1 + 1.6} {cx - 4.4},{vh - m1}" fill="#E8C974"/>
+    <polygon points="{m1 - 1.5},{vh/2} {m1},{vh/2 - 3.8} {m1 + 1.5},{vh/2} {m1},{vh/2 + 3.8}" fill="#E8C974"/>
+    <polygon points="{vw - m1 - 1.5},{vh/2} {vw - m1},{vh/2 - 3.8} {vw - m1 + 1.5},{vh/2} {vw - m1},{vh/2 + 3.8}" fill="#E8C974"/>
     """
 
     medallion_and_cartouche = ""
     if include_medallion:
         medallion_and_cartouche = f"""
-    <!-- Top decorative side lines flanking Encyclopedia Title (y = 20.5mm) -->
+    <!-- Top decorative side lines flanking Encyclopedia Title (y = 20.5) -->
     <line x1="25" y1="20.5" x2="52" y2="20.5" stroke="#D4AF37" stroke-width="0.45" opacity="0.85"/>
     <line x1="118" y1="20.5" x2="145" y2="20.5" stroke="#D4AF37" stroke-width="0.45" opacity="0.85"/>
     <circle cx="53.5" cy="20.5" r="0.85" fill="#F5DF98"/>
     <circle cx="116.5" cy="20.5" r="0.85" fill="#F5DF98"/>
 
-    <!-- Gilded Arched Shamsah / Tughra Medallion cradling Main Thuluth Title (centered at y = 72mm) -->
+    <!-- Gilded Arched Shamsah / Tughra Medallion cradling Main Thuluth Title (centered at y = 72) -->
     <g transform="translate({cx}, 72)">
       <ellipse cx="0" cy="0" rx="64" ry="38" fill="#D4AF37" opacity="0.06"/>
       <path d="M 0,-40 C 12,-35 28,-36 44,-31 C 57,-27 63,-16 63,0 C 63,16 57,27 44,31 C 28,36 12,35 0,40
@@ -347,7 +350,7 @@ def build_frame_svg_layer(w: float, h: float, prefix: str = "f", include_medalli
       </g>
     </g>
 
-    <!-- Gilded Geometric Volume Cartouche (centered at y = 157mm) -->
+    <!-- Gilded Geometric Volume Cartouche (centered at y = 157) -->
     <g transform="translate({cx}, 157)">
       <path d="M -53,-20 L 53,-20 L 59.5,-12.5 L 59.5,12.5 L 53,20 L -53,20 L -59.5,12.5 L -59.5,-12.5 Z"
             fill="url(#{prefix}_medallionBg)" stroke="url(#{prefix}_goldDiag)" stroke-width="1.2"/>
@@ -362,18 +365,17 @@ def build_frame_svg_layer(w: float, h: float, prefix: str = "f", include_medalli
     {_finial_divider_svg(cx, 191.5, 34.0)}
     """
     else:
-        # Back cover clean top/bottom decorative finials
         medallion_and_cartouche = (
             _finial_divider_svg(cx, 54.0, 28.0) +
             _finial_divider_svg(cx, 194.0, 24.0)
         )
 
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}mm" height="{h}mm" preserveAspectRatio="none" class="cover-bg-svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vw} {vh}" width="{w}mm" height="{h}mm" preserveAspectRatio="none" class="cover-bg-svg">
   {build_islamic_pattern_svg_defs(prefix)}
-  <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{prefix}_bgGrad)"/>
-  <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{prefix}_islamicGeo)"/>
-  <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{prefix}_vignette)"/>
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#{prefix}_bgGrad)"/>
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#{prefix}_islamicGeo)"/>
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#{prefix}_vignette)"/>
 
   <!-- Double Metallic Gold Frame -->
   <rect x="{m1}" y="{m1}" width="{iw1}" height="{ih1}" fill="none" stroke="url(#{prefix}_goldDiag)" stroke-width="1.45"/>
@@ -491,8 +493,8 @@ def get_front_panel_css() -> str:
     return """
 .front-panel {
   position: relative;
-  width: 170mm;
-  height: 240mm;
+  width: 210mm;
+  height: 297mm;
   overflow: hidden;
   direction: rtl;
   font-family: "CoverAmiri", "Amiri", serif;
@@ -509,36 +511,36 @@ def get_front_panel_css() -> str:
   position: absolute;
   top: 0;
   left: 0;
-  width: 170mm;
-  height: 240mm;
+  width: 210mm;
+  height: 297mm;
   text-align: center;
   direction: rtl;
 }
-/* 1. Top encyclopedia label inside frame (aligned with SVG side lines at y = 20.5mm) */
+/* 1. Top encyclopedia label inside frame (aligned with SVG side lines at y = 25.4mm) */
 .fc-top-enc {
   position: absolute;
-  top: 15.8mm;
+  top: 19.6mm;
   left: 0;
-  width: 170mm;
+  width: 210mm;
   text-align: center;
   font-family: "CoverAmiri", "Amiri", serif;
-  font-size: 13pt;
+  font-size: 16pt;
   font-weight: 700;
   color: #F5DF98;
 }
 
-/* 2. Centerpiece Thuluth Title dead-center inside gilded Shamsah (center y = 72mm) */
+/* 2. Centerpiece Thuluth Title dead-center inside gilded Shamsah (center y = 89.1mm) */
 .fc-title-wrap {
   position: absolute;
-  top: 52.5mm;
-  left: 22mm;
-  width: 126mm;
+  top: 65mm;
+  left: 27mm;
+  width: 156mm;
   text-align: center;
 }
 .fc-title-wrap.fc-title-custom {
-  top: 41.5mm;
-  left: 24mm;
-  width: 122mm;
+  top: 51.3mm;
+  left: 29.6mm;
+  width: 150.8mm;
 }
 .fc-title-cell {
   display: block;
@@ -546,22 +548,22 @@ def get_front_panel_css() -> str:
 }
 .thuluth-line1 {
   font-family: "CoverThuluth", "CoverAmiri", serif;
-  font-size: 27.5pt;
+  font-size: 34pt;
   line-height: 1.5;
   color: #FFF4CC;
   text-align: center;
 }
 .thuluth-line2 {
   font-family: "CoverThuluth", "CoverAmiri", serif;
-  font-size: 30pt;
+  font-size: 37pt;
   line-height: 1.44;
   color: #F5DF98;
-  margin-top: 2mm;
+  margin-top: 2.5mm;
   text-align: center;
 }
 .custom-callig-img {
-  width: 66mm;
-  height: 61mm;
+  width: 81.5mm;
+  height: 75.5mm;
   object-fit: contain;
   display: inline-block;
 }
@@ -569,23 +571,23 @@ def get_front_panel_css() -> str:
 /* 3. Concise descriptive subtitle directly below Shamsah */
 .fc-subtitle {
   position: absolute;
-  top: 122.5mm;
-  left: 16mm;
-  width: 138mm;
+  top: 151.6mm;
+  left: 20mm;
+  width: 170mm;
   text-align: center;
   font-family: "CoverAmiri", "Amiri", serif;
-  font-size: 11.4pt;
+  font-size: 14pt;
   font-weight: 700;
   color: #EFE0AE;
   line-height: 1.45;
 }
 
-/* 4. Volume Cartouche Text dead-center inside SVG cartouche (center y = 157mm) */
+/* 4. Volume Cartouche Text dead-center inside SVG cartouche (center y = 194.3mm) */
 .fc-cartouche-wrap {
   position: absolute;
-  top: 143.5mm;
-  left: 28mm;
-  width: 114mm;
+  top: 177.6mm;
+  left: 34.6mm;
+  width: 140.8mm;
   text-align: center;
 }
 .fc-cartouche-cell {
@@ -594,51 +596,51 @@ def get_front_panel_css() -> str:
 }
 .fc-vol-badge {
   font-family: "CoverThuluth", "CoverAmiri", serif;
-  font-size: 18.5pt;
+  font-size: 22.8pt;
   line-height: 1.32;
   color: #F7E4A3;
   text-align: center;
 }
 .fc-vol-subject {
   font-family: "CoverAmiri", "Amiri", serif;
-  font-size: 13pt;
+  font-size: 16pt;
   font-weight: 700;
   color: #FFF8E3;
   line-height: 1.38;
-  margin-top: 0.6mm;
+  margin-top: 0.8mm;
   text-align: center;
 }
 .fc-vol-scope {
   font-family: "CoverAmiri", "Amiri", serif;
-  font-size: 10pt;
+  font-size: 12.4pt;
   color: #E7CC7C;
   line-height: 1.3;
-  margin-top: 0.5mm;
+  margin-top: 0.7mm;
   text-align: center;
 }
 
 /* 5. Bottom Author Block — ONLY إعداد + عبدالله أحمد الحريتي (NOTHING BELOW!) */
 .fc-author-block {
   position: absolute;
-  top: 196.5mm;
+  top: 243.2mm;
   left: 0;
-  width: 170mm;
+  width: 210mm;
   text-align: center;
 }
 .fc-author-lbl {
   font-family: "CoverAmiri", "Amiri", serif;
-  font-size: 11.2pt;
+  font-size: 13.8pt;
   color: #E8CC7B;
   line-height: 1.35;
   text-align: center;
 }
 .fc-author-name {
   font-family: "CoverAmiri", "Amiri", serif;
-  font-size: 15.8pt;
+  font-size: 19.5pt;
   font-weight: 700;
   color: #FFF6DA;
   line-height: 1.45;
-  margin-top: 0.5mm;
+  margin-top: 0.6mm;
   text-align: center;
 }
 """
@@ -650,11 +652,11 @@ def build_front_digital_html(vol_num: int, custom_calligraphy: str | None) -> st
 <style>
 {get_cover_font_css()}
 @page {{
-  size: 170mm 240mm;
+  size: 210mm 297mm;
   margin: 0;
 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-body {{ width: 170mm; height: 240mm; margin: 0; padding: 0; background: #380811; }}
+body {{ width: 210mm; height: 297mm; margin: 0; padding: 0; background: #380811; }}
 {get_front_panel_css()}
 </style>
 </head><body>
@@ -692,55 +694,55 @@ def build_back_panel_inner_html(vol_num: int, svg_prefix: str = "bc") -> str:
 
 
 def build_spine_html(vol_num: int, spine_mm: float, svg_prefix: str = "sp") -> str:
-    """Build dynamically sized Spine panel (width = spine_mm, height = 240mm) with
+    """Build dynamically sized Spine panel (width = spine_mm, height = 297mm A4) with
     FIXED Y-coordinates across all 8 volumes for unified library-shelf alignment!
     """
     meta = VOLUME_COVER_META[vol_num]
     cx = spine_mm / 2.0
-    is_narrow = spine_mm < 46.0
-    shield_rx = min(15.0, max(8.5, spine_mm * 0.36))
-    shield_ry = 14.5
+    is_narrow = spine_mm < 40.0
+    shield_rx = min(15.0, max(7.5, spine_mm * 0.36))
+    shield_ry = 17.5
 
     spine_svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {spine_mm:.2f} 240" width="{spine_mm:.2f}mm" height="240mm" preserveAspectRatio="none" class="cover-bg-svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {spine_mm:.2f} 297" width="{spine_mm:.2f}mm" height="297mm" preserveAspectRatio="none" class="cover-bg-svg">
   {build_islamic_pattern_svg_defs(svg_prefix)}
-  <rect x="0" y="0" width="{spine_mm:.2f}" height="240" fill="url(#{svg_prefix}_bgGrad)"/>
-  <rect x="0" y="0" width="{spine_mm:.2f}" height="240" fill="url(#{svg_prefix}_islamicGeo)"/>
+  <rect x="0" y="0" width="{spine_mm:.2f}" height="297" fill="url(#{svg_prefix}_bgGrad)"/>
+  <rect x="0" y="0" width="{spine_mm:.2f}" height="297" fill="url(#{svg_prefix}_islamicGeo)"/>
 
   <!-- Subtle vertical side framing lines -->
-  <line x1="2.2" y1="8.5" x2="2.2" y2="231.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.55" opacity="0.72"/>
-  <line x1="{spine_mm - 2.2:.2f}" y1="8.5" x2="{spine_mm - 2.2:.2f}" y2="231.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.55" opacity="0.72"/>
+  <line x1="2.2" y1="10.5" x2="2.2" y2="286.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.55" opacity="0.72"/>
+  <line x1="{spine_mm - 2.2:.2f}" y1="10.5" x2="{spine_mm - 2.2:.2f}" y2="286.5" stroke="url(#{svg_prefix}_goldV)" stroke-width="0.55" opacity="0.72"/>
 
-  <!-- FIXED TOP DECORATIVE BAND (y = 11..24mm across all 8 volumes — uniform gold!) -->
-  <rect x="0" y="11.5" width="{spine_mm:.2f}" height="1.5" fill="#DFBB52"/>
-  <rect x="0" y="11.5" width="{spine_mm:.2f}" height="0.38" fill="#FAF0C3" opacity="0.85"/>
-  <rect x="0" y="14.0" width="{spine_mm:.2f}" height="7.5" fill="#2E050C" opacity="0.78"/>
-  <rect x="0" y="22.5" width="{spine_mm:.2f}" height="1.5" fill="#DFBB52"/>
-  <rect x="0" y="22.5" width="{spine_mm:.2f}" height="0.38" fill="#FAF0C3" opacity="0.85"/>
+  <!-- FIXED TOP DECORATIVE BAND (y = 14..30mm across all 8 volumes — uniform gold!) -->
+  <rect x="0" y="14.2" width="{spine_mm:.2f}" height="1.8" fill="#DFBB52"/>
+  <rect x="0" y="14.2" width="{spine_mm:.2f}" height="0.45" fill="#FAF0C3" opacity="0.85"/>
+  <rect x="0" y="17.3" width="{spine_mm:.2f}" height="9.2" fill="#2E050C" opacity="0.78"/>
+  <rect x="0" y="27.8" width="{spine_mm:.2f}" height="1.8" fill="#DFBB52"/>
+  <rect x="0" y="27.8" width="{spine_mm:.2f}" height="0.45" fill="#FAF0C3" opacity="0.85"/>
 
-  <!-- FIXED VOLUME SHIELD BAND (centered at y = 175mm across all 8 volumes!) -->
-  <rect x="0" y="156.1" width="{spine_mm:.2f}" height="0.95" fill="#E6C667"/>
-  <rect x="0" y="193.0" width="{spine_mm:.2f}" height="0.95" fill="#E6C667"/>
-  <path d="M {cx:.2f},{175 - shield_ry:.2f}
-           L {cx + shield_rx:.2f},{175 - shield_ry * 0.45:.2f}
-           L {cx + shield_rx:.2f},{175 + shield_ry * 0.45:.2f}
-           L {cx:.2f},{175 + shield_ry:.2f}
-           L {cx - shield_rx:.2f},{175 + shield_ry * 0.45:.2f}
-           L {cx - shield_rx:.2f},{175 - shield_ry * 0.45:.2f} Z"
-        fill="url(#{svg_prefix}_medallionBg)" stroke="#E4C158" stroke-width="1.2"/>
-  <path d="M {cx:.2f},{175 - shield_ry + 2.1:.2f}
-           L {cx + shield_rx - 1.9:.2f},{175 - shield_ry * 0.45 + 1.1:.2f}
-           L {cx + shield_rx - 1.9:.2f},{175 + shield_ry * 0.45 - 1.1:.2f}
-           L {cx:.2f},{175 + shield_ry - 2.1:.2f}
-           L {cx - shield_rx + 1.9:.2f},{175 + shield_ry * 0.45 - 1.1:.2f}
-           L {cx - shield_rx + 1.9:.2f},{175 - shield_ry * 0.45 + 1.1:.2f} Z"
-        fill="none" stroke="#F5DF98" stroke-width="0.48" opacity="0.88"/>
+  <!-- FIXED VOLUME SHIELD BAND (centered at y = 216.5mm across all 8 volumes!) -->
+  <rect x="0" y="193.5" width="{spine_mm:.2f}" height="1.15" fill="#E6C667"/>
+  <rect x="0" y="238.8" width="{spine_mm:.2f}" height="1.15" fill="#E6C667"/>
+  <path d="M {cx:.2f},{216.5 - shield_ry:.2f}
+           L {cx + shield_rx:.2f},{216.5 - shield_ry * 0.45:.2f}
+           L {cx + shield_rx:.2f},{216.5 + shield_ry * 0.45:.2f}
+           L {cx:.2f},{216.5 + shield_ry:.2f}
+           L {cx - shield_rx:.2f},{216.5 + shield_ry * 0.45:.2f}
+           L {cx - shield_rx:.2f},{216.5 - shield_ry * 0.45:.2f} Z"
+        fill="url(#{svg_prefix}_medallionBg)" stroke="#E4C158" stroke-width="1.3"/>
+  <path d="M {cx:.2f},{216.5 - shield_ry + 2.4:.2f}
+           L {cx + shield_rx - 2.0:.2f},{216.5 - shield_ry * 0.45 + 1.2:.2f}
+           L {cx + shield_rx - 2.0:.2f},{216.5 + shield_ry * 0.45 - 1.2:.2f}
+           L {cx:.2f},{216.5 + shield_ry - 2.4:.2f}
+           L {cx - shield_rx + 2.0:.2f},{216.5 + shield_ry * 0.45 - 1.2:.2f}
+           L {cx - shield_rx + 2.0:.2f},{216.5 - shield_ry * 0.45 + 1.2:.2f} Z"
+        fill="none" stroke="#F5DF98" stroke-width="0.52" opacity="0.88"/>
 
-  <!-- FIXED BOTTOM DECORATIVE BAND (y = 216..228.5mm across all 8 volumes — uniform gold!) -->
-  <rect x="0" y="216.0" width="{spine_mm:.2f}" height="1.35" fill="#DFBB52"/>
-  <rect x="0" y="216.0" width="{spine_mm:.2f}" height="0.35" fill="#FAF0C3" opacity="0.85"/>
-  <rect x="0" y="227.3" width="{spine_mm:.2f}" height="1.35" fill="#DFBB52"/>
-  <rect x="0" y="227.3" width="{spine_mm:.2f}" height="0.35" fill="#FAF0C3" opacity="0.85"/>
+  <!-- FIXED BOTTOM DECORATIVE BAND (y = 267..283mm across all 8 volumes — uniform gold!) -->
+  <rect x="0" y="267.3" width="{spine_mm:.2f}" height="1.65" fill="#DFBB52"/>
+  <rect x="0" y="267.3" width="{spine_mm:.2f}" height="0.42" fill="#FAF0C3" opacity="0.85"/>
+  <rect x="0" y="281.3" width="{spine_mm:.2f}" height="1.65" fill="#DFBB52"/>
+  <rect x="0" y="281.3" width="{spine_mm:.2f}" height="0.42" fill="#FAF0C3" opacity="0.85"/>
 </svg>
 """
 
@@ -752,20 +754,20 @@ def build_spine_html(vol_num: int, spine_mm: float, svg_prefix: str = "sp") -> s
 """
         top_txt = "الموسوعة"
         auth_font = "7.5pt"
-        badge_font = "13.5pt" if len(meta["spine_num"]) <= 2 else "9.5pt"
+        badge_font = "14pt" if len(meta["spine_num"]) <= 2 else "9.5pt"
     else:
-        t_size = min(22.0, max(12.5, spine_mm * 0.19))
-        s_size = min(13.0, max(9.5, spine_mm * 0.12))
+        t_size = min(24.0, max(12.5, spine_mm * 0.22))
+        s_size = min(14.0, max(9.5, spine_mm * 0.14))
         title_block = f"""
-    <div class="sp-title-horiz-wrap" style="left:4mm;width:{spine_mm - 8.0:.2f}mm;"><div class="sp-title-horiz-cell">
+    <div class="sp-title-horiz-wrap" style="left:3.5mm;width:{spine_mm - 7.0:.2f}mm;"><div class="sp-title-horiz-cell">
       <div class="sp-h-line1" style="font-size:{t_size:.1f}pt">{esc(MAIN_TITLE_LINE1)}</div>
       <div class="sp-h-line2" style="font-size:{t_size:.1f}pt">{esc(MAIN_TITLE_LINE2)}</div>
       <div class="sp-h-subj" style="font-size:{s_size:.1f}pt">{esc(meta["spine_short_subj"])}</div>
     </div></div>
 """
         top_txt = ENCYCLOPEDIA_HDR
-        auth_font = f"{min(11.5, max(8.5, spine_mm * 0.11)):.1f}pt"
-        badge_font = "16pt" if len(meta["spine_num"]) <= 2 else "11.5pt"
+        auth_font = f"{min(12.0, max(8.5, spine_mm * 0.13)):.1f}pt"
+        badge_font = "18pt" if len(meta["spine_num"]) <= 2 else "12pt"
 
     return f"""
 <div class="spine-panel" style="width:{spine_mm:.2f}mm;">
@@ -785,8 +787,7 @@ def build_print_spread_html(
     custom_calligraphy: str | None,
 ) -> tuple[str, float, float, float]:
     """Build complete Print Spread PDF HTML (Arabic RTL: Left=Front, Center=Spine, Right=Back)
-    with 3mm bleed on all 4 sides + 10mm slug zone containing exact crop & spine-fold marks.
-    Returns (html_str, spine_mm, total_trim_w_mm, sheet_w_mm).
+    for A4 (210x297mm) with 3mm bleed on all 4 sides + 10mm slug zone containing exact crop & spine-fold marks.
     """
     spine_mm = round((interior_pages / 2.0) * paper_thickness_mm, 2)
     trim_w = round(TRIM_W_MM + spine_mm + TRIM_W_MM, 2)
@@ -831,7 +832,7 @@ def build_print_spread_html(
 
     meta = VOLUME_COVER_META[vol_num]
     slug_info = (
-        f"{meta['badge_title']} — المقاس الصافي: {to_ar_decimal(f'{trim_w:.1f}')} × ٢٤٠ مم "
+        f"{meta['badge_title']} — المقاس الصافي: {to_ar_decimal(f'{trim_w:.1f}')} × ٢٩٧ مم (A4) "
         f"| الكعب: {to_ar_decimal(f'{spine_mm:.2f}')} مم ({to_ar_decimal(interior_pages)} صفحة × {to_ar_decimal(paper_thickness_mm)} مم) "
         f"| هامش القص: ٣ مم"
     )
@@ -864,7 +865,7 @@ body {{
   height: {bleed_h:.2f}mm;
   background: #35070F;
 }}
-/* Arabic RTL open flat cover: LEFT = Front Cover (170mm), CENTER = Spine, RIGHT = Back Cover (170mm) */
+/* Arabic RTL open flat cover: LEFT = Front Cover (210mm), CENTER = Spine, RIGHT = Back Cover (210mm) */
 .trim-spread {{
   position: absolute;
   left: {x_trim_l:.2f}mm;
@@ -877,11 +878,11 @@ body {{
 }}
 {get_front_panel_css()}
 
-/* Back Cover Styles */
+/* Back Cover Styles (A4 210x297mm) */
 .back-panel {{
   position: relative;
-  width: 170mm;
-  height: 240mm;
+  width: 210mm;
+  height: 297mm;
   overflow: hidden;
   direction: rtl;
   font-family: "CoverAmiri", "Amiri", serif;
@@ -890,56 +891,56 @@ body {{
   position: absolute;
   top: 0;
   left: 0;
-  width: 170mm;
-  height: 240mm;
+  width: 210mm;
+  height: 297mm;
   direction: rtl;
   text-align: center;
 }}
 .bc-header {{
   position: absolute;
-  top: 21mm;
-  left: 18mm;
-  width: 134mm;
+  top: 26mm;
+  left: 22mm;
+  width: 166mm;
   text-align: center;
 }}
 .bc-enc {{
-  font-size: 12pt;
+  font-size: 14.8pt;
   font-weight: 700;
   color: #EBD07E;
   text-align: center;
 }}
 .bc-series {{
   font-family: "CoverThuluth", "CoverAmiri", serif;
-  font-size: 19.5pt;
+  font-size: 24pt;
   color: #FFF4CC;
   line-height: 1.5;
-  margin-top: 2mm;
+  margin-top: 2.5mm;
   text-align: center;
 }}
 .bc-vol {{
-  font-size: 13pt;
+  font-size: 16pt;
   font-weight: 700;
   color: #F5DF98;
-  margin-top: 14.5mm;
+  margin-top: 18mm;
   text-align: center;
 }}
 .bc-blurb-wrap {{
   position: absolute;
-  top: 86mm;
-  left: 20mm;
-  width: 130mm;
+  top: 106mm;
+  left: 24.5mm;
+  width: 161mm;
 }}
 .bc-blurb-cell {{
   display: block;
 }}
 .bc-blurb-box {{
-  padding: 8mm 7.5mm;
-  border-top: 0.45mm solid rgba(212, 175, 55, 0.58);
-  border-bottom: 0.45mm solid rgba(212, 175, 55, 0.58);
+  padding: 10mm 9mm;
+  border-top: 0.5mm solid rgba(212, 175, 55, 0.58);
+  border-bottom: 0.5mm solid rgba(212, 175, 55, 0.58);
   background: rgba(34, 4, 10, 0.42);
 }}
 .bc-blurb {{
-  font-size: 12pt;
+  font-size: 14.5pt;
   line-height: 1.85;
   color: #F8ECCF;
   text-align: justify;
@@ -947,27 +948,27 @@ body {{
 }}
 .bc-footer {{
   position: absolute;
-  top: 201mm;
-  left: 18mm;
-  width: 134mm;
+  top: 248.5mm;
+  left: 22mm;
+  width: 166mm;
   text-align: center;
 }}
 .bc-foot-line {{
-  font-size: 10.5pt;
+  font-size: 13pt;
   color: #EBD07E;
   text-align: center;
 }}
 .bc-foot-date {{
-  font-size: 10pt;
+  font-size: 12.4pt;
   color: #D4AF37;
-  margin-top: 1mm;
+  margin-top: 1.2mm;
   text-align: center;
 }}
 
-/* Spine Styles (Fixed Y bands across all 8 volumes — ZERO RTL flex bugs!) */
+/* Spine Styles (Fixed Y bands across all 8 A4 volumes — height 297mm) */
 .spine-panel {{
   position: relative;
-  height: 240mm;
+  height: 297mm;
   overflow: hidden;
   direction: rtl;
   font-family: "CoverAmiri", "Amiri", serif;
@@ -975,11 +976,11 @@ body {{
 }}
 .sp-top-lbl {{
   position: absolute;
-  top: 14.3mm;
+  top: 17.8mm;
   left: 0;
-  height: 7mm;
-  line-height: 7mm;
-  font-size: 8.5pt;
+  height: 8.5mm;
+  line-height: 8.5mm;
+  font-size: 9.5pt;
   font-weight: 700;
   color: #F5DF98;
   text-align: center;
@@ -988,7 +989,7 @@ body {{
 }}
 .sp-title-horiz-wrap {{
   position: absolute;
-  top: 66mm;
+  top: 82mm;
   text-align: center;
 }}
 .sp-title-horiz-cell {{
@@ -1006,16 +1007,16 @@ body {{
   font-weight: 700;
   color: #F5DF98;
   line-height: 1.5;
-  margin-top: 5mm;
-  padding-top: 3.5mm;
-  border-top: 0.45mm solid rgba(232, 201, 116, 0.65);
+  margin-top: 6mm;
+  padding-top: 4mm;
+  border-top: 0.5mm solid rgba(232, 201, 116, 0.65);
   text-align: center;
 }}
 .sp-title-vertical {{
   position: absolute;
-  top: 32mm;
+  top: 40mm;
   left: 0;
-  height: 116mm;
+  height: 142mm;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1025,16 +1026,16 @@ body {{
   transform: rotate(90deg);
   white-space: nowrap;
   font-family: "CoverThuluth", "CoverAmiri", serif;
-  font-size: 15pt;
+  font-size: 18pt;
   color: #FFF4CC;
   direction: rtl;
 }}
 .sp-shield-txt {{
   position: absolute;
-  top: 162mm;
+  top: 201mm;
   left: 0;
-  height: 26mm;
-  line-height: 26mm;
+  height: 31mm;
+  line-height: 31mm;
   font-family: "CoverAmiri", "Amiri", serif;
   font-weight: 700;
   color: #FFF4CC;
@@ -1042,10 +1043,10 @@ body {{
 }}
 .sp-author {{
   position: absolute;
-  top: 217.5mm;
+  top: 269.2mm;
   left: 0;
-  height: 9.5mm;
-  line-height: 9.5mm;
+  height: 11.5mm;
+  line-height: 11.5mm;
   font-weight: 700;
   color: #F5DF98;
   text-align: center;
@@ -1066,7 +1067,7 @@ body {{
   top: 2.2mm;
   left: {x_trim_l + 4:.2f}mm;
   width: {TRIM_W_MM - 8:.2f}mm;
-  font-size: 6.6pt;
+  font-size: 6.8pt;
   color: #444444;
   direction: rtl;
   text-align: right;
@@ -1086,7 +1087,7 @@ body {{
 
 
 def merge_cover_into_pdf(front_pdf_path: str, target_pdf_path: str) -> tuple[int, float]:
-    """Idempotently prepend 17x24cm Front Cover PDF as Page 1 without altering any interior page,
+    """Idempotently prepend A4 (210x297mm) Front Cover PDF as Page 1 without altering any interior page,
     keeping interior PageLabels aligned with printed page numbers (1, 2, 3...).
     """
     cov_reader = pypdf.PdfReader(front_pdf_path)
@@ -1100,7 +1101,7 @@ def merge_cover_into_pdf(front_pdf_path: str, target_pdf_path: str) -> tuple[int
     # Append all interior pages intact (preserves mediabox, text, fonts, odd/even headers!)
     writer.append(tgt_reader, pages=(start_idx, len(tgt_reader.pages)))
 
-    # Set PageLabels: page 0 = "غلاف", page 1+ = decimal starting at 1 (matches printed numbers!)
+    # Set PageLabels: page 0 = "Cover", page 1+ = decimal starting at 1 (matches printed numbers!)
     nums = ArrayObject([
         NumberObject(0),
         DictionaryObject({NameObject("/P"): TextStringObject("Cover")}),
@@ -1108,7 +1109,6 @@ def merge_cover_into_pdf(front_pdf_path: str, target_pdf_path: str) -> tuple[int
         DictionaryObject({NameObject("/S"): NameObject("/D"), NameObject("/St"): NumberObject(1)}),
     ])
     writer._root_object[NameObject("/PageLabels")] = DictionaryObject({NameObject("/Nums"): nums})
-    # Open in SinglePage / TwoPageRight cover view mode
     writer._root_object[NameObject("/PageLayout")] = NameObject("/TwoPageRight")
     writer.add_metadata({"/TatawwurOuterCover": "1"})
 
@@ -1123,27 +1123,25 @@ def merge_cover_into_pdf(front_pdf_path: str, target_pdf_path: str) -> tuple[int
 
 
 def merge_cover_into_docx(front_png_path: str, target_docx_path: str) -> float:
-    """Idempotently prepend full-bleed 17x24cm Front Cover page as independent Section 0
+    """Idempotently prepend full-bleed A4 (21.0x29.7cm) Front Cover page as independent Section 0
     (zero margins, zero header/footer, zero unintended blank page) to target DOCX.
     """
     doc = Document(target_docx_path)
     body = doc.element.body
 
-    # Check if already merged (remove old cover paragraph at index 0 cleanly)
     if len(body) > 0:
         first_xml = body[0].xml
         if "TatawwurOuterCoverImg" in first_xml:
             body.remove(body[0])
 
-    # Add image relationship to document part (python-docx 1.2.0 API)
     rId, _image_obj = doc.part.get_or_add_image(front_png_path)
 
-    # Exact 17.0 x 24.0 cm in EMUs (1 cm = 360,000 EMU)
-    cx_emu = int(17.0 * 360000)
-    cy_emu = int(24.0 * 360000)
-    # 17 cm = 9638 twips, 24 cm = 13606 twips
-    w_tw = 9638
-    h_tw = 13606
+    # Exact A4 (21.0 x 29.7 cm) in EMUs (1 cm = 360,000 EMU)
+    cx_emu = int(21.0 * 360000)
+    cy_emu = int(29.7 * 360000)
+    # 21.0 cm = 11906 twips, 29.7 cm = 16838 twips
+    w_tw = 11906
+    h_tw = 16838
 
     # Build a single self-contained cover paragraph holding BOTH:
     # 1) Full-page anchored image at page (0,0) -> never pushes overflow blank page!

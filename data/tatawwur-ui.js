@@ -1,7 +1,7 @@
 /* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
 (function () {
   'use strict';
-  const V = '?v=20261226.13';
+  const V = '?v=20261226.14';
   const cache = {};
   const loading = {};
 
@@ -1201,7 +1201,7 @@
     dlg.innerHTML = `
       <header class="tw-lib-header">
         <div class="min-w-0 flex-1">
-          <h1 id="twPrintedLibTitle" class="tw-lib-title">تطور المسائل الأصولية عند الحنابلة — الطبعة المحققة المنسقة (١٧ × ٢٤ سم)</h1>
+          <h1 id="twPrintedLibTitle" class="tw-lib-title">تطور المسائل الأصولية عند الحنابلة — الطبعة المحققة المنسقة (٢١ × ٢٩٫٧ سم — A4)</h1>
           <div class="tw-lib-stats">
             <span><strong>${fmtArInt(lib.length || 8)}</strong> مجلدات</span>
             <span aria-hidden="true">•</span>

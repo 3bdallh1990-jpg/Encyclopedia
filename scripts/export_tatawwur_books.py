@@ -32,8 +32,10 @@ from tatawwur_print_common import (
     build_cover_html,
     build_running_headers_html,
     esc,
+    format_citation_pill_html,
     get_shared_css,
     load_vol_items,
+    split_author_death,
     to_ar_num,
 )
 
@@ -45,9 +47,9 @@ DEFAULT_PAGE_MAP_PATH = os.path.join(
 
 ANALYSIS_AXES = [
     ("tahrir_evolution", "أولاً: تطور تحرير المسألة وصياغتها"),
-    ("aqwal_evolution", "ثانياً: تطور الأقوال والروايات في المذهب"),
-    ("influences", "ثالثاً: المؤثرات والمدارس الأصولية واللغوية"),
-    ("madhhab_stability", "رابعاً: ما استقر عليه المذهب الحنبلي"),
+    ("aqwal_evolution", "ثانياً: تطور الأقوال والروايات والتقاسيم"),
+    ("influences", "ثالثاً: المؤثرات الأصولية والعلمية"),
+    ("madhhab_stability", "رابعاً: خلاصة استقرار المذهب"),
 ]
 
 
@@ -73,8 +75,8 @@ def load_canonical_parent_titles() -> dict[int, str]:
 
 
 def build_volume_html_and_structure(spec: dict, items: list) -> tuple[str, list]:
-    """Build complete HTML for one volume and return (html, toc_entries_meta).
-    toc_entries_meta is a list of (level, anchor_id, display_label).
+    """Build complete A4 wide-margin HTML with Sub-Issue Cards, 4-Column RTL Witness Tables,
+    and 4-Axis Evolution Analysis Cards. Returns (html, toc_entries_meta).
     """
     vol_num = spec["vol"]
     canon_parents = load_canonical_parent_titles()
@@ -124,11 +126,11 @@ def build_volume_html_and_structure(spec: dict, items: list) -> tuple[str, list]
         'وأقسام الشرح الموحّد للموسوعة.</p>'
     )
     parts.append(
-        '<p class="body-p">يسلك العرض في كل مسألة جزئية منهجاً استقرائياً تاريخياً موحّداً: يفتتح بنص متن الفتوحي، '
-        'ثم يحرّر محل النزاع، ثم يسوق النصوص الحرفية الموثقة لأئمة المذهب الحنبلي مرتبةً ترتيباً زمنياً دقيقاً '
-        'عبر الأطوار الثلاثة — طور التأسيس (من الإمام أحمد بن حنبل إلى ابن عقيل)، وطور التوسط والتنقيح '
-        '(من ابن قدامة إلى ابن رجب)، وطور الاستقرار (من ابن اللحام والمرداوي إلى ابن النجار الفتوحي) — '
-        'ويُردفها بتحليل رباعي المحاور يرصد تطور التحرير، وتطور الأقوال والروايات، والمؤثرات العلمية، وما استقر عليه المذهب.</p>'
+        '<p class="body-p">يسلك العرض في كل مسألة جزئية منهجاً استقرائياً تاريخياً موحّداً: يفتتح ببطاقة المسألة '
+        'المشتملة على نص متن الفتوحي وتحرير محل النزاع، ثم يعرض جدولاً زمنياً رباعي الأعمدة يسوق النصوص الحرفية '
+        'الموثقة لأئمة المذهب الحنبلي مرتبةً تاريخياً عبر الأطوار الثلاثة — طور التأسيس (من الإمام أحمد إلى ابن عقيل)، '
+        'وطور التوسط والتنقيح (من ابن قدامة إلى ابن رجب)، وطور الاستقرار (من ابن اللحام والمرداوي إلى ابن النجار) — '
+        'ويُردفها بدراسة رباعية المحاور ترصد تطور التحرير، وتطور الأقوال والروايات، والمؤثرات العلمية، وخلاصة استقرار المذهب.</p>'
     )
     parts.append(
         f'<p class="body-p">ويغطّي هذا المجلد ({esc(spec["subtitle"])})، ويضمّ {to_ar_num(len(parents_set))} مسألة أم، '
@@ -136,13 +138,13 @@ def build_volume_html_and_structure(spec: dict, items: list) -> tuple[str, list]
         f'مستخرجاً من {to_ar_num(len(unique_sources))} مصدراً حنبلياً أصيلاً.</p>'
     )
 
-    # Group items preserving exact sequential order: category_label -> parent_id -> sub_id
     current_cat = None
     current_parent = None
     cat_counter = 0
 
     for it in items:
         sid = str(it["sub_id"])
+        sid_ar = to_ar_num(sid)
         pid = int(it["parent_id"])
         cat = str(it.get("category_label") or "").strip()
         raw_pt = str(it.get("parent_title") or "").strip() or canon_parents.get(pid, f"المسألة ({pid})")
@@ -175,64 +177,111 @@ def build_volume_html_and_structure(spec: dict, items: list) -> tuple[str, list]
 
         sub_anchor = f"sub-{sid}"
         parts.append(f'<section id="{sub_anchor}" class="sub-section">')
-        parts.append('<div class="sub-heading">')
-        parts.append(f'<h3>{esc(stitle)}</h3>')
-        if loc:
-            parts.append(f'<p class="sub-loc">موضعها في مختصر التحرير: {esc(loc)}</p>')
-        parts.append('</div>')
         toc_meta.append((3, sub_anchor, stitle))
 
-        # 1. Matn (preserved verbatim)
-        matn = str(it.get("futuhi_matn") or "")
-        parts.append('<div class="matn-box">')
-        parts.append('<p class="matn-label">متن «مختصر التحرير» للفتوحي:</p>')
-        for mp in split_paragraphs(matn):
-            parts.append(f'<p class="matn-text">{esc(mp)}</p>')
+        # 1. Unified Sub-Issue Top Card (Dark burgundy header + gold badge + location + cream Matn + Mahall al-Niza)
+        matn_raw = " ".join(split_paragraphs(it.get("futuhi_matn") or "")).strip()
+        if matn_raw and not (matn_raw.startswith("«") and matn_raw.endswith("»")):
+            matn_display = f"«{matn_raw}»"
+        else:
+            matn_display = matn_raw
+
+        mahall_paras = split_paragraphs(it.get("mahall_niza") or "")
+        niza_html_parts = []
+        for mp_i, mp in enumerate(mahall_paras):
+            if mp_i == 0:
+                niza_html_parts.append(f'<p><strong>مراد المصنف وتحرير محل النزاع:</strong> {esc(mp)}</p>')
+            else:
+                niza_html_parts.append(f'<p>{esc(mp)}</p>')
+
+        parts.append('<div class="sub-card">')
+        parts.append(
+            '<div class="sub-card-hdr">'
+            '<div class="sub-card-meta">'
+            f'<span class="sub-card-badge">المسألة الجزئية ({esc(sid_ar)})</span>'
+            + (f'<span class="sub-card-cat">{esc(cat)}</span>' if cat else '')
+            + '</div>'
+            f'<h3 class="sub-card-title">{esc(stitle)}</h3>'
+            '</div>'
+        )
+        if loc:
+            parts.append(f'<div class="sub-card-loc"><strong>موضع المسألة في مختصر التحرير وشرحه:</strong> {esc(loc)}</div>')
+        parts.append(
+            '<div class="sub-card-matn">'
+            '<p class="sub-card-matn-lbl">نص عبارة ابن النجار الفتوحي (ت ٩٧٢ هـ) في «مختصر التحرير»:</p>'
+            f'<p class="sub-card-matn-txt">{esc(matn_display)}</p>'
+            '</div>'
+        )
+        parts.append(f'<div class="sub-card-niza">{"".join(niza_html_parts)}</div>')
         parts.append('</div>')
 
-        # 2. Mahall al-Niza (preserved verbatim)
-        mahall = str(it.get("mahall_niza") or "")
-        parts.append('<p class="block-label">تحرير محل النزاع:</p>')
-        for mp in split_paragraphs(mahall):
-            parts.append(f'<p class="body-p">{esc(mp)}</p>')
-
-        # 3. Chronological verbatim entries (preserved 100% verbatim)
+        # 2. Chronological 4-Column RTL Witness Table (100% width, repeating thead)
         entries = it.get("entries") or []
         parts.append(
-            f'<p class="block-label">النصوص الحرفية المرتبة تاريخياً ({to_ar_num(len(entries))} شاهداً):</p>'
+            '<table class="witness-table">'
+            '<colgroup>'
+            '<col style="width:5%;">'
+            '<col style="width:17%;">'
+            '<col style="width:18%;">'
+            '<col style="width:60%;">'
+            '</colgroup>'
+            '<thead><tr>'
+            '<th>م</th>'
+            '<th>الإمام وسنة الوفاة</th>'
+            '<th>المصدر والتوثيق</th>'
+            '<th class="th-text">النص الحنبلي المقابل (كاملاً في محل المسألة)</th>'
+            '</tr></thead>'
+            '<tbody>'
         )
         for idx_e, e in enumerate(entries, 1):
             sk = str(e.get("source_key") or f"src{idx_e}")
             ent_anchor = f"ent-{sid}-{sk}"
             book = to_ar_num(str(e.get("book") or ""))
-            author = to_ar_num(str(e.get("author") or ""))
-            cit = to_ar_num(str(e.get("citation") or ""))
-            vt = str(e.get("verbatim_text") or "")
+            author_name, author_death = split_author_death(str(e.get("author") or ""))
+            cit_pill = format_citation_pill_html(str(e.get("citation") or ""))
+            raw_vt = str(e.get("verbatim_text") or "")
+            vt_paras = "".join(f"<p>{esc(vp)}</p>" for vp in split_paragraphs(raw_vt))
+            row_cls = ' class="wt-row-short"' if len(raw_vt) < 700 else ''
 
-            cit_html = f' <span class="w-cit">({esc(cit)})</span>' if cit else ""
-            parts.append(f'<div id="{ent_anchor}" class="witness-item">')
             parts.append(
-                f'<p class="witness-hdr">[{to_ar_num(idx_e)}] '
-                f'<span class="w-book">{esc(book)}</span> — {esc(author)}{cit_html}</p>'
+                f'<tr{row_cls}>'
+                f'<td id="{ent_anchor}" class="wt-num">{to_ar_num(idx_e)}</td>'
+                f'<td class="wt-author">'
+                f'<span class="wt-author-name">{esc(author_name)}</span>'
+                + (f'<span class="wt-author-death">{esc(author_death)}</span>' if author_death else '')
+                + '</td>'
+                f'<td class="wt-source">'
+                f'<span class="wt-book-name">{esc(book)}</span>'
+                f'{cit_pill}'
+                '</td>'
+                f'<td class="wt-text">{vt_paras}</td>'
+                '</tr>'
             )
-            parts.append('<div class="witness-text">')
-            for vp in split_paragraphs(vt):
-                parts.append(f'<p>{esc(vp)}</p>')
-            parts.append('</div></div>')
+        parts.append('</tbody></table>')
 
-        # 4. Analysis (4 axes, preserved verbatim)
+        # 3. 4-Axis Evolution Analysis Card (100% width, gold-cream callout on Axis 4)
         ana = it.get("analysis") or {}
         ana_anchor = f"ana-{sid}"
-        parts.append(f'<div id="{ana_anchor}">')
-        parts.append('<p class="block-label">التحليل التاريخي والأصولي لتطور المسألة:</p>')
+        axis_blocks = []
         for ax_key, ax_label in ANALYSIS_AXES:
             ax_val = str(ana.get(ax_key) or "")
             if not ax_val.strip():
                 continue
-            parts.append(f'<p class="axis-title">{esc(ax_label)}</p>')
-            for ap in split_paragraphs(ax_val):
-                parts.append(f'<p class="body-p">{esc(ap)}</p>')
-        parts.append('</div>')
+            cls = "axis-block axis-stability" if ax_key == "madhhab_stability" else "axis-block"
+            ax_ps = "".join(f"<p>{esc(ap)}</p>" for ap in split_paragraphs(ax_val))
+            axis_blocks.append(
+                f'<div class="{cls}">'
+                f'<p class="axis-title">{esc(ax_label)}</p>'
+                f'<div class="axis-body">{ax_ps}</div>'
+                '</div>'
+            )
+        if axis_blocks:
+            parts.append(
+                f'<div id="{ana_anchor}" class="analysis-card">'
+                '<div class="analysis-hdr">دراسة تطور المسألة الأصولية (المحاور الأربعة)</div>'
+                f'{"".join(axis_blocks)}'
+                '</div>'
+            )
 
         parts.append('</section>')
 
@@ -268,7 +317,9 @@ def build_volume_html_and_structure(spec: dict, items: list) -> tuple[str, list]
 
 
 def build_volume_docx(spec: dict, items: list, anchor_pages: dict, toc_meta: list, out_path: str) -> None:
-    """Export matching 17×24 cm Arabic RTL Word DOCX preserving every text verbatim."""
+    """Export matching A4 wide-margin Arabic RTL Word DOCX with Sub-Issue Cards,
+    4-Column Chronological Witness Tables (with tblHeader), and 4-Axis Analysis Cards.
+    """
     parents_set = {int(it["parent_id"]) for it in items}
     total_entries = sum(len(it.get("entries") or []) for it in items)
     unique_sources = {e.get("source_key") for it in items for e in (it.get("entries") or [])}
@@ -298,10 +349,10 @@ def build_volume_docx(spec: dict, items: list, anchor_pages: dict, toc_meta: lis
         "وأقسام الشرح الموحّد للموسوعة."
     )
     builder.add_body_paragraph(
-        "يسلك العرض في كل مسألة جزئية منهجاً استقرائياً تاريخياً موحّداً: يفتتح بنص متن الفتوحي، "
-        "ثم يحرّر محل النزاع، ثم يسوق النصوص الحرفية الموثقة لأئمة المذهب الحنبلي مرتبةً ترتيباً زمنياً دقيقاً "
-        "عبر الأطوار الثلاثة، ويُردفها بتحليل رباعي المحاور يرصد تطور التحرير، وتطور الأقوال والروايات، "
-        "والمؤثرات العلمية، وما استقر عليه المذهب."
+        "يسلك العرض في كل مسألة جزئية منهجاً استقرائياً تاريخياً موحّداً: يفتتح ببطاقة المسألة المشتملة على "
+        "نص متن الفتوحي وتحرير محل النزاع، ثم يعرض جدولاً زمنياً رباعي الأعمدة يسوق النصوص الحرفية الموثقة "
+        "لأئمة المذهب الحنبلي مرتبةً تاريخياً عبر الأطوار الثلاثة، ويُردفها بدراسة رباعية المحاور ترصد "
+        "تطور التحرير، وتطور الأقوال والروايات، والمؤثرات العلمية، وخلاصة استقرار المذهب."
     )
     builder.add_body_paragraph(
         f"ويغطّي هذا المجلد ({spec['subtitle']})، ويضمّ {to_ar_num(len(parents_set))} مسألة أم، "
@@ -314,6 +365,7 @@ def build_volume_docx(spec: dict, items: list, anchor_pages: dict, toc_meta: lis
     current_parent = None
     for it in items:
         sid = str(it["sub_id"])
+        sid_ar = to_ar_num(sid)
         pid = int(it["parent_id"])
         cat = str(it.get("category_label") or "").strip()
         raw_pt = str(it.get("parent_title") or "").strip() or canon_parents.get(pid, f"المسألة ({pid})")
@@ -329,37 +381,39 @@ def build_volume_docx(spec: dict, items: list, anchor_pages: dict, toc_meta: lis
             current_parent = pid
             builder.add_parent_heading(ptitle)
 
-        builder.add_sub_heading(stitle, f"موضعها في مختصر التحرير: {loc}" if loc else "")
+        # 1. Sub-Issue Card
+        builder.add_sub_issue_card(
+            sid_ar=sid_ar,
+            cat=cat,
+            title=stitle,
+            loc=loc,
+            matn_paras=split_paragraphs(it.get("futuhi_matn") or ""),
+            mahall_paras=split_paragraphs(it.get("mahall_niza") or ""),
+        )
 
-        builder.add_label("متن «مختصر التحرير» للفتوحي:")
-        for mp in split_paragraphs(it.get("futuhi_matn") or ""):
-            builder.add_body_paragraph(mp, bold=True)
-
-        builder.add_label("تحرير محل النزاع:")
-        for mp in split_paragraphs(it.get("mahall_niza") or ""):
-            builder.add_body_paragraph(mp)
-
+        # 2. 4-Column Chronological RTL Witness Table
         entries = it.get("entries") or []
-        builder.add_label(f"النصوص الحرفية المرتبة تاريخياً ({to_ar_num(len(entries))} شاهداً):")
+        rows_data = []
         for idx_e, e in enumerate(entries, 1):
-            builder.add_witness_header(
-                to_ar_num(idx_e),
-                to_ar_num(str(e.get("book") or "")),
-                to_ar_num(str(e.get("author") or "")),
-                to_ar_num(str(e.get("citation") or "")),
-            )
-            for vp in split_paragraphs(e.get("verbatim_text") or ""):
-                builder.add_body_paragraph(vp)
+            a_name, a_death = split_author_death(str(e.get("author") or ""))
+            rows_data.append({
+                "idx_ar": to_ar_num(idx_e),
+                "author_name": a_name,
+                "author_death": a_death,
+                "book": to_ar_num(str(e.get("book") or "")),
+                "citation": to_ar_num(str(e.get("citation") or "")),
+                "paras": split_paragraphs(e.get("verbatim_text") or ""),
+            })
+        builder.add_witness_table(rows_data)
 
+        # 3. 4-Axis Evolution Analysis Card
         ana = it.get("analysis") or {}
-        builder.add_label("التحليل التاريخي والأصولي لتطور المسألة:")
+        axes_items = []
         for ax_key, ax_label in ANALYSIS_AXES:
             ax_val = str(ana.get(ax_key) or "")
-            if not ax_val.strip():
-                continue
-            builder.add_label(ax_label, burgundy=False)
-            for ap in split_paragraphs(ax_val):
-                builder.add_body_paragraph(ap)
+            if ax_val.strip():
+                axes_items.append((ax_key, ax_label, split_paragraphs(ax_val)))
+        builder.add_analysis_card(axes_items)
 
     builder.add_chicago_bibliography()
 
@@ -574,12 +628,92 @@ def extract_map_from_pdfs(target_vols: list[int]) -> dict:
     return merged_map
 
 
+def split_volume_for_print(vol_num: int, max_pages: int = 700) -> list[dict]:
+    """Split a large volume cleanly at parent-issue boundaries for commercial print binding
+    into tatawwur_pdf/print_split/ when its interior page count exceeds max_pages.
+    """
+    spec = next(s for s in VOL_SPECS if s["vol"] == vol_num)
+    items = load_vol_items(vol_num)
+    # Group items by parent_id while preserving order
+    parent_groups = []
+    cur_pid = None
+    for it in items:
+        pid = int(it["parent_id"])
+        if pid != cur_pid:
+            cur_pid = pid
+            parent_groups.append([it])
+        else:
+            parent_groups[-1].append(it)
+
+    # Estimate character weight per parent group to balance splits evenly
+    weights = [
+        sum(
+            len(str(x.get("futuhi_matn") or ""))
+            + len(str(x.get("mahall_niza") or ""))
+            + sum(len(str(e.get("verbatim_text") or "")) for e in (x.get("entries") or []))
+            + sum(len(str(v or "")) for v in (x.get("analysis") or {}).values())
+            for x in grp
+        )
+        for grp in parent_groups
+    ]
+    total_w = sum(weights) or 1
+    # Check full PDF page count if present
+    full_pdf = os.path.join(PDF_DIR, spec["base_name"] + ".pdf")
+    if os.path.exists(full_pdf):
+        import pypdf
+        est_pages = len(pypdf.PdfReader(full_pdf).pages)
+    else:
+        est_pages = max(1, total_w // 2800)
+
+    n_parts = max(1, (est_pages + max_pages - 1) // max_pages)
+    if n_parts <= 1:
+        return []
+
+    target_w = total_w / n_parts
+    buckets = [[] for _ in range(n_parts)]
+    cur_b = 0
+    acc_w = 0.0
+    for grp, w in zip(parent_groups, weights):
+        if cur_b + 1 < n_parts and buckets[cur_b] and (acc_w + w * 0.5) > target_w:
+            cur_b += 1
+            acc_w = 0.0
+        buckets[cur_b].extend(grp)
+        acc_w += w
+
+    out_dir = os.path.join(PDF_DIR, "print_split")
+    os.makedirs(out_dir, exist_ok=True)
+    ord_ar = ["الأول", "الثاني", "الثالث", "الرابع"]
+    parts_meta = []
+    for pi, b_items in enumerate(buckets):
+        if not b_items:
+            continue
+        p_lbl = ord_ar[pi] if pi < len(ord_ar) else str(pi + 1)
+        p_spec = dict(spec)
+        p_spec["title"] = f"{spec['title']} — القسم {p_lbl}"
+        p_spec["vol_label"] = f"{spec['vol_label']} (القسم {p_lbl})"
+        html_s, _ = build_volume_html_and_structure(p_spec, b_items)
+        doc = weasyprint.HTML(string=html_s).render()
+        out_pdf = os.path.join(out_dir, f"{spec['base_name']}_القسم_{p_lbl}.pdf")
+        doc.write_pdf(out_pdf)
+        parts_meta.append({
+            "vol": vol_num,
+            "part": pi + 1,
+            "path": out_pdf,
+            "pages": len(doc.pages),
+            "subs": len(b_items),
+        })
+        print(f"  [split vol_{vol_num} part {pi+1}/{len(buckets)}] {len(doc.pages)} pages | {len(b_items)} subs -> {os.path.basename(out_pdf)}", flush=True)
+    return parts_meta
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Export Tatawwur Volumes 0-6 to PDF and Word DOCX.")
+    parser = argparse.ArgumentParser(description="Export Tatawwur Volumes 0-6 to PDF and Word DOCX (A4 Tabular Layout).")
     parser.add_argument("--vols", nargs="*", type=int, help="Optional subset of volume numbers (0..6)")
     parser.add_argument("--workers", type=int, default=4, help="Number of parallel workers (default: 4)")
     parser.add_argument("--page-map", default=DEFAULT_PAGE_MAP_PATH, help="Output JSON path for exact page map")
     parser.add_argument("--extract-map-only", action="store_true", help="Rebuild page map from existing PDFs via named destinations")
+    parser.add_argument("--split-for-print", action="store_true", help="Also emit balanced commercial-print split PDFs for volumes exceeding --max-print-pages")
+    parser.add_argument("--max-print-pages", type=int, default=700, help="Page threshold per print-split part (default: 700)")
     args = parser.parse_args()
 
     target_vols = args.vols if args.vols else [s["vol"] for s in VOL_SPECS]
@@ -653,6 +787,11 @@ def main() -> int:
     os.makedirs(os.path.dirname(args.page_map), exist_ok=True)
     with open(args.page_map, "w", encoding="utf-8") as f:
         json.dump(merged_map, f, ensure_ascii=False, indent=1)
+
+    if args.split_for_print:
+        print(f"\nGenerating commercial-print splits (threshold={args.max_print_pages} pages)...", flush=True)
+        for vn in target_vols:
+            split_volume_for_print(vn, max_pages=args.max_print_pages)
 
     print(
         f"\nDONE! Saved exact page map to {args.page_map} "
