@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v10';
+const CACHE_NAME = 'encyclopedia-v12';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
@@ -28,6 +28,11 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url || '';
+  // Network-Only for large printed book downloads (PDF / Word / high-res covers) so browser cache is never bloated
+  if (url.includes('/tatawwur_pdf/') || url.includes('/tatawwur_docx/') || url.includes('/tatawwur_covers/')) {
+    e.respondWith(fetch(e.request));
+    return;
+  }
   const isTatawwurData = url.includes('/data/tatawwur/') || url.includes('/data/tatawwur-ui.js');
   if (e.request.mode === 'navigate' || e.request.destination === 'document' || isTatawwurData) {
     e.respondWith(

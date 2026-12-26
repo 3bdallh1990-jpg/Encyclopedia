@@ -230,6 +230,16 @@ def validate_dataset(by_key: dict) -> tuple[list, dict]:
     return errors, summary
 
 
+VOL8_INDEX_SPEC = {
+    "vol": 8,
+    "key": "vol8_indexes",
+    "label": "المجلد الثامن: الكشافات العلمية الجامعة",
+    "subtitle": "٦ كشافات علمية محققة + الثبت العام",
+    "pdf_name": "تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الثامن_الكشافات_العلمية_الجامعة.pdf",
+    "docx_name": "تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الثامن_الكشافات_العلمية_الجامعة.docx",
+}
+
+
 def build_manifest(by_key: dict) -> list:
     manifest = []
     for vol_num, key, label, pdf_name in VOL_SPECS:
@@ -238,12 +248,16 @@ def build_manifest(by_key: dict) -> list:
             continue
         pdf_rel = "tatawwur_pdf/" + pdf_name
         pdf_exists = os.path.exists(os.path.join(REPO_DIR, pdf_rel))
+        docx_name = re.sub(r"\.pdf$", ".docx", pdf_name)
+        docx_rel = "tatawwur_docx/" + docx_name
+        docx_exists = os.path.exists(os.path.join(REPO_DIR, docx_rel))
         manifest.append(
             {
                 "vol": vol_num,
                 "key": key,
                 "label": label,
                 "pdf": pdf_rel if pdf_exists else "",
+                "docx": docx_rel if docx_exists else "",
                 "items": [
                     {
                         "id": str(x["sub_id"]),
@@ -258,6 +272,117 @@ def build_manifest(by_key: dict) -> list:
             }
         )
     return manifest
+
+
+def build_index_vol_meta() -> dict:
+    pdf_rel = "tatawwur_pdf/" + VOL8_INDEX_SPEC["pdf_name"]
+    docx_rel = "tatawwur_docx/" + VOL8_INDEX_SPEC["docx_name"]
+    return {
+        "vol": VOL8_INDEX_SPEC["vol"],
+        "key": VOL8_INDEX_SPEC["key"],
+        "label": VOL8_INDEX_SPEC["label"],
+        "subtitle": VOL8_INDEX_SPEC["subtitle"],
+        "pdf": pdf_rel if os.path.exists(os.path.join(REPO_DIR, pdf_rel)) else "",
+        "docx": docx_rel if os.path.exists(os.path.join(REPO_DIR, docx_rel)) else "",
+    }
+
+
+def _pdf_page_count(abs_path: str) -> int:
+    if not os.path.exists(abs_path):
+        return 0
+    try:
+        import pypdf
+        return len(pypdf.PdfReader(abs_path).pages)
+    except Exception:
+        return 0
+
+
+def _file_mb(abs_path: str) -> float:
+    if not os.path.exists(abs_path):
+        return 0.0
+    return round(os.path.getsize(abs_path) / (1024 * 1024), 2)
+
+
+PRINTED_VOL_EXTRAS = {
+    0: {"badge": "المجلد التمهيدي", "subject": "المقدمات والمباحث اللغوية", "issueRange": "1.1–15.5"},
+    1: {"badge": "المجلد الأول", "subject": "الأحكام", "issueRange": "16.1–32.3"},
+    2: {"badge": "المجلد الثاني", "subject": "الكتاب والسنة والإجماع", "issueRange": "33.1–54.4"},
+    3: {"badge": "المجلد الثالث", "subject": "الأمر والنهي والعام والتخصيص", "issueRange": "55.1–79.2"},
+    4: {"badge": "المجلد الرابع", "subject": "المطلق والمجمل والمفهوم والنسخ", "issueRange": "86.1–107.3"},
+    5: {"badge": "المجلد الخامس", "subject": "القياس وقوادح العلة والجدل", "issueRange": "108.1–128.3"},
+    6: {"badge": "المجلد السادس", "subject": "الاستدلال والاجتهاد والتعارض والترجيح", "issueRange": "129.1–150.4"},
+    8: {"badge": "المجلد الثامن", "subject": "الكشافات العلمية الجامعة", "issueRange": "٦ كشافات + الثبت العام"},
+}
+
+
+def build_printed_library(by_key: dict) -> list:
+    """Build TATAWWUR_PRINTED_LIBRARY metadata array for all 8 printed volumes (vol_0..vol_6 + vol_8)."""
+    lib = []
+    for vol_num, key, label, pdf_name in VOL_SPECS:
+        items = by_key.get(key) or []
+        if not items:
+            continue
+        pdf_rel = "tatawwur_pdf/" + pdf_name
+        pdf_abs = os.path.join(REPO_DIR, pdf_rel)
+        docx_rel = "tatawwur_docx/" + re.sub(r"\.pdf$", ".docx", pdf_name)
+        docx_abs = os.path.join(REPO_DIR, docx_rel)
+        cover_webp = f"assets/covers/tatawwur/vol_{vol_num}.webp"
+        cover_png = f"assets/covers/tatawwur/vol_{vol_num}.png"
+        extra = PRINTED_VOL_EXTRAS[vol_num]
+        entries_count = sum(len(x.get("entries") or []) for x in items)
+        first_sub = str(items[0]["sub_id"])
+        last_sub = str(items[-1]["sub_id"])
+        lib.append(
+            {
+                "vol": vol_num,
+                "key": key,
+                "badge": extra["badge"],
+                "title": label,
+                "subject": extra["subject"],
+                "issueRange": f"{first_sub}–{last_sub}",
+                "subCount": len(items),
+                "entriesCount": entries_count,
+                "pages": _pdf_page_count(pdf_abs),
+                "pdf": pdf_rel if os.path.exists(pdf_abs) else "",
+                "pdfSizeMB": _file_mb(pdf_abs),
+                "docx": docx_rel if os.path.exists(docx_abs) else "",
+                "docxSizeMB": _file_mb(docx_abs),
+                "coverWebp": cover_webp if os.path.exists(os.path.join(REPO_DIR, cover_webp)) else "",
+                "coverPng": cover_png if os.path.exists(os.path.join(REPO_DIR, cover_png)) else "",
+                "firstSubId": first_sub,
+                "isIndexVolume": False,
+            }
+        )
+
+    # Volume 8: Master Scholarly Indexes
+    v8_pdf_rel = "tatawwur_pdf/" + VOL8_INDEX_SPEC["pdf_name"]
+    v8_pdf_abs = os.path.join(REPO_DIR, v8_pdf_rel)
+    v8_docx_rel = "tatawwur_docx/" + VOL8_INDEX_SPEC["docx_name"]
+    v8_docx_abs = os.path.join(REPO_DIR, v8_docx_rel)
+    v8_webp = "assets/covers/tatawwur/vol_8.webp"
+    v8_png = "assets/covers/tatawwur/vol_8.png"
+    lib.append(
+        {
+            "vol": 8,
+            "key": VOL8_INDEX_SPEC["key"],
+            "badge": PRINTED_VOL_EXTRAS[8]["badge"],
+            "title": VOL8_INDEX_SPEC["label"],
+            "subject": PRINTED_VOL_EXTRAS[8]["subject"],
+            "issueRange": PRINTED_VOL_EXTRAS[8]["issueRange"],
+            "subCount": 0,
+            "entriesCount": 0,
+            "pages": _pdf_page_count(v8_pdf_abs),
+            "pdf": v8_pdf_rel if os.path.exists(v8_pdf_abs) else "",
+            "pdfSizeMB": _file_mb(v8_pdf_abs),
+            "docx": v8_docx_rel if os.path.exists(v8_docx_abs) else "",
+            "docxSizeMB": _file_mb(v8_docx_abs),
+            "coverWebp": v8_webp if os.path.exists(os.path.join(REPO_DIR, v8_webp)) else "",
+            "coverPng": v8_png if os.path.exists(os.path.join(REPO_DIR, v8_png)) else "",
+            "firstSubId": "",
+            "isIndexVolume": True,
+        }
+    )
+    return lib
 
 
 def main() -> int:
@@ -292,14 +417,21 @@ def main() -> int:
                     write_vol_js(vol_num, by_key[key], os.path.join(DATA_DIR, f"vol_{vol_num}.js"))
 
         manifest = build_manifest(by_key)
+        index_vol = build_index_vol_meta()
+        printed_library = build_printed_library(by_key)
         manifest_path = os.path.join(DATA_DIR, "manifest.js")
         with open(manifest_path, "w", encoding="utf-8") as f:
             f.write("window.TATAWWUR_MANIFEST=")
             json.dump(manifest, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(";\nwindow.TATAWWUR_INDEX_VOL=")
+            json.dump(index_vol, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(";\nwindow.TATAWWUR_PRINTED_LIBRARY=")
+            json.dump(printed_library, f, ensure_ascii=False, separators=(",", ":"))
             f.write(";\n")
         print(
             f"OK: Built manifest.js | {summary['volumes']} volumes | {summary['parents']} parents | "
-            f"{summary['sub_issues']} sub-issues | {summary['entries']} entries | {summary['unique_sources']} sources"
+            f"{summary['sub_issues']} sub-issues | {summary['entries']} entries | {summary['unique_sources']} sources | "
+            f"{len(printed_library)} printed volumes"
         )
     else:
         print(

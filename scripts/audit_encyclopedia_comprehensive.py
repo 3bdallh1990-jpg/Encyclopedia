@@ -375,27 +375,63 @@ def main():
                 if PFN_RE.search(vt): tw_pfn += 1
                 ub = check_brackets_stack(vt, allow_list_paren=True)
                 if ub:
-                    # Enforce 0 unbalanced brackets in vol_0 and 0 non-paren imbalances everywhere
-                    non_paren = [u for u in ub if not u.startswith('()')]
-                    if vnum == 0 or non_paren:
-                        tw_strict_unbal += 1
-                        failures.append(f"tatawwur entry unbal vol_{vnum} {sid}[{ei}]: {ub}")
-                    else:
-                        tw_editorial_paren_unbal += 1
+                    tw_strict_unbal += 1
+                    failures.append(f"tatawwur entry unbal vol_{vnum} {sid}[{ei}]: {ub}")
         print(f"  - vol_{vnum}.js  : subs={len(v_items):3d}, entries={v_entries:4d}")
 
     print(f"  => TOTAL TATAWWUR: volumes={len(tw_vol_files)}, parents={len(tw_parents)}/150, subs={len(tw_sub_ids)}/576 (unique={len(set(tw_sub_ids))}), entries={tw_total_entries:,}, sources={len(tw_sources)}/24")
     print(f"  => INTEGRITY     : manifest_mismatch={tw_manifest_mismatches}, matn_mismatch={tw_matn_mismatches}, kawkab_missing={tw_kawkab_missing}, tahbir_missing={tw_tahbir_missing}, order={tw_order_issues}, schema={tw_schema_issues}")
-    print(f"  => HYGIENE       : ctrl={tw_ctrl}, _NUM_={tw_num}, raw_fn={tw_fn}, raw_pfn={tw_pfn}, unpara_items={tw_unpara_items}, strict_unbal={tw_strict_unbal} (editorial_excerpt_parens={tw_editorial_paren_unbal})")
+    print(f"  => HYGIENE       : ctrl={tw_ctrl}, _NUM_={tw_num}, raw_fn={tw_fn}, raw_pfn={tw_pfn}, unpara_items={tw_unpara_items}, strict_unbal={tw_strict_unbal}")
     if len(tw_parents) != 150 or len(tw_sub_ids) != 576 or len(set(tw_sub_ids)) != 576 or len(tw_sources) != 24:
         failures.append(f"Tatawwur coverage mismatch: parents={len(tw_parents)}, subs={len(tw_sub_ids)}, sources={len(tw_sources)}")
     if any([tw_manifest_mismatches, tw_matn_mismatches, tw_kawkab_missing, tw_tahbir_missing, tw_order_issues, tw_schema_issues, tw_ctrl, tw_num, tw_fn, tw_pfn, tw_unpara_items, tw_strict_unbal]):
         failures.append("Tatawwur integrity/hygiene check failed")
-    if tw_editorial_paren_unbal > 23:
-        failures.append(f"Tatawwur editorial paren regression: {tw_editorial_paren_unbal} > 23")
+
+    # 5b. Audit Printed Library (8 volumes: PDF, DOCX, WebP <= 90 KB, PNG fallback)
+    plib_match = re.search(r'window\.TATAWWUR_PRINTED_LIBRARY\s*=\s*(\[)', ms)
+    plib_ok_count = 0
+    if not plib_match:
+        failures.append("Tatawwur Printed Library: window.TATAWWUR_PRINTED_LIBRARY missing in manifest.js")
+    else:
+        plib = dec.raw_decode(ms, plib_match.start(1))[0]
+        plib_vols = [int(v.get('vol', -1)) for v in plib]
+        if plib_vols != [0, 1, 2, 3, 4, 5, 6, 8]:
+            failures.append(f"Tatawwur Printed Library: expected vols [0,1,2,3,4,5,6,8], got {plib_vols}")
+        max_gh_bytes = 100 * 1024 * 1024
+        max_webp_bytes = 90 * 1024
+        max_webp_seen = 0
+        max_pdf_seen = 0
+        for v in plib:
+            vlabel = f"vol_{v.get('vol')}"
+            entry_ok = True
+            for fk in ('pdf', 'docx', 'coverWebp', 'coverPng'):
+                rel = str(v.get(fk, '')).strip()
+                fp = os.path.join(REPO, rel) if rel else ''
+                if not rel or not os.path.isfile(fp):
+                    failures.append(f"Printed Library missing {vlabel}.{fk}: {rel}")
+                    entry_ok = False
+                    continue
+                sz = os.path.getsize(fp)
+                if sz <= 0 or sz >= max_gh_bytes:
+                    failures.append(f"Printed Library invalid size {vlabel}.{fk}: {sz} bytes")
+                    entry_ok = False
+                if fk == 'coverWebp':
+                    max_webp_seen = max(max_webp_seen, sz)
+                    if sz > max_webp_bytes:
+                        failures.append(f"Printed Library WebP exceeds 90 KB ({vlabel}): {sz / 1024:.1f} KB")
+                        entry_ok = False
+                if fk == 'pdf':
+                    max_pdf_seen = max(max_pdf_seen, sz)
+            if entry_ok:
+                plib_ok_count += 1
+        print(f"  => PRINTED LIB   : {plib_ok_count}/8 volumes verified (PDF + DOCX + WebP <= {max_webp_seen/1024:.1f} KB + PNG, max PDF {max_pdf_seen/(1024*1024):.2f} MB < 100 MB)")
 
     # 6. Frontend CSS/JS wiring & Node syntax validation
     print("\n[6/6] Auditing frontend CSS/JS wiring & syntax (node --check) ...")
+    with open(os.path.join(REPO, 'data/tatawwur-ui.js'), 'r', encoding='utf-8') as f:
+        tw_ui_src = f.read()
+    with open(os.path.join(REPO, 'sw.js'), 'r', encoding='utf-8') as f:
+        sw_src = f.read()
     css_checks = [
         ('direction: rtl', 'direction: rtl;' in html),
         ('unicode-bidi: isolate', 'unicode-bidi: isolate;' in html),
@@ -404,6 +440,8 @@ def main():
         ('stripTokens exported', 'stripTokens,' in html),
         ('Global Search indexes footnotes', 'findFnMatch' in html and 'fayd_alkhabir' in html and 'shuruhMatches' in html),
         ('Global Search indexes Tatawwur', 'tatawwurRes' in html and 'openGlobalResultTatawwur' in html and 'triggerDeepTatawwurSearchFromGlobal' in html),
+        ('Printed Library modal CSS/JS wired', '#twPrintedLibDialog' in html and 'openPrintedLibrary' in tw_ui_src and 'twPrintedLibDialog' in tw_ui_src),
+        ('Service Worker Network-Only PDF/DOCX', '/tatawwur_pdf/' in sw_src and '/tatawwur_docx/' in sw_src and '/tatawwur_covers/' in sw_src),
     ]
     for label, ok in css_checks:
         print(f"  - {label:40s}: {'PASS' if ok else 'FAIL'}")

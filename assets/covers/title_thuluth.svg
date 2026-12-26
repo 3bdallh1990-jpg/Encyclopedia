@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" width="520" height="210" direction="rtl">
+  <defs>
+    <style>
+      @font-face {
+        font-family: "AETholothAsset";
+        src: url("file:///home/antigravity/3bdallh1990-jpg/Encyclopedia/assets/fonts/ae_Tholoth.ttf");
+      }
+    </style>
+    <linearGradient id="goldCallig" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="45%" stop-color="#F5DF98"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <text x="260" y="88" text-anchor="middle" font-family="AETholothAsset, Amiri, serif"
+        font-size="56" fill="url(#goldCallig)">تَطَوُّرُ المَسَائِلِ الأُصُولِيَّةِ</text>
+  <text x="260" y="168" text-anchor="middle" font-family="AETholothAsset, Amiri, serif"
+        font-size="58" fill="url(#goldCallig)">عِنْدَ الحَنَابِلَةِ</text>
+</svg>
