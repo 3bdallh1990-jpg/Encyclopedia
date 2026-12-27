@@ -1,6 +1,6 @@
 window.UNIFIED_SHARH_V2_MANIFEST = {
   "pipelineVersion": "2.0.0-track1-six-pillars",
-  "generatedAt": "2026-12-27T11:21:59.792202+00:00",
+  "generatedAt": "2026-12-27T12:53:36.341326+00:00",
   "completedParentIssues": 150,
   "totalParentIssues": 150,
   "activeParentIssues": 135,
@@ -20,7 +20,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 15,
       "completedSubIssues": 73,
       "activeSubIssues": 72,
-      "sizeBytes": 1502517
+      "sizeBytes": 1502349
     },
     {
       "id": "wave2_ahkam",

@@ -293,12 +293,22 @@ def is_actual_matn_lemma(inner_text: str, norm_matn: str, matn_tokens: list[str]
 
 
 def tex_inline(s: str, matn_text: str = "", highlight_matn_quotes: bool = False) -> str:
-    r"""Escape text for XeLaTeX body, style Quranic verses, and (when highlight_matn_quotes=True)
-    render quoted Matn lemmas inside «...» with heavy burgundy \matnquote{...}.
+    r"""Escape text for XeLaTeX body, style Quranic verses, prevent awkward line breaks
+    inside [السورة: الآية] references, and (when highlight_matn_quotes=True) render quoted
+    Matn lemmas inside «...» with heavy burgundy \matnquote{...}.
     """
     txt = to_ar_num(str(s or "").strip())
     if not txt:
         return ""
+
+    def _esc_nb(chunk: str) -> str:
+        esc = tex_esc(chunk)
+        # Keep [السورة: الآية] indivisible across lines
+        return re.sub(
+            r"\[([^\[\]\n]{2,32}?):\s*([٠-٩0-9]+(?:[–\-،,\s]*[٠-٩0-9]+)*)\]",
+            lambda m: r"\mbox{[" + m.group(1) + ":~" + m.group(2) + "]}",
+            esc,
+        )
 
     if not highlight_matn_quotes:
         parts = QURAN_RE.split(txt)
@@ -309,7 +319,7 @@ def tex_inline(s: str, matn_text: str = "", highlight_matn_quotes: bool = False)
             if p.startswith("﴿") and p.endswith("﴾"):
                 out.append(r"\quran{" + tex_esc(p) + "}")
             else:
-                out.append(tex_esc(p))
+                out.append(_esc_nb(p))
         return "".join(out)
 
     norm_matn = normalize_for_matn_match(matn_text)
@@ -332,9 +342,9 @@ def tex_inline(s: str, matn_text: str = "", highlight_matn_quotes: bool = False)
             if is_matn_cue or is_lemma:
                 out.append(r"\matnquote{" + tex_esc(seg) + "}")
             else:
-                out.append(tex_esc(seg))
+                out.append(_esc_nb(seg))
         else:
-            out.append(tex_esc(seg))
+            out.append(_esc_nb(seg))
     return "".join(out)
 
 
@@ -351,36 +361,42 @@ def format_single_citation_tex(c: dict) -> str:
     pages = str(c.get("pages") or "").strip()
     pages_ar = to_ar_num(pages)
 
-    NB = "\uE001"
-    pages_ar = re.sub(r"([٠-٩]+)\s*/\s*([٠-٩]+(?:[–\-][٠-٩]+)?)", f"\\1/{NB}\\2", pages_ar)
-    pages_ar = re.sub(r"ج\s*([٠-٩]+)\s*ص\s*([٠-٩]+(?:[–\-][٠-٩]+)?)", f"\\1/{NB}\\2", pages_ar)
+    def _rl_vp(v_txt: str, p_txt: str) -> str:
+        # Strict RTL volume/page parenthetical indivisible across lines: (١/ ٥)
+        return r"\mbox{\RL{(\RL{" + tex_esc(v_txt) + r"}/~\RL{" + tex_esc(p_txt) + r"})}}"
 
+    def _rl_p(p_txt: str) -> str:
+        return r"\mbox{\RL{(ص~\RL{" + tex_esc(p_txt) + r"})}}"
+
+    pages_norm = re.sub(r"ج\s*([٠-٩]+)\s*ص\s*([٠-٩]+(?:[–\-][٠-٩]+)?)", r"\1/\2", pages_ar)
     vol_str = str(vol).strip() if vol is not None else ""
+    ref_tex = ""
     if vol_str:
         vol_ar = to_ar_num(vol_str)
-        p_clean = re.sub(r"^ص\.?\s*", "", pages_ar)
+        p_clean = re.sub(r"^ص\.?\s*", "", pages_norm).strip()
         m_note = re.match(r"^([^\(]+?)\s*(\(.+\))$", p_clean)
         if m_note:
-            ref_raw = f"({vol_ar}/{NB}{m_note.group(1).strip()}) {m_note.group(2).strip()}"
-        else:
-            ref_raw = f"({vol_ar}/{NB}{p_clean})"
+            ref_tex = _rl_vp(vol_ar, m_note.group(1).strip()) + " " + tex_esc(m_note.group(2).strip())
+        elif p_clean:
+            ref_tex = _rl_vp(vol_ar, p_clean)
     else:
-        m_vp = re.match(rf"^([٠-٩]+)/{NB}([^\(]+?)(?:\s*(\(.+\)))?$", pages_ar)
+        m_vp = re.match(r"^([٠-٩]+)\s*/\s*([^\(]+?)(?:\s*(\(.+\)))?$", pages_norm)
         if m_vp:
             note_part = (m_vp.group(3) or "").strip()
-            ref_raw = f"({m_vp.group(1)}/{NB}{m_vp.group(2).strip()})" + (f" {note_part}" if note_part else "")
+            ref_tex = _rl_vp(m_vp.group(1).strip(), m_vp.group(2).strip()) + ((" " + tex_esc(note_part)) if note_part else "")
         else:
-            p_clean = re.sub(r"^ص\.?\s*", "", pages_ar)
+            p_clean = re.sub(r"^ص\.?\s*", "", pages_norm).strip()
             m_note = re.match(r"^([^\(]+?)\s*(\(.+\))$", p_clean)
             if m_note:
-                ref_raw = f"(ص{NB}{m_note.group(1).strip()}) {m_note.group(2).strip()}"
+                ref_tex = _rl_p(m_note.group(1).strip()) + " " + tex_esc(m_note.group(2).strip())
             elif p_clean:
-                ref_raw = f"(ص{NB}{p_clean})"
-            else:
-                ref_raw = ""
+                ref_tex = _rl_p(p_clean)
 
-    full = f"{btitle}{bsuffix} {ref_raw}".strip() if ref_raw else f"{btitle}{bsuffix}"
-    return tex_esc(full).replace(NB, "~")
+    base_tex = tex_esc(f"{btitle}{bsuffix}".strip())
+    if ref_tex:
+        # Bind citation parenthetical to last word of book/author so (١/ ٥) never starts a line orphaned
+        return f"{base_tex}~{ref_tex}"
+    return base_tex
 
 
 def split_citations_into_groups_tex(citations: list[dict]) -> dict[int, str]:
@@ -404,7 +420,7 @@ def split_citations_into_groups_tex(citations: list[dict]) -> dict[int, str]:
     out: dict[int, str] = {}
     for g in (1, 2, 3):
         if buckets[g]:
-            out[g] = "يُنظر: " + "، و".join(buckets[g]) + "."
+            out[g] = r"\RL{يُنظر: " + "، و".join(buckets[g]) + r".}"
     return out
 
 
@@ -436,38 +452,17 @@ def parse_branch_prefix(text: str) -> tuple[int | None, str, str]:
     return ord_num, b_title, rest
 
 
-def build_branch_muatamad_statement(muatamad_q: dict, full_muatamad: str, branch_ord: int | None) -> str:
-    """Build a crisp, clear post-opinion verification statement naming the adopted Hanbali ruling
-    and the authorities who verified it for this branch (or full muatamad for single-branch).
-    """
-    if branch_ord is None:
-        return str(full_muatamad or "").strip()
-
-    # Check if full_muatamad has an explicit clause for this branch ordinal
-    ord_word = BRANCH_ORD_AR.get(branch_ord, "")
-    if full_muatamad and ord_word:
-        m = re.search(
-            rf"(?:\[?و?في\s+الفرع\s+{ord_word}[^\]]*\]?)\s*[:：]?\s*([^؛\.\n]+(?:\([^\)]+\))?)",
-            full_muatamad,
-        )
-        if m and len(m.group(1).strip()) >= 25:
-            clause = m.group(1).strip().rstrip("،؛.")
-            return f"المعتمد في المذهب الحنبلي في هذا الفرع: {clause}."
-
-    # Otherwise construct accurately from the adopted opinion's title + verified Hanbali holders
-    ttl = str(muatamad_q.get("title") or "").strip().rstrip(".")
-    hld = str(muatamad_q.get("holders") or "").strip().rstrip(".")
-    if ttl and hld:
-        return f"هذا القول هو المعتمد في المذهب الحنبلي في هذا الفرع ({ttl})، وعليه: {hld}."
-    if ttl:
-        return f"هذا القول هو المعتمد في المذهب الحنبلي في هذا الفرع: {ttl}."
-    return str(full_muatamad or "").strip()
+AGREED_TAG_RE = re.compile(
+    r"^\s*\[(?:في\s+)?(?:المتفق\s+عليه|أصل\s+المسألة|القدر\s+المتفق\s+عليه)(?:\s*[:：]\s*([^\]]+))?\]\s*"
+)
 
 
-def group_sub_issue_branches(elements: dict) -> list[dict] | None:
-    """If the sub-issue has >= 2 distinct branch ordinals in aqwal, return ordered list of
-    self-contained branch dicts: {ord, title, aqwal, adillah, reasons, fruits}.
-    Otherwise return None (single-branch sub-issue).
+def group_sub_issue_branches(elements: dict) -> tuple[list[dict] | None, list[dict]]:
+    """If the sub-issue has >= 2 distinct branch ordinals in aqwal, return:
+      (ordered list of self-contained branch dicts, list of agreed-upon/general adillah groups).
+    Proof groups tagged with [في المتفق عليه] (or untagged when branches exist) are placed in
+    agreed_adillah so they render right after تحرير محل النزاع BEFORE ثانياً: المسائل الفرعية.
+    Otherwise return (None, []).
     """
     aq_list = (elements.get("aqwal_al_ulama") or {}).get("aqwal") or []
     ad_list = elements.get("adillah_wa_munaqashah") or []
@@ -496,21 +491,34 @@ def group_sub_issue_branches(elements: dict) -> list[dict] | None:
         entry["aqwal"].append(q_clean)
 
     if len(branches) < 2:
-        return None
+        return None, []
 
     ordered_ords = sorted(branches.keys())
+    agreed_adillah: list[dict] = []
 
-    # Assign adillah to branches
+    # Separate agreed-upon / general proof groups from disputed branch proof groups
     for g in ad_list:
         if not isinstance(g, dict):
             continue
-        b_ord, b_ttl, clean_lbl = parse_branch_prefix(g.get("opinion_label") or "")
-        target = b_ord if b_ord in branches else ordered_ords[0]
-        if b_ttl and not branches[target]["title"]:
-            branches[target]["title"] = b_ttl
-        g_clean = dict(g)
-        g_clean["clean_opinion_label"] = clean_lbl or str(g.get("opinion_label") or "")
-        branches[target]["adillah"].append(g_clean)
+        raw_ol = str(g.get("opinion_label") or "").strip()
+        m_ag = AGREED_TAG_RE.match(raw_ol)
+        if m_ag:
+            g_clean = dict(g)
+            g_clean["clean_opinion_label"] = raw_ol[m_ag.end():].strip()
+            agreed_adillah.append(g_clean)
+            continue
+        b_ord, b_ttl, clean_lbl = parse_branch_prefix(raw_ol)
+        if b_ord in branches:
+            if b_ttl and not branches[b_ord]["title"]:
+                branches[b_ord]["title"] = b_ttl
+            g_clean = dict(g)
+            g_clean["clean_opinion_label"] = clean_lbl or raw_ol
+            branches[b_ord]["adillah"].append(g_clean)
+        else:
+            # Untagged proof group belongs to the agreed-upon/general level, NEVER injected into Branch 1!
+            g_clean = dict(g)
+            g_clean["clean_opinion_label"] = raw_ol
+            agreed_adillah.append(g_clean)
 
     # Assign reasons to branches
     for idx, r in enumerate(reasons):
@@ -532,7 +540,7 @@ def group_sub_issue_branches(elements: dict) -> list[dict] | None:
         fr_clean["clean_title"] = clean_ttl or str(fr.get("title") or "")
         branches[target]["fruits"].append(fr_clean)
 
-    return [branches[o] for o in ordered_ords]
+    return [branches[o] for o in ordered_ords], agreed_adillah
 
 
 # ---------------------------------------------------------------------------
@@ -760,19 +768,21 @@ def build_tex_preamble(pdf_title: str) -> str:
 \fancyhead[CO]{{\oddheaderbox}}
 \fancyhead[CE]{{\evenheaderbox}}
 
-% Exact remaining-space check: avoids needspace.sty's negative-penalty interaction with breakable tcolorboxes & \nopagebreak
+% Exact remaining-space check: guards against negative (pagegoal - pagetotal) when a paragraph just crossed onto a fresh page
 \newcommand{{\safeneedspace}}[1]{{%
   \par
   \ifdim\pagegoal<\maxdimen
-    \ifdim\pagetotal>2cm
-      \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
-        \newpage
+    \ifdim\pagetotal>2.4cm
+      \ifdim\dimexpr\pagegoal-\pagetotal\relax>0pt
+        \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
+          \newpage
+        \fi
       \fi
     \fi
   \fi
 }}
 
-% Styled Boxes
+% Styled Boxes — Strict Physical Flush-Right Alignment in XeLaTeX RTL (3.5mm inner padding, zero indent)
 \newtcolorbox{{matnbox}}{{
   enhanced,
   breakable,
@@ -780,8 +790,9 @@ def build_tex_preamble(pdf_title: str) -> str:
   colframe=matnbg,
   boxrule=0pt,
   borderline east={{2.6pt}}{{0pt}}{{burgundy}},
-  left=7pt, right=10pt, top=5.5pt, bottom=5.5pt,
+  left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
   before skip=5pt, after skip=7pt,
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\matnfont\color{{darkburgundy}}\fontsize{{15pt}}{{25.5pt}}\selectfont
 }}
 
@@ -792,10 +803,11 @@ def build_tex_preamble(pdf_title: str) -> str:
   boxrule=0pt,
   borderline east={{3.2pt}}{{0pt}}{{burgundy}},
   borderline south={{0.7pt}}{{0pt}}{{rulegray}},
-  left=6pt, right=9pt, top=5pt, bottom=5pt,
-  before skip=10pt, after skip=6pt,
-  after=\par\nopagebreak[4],
-  fontupper=\color{{burgundy}}\bfseries\fontsize{{15.2pt}}{{23pt}}\selectfont\raggedleft
+  left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
+  before skip=0pt, after skip=7pt,
+  after=\par\nobreak\kern 2pt\nobreak,
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  fontupper=\color{{burgundy}}\bfseries\fontsize{{15.2pt}}{{23pt}}\selectfont
 }}
 
 \newtcolorbox{{branchbox}}{{
@@ -805,53 +817,54 @@ def build_tex_preamble(pdf_title: str) -> str:
   boxrule=0pt,
   borderline east={{2.8pt}}{{0pt}}{{gold}},
   borderline south={{0.5pt}}{{0pt}}{{rulegray}},
-  left=6pt, right=9pt, top=4.5pt, bottom=4.5pt,
+  left=3.5mm, right=3.5mm, top=4.5pt, bottom=4.5pt,
   before skip=8pt, after skip=5pt,
-  after=\par\nopagebreak[4],
-  fontupper=\color{{burgundy}}\bfseries\fontsize{{14.5pt}}{{22pt}}\selectfont\raggedleft
+  after=\par\nobreak\kern 2pt\nobreak,
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  fontupper=\color{{burgundy}}\bfseries\fontsize{{14.5pt}}{{22pt}}\selectfont
 }}
 
-\newtcolorbox{{muatamadbox}}{{
-  enhanced,
-  breakable,
-  colback=muatamadbg,
-  colframe=muatamadbg,
-  boxrule=0pt,
-  borderline east={{2.2pt}}{{0pt}}{{gold}},
-  borderline north={{0.4pt}}{{0pt}}{{rulegray}},
-  borderline south={{0.4pt}}{{0pt}}{{rulegray}},
-  left=6pt, right=9pt, top=4.5pt, bottom=4.5pt,
-  before skip=5pt, after skip=6pt
-}}
-
-% Semantic inline & non-splitting heading macros (protected by exact \safeneedspace + minipage + \nopagebreak)
+% Semantic inline & strictly flush-right unbreakable heading macros (NEVER \vspace after a heading!)
 \newcommand{{\quran}}[1]{{{{\quranfont\textcolor{{qurangreen}}{{#1}}}}}}
 \newcommand{{\matnquote}}[1]{{{{\matnfont\textcolor{{darkburgundy}}{{#1}}}}}}
 \newcommand{{\leadlbl}}[1]{{{{\bfseries\textcolor{{burgundy}}{{#1}}}}}}
 
+\newcommand{{\flushrighthdr}}[3]{{%
+  {{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}%
+  \leavevmode{{#1\textcolor{{#2}}{{#3}}}}\par\nobreak\kern 3pt\nobreak}}%
+}}
+
 \newcommand{{\elemh}}[1]{{%
-  \safeneedspace{{6.5\baselineskip}}\vspace{{6pt}}%
-  \noindent\begin{{minipage}}[t]{{\textwidth}}\raggedleft
-    {{\bfseries\fontsize{{14.2pt}}{{21.5pt}}\selectfont\textcolor{{burgundy}}{{#1}}}}%
-  \end{{minipage}}\par\nopagebreak[4]\vspace{{2.5pt}}%
+  \safeneedspace{{8\baselineskip}}\par\vspace{{6pt}}%
+  \flushrighthdr{{\bfseries\fontsize{{14.2pt}}{{21.5pt}}\selectfont}}{{burgundy}}{{#1}}%
+}}
+\newcommand{{\elemsubhwide}}[1]{{%
+  \safeneedspace{{8.5\baselineskip}}\par\vspace{{5pt}}%
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{20.5pt}}\selectfont}}{{inkblack}}{{#1}}%
+}}
+\newcommand{{\elemsubhfirst}}[1]{{%
+  \par\nobreak\kern 2pt\nobreak
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{20.5pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\elemsubh}}[1]{{%
-  \safeneedspace{{4.5\baselineskip}}\vspace{{4.5pt}}%
-  \noindent\begin{{minipage}}[t]{{\textwidth}}\raggedleft
-    {{\bfseries\fontsize{{13.8pt}}{{20.5pt}}\selectfont\textcolor{{inkblack}}{{#1}}}}%
-  \end{{minipage}}\par\nopagebreak[4]\vspace{{2pt}}%
+  \safeneedspace{{6\baselineskip}}\par\vspace{{4.5pt}}%
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{20.5pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\qawlhdr}}[1]{{%
-  \safeneedspace{{3.5\baselineskip}}\vspace{{4.5pt}}%
-  \noindent\begin{{minipage}}[t]{{\textwidth}}\raggedleft
-    {{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont\textcolor{{inkblack}}{{#1}}}}%
-  \end{{minipage}}\par\nopagebreak[4]\vspace{{1.5pt}}%
+  \safeneedspace{{5.5\baselineskip}}\par\vspace{{4.5pt}}%
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{inkblack}}{{#1}}%
+}}
+\newcommand{{\qawlhdrfirst}}[1]{{%
+  \par\nobreak\kern 2pt\nobreak
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\proofgrph}}[1]{{%
-  \safeneedspace{{3.5\baselineskip}}\vspace{{5pt}}%
-  \noindent\begin{{minipage}}[t]{{\textwidth}}\raggedleft
-    {{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont\textcolor{{darkburgundy}}{{#1}}}}%
-  \end{{minipage}}\par\nopagebreak[4]\vspace{{1.5pt}}%
+  \safeneedspace{{5.5\baselineskip}}\par\vspace{{5pt}}%
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{darkburgundy}}{{#1}}%
+}}
+\newcommand{{\proofgrphfirst}}[1]{{%
+  \par\nobreak\kern 2pt\nobreak
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{darkburgundy}}{{#1}}%
 }}
 \newcommand{{\subdivider}}{{%
   \par\vspace{{5pt}}\begin{{center}}%
@@ -872,74 +885,55 @@ def build_tex_preamble(pdf_title: str) -> str:
 # ---------------------------------------------------------------------------
 def _render_opinions_block_tex(
     aq_list: list[dict],
-    full_muatamad: str,
-    branch_ord: int | None,
     fn2_tex: str,
 ) -> list[str]:
-    """Render opinions sequentially WITHOUT any pre-summary المعتمد box.
-    Immediately after the adopted opinion (or at the close of opinions), emit a clear
-    gold-bordered scholarly verification statement citing المعتمد في المذهب.
+    """Render opinions sequentially without any separate/repetitive المعتمد box.
+    For each adopted (is_muatamad=True) opinion, place the concise bold burgundy phrase
+    «وهو المعتمد في المذهب.» at the end of the «القائلون به» line (before the explanation
+    paragraphs), or directly after the opinion heading when holders is empty.
     """
     out: list[str] = []
-    muatamad_emitted = False
-    fn2_used = False
+    muat_after_holders = r"، \textcolor{burgundy}{\bfseries وهو المعتمد في المذهب.}"
+    muat_standalone = r"\textcolor{burgundy}{\bfseries وهو المعتمد في المذهب.}"
 
-    # Find last is_muatamad opinion index in this scope
-    muat_indices = [i for i, q in enumerate(aq_list) if isinstance(q, dict) and q.get("is_muatamad")]
-    emit_after_idx = muat_indices[0] if len(muat_indices) == 1 else (len(aq_list) - 1)
-
-    for idx, q in enumerate(aq_list):
+    q_idx = 0
+    for q in aq_list:
         if not isinstance(q, dict):
             continue
         raw_lbl = q.get("clean_label") if "clean_label" in q else str(q.get("label") or "")
         lbl = tex_inline(raw_lbl)
         ttl = tex_inline(q.get("title") or "")
-        hld = tex_inline(q.get("holders") or "")
+        raw_hld = str(q.get("holders") or "").strip()
         pos = split_clean_paragraphs(q.get("position") or "")
+        is_muat = bool(q.get("is_muatamad"))
         hdr_txt = f"{lbl}: {ttl}" if (lbl and ttl) else (lbl or ttl)
         if hdr_txt:
-            out.append(r"\qawlhdr{" + hdr_txt + "}")
-        if hld:
-            out.append(r"\leadlbl{القائلون به:} " + hld + "\n")
+            macro = r"\qawlhdrfirst{" if q_idx == 0 else r"\qawlhdr{"
+            out.append(macro + hdr_txt + "}")
+        q_idx += 1
+        if raw_hld:
+            if is_muat:
+                clean_hld = re.sub(
+                    r"(?:[،؛\s]*\(?\s*(?:و\s*هو\s+|و\s*)?المعتمد\s+في\s+المذهب(?:\s+الحنبلي)?\s*\)?)?[.،؛\s]*$",
+                    "",
+                    raw_hld,
+                )
+                if clean_hld:
+                    out.append(r"\leadlbl{القائلون به:} " + tex_inline(clean_hld) + muat_after_holders + "\n")
+                else:
+                    out.append(muat_standalone + "\n")
+            else:
+                out.append(r"\leadlbl{القائلون به:} " + tex_inline(raw_hld) + "\n")
+        elif is_muat:
+            out.append(muat_standalone + "\n")
         for pp in pos:
             out.append(tex_inline(pp) + "\n")
 
-        if idx == emit_after_idx and not muatamad_emitted:
-            adopted_q = aq_list[muat_indices[0]] if muat_indices else q
-            muat_stmt = build_branch_muatamad_statement(adopted_q, full_muatamad, branch_ord)
-            if muat_stmt:
-                muatamad_emitted = True
-                fn_here = fn2_tex if (fn2_tex and not fn2_used) else ""
-                if fn_here:
-                    fn2_used = True
-                out.append(r"\begin{muatamadbox}")
-                lbl_m = "المعتمد في المذهب في هذا الفرع:" if branch_ord is not None else "المعتمد في المذهب:"
-                # Avoid doubling the prefix if muat_stmt already starts with it
-                clean_stmt = re.sub(r"^المعتمد في المذهب(?:\s+الحنبلي)?\s+في هذا الفرع\s*[:：]\s*", "", muat_stmt)
-                if branch_ord is None:
-                    clean_stmt = re.sub(r"^المعتمد في المذهب\s*[:：]\s*", "", clean_stmt)
-                out.append(rf"\leadlbl{{{lbl_m}}} " + tex_inline(clean_stmt) + "\n")
-                out.append(r"\end{muatamadbox}")
-                if fn_here:
-                    # Footnotes inside breakable tcolorbox can float cleanly if attached right after the box
-                    # Better: attach fn2 to the last line BEFORE the box so it never gets trapped inside tcolorbox minipage!
-                    pass
-
-    # If fn2_tex wasn't placed yet, attach cleanly to the last paragraph outside tcolorbox
     if fn2_tex:
         for i in range(len(out) - 1, -1, -1):
-            if out[i].endswith("\n") and not out[i].startswith("\\") and r"\end{muatamadbox}" not in out[i]:
-                # Ensure it's not inside muatamadbox
-                inside = False
-                for j in range(i - 1, -1, -1):
-                    if r"\end{muatamadbox}" in out[j]:
-                        break
-                    if r"\begin{muatamadbox}" in out[j]:
-                        inside = True
-                        break
-                if not inside:
-                    out[i] = out[i][:-1] + fn2_tex + "\n"
-                    break
+            if out[i].endswith("\n") and not out[i].startswith("\\qawlhdr"):
+                out[i] = out[i][:-1] + fn2_tex + "\n"
+                break
 
     return out
 
@@ -953,7 +947,8 @@ def _render_adillah_block_tex(ad_list: list[dict], fn3_tex: str = "") -> list[st
         raw_ol = grp.get("clean_opinion_label") if "clean_opinion_label" in grp else str(grp.get("opinion_label") or "")
         olbl = tex_inline(raw_ol)
         if olbl:
-            out.append(r"\proofgrph{" + olbl + ":}")
+            macro = r"\proofgrphfirst{" if g_idx == 0 else r"\proofgrph{"
+            out.append(macro + olbl + ":}")
         proofs = grp.get("proofs") or []
         for p_idx, pr in enumerate(proofs, 1):
             if not isinstance(pr, dict):
@@ -992,7 +987,7 @@ def _render_adillah_block_tex(ad_list: list[dict], fn3_tex: str = "") -> list[st
     return out
 
 
-def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
+def render_sub_issue_tex(sub: dict, include_toc: bool = True, is_last_in_parent: bool = False) -> str:
     el = sub["elements"]
     fws = el.get("fakk_wa_surah") or {}
     aq = el.get("aqwal_al_ulama") or {}
@@ -1012,24 +1007,24 @@ def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
 
     out: list[str] = []
 
-    # Sub-issue heading (protected from splitting!) + TOC/Bookmark entry
+    # Sub-issue heading (strictly flush-right, protected from splitting) + TOC/Bookmark entry
     toc_sub_disp = f"({sub['display_num']}) {sub['clean_title']}"
     if sub["seq_local"] > 1:
-        out.append(r"\safeneedspace{6\baselineskip}\vspace{6pt}")
+        out.append(r"\safeneedspace{9\baselineskip}\par\vspace{6pt}")
     else:
-        out.append(r"\par\nopagebreak[4]\vspace{2pt}")
+        out.append(r"\par\nobreak\kern 2pt\nobreak")
     if include_toc:
         out.append(r"\phantomsection")
         out.append(r"\addcontentsline{toc}{subsection}{" + tex_esc(toc_sub_disp) + "}")
     out.append(
-        r"\noindent\begin{minipage}[t]{\textwidth}\raggedleft"
-        r"{\bfseries\fontsize{14.5pt}{22pt}\selectfont"
+        r"\flushrighthdr{\bfseries\fontsize{14.5pt}{22pt}\selectfont}{inkblack}{"
         r"\textcolor{burgundy}{المسألة (" + tex_esc(sub["display_num"]) + r"):} "
-        + tex_inline(sub["clean_title"]) + r"}\end{minipage}\par\nopagebreak[4]\vspace{3pt}"
+        + tex_inline(sub["clean_title"]) + r"}"
     )
 
-    # 1. Vocalized Matn in bold high-contrast dark burgundy (15pt \matnfont)
-    matn = str(fws.get("matn") or "").strip()
+    # 1. Vocalized Matn in bold high-contrast dark burgundy (15pt \matnfont), ending cleanly with period
+    matn_raw = str(fws.get("matn") or "").strip()
+    matn = re.sub(r"[،؛]\s*(»)?$", lambda m: "." + (m.group(1) or ""), matn_raw)
     if matn:
         out.append(r"\begin{matnbox}")
         out.append(tex_inline(matn))
@@ -1045,10 +1040,10 @@ def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
 
     # 2a. فكُّ العبارة (with bold dark-burgundy matn lemmas!)
     if fakk_paras:
-        out.append(r"\elemsubh{فكُّ العبارة:}")
+        out.append(r"\elemsubhfirst{فكُّ العبارة:}")
         for idx, fp in enumerate(fakk_paras):
             suffix = pop_fn(1) if idx == len(fakk_paras) - 1 else ""
-            out.append(tex_inline(fp, matn_text=matn, highlight_matn_quotes=True) + suffix + "\n")
+            out.append(tex_inline(fp, matn_text=matn_raw, highlight_matn_quotes=True) + suffix + "\n")
 
     # 2b. الأمثلة (IMMEDIATELY after فك العبارة!)
     if amthilah:
@@ -1072,51 +1067,60 @@ def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
             out.append(tex_inline(tp) + "\n")
 
     # 3. Multi-Branch vs Single-Branch Rendering
-    branches = group_sub_issue_branches(el)
+    branches, agreed_adillah = group_sub_issue_branches(el)
     full_muatamad = str(aq.get("muatamad") or "").strip()
+
+    # 2d. أدلة المسألة المتفق عليها (immediately after تحرير محل النزاع, BEFORE disputed branches!)
+    if agreed_adillah:
+        out.append(r"\elemsubhwide{أدلة المسألة المتفق عليها:}")
+        out.extend(_render_adillah_block_tex(agreed_adillah))
 
     if branches:
         # ==================== MULTI-BRANCH MODE ====================
-        out.append(r"\safeneedspace{9\baselineskip}")
+        out.append(r"\safeneedspace{11.5\baselineskip}")
         out.append(r"\elemh{ثانياً: المسائل الفرعية}")
         for b_idx, br in enumerate(branches):
             b_ord = br["ord"]
             ord_lbl = BRANCH_ORD_AR.get(b_ord, to_ar_num(b_ord))
             b_hdr = f"الفرع {ord_lbl}: {br['title']}" if br["title"] else f"الفرع {ord_lbl}"
             if b_idx > 0:
-                out.append(r"\safeneedspace{6\baselineskip}")
+                out.append(r"\safeneedspace{10\baselineskip}")
             out.append(r"\begin{branchbox}" + tex_inline(b_hdr) + r"\end{branchbox}")
 
-            # (1) أقوال العلماء + بيان المعتمد عقبه
+            # (1) أقوال العلماء (مع عبارة «وهو المعتمد في المذهب.» مختصرة باللون العنابي)
             if br["aqwal"]:
-                out.append(r"\elemsubh{أقوال العلماء:}")
+                out.append(r"\elemsubhfirst{أقوال العلماء:}")
                 fn2 = pop_fn(2) if b_idx == 0 else ""
-                out.extend(_render_opinions_block_tex(br["aqwal"], full_muatamad, b_ord, fn2))
+                out.extend(_render_opinions_block_tex(br["aqwal"], fn2))
 
-            # (2) الأدلة والمناقشة (this branch only)
+            # (2) الأدلة والمناقشة (أدلة هذا الفرع فقط — متصلة بأقواله بلا فاصل أجنبي)
             if br["adillah"]:
-                out.append(r"\elemsubh{الأدلة والمناقشة:}")
+                out.append(r"\elemsubhwide{الأدلة والمناقشة:}")
                 fn3 = pop_fn(3) if b_idx == len(branches) - 1 else ""
                 out.extend(_render_adillah_block_tex(br["adillah"], fn3))
 
-            # (3) سبب الخلاف (this branch only)
+            # (3) سبب الخلاف (this branch only — omit '١-' when single item!)
             if br["reasons"]:
                 out.append(r"\elemsubh{سبب الخلاف:}")
+                multi_r = len(br["reasons"]) > 1
                 for r_idx, r in enumerate(br["reasons"], 1):
                     cat = tex_inline(r.get("category") or "")
                     ttl = tex_inline(r.get("clean_title") or r.get("title") or "")
                     det = tex_inline(r.get("detail") or "")
-                    head = f"{to_ar_num(r_idx)}- {ttl}" + (f" ({cat})" if cat else "")
+                    prefix = f"{to_ar_num(r_idx)}- " if multi_r else ""
+                    head = f"{prefix}{ttl}" + (f" ({cat})" if cat else "")
                     out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
-            # (4) ثمرة الخلاف (this branch only)
+            # (4) ثمرة الخلاف (this branch only — omit '١-' when single item!)
             if br["fruits"]:
                 out.append(r"\elemsubh{ثمرة الخلاف:}")
+                multi_f = len(br["fruits"]) > 1
                 for f_idx, fr in enumerate(br["fruits"], 1):
                     dom = tex_inline(fr.get("domain") or "")
                     ttl = tex_inline(fr.get("clean_title") or fr.get("title") or "")
                     det = tex_inline(fr.get("detail") or "")
-                    head = f"{to_ar_num(f_idx)}- {ttl}" + (f" [{dom}]" if dom else "")
+                    prefix = f"{to_ar_num(f_idx)}- " if multi_f else ""
+                    head = f"{prefix}{ttl}" + (f" [{dom}]" if dom else "")
                     out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
         # ثالثاً: القيود والشروط والضوابط
@@ -1127,9 +1131,9 @@ def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
         if aqwal_list or full_muatamad:
             out.append(r"\elemh{ثانياً: أقوال العلماء}")
             if aqwal_list:
-                out.extend(_render_opinions_block_tex(aqwal_list, full_muatamad, None, pop_fn(2)))
+                out.extend(_render_opinions_block_tex(aqwal_list, pop_fn(2)))
             elif full_muatamad:
-                out.append(r"\begin{muatamadbox}\leadlbl{المعتمد في المذهب:} " + tex_inline(full_muatamad) + r"\end{muatamadbox}")
+                out.append(tex_inline(full_muatamad) + r" \textcolor{burgundy}{\bfseries وهو المعتمد في المذهب.}" + "\n")
 
         if adillah:
             out.append(r"\elemh{ثالثاً: الأدلة والمناقشة}")
@@ -1141,12 +1145,14 @@ def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
             out.append(r"\elemh{رابعاً: سبب الخلاف}")
             for sp in sabab_sum:
                 out.append(tex_inline(sp) + "\n")
+            multi_r = len(reasons) > 1
             for r_idx, r in enumerate(reasons, 1):
                 if isinstance(r, dict):
                     cat = tex_inline(r.get("category") or "")
                     ttl = tex_inline(r.get("title") or "")
                     det = tex_inline(r.get("detail") or "")
-                    head = f"{to_ar_num(r_idx)}- {ttl}" + (f" ({cat})" if cat else "")
+                    prefix = f"{to_ar_num(r_idx)}- " if multi_r else ""
+                    head = f"{prefix}{ttl}" + (f" ({cat})" if cat else "")
                     out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
         tham_sum = split_clean_paragraphs(thamarat.get("summary") or "")
@@ -1155,12 +1161,14 @@ def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
             out.append(r"\elemh{خامساً: ثمرة الخلاف}")
             for tp in tham_sum:
                 out.append(tex_inline(tp) + "\n")
+            multi_f = len(fruits) > 1
             for f_idx, fr in enumerate(fruits, 1):
                 if isinstance(fr, dict):
                     dom = tex_inline(fr.get("domain") or "")
                     ttl = tex_inline(fr.get("title") or "")
                     det = tex_inline(fr.get("detail") or "")
-                    head = f"{to_ar_num(f_idx)}- {ttl}" + (f" [{dom}]" if dom else "")
+                    prefix = f"{to_ar_num(f_idx)}- " if multi_f else ""
+                    head = f"{prefix}{ttl}" + (f" [{dom}]" if dom else "")
                     out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
         quyud_heading = r"\elemh{سادساً: القيود والشروط والضوابط}"
@@ -1185,7 +1193,8 @@ def render_sub_issue_tex(sub: dict, include_toc: bool = True) -> str:
                 out[i] = out[i][:-1] + rem_fns + "\n"
                 break
 
-    out.append(r"\subdivider")
+    if not is_last_in_parent:
+        out.append(r"\subdivider")
     return "\n".join(out)
 
 
@@ -1235,14 +1244,20 @@ def build_bab_opener_tex(
     """Build a framed Bab Opener page with double burgundy+gold border, 42pt Ruqaa title,
     and sequential numbered list (١-، ٢-، ٣-...) of active parent issues in this Bab.
     """
-    n_p = len(sec_parents)
-    # Adaptive comfortable sizing so 1..12 parent titles fit gracefully inside the ornate frame on 1 page
-    if n_p <= 6:
-        item_fs, item_lh, item_gap = "15pt", "24pt", "6pt"
-    elif n_p <= 9:
-        item_fs, item_lh, item_gap = "14.5pt", "22pt", "4pt"
+    est_item_lines = sum(max(1, math.ceil((len(p["clean_title"]) + 5) / 42)) for p in sec_parents)
+    title_fs, title_lh = ("34pt", "48pt") if len(opener_title) > 22 else ("40pt", "54pt")
+    title_extra = 3 if len(opener_title) > 22 else 0
+    total_load = est_item_lines + title_extra
+
+    # Adaptive comfortable sizing so all parent titles ALWAYS fit gracefully inside the ornate frame on 1 page
+    if total_load <= 11:
+        item_fs, item_lh, item_gap, top_sp, mid_sp = "14.5pt", "22.5pt", "5.5pt", "0.45cm", "0.5cm"
+    elif total_load <= 15:
+        item_fs, item_lh, item_gap, top_sp, mid_sp = "13.5pt", "20pt", "3.5pt", "0.3cm", "0.4cm"
+    elif total_load <= 19:
+        item_fs, item_lh, item_gap, top_sp, mid_sp = "12.5pt", "18pt", "2.2pt", "0.18cm", "0.3cm"
     else:
-        item_fs, item_lh, item_gap = "13.5pt", "19.5pt", "2.5pt"
+        item_fs, item_lh, item_gap, top_sp, mid_sp = "11.5pt", "16.2pt", "1.4pt", "0.10cm", "0.22cm"
 
     items_tex = []
     for idx, p in enumerate(sec_parents, 1):
@@ -1254,7 +1269,7 @@ def build_bab_opener_tex(
         )
 
     return [
-        r"\newgeometry{top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm}",
+        r"\newgeometry{top=2.0cm,bottom=2.0cm,left=2.15cm,right=2.15cm}",
         r"\thispagestyle{empty}",
         r"\setbab{" + tex_esc(hdr_title) + "}",
         r"\phantomsection",
@@ -1263,15 +1278,15 @@ def build_bab_opener_tex(
         r"  \draw[burgundy,line width=2pt] ([xshift=1.35cm,yshift=1.35cm]current page.south west) rectangle ([xshift=-1.35cm,yshift=-1.35cm]current page.north east);",
         r"  \draw[gold,line width=0.9pt] ([xshift=1.52cm,yshift=1.52cm]current page.south west) rectangle ([xshift=-1.52cm,yshift=-1.52cm]current page.north east);",
         r"\end{tikzpicture}",
-        r"\vspace*{0.5cm}",
+        rf"\vspace*{{{top_sp}}}",
         r"\begin{center}",
-        r"  {\ruqaafont\bfseries\fontsize{42pt}{58pt}\selectfont\textcolor{burgundy}{" + tex_esc(opener_title) + r"}}\\[0.45cm]",
+        rf"  {{\ruqaafont\bfseries\fontsize{{{title_fs}}}{{{title_lh}}}\selectfont\textcolor{{burgundy}}{{" + tex_esc(opener_title) + r"}}\\[0.35cm]",
         r"  \begin{tikzpicture}",
         r"    \draw[inkblack,line width=0.9pt] (0,0.065) -- (7.0,0.065);",
         r"    \draw[burgundy,line width=1.3pt] (0,-0.065) -- (7.0,-0.065);",
         r"  \end{tikzpicture}",
         r"\end{center}",
-        r"\vspace{0.55cm}",
+        rf"\vspace{{{mid_sp}}}",
         rf"{{\fontsize{{{item_fs}}}{{{item_lh}}}\selectfont\color{{inkblack}}\raggedleft",
         *items_tex,
         r"}",
@@ -1282,7 +1297,9 @@ def build_bab_opener_tex(
 
 
 def build_volume_tex(vol_spec: dict, vol_parents: list[dict]) -> str:
-    cover_abs = str(COVER_IMAGE_PATH.resolve())
+    vol_num = int(vol_spec["vol"])
+    per_vol_cover = COVER_IMAGE_PATH.parent / "covers" / "sharh_muwahhad" / f"vol_{vol_num}_print.jpg"
+    cover_abs = str((per_vol_cover if per_vol_cover.exists() else COVER_IMAGE_PATH).resolve())
     vol_voc = vol_spec["vol_label_vocalized"]
     pdf_title = f"الشرح الموحد — الشرح الكبير على مختصر التحرير ({vol_spec['vol_label_plain']})"
 
@@ -1304,13 +1321,13 @@ def build_volume_tex(vol_spec: dict, vol_parents: list[dict]) -> str:
         build_tex_preamble(pdf_title),
         r"\begin{document}",
         r"\normalsize",
-        # ==================== PAGE 1: FULL-BLEED OFFICIAL COVER ====================
+        # ==================== PAGE 1: FULL-BLEED OFFICIAL HERITAGE COVER ====================
         r"\thispagestyle{empty}",
         r"\pdfbookmark[0]{الغلاف}{bm-cover}",
         r"\begin{tikzpicture}[remember picture,overlay]",
-        r"  \fill[coverivory] (current page.south west) rectangle (current page.north east);",
+        r"  \fill[black!85!green] (current page.south west) rectangle (current page.north east);",
         r"  \node[anchor=center,inner sep=0pt] at (current page.center) {%",
-        rf"    \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{{{cover_abs}}}%",
+        rf"    \includegraphics[width=\paperwidth,height=\paperheight]{{{cover_abs}}}%",
         r"  };",
         r"\end{tikzpicture}",
         r"\mbox{}\clearpage",
@@ -1369,15 +1386,23 @@ def build_volume_tex(vol_spec: dict, vol_parents: list[dict]) -> str:
 
         parts.extend(build_bab_opener_tex(opener_title, hdr_title, toc_title, sp_list))
 
-        for p in sp_list:
+        for p_idx, p in enumerate(sp_list):
+            if p_idx > 0:
+                parts.append(r"\clearpage")
             par_label = f"المسألة ({to_ar_num(p['seq_parent'])}): {p['clean_title']}"
-            parts.append(r"\safeneedspace{7\baselineskip}")
             parts.append(r"\phantomsection")
             parts.append(r"\addcontentsline{toc}{section}{" + tex_esc(par_label) + "}")
             parts.append(r"\begin{parentbox}" + tex_inline(par_label) + r"\end{parentbox}")
 
-            for sub in p["subs"]:
-                parts.append(render_sub_issue_tex(sub, include_toc=True))
+            subs_list = p["subs"]
+            for s_idx, sub in enumerate(subs_list):
+                parts.append(
+                    render_sub_issue_tex(
+                        sub,
+                        include_toc=True,
+                        is_last_in_parent=(s_idx == len(subs_list) - 1),
+                    )
+                )
 
     # ==================== END-OF-VOLUME TABLE OF CONTENTS ====================
     toc_hdr = f"فهرس الموضوعات: {vol_spec['vol_label_plain']}"
