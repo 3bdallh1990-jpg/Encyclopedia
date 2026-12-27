@@ -171,12 +171,28 @@ def audit_json_data() -> dict:
                         "match": m_dp.group(0), "snippet": text[s0:s1],
                     })
 
+    from unified_sharh_pipeline import validate_adillah_quality  # noqa: E402
+
+    adillah_quality_findings: list[dict] = []
+    for p in parents:
+        raw_pid = p["raw_id"]
+        s2_path = ROOT / "data" / "unified" / "stage2_merged" / f"issue_{raw_pid:03d}.json"
+        if s2_path.exists():
+            raw_doc = json.loads(s2_path.read_text(encoding="utf-8"))
+            for msg in validate_adillah_quality(raw_doc):
+                adillah_quality_findings.append({
+                    "parent_raw_id": raw_pid,
+                    "parent_display": p["display_num"],
+                    "message": msg,
+                })
+
     return {
         "total_parents": total_parents,
         "total_subs": total_subs,
         "muat_stats": muat_stats,
         "agreed_order_errors": agreed_order_errors,
         "branch_findings": branch_findings,
+        "adillah_quality_findings": adillah_quality_findings,
         "delimiter_findings": delimiter_findings,
         "raw_markup_findings": raw_markup_findings,
         "dup_punct_findings": dup_punct_findings,
@@ -342,6 +358,7 @@ def audit_pdfs() -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json-out", type=str, default="")
+    ap.add_argument("--strict-adillah", action="store_true")
     args = ap.parse_args()
 
     print("=== PART A: AUDITING ALL 135 PARENTS / 491 SUB-ISSUES (JSON DATA) ===")
@@ -349,6 +366,7 @@ def main() -> None:
     print(f"  Active parents: {jrep['total_parents']} | Active sub-issues: {jrep['total_subs']}")
     print(f"  Muatamad audit: {jrep['muat_stats']}")
     print(f"  Agreed-proof ordering errors: {len(jrep['agreed_order_errors'])}")
+    print(f"  Adillah quality findings (ordering/attribution/numbering): {len(jrep['adillah_quality_findings'])}")
     print(f"  Raw LaTeX/HTML leaks: {len(jrep['raw_markup_findings'])}")
     print(f"  Delimiter mismatches: {len(jrep['delimiter_findings'])}")
     print(f"  Duplicate punctuation: {len(jrep['dup_punct_findings'])}")
@@ -367,6 +385,10 @@ def main() -> None:
 
     if jrep["agreed_order_errors"]:
         print("\n[!] Agreed order errors:", jrep["agreed_order_errors"][:10])
+    if jrep["adillah_quality_findings"]:
+        print(f"\n[!] Adillah quality findings ({len(jrep['adillah_quality_findings'])}):")
+        for x in jrep["adillah_quality_findings"][:25]:
+            print("   ", x)
     if jrep["delimiter_findings"]:
         print("\n[!] Delimiter findings:")
         for x in jrep["delimiter_findings"][:20]:
@@ -393,6 +415,9 @@ def main() -> None:
             json.dumps({"json_audit": jrep, "pdf_audit": prep}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+
+    if args.strict_adillah and jrep["adillah_quality_findings"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

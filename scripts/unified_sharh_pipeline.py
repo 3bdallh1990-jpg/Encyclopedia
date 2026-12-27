@@ -573,6 +573,152 @@ def validate_stage2(issue_id: int) -> list[str]:
     return errors
 
 
+_ADILLAH_DIAC_RE = re.compile(r"[\u064B-\u065F\u0670\u0640]")
+_ADILLAH_ORD_WORDS = {
+    "الأول": 1, "الأولى": 1, "الثاني": 2, "الثانية": 2,
+    "الثالث": 3, "الثالثة": 3, "الرابع": 4, "الرابعة": 4,
+    "الخامس": 5, "الخامسة": 5, "السادس": 6, "السادسة": 6,
+    "السابع": 7, "السابعة": 7, "الثامن": 8, "الثامنة": 8,
+    "التاسع": 9, "التاسعة": 9, "العاشر": 10, "العاشرة": 10,
+}
+_ADILLAH_BRANCH_TAG_RE = re.compile(
+    r"^\s*\[(?:في\s+)?الفرع\s+(الأول|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة)(?:\s*[:：]\s*([^\]]+))?\]\s*"
+)
+_ADILLAH_AGREED_TAG_RE = re.compile(
+    r"^\s*\[(?:في\s+)?(?:المتفق\s+عليه|أصل\s+المسألة|القدر\s+المتفق\s+عليه)(?:\s*[:：]\s*([^\]]+))?\]\s*"
+)
+_PROOF_ORDINAL_PREFIX_RE = re.compile(
+    r"^\s*(?:"
+    r"(?:ال(?:دّ?ليل|وجه|حُ?جّ?ة|بُ?رهان|مسلك))\s+"
+    r"(?:الأوّ?ل|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة|التاسع|التاسعة|العاشر|العاشرة)"
+    r"\s*(?:[:：\-–]\s*)?"
+    r"|(?:أوّ?لًا|أوّ?لاً|أوّ?لا|ثانيًا|ثانياً|ثانيا|ثالثًا|ثالثاً|ثالثا|رابعًا|رابعاً|رابعا|خامسًا|خامساً|خامسا)\s*[:：\-–]\s*"
+    r"|\(?[0-9٠-٩]{1,2}\)?\s*[-–\.\)]\s*"
+    r")"
+)
+
+
+def _strip_diac(text: str) -> str:
+    return _ADILLAH_DIAC_RE.sub("", str(text or ""))
+
+
+def _extract_opinion_ordinal(label: str) -> int | None:
+    s = _strip_diac(label)
+    m = re.search(
+        r"(?:القول|الرأي|المذهب|الاتجاه|المسلك|العبارة)\s+(الأول|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة|التاسع|التاسعة|العاشر|العاشرة)\b",
+        s,
+    )
+    if m:
+        return _ADILLAH_ORD_WORDS.get(m.group(1))
+    m2 = re.search(r"القول\s*\(?([1-9١-٩])\)?", s)
+    if m2:
+        return int(m2.group(1).translate(str.maketrans("١٢٣٤٥٦٧٨٩", "123456789")))
+    return None
+
+
+def _extract_proof_title_ordinal(title: str) -> tuple[str | None, int | None]:
+    s = _strip_diac(title).strip()
+    m = re.match(
+        r"^(?:الدليل|الوجه|الحجة|البرهان|المسلك)\s+(الأول|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة|التاسع|التاسعة|العاشر|العاشرة)\b",
+        s,
+    )
+    if m:
+        return m.group(0), _ADILLAH_ORD_WORDS.get(m.group(1))
+    m2 = re.match(r"^(أولا|ثانيا|ثالثا|رابعا|خامسا)\s*[:：\-]", s)
+    if m2:
+        amap = {"أولا": 1, "ثانيا": 2, "ثالثا": 3, "رابعا": 4, "خامسا": 5}
+        return m2.group(0), amap.get(m2.group(1))
+    m3 = re.match(r"^\(?([1-9١-٩])\)?\s*[-–\.\)]\s*", s)
+    if m3:
+        return m3.group(0).strip(), int(m3.group(1).translate(str.maketrans("١٢٣٤٥٦٧٨٩", "123456789")))
+    return None, None
+
+
+def validate_adillah_quality(doc: dict) -> list[str]:
+    """Audit active sub-issues for evidence ordering, opinion attribution, and proof-title numbering defects."""
+    issues: list[str] = []
+    for sub in doc.get("subIssues", []):
+        if sub.get("mergedInto"):
+            continue
+        sid = str(sub.get("id", "?"))
+        el = sub.get("elements") or {}
+        aq_list = (el.get("aqwal_al_ulama") or {}).get("aqwal") or []
+        ad_list = el.get("adillah_wa_munaqashah") or []
+
+        # Group by branch when >= 2 branches exist in aqwal
+        branches: dict[int, dict] = {}
+        for a in aq_list:
+            m_b = _ADILLAH_BRANCH_TAG_RE.match(str(a.get("label") or "").strip())
+            if m_b:
+                b_ord = _ADILLAH_ORD_WORDS.get(m_b.group(1))
+                if b_ord is not None:
+                    branches.setdefault(b_ord, {"aqwal": [], "adillah": []})["aqwal"].append(a)
+
+        if len(branches) >= 2:
+            for g in ad_list:
+                raw_ol = str(g.get("opinion_label") or "").strip()
+                if _ADILLAH_AGREED_TAG_RE.match(raw_ol):
+                    continue
+                m_b = _ADILLAH_BRANCH_TAG_RE.match(raw_ol)
+                b_ord = _ADILLAH_ORD_WORDS.get(m_b.group(1)) if m_b else None
+                if b_ord in branches:
+                    clean_ol = raw_ol[m_b.end():].strip() if m_b else raw_ol
+                    branches[b_ord]["adillah"].append((clean_ol, g))
+            units = [(f" [فرع {b}]", branches[b]["aqwal"], branches[b]["adillah"]) for b in sorted(branches)]
+        else:
+            units = [("", aq_list, [(str(g.get("opinion_label") or "").strip(), g) for g in ad_list])]
+
+        # Unit-level opinion attribution & ordering checks
+        for btag, u_aq, u_ad in units:
+            ords_present: list[tuple[int, int, str]] = []
+            for gi, (clean_ol, _) in enumerate(u_ad, 1):
+                o = _extract_opinion_ordinal(clean_ol)
+                if o is None:
+                    issues.append(
+                        f"Adillah ({sid}{btag}): group #{gi} missing explicit opinion ordinal in opinion_label ('{clean_ol[:60]}')"
+                    )
+                else:
+                    ords_present.append((gi, o, clean_ol))
+            pos_mismatch = [(pos, o) for pos, o, _ in ords_present if pos != o]
+            non_mono = any(
+                ords_present[i][1] >= ords_present[i + 1][1]
+                for i in range(len(ords_present) - 1)
+            )
+            if pos_mismatch or non_mono:
+                issues.append(
+                    f"Adillah ({sid}{btag}): opinion ordinal order mismatch in adillah_wa_munaqashah "
+                    f"(pairs={[(pos, o) for pos, o, _ in ords_present]}, aqwal_count={len(u_aq)})"
+                )
+
+        # Proof-level single-ordinal and broken-sequence checks
+        for gi, grp in enumerate(ad_list):
+            proofs = grp.get("proofs") or []
+            if len(proofs) == 1:
+                pttl = str(proofs[0].get("proof_title") or "").strip()
+                pref, p_ord = _extract_proof_title_ordinal(pttl)
+                if p_ord is not None:
+                    issues.append(
+                        f"Adillah ({sid}): adillah[{gi}] single-proof group uses ordinal prefix '{pref}' in proof_title ('{pttl[:65]}')"
+                    )
+            elif len(proofs) > 1:
+                p_ords = [_extract_proof_title_ordinal(str(pr.get("proof_title") or ""))[1] for pr in proofs]
+                if any(o is not None for o in p_ords):
+                    expected = list(range(1, len(proofs) + 1))
+                    if p_ords != expected:
+                        issues.append(
+                            f"Adillah ({sid}): adillah[{gi}] broken proof ordinal sequence {p_ords} (expected {expected})"
+                        )
+    return issues
+
+
+def validate_stage2_adillah(issue_id: int) -> list[str]:
+    s2_path = STAGE2_DIR / f"issue_{issue_id:03d}.json"
+    if not s2_path.exists():
+        return []
+    doc = json.loads(s2_path.read_text(encoding="utf-8"))
+    return validate_adillah_quality(doc)
+
+
 def render_markdown_report(stage2_doc: dict) -> str:
     p = stage2_doc["parentIssue"]
     lines = [
@@ -617,8 +763,16 @@ def render_markdown_report(stage2_doc: dict) -> str:
         lines.append("### ثالثاً: أدلة العلماء ومناقشة الأقوال")
         for grp in e3:
             lines.append(f"#### {grp['opinion_label']}")
-            for idx, pr in enumerate(grp["proofs"], 1):
-                lines.append(f"{idx}. **{pr['proof_title']}:** {pr['proof_statement']}")
+            proofs_list = grp.get("proofs", [])
+            for idx, pr in enumerate(proofs_list, 1):
+                raw_pt = str(pr.get("proof_title", "")).strip()
+                if len(proofs_list) <= 1:
+                    p_head = _PROOF_ORDINAL_PREFIX_RE.sub("", raw_pt, count=1).strip() or raw_pt
+                    lines.append(f"- **{p_head}:** {pr['proof_statement']}")
+                elif _PROOF_ORDINAL_PREFIX_RE.match(raw_pt):
+                    lines.append(f"- **{raw_pt}:** {pr['proof_statement']}")
+                else:
+                    lines.append(f"{idx}. **{raw_pt}:** {pr['proof_statement']}")
                 lines.append(f"   - **وجه الدلالة:** {pr['wajh_al_dalalah']}")
                 lines.append(f"   - **المناقشة والاعتراضات والردود:** {pr['objections_and_replies']}")
             lines.append("")
@@ -654,13 +808,21 @@ def js_safe_json(obj, indent=None) -> str:
     return raw.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
-def cmd_compile(issue_id: int, md_out: str | None = None) -> None:
+def cmd_compile(issue_id: int, md_out: str | None = None, strict_adillah: bool = False) -> None:
     s1_errs = validate_stage1(issue_id)
     s2_errs = validate_stage2(issue_id)
+    ad_warns = validate_stage2_adillah(issue_id)
+    if strict_adillah:
+        s2_errs = s2_errs + ad_warns
+        ad_warns = []
     if s1_errs or s2_errs:
         for e in s1_errs + s2_errs:
             print("ERROR:", e)
         sys.exit(1)
+    if ad_warns:
+        print(f"ADILLAH WARNINGS ({len(ad_warns)}) for Issue {issue_id:03d}:")
+        for w in ad_warns[:20]:
+            print("  WARN:", w)
 
     s2_path = STAGE2_DIR / f"issue_{issue_id:03d}.json"
     doc = json.loads(s2_path.read_text(encoding="utf-8"))
@@ -724,9 +886,10 @@ def load_and_validate_canonical_order(valid_parent_ids: set[int]) -> tuple[dict 
     return cfg, errors
 
 
-def cmd_compile_all(strict_all: bool = False) -> None:
+def cmd_compile_all(strict_all: bool = False, strict_adillah: bool = False) -> None:
     BUNDLES_DIR.mkdir(parents=True, exist_ok=True)
     all_errors = []
+    all_adillah_warnings = []
     manifest_waves = []
     total_issues_done = 0
     total_subs_done = 0
@@ -747,6 +910,11 @@ def cmd_compile_all(strict_all: bool = False) -> None:
                     all_errors.append(f"Missing Stage 2 JSON for Issue {iid:03d}")
                 continue
             errs = validate_stage1(iid) + validate_stage2(iid)
+            ad_warns = validate_stage2_adillah(iid)
+            if strict_adillah:
+                errs.extend(ad_warns)
+            else:
+                all_adillah_warnings.extend(ad_warns)
             if errs:
                 all_errors.extend(errs)
                 continue
@@ -843,6 +1011,13 @@ def cmd_compile_all(strict_all: bool = False) -> None:
     )
     for w in manifest_waves:
         print(f"  - {w['id']}: {w['completedIssues']}/{w['totalIssues']} issues ({w['completedSubIssues']} subs, active={w['activeSubIssues']}, {w['sizeBytes']:,} B)")
+
+    if all_adillah_warnings:
+        print(f"\nADILLAH QUALITY WARNINGS ({len(all_adillah_warnings)}) [pass --strict-adillah to enforce]:")
+        for w in all_adillah_warnings[:15]:
+            print("  WARN:", w)
+        if len(all_adillah_warnings) > 15:
+            print(f"  ... and {len(all_adillah_warnings) - 15} more warnings.")
 
     if all_errors:
         print(f"\nERRORS ({len(all_errors)}):")
@@ -971,17 +1146,21 @@ def main() -> None:
 
     p_val = sub.add_parser("validate")
     p_val.add_argument("issue_id", type=int)
+    p_val.add_argument("--strict-adillah", action="store_true")
 
     p_valr = sub.add_parser("validate-range")
     p_valr.add_argument("start_id", type=int)
     p_valr.add_argument("end_id", type=int)
+    p_valr.add_argument("--strict-adillah", action="store_true")
 
     p_cmp = sub.add_parser("compile")
     p_cmp.add_argument("issue_id", type=int)
     p_cmp.add_argument("--md-out", default=None)
+    p_cmp.add_argument("--strict-adillah", action="store_true")
 
     p_cmpa = sub.add_parser("compile-all")
     p_cmpa.add_argument("--strict-all", action="store_true")
+    p_cmpa.add_argument("--strict-adillah", action="store_true")
 
     p_ocr = sub.add_parser("ocr")
     p_ocr.add_argument("pdf_path")
@@ -1006,19 +1185,37 @@ def main() -> None:
     elif args.cmd == "validate":
         e1 = validate_stage1(args.issue_id)
         e2 = validate_stage2(args.issue_id)
+        ad_warns = validate_stage2_adillah(args.issue_id)
+        if args.strict_adillah:
+            e2 = e2 + ad_warns
+            ad_warns = []
         if e1 or e2:
             for e in e1 + e2:
                 print("ERROR:", e)
             sys.exit(1)
+        if ad_warns:
+            print(f"ADILLAH WARNINGS ({len(ad_warns)}) for Issue {args.issue_id:03d}:")
+            for w in ad_warns:
+                print("  WARN:", w)
         print(f"OK Issue {args.issue_id:03d}: Stage 1 + Stage 2 passed 100%!")
     elif args.cmd == "validate-range":
         errs = []
+        warns = []
         for iid in range(args.start_id, args.end_id + 1):
             ie = validate_stage1(iid) + validate_stage2(iid)
+            aw = validate_stage2_adillah(iid)
+            if args.strict_adillah:
+                ie.extend(aw)
+            else:
+                warns.extend(aw)
             if ie:
                 errs.extend(ie)
             else:
                 print(f"  OK Issue {iid:03d}")
+        if warns:
+            print(f"\nADILLAH WARNINGS ({len(warns)}) [pass --strict-adillah to enforce]:")
+            for w in warns[:25]:
+                print("  WARN:", w)
         if errs:
             print(f"\nERRORS ({len(errs)}):")
             for e in errs[:40]:
@@ -1026,9 +1223,9 @@ def main() -> None:
             sys.exit(1)
         print(f"ALL ISSUES {args.start_id}..{args.end_id} VALIDATED 100%!")
     elif args.cmd == "compile":
-        cmd_compile(args.issue_id, md_out=args.md_out)
+        cmd_compile(args.issue_id, md_out=args.md_out, strict_adillah=args.strict_adillah)
     elif args.cmd == "compile-all":
-        cmd_compile_all(strict_all=args.strict_all)
+        cmd_compile_all(strict_all=args.strict_all, strict_adillah=args.strict_adillah)
     elif args.cmd == "ocr":
         cmd_ocr(args.pdf_path, args.start_page, args.end_page, args.out, dpi=args.dpi)
     elif args.cmd == "ocr-issue":

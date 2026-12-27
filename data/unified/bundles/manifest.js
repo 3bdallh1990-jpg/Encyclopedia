@@ -1,6 +1,6 @@
 window.UNIFIED_SHARH_V2_MANIFEST = {
   "pipelineVersion": "2.0.0-track1-six-pillars",
-  "generatedAt": "2026-12-27T12:53:36.341326+00:00",
+  "generatedAt": "2026-12-27T22:22:27.263925+00:00",
   "completedParentIssues": 150,
   "totalParentIssues": 150,
   "activeParentIssues": 135,
@@ -20,7 +20,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 15,
       "completedSubIssues": 73,
       "activeSubIssues": 72,
-      "sizeBytes": 1502349
+      "sizeBytes": 1524068
     },
     {
       "id": "wave2_ahkam",
@@ -33,7 +33,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 17,
       "completedSubIssues": 62,
       "activeSubIssues": 62,
-      "sizeBytes": 1356756
+      "sizeBytes": 1356523
     },
     {
       "id": "wave3_adillah",
@@ -46,7 +46,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 20,
       "completedSubIssues": 92,
       "activeSubIssues": 73,
-      "sizeBytes": 1823225
+      "sizeBytes": 1824704
     },
     {
       "id": "wave4_amr_nahy_aam",
@@ -59,7 +59,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 28,
       "completedSubIssues": 109,
       "activeSubIssues": 88,
-      "sizeBytes": 2226825
+      "sizeBytes": 2233551
     },
     {
       "id": "wave5_dalalat_naskh",
@@ -72,7 +72,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 16,
       "completedSubIssues": 82,
       "activeSubIssues": 58,
-      "sizeBytes": 1576929
+      "sizeBytes": 1588958
     },
     {
       "id": "wave6_qiyas",
@@ -85,7 +85,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 19,
       "completedSubIssues": 78,
       "activeSubIssues": 69,
-      "sizeBytes": 1515135
+      "sizeBytes": 1518326
     },
     {
       "id": "wave7_istidlal_ijtihad",
@@ -98,7 +98,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 20,
       "completedSubIssues": 80,
       "activeSubIssues": 69,
-      "sizeBytes": 1376841
+      "sizeBytes": 1389639
     }
   ]
 };

@@ -874,12 +874,25 @@ def build_wave_html(
 
             # 3. أدلة العلماء ومناقشة الأقوال
             parts.append('<div class="pillar-h blue">3. أدلة العلماء ومناقشة الأقوال</div>')
+            _proof_ord_rx = re.compile(
+                r"^\s*(?:(?:ال(?:دّ?ليل|وجه|حُ?جّ?ة|بُ?رهان|مسلك))\s+"
+                r"(?:الأوّ?ل|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة|التاسع|التاسعة|العاشر|العاشرة)"
+                r"\s*(?:[:：\-–]\s*)?|(?:أوّ?لًا|أوّ?لاً|أوّ?لا|ثانيًا|ثانياً|ثانيا|ثالثًا|ثالثاً|ثالثا|رابعًا|رابعاً|رابعا|خامسًا|خامساً|خامسا)\s*[:：\-–]\s*|\(?[0-9٠-٩]{1,2}\)?\s*[-–\.\)]\s*)"
+            )
             for grp in e3:
                 parts.append(f'<div class="opinion-group-h">◆ {esc(grp["opinion_label"])}</div>')
-                for p_idx, pr in enumerate(grp.get("proofs", []), 1):
+                proofs_list = grp.get("proofs", [])
+                for p_idx, pr in enumerate(proofs_list, 1):
+                    raw_pt = str(pr.get("proof_title", "")).strip()
+                    if len(proofs_list) <= 1:
+                        p_heading = _proof_ord_rx.sub("", raw_pt, count=1).strip() or raw_pt
+                    elif _proof_ord_rx.match(raw_pt):
+                        p_heading = raw_pt
+                    else:
+                        p_heading = f"{p_idx}- {raw_pt}"
                     parts.append(
                         f'<div class="reading-surface">'
-                        f'<div class="card-head" style="color:#1e40af;">{p_idx}. {esc(pr["proof_title"])}</div>'
+                        f'<div class="card-head" style="color:#1e40af;">{esc(p_heading)}</div>'
                         f'{render_sharh_flow_html(pr["proof_statement"], "proof")}'
                         f'<div class="sec-divider">'
                         f'<div class="sec-sub-h">وجه الدلالة</div>'

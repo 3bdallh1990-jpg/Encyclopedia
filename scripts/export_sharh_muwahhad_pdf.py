@@ -938,6 +938,23 @@ def _render_opinions_block_tex(
     return out
 
 
+PROOF_ORDINAL_PREFIX_RE = re.compile(
+    r"^\s*(?:"
+    r"(?:ال(?:دّ?ليل|وجه|حُ?جّ?ة|بُ?رهان|مسلك))\s+"
+    r"(?:الأوّ?ل|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة|التاسع|التاسعة|العاشر|العاشرة)"
+    r"\s*(?:[:：\-–]\s*)?"
+    r"|(?:أوّ?لًا|أوّ?لاً|أوّ?لا|ثانيًا|ثانياً|ثانيا|ثالثًا|ثالثاً|ثالثا|رابعًا|رابعاً|رابعا|خامسًا|خامساً|خامسا)\s*[:：\-–]\s*"
+    r"|\(?[0-9٠-٩]{1,2}\)?\s*[-–\.\)]\s*"
+    r")"
+)
+
+
+def _strip_proof_ordinal_prefix(raw_title: str) -> str:
+    s = str(raw_title or "").strip()
+    cleaned = PROOF_ORDINAL_PREFIX_RE.sub("", s, count=1).strip()
+    return cleaned or s
+
+
 def _render_adillah_block_tex(ad_list: list[dict], fn3_tex: str = "") -> list[str]:
     out: list[str] = []
     total_grps = len(ad_list)
@@ -950,25 +967,31 @@ def _render_adillah_block_tex(ad_list: list[dict], fn3_tex: str = "") -> list[st
             macro = r"\proofgrphfirst{" if g_idx == 0 else r"\proofgrph{"
             out.append(macro + olbl + ":}")
         proofs = grp.get("proofs") or []
+        is_single = len(proofs) <= 1
         for p_idx, pr in enumerate(proofs, 1):
             if not isinstance(pr, dict):
                 continue
             is_last_proof = (g_idx == total_grps - 1 and p_idx == len(proofs))
             raw_pttl = str(pr.get("proof_title") or "").strip()
-            pttl = tex_inline(raw_pttl)
+            disp_raw_pttl = _strip_proof_ordinal_prefix(raw_pttl) if is_single else raw_pttl
+            pttl = tex_inline(disp_raw_pttl)
             pstmt = tex_inline(pr.get("proof_statement") or "")
             pwajh = tex_inline(pr.get("wajh_al_dalalah") or "")
             pobj = tex_inline(pr.get("objections_and_replies") or "")
             num_ar = to_ar_num(p_idx)
             fn3 = fn3_tex if is_last_proof else ""
+            has_ord = bool(PROOF_ORDINAL_PREFIX_RE.match(disp_raw_pttl))
 
             if pttl and pstmt:
-                if raw_pttl.startswith("الدليل"):
+                if is_single or has_ord:
                     lead_p = rf"\leadlbl{{{pttl}:}} {pstmt}"
                 else:
                     lead_p = rf"\leadlbl{{{num_ar}- {pttl}:}} {pstmt}"
             elif pttl or pstmt:
-                lead_p = rf"\leadlbl{{{num_ar}-}} {pttl or pstmt}"
+                if is_single or has_ord:
+                    lead_p = rf"\leadlbl{{{pttl or pstmt}}}"
+                else:
+                    lead_p = rf"\leadlbl{{{num_ar}-}} {pttl or pstmt}"
             else:
                 lead_p = ""
 

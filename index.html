@@ -7923,17 +7923,39 @@ function renderSharhAqwalHtml(aqList, q, fns, matnText) {
   }).join('') + `</div>`;
 }
 
+const SHARH_PROOF_ORDINAL_PREFIX_RX = /^\s*(?:(?:ال(?:دّ?ليل|وجه|حُ?جّ?ة|بُ?رهان|مسلك))\s+(?:الأوّ?ل|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة|التاسع|التاسعة|العاشر|العاشرة)\s*(?:[:：\-–]\s*)?|(?:أوّ?لًا|أوّ?لاً|أوّ?لا|ثانيًا|ثانياً|ثانيا|ثالثًا|ثالثاً|ثالثا|رابعًا|رابعاً|رابعا|خامسًا|خامساً|خامسا)\s*[:：\-–]\s*|\(?[0-9٠-٩]{1,2}\)?\s*[-–\.\)]\s*)/;
+
+function stripSharhProofOrdinalPrefix(rawTitle) {
+  const s = String(rawTitle || '').trim();
+  const stripped = s.replace(SHARH_PROOF_ORDINAL_PREFIX_RX, '').trim();
+  return stripped || s;
+}
+
+function formatSharhProofHeading(rawTitle, pIdx, totalCount) {
+  const s = String(rawTitle || '').trim();
+  if (totalCount <= 1) {
+    return stripSharhProofOrdinalPrefix(s);
+  }
+  if (SHARH_PROOF_ORDINAL_PREFIX_RX.test(s)) {
+    return s;
+  }
+  return `${sharhToArDigits(pIdx + 1)}- ${s}`;
+}
+
 function renderSharhAdillahHtml(adList, q, fns, matnText) {
   return `<div class="space-y-5">` + adList.map(grp => {
     const lbl = grp.clean_opinion_label !== undefined ? grp.clean_opinion_label : (grp.opinion_label || '');
+    const proofs = grp.proofs || [];
     return `
       <div class="space-y-3.5">
         <div class="text-sm sm:text-base font-bold text-[var(--chart-1)] bg-[var(--content)] border border-[var(--card-border)] border-r-4 border-r-[var(--chart-1)] py-2.5 px-3.5 rounded-lg">${renderUnifiedSharhTitle(lbl, q, fns)}</div>
         <div class="space-y-4">
-          ${(grp.proofs || []).map((pr, pIdx) => `
+          ${proofs.map((pr, pIdx) => {
+            const heading = formatSharhProofHeading(pr.proof_title || '', pIdx, proofs.length);
+            return `
             <div class="unified-sharh-reading-surface space-y-4">
               <div class="pb-2 border-b border-[var(--card-border)]">
-                <h4 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">${pIdx + 1}. ${renderUnifiedSharhTitle(pr.proof_title || '', q, fns)}</h4>
+                <h4 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">${renderUnifiedSharhTitle(heading, q, fns)}</h4>
               </div>
               <div>
                 ${formatUnifiedSharhHtml(pr.proof_statement || '', q, { footnotes: fns, fieldKind: 'proof', matnText })}
@@ -7947,7 +7969,8 @@ function renderSharhAdillahHtml(adList, q, fns, matnText) {
                 ${formatUnifiedSharhHtml(pr.objections_and_replies || '', q, { footnotes: fns, fieldKind: 'obj', matnText })}
               </div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       </div>`;
   }).join('') + `</div>`;
@@ -8070,6 +8093,20 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
             <h4 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">أدلة المسألة المتفق عليها</h4>
             ${renderSharhAdillahHtml(agreedAdillah, q, fns, matnText)}
           </div>` : ''}
+        </div>
+      </details>` : ''}
+
+      ${(!shouldShowPillar('suwar') && shouldShowPillar('adillah') && agreedAdillah.length) ? `
+      <details class="sharh-pillar-accordion" data-pillar-idx="1" open>
+        <summary>
+          <span class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--chart-1)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">★</span>
+            <span class="unified-sharh-pillar-title">أدلة المسألة المتفق عليها</span>
+          </span>
+          <span class="pillar-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="pillar-accordion-body space-y-4" data-section-part="agreed-adillah">
+          ${renderSharhAdillahHtml(agreedAdillah, q, fns, matnText)}
         </div>
       </details>` : ''}
 
@@ -12910,7 +12947,13 @@ function formatUnitMarkdown(unit) {
     const grouped = groupSubIssueBranches(el);
     const branches = grouped.branches;
     const agreedAdillah = grouped.agreedAdillah || [];
-    const fmtAd = (list) => list.map(g => `##### ${g.clean_opinion_label || g.opinion_label}\n` + (g.proofs || []).map((p, i) => `${i + 1}. **${p.proof_title}:** ${p.proof_statement}\n   - **وجه الدلالة:** ${p.wajh_al_dalalah}\n   - **المناقشة والاعتراضات والردود:** ${p.objections_and_replies}`).join('\n')).join('\n\n');
+    const fmtAd = (list) => list.map(g => {
+      const proofs = g.proofs || [];
+      return `##### ${g.clean_opinion_label || g.opinion_label}\n` + proofs.map((p, i) => {
+        const heading = formatSharhProofHeading(p.proof_title || '', i, proofs.length);
+        return `- **${heading}:** ${p.proof_statement}\n   - **وجه الدلالة:** ${p.wajh_al_dalalah}\n   - **المناقشة والاعتراضات والردود:** ${p.objections_and_replies}`;
+      }).join('\n');
+    }).join('\n\n');
     const parts = [
       `## ${unit.title}`,
       `\n### متن مختصر التحرير\n> ${e1.matn || unit.matn || ''}`,

@@ -741,10 +741,23 @@ def build_docx():
 
                 # 3. أدلة العلماء ومناقشة الأقوال
                 add(p_text("3. أدلة العلماء ومناقشة الأقوال", size_pt=12.0, bold=True, color=HEX_ACCENT, space_before=7, space_after=3.5, keep_next=True))
+                _proof_ord_rx = re.compile(
+                    r"^\s*(?:(?:ال(?:دّ?ليل|وجه|حُ?جّ?ة|بُ?رهان|مسلك))\s+"
+                    r"(?:الأوّ?ل|الأولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة|الثامن|الثامنة|التاسع|التاسعة|العاشر|العاشرة)"
+                    r"\s*(?:[:：\-–]\s*)?|(?:أوّ?لًا|أوّ?لاً|أوّ?لا|ثانيًا|ثانياً|ثانيا|ثالثًا|ثالثاً|ثالثا|رابعًا|رابعاً|رابعا|خامسًا|خامساً|خامسا)\s*[:：\-–]\s*|\(?[0-9٠-٩]{1,2}\)?\s*[-–\.\)]\s*)"
+                )
                 for grp in e3:
                     add(p_sub_banner(f"◆ {grp['opinion_label']}", color_hex=HEX_ACCENT, fill_hex="EFF6FF", space_before=5.0, space_after=3.0))
-                    for p_idx, pr in enumerate(grp.get("proofs", []), 1):
-                        add(p_text(f"{p_idx}. {pr['proof_title']}", size_pt=11.2, bold=True, color=HEX_TEXT, space_before=4.0, space_after=2.5, keep_next=True))
+                    proofs_list = grp.get("proofs", [])
+                    for p_idx, pr in enumerate(proofs_list, 1):
+                        raw_pt = str(pr.get("proof_title", "")).strip()
+                        if len(proofs_list) <= 1:
+                            p_heading = _proof_ord_rx.sub("", raw_pt, count=1).strip() or raw_pt
+                        elif _proof_ord_rx.match(raw_pt):
+                            p_heading = raw_pt
+                        else:
+                            p_heading = f"{p_idx}- {raw_pt}"
+                        add(p_text(p_heading, size_pt=11.2, bold=True, color=HEX_TEXT, space_before=4.0, space_after=2.5, keep_next=True))
                         add_all(render_sharh_paragraphs(pr["proof_statement"], field_kind="proof", base_size_pt=11.0, indent_base_dxa=120))
 
                         add(p_sub_banner("وجه الدلالة", color_hex=HEX_PRIMARY, fill_hex="F0FDF4", space_before=3.0, space_after=2.5))
