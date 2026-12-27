@@ -1166,17 +1166,16 @@
   function getVolFeaturedStatsHtml(v) {
     if (!v) return '';
     if (v.isIndexVolume) {
-      return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>٦</strong> كشافات + الثبت العام</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span><span>•</span><span>Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></span>`;
+      return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>٦</strong> كشافات + الثبت العام</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span>`;
     }
-    return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>${fmtArInt(v.subCount)}</strong> جزئية</span><span>•</span><span><strong>${fmtArInt(v.entriesCount)}</strong> نصاً موثقاً</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span><span>•</span><span>Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></span>`;
+    return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>${fmtArInt(v.subCount)}</strong> جزئية</span><span>•</span><span><strong>${fmtArInt(v.entriesCount)}</strong> نصاً موثقاً</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span>`;
   }
 
-  function downloadAllTatawwurVolumes(format) {
+  function downloadAllTatawwurVolumes() {
     const lib = getPrintedLibrary();
-    const isWord = format === 'docx';
-    const files = lib.filter(v => isWord ? v.docx : v.pdf);
+    const files = lib.filter(v => v.pdf);
     files.forEach((v, idx) => {
-      const path = isWord ? v.docx : v.pdf;
+      const path = v.pdf;
       setTimeout(() => {
         const a = document.createElement('a');
         a.href = './' + encodeURI(path);
@@ -1188,34 +1187,26 @@
       }, idx * 450);
     });
     if (typeof window.showToast === 'function') {
-      const label = isWord ? 'Word (DOCX)' : 'PDF';
-      window.showToast(`جارٍ تحميل المجموعة الكاملة لتطور المسائل الأصولية (${fmtVolCountAr(files.length)} — ${label})...`);
+      window.showToast(`جارٍ تحميل المجموعة الكاملة لتطور المسائل الأصولية (${fmtVolCountAr(files.length)} PDF)...`);
     }
   }
 
   function buildDownloadAllBarHtml(lib, scopePrefix) {
     const totalPages = lib.reduce((s, v) => s + Number(v.pages || 0), 0);
     const totalPdfMB = lib.reduce((s, v) => s + Number(v.pdfSizeMB || 0), 0);
-    const totalDocxMB = lib.reduce((s, v) => s + Number(v.docxSizeMB || 0), 0);
     return `
       <div class="tw-lib-all-bar">
         <div class="flex items-center gap-3 min-w-0">
           <img src="./assets/logo-emblem.webp${V}" alt="" width="38" height="38" class="rounded-lg shrink-0 border border-[#C59B27]/60" />
           <div class="min-w-0">
-            <div class="text-sm font-extrabold text-[var(--foreground)]">المجموعة الكاملة — تطور المسائل الأصولية عند الحنابلة (${fmtVolCountAr(lib.length)} — PDF / Word)</div>
-            <div class="text-xs text-[var(--muted-foreground)]">طبعة تراثية محققة بأغلفة مذهّبة وكشافات جامعة • الإجمالي: <strong>${fmtArInt(totalPages)} صفحة</strong> (PDF ${fmtArDec(totalPdfMB)} م.ب • Word ${fmtArDec(totalDocxMB)} م.ب)</div>
+            <div class="text-sm font-extrabold text-[var(--foreground)]">المجموعة الكاملة — تطور المسائل الأصولية عند الحنابلة (${fmtVolCountAr(lib.length)} PDF)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">طبعة تراثية محققة بأغلفة مذهّبة وكشافات جامعة • الإجمالي: <strong>${fmtArInt(totalPages)} صفحة</strong> (${fmtArDec(totalPdfMB)} م.ب)</div>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" data-tw-dl-all="pdf" id="${scopePrefix}DownloadAllPdfBtn" class="tw-dl-all-btn">
-            ${SVG_DL_ICON}
-            <span>تحميل الكل PDF (${fmtVolCountAr(lib.length)})</span>
-          </button>
-          <button type="button" data-tw-dl-all="docx" id="${scopePrefix}DownloadAllDocxBtn" class="tw-dl-all-btn tw-dl-all-btn--word">
-            ${SVG_DL_ICON}
-            <span>تحميل الكل Word</span>
-          </button>
-        </div>
+        <button type="button" data-tw-dl-all="pdf" id="${scopePrefix}DownloadAllPdfBtn" class="tw-dl-all-btn shrink-0">
+          ${SVG_DL_ICON}
+          <span>تحميل المجموعة الكاملة (${fmtVolCountAr(lib.length)} PDF)</span>
+        </button>
       </div>
     `;
   }
@@ -1226,19 +1217,18 @@
     return lib.map(v => {
       const isActive = activeVolNum !== null && activeVolNum !== undefined && Number(v.vol) === Number(activeVolNum);
       const pdfHref = v.pdf ? './' + encodeURI(v.pdf) : '';
-      const docxHref = v.docx ? './' + encodeURI(v.docx) : '';
       const webpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
       const pngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
       const metaRows = v.isIndexVolume
         ? `
           <div>المحتوى: <strong>${esc(v.issueRange || '٦ كشافات + الثبت العام')}</strong></div>
           <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
-          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong> • Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></div>
+          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></div>
         `
         : `
           <div>النطاق: <strong>${esc(toArDigits(v.issueRange))}</strong> (${fmtArInt(v.subCount)} جزئية • ${fmtArInt(v.entriesCount)} نصاً)</div>
           <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
-          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong> • Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></div>
+          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></div>
         `;
 
       const browseBtnHtml = !v.isIndexVolume && v.firstSubId
@@ -1270,17 +1260,12 @@
           </div>
 
           <div class="tw-lib-actions">
-            <div class="tw-lib-btn-row">
-              ${pdfHref ? `
-                <div class="tw-lib-pdf-group">
-                  <a class="tw-lib-btn-pdf" href="${pdfHref}" target="_blank" rel="noopener" title="معاينة ملف PDF في تبويب جديد">${SVG_PDF_ICON}<span>PDF</span></a>
-                  <a class="tw-lib-btn-pdf-dl" href="${pdfHref}" download title="تحميل ملف PDF مباشرةً" aria-label="تحميل PDF ${esc(v.badge)}">${SVG_DL_ICON}</a>
-                </div>
-              ` : ''}
-              ${docxHref ? `
-                <a class="tw-lib-btn-word" href="${docxHref}" download title="تحميل ملف Word (DOCX)">${SVG_DL_ICON}<span>Word</span></a>
-              ` : ''}
-            </div>
+            ${pdfHref ? `
+              <div class="tw-lib-pdf-group">
+                <a class="tw-lib-btn-pdf" href="${pdfHref}" target="_blank" rel="noopener" title="معاينة ملف PDF في تبويب جديد">${SVG_PDF_ICON}<span>تصفح / معاينة PDF</span></a>
+                <a class="tw-lib-btn-pdf-dl" href="${pdfHref}" download title="تحميل ملف PDF مباشرةً" aria-label="تحميل PDF ${esc(v.badge)}">${SVG_DL_ICON}<span> تحميل</span></a>
+              </div>
+            ` : ''}
             ${browseBtnHtml}
             ${v.isIndexVolume ? `<div class="tw-lib-index-note">مرجع كشافي شامل لمجلدات المتن الـ ${fmtArInt(contentVolCount)}</div>` : ''}
           </div>
@@ -1297,7 +1282,6 @@
     if (!v) return '';
 
     const activePdfHref = v.pdf ? './' + encodeURI(v.pdf) : '#';
-    const activeDocxHref = v.docx ? './' + encodeURI(v.docx) : '#';
     const activeWebpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
     const activePngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
     const numAr = toArDigits(v.vol);
@@ -1321,7 +1305,7 @@
         <span>رفُّ المجلدات الاثني عشر <span class="whitespace-nowrap">(١–١٢)</span> — اضغط على أي كعب للتصفح التفاعلي</span>
         <div class="tw-showcase-caption-actions">
           <button type="button" id="twInlineAllVolsPill" class="tw-showcase-pill-btn${st.vol < 0 && !st.indexVolView ? ' is-active' : ''}" aria-pressed="${st.vol < 0 && !st.indexVolView ? 'true' : 'false'}">كل المجلدات (١–١٥٠)</button>
-          <button type="button" id="twInlineToggleCardsBtn" class="tw-showcase-pill-btn${st.inlineCardsOpen ? ' is-active' : ''}" aria-expanded="${st.inlineCardsOpen ? 'true' : 'false'}">بطاقات الأغلفة الـ ١٢ (PDF / Word) ${st.inlineCardsOpen ? '▴' : '▾'}</button>
+          <button type="button" id="twInlineToggleCardsBtn" class="tw-showcase-pill-btn${st.inlineCardsOpen ? ' is-active' : ''}" aria-expanded="${st.inlineCardsOpen ? 'true' : 'false'}">بطاقات الأغلفة الـ ١٢ (PDF) ${st.inlineCardsOpen ? '▴' : '▾'}</button>
         </div>`
       : `
         <span>رفُّ المجلدات الاثني عشر <span class="whitespace-nowrap">(١–١٢)</span></span>
@@ -1359,7 +1343,6 @@
                 <button type="button" id="${prefix}FeaturedBrowseBtn" class="sharh-feat-btn-primary" data-tw-featured-browse="${v.vol}" data-tw-browse-mode="${mode}">${SVG_VOL_ICON}<span>${browseLabel}</span></button>
                 <a id="${prefix}FeaturedPreviewBtn" class="sharh-feat-btn-secondary" href="${activePdfHref}" target="_blank" rel="noopener">${SVG_PDF_ICON}<span>معاينة PDF</span></a>
                 <a id="${prefix}FeaturedDlPdfBtn" class="sharh-feat-btn-secondary" href="${activePdfHref}" download="${esc(v.pdf ? v.pdf.split('/').pop() : '')}">${SVG_DL_ICON}<span>تحميل PDF</span></a>
-                <a id="${prefix}FeaturedDlWordBtn" class="sharh-feat-btn-secondary" href="${activeDocxHref}" download="${esc(v.docx ? v.docx.split('/').pop() : '')}">${SVG_DL_ICON}<span>Word</span></a>
               </div>
             </div>
           </div>
@@ -1386,7 +1369,6 @@
     if (!v) return;
 
     const pdfHref = v.pdf ? './' + encodeURI(v.pdf) : '#';
-    const docxHref = v.docx ? './' + encodeURI(v.docx) : '#';
     const webpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
     const pngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
     const numAr = toArDigits(v.vol);
@@ -1428,11 +1410,6 @@
       dlPdfBtn.href = pdfHref;
       if (v.pdf) dlPdfBtn.setAttribute('download', v.pdf.split('/').pop());
     }
-    const dlWordBtn = container.querySelector(`#${prefix}FeaturedDlWordBtn`);
-    if (dlWordBtn) {
-      dlWordBtn.href = docxHref;
-      if (v.docx) dlWordBtn.setAttribute('download', v.docx.split('/').pop());
-    }
 
     container.querySelectorAll(`[${spineAttr}]`).forEach(btn => {
       const isSel = Number(btn.getAttribute(spineAttr)) === Number(v.vol);
@@ -1471,7 +1448,7 @@
     if (toggleBtn) {
       toggleBtn.classList.toggle('is-active', st.inlineCardsOpen);
       toggleBtn.setAttribute('aria-expanded', st.inlineCardsOpen ? 'true' : 'false');
-      toggleBtn.textContent = `بطاقات الأغلفة الـ ١٢ (PDF / Word) ${st.inlineCardsOpen ? '▴' : '▾'}`;
+      toggleBtn.textContent = `بطاقات الأغلفة الـ ١٢ (PDF) ${st.inlineCardsOpen ? '▴' : '▾'}`;
     }
   }
 
@@ -1509,7 +1486,6 @@
     const d = document.getElementById('twDetail');
     if (!d) return;
     const pdfHref = vol12.pdf ? './' + encodeURI(vol12.pdf) : '#';
-    const docxHref = vol12.docx ? './' + encodeURI(vol12.docx) : '#';
 
     d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0';
     d.innerHTML = `
@@ -1524,9 +1500,9 @@
             <h3 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">${esc(vol12.title)}</h3>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] m-0 leading-relaxed">يجمع هذا المجلد ستة كشافات علمية مفصّلة مع الثبت العام للمسائل والأصول والمصادر، لتمكين الباحث من الوصول المباشر إلى أي آية أو حديث أو علم أو كتاب أو قاعدة أصولية في مجلدات السلسلة الاثني عشر.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <a href="${pdfHref}" target="_blank" rel="noopener" class="tw-lib-btn-pdf px-3 py-2 rounded-lg text-xs">${SVG_PDF_ICON}<span>معاينة PDF (${fmtArDec(vol12.pdfSizeMB)} م.ب)</span></a>
-            <a href="${docxHref}" download class="tw-lib-btn-word px-3 py-2 rounded-lg text-xs">${SVG_DL_ICON}<span>تحميل Word (${fmtArDec(vol12.docxSizeMB)} م.ب)</span></a>
+          <div class="tw-lib-pdf-group shrink-0">
+            <a href="${pdfHref}" target="_blank" rel="noopener" class="tw-lib-btn-pdf px-3 py-2 text-xs">${SVG_PDF_ICON}<span>معاينة PDF (${fmtArDec(vol12.pdfSizeMB)} م.ب)</span></a>
+            <a href="${pdfHref}" download class="tw-lib-btn-pdf-dl px-3 py-2 text-xs" title="تحميل ملف PDF مباشرةً" aria-label="تحميل PDF ${esc(vol12.badge)}">${SVG_DL_ICON}<span> تحميل</span></a>
           </div>
         </div>
 
@@ -1729,7 +1705,7 @@
         <div class="min-w-0 flex-1">
           <h1 id="twPrintedLibTitle" class="tw-lib-title">تطور المسائل الأصولية عند الحنابلة — المكتبة المطبوعة (٢١ × ٢٩٫٧ سم — A4)</h1>
           <div class="tw-lib-stats">
-            <span><strong>${fmtArInt(lib.length)}</strong> ${lib.length >= 11 ? 'مجلداً' : 'مجلدات'} (PDF / Word)</span>
+            <span><strong>${fmtArInt(lib.length)}</strong> ${lib.length >= 11 ? 'مجلداً' : 'مجلدات'} (PDF)</span>
             <span aria-hidden="true">•</span>
             <span><strong>${fmtArInt(totalParents)}</strong> مسألة أم</span>
             <span aria-hidden="true">•</span>
@@ -1943,7 +1919,7 @@
           <span class="sec-stats-dot">•</span>
           <span><strong>24</strong> مصدراً حنبلياً</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>${totalPrintableVols}</strong> ${totalPrintableVols >= 11 ? 'مجلداً' : 'مجلدات'} (PDF / Word)</span>
+          <span><strong>${totalPrintableVols}</strong> ${totalPrintableVols >= 11 ? 'مجلداً' : 'مجلدات'} (PDF)</span>
           ${totalPages ? `<span class="sec-stats-dot">•</span><span><strong>${totalPages.toLocaleString('en-US')}</strong> صفحة</span>` : ''}
         </div>
       </div>
