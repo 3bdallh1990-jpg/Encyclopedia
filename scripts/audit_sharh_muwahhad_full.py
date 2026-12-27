@@ -175,14 +175,14 @@ def audit_json_data() -> dict:
 
     adillah_quality_findings: list[dict] = []
     for p in parents:
-        raw_pid = p["raw_id"]
+        raw_pid = p["raw_parent_id"]
         s2_path = ROOT / "data" / "unified" / "stage2_merged" / f"issue_{raw_pid:03d}.json"
         if s2_path.exists():
             raw_doc = json.loads(s2_path.read_text(encoding="utf-8"))
             for msg in validate_adillah_quality(raw_doc):
                 adillah_quality_findings.append({
                     "parent_raw_id": raw_pid,
-                    "parent_display": p["display_num"],
+                    "parent_display": p["seq_parent"],
                     "message": msg,
                 })
 
