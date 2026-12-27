@@ -1,7 +1,7 @@
 /* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
 (function () {
   'use strict';
-  const V = '?v=20261226.15';
+  const V = '?v=' + encodeURIComponent(window.APP_BUILD_VERSION || '20261227.1826');
   const cache = {};
   const loading = {};
 
@@ -34,13 +34,41 @@
     { key: 'istidlal_ijtihad', label: 'الاستدلال والاجتهاد والتعارض' }
   ];
 
+  const SPINE_SHORT_SCOPES = {
+    1: 'المقدمات واللغة',
+    2: 'الأحكام والكتاب',
+    3: 'السنة والإجماع',
+    4: 'تتمة الأدلة والأمر',
+    5: 'الأمر والنهي والعام',
+    6: 'العام والتخصيص',
+    7: 'التخصيص والدلالات',
+    8: 'الدلالات والنسخ',
+    9: 'القياس ومسالك العلة',
+    10: 'قوادح العلة والجدل',
+    11: 'الاستدلال والاجتهاد',
+    12: 'الكشافات الجامعة'
+  };
+
+  const INDEX_VOL_SECTIONS = [
+    { num: '١', title: 'كشّاف الآيات القرآنية الكريمة', desc: 'مرتَّب على ترتيب سور المصحف الشريف وآياته مع الإحالة الدقيقة لمواضع الاستشهاد في المجلدات.' },
+    { num: '٢', title: 'كشّاف الأحاديث والآثار', desc: 'جامع للأحاديث النبوية وآثار الصحابة والتابعين المستدل بها في مسائل الكتاب.' },
+    { num: '٣', title: 'كشّاف الأعلام والفرق والمذاهب', desc: 'يشمل أئمة الحنابلة وسائر الأصوليين والفرق المذكورة عبر الأطوار الثلاثة للمذهب.' },
+    { num: '٤', title: 'كشّاف الكتب والمصنفات', desc: 'مسرد لمصادر الكتاب الأربعة والعشرين والمؤلفات الأصولية والفقهية المحال إليها.' },
+    { num: '٥', title: 'كشّاف القواعد والضوابط الأصولية والفقهية', desc: 'مفتاح سريع للقواعد والضوابط الكلية والتفريعات الفقهية المبنية عليها.' },
+    { num: '٦', title: 'الفهرس التفصيلي والثبت العام', desc: 'فهرس جامع لمسائل الموسوعة الأم الـ ١٥٠ وجزئياتها الـ ٥٧٦ موزعةً على المجلدات الـ ١١.' }
+  ];
+
   const st = {
     category: 'all',
-    vol: -1,           // -1 = all volumes; >= 0 = specific volume number (supports future vol 0)
+    vol: -1,             // -1 = all printed volumes; 1..12 = active printed volume
+    showcaseVol: 1,      // active volume highlighted in inline 3D book & 12-spine shelf
+    modalShowcaseVol: 1, // active volume highlighted in Printed Library modal showcase
+    inlineCardsOpen: false,
+    indexVolView: false, // true when viewing Volume 12 interactive indexes overview
     q: '',
-    parentId: 0,       // resolved dynamically to first covered parent issue (or hash target)
-    sel: '',           // active sub-issue ID within parentId
-    subTab: 'texts'    // 'texts' | 'analysis' | 'all'
+    parentId: 0,         // resolved dynamically to first covered parent issue (or hash target)
+    sel: '',             // active sub-issue ID within parentId
+    subTab: 'texts'      // 'texts' | 'analysis' | 'all'
   };
 
   window.TATAWWUR_REGISTER = function (n, arr) { cache[n] = arr; };
@@ -185,6 +213,18 @@
     return __indexCache;
   }
 
+  function parentMatchesPrintedVol(parent, printedVolNum) {
+    if (printedVolNum < 0) return true;
+    const lib = getPrintedLibrary();
+    const pv = lib.find(v => Number(v.vol) === Number(printedVolNum));
+    if (!pv) return true;
+    if (pv.isIndexVolume) return true;
+    if (typeof pv.parentStart === 'number' && typeof pv.parentEnd === 'number') {
+      return parent.id >= pv.parentStart && parent.id <= pv.parentEnd;
+    }
+    return parent.vols.includes(printedVolNum);
+  }
+
   function getFilteredParents() {
     const idx = getMasterIndex();
     const qRaw = st.q.trim();
@@ -195,7 +235,7 @@
     if (exactSub && idx.subById.has(exactSub[0])) {
       const sub = idx.subById.get(exactSub[0]);
       const parent = idx.parentById.get(sub.p);
-      if (parent && issueMatchesCategory(parent, st.category) && (st.vol < 0 || parent.vols.includes(st.vol))) {
+      if (parent && issueMatchesCategory(parent, st.category) && parentMatchesPrintedVol(parent, st.vol)) {
         return [parent];
       }
     }
@@ -203,14 +243,14 @@
     const exactParentNum = /^\d+$/.exec(qAscii) ? parseInt(qAscii, 10) : null;
     if (exactParentNum && idx.parentById.has(exactParentNum)) {
       const parent = idx.parentById.get(exactParentNum);
-      if (issueMatchesCategory(parent, st.category) && (st.vol < 0 || parent.vols.includes(st.vol))) {
+      if (issueMatchesCategory(parent, st.category) && parentMatchesPrintedVol(parent, st.vol)) {
         return [parent];
       }
     }
 
     return idx.parentList.filter(p => {
       if (!issueMatchesCategory(p, st.category)) return false;
-      if (st.vol >= 0 && !p.vols.includes(st.vol)) return false;
+      if (!parentMatchesPrintedVol(p, st.vol)) return false;
       if (qNorm && !p.searchBlob.includes(qNorm)) return false;
       return true;
     });
@@ -231,7 +271,7 @@
     const parents = filteredParents && filteredParents.length ? filteredParents : getMasterIndex().parentList;
     parents.forEach(p => {
       p.subs.forEach(s => {
-        if (st.vol < 0 || s.vol === st.vol) subs.push(s);
+        subs.push(s);
       });
     });
     const list = subs.length ? subs : getMasterIndex().orderedSubs;
@@ -898,6 +938,7 @@
     const parent = idx.parentById.get(Number(parentId));
     if (!parent) return;
 
+    st.indexVolView = false;
     st.parentId = parent.id;
     let targetSub = null;
     if (parent.covered) {
@@ -911,11 +952,17 @@
       st.sel = '';
     }
 
+    const activePrintedVol = getPrintedVolForSub(st.sel, st.parentId);
+    if (activePrintedVol !== null) {
+      st.showcaseVol = activePrintedVol;
+    }
+
     const filtered = getFilteredParents();
     renderCategoryPills();
     renderSidebarTree(filtered);
     renderQuickParentBar(filtered);
     syncResetBtn();
+    syncInlineShowcaseDom(st.showcaseVol);
 
     if (typeof window.closeMobileIndexDrawer === 'function') {
       window.closeMobileIndexDrawer();
@@ -938,7 +985,7 @@
     d.textContent = 'جارٍ تحميل بيانات المسألة…';
 
     ensureVol(targetSub.vol).then(() => {
-      if (st.sel !== expectedSubId) return;
+      if (st.sel !== expectedSubId || st.indexVolView) return;
       const x = (cache[targetSub.vol] || []).find(i => i.sub_id === expectedSubId);
       if (!x) {
         d.textContent = 'لم يُعثر على بيانات هذه الجزئية.';
@@ -968,6 +1015,7 @@
     renderSidebarTree(filtered);
     renderQuickParentBar(filtered);
     syncResetBtn();
+    syncInlineShowcaseDom(st.showcaseVol);
 
     if (autoSelectFirstIfOutOfView && filtered.length && !filtered.some(p => p.id === st.parentId)) {
       const firstCovered = filtered.find(p => p.covered) || filtered[0];
@@ -990,6 +1038,7 @@
       st.category = 'all';
       st.vol = -1;
       st.q = '';
+      st.indexVolView = false;
       syncFilterInputs();
       selectParentIssue(sub.p, sub.id, false, true);
       if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى الجزئية (${sub.id})`);
@@ -1002,6 +1051,7 @@
         st.category = 'all';
         st.vol = -1;
         st.q = '';
+        st.indexVolView = false;
         syncFilterInputs();
         selectParentIssue(pid, null, false, true);
         if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى المسألة (${pid})`);
@@ -1012,7 +1062,7 @@
     if (inp) inp.focus();
   }
 
-  /* -------------------- Printed Library Modal (8 Volumes) -------------------- */
+  /* -------------------- Printed Library & Interactive 12-Spine 3D Showcase -------------------- */
 
   function getPrintedLibrary() {
     if (Array.isArray(window.TATAWWUR_PRINTED_LIBRARY) && window.TATAWWUR_PRINTED_LIBRARY.length) {
@@ -1047,20 +1097,20 @@
     if (window.TATAWWUR_INDEX_VOL && (window.TATAWWUR_INDEX_VOL.pdf || window.TATAWWUR_INDEX_VOL.docx)) {
       const iv = window.TATAWWUR_INDEX_VOL;
       list.push({
-        vol: 8,
-        badge: 'المجلد الثامن',
-        title: iv.label || 'المجلد الثامن: الكشافات العلمية الجامعة',
+        vol: 12,
+        badge: 'المجلد الثاني عشر',
+        title: iv.label || 'المجلد الثاني عشر: الكشافات العلمية الجامعة',
         subject: 'الكشافات العلمية الجامعة',
         issueRange: iv.subtitle || '٦ كشافات + الثبت العام',
         subCount: 0,
         entriesCount: 0,
-        pages: Number(iv.pages || 504),
+        pages: Number(iv.pages || 180),
         pdf: iv.pdf || '',
         pdfSizeMB: Number(iv.pdfSizeMB || 0),
         docx: iv.docx || '',
         docxSizeMB: Number(iv.docxSizeMB || 0),
-        coverWebp: 'assets/covers/tatawwur/vol_8.webp',
-        coverPng: 'assets/covers/tatawwur/vol_8.png',
+        coverWebp: 'assets/covers/tatawwur/vol_12.webp',
+        coverPng: 'assets/covers/tatawwur/vol_12.png',
         firstSubId: '',
         isIndexVolume: true
       });
@@ -1086,6 +1136,8 @@
   }
 
   function getCurrentActiveVol() {
+    if (st.indexVolView) return 12;
+    if (st.vol >= 1) return st.vol;
     if (st.sel) {
       const pv = getPrintedVolForSub(st.sel, st.parentId);
       if (pv !== null) return pv;
@@ -1094,7 +1146,483 @@
       const pv = getPrintedVolForSub('', st.parentId);
       if (pv !== null) return pv;
     }
-    return null;
+    return st.showcaseVol || 1;
+  }
+
+  function getSpineScopeLabel(v) {
+    if (!v) return '';
+    return SPINE_SHORT_SCOPES[Number(v.vol)] || v.subject || v.badge || '';
+  }
+
+  function getVolRangeBadge(v) {
+    if (!v) return '';
+    if (v.isIndexVolume) return `${v.badge} • ${v.issueRange || '٦ كشافات + الثبت العام'}`;
+    if (typeof v.parentStart === 'number' && typeof v.parentEnd === 'number') {
+      return `${v.badge} • المسائل (${toArDigits(v.parentStart)}–${toArDigits(v.parentEnd)})`;
+    }
+    return `${v.badge}${v.issueRange ? ' • ' + toArDigits(v.issueRange) : ''}`;
+  }
+
+  function getVolFeaturedStatsHtml(v) {
+    if (!v) return '';
+    if (v.isIndexVolume) {
+      return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>٦</strong> كشافات + الثبت العام</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span><span>•</span><span>Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></span>`;
+    }
+    return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>${fmtArInt(v.subCount)}</strong> جزئية</span><span>•</span><span><strong>${fmtArInt(v.entriesCount)}</strong> نصاً موثقاً</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span><span>•</span><span>Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></span>`;
+  }
+
+  function downloadAllTatawwurVolumes(format) {
+    const lib = getPrintedLibrary();
+    const isWord = format === 'docx';
+    const files = lib.filter(v => isWord ? v.docx : v.pdf);
+    files.forEach((v, idx) => {
+      const path = isWord ? v.docx : v.pdf;
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = './' + encodeURI(path);
+        a.download = path.split('/').pop();
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }, idx * 450);
+    });
+    if (typeof window.showToast === 'function') {
+      const label = isWord ? 'Word (DOCX)' : 'PDF';
+      window.showToast(`جارٍ تحميل المجموعة الكاملة لتطور المسائل الأصولية (${fmtVolCountAr(files.length)} — ${label})...`);
+    }
+  }
+
+  function buildDownloadAllBarHtml(lib, scopePrefix) {
+    const totalPages = lib.reduce((s, v) => s + Number(v.pages || 0), 0);
+    const totalPdfMB = lib.reduce((s, v) => s + Number(v.pdfSizeMB || 0), 0);
+    const totalDocxMB = lib.reduce((s, v) => s + Number(v.docxSizeMB || 0), 0);
+    return `
+      <div class="tw-lib-all-bar">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="./assets/logo-emblem.webp${V}" alt="" width="38" height="38" class="rounded-lg shrink-0 border border-[#C59B27]/60" />
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-[var(--foreground)]">المجموعة الكاملة — تطور المسائل الأصولية عند الحنابلة (${fmtVolCountAr(lib.length)} — PDF / Word)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">طبعة تراثية محققة بأغلفة مذهّبة وكشافات جامعة • الإجمالي: <strong>${fmtArInt(totalPages)} صفحة</strong> (PDF ${fmtArDec(totalPdfMB)} م.ب • Word ${fmtArDec(totalDocxMB)} م.ب)</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" data-tw-dl-all="pdf" id="${scopePrefix}DownloadAllPdfBtn" class="tw-dl-all-btn">
+            ${SVG_DL_ICON}
+            <span>تحميل الكل PDF (${fmtVolCountAr(lib.length)})</span>
+          </button>
+          <button type="button" data-tw-dl-all="docx" id="${scopePrefix}DownloadAllDocxBtn" class="tw-dl-all-btn tw-dl-all-btn--word">
+            ${SVG_DL_ICON}
+            <span>تحميل الكل Word</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildVolumeCardsHtml(lib, activeVolNum, mode) {
+    const contentVolCount = lib.filter(v => !v.isIndexVolume).length || 11;
+    const isModal = mode === 'modal';
+    return lib.map(v => {
+      const isActive = activeVolNum !== null && activeVolNum !== undefined && Number(v.vol) === Number(activeVolNum);
+      const pdfHref = v.pdf ? './' + encodeURI(v.pdf) : '';
+      const docxHref = v.docx ? './' + encodeURI(v.docx) : '';
+      const webpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
+      const pngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
+      const metaRows = v.isIndexVolume
+        ? `
+          <div>المحتوى: <strong>${esc(v.issueRange || '٦ كشافات + الثبت العام')}</strong></div>
+          <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
+          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong> • Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></div>
+        `
+        : `
+          <div>النطاق: <strong>${esc(toArDigits(v.issueRange))}</strong> (${fmtArInt(v.subCount)} جزئية • ${fmtArInt(v.entriesCount)} نصاً)</div>
+          <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
+          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong> • Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></div>
+        `;
+
+      const browseBtnHtml = !v.isIndexVolume && v.firstSubId
+        ? `<button type="button" class="tw-lib-browse-btn" data-tw-browse-vol="${v.vol}" data-tw-lib-browse="${esc(v.firstSubId)}">تصفّح مسائل المجلد تفاعلياً ←</button>`
+        : `<button type="button" class="tw-lib-browse-btn" data-tw-browse-vol="${v.vol}" data-tw-lib-browse-index="1">عرض الكشافات الستة تفاعلياً ←</button>`;
+
+      return `
+        <article class="tw-lib-card${isActive ? ' tw-lib-card--active' : ''}${v.isIndexVolume ? ' tw-lib-card--index' : ''}" data-lib-vol="${v.vol}" data-tw-card-scope="${isModal ? 'modal' : 'inline'}">
+          ${isActive ? '<span class="tw-lib-active-pill">المجلد المحدد</span>' : ''}
+
+          <a class="tw-lib-cover-link" href="${pdfHref}" target="_blank" rel="noopener" title="معاينة ${esc(v.title)} بصيغة PDF">
+            <picture>
+              ${webpHref ? `<source srcset="${webpHref}" type="image/webp">` : ''}
+              <img class="tw-lib-cover-img" src="${pngHref}" alt="غلاف ${esc(v.title)}" width="480" height="678" loading="lazy" decoding="async" />
+            </picture>
+            <div class="tw-lib-cover-fallback" aria-hidden="true">
+              <div style="font-size:0.68rem;color:#F2D88B;font-weight:700;">موسوعة الأصول الحنبلية</div>
+              <div style="font-size:0.95rem;font-weight:800;line-height:1.5;color:#FFF4D2;">تطور المسائل الأصولية<br>عند الحنابلة</div>
+              <div style="padding:0.25rem 0.55rem;border:1px solid #C59B27;border-radius:0.4rem;font-size:0.72rem;font-weight:800;color:#F5DF98;">${esc(v.badge)}</div>
+              <div style="font-size:0.66rem;color:#FAF6EE;">إعداد: عبدالله أحمد الحريتي</div>
+            </div>
+            <span class="tw-lib-cover-hint">معاينة PDF ↗</span>
+          </a>
+
+          <div class="tw-lib-card-info">
+            <div class="tw-lib-vol-badge">${esc(v.badge)}</div>
+            <h3 class="tw-lib-vol-subject">${esc(v.subject)}</h3>
+            <div class="tw-lib-meta-rows">${metaRows}</div>
+          </div>
+
+          <div class="tw-lib-actions">
+            <div class="tw-lib-btn-row">
+              ${pdfHref ? `
+                <div class="tw-lib-pdf-group">
+                  <a class="tw-lib-btn-pdf" href="${pdfHref}" target="_blank" rel="noopener" title="معاينة ملف PDF في تبويب جديد">${SVG_PDF_ICON}<span>PDF</span></a>
+                  <a class="tw-lib-btn-pdf-dl" href="${pdfHref}" download title="تحميل ملف PDF مباشرةً" aria-label="تحميل PDF ${esc(v.badge)}">${SVG_DL_ICON}</a>
+                </div>
+              ` : ''}
+              ${docxHref ? `
+                <a class="tw-lib-btn-word" href="${docxHref}" download title="تحميل ملف Word (DOCX)">${SVG_DL_ICON}<span>Word</span></a>
+              ` : ''}
+            </div>
+            ${browseBtnHtml}
+            ${v.isIndexVolume ? `<div class="tw-lib-index-note">مرجع كشافي شامل لمجلدات المتن الـ ${fmtArInt(contentVolCount)}</div>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function buildShowcaseStageHtml(lib, activeVol, options) {
+    const mode = (options && options.mode) || 'inline';
+    const prefix = mode === 'modal' ? 'twModal' : 'twInline';
+    const spineAttr = mode === 'modal' ? 'data-tw-modal-spine' : 'data-tw-inline-spine';
+    const v = activeVol || lib[0];
+    if (!v) return '';
+
+    const activePdfHref = v.pdf ? './' + encodeURI(v.pdf) : '#';
+    const activeDocxHref = v.docx ? './' + encodeURI(v.docx) : '#';
+    const activeWebpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
+    const activePngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
+    const numAr = toArDigits(v.vol);
+
+    const spinesHtml = lib.map(item => {
+      const isSel = Number(item.vol) === Number(v.vol);
+      const itemNumAr = toArDigits(item.vol);
+      return `
+        <button type="button" class="sharh-spine${isSel ? ' is-selected' : ''}" ${spineAttr}="${item.vol}" aria-pressed="${isSel ? 'true' : 'false'}" title="${esc(item.badge)}: ${esc(item.subject)}">
+          <span class="sharh-spine-top">تطور<br>المسائل</span>
+          <span class="sharh-spine-shamsa" aria-label="${esc(item.badge)}">${itemNumAr}</span>
+          <span class="sharh-spine-scope">${esc(getSpineScopeLabel(item))}</span>
+          <span class="sharh-spine-author">الحريتي</span>
+        </button>`;
+    }).join('');
+
+    const browseLabel = v.isIndexVolume ? 'عرض الكشافات تفاعلياً ←' : 'تصفّح مسائل المجلد تفاعلياً ←';
+
+    const captionRightHtml = mode === 'inline'
+      ? `
+        <span>رفُّ المجلدات الاثني عشر <span class="whitespace-nowrap">(١–١٢)</span> — اضغط على أي كعب للتصفح التفاعلي</span>
+        <div class="tw-showcase-caption-actions">
+          <button type="button" id="twInlineAllVolsPill" class="tw-showcase-pill-btn${st.vol < 0 && !st.indexVolView ? ' is-active' : ''}" aria-pressed="${st.vol < 0 && !st.indexVolView ? 'true' : 'false'}">كل المجلدات (١–١٥٠)</button>
+          <button type="button" id="twInlineToggleCardsBtn" class="tw-showcase-pill-btn${st.inlineCardsOpen ? ' is-active' : ''}" aria-expanded="${st.inlineCardsOpen ? 'true' : 'false'}">بطاقات الأغلفة الـ ١٢ (PDF / Word) ${st.inlineCardsOpen ? '▴' : '▾'}</button>
+        </div>`
+      : `
+        <span>رفُّ المجلدات الاثني عشر <span class="whitespace-nowrap">(١–١٢)</span></span>
+        <span>اضغط على أي كعب لمعاينة غلافه ومسائله</span>`;
+
+    const featuredHeading = `تطور المسائل الأصولية — ${v.badge}`;
+
+    return `
+      <section class="sharh-showcase-stage tw-showcase-stage" id="${prefix}ShowcaseStage" aria-label="العرض ثلاثي الأبعاد لأغلفة وكعوب المجلدات الاثني عشر لتطور المسائل الأصولية">
+        <div class="sharh-showcase-grid">
+          <div class="sharh-featured-col">
+            <div class="sharh-3d-scene">
+              <a id="${prefix}FeaturedBookLink" class="sharh-3d-book" href="${activePdfHref}" target="_blank" rel="noopener" title="معاينة ${esc(v.title)} بصيغة PDF">
+                <div class="sharh-3d-book-front">
+                  <picture>
+                    <source id="${prefix}FeaturedCoverWebp" srcset="${activeWebpHref}" type="image/webp">
+                    <img id="${prefix}FeaturedCoverImg" src="${activePngHref}" alt="غلاف ${esc(v.title)}" width="480" height="678" decoding="async" />
+                  </picture>
+                </div>
+                <div class="sharh-3d-book-spine" aria-hidden="true">
+                  <span class="sharh-3d-book-spine-title">تطور المسائل</span>
+                  <span id="${prefix}FeaturedSpineNum" class="sharh-3d-book-spine-num">${numAr}</span>
+                  <span class="sharh-3d-book-spine-title">الحريتي</span>
+                </div>
+                <div class="sharh-3d-book-pages" aria-hidden="true"></div>
+              </a>
+              <div class="sharh-3d-shadow" aria-hidden="true"></div>
+            </div>
+            <div class="sharh-featured-info">
+              <span id="${prefix}FeaturedBadge" class="sharh-featured-eyebrow">${esc(getVolRangeBadge(v))}</span>
+              <h3 id="${prefix}FeaturedTitle" class="sharh-featured-title">${esc(featuredHeading)}</h3>
+              <p id="${prefix}FeaturedScope" class="sharh-featured-scope">${esc(v.subject)}</p>
+              <div id="${prefix}FeaturedStats" class="sharh-featured-stats">${getVolFeaturedStatsHtml(v)}</div>
+              <div class="sharh-featured-actions">
+                <button type="button" id="${prefix}FeaturedBrowseBtn" class="sharh-feat-btn-primary" data-tw-featured-browse="${v.vol}" data-tw-browse-mode="${mode}">${SVG_VOL_ICON}<span>${browseLabel}</span></button>
+                <a id="${prefix}FeaturedPreviewBtn" class="sharh-feat-btn-secondary" href="${activePdfHref}" target="_blank" rel="noopener">${SVG_PDF_ICON}<span>معاينة PDF</span></a>
+                <a id="${prefix}FeaturedDlPdfBtn" class="sharh-feat-btn-secondary" href="${activePdfHref}" download="${esc(v.pdf ? v.pdf.split('/').pop() : '')}">${SVG_DL_ICON}<span>تحميل PDF</span></a>
+                <a id="${prefix}FeaturedDlWordBtn" class="sharh-feat-btn-secondary" href="${activeDocxHref}" download="${esc(v.docx ? v.docx.split('/').pop() : '')}">${SVG_DL_ICON}<span>Word</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="sharh-spines-col">
+            <div class="sharh-spines-caption">
+              ${captionRightHtml}
+            </div>
+            <div class="sharh-spines-shelf-wrap">
+              <div class="sharh-spines-row" role="group" aria-label="كعوب المجلدات الاثني عشر">${spinesHtml}</div>
+              <div class="sharh-shelf-ledge" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        ${mode === 'inline' ? `<div id="twInlineCardsContainer" class="tw-inline-cards-wrap${st.inlineCardsOpen ? '' : ' hidden'}"></div>` : ''}
+      </section>
+    `;
+  }
+
+  function updateShowcaseContainerDom(container, prefix, volNum, spineAttr) {
+    if (!container) return;
+    const lib = getPrintedLibrary();
+    const v = lib.find(item => Number(item.vol) === Number(volNum)) || lib[0];
+    if (!v) return;
+
+    const pdfHref = v.pdf ? './' + encodeURI(v.pdf) : '#';
+    const docxHref = v.docx ? './' + encodeURI(v.docx) : '#';
+    const webpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
+    const pngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
+    const numAr = toArDigits(v.vol);
+
+    const bookLink = container.querySelector(`#${prefix}FeaturedBookLink`);
+    if (bookLink) {
+      bookLink.href = pdfHref;
+      bookLink.title = `معاينة ${v.title} بصيغة PDF`;
+    }
+    const srcWebp = container.querySelector(`#${prefix}FeaturedCoverWebp`);
+    if (srcWebp) srcWebp.setAttribute('srcset', webpHref);
+    const imgCover = container.querySelector(`#${prefix}FeaturedCoverImg`);
+    if (imgCover) {
+      imgCover.src = pngHref;
+      imgCover.alt = `غلاف ${v.title}`;
+    }
+    const spineNum = container.querySelector(`#${prefix}FeaturedSpineNum`);
+    if (spineNum) spineNum.textContent = numAr;
+
+    const badgeEl = container.querySelector(`#${prefix}FeaturedBadge`);
+    if (badgeEl) badgeEl.textContent = getVolRangeBadge(v);
+    const titleEl = container.querySelector(`#${prefix}FeaturedTitle`);
+    if (titleEl) titleEl.textContent = `تطور المسائل الأصولية — ${v.badge}`;
+    const scopeEl = container.querySelector(`#${prefix}FeaturedScope`);
+    if (scopeEl) scopeEl.textContent = v.subject;
+    const statsEl = container.querySelector(`#${prefix}FeaturedStats`);
+    if (statsEl) statsEl.innerHTML = getVolFeaturedStatsHtml(v);
+
+    const browseBtn = container.querySelector(`#${prefix}FeaturedBrowseBtn`);
+    if (browseBtn) {
+      browseBtn.setAttribute('data-tw-featured-browse', String(v.vol));
+      const span = browseBtn.querySelector('span');
+      if (span) span.textContent = v.isIndexVolume ? 'عرض الكشافات تفاعلياً ←' : 'تصفّح مسائل المجلد تفاعلياً ←';
+    }
+    const previewBtn = container.querySelector(`#${prefix}FeaturedPreviewBtn`);
+    if (previewBtn) previewBtn.href = pdfHref;
+    const dlPdfBtn = container.querySelector(`#${prefix}FeaturedDlPdfBtn`);
+    if (dlPdfBtn) {
+      dlPdfBtn.href = pdfHref;
+      if (v.pdf) dlPdfBtn.setAttribute('download', v.pdf.split('/').pop());
+    }
+    const dlWordBtn = container.querySelector(`#${prefix}FeaturedDlWordBtn`);
+    if (dlWordBtn) {
+      dlWordBtn.href = docxHref;
+      if (v.docx) dlWordBtn.setAttribute('download', v.docx.split('/').pop());
+    }
+
+    container.querySelectorAll(`[${spineAttr}]`).forEach(btn => {
+      const isSel = Number(btn.getAttribute(spineAttr)) === Number(v.vol);
+      btn.classList.toggle('is-selected', isSel);
+      btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+    });
+
+    container.querySelectorAll('[data-lib-vol]').forEach(card => {
+      const isSel = Number(card.getAttribute('data-lib-vol')) === Number(v.vol);
+      card.classList.toggle('tw-lib-card--active', isSel);
+      let pill = card.querySelector('.tw-lib-active-pill');
+      if (isSel && !pill) {
+        pill = document.createElement('span');
+        pill.className = 'tw-lib-active-pill';
+        pill.textContent = 'المجلد المحدد';
+        card.prepend(pill);
+      } else if (!isSel && pill) {
+        pill.remove();
+      }
+    });
+  }
+
+  function syncInlineShowcaseDom(volNum) {
+    const host = document.getElementById('twInlineShowcaseHost');
+    if (!host) return;
+    const targetVol = Number(volNum || st.showcaseVol || 1);
+    updateShowcaseContainerDom(host, 'twInline', targetVol, 'data-tw-inline-spine');
+
+    const allPill = host.querySelector('#twInlineAllVolsPill');
+    if (allPill) {
+      const isAll = st.vol < 0 && !st.indexVolView;
+      allPill.classList.toggle('is-active', isAll);
+      allPill.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+    }
+    const toggleBtn = host.querySelector('#twInlineToggleCardsBtn');
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('is-active', st.inlineCardsOpen);
+      toggleBtn.setAttribute('aria-expanded', st.inlineCardsOpen ? 'true' : 'false');
+      toggleBtn.textContent = `بطاقات الأغلفة الـ ١٢ (PDF / Word) ${st.inlineCardsOpen ? '▴' : '▾'}`;
+    }
+  }
+
+  function renderInlineCardsGrid() {
+    const wrap = document.getElementById('twInlineCardsContainer');
+    if (!wrap) return;
+    wrap.classList.toggle('hidden', !st.inlineCardsOpen);
+    if (!st.inlineCardsOpen) return;
+    const lib = getPrintedLibrary();
+    wrap.innerHTML = `
+      ${buildDownloadAllBarHtml(lib, 'twInline')}
+      <div class="tw-lib-grid">${buildVolumeCardsHtml(lib, st.showcaseVol, 'inline')}</div>
+    `;
+  }
+
+  function renderIndexVolumeDetail(doScroll) {
+    const lib = getPrintedLibrary();
+    const vol12 = lib.find(v => v.isIndexVolume || Number(v.vol) === 12);
+    if (!vol12) return;
+
+    st.vol = 12;
+    st.showcaseVol = 12;
+    st.indexVolView = true;
+    st.category = 'all';
+    st.q = '';
+    syncFilterInputs();
+
+    const filtered = getFilteredParents();
+    renderCategoryPills();
+    renderSidebarTree(filtered);
+    renderQuickParentBar(filtered);
+    syncResetBtn();
+    syncInlineShowcaseDom(12);
+
+    const d = document.getElementById('twDetail');
+    if (!d) return;
+    const pdfHref = vol12.pdf ? './' + encodeURI(vol12.pdf) : '#';
+    const docxHref = vol12.docx ? './' + encodeURI(vol12.docx) : '#';
+
+    d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0';
+    d.innerHTML = `
+      <div class="space-y-4">
+        <div class="border-b border-[var(--card-border)] pb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div class="space-y-1.5 min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap text-xs">
+              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">${esc(vol12.badge)}</span>
+              <span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${fmtArInt(vol12.pages)} صفحة</span>
+              <span class="text-[var(--muted-foreground)]">مرجع كشافي شامل للمجلدات الـ ١١ (١٥٠ مسألة أم • ٥٧٦ جزئية)</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">${esc(vol12.title)}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] m-0 leading-relaxed">يجمع هذا المجلد ستة كشافات علمية مفصّلة مع الثبت العام للمسائل والأصول والمصادر، لتمكين الباحث من الوصول المباشر إلى أي آية أو حديث أو علم أو كتاب أو قاعدة أصولية في مجلدات السلسلة الاثني عشر.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="${pdfHref}" target="_blank" rel="noopener" class="tw-lib-btn-pdf px-3 py-2 rounded-lg text-xs">${SVG_PDF_ICON}<span>معاينة PDF (${fmtArDec(vol12.pdfSizeMB)} م.ب)</span></a>
+            <a href="${docxHref}" download class="tw-lib-btn-word px-3 py-2 rounded-lg text-xs">${SVG_DL_ICON}<span>تحميل Word (${fmtArDec(vol12.docxSizeMB)} م.ب)</span></a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${INDEX_VOL_SECTIONS.map(sec => `
+            <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/50 p-3.5 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold shrink-0">${sec.num}</span>
+                <h4 class="text-xs sm:text-sm font-bold text-[var(--foreground)] m-0">${esc(sec.title)}</h4>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">${esc(sec.desc)}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--card-border)]">
+          <span class="text-xs text-[var(--muted-foreground)]">اختر أي مسألة من الفهرس الجانبي أو انقر على أي كعب مجلد (١–١١) للعودة إلى التصفح التفاعلي للنصوص ودراسة التطور.</span>
+          <button type="button" id="twIndexBackToAllBtn" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">العودة لتصفح جميع المسائل (١–١٥٠) ←</button>
+        </div>
+      </div>
+    `;
+
+    const backBtn = document.getElementById('twIndexBackToAllBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        st.vol = -1;
+        st.indexVolView = false;
+        syncFilterInputs();
+        selectParentIssue(st.parentId || getMasterIndex().firstCoveredParentId || 1, st.sel || null, false, false);
+      });
+    }
+    if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function browsePrintedVolume(volNum, options) {
+    const opts = options || {};
+    const lib = getPrintedLibrary();
+    const v = lib.find(item => Number(item.vol) === Number(volNum));
+    if (!v) return;
+
+    st.showcaseVol = Number(v.vol);
+    if (v.isIndexVolume) {
+      renderIndexVolumeDetail(Boolean(opts.scrollToDetail));
+      return;
+    }
+
+    st.vol = Number(v.vol);
+    st.category = 'all';
+    st.q = '';
+    st.indexVolView = false;
+    syncFilterInputs();
+
+    const filtered = getFilteredParents();
+    const currentInVol = !opts.forceFirst && filtered.some(p => p.id === st.parentId);
+    const targetParent = currentInVol
+      ? filtered.find(p => p.id === st.parentId)
+      : (filtered.find(p => p.covered) || filtered[0]);
+
+    if (targetParent) {
+      const targetSubId = (!currentInVol && v.firstSubId) ? v.firstSubId : (currentInVol ? st.sel : null);
+      selectParentIssue(targetParent.id, targetSubId, false, Boolean(opts.scrollToDetail));
+    } else {
+      onFiltersUpdated(false);
+    }
+  }
+
+  function handleSpinesRowKeydown(ev, spineAttr, onSelectVol) {
+    const btn = ev.target.closest(`[${spineAttr}]`);
+    if (!btn) return;
+    const row = btn.closest('.sharh-spines-row');
+    if (!row) return;
+    const spines = Array.from(row.querySelectorAll(`[${spineAttr}]`));
+    const idx = spines.indexOf(btn);
+    if (idx < 0) return;
+
+    let nextIdx = -1;
+    // RTL visual order: ArrowLeft advances to next volume, ArrowRight moves to previous volume
+    if (ev.key === 'ArrowLeft') nextIdx = Math.min(spines.length - 1, idx + 1);
+    else if (ev.key === 'ArrowRight') nextIdx = Math.max(0, idx - 1);
+    else if (ev.key === 'Home') nextIdx = 0;
+    else if (ev.key === 'End') nextIdx = spines.length - 1;
+
+    if (nextIdx >= 0 && nextIdx !== idx) {
+      ev.preventDefault();
+      const target = spines[nextIdx];
+      target.focus();
+      const vNum = Number(target.getAttribute(spineAttr));
+      if (!isNaN(vNum)) onSelectVol(vNum);
+    }
+  }
+
+  function selectModalShowcaseVolume(volNum) {
+    const dlg = document.getElementById('twPrintedLibDialog');
+    if (!dlg) return;
+    st.modalShowcaseVol = Number(volNum) || 1;
+    updateShowcaseContainerDom(dlg, 'twModal', st.modalShowcaseVol, 'data-tw-modal-spine');
   }
 
   function ensurePrintedLibraryDialog() {
@@ -1127,16 +1655,43 @@
       dlg.returnValue = '';
     });
 
+    dlg.addEventListener('keydown', (ev) => {
+      handleSpinesRowKeydown(ev, 'data-tw-modal-spine', (vNum) => selectModalShowcaseVolume(vNum));
+    });
+
     dlg.addEventListener('click', (ev) => {
       if (ev.target.closest('#twPrintedLibClose')) {
         dlg.close('close');
         return;
       }
-      const browseBtn = ev.target.closest('[data-tw-lib-browse]');
-      if (browseBtn) {
-        const targetSubId = browseBtn.getAttribute('data-tw-lib-browse');
+      const dlAllBtn = ev.target.closest('[data-tw-dl-all]');
+      if (dlAllBtn) {
+        downloadAllTatawwurVolumes(dlAllBtn.getAttribute('data-tw-dl-all'));
+        return;
+      }
+      const spineBtn = ev.target.closest('[data-tw-modal-spine]');
+      if (spineBtn) {
+        selectModalShowcaseVolume(Number(spineBtn.getAttribute('data-tw-modal-spine')));
+        return;
+      }
+      const featBrowseBtn = ev.target.closest('[data-tw-featured-browse]');
+      if (featBrowseBtn) {
+        const vNum = Number(featBrowseBtn.getAttribute('data-tw-featured-browse'));
         dlg.close('browse');
-        if (targetSubId) openSubIssueFromGlobal(targetSubId, st.subTab || 'texts');
+        if (!isNaN(vNum)) browsePrintedVolume(vNum, { forceFirst: true, scrollToDetail: true });
+        return;
+      }
+      const browseBtn = ev.target.closest('[data-tw-browse-vol]');
+      if (browseBtn) {
+        const vNum = Number(browseBtn.getAttribute('data-tw-browse-vol'));
+        dlg.close('browse');
+        if (!isNaN(vNum)) browsePrintedVolume(vNum, { forceFirst: true, scrollToDetail: true });
+        return;
+      }
+      const card = ev.target.closest('.tw-lib-card[data-lib-vol]');
+      if (card && !ev.target.closest('a, button')) {
+        const vNum = Number(card.getAttribute('data-lib-vol'));
+        if (!isNaN(vNum)) selectModalShowcaseVolume(vNum);
       }
     });
 
@@ -1160,75 +1715,21 @@
     const totalParents = idx.parentList.length || 150;
     const totalSubs = idx.totalSubIssues || 576;
     const totalEntries = idx.totalEntries || 7611;
-    const contentVolCount = lib.filter(v => !v.isIndexVolume).length || 11;
+    const totalPages = lib.reduce((s, v) => s + Number(v.pages || 0), 0);
 
-    const cardsHtml = lib.map(v => {
-      const isActive = highlightVol !== null && highlightVol !== undefined && Number(v.vol) === Number(highlightVol);
-      const pdfHref = v.pdf ? './' + encodeURI(v.pdf) : '';
-      const docxHref = v.docx ? './' + encodeURI(v.docx) : '';
-      const webpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
-      const pngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
-      const metaRows = v.isIndexVolume
-        ? `
-          <div>المحتوى: <strong>${esc(v.issueRange || '٦ كشافات + الثبت العام')}</strong></div>
-          <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
-          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong> • Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></div>
-        `
-        : `
-          <div>النطاق: <strong>${esc(toArDigits(v.issueRange))}</strong> (${fmtArInt(v.subCount)} جزئية • ${fmtArInt(v.entriesCount)} نصاً)</div>
-          <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
-          <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong> • Word <strong>${fmtArDec(v.docxSizeMB)} م.ب</strong></div>
-        `;
+    const activeVol = lib.find(item => Number(item.vol) === Number(highlightVol)) || lib[0];
+    st.modalShowcaseVol = activeVol ? Number(activeVol.vol) : 1;
 
-      return `
-        <article class="tw-lib-card${isActive ? ' tw-lib-card--active' : ''}${v.isIndexVolume ? ' tw-lib-card--index' : ''}" data-lib-vol="${v.vol}">
-          ${isActive ? '<span class="tw-lib-active-pill">المجلد المفتوح حالياً</span>' : ''}
-
-          <a class="tw-lib-cover-link" href="${pdfHref}" target="_blank" rel="noopener" title="معاينة ${esc(v.title)} بصيغة PDF">
-            <picture>
-              ${webpHref ? `<source srcset="${webpHref}" type="image/webp">` : ''}
-              <img class="tw-lib-cover-img" src="${pngHref}" alt="غلاف ${esc(v.title)}" width="480" height="678" loading="lazy" decoding="async" />
-            </picture>
-            <div class="tw-lib-cover-fallback" aria-hidden="true">
-              <div style="font-size:0.68rem;color:#F2D88B;font-weight:700;">موسوعة الأصول الحنبلية</div>
-              <div style="font-size:0.95rem;font-weight:800;line-height:1.5;color:#FFF4D2;">تطور المسائل الأصولية<br>عند الحنابلة</div>
-              <div style="padding:0.25rem 0.55rem;border:1px solid #C59B27;border-radius:0.4rem;font-size:0.72rem;font-weight:800;color:#F5DF98;">${esc(v.badge)}</div>
-            </div>
-            <span class="tw-lib-cover-hint">معاينة PDF ↗</span>
-          </a>
-
-          <div class="tw-lib-card-info">
-            <div class="tw-lib-vol-badge">${esc(v.badge)}</div>
-            <h2 class="tw-lib-vol-subject">${esc(v.subject)}</h2>
-            <div class="tw-lib-meta-rows">${metaRows}</div>
-          </div>
-
-          <div class="tw-lib-actions">
-            <div class="tw-lib-btn-row">
-              ${pdfHref ? `
-                <div class="tw-lib-pdf-group">
-                  <a class="tw-lib-btn-pdf" href="${pdfHref}" target="_blank" rel="noopener" title="معاينة ملف PDF في تبويب جديد">${SVG_PDF_ICON}<span>PDF</span></a>
-                  <a class="tw-lib-btn-pdf-dl" href="${pdfHref}" download title="تحميل ملف PDF مباشرةً" aria-label="تحميل PDF ${esc(v.badge)}">${SVG_DL_ICON}</a>
-                </div>
-              ` : ''}
-              ${docxHref ? `
-                <a class="tw-lib-btn-word" href="${docxHref}" download title="تحميل ملف Word (DOCX)">${SVG_DL_ICON}<span>Word</span></a>
-              ` : ''}
-            </div>
-            ${!v.isIndexVolume && v.firstSubId
-              ? `<button type="button" class="tw-lib-browse-btn" data-tw-lib-browse="${esc(v.firstSubId)}">تصفّح المسائل تفاعلياً ←</button>`
-              : `<div class="tw-lib-index-note">مرجع كشافي شامل لمجلدات المتن الـ ${fmtArInt(contentVolCount)}</div>`}
-          </div>
-        </article>
-      `;
-    }).join('');
+    const showcaseHtml = buildShowcaseStageHtml(lib, activeVol, { mode: 'modal' });
+    const downloadAllHtml = buildDownloadAllBarHtml(lib, 'twModal');
+    const cardsHtml = buildVolumeCardsHtml(lib, st.modalShowcaseVol, 'modal');
 
     dlg.innerHTML = `
       <header class="tw-lib-header">
         <div class="min-w-0 flex-1">
-          <h1 id="twPrintedLibTitle" class="tw-lib-title">تطور المسائل الأصولية عند الحنابلة — الطبعة المحققة المنسقة (٢١ × ٢٩٫٧ سم — A4)</h1>
+          <h1 id="twPrintedLibTitle" class="tw-lib-title">تطور المسائل الأصولية عند الحنابلة — المكتبة المطبوعة (٢١ × ٢٩٫٧ سم — A4)</h1>
           <div class="tw-lib-stats">
-            <span><strong>${fmtArInt(lib.length)}</strong> ${lib.length >= 11 ? 'مجلداً' : 'مجلدات'}</span>
+            <span><strong>${fmtArInt(lib.length)}</strong> ${lib.length >= 11 ? 'مجلداً' : 'مجلدات'} (PDF / Word)</span>
             <span aria-hidden="true">•</span>
             <span><strong>${fmtArInt(totalParents)}</strong> مسألة أم</span>
             <span aria-hidden="true">•</span>
@@ -1236,13 +1737,17 @@
             <span aria-hidden="true">•</span>
             <span><strong>${fmtArInt(totalEntries)}</strong> نصاً موثقاً</span>
             <span aria-hidden="true">•</span>
-            <span><strong>٢٤</strong> مصدراً حنبلياً</span>
+            <span><strong>${fmtArInt(totalPages)}</strong> صفحة</span>
+            <span aria-hidden="true">•</span>
+            <span>إعداد: <strong>عبدالله أحمد الحريتي</strong></span>
           </div>
         </div>
-        <button type="button" id="twPrintedLibClose" class="tw-lib-close" title="إغلاق النافذة (Esc)" aria-label="إغلاق نافذة المكتبة المطبوعة">✕</button>
+        <button type="button" id="twPrintedLibClose" class="tw-lib-close" title="إغلاق النافذة (Esc)" aria-label="إغلاق نافذة المكتبة المطبوعة" autofocus>✕</button>
       </header>
       <div class="tw-lib-body">
-        <div class="tw-lib-grid">${cardsHtml}</div>
+        ${showcaseHtml}
+        ${downloadAllHtml}
+        <div id="twPdfVolumesGrid" class="tw-lib-grid">${cardsHtml}</div>
       </div>
     `;
     return dlg;
@@ -1386,17 +1891,27 @@
     const M = idx.manifest;
     const printedLib = getPrintedLibrary();
     const totalPrintableVols = printedLib.length || (M.filter(v => v.pdf || v.docx).length + (window.TATAWWUR_INDEX_VOL ? 1 : 0));
+    const totalPages = printedLib.reduce((s, v) => s + Number(v.pages || 0), 0);
     const allCovered = idx.coveredParentCount >= idx.parentList.length;
     const parentStatLabel = allCovered
       ? `<strong>${idx.parentList.length}</strong> مسألة أم (1–${idx.parentList.length})`
       : `<strong>${idx.coveredParentCount}</strong> / ${idx.parentList.length} مسألة أم`;
-    const coverageNoteHtml = allCovered
-      ? `<strong>ملاحظة علمية:</strong> تغطّي هذه النسخة جميع مسائل «مختصر التحرير» (${idx.parentList.length} مسألة أم • ${idx.totalSubIssues} جزئية). نرحب بإرسال أي تصويب أو ملاحظة علمية عبر صفحة «التواصل والاقتراحات».`
-      : `<strong>تنبيه للمراجعة العلمية:</strong> تغطّي هذه النسخة حالياً ${idx.coveredParentCount} مسألة أم من أصل ${idx.parentList.length} (${idx.totalSubIssues} جزئية) مع استمرار استكمال بقية مسائل المقدمات والمباحث اللغوية في المجلد التمهيدي. نرحب بإرسال أي تصويب أو ملاحظة علمية عبر صفحة «التواصل والاقتراحات».`;
 
     const statusBadgeHtml = allCovered
       ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">تغطية كاملة (${idx.totalSubIssues} جزئية)</span>`
       : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-200">نسخة تجريبية</span>`;
+
+    const initialShowcaseVol = printedLib.find(v => Number(v.vol) === Number(st.showcaseVol)) || printedLib[0];
+    const inlineShowcaseHtml = printedLib.length
+      ? buildShowcaseStageHtml(printedLib, initialShowcaseVol, { mode: 'inline' })
+      : '';
+
+    const volOptionsHtml = printedLib.length
+      ? printedLib.map(v => {
+          const countHint = v.isIndexVolume ? '٦ كشافات' : `${v.subCount} جزئية`;
+          return `<option value="${v.vol}" ${st.vol === Number(v.vol) ? 'selected' : ''}>${esc(v.title)} (${countHint})</option>`;
+        }).join('')
+      : M.map(v => `<option value="${v.vol}" ${st.vol === v.vol ? 'selected' : ''}>${esc(v.label)} (${v.items.length})</option>`).join('');
 
     root().innerHTML = `
       <!-- 1. Compact Header + Book Intro Modal + Printed Library Trigger + Stats Strip -->
@@ -1429,10 +1944,14 @@
           <span><strong>24</strong> مصدراً حنبلياً</span>
           <span class="sec-stats-dot">•</span>
           <span><strong>${totalPrintableVols}</strong> ${totalPrintableVols >= 11 ? 'مجلداً' : 'مجلدات'} (PDF / Word)</span>
+          ${totalPages ? `<span class="sec-stats-dot">•</span><span><strong>${totalPages.toLocaleString('en-US')}</strong> صفحة</span>` : ''}
         </div>
       </div>
 
-      <!-- 2. Covered Category Pills + Search & Direct Jump -->
+      <!-- 2. Interactive 3D Hero Book & 12 Standing Book Spines Shelf (Unified with Sharh Muwahhad) -->
+      <div id="twInlineShowcaseHost">${inlineShowcaseHtml}</div>
+
+      <!-- 3. Covered Category Pills + Search & Direct Jump -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 whitespace-nowrap lg:flex-wrap lg:whitespace-normal" id="twCategoryFilters"></div>
 
@@ -1450,11 +1969,11 @@
           <div class="flex items-center gap-2 flex-wrap">
             <select
               id="twVol"
-              aria-label="تصفية حسب المجلد"
+              aria-label="تصفية حسب المجلد المطبوع"
               class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             >
               <option value="-1" ${st.vol < 0 ? 'selected' : ''}>كل المجلدات (${idx.totalSubIssues} جزئية)</option>
-              ${M.map(v => `<option value="${v.vol}" ${st.vol === v.vol ? 'selected' : ''}>${esc(v.label)} (${v.items.length})</option>`).join('')}
+              ${volOptionsHtml}
             </select>
 
             <div class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
@@ -1482,7 +2001,7 @@
         </div>
       </div>
 
-      <!-- 3. Master-Detail Grid (Matches Tab 3 Unified Sharh & Tab 9 Shuruh 100%) -->
+      <!-- 4. Master-Detail Grid (Matches Tab 3 Unified Sharh & Tab 9 Shuruh 100%) -->
       <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4 items-start">
         <!-- Sidebar Parent Issues (1..150) Expanding into Sub-Issues (Desktop Sidebar / Mobile Slide-over Drawer) -->
         <aside id="twIssueListPanel" class="hidden md:block mobile-drawer-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
@@ -1507,6 +2026,73 @@
     const openLibBtn = document.getElementById('twOpenLibBtn');
     if (openLibBtn) openLibBtn.addEventListener('click', () => openPrintedLibrary());
 
+    const showcaseHost = document.getElementById('twInlineShowcaseHost');
+    if (showcaseHost) {
+      showcaseHost.addEventListener('keydown', (ev) => {
+        handleSpinesRowKeydown(ev, 'data-tw-inline-spine', (vNum) => {
+          browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: false });
+        });
+      });
+
+      showcaseHost.addEventListener('click', (ev) => {
+        const dlAllBtn = ev.target.closest('[data-tw-dl-all]');
+        if (dlAllBtn) {
+          downloadAllTatawwurVolumes(dlAllBtn.getAttribute('data-tw-dl-all'));
+          return;
+        }
+        const allVolsBtn = ev.target.closest('#twInlineAllVolsPill');
+        if (allVolsBtn) {
+          st.vol = -1;
+          st.category = 'all';
+          st.q = '';
+          st.indexVolView = false;
+          syncFilterInputs();
+          selectParentIssue(st.parentId || idx.firstCoveredParentId || 1, st.sel || null, false, false);
+          return;
+        }
+        const toggleCardsBtn = ev.target.closest('#twInlineToggleCardsBtn');
+        if (toggleCardsBtn) {
+          st.inlineCardsOpen = !st.inlineCardsOpen;
+          renderInlineCardsGrid();
+          syncInlineShowcaseDom(st.showcaseVol);
+          return;
+        }
+        const spineBtn = ev.target.closest('[data-tw-inline-spine]');
+        if (spineBtn) {
+          const vNum = Number(spineBtn.getAttribute('data-tw-inline-spine'));
+          if (!isNaN(vNum)) browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: false });
+          return;
+        }
+        const featBrowseBtn = ev.target.closest('[data-tw-featured-browse]');
+        if (featBrowseBtn) {
+          const vNum = Number(featBrowseBtn.getAttribute('data-tw-featured-browse'));
+          if (!isNaN(vNum)) browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: true });
+          return;
+        }
+        const cardBrowseBtn = ev.target.closest('[data-tw-browse-vol]');
+        if (cardBrowseBtn) {
+          const vNum = Number(cardBrowseBtn.getAttribute('data-tw-browse-vol'));
+          if (!isNaN(vNum)) browsePrintedVolume(vNum, { forceFirst: true, scrollToDetail: true });
+          return;
+        }
+        const card = ev.target.closest('.tw-lib-card[data-lib-vol]');
+        if (card && !ev.target.closest('a, button')) {
+          const vNum = Number(card.getAttribute('data-lib-vol'));
+          if (!isNaN(vNum)) browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: false });
+        }
+      });
+
+      showcaseHost.addEventListener('error', (ev) => {
+        const t = ev.target;
+        if (t && t.tagName === 'IMG' && t.classList.contains('tw-lib-cover-img')) {
+          const link = t.closest('.tw-lib-cover-link');
+          if (link) link.classList.add('is-fallback');
+        }
+      }, true);
+
+      if (st.inlineCardsOpen) renderInlineCardsGrid();
+    }
+
     const catWrap = document.getElementById('twCategoryFilters');
     const qEl = document.getElementById('twQ');
     const volEl = document.getElementById('twVol');
@@ -1521,6 +2107,7 @@
         if (!b) return;
         st.category = b.getAttribute('data-tw-cat') || 'all';
         st.vol = -1;
+        st.indexVolView = false;
         syncFilterInputs();
         onFiltersUpdated(true);
       });
@@ -1529,6 +2116,7 @@
     if (qEl) {
       qEl.addEventListener('input', () => {
         st.q = qEl.value;
+        st.indexVolView = false;
         onFiltersUpdated(false);
       });
     }
@@ -1536,9 +2124,16 @@
     if (volEl) {
       volEl.addEventListener('change', () => {
         const vNum = Number(volEl.value);
-        st.vol = isNaN(vNum) ? -1 : vNum;
-        if (st.vol >= 0) st.category = 'all';
-        onFiltersUpdated(true);
+        if (isNaN(vNum) || vNum < 0) {
+          st.vol = -1;
+          st.indexVolView = false;
+          onFiltersUpdated(false);
+          if (!document.querySelector('#twDetail .tw-acc-group')) {
+            selectParentIssue(st.parentId || idx.firstCoveredParentId || 1, st.sel || null, false, false);
+          }
+          return;
+        }
+        browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: false });
       });
     }
 
@@ -1557,9 +2152,10 @@
         st.category = 'all';
         st.vol = -1;
         st.q = '';
+        st.indexVolView = false;
         syncFilterInputs();
         if (jumpInp) jumpInp.value = '';
-        onFiltersUpdated(false);
+        selectParentIssue(st.parentId || idx.firstCoveredParentId || 1, st.sel || null, false, false);
       });
     }
 
@@ -1737,6 +2333,7 @@
     st.category = 'all';
     st.vol = -1;
     st.q = '';
+    st.indexVolView = false;
     if (clean.includes('.')) {
       st.sel = clean;
       st.parentId = parseInt(clean.split('.')[0], 10) || 1;
@@ -1771,6 +2368,8 @@
     ensureAllVolumesForSearch,
     searchForGlobal,
     openSubIssue: openSubIssueFromGlobal,
+    browsePrintedVolume,
+    downloadAllVolumes: downloadAllTatawwurVolumes,
     openPrintedLibrary,
     openProjectIntro
   };
