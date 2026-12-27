@@ -39,6 +39,7 @@ from unified_sharh_blocks import parse_sharh_blocks
 
 REPO_DIR = "/home/antigravity/3bdallh1990-jpg/Encyclopedia"
 STAGE2_DIR = os.path.join(REPO_DIR, "data", "unified", "stage2_merged")
+CANONICAL_ORDER_PATH = os.path.join(REPO_DIR, "data", "unified", "canonical_order.json")
 SCRATCH_DIR = os.environ.get("ENCYCLOPEDIA_PDF_SCRATCH", "/tmp/encyclopedia_pdf_build")
 OUT_PDF = os.path.join(REPO_DIR, "الشرح_الموحد_لمختصر_التحرير_كاملا.pdf")
 os.makedirs(SCRATCH_DIR, exist_ok=True)
@@ -694,15 +695,63 @@ def format_citation(c):
 
 
 def load_stage2_data():
+    """Load Stage 2 merged JSONs in canonical reading order, hiding mergedInto sub-issues and empty parents."""
     issues_by_id = {}
     subs_by_parent = {}
-    for iid in range(1, 151):
-        path = os.path.join(STAGE2_DIR, f"issue_{iid:03d}.json")
+    sub_overrides = {}
+
+    canonical_cfg = None
+    if os.path.exists(CANONICAL_ORDER_PATH):
+        with open(CANONICAL_ORDER_PATH, "r", encoding="utf-8") as f:
+            canonical_cfg = json.load(f)
+        sub_overrides = canonical_cfg.get("subIssueOverrides", {}) or {}
+
+    for fname in sorted(os.listdir(STAGE2_DIR)):
+        if not (fname.startswith("issue_") and fname.endswith(".json")):
+            continue
+        path = os.path.join(STAGE2_DIR, fname)
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
+        iid = int(data["parentIssue"]["id"])
+        active_subs = [s for s in data.get("subIssues", []) if not s.get("mergedInto")]
+        custom = sub_overrides.get(str(iid))
+        if isinstance(custom, list) and custom:
+            by_sid = {str(s["id"]): s for s in active_subs}
+            ordered = [by_sid.pop(str(sid)) for sid in custom if str(sid) in by_sid]
+            ordered.extend(by_sid.values())
+            active_subs = ordered
+        if not active_subs:
+            continue
         issues_by_id[iid] = data["parentIssue"]
-        subs_by_parent[iid] = data["subIssues"]
-    return issues_by_id, subs_by_parent
+        subs_by_parent[iid] = active_subs
+
+    ordered_waves = []
+    if canonical_cfg and canonical_cfg.get("waves") and canonical_cfg.get("sections"):
+        sec_by_id = {s["id"]: s for s in canonical_cfg["sections"]}
+        used = set()
+        for w in canonical_cfg["waves"]:
+            pids = []
+            for sec_id in w.get("sections", []):
+                sec = sec_by_id.get(sec_id, {})
+                for pid in sec.get("parentIds", []):
+                    pid_int = int(pid)
+                    if pid_int in issues_by_id and pid_int not in used:
+                        pids.append(pid_int)
+                        used.add(pid_int)
+            if pids:
+                ordered_waves.append((w["id"], w["label"], pids))
+        leftover = [iid for iid in sorted(issues_by_id.keys()) if iid not in used]
+        if leftover:
+            ordered_waves.append(("wave_extra", "مسائل إضافية", leftover))
+    else:
+        for wid, wlabel, s_id, e_id in WAVES:
+            pids = [iid for iid in range(s_id, e_id + 1) if iid in issues_by_id]
+            if pids:
+                ordered_waves.append((wid, wlabel, pids))
+
+    ordered_parent_ids = [pid for _, _, pids in ordered_waves for pid in pids]
+    display_num_by_parent = {pid: idx for idx, pid in enumerate(ordered_parent_ids, 1)}
+    return issues_by_id, subs_by_parent, ordered_waves, ordered_parent_ids, display_num_by_parent
 
 
 def render_html_to_pdf(html_path: str, pdf_path: str):
@@ -721,24 +770,36 @@ def render_html_to_pdf(html_path: str, pdf_path: str):
         raise RuntimeError(f"Chrome PDF failed for {html_path}: {res.stderr}")
 
 
-def build_wave_html(wave_idx, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent) -> str:
-    w_sub_cnt = sum(len(subs_by_parent[i]) for i in range(s_id, e_id + 1))
+def build_wave_html(
+    wave_idx,
+    wave_id,
+    wlabel,
+    w_pids,
+    issues_by_id,
+    subs_by_parent,
+    display_num_by_parent,
+    total_parents,
+) -> str:
+    w_sub_cnt = sum(len(subs_by_parent[pid]) for pid in w_pids)
+    d_first = display_num_by_parent[w_pids[0]]
+    d_last = display_num_by_parent[w_pids[-1]]
     parts = [
         f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{COMMON_CSS}</style></head><body>',
-        f'<div class="wave-divider"><h1>{esc(wlabel)}</h1><p>المسائل الأم ({s_id} إلى {e_id}) — مقسَّمة إلى ({w_sub_cnt}) مسألة جزئية محرّرة وفق المنهجية السداسية التفصيلية</p></div>',
+        f'<div class="wave-divider"><h1>{esc(wlabel)}</h1><p>المسائل الأم ({d_first} إلى {d_last}) — مقسَّمة إلى ({w_sub_cnt}) مسألة جزئية محرّرة وفق المنهجية السداسية التفصيلية</p></div>',
     ]
 
-    for iid in range(s_id, e_id + 1):
+    for pos_in_wave, iid in enumerate(w_pids):
         parent = issues_by_id[iid]
         subs = subs_by_parent[iid]
-        first_cls = " first-in-wave" if iid == s_id else ""
+        dnum = display_num_by_parent[iid]
+        first_cls = " first-in-wave" if pos_in_wave == 0 else ""
         parts.append(
             f'<div class="parent-header{first_cls}">'
-            f'<div class="parent-meta">{esc(parent.get("categoryLabel", ""))} • مسألة {iid} من 150 • مقسّمة إلى {len(subs)} مسائل جزئية ({subs[0]["id"]} – {subs[-1]["id"]})</div>'
+            f'<div class="parent-meta">{esc(parent.get("categoryLabel", ""))} • مسألة {dnum} من {total_parents} • مقسّمة إلى {len(subs)} مسائل جزئية (المعرّف المرجعي: {iid} • {subs[0]["id"]} – {subs[-1]["id"]})</div>'
             f'<h2>{esc(parent["title"])}</h2>'
             f'</div>'
         )
-        for sub in subs:
+        for s_idx, sub in enumerate(subs, 1):
             el = sub["elements"]
             e1 = el["fakk_wa_surah"]
             e2 = el["aqwal_al_ulama"]
@@ -746,11 +807,12 @@ def build_wave_html(wave_idx, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by
             e4 = el["sabab_al_khilaf"]
             e5 = el["thamarat_al_khilaf"]
             e6 = el["quyud_wa_shurut"]
+            sub_disp = f"{dnum}.{s_idx}"
 
             parts.append('<div class="sub-block">')
             parts.append(
                 f'<div class="sub-title-bar">'
-                f'<span class="sub-badge">جزئية {esc(sub["id"])}</span>'
+                f'<span class="sub-badge">جزئية {esc(sub_disp)}</span>'
                 f'<h3>{esc(sub["title"])}</h3>'
                 f'</div>'
             )
@@ -758,7 +820,7 @@ def build_wave_html(wave_idx, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by
             # Matn Box (isolated cleanly from commentary paragraphs)
             parts.append(
                 f'<div class="matn-box">'
-                f'<div class="matn-label">قطعة متن «مختصر التحرير» — المسألة الجزئية ({esc(sub["id"])}) • مشكولة ومطابقة حرفياً</div>'
+                f'<div class="matn-label">قطعة متن «مختصر التحرير» — المسألة الجزئية ({esc(sub_disp)} • مرجع {esc(sub["id"])}) • مشكولة ومطابقة حرفياً</div>'
                 f'<p class="matn-text">{esc(e1["matn"])}</p>'
                 f'</div>'
             )
@@ -894,6 +956,9 @@ def build_wave_html(wave_idx, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by
 def build_frontmatter_html(
     issues_by_id,
     subs_by_parent,
+    ordered_waves,
+    display_num_by_parent,
+    total_parents,
     total_subs,
     total_aqwal,
     total_proofs,
@@ -903,31 +968,34 @@ def build_frontmatter_html(
     total_pages,
 ) -> str:
     rows_html = []
-    for wi, (_, wlabel, s_id, e_id) in enumerate(WAVES, 1):
-        w_subs_list = [s for i in range(s_id, e_id + 1) for s in subs_by_parent[i]]
+    for wi, (_, wlabel, w_pids) in enumerate(ordered_waves, 1):
+        w_subs_list = [s for pid in w_pids for s in subs_by_parent[pid]]
         w_subs = len(w_subs_list)
         w_proofs = sum(len(g["proofs"]) for s in w_subs_list for g in s["elements"]["adillah_wa_munaqashah"])
         w_cits = sum(len(s.get("documentation", {}).get("citations", [])) for s in w_subs_list)
+        d_first = display_num_by_parent[w_pids[0]]
+        d_last = display_num_by_parent[w_pids[-1]]
         pg = wave_page_map.get(wi, "")
         rows_html.append(
-            f'<tr><td><strong>{esc(wlabel)}</strong></td><td style="text-align:center">{s_id} – {e_id}</td>'
+            f'<tr><td><strong>{esc(wlabel)}</strong></td><td style="text-align:center">{d_first} – {d_last}</td>'
             f'<td style="text-align:center">{w_subs}</td><td style="text-align:center">{w_proofs}</td>'
             f'<td style="text-align:center">{w_cits}</td>'
             f'<td style="text-align:center;font-weight:700;color:#0f5132">{pg}</td></tr>'
         )
 
     toc_html = []
-    for wi, (_, wlabel, s_id, e_id) in enumerate(WAVES, 1):
+    for wi, (_, wlabel, w_pids) in enumerate(ordered_waves, 1):
         wpg = wave_page_map.get(wi, "")
         toc_html.append(f'<div class="toc-wave">{esc(wlabel)} <span style="float:left;">ص {wpg}</span></div>')
-        for iid in range(s_id, e_id + 1):
+        for iid in w_pids:
             p = issues_by_id[iid]
             subs = subs_by_parent[iid]
+            dnum = display_num_by_parent[iid]
             ipg = issue_page_map.get(iid, "")
             toc_html.append(
                 f'<div class="toc-row">'
-                f'<span class="toc-title"><strong>{iid}.</strong> {esc(p["shortTitle"])}</span>'
-                f'<span class="toc-meta">({subs[0]["id"]}–{subs[-1]["id"]} • {len(subs)} جزئيات)</span>'
+                f'<span class="toc-title"><strong>{dnum}.</strong> {esc(p["shortTitle"])}</span>'
+                f'<span class="toc-meta">({dnum}.1–{dnum}.{len(subs)} • {len(subs)} جزئيات • مرجع {iid})</span>'
                 f'<span class="toc-pg">{ipg}</span>'
                 f'</div>'
             )
@@ -944,14 +1012,14 @@ def build_frontmatter_html(
       <div class="cover-card">
         <p><strong>المتن المشروح:</strong> متن «مختصر التحرير» للعلامة تقي الدين ابن النجار الفتوحي الحنبلي (ت 972 هـ) — مراجَعاً على النسخة المحقّقة (ت د. عبدالرحمن بن حمود المطيري) ومطابقاً حرفياً وبالتشكيل التام بنسبة 100% من البسملة حتى خاتمة الكتاب.</p>
         <p><strong>نطاق المصادر الحصري المعتمد:</strong> استُخلصت المادة العلمية وصيغت حصراً من كتابَي <strong>«التحبير شرح التحرير في أصول الفقه» للمرداوي (8 مجلدات)</strong> و<strong>«إتحاف ذوي البصائر بشرح روضة الناظر» لعبد الكريم النملة (8 مجلدات)</strong>، إضافةً إلى المصادر الحنبلية المعتمدة في الموسوعة (<em>شرح الكوكب المنير، الذخر الحرير، أصول الفقه لابن مفلح، شرح مختصر الروضة للطوفي، العدة، التمهيد، الواضح، المسودة</em>).</p>
-        <p><strong>الإحصاء الكلي:</strong> 150 مسألة أصولية مقسَّمة إلى <strong>{total_subs} مسألة جزئية محرّرة</strong>، تضم <strong>{total_aqwal:,} قولاً</strong> و<strong>{total_proofs:,} دليلاً</strong> ببيان وجه الدلالة والمناقشة، وموثَّقة بـ <strong>{total_citations:,} عزواً مرجعياً</strong> بالجزء والصفحة، في <strong>{total_pages:,} صفحة</strong>.</p>
+        <p><strong>الإحصاء الكلي:</strong> {total_parents} مسألة أصولية مرتَّبة تسلسلياً وفق متن «مختصر التحرير» ومقسَّمة إلى <strong>{total_subs} مسألة جزئية محرّرة</strong>، تضم <strong>{total_aqwal:,} قولاً</strong> و<strong>{total_proofs:,} دليلاً</strong> ببيان وجه الدلالة والمناقشة، وموثَّقة بـ <strong>{total_citations:,} عزواً مرجعياً</strong> بالجزء والصفحة، في <strong>{total_pages:,} صفحة</strong>.</p>
         <p><strong>المنهجية السداسية التفصيلية في كل جزئية:</strong> (1) فك العبارة وصورة المسألة والأمثلة • (2) أقوال العلماء ومعتمد المذهب • (3) أدلة العلماء (ببيان وجه الدلالة) ومناقشة الأقوال • (4) سبب الخلاف • (5) ثمرة الخلاف • (6) القيود والشروط والضوابط والاستثناءات.</p>
         <p><strong>التفقير الهيكلي والتايبوغرافيا:</strong> قُسّمت المادة العلمية تفقيرياً عند كل انتقال معنوي أو علمي مع إفراد التعدادات والعناوين الفرعية وإبراز الآيات القرآنية والأحاديث والقواعد والمفاتيح اللفظية، دون مساس بحرف واحد من النص العلمي.</p>
       </div>
     </div>
     <div class="cover-author">
       <div class="author-pill">إعداد: عبدالله أحمد الحريتي</div>
-      <div class="cover-foot">نسخة PDF مفهرَسة إلكترونياً (Bookmarks) للأقسام الـ 7 والمسائل الأم الـ 150 والجزئيات الـ {total_subs}</div>
+      <div class="cover-foot">نسخة PDF مفهرَسة إلكترونياً (Bookmarks) للأقسام الـ {len(ordered_waves)} والمسائل الأم الـ {total_parents} والجزئيات الـ {total_subs}</div>
     </div>
   </div>
 
@@ -971,7 +1039,7 @@ def build_frontmatter_html(
       {"".join(rows_html)}
       <tr class="total-row">
         <td>الإجمالي العام لكامل «مختصر التحرير»</td>
-        <td style="text-align:center">150 مسألة</td>
+        <td style="text-align:center">{total_parents} مسألة</td>
         <td style="text-align:center">{total_subs} جزئية</td>
         <td style="text-align:center">{total_proofs:,}</td>
         <td style="text-align:center">{total_citations:,}</td>
@@ -980,12 +1048,12 @@ def build_frontmatter_html(
     </tbody>
   </table>
 
-  <h1 class="sec-title" style="margin-top:6mm;">الفهرس العام للمسائل الأم الـ 150 ومقابلاتها الجزئية</h1>
+  <h1 class="sec-title" style="margin-top:6mm;">الفهرس العام للمسائل الأم الـ {total_parents} ومقابلاتها الجزئية</h1>
   {"".join(toc_html)}
 </body></html>"""
 
 
-def scan_anchors(pdf_path: str, s_id: int, e_id: int, subs_by_parent: dict):
+def scan_anchors(pdf_path: str, w_pids: list[int], subs_by_parent: dict, display_num_by_parent: dict, total_parents: int):
     doc = fitz.open(pdf_path)
     anchors = {"WAVE": 0}
     n_pages = len(doc)
@@ -993,8 +1061,11 @@ def scan_anchors(pdf_path: str, s_id: int, e_id: int, subs_by_parent: dict):
     doc.close()
 
     cur_p = 0
-    for iid in range(s_id, e_id + 1):
-        pat_issue = re.compile(rf"(?:مسألة\s+{iid}\s+من\s+150|150\s+من\s+{iid}\s+مسألة|المسألة\s*\(\s*{iid}\s*\))")
+    for iid in w_pids:
+        dnum = display_num_by_parent[iid]
+        pat_issue = re.compile(
+            rf"(?:مسألة\s+{dnum}\s+من\s+{total_parents}|{total_parents}\s+من\s+{dnum}\s+مسألة|المسألة\s*\(\s*{dnum}\s*\)|المعرّف\s+المرجعي:\s*{iid}\b)"
+        )
         found_ip = None
         for pno in range(cur_p, n_pages):
             if pat_issue.search(page_texts[pno]):
@@ -1006,10 +1077,14 @@ def scan_anchors(pdf_path: str, s_id: int, e_id: int, subs_by_parent: dict):
         cur_p = found_ip
 
         sub_p = found_ip
-        for sub in subs_by_parent[iid]:
+        for s_idx, sub in enumerate(subs_by_parent[iid], 1):
             sid = sub["id"]
+            sub_disp = f"{dnum}.{s_idx}"
             esc_sid = re.escape(sid)
-            pat_sub = re.compile(rf"(?:جزئية\s+{esc_sid}|{esc_sid}\s+جزئية|\(\s*{esc_sid}\s*\))")
+            esc_disp = re.escape(sub_disp)
+            pat_sub = re.compile(
+                rf"(?:جزئية\s+{esc_disp}|{esc_disp}\s+جزئية|مرجع\s+{esc_sid}|جزئية\s+{esc_sid}|\(\s*{esc_sid}\s*\))"
+            )
             found_sp = None
             for pno in range(sub_p, n_pages):
                 if pat_sub.search(page_texts[pno]):
@@ -1025,22 +1100,30 @@ def scan_anchors(pdf_path: str, s_id: int, e_id: int, subs_by_parent: dict):
 
 
 def render_wave_job(args):
-    wi, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent = args
+    wi, wave_id, wlabel, w_pids, issues_by_id, subs_by_parent, display_num_by_parent, total_parents, total_waves = args
     hpath = os.path.join(SCRATCH_DIR, f"{wave_id}.html")
     ppath = os.path.join(SCRATCH_DIR, f"{wave_id}.pdf")
-    html_str = build_wave_html(wi, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent)
+    html_str = build_wave_html(
+        wi, wave_id, wlabel, w_pids, issues_by_id, subs_by_parent, display_num_by_parent, total_parents
+    )
     with open(hpath, "w", encoding="utf-8") as f:
         f.write(html_str)
     render_html_to_pdf(hpath, ppath)
-    n_pages, anchors = scan_anchors(ppath, s_id, e_id, subs_by_parent)
-    print(f"[PDF Wave {wi}/7] {wave_id}: {n_pages} pages (first={anchors[f'ISSUE_{s_id}']+1}, last={anchors[f'ISSUE_{e_id}']+1})", flush=True)
-    return (wi, wave_id, wlabel, s_id, e_id, ppath, n_pages, anchors)
+    n_pages, anchors = scan_anchors(ppath, w_pids, subs_by_parent, display_num_by_parent, total_parents)
+    print(
+        f"[PDF Wave {wi}/{total_waves}] {wave_id}: {n_pages} pages "
+        f"(first={anchors[f'ISSUE_{w_pids[0]}']+1}, last={anchors[f'ISSUE_{w_pids[-1]}']+1})",
+        flush=True,
+    )
+    return (wi, wave_id, wlabel, w_pids, ppath, n_pages, anchors)
 
 
 def build_pdf():
     t0 = time.time()
-    issues_by_id, subs_by_parent = load_stage2_data()
-    all_subs = [s for i in range(1, 151) for s in subs_by_parent[i]]
+    issues_by_id, subs_by_parent, ordered_waves, ordered_parent_ids, display_num_by_parent = load_stage2_data()
+    total_parents = len(ordered_parent_ids)
+    total_waves = len(ordered_waves)
+    all_subs = [s for pid in ordered_parent_ids for s in subs_by_parent[pid]]
     total_subs = len(all_subs)
     total_aqwal = sum(len(s["elements"]["aqwal_al_ulama"]["aqwal"]) for s in all_subs)
     total_proofs = sum(
@@ -1048,10 +1131,10 @@ def build_pdf():
     )
     total_citations = sum(len(s.get("documentation", {}).get("citations", [])) for s in all_subs)
 
-    # Step 1: Render each of the 7 waves in parallel via Headless Chrome
+    # Step 1: Render each wave in parallel via Headless Chrome
     jobs = [
-        (wi, wave_id, wlabel, s_id, e_id, issues_by_id, subs_by_parent)
-        for wi, (wave_id, wlabel, s_id, e_id) in enumerate(WAVES, 1)
+        (wi, wave_id, wlabel, w_pids, issues_by_id, subs_by_parent, display_num_by_parent, total_parents, total_waves)
+        for wi, (wave_id, wlabel, w_pids) in enumerate(ordered_waves, 1)
     ]
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
@@ -1059,18 +1142,19 @@ def build_pdf():
             results.append(res)
     results.sort(key=lambda x: x[0])
 
-    wave_pdfs = [r[5] for r in results]
-    wave_meta = [(r[0], r[1], r[2], r[3], r[4], r[6], r[7]) for r in results]
+    wave_pdfs = [r[4] for r in results]
+    wave_meta = [(r[0], r[1], r[2], r[3], r[5], r[6]) for r in results]
 
     # Step 2: Dry-run frontmatter to measure exact frontmatter page count
-    dummy_issue_map = {i: 999 for i in range(1, 151)}
-    dummy_wave_map = {wi: 999 for wi in range(1, 8)}
+    dummy_issue_map = {pid: 999 for pid in ordered_parent_ids}
+    dummy_wave_map = {wi: 999 for wi in range(1, total_waves + 1)}
     fm_html_path = os.path.join(SCRATCH_DIR, "frontmatter.html")
     fm_pdf_path = os.path.join(SCRATCH_DIR, "frontmatter.pdf")
     with open(fm_html_path, "w", encoding="utf-8") as f:
         f.write(
             build_frontmatter_html(
-                issues_by_id, subs_by_parent, total_subs, total_aqwal, total_proofs, total_citations,
+                issues_by_id, subs_by_parent, ordered_waves, display_num_by_parent,
+                total_parents, total_subs, total_aqwal, total_proofs, total_citations,
                 dummy_issue_map, dummy_wave_map, 9999,
             )
         )
@@ -1083,9 +1167,9 @@ def build_pdf():
     issue_page_map = {}
     sub_page_map = {}
     cursor = fm_pages
-    for wi, wave_id, wlabel, s_id, e_id, n_pages, anchors in wave_meta:
+    for wi, wave_id, wlabel, w_pids, n_pages, anchors in wave_meta:
         wave_page_map[wi] = cursor + 1
-        for iid in range(s_id, e_id + 1):
+        for iid in w_pids:
             issue_page_map[iid] = cursor + anchors[f"ISSUE_{iid}"] + 1
             for sub in subs_by_parent[iid]:
                 sub_page_map[sub["id"]] = cursor + anchors[f"SUB_{sub['id']}"] + 1
@@ -1096,7 +1180,8 @@ def build_pdf():
     with open(fm_html_path, "w", encoding="utf-8") as f:
         f.write(
             build_frontmatter_html(
-                issues_by_id, subs_by_parent, total_subs, total_aqwal, total_proofs, total_citations,
+                issues_by_id, subs_by_parent, ordered_waves, display_num_by_parent,
+                total_parents, total_subs, total_aqwal, total_proofs, total_citations,
                 issue_page_map, wave_page_map, total_pages,
             )
         )
@@ -1114,13 +1199,14 @@ def build_pdf():
         with open(fm_html_path, "w", encoding="utf-8") as f:
             f.write(
                 build_frontmatter_html(
-                    issues_by_id, subs_by_parent, total_subs, total_aqwal, total_proofs, total_citations,
+                    issues_by_id, subs_by_parent, ordered_waves, display_num_by_parent,
+                    total_parents, total_subs, total_aqwal, total_proofs, total_citations,
                     issue_page_map, wave_page_map, total_pages,
                 )
             )
         render_html_to_pdf(fm_html_path, fm_pdf_path)
 
-    # Step 4: Merge frontmatter + 7 waves into one master PDF, stamp continuous page numbers
+    # Step 4: Merge frontmatter + waves into one master PDF, stamp continuous page numbers
     master = fitz.open()
     fm_doc = fitz.open(fm_pdf_path)
     master.insert_pdf(fm_doc)
@@ -1151,19 +1237,20 @@ def build_pdf():
         [1, "الغلاف وبطاقة الإصدار", 1],
         [1, "الفهرس العام وإحصاء الشرح الموحّد", 2],
     ]
-    for wi, (_, wlabel, s_id, e_id) in enumerate(WAVES, 1):
+    for wi, (_, wlabel, w_pids) in enumerate(ordered_waves, 1):
         toc.append([1, wlabel, wave_page_map[wi]])
-        for iid in range(s_id, e_id + 1):
+        for iid in w_pids:
             p = issues_by_id[iid]
-            toc.append([2, f"المسألة ({iid}): {p['shortTitle']}", issue_page_map[iid]])
-            for sub in subs_by_parent[iid]:
-                toc.append([3, f"{sub['id']} — {sub['shortTitle']}", sub_page_map[sub["id"]]])
+            dnum = display_num_by_parent[iid]
+            toc.append([2, f"المسألة ({dnum}): {p['shortTitle']}", issue_page_map[iid]])
+            for s_idx, sub in enumerate(subs_by_parent[iid], 1):
+                toc.append([3, f"{dnum}.{s_idx} — {sub['shortTitle']}", sub_page_map[sub["id"]]])
 
     master.set_toc(toc)
     master.set_metadata({
         "title": f"موسوعة الأصول الحنبلية — الشرح الموحّد لمتن مختصر التحرير (المنهجية السداسية • {total_subs} جزئية)",
         "author": "عبدالله أحمد الحريتي",
-        "subject": f"أصول الفقه الحنبلي — الشرح الموحّد لمتن مختصر التحرير وفق المنهجية السداسية التفصيلية من التحبير وإتحاف ذوي البصائر والمصادر الحنبلية المعتمدة ({total_subs} مسألة جزئية • {total_proofs:,} دليلاً • {total_citations:,} عزواً)",
+        "subject": f"أصول الفقه الحنبلي — الشرح الموحّد لمتن مختصر التحرير وفق المنهجية السداسية التفصيلية من التحبير وإتحاف ذوي البصائر والمصادر الحنبلية المعتمدة ({total_parents} مسألة • {total_subs} مسألة جزئية • {total_proofs:,} دليلاً • {total_citations:,} عزواً)",
         "keywords": "أصول الفقه, الحنابلة, مختصر التحرير, التحبير, إتحاف ذوي البصائر, شرح الكوكب المنير, الذخر الحرير, ابن مفلح, المنهجية السداسية",
         "creator": "موسوعة الأصول الحنبلية",
     })
@@ -1171,7 +1258,7 @@ def build_pdf():
     master.close()
 
     sz_mb = os.path.getsize(OUT_PDF) / (1024 * 1024)
-    print(f"SAVED PDF: {OUT_PDF} ({sz_mb:.2f} MB) | {total_pages} pages | {len(toc)} bookmarks | {time.time() - t0:.1f}s", flush=True)
+    print(f"SAVED PDF: {OUT_PDF} ({sz_mb:.2f} MB) | {total_parents} issues | {total_pages} pages | {len(toc)} bookmarks | {time.time() - t0:.1f}s", flush=True)
 
 
 if __name__ == "__main__":

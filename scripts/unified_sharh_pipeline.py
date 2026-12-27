@@ -55,6 +55,7 @@ UNIFIED_DIR = REPO_ROOT / "data" / "unified"
 STAGE1_DIR = UNIFIED_DIR / "stage1_tafrigh"
 STAGE2_DIR = UNIFIED_DIR / "stage2_merged"
 BUNDLES_DIR = UNIFIED_DIR / "bundles"
+CANONICAL_ORDER_PATH = UNIFIED_DIR / "canonical_order.json"
 
 PDF_CACHE = Path(os.environ.get("GDRIVE_BOOKS_CACHE", "/tmp/encyclopedia_gdrive_books"))
 OCR_CACHE = Path("/tmp/unified_ocr_cache")
@@ -449,6 +450,12 @@ def validate_stage2(issue_id: int) -> list[str]:
             errors.append(f"Stage 2 ({sid}): forbidden 'sourceQuotes' present")
         if "shuruh" in sub:
             errors.append(f"Stage 2 ({sid}): forbidden separate 'shuruh' breakdown present")
+        if "mergedInto" in sub and sub["mergedInto"] is not None:
+            m_target = sub["mergedInto"]
+            if not isinstance(m_target, str) or not re.fullmatch(r"\d+\.\d+", m_target.strip()):
+                errors.append(f"Stage 2 ({sid}): invalid 'mergedInto' value '{m_target}' (expected 'X.Y')")
+            elif m_target.strip() == str(sid):
+                errors.append(f"Stage 2 ({sid}): 'mergedInto' cannot reference itself")
 
         elems = sub.get("elements")
         if not isinstance(elems, dict):
@@ -683,16 +690,56 @@ def cmd_compile(issue_id: int, md_out: str | None = None) -> None:
         print(f"OK Generated Markdown review preview: {md_path}")
 
 
+def load_and_validate_canonical_order(valid_parent_ids: set[int]) -> tuple[dict | None, list[str]]:
+    errors = []
+    if not CANONICAL_ORDER_PATH.exists():
+        return None, [f"Missing canonical order config: {CANONICAL_ORDER_PATH}"]
+    try:
+        cfg = json.loads(CANONICAL_ORDER_PATH.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return None, [f"Failed to parse {CANONICAL_ORDER_PATH}: {exc}"]
+
+    parent_order = cfg.get("parentOrder")
+    if not isinstance(parent_order, list) or not parent_order:
+        errors.append("canonical_order.json: 'parentOrder' must be a non-empty list")
+        return cfg, errors
+
+    int_order = [int(x) for x in parent_order]
+    if len(int_order) != len(set(int_order)):
+        errors.append("canonical_order.json: duplicate parent IDs in 'parentOrder'")
+    missing = sorted(valid_parent_ids - set(int_order))
+    extra = sorted(set(int_order) - valid_parent_ids)
+    if missing:
+        errors.append(f"canonical_order.json: missing parent IDs in 'parentOrder': {missing[:10]}")
+    if extra:
+        errors.append(f"canonical_order.json: unknown parent IDs in 'parentOrder': {extra[:10]}")
+
+    sections = cfg.get("sections", [])
+    sec_ids_flat = []
+    for sec in sections:
+        sec_ids_flat.extend(int(x) for x in sec.get("parentIds", []))
+    if sec_ids_flat != int_order:
+        errors.append("canonical_order.json: flattened sections[].parentIds does not match parentOrder")
+
+    return cfg, errors
+
+
 def cmd_compile_all(strict_all: bool = False) -> None:
     BUNDLES_DIR.mkdir(parents=True, exist_ok=True)
     all_errors = []
     manifest_waves = []
     total_issues_done = 0
     total_subs_done = 0
+    active_issues_count = 0
+    active_subs_count = 0
+    all_sub_ids: set[str] = set()
+    alias_map: dict[str, str] = {}
 
     for wave_id, wave_label, s_id, e_id in WAVES:
         wave_map = {}
         wave_sub_count = 0
+        wave_active_sub_count = 0
+        wave_active_parent_count = 0
         for iid in range(s_id, e_id + 1):
             s2_path = STAGE2_DIR / f"issue_{iid:03d}.json"
             if not s2_path.exists():
@@ -705,9 +752,25 @@ def cmd_compile_all(strict_all: bool = False) -> None:
                 continue
             doc = json.loads(s2_path.read_text(encoding="utf-8"))
             wave_map[str(iid)] = doc
-            wave_sub_count += len(doc["subIssues"])
+            subs = doc["subIssues"]
+            wave_sub_count += len(subs)
             total_issues_done += 1
-            total_subs_done += len(doc["subIssues"])
+            total_subs_done += len(subs)
+
+            parent_active_subs = 0
+            for sub in subs:
+                sid = str(sub["id"])
+                all_sub_ids.add(sid)
+                merged_into = sub.get("mergedInto")
+                if merged_into:
+                    alias_map[sid] = str(merged_into).strip()
+                else:
+                    parent_active_subs += 1
+            if parent_active_subs > 0:
+                wave_active_parent_count += 1
+                active_issues_count += 1
+            wave_active_sub_count += parent_active_subs
+            active_subs_count += parent_active_subs
 
         out_js = BUNDLES_DIR / f"{wave_id}.js"
         js_content = (
@@ -730,31 +793,56 @@ def cmd_compile_all(strict_all: bool = False) -> None:
             "endIssue": e_id,
             "completedIssues": len(wave_map),
             "totalIssues": e_id - s_id + 1,
+            "activeIssues": wave_active_parent_count,
             "completedSubIssues": wave_sub_count,
+            "activeSubIssues": wave_active_sub_count,
             "sizeBytes": out_js.stat().st_size,
         })
+
+    # Validate mergedInto targets (existence + no chains/cycles)
+    for src_id, dst_id in alias_map.items():
+        if dst_id not in all_sub_ids:
+            all_errors.append(f"mergedInto target '{dst_id}' (from '{src_id}') does not exist")
+        elif dst_id in alias_map:
+            all_errors.append(f"mergedInto chain/cycle detected: '{src_id}' -> '{dst_id}' -> '{alias_map[dst_id]}'")
+
+    parents_all = load_parent_issues()
+    canonical_cfg, canonical_errs = load_and_validate_canonical_order(set(parents_all.keys()))
+    all_errors.extend(canonical_errs)
 
     manifest_obj = {
         "pipelineVersion": PIPELINE_VERSION,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "completedParentIssues": total_issues_done,
-        "totalParentIssues": 150,
+        "totalParentIssues": len(parents_all),
+        "activeParentIssues": active_issues_count,
         "completedSubIssues": total_subs_done,
-        "totalSubIssues": 576,
+        "totalSubIssues": total_subs_done,
+        "activeSubIssues": active_subs_count,
+        "mergedSubIssuesCount": len(alias_map),
         "waves": manifest_waves,
     }
     manifest_js = BUNDLES_DIR / "manifest.js"
-    manifest_js.write_text(
-        "window.UNIFIED_SHARH_V2_MANIFEST = " + js_safe_json(manifest_obj, indent=2) + ";\n",
-        encoding="utf-8",
-    )
+    manifest_parts = [
+        "window.UNIFIED_SHARH_V2_MANIFEST = " + js_safe_json(manifest_obj, indent=2) + ";",
+        "window.SHARH_ALIAS_MAP = " + js_safe_json(alias_map, indent=2) + ";",
+    ]
+    if canonical_cfg is not None:
+        manifest_parts.append(
+            "window.SHARH_CANONICAL_ORDER = " + js_safe_json(canonical_cfg, indent=2) + ";"
+        )
+    manifest_js.write_text("\n".join(manifest_parts) + "\n", encoding="utf-8")
     chk = subprocess.run(["node", "--check", str(manifest_js)], capture_output=True, text=True)
     if chk.returncode != 0:
         all_errors.append(f"JS syntax error in {manifest_js}: {chk.stderr}")
 
-    print(f"Compiled Track 1 Unified Commentary: {total_issues_done}/150 parent issues ({total_subs_done}/576 sub-issues)")
+    print(
+        f"Compiled Track 1 Unified Commentary: {total_issues_done}/{len(parents_all)} parent issues "
+        f"(active={active_issues_count}), {total_subs_done} sub-issues "
+        f"(active={active_subs_count}, merged={len(alias_map)})"
+    )
     for w in manifest_waves:
-        print(f"  - {w['id']}: {w['completedIssues']}/{w['totalIssues']} issues ({w['completedSubIssues']} subs, {w['sizeBytes']:,} B)")
+        print(f"  - {w['id']}: {w['completedIssues']}/{w['totalIssues']} issues ({w['completedSubIssues']} subs, active={w['activeSubIssues']}, {w['sizeBytes']:,} B)")
 
     if all_errors:
         print(f"\nERRORS ({len(all_errors)}):")

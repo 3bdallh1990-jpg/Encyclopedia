@@ -36,6 +36,7 @@ from unified_sharh_blocks import parse_sharh_blocks
 
 REPO_DIR = "/home/antigravity/3bdallh1990-jpg/Encyclopedia"
 STAGE2_DIR = os.path.join(REPO_DIR, "data", "unified", "stage2_merged")
+CANONICAL_ORDER_PATH = os.path.join(REPO_DIR, "data", "unified", "canonical_order.json")
 OUT_DOCX = os.path.join(REPO_DIR, "الشرح_الموحد_لمختصر_التحرير_كاملا.docx")
 
 WAVES = [
@@ -82,15 +83,63 @@ A_LEFT = qn("w:left")
 
 
 def load_stage2_data():
+    """Load Stage 2 merged JSONs in canonical reading order, hiding mergedInto sub-issues and empty parents."""
     issues_by_id = {}
     subs_by_parent = {}
-    for iid in range(1, 151):
-        path = os.path.join(STAGE2_DIR, f"issue_{iid:03d}.json")
+    sub_overrides = {}
+
+    canonical_cfg = None
+    if os.path.exists(CANONICAL_ORDER_PATH):
+        with open(CANONICAL_ORDER_PATH, "r", encoding="utf-8") as f:
+            canonical_cfg = json.load(f)
+        sub_overrides = canonical_cfg.get("subIssueOverrides", {}) or {}
+
+    for fname in sorted(os.listdir(STAGE2_DIR)):
+        if not (fname.startswith("issue_") and fname.endswith(".json")):
+            continue
+        path = os.path.join(STAGE2_DIR, fname)
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
+        iid = int(data["parentIssue"]["id"])
+        active_subs = [s for s in data.get("subIssues", []) if not s.get("mergedInto")]
+        custom = sub_overrides.get(str(iid))
+        if isinstance(custom, list) and custom:
+            by_sid = {str(s["id"]): s for s in active_subs}
+            ordered = [by_sid.pop(str(sid)) for sid in custom if str(sid) in by_sid]
+            ordered.extend(by_sid.values())
+            active_subs = ordered
+        if not active_subs:
+            continue
         issues_by_id[iid] = data["parentIssue"]
-        subs_by_parent[iid] = data["subIssues"]
-    return issues_by_id, subs_by_parent
+        subs_by_parent[iid] = active_subs
+
+    ordered_waves = []
+    if canonical_cfg and canonical_cfg.get("waves") and canonical_cfg.get("sections"):
+        sec_by_id = {s["id"]: s for s in canonical_cfg["sections"]}
+        used = set()
+        for w in canonical_cfg["waves"]:
+            pids = []
+            for sec_id in w.get("sections", []):
+                sec = sec_by_id.get(sec_id, {})
+                for pid in sec.get("parentIds", []):
+                    pid_int = int(pid)
+                    if pid_int in issues_by_id and pid_int not in used:
+                        pids.append(pid_int)
+                        used.add(pid_int)
+            if pids:
+                ordered_waves.append((w["id"], w["label"], pids))
+        leftover = [iid for iid in sorted(issues_by_id.keys()) if iid not in used]
+        if leftover:
+            ordered_waves.append(("wave_extra", "مسائل إضافية", leftover))
+    else:
+        for wid, wlabel, s_id, e_id in WAVES:
+            pids = [iid for iid in range(s_id, e_id + 1) if iid in issues_by_id]
+            if pids:
+                ordered_waves.append((wid, wlabel, pids))
+
+    ordered_parent_ids = [pid for _, _, pids in ordered_waves for pid in pids]
+    display_num_by_parent = {pid: idx for idx, pid in enumerate(ordered_parent_ids, 1)}
+    return issues_by_id, subs_by_parent, ordered_waves, ordered_parent_ids, display_num_by_parent
 
 
 def format_citation(c):
@@ -464,8 +513,9 @@ def add_header_footer_field(p, field_name):
 
 def build_docx():
     t0 = time.time()
-    issues_by_id, subs_by_parent = load_stage2_data()
-    all_subs = [s for i in range(1, 151) for s in subs_by_parent[i]]
+    issues_by_id, subs_by_parent, ordered_waves, ordered_parent_ids, display_num_by_parent = load_stage2_data()
+    total_parents = len(ordered_parent_ids)
+    all_subs = [s for pid in ordered_parent_ids for s in subs_by_parent[pid]]
     total_subs = len(all_subs)
     total_aqwal = sum(len(s["elements"]["aqwal_al_ulama"]["aqwal"]) for s in all_subs)
     total_proofs = sum(len(g["proofs"]) for s in all_subs for g in s["elements"]["adillah_wa_munaqashah"])
@@ -535,7 +585,7 @@ def build_docx():
         [
             p_label_body("المتن المشروح: ", "متن «مختصر التحرير» للإمام تقي الدين ابن النجار الفتوحي الحنبلي (ت 972 هـ) — مراجَعاً على النسخة المحقّقة (ت د. عبدالرحمن بن حمود المطيري) ومطابقاً حرفياً وبالتشكيل التام بنسبة 100% من البسملة حتى خاتمة الكتاب.", label_color=HEX_PRIMARY, size_pt=10.8),
             p_label_body("نطاق المصادر الحصري المعتمد: ", "صيغ هذا الشرح الموحّد واستُخلصت مادته حصراً من كتابَي «التحبير شرح التحرير في أصول الفقه» للمرداوي (8 مجلدات) و«إتحاف ذوي البصائر بشرح روضة الناظر» لعبد الكريم النملة (8 مجلدات)، مدمجاً مع المصادر الحنبلية المعتمدة في الموسوعة (شرح الكوكب المنير، الذخر الحرير، أصول الفقه لابن مفلح، شرح مختصر الروضة للطوفي، العدة، التمهيد، الواضح، المسودة).", label_color=HEX_PRIMARY, size_pt=10.8),
-            p_label_body("الإحصاء الكلي: ", f"150 مسألة أصولية مقسَّمة إلى {total_subs} مسألة جزئية محرّرة، تضم {total_aqwal:,} قولاً أصولياً و{total_proofs:,} دليلاً ببيان وجه الدلالة والمناقشة والردود، وموثَّقة بـ {total_citations:,} عزواً مرجعياً دقيقاً بالجزء والصفحة.", label_color=HEX_PRIMARY, size_pt=10.8),
+            p_label_body("الإحصاء الكلي: ", f"{total_parents} مسألة أصولية مرتَّبة تسلسلياً وفق متن «مختصر التحرير» ومقسَّمة إلى {total_subs} مسألة جزئية محرّرة، تضم {total_aqwal:,} قولاً أصولياً و{total_proofs:,} دليلاً ببيان وجه الدلالة والمناقشة والردود، وموثَّقة بـ {total_citations:,} عزواً مرجعياً دقيقاً بالجزء والصفحة.", label_color=HEX_PRIMARY, size_pt=10.8),
             p_label_body("المنهجية السداسية التفصيلية لكل جزئية: ", "1) فك العبارة وصورة المسألة والأمثلة — 2) أقوال العلماء ومعتمد المذهب — 3) أدلة العلماء (مع بيان وجه الدلالة) ومناقشة الأقوال — 4) سبب الخلاف — 5) ثمرة الخلاف — 6) القيود والشروط والضوابط والاستثناءات.", label_color=HEX_PRIMARY, size_pt=10.8),
             p_label_body("التفقير الهيكلي والتايبوغرافيا: ", "قُسّمت المادة العلمية تفقيرياً عند كل انتقال معنوي أو علمي مع إفراد التعدادات والعناوين الفرعية وإبراز الآيات القرآنية والأحاديث والقواعد والمفاتيح اللفظية، دون مساس بحرف واحد من النص العلمي.", label_color=HEX_PRIMARY, size_pt=10.8, space_after=2),
         ],
@@ -557,12 +607,14 @@ def build_docx():
         ]))
     rows_cells.append(hdr_row)
 
-    for wi, (_, wlabel, s_id, e_id) in enumerate(WAVES, 1):
-        w_subs_list = [s for i in range(s_id, e_id + 1) for s in subs_by_parent[i]]
+    for wi, (_, wlabel, w_pids) in enumerate(ordered_waves, 1):
+        w_subs_list = [s for pid in w_pids for s in subs_by_parent[pid]]
         w_subs = len(w_subs_list)
         w_proofs = sum(len(g["proofs"]) for s in w_subs_list for g in s["elements"]["adillah_wa_munaqashah"])
         w_cits = sum(len(s.get("documentation", {}).get("citations", [])) for s in w_subs_list)
-        vals = [wlabel, f"{s_id} – {e_id}", str(w_subs), str(w_proofs), str(w_cits)]
+        d_first = display_num_by_parent[w_pids[0]]
+        d_last = display_num_by_parent[w_pids[-1]]
+        vals = [wlabel, f"{d_first} – {d_last}", str(w_subs), str(w_proofs), str(w_cits)]
         fill = "F9FAFB" if wi % 2 == 1 else HEX_WHITE
         row_c = []
         for ci, val in enumerate(vals):
@@ -572,7 +624,7 @@ def build_docx():
             ]))
         rows_cells.append(row_c)
 
-    tot_vals = ["الإجمالي العام لكامل «مختصر التحرير»", "150 مسألة", f"{total_subs}", f"{total_proofs:,}", f"{total_citations:,}"]
+    tot_vals = ["الإجمالي العام لكامل «مختصر التحرير»", f"{total_parents} مسألة", f"{total_subs}", f"{total_proofs:,}", f"{total_citations:,}"]
     tot_row = []
     for ci, val in enumerate(tot_vals):
         al = "center" if ci > 0 else "right"
@@ -583,41 +635,45 @@ def build_docx():
     add(make_table(col_w, rows_cells))
 
     add(p_text(
-        f"تنبيه: يمكنك استخدام جزء التنقل في Microsoft Word (Navigation Pane) للانتقال الفوري إلى أي قسم من الأقسام السبعة أو أي مسألة من الـ 150 أو أي مسألة جزئية من الـ {total_subs}.",
+        f"تنبيه: يمكنك استخدام جزء التنقل في Microsoft Word (Navigation Pane) للانتقال الفوري إلى أي قسم من الأقسام الـ {len(ordered_waves)} أو أي مسألة من الـ {total_parents} أو أي مسألة جزئية من الـ {total_subs}.",
         size_pt=10.0, color=HEX_MUTED, space_before=10, space_after=8,
     ))
 
-    add(p_heading("فهرس المسائل الأم الـ 150 ومقابلاتها من المسائل الجزئية", 1, 15, HEX_PRIMARY, space_before=12, space_after=6))
-    for _, wlabel, s_id, e_id in WAVES:
+    add(p_heading(f"فهرس المسائل الأم الـ {total_parents} ومقابلاتها من المسائل الجزئية", 1, 15, HEX_PRIMARY, space_before=12, space_after=6))
+    for _, wlabel, w_pids in ordered_waves:
         add(p_text(wlabel, size_pt=11.5, bold=True, color=HEX_PRIMARY, space_before=8, space_after=3, keep_next=True))
-        for iid in range(s_id, e_id + 1):
+        for iid in w_pids:
             parent = issues_by_id[iid]
             subs = subs_by_parent[iid]
-            rng = f"({subs[0]['id']} – {subs[-1]['id']}، {len(subs)} جزئيات)"
-            add(p_label_body(f"• المسألة ({iid}): ", f"{parent['shortTitle']}  {rng}", label_color=HEX_TEXT, size_pt=10.0, space_after=1.8))
+            dnum = display_num_by_parent[iid]
+            rng = f"({dnum}.1 – {dnum}.{len(subs)}، {len(subs)} جزئيات • المعرّف: {iid})"
+            add(p_label_body(f"• المسألة ({dnum}): ", f"{parent['shortTitle']}  {rng}", label_color=HEX_TEXT, size_pt=10.0, space_after=1.8))
 
-    # ==================== MAIN CONTENT: ALL 7 WAVES / 150 ISSUES / 576 SUB-ISSUES ====================
-    for _, wlabel, s_id, e_id in WAVES:
+    # ==================== MAIN CONTENT: ALL WAVES IN CANONICAL ORDER ====================
+    for _, wlabel, w_pids in ordered_waves:
         add(p_heading(wlabel, 1, 18, HEX_PRIMARY, space_before=6, space_after=8, page_break=True))
-        w_sub_cnt = sum(len(subs_by_parent[i]) for i in range(s_id, e_id + 1))
+        w_sub_cnt = sum(len(subs_by_parent[pid]) for pid in w_pids)
+        d_first = display_num_by_parent[w_pids[0]]
+        d_last = display_num_by_parent[w_pids[-1]]
         add(p_text(
-            f"يضم هذا القسم المسائل الأم ({s_id} إلى {e_id})، مقسَّمة إلى ({w_sub_cnt}) مسألة جزئية محرّرة وفق المنهجية السداسية التفصيلية.",
+            f"يضم هذا القسم المسائل الأم ({d_first} إلى {d_last})، مقسَّمة إلى ({w_sub_cnt}) مسألة جزئية محرّرة وفق المنهجية السداسية التفصيلية.",
             size_pt=10.5, color=HEX_MUTED, space_before=0, space_after=10,
         ))
 
-        for iid in range(s_id, e_id + 1):
+        for pos_in_wave, iid in enumerate(w_pids):
             parent = issues_by_id[iid]
             subs = subs_by_parent[iid]
+            dnum = display_num_by_parent[iid]
             add(p_heading(
-                f"{parent['title']}  [{len(subs)} مسائل جزئية]",
-                2, 14.5, HEX_ACCENT, space_before=12, space_after=4, page_break=(iid != s_id),
+                f"المسألة ({dnum}): {parent['title']}  [{len(subs)} مسائل جزئية]",
+                2, 14.5, HEX_ACCENT, space_before=12, space_after=4, page_break=(pos_in_wave != 0),
             ))
             add(p_text(
-                f"الباب/التصنيف: {parent.get('categoryLabel', '')}  |  نطاق الجزئيات: {subs[0]['id']} إلى {subs[-1]['id']}",
+                f"الباب/التصنيف: {parent.get('categoryLabel', '')}  |  الترتيب القرائي: {dnum} من {total_parents}  |  المعرّف المرجعي: {iid} ({subs[0]['id']} – {subs[-1]['id']})",
                 size_pt=9.8, color=HEX_MUTED, space_before=0, space_after=6,
             ))
 
-            for sub in subs:
+            for s_idx, sub in enumerate(subs, 1):
                 el = sub["elements"]
                 e1 = el["fakk_wa_surah"]
                 e2 = el["aqwal_al_ulama"]
@@ -625,13 +681,14 @@ def build_docx():
                 e4 = el["sabab_al_khilaf"]
                 e5 = el["thamarat_al_khilaf"]
                 e6 = el["quyud_wa_shurut"]
+                sub_disp = f"{dnum}.{s_idx}"
 
-                add(p_heading(sub["title"], 3, 13.0, HEX_PRIMARY, space_before=12, space_after=5))
+                add(p_heading(f"{sub_disp} — {sub['title']}", 3, 13.0, HEX_PRIMARY, space_before=12, space_after=5))
 
                 # Matn Callout Box (dedicated strictly to the Matn quote for crisp visual separation)
                 add(make_callout(
                     "ECFDF5", "A7F3D0", HEX_PRIMARY,
-                    f"قطعة متن «مختصر التحرير» — الجزئية ({sub['id']}) [مشكولاً ومطابقاً حرفياً]", HEX_PRIMARY,
+                    f"قطعة متن «مختصر التحرير» — الجزئية ({sub_disp} • مرجع {sub['id']}) [مشكولاً ومطابقاً حرفياً]", HEX_PRIMARY,
                     [
                         make_p(
                             runs=[make_run(e1["matn"], size_pt=12.6, bold=True, color_hex=HEX_TEXT)],
@@ -729,13 +786,13 @@ def build_docx():
                     cit_text = " — ".join(format_citation(c) for c in cits)
                     add(p_label_body("العزو والتوثيق المرجعي: ", cit_text, label_color=HEX_MUTED, size_pt=9.8, space_after=10.0))
 
-        print(f"[DOCX] Completed {wlabel} ({s_id}-{e_id}) [{time.time() - t0:.1f}s]", flush=True)
+        print(f"[DOCX] Completed {wlabel} ({d_first}-{d_last}) [{time.time() - t0:.1f}s]", flush=True)
 
     body.append(sectPr)
 
     doc.save(OUT_DOCX)
     sz_mb = os.path.getsize(OUT_DOCX) / (1024 * 1024)
-    print(f"SAVED DOCX: {OUT_DOCX} ({sz_mb:.2f} MB) | {total_subs} sub-issues | {total_proofs} proofs | {total_citations} citations | {time.time() - t0:.1f}s", flush=True)
+    print(f"SAVED DOCX: {OUT_DOCX} ({sz_mb:.2f} MB) | {total_parents} issues | {total_subs} sub-issues | {total_proofs} proofs | {total_citations} citations | {time.time() - t0:.1f}s", flush=True)
 
 
 if __name__ == "__main__":
