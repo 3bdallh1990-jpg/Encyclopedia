@@ -1,0 +1,474 @@
+{
+  "schema": "sharh_muwahhad_printed_volumes_plan_v2",
+  "engine": "XeLaTeX (TeX Live 2023) + polyglossia/bidi + perpage + tikz + hyperref",
+  "book_title": "الشَّرْحُ المُوَحَّدُ",
+  "book_subtitle": "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ",
+  "author": "عبد الله أحمد الحريتي",
+  "page_size_cm": "17x24",
+  "margins_cm": {
+    "top": 2.5,
+    "right": 1.8,
+    "bottom": 2.0,
+    "left": 1.8,
+    "text_width": 13.4
+  },
+  "fonts": {
+    "body": "Amiri 14pt (closest open print Naskh fallback for proprietary Lotus Linotype)",
+    "matn": "Amiri Bold + FakeBold=1.35 (15pt matn box & inline fakk quotes in #5E1120)",
+    "footnotes": "Amiri 12pt (per-page resetting via perpage, 3.35cm right rule)",
+    "quran": "Amiri Quran",
+    "major_titles": "Aref Ruqaa (42pt framed Bab openers)",
+    "running_header": "Tajawal Bold"
+  },
+  "cover_image": "assets/sharh_muwahhad_cover.jpg",
+  "target_pages_per_volume": 600,
+  "total_active_parents": 135,
+  "total_active_subs": 491,
+  "total_volumes": 7,
+  "volumes": [
+    {
+      "vol": 1,
+      "vol_label_vocalized": "المُجَلَّدُ الأَوَّلُ",
+      "vol_label_plain": "المجلد الأول",
+      "filename": "الشرح_الموحد_المجلد_الأول.pdf",
+      "has_introduction": true,
+      "seq_parent_start": 1,
+      "seq_parent_end": 15,
+      "parent_count": 15,
+      "raw_parent_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "global_sub_start": 1,
+      "global_sub_end": 72,
+      "sub_count": 72,
+      "sections": [
+        {
+          "sec_id": "sec_01_muqaddimat",
+          "title": "المقدمات",
+          "header": "المقدمات",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_02_lughawiyat",
+          "title": "المباحث اللغوية",
+          "header": "المباحث اللغوية",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 667,
+      "actual_pages": 668,
+      "file_size_mb": 3.15,
+      "bookmarks_count": 93
+    },
+    {
+      "vol": 2,
+      "vol_label_vocalized": "المُجَلَّدُ الثَّانِي",
+      "vol_label_plain": "المجلد الثاني",
+      "filename": "الشرح_الموحد_المجلد_الثاني.pdf",
+      "has_introduction": false,
+      "seq_parent_start": 16,
+      "seq_parent_end": 32,
+      "parent_count": 17,
+      "raw_parent_ids": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        28,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        31,
+        32,
+        30,
+        27
+      ],
+      "global_sub_start": 73,
+      "global_sub_end": 134,
+      "sub_count": 62,
+      "sections": [
+        {
+          "sec_id": "sec_03_pre_ahkam",
+          "title": "مقدمات الأحكام",
+          "header": "مقدمات الأحكام",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_04_taklifi",
+          "title": "الأحكام التكليفية",
+          "header": "الأحكام التكليفية",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_05_wadai",
+          "title": "خطاب الوضع والتكليف",
+          "header": "خطاب الوضع والتكليف",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 614,
+      "actual_pages": 624,
+      "file_size_mb": 2.92,
+      "bookmarks_count": 85
+    },
+    {
+      "vol": 3,
+      "vol_label_vocalized": "المُجَلَّدُ الثَّالِثُ",
+      "vol_label_plain": "المجلد الثالث",
+      "filename": "الشرح_الموحد_المجلد_الثالث.pdf",
+      "has_introduction": false,
+      "seq_parent_start": 33,
+      "seq_parent_end": 52,
+      "parent_count": 20,
+      "raw_parent_ids": [
+        33,
+        34,
+        45,
+        35,
+        46,
+        36,
+        37,
+        47,
+        38,
+        49,
+        48,
+        40,
+        39,
+        50,
+        41,
+        42,
+        51,
+        43,
+        54,
+        44
+      ],
+      "global_sub_start": 135,
+      "global_sub_end": 207,
+      "sub_count": 73,
+      "sections": [
+        {
+          "sec_id": "sec_06_kitab",
+          "title": "الباب الأول: الكتاب",
+          "header": "الباب الأول: الكتاب",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_07_sunnah",
+          "title": "الباب الثاني: السنة النبوية",
+          "header": "الباب الثاني: السنة النبوية",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_08_ijma",
+          "title": "الباب الثالث: الإجماع",
+          "header": "الباب الثالث: الإجماع",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 676,
+      "actual_pages": 682,
+      "file_size_mb": 3.11,
+      "bookmarks_count": 99
+    },
+    {
+      "vol": 4,
+      "vol_label_vocalized": "المُجَلَّدُ الرَّابِعُ",
+      "vol_label_plain": "المجلد الرابع",
+      "filename": "الشرح_الموحد_المجلد_الرابع.pdf",
+      "has_introduction": false,
+      "seq_parent_start": 53,
+      "seq_parent_end": 74,
+      "parent_count": 22,
+      "raw_parent_ids": [
+        55,
+        65,
+        57,
+        58,
+        56,
+        60,
+        61,
+        67,
+        62,
+        63,
+        64,
+        69,
+        70,
+        74,
+        80,
+        72,
+        81,
+        73,
+        71,
+        75,
+        83,
+        82
+      ],
+      "global_sub_start": 208,
+      "global_sub_end": 273,
+      "sub_count": 66,
+      "sections": [
+        {
+          "sec_id": "sec_09_amr",
+          "title": "الباب الرابع: الأمر",
+          "header": "الباب الرابع: الأمر",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_10_nahy",
+          "title": "الباب الخامس: النهي",
+          "header": "الباب الخامس: النهي",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_11_aam_khass",
+          "title": "الباب السادس: العام والخاص",
+          "header": "الباب السادس: العام والخاص",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_12_takhsis",
+          "title": "الباب السابع: التخصيص",
+          "header": "الباب السابع: التخصيص",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 639,
+      "actual_pages": 640,
+      "file_size_mb": 3.08,
+      "bookmarks_count": 95
+    },
+    {
+      "vol": 5,
+      "vol_label_vocalized": "المُجَلَّدُ الخَامِسُ",
+      "vol_label_plain": "المجلد الخامس",
+      "filename": "الشرح_الموحد_المجلد_الخامس.pdf",
+      "has_introduction": false,
+      "seq_parent_start": 75,
+      "seq_parent_end": 94,
+      "parent_count": 20,
+      "raw_parent_ids": [
+        76,
+        77,
+        84,
+        85,
+        78,
+        79,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        104,
+        103,
+        102,
+        94,
+        105,
+        95
+      ],
+      "global_sub_start": 274,
+      "global_sub_end": 346,
+      "sub_count": 73,
+      "sections": [
+        {
+          "sec_id": "sec_12_takhsis",
+          "title": "الباب السابع: التخصيص",
+          "header": "الباب السابع: التخصيص",
+          "is_continuation": true
+        },
+        {
+          "sec_id": "sec_13_mutlaq",
+          "title": "الباب الثامن: المطلق والمقيد",
+          "header": "الباب الثامن: المطلق والمقيد",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_14_mujmal",
+          "title": "الباب التاسع: المجمل",
+          "header": "الباب التاسع: المجمل",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_15_mubayyan",
+          "title": "الباب العاشر: المبيَّن والبيان",
+          "header": "الباب العاشر: المبيَّن والبيان",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_16_zahir_tawil",
+          "title": "الباب الحادي عشر: الظاهر والتأويل",
+          "header": "الباب الحادي عشر: الظاهر والتأويل",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_17_mantuq_mafhum",
+          "title": "الباب الثاني عشر: المنطوق والمفهوم وصيغ الحصر",
+          "header": "الباب الثاني عشر: المنطوق والمفهوم",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_18_naskh",
+          "title": "الباب الثالث عشر: النسخ",
+          "header": "الباب الثالث عشر: النسخ",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 657,
+      "actual_pages": 668,
+      "file_size_mb": 3.15,
+      "bookmarks_count": 103
+    },
+    {
+      "vol": 6,
+      "vol_label_vocalized": "المُجَلَّدُ السَّادِسُ",
+      "vol_label_plain": "المجلد السادس",
+      "filename": "الشرح_الموحد_المجلد_السادس.pdf",
+      "has_introduction": false,
+      "seq_parent_start": 95,
+      "seq_parent_end": 113,
+      "parent_count": 19,
+      "raw_parent_ids": [
+        96,
+        97,
+        108,
+        110,
+        111,
+        119,
+        118,
+        112,
+        113,
+        114,
+        115,
+        109,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "global_sub_start": 347,
+      "global_sub_end": 417,
+      "sub_count": 71,
+      "sections": [
+        {
+          "sec_id": "sec_18_naskh",
+          "title": "الباب الثالث عشر: النسخ",
+          "header": "الباب الثالث عشر: النسخ",
+          "is_continuation": true
+        },
+        {
+          "sec_id": "sec_19_qiyas_core",
+          "title": "الباب الرابع عشر: القياس",
+          "header": "الباب الرابع عشر: القياس",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_20_qawadih",
+          "title": "تتمة الباب الرابع عشر: قوادح العلة الأربعة والعشرون",
+          "header": "الباب الرابع عشر: قوادح العلة",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 630,
+      "actual_pages": 628,
+      "file_size_mb": 2.97,
+      "bookmarks_count": 96
+    },
+    {
+      "vol": 7,
+      "vol_label_vocalized": "المُجَلَّدُ السَّابِعُ",
+      "vol_label_plain": "المجلد السابع",
+      "filename": "الشرح_الموحد_المجلد_السابع.pdf",
+      "has_introduction": false,
+      "seq_parent_start": 114,
+      "seq_parent_end": 135,
+      "parent_count": 22,
+      "raw_parent_ids": [
+        128,
+        117,
+        129,
+        130,
+        131,
+        132,
+        133,
+        142,
+        134,
+        135,
+        136,
+        145,
+        137,
+        138,
+        146,
+        147,
+        139,
+        140,
+        148,
+        141,
+        149,
+        150
+      ],
+      "global_sub_start": 418,
+      "global_sub_end": 491,
+      "sub_count": 74,
+      "sections": [
+        {
+          "sec_id": "sec_21_jadal",
+          "title": "فصل في الجدل وآداب المناظرة وفوائد مصطلحاته",
+          "header": "فصل في الجدل وآداب المناظرة",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_22_istidlal",
+          "title": "الباب الخامس عشر: الاستدلال",
+          "header": "الباب الخامس عشر: الاستدلال",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_23_ijtihad",
+          "title": "الباب السادس عشر: الاجتهاد ومآخذ المذهب والتخريج",
+          "header": "الباب السادس عشر: الاجتهاد",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_24_taqlid",
+          "title": "الباب السابع عشر: التقليد والإفتاء وآدابهما",
+          "header": "الباب السابع عشر: التقليد والإفتاء",
+          "is_continuation": false
+        },
+        {
+          "sec_id": "sec_25_taarud_tarjih",
+          "title": "الباب الثامن عشر: ترتيب الأدلة والتعارض والترجيح",
+          "header": "الباب الثامن عشر: ترتيب الأدلة والترجيح",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 605,
+      "actual_pages": 596,
+      "file_size_mb": 2.92,
+      "bookmarks_count": 104
+    }
+  ]
+}
