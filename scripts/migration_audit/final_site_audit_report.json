@@ -9,8 +9,8 @@
     "gate_6_js_syntax_node_check": true
   },
   "web_files_audit": {
-    "files_scanned": 17,
-    "sitemap_present": false,
+    "files_scanned": 18,
+    "sitemap_present": true,
     "legacy_hits": [],
     "docx_hits": []
   },

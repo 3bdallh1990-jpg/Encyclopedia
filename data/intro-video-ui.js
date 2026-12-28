@@ -102,7 +102,7 @@
     },
     {
       start: 85.65, end: 94.54, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_08_sharh_intro.webp',
-      badge: '٤. الشرح الموحّد • المنهجية السداسية وتحميل PDF و Word',
+      badge: '٤. الشرح الموحّد • المنهجية السداسية ومجلدات PDF السبعة',
       from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: 0.6, y: -1.2 },
       cursor: { from: [60, 44], to: [26, 20], clickAt: 0.68 }
     },

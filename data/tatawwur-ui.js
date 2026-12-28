@@ -1666,12 +1666,12 @@
               value="${esc(st.q)}"
             />
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap min-w-0 max-w-full">
             ${totalPrintableVols ? `
               <select
                 id="twVol"
                 aria-label="تصفية حسب المجلد المطبوع"
-                class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                class="max-w-full min-w-0 px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               >
                 <option value="-1" ${st.vol < 0 ? 'selected' : ''}>كل المجلدات ([1]–[810])</option>
                 ${volOptionsHtml}

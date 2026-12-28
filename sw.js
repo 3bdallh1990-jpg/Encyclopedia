@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v19';
+const CACHE_NAME = 'encyclopedia-v20';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url || '';
   // Network-Only for large printed book PDFs and high-res covers so browser cache is never bloated
-  if (url.includes('/tatawwur_pdf/') || url.includes('/tatawwur_covers/') || url.includes('/sharh_muwahhad_pdf/')) {
+  if (url.includes('/tatawwur_pdf/') || url.includes('/assets/covers/') || url.includes('/sharh_muwahhad_pdf/')) {
     e.respondWith(fetch(e.request));
     return;
   }
@@ -41,6 +41,9 @@ self.addEventListener('fetch', (e) => {
     url.includes('/data/tatawwur_810/') ||
     url.includes('/data/tatawwur-ui.js') ||
     url.includes('/data/mushajjarat-ui.js') ||
+    url.includes('/data/haqiba-nazm-ui.js') ||
+    url.includes('/data/haqiba-nazm-data.js') ||
+    url.includes('/data/nizam-usul-data.js') ||
     url.includes('/data/tahbir-aalam-masadir-data.js') ||
     url.includes('/data/tahbir-aalam-masadir-ui.js') ||
     url.includes('/data/intro-video-ui.js');
@@ -48,8 +51,10 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(e.request, { cache: 'no-cache' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match(e.request))

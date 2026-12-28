@@ -268,28 +268,53 @@
 
   /* -------------------- Search Inside Active Tree -------------------- */
 
+  function toAsciiDigitsLocal(str) {
+    if (typeof window.toAsciiDigits === 'function') return window.toAsciiDigits(String(str ?? ''));
+    return String(str ?? '')
+      .replace(/[\u0660-\u0669]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, ch => String(ch.charCodeAt(0) - 0x06F0));
+  }
+
+  function parseIssueNumQuery(raw) {
+    const s = toAsciiDigitsLocal(String(raw ?? '')).trim();
+    if (!s) return null;
+    const m =
+      s.match(/^#?\s*(\d{1,3})$/) ||
+      s.match(/^\[\s*(\d{1,3})\s*\]$/) ||
+      s.match(/^(?:مسألة|مساله|م)\s*[:#\[\-]?\s*(\d{1,3})\s*\]?$/);
+    if (!m) return null;
+    const num = parseInt(m[1], 10);
+    return Number.isFinite(num) && num >= 1 && num <= 810 ? num : null;
+  }
+
   function runTreeSearch(rawQuery) {
     mjState.query = String(rawQuery || '');
     mjState.matchNodeIds.clear();
     mjState.matchList = [];
     mjState.matchCursor = 0;
 
+    const parsedIssueNum = parseIssueNumQuery(mjState.query);
     const qNorm = normAr(mjState.query);
-    if (!qNorm || qNorm.length < 2 || !mjState.currentTree) {
+    if ((!qNorm || (qNorm.length < 2 && parsedIssueNum === null)) || !mjState.currentTree) {
       renderTreeCanvasOnly();
       updateSearchStatus();
       return;
     }
 
     function walk(node) {
-      const hay = normAr(`${node.badge || ''} ${node.tag || ''} ${node.title || ''} ${node.fullTitle || ''} ${node.subtitle || ''} ${node.matn || ''}`);
       let descendantMatched = false;
       if (Array.isArray(node.children)) {
         for (const ch of node.children) {
           if (walk(ch)) descendantMatched = true;
         }
       }
-      const selfMatch = hay.includes(qNorm);
+      let selfMatch = false;
+      if (parsedIssueNum !== null) {
+        selfMatch = node.type === 'issue' && Number(node.issueId) === parsedIssueNum;
+      } else {
+        const hay = normAr(`${node.badge || ''} ${node.tag || ''} ${node.title || ''} ${node.fullTitle || ''} ${node.subtitle || ''} ${node.matn || ''}`);
+        selfMatch = hay.includes(qNorm);
+      }
       if (selfMatch) {
         mjState.matchNodeIds.add(node.id);
         mjState.matchList.push(node.id);
@@ -315,9 +340,10 @@
     const el = document.getElementById('mjSearchCount');
     const clearBtn = document.getElementById('mjSearchClearBtn');
     const q = mjState.query.trim();
+    const parsedIssueNum = parseIssueNumQuery(q);
     if (clearBtn) clearBtn.classList.toggle('hidden', !q);
     if (!el) return;
-    if (q.length < 2) {
+    if (q.length < 2 && parsedIssueNum === null) {
       el.classList.add('hidden');
       el.textContent = '';
       return;
