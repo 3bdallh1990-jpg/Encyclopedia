@@ -1,0 +1,50 @@
+name: المراجعة الليلية لموسوعة الأصول الحنبلية
+
+on:
+  schedule:
+    # الساعة 21:00 UTC = 12:00 منتصف الليل بتوقيت الكويت (UTC+3)
+    - cron: '0 21 * * *'
+  workflow_dispatch: # لتشغيله يدوياً متى أردت للاختبار
+
+permissions:
+  contents: write
+
+jobs:
+  nightly-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب المستودع
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: إعداد Node.js و Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: إعداد Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: تثبيت Gemini CLI
+        run: npm install -g @google/gemini-cli
+
+      - name: تشغيل المراجعة الليلية للدفعة الحالية
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          gemini -p "اقرأ .agents/AGENT_PROMPT.md و .agents/audit_state.json، ونفّذ الدفعة الحالية فقط وفق الصلاحيات المعتمدة، ودوّن الملاحظات والتعديلات في .agents/OBSERVATIONS.md و .agents/REVIEW_LOG.md، وشغّل scripts/audit_site_no_legacy_numbers.py للتحقق، ولا تنفّذ git push."
+
+      - name: حفظ التعديلات ورفعها إلى GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "لا توجد تعديلات جديدة لحفظها."
+          else
+            git commit -m "المراجعة الليلية التلقائية (12:00 ص الكويت)"
+            git push origin main
+          fi
