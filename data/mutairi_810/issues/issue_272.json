@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 272,
+  "book_index": 4,
+  "book_or_bab": "الأدلة المتفق عليها",
+  "chapter_or_fasl": "فصل في بعض أحكام الإجماع",
+  "printed_pages": [
+    102
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "عدم اشتراط عدد التواتر",
+  "title": "عدم اشتراط عدد التواتر في الإجماع وانعقاده بواحد إن انفرد في عصره",
+  "matn_text": "لا: عَدَدُ التَّوَاتُرِ، فَلَوْ لَمْ يَكُنْ إِلَّا وَاحِدٌ فَإِجْمَاعٌ.",
+  "sub_items": [
+    {
+      "code": "272.1",
+      "mutairi_marker": "",
+      "text": "لا: عَدَدُ التَّوَاتُرِ.",
+      "children": []
+    },
+    {
+      "code": "272.2",
+      "mutairi_marker": "",
+      "text": "فَلَوْ لَمْ يَكُنْ إِلَّا وَاحِدٌ فَإِجْمَاعٌ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "272.1",
+    "272.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "لا: عَدَدُ التَّوَاتُرِ، فَلَوْ لَمْ يَكُنْ إِلَّا وَاحِدٌ فَإِجْمَاعٌ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

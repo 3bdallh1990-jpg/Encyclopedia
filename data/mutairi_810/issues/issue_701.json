@@ -1,0 +1,65 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 701,
+  "book_index": 10,
+  "book_or_bab": "قوادح العلة والجدل",
+  "chapter_or_fasl": "فصل في الجدل",
+  "printed_pages": [
+    245,
+    246
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "",
+  "title": "ما يُشترط في السائل من الانتماء إلى مذهب وعدم السؤال عن أمر جلي",
+  "matn_text": "وَيُشْتَرَطُ: (1) انْتِمَاءُ سَائِلٍ إِلَى مَذْهَبِ ذِي مَذْهَبٍ لِلضَّبْطِ. (2) وَأَنْ لَا يَسْأَلَ عَنْ أَمْرٍ جَلِيٍّ، فَيَكُونَ مُعَانِدًا.",
+  "sub_items": [
+    {
+      "code": "701.1",
+      "mutairi_marker": "(1)",
+      "text": "انْتِمَاءُ سَائِلٍ إِلَى مَذْهَبِ ذِي مَذْهَبٍ لِلضَّبْطِ.",
+      "children": []
+    },
+    {
+      "code": "701.2",
+      "mutairi_marker": "(2)",
+      "text": "وَأَنْ لَا يَسْأَلَ عَنْ أَمْرٍ جَلِيٍّ، فَيَكُونَ مُعَانِدًا.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "701.1",
+    "701.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيُشْتَرَطُ: (1) انْتِمَاءُ سَائِلٍ إِلَى مَذْهَبِ ذِي مَذْهَبٍ لِلضَّبْطِ. (2) وَأَنْ لَا يَسْأَلَ عَنْ أَمْرٍ جَلِيٍّ، فَيَكُونَ مُعَانِدًا.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

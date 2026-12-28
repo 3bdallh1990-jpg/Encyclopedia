@@ -1,0 +1,260 @@
+{
+  "schema": "sharh_muwahhad_mutairi_810_volumes_v3",
+  "engine": "XeLaTeX + polyglossia/bidi + perpage + tikz + hyperref",
+  "book_title": "الشَّرْحُ المُوَحَّدُ",
+  "book_subtitle": "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ",
+  "author": "عبد الله أحمد الحريتي",
+  "page_size_cm": "17x24",
+  "margins_cm": {
+    "top": 2.5,
+    "right": 1.8,
+    "bottom": 2.0,
+    "left": 1.8,
+    "text_width": 13.4
+  },
+  "fonts": {
+    "body": "Amiri 14pt",
+    "matn": "Amiri Bold + FakeBold=1.35 (15pt matn box & inline fakk quotes in #5E1120)",
+    "footnotes": "Amiri 12pt (per-page resetting via perpage, 3.35cm right rule)",
+    "quran": "Amiri Quran",
+    "major_titles": "Aref Ruqaa",
+    "running_header": "Tajawal Bold"
+  },
+  "cover_image": "assets/sharh_muwahhad_cover.jpg",
+  "total_books": 12,
+  "total_chapters": 105,
+  "total_issues": 810,
+  "has_intro": true,
+  "has_outro": true,
+  "total_volumes": 7,
+  "volumes": [
+    {
+      "vol": 1,
+      "vol_label_vocalized": "المُجَلَّدُ الأَوَّلُ",
+      "vol_label_plain": "المجلد الأول",
+      "filename": "الشرح_الموحد_المجلد_الأول.pdf",
+      "has_introduction": true,
+      "has_matn_intro": true,
+      "has_outro": false,
+      "chapter_seq_start": 1,
+      "chapter_seq_end": 18,
+      "chapter_count": 18,
+      "issue_start": 1,
+      "issue_end": 125,
+      "issue_count": 125,
+      "books": [
+        {
+          "book_index": 1,
+          "title": "المقدمة المنطقية",
+          "is_continuation": false
+        },
+        {
+          "book_index": 2,
+          "title": "مباحث اللغة والدلالة",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 606,
+      "actual_pages": 639,
+      "file_size_mb": 3.39,
+      "bookmarks_count": 150
+    },
+    {
+      "vol": 2,
+      "vol_label_vocalized": "المُجَلَّدُ الثَّانِي",
+      "vol_label_plain": "المجلد الثاني",
+      "filename": "الشرح_الموحد_المجلد_الثاني.pdf",
+      "has_introduction": false,
+      "has_matn_intro": false,
+      "has_outro": false,
+      "chapter_seq_start": 19,
+      "chapter_seq_end": 29,
+      "chapter_count": 11,
+      "issue_start": 126,
+      "issue_end": 228,
+      "issue_count": 103,
+      "books": [
+        {
+          "book_index": 2,
+          "title": "مباحث اللغة والدلالة",
+          "is_continuation": true
+        },
+        {
+          "book_index": 3,
+          "title": "الأحكام الشرعية",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 621,
+      "actual_pages": 624,
+      "file_size_mb": 3.32,
+      "bookmarks_count": 119
+    },
+    {
+      "vol": 3,
+      "vol_label_vocalized": "المُجَلَّدُ الثَّالِثُ",
+      "vol_label_plain": "المجلد الثالث",
+      "filename": "الشرح_الموحد_المجلد_الثالث.pdf",
+      "has_introduction": false,
+      "has_matn_intro": false,
+      "has_outro": false,
+      "chapter_seq_start": 30,
+      "chapter_seq_end": 46,
+      "chapter_count": 17,
+      "issue_start": 229,
+      "issue_end": 373,
+      "issue_count": 145,
+      "books": [
+        {
+          "book_index": 4,
+          "title": "الأدلة المتفق عليها",
+          "is_continuation": false
+        },
+        {
+          "book_index": 5,
+          "title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 651,
+      "actual_pages": 656,
+      "file_size_mb": 3.45,
+      "bookmarks_count": 167
+    },
+    {
+      "vol": 4,
+      "vol_label_vocalized": "المُجَلَّدُ الرَّابِعُ",
+      "vol_label_plain": "المجلد الرابع",
+      "filename": "الشرح_الموحد_المجلد_الرابع.pdf",
+      "has_introduction": false,
+      "has_matn_intro": false,
+      "has_outro": false,
+      "chapter_seq_start": 47,
+      "chapter_seq_end": 57,
+      "chapter_count": 11,
+      "issue_start": 374,
+      "issue_end": 468,
+      "issue_count": 95,
+      "books": [
+        {
+          "book_index": 6,
+          "title": "الأمر والنهي والعموم والخصوص",
+          "is_continuation": false
+        },
+        {
+          "book_index": 7,
+          "title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 611,
+      "actual_pages": 615,
+      "file_size_mb": 3.36,
+      "bookmarks_count": 111
+    },
+    {
+      "vol": 5,
+      "vol_label_vocalized": "المُجَلَّدُ الخَامِسُ",
+      "vol_label_plain": "المجلد الخامس",
+      "filename": "الشرح_الموحد_المجلد_الخامس.pdf",
+      "has_introduction": false,
+      "has_matn_intro": false,
+      "has_outro": false,
+      "chapter_seq_start": 58,
+      "chapter_seq_end": 69,
+      "chapter_count": 12,
+      "issue_start": 469,
+      "issue_end": 572,
+      "issue_count": 104,
+      "books": [
+        {
+          "book_index": 7,
+          "title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+          "is_continuation": true
+        },
+        {
+          "book_index": 8,
+          "title": "المنطوق والمفهوم والنسخ",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 591,
+      "actual_pages": 594,
+      "file_size_mb": 3.32,
+      "bookmarks_count": 121
+    },
+    {
+      "vol": 6,
+      "vol_label_vocalized": "المُجَلَّدُ السَّادِسُ",
+      "vol_label_plain": "المجلد السادس",
+      "filename": "الشرح_الموحد_المجلد_السادس.pdf",
+      "has_introduction": false,
+      "has_matn_intro": false,
+      "has_outro": false,
+      "chapter_seq_start": 70,
+      "chapter_seq_end": 88,
+      "chapter_count": 19,
+      "issue_start": 573,
+      "issue_end": 687,
+      "issue_count": 115,
+      "books": [
+        {
+          "book_index": 8,
+          "title": "المنطوق والمفهوم والنسخ",
+          "is_continuation": true
+        },
+        {
+          "book_index": 9,
+          "title": "القياس ومباحثه",
+          "is_continuation": false
+        },
+        {
+          "book_index": 10,
+          "title": "قوادح العلة والجدل",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 612,
+      "actual_pages": 618,
+      "file_size_mb": 3.31,
+      "bookmarks_count": 140
+    },
+    {
+      "vol": 7,
+      "vol_label_vocalized": "المُجَلَّدُ السَّابِعُ",
+      "vol_label_plain": "المجلد السابع",
+      "filename": "الشرح_الموحد_المجلد_السابع.pdf",
+      "has_introduction": false,
+      "has_matn_intro": false,
+      "has_outro": true,
+      "chapter_seq_start": 89,
+      "chapter_seq_end": 105,
+      "chapter_count": 17,
+      "issue_start": 688,
+      "issue_end": 810,
+      "issue_count": 123,
+      "books": [
+        {
+          "book_index": 10,
+          "title": "قوادح العلة والجدل",
+          "is_continuation": true
+        },
+        {
+          "book_index": 11,
+          "title": "الاستدلال والاجتهاد والتقليد",
+          "is_continuation": false
+        },
+        {
+          "book_index": 12,
+          "title": "ترتيب الأدلة والتعادل والتعارض والترجيح",
+          "is_continuation": false
+        }
+      ],
+      "estimated_pages": 579,
+      "actual_pages": 586,
+      "file_size_mb": 3.25,
+      "bookmarks_count": 147
+    }
+  ],
+  "total_actual_pages": 4332
+}

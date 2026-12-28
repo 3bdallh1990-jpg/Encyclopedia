@@ -1,0 +1,2658 @@
+{
+  "batch": 10,
+  "entries": [
+    {
+      "source_sub_id": "121.1",
+      "source_confidence": "multi",
+      "targets": [
+        659,
+        660
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 4,
+        "adillah_groups": 4,
+        "proofs": 6,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 13
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "2d35cd2c877edb10"
+        ],
+        "amthilah": [
+          "07a695eaf41ff642",
+          "076be711634d75a5",
+          "e84ef9fd55c4db27"
+        ],
+        "aqwal": [
+          "94567e690973d808",
+          "4a42ab1f71cc53db",
+          "0d025aa69a44fc84",
+          "5ed1d9ea7e89a5de"
+        ],
+        "proofs": [
+          "866813252d2f5d4d",
+          "9a113395697e2d93",
+          "1d5de53f7c1dbb43",
+          "30656bef3cb5af9c",
+          "4ce5a839eadca489",
+          "8351e1ecdc8d12fd"
+        ],
+        "reasons": [
+          "1e11a12adf328d64",
+          "4f68725abcdb3ac9"
+        ],
+        "fruits": [
+          "7f95619e34cd83ad",
+          "eef4f5d6cc883061"
+        ],
+        "quyud": [
+          "00548316eeb26816",
+          "4b75e226e58349c6",
+          "e2adc2e5d1172fda",
+          "d3cea0d9b9d54340"
+        ],
+        "citations": [
+          "ff378d6b7312b5fa",
+          "5849b5beb8db2795",
+          "98d1b49da0c03db8",
+          "963579fd6287b08f",
+          "4277164772e6dfdb",
+          "ab1044981feedfca",
+          "673910fc7ff0e719",
+          "4d9569059dc66a36",
+          "c0634542750d7d7c",
+          "5dd9c739c96b03d2",
+          "504685efa043c740",
+          "d81d2071f57dfb39",
+          "77f2409b042ce010"
+        ]
+      },
+      "routed_100_percent": true,
+      "split_details": {
+        "fakk": [
+          {
+            "para_idx": 0,
+            "targets": [
+              660
+            ],
+            "mode": "auto_scored",
+            "hash": "2d35cd2c877edb10"
+          }
+        ],
+        "amthilah": [
+          {
+            "idx": 0,
+            "targets": [
+              660
+            ],
+            "hash": "07a695eaf41ff642"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              660
+            ],
+            "hash": "97b27fbb4d9fc112"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              660
+            ],
+            "hash": "333023b24c094b28"
+          }
+        ],
+        "quyud": [
+          {
+            "idx": 0,
+            "targets": [
+              660
+            ],
+            "hash": "aeb05d20cd0e1c5a"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              660
+            ],
+            "hash": "75634446bfbb4955"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              660
+            ],
+            "hash": "3ac7dd3318c42751"
+          },
+          {
+            "idx": 3,
+            "targets": [
+              660
+            ],
+            "hash": "3a5df0ca1941b5c7"
+          }
+        ],
+        "dispute": {
+          "aqwal": [
+            {
+              "idx": 0,
+              "targets": [
+                660
+              ],
+              "hash": "94567e690973d808"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                660
+              ],
+              "hash": "4a42ab1f71cc53db"
+            },
+            {
+              "idx": 2,
+              "targets": [
+                660
+              ],
+              "hash": "0d025aa69a44fc84"
+            },
+            {
+              "idx": 3,
+              "targets": [
+                660
+              ],
+              "hash": "5ed1d9ea7e89a5de"
+            }
+          ],
+          "adillah": [
+            {
+              "idx": 0,
+              "targets": [
+                660
+              ],
+              "proofs": 3,
+              "hash": "9638c71e577eb72a"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                660
+              ],
+              "proofs": 1,
+              "hash": "43be1713eaffd586"
+            },
+            {
+              "idx": 2,
+              "targets": [
+                660
+              ],
+              "proofs": 1,
+              "hash": "af3c306ac76f8934"
+            },
+            {
+              "idx": 3,
+              "targets": [
+                660
+              ],
+              "proofs": 1,
+              "hash": "25ecf7823d179472"
+            }
+          ],
+          "reasons": [
+            {
+              "idx": 0,
+              "targets": [
+                660
+              ],
+              "hash": "1e11a12adf328d64"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                660
+              ],
+              "hash": "4f68725abcdb3ac9"
+            }
+          ],
+          "fruits": [
+            {
+              "idx": 0,
+              "targets": [
+                660
+              ],
+              "hash": "7f95619e34cd83ad"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                660
+              ],
+              "hash": "eef4f5d6cc883061"
+            }
+          ],
+          "tahrir": [
+            {
+              "targets": [
+                660
+              ],
+              "hash": "99cb1ff666be3290"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source_sub_id": "121.2",
+      "source_confidence": "exact",
+      "targets": [
+        661
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 4,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "80894c9e2b02aac8"
+        ],
+        "amthilah": [
+          "60415545b36e43d0",
+          "c119e8a9609ee85d",
+          "6a29a5e5fd22bb99",
+          "f44f396bf5e33041"
+        ],
+        "aqwal": [
+          "dce441b651af6fb4",
+          "f11377538f5df845",
+          "862d905f9e31f513"
+        ],
+        "proofs": [
+          "4468417689f7a869",
+          "6bce70a7fc1d7835",
+          "8cf69304364a4001",
+          "7e7e7e9e8d13c163"
+        ],
+        "reasons": [
+          "aef43ddb1474b397",
+          "f355cf1d594cac7a"
+        ],
+        "fruits": [
+          "b785c51f9c90e4b1",
+          "bd97f18a8fa45e8a"
+        ],
+        "quyud": [
+          "452deb35a9186990",
+          "6893c381fd4edfc4",
+          "e0d04c43b1dbfa89"
+        ],
+        "citations": [
+          "7a7701f7b6e66e34",
+          "fc4cd973d51cc60e",
+          "b35cdfc9c340030a",
+          "d14e8a72a4c78dab",
+          "6645eb4579c6b087"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "121.3",
+      "source_confidence": "partial",
+      "targets": [
+        662
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "7a7d1a4aec47cb96"
+        ],
+        "amthilah": [
+          "4e400a03fa318aa2",
+          "e3bd1b297a15e264",
+          "7ef9c04a36a101fd"
+        ],
+        "aqwal": [
+          "166c9d02767c60aa",
+          "99fff95937aa8366",
+          "b544cec2d16366c4"
+        ],
+        "proofs": [
+          "92de0e10c04984ea",
+          "06c31a2e48376cf7",
+          "1f072462980677f9",
+          "5230505302d31317"
+        ],
+        "reasons": [
+          "7a808a499b778709",
+          "5bb652480ce20621"
+        ],
+        "fruits": [
+          "05c64b86fa7deb88",
+          "569035e7ecd57baa"
+        ],
+        "quyud": [
+          "684f784756685b3d",
+          "2885d059f1e1ee3d"
+        ],
+        "citations": [
+          "cde13b6d82bc5d97",
+          "4f23b9eaf32365ea",
+          "c66de9b2427e45de",
+          "7683445d3e874922",
+          "1930eef694608bc3"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "121.4",
+      "source_confidence": "partial",
+      "targets": [
+        663
+      ],
+      "counts": {
+        "fakk_paras": 5,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 4,
+        "adillah_groups": 4,
+        "proofs": 6,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 12
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "023b69fe6bae61bf",
+          "6eac092ab0ee35c2",
+          "4822e4796655d809",
+          "255544891270d5fa",
+          "34ebc752661b3dca"
+        ],
+        "amthilah": [
+          "95e6f12165282da0",
+          "18f294a278ad67c2",
+          "4dc2224937575983"
+        ],
+        "aqwal": [
+          "a560c503203b8175",
+          "61254af82781a465",
+          "dd3399d491a07a3c",
+          "1d48b1716ff92898"
+        ],
+        "proofs": [
+          "af10b4377afa83ab",
+          "d647777edf1cac86",
+          "055475c7663ad8bf",
+          "beebe526bb3bba26",
+          "1fa2f57ac51a96fd",
+          "3145be082b764fe9"
+        ],
+        "reasons": [
+          "1f0ccc5406605c83",
+          "451213dc846ec622"
+        ],
+        "fruits": [
+          "b6025fce4e11c94f",
+          "d66e949c2e601a63"
+        ],
+        "quyud": [
+          "62694031aa4a0a34",
+          "66f4cb489c8d8d00",
+          "02bceda34e3ddbdd"
+        ],
+        "citations": [
+          "e7ed6e75d05fafd2",
+          "8e6530a523195d03",
+          "ac5e0d3409179d12",
+          "7d23e784a4da10ef",
+          "5f786019987a4d82",
+          "a4d3fd4bb6cbb943",
+          "20768c319ea525a2",
+          "1289398554fa0330",
+          "e73d429bd855de62",
+          "e09a46dfa2c2754e",
+          "b51ba021cc8b7454",
+          "6dc9ab2027419899"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "122.1",
+      "source_confidence": "partial",
+      "targets": [
+        664
+      ],
+      "counts": {
+        "fakk_paras": 4,
+        "tahrir": 1,
+        "amthilah": 4,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "388071d92b5d00a7",
+          "cf64722abe9a5325",
+          "f06e6a62c8767ab4",
+          "e0ff03eb9d587770"
+        ],
+        "amthilah": [
+          "9385122a92ecb0ac",
+          "a541ceef6bc0b257",
+          "8af17fefd3a26648",
+          "3c4472c87d87016a"
+        ],
+        "aqwal": [
+          "be0ce80605ba9937",
+          "ea540bdb05259308",
+          "7d927bb35c837886"
+        ],
+        "proofs": [
+          "f359eae37f619b4c",
+          "14ac392e06ee1372",
+          "f201f1cdc482beb1",
+          "0cc24e060a980eb3"
+        ],
+        "reasons": [
+          "e6a185d2891cb2a2",
+          "27e0c731c565749a"
+        ],
+        "fruits": [
+          "355604d926fe8d66",
+          "17a3f3b96f0c0d75"
+        ],
+        "quyud": [
+          "ab2de50f13fba15b",
+          "36ce44af230d3162",
+          "16c4300e3a7e27ab"
+        ],
+        "citations": [
+          "a59da40b596e1404",
+          "c53205ae1e209be1",
+          "6a4772a336f699a4",
+          "a295138c0b1060a7",
+          "4beeb8f35d27046e"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "122.2",
+      "source_confidence": "exact",
+      "targets": [
+        665
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 6
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "782d01aea692611c"
+        ],
+        "amthilah": [
+          "b78c402627508f8d",
+          "068451cbfda25bf9",
+          "aefd7a69d9c5a1d8"
+        ],
+        "aqwal": [
+          "dc1edba851d9fe6c",
+          "261033f7ac9beee3"
+        ],
+        "proofs": [
+          "2c212b6453fbf056",
+          "cee0812c860b769c",
+          "ed8b52ff9fec8acb"
+        ],
+        "reasons": [
+          "b2c52fdda934afcd"
+        ],
+        "fruits": [
+          "7cd79db6e17c3bee",
+          "e6ffef2ee45ab198"
+        ],
+        "quyud": [
+          "c61b03dc7b9d1376",
+          "b24fc4958867afa0"
+        ],
+        "citations": [
+          "26a91f728eec9a7b",
+          "e72322551bf00415",
+          "7c6ada1df9d23b03",
+          "226bb28457e4b48a",
+          "8dacc369bd860ad3",
+          "3bb9a4e1a1a4e50d"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "122.3",
+      "source_confidence": "exact",
+      "targets": [
+        666
+      ],
+      "counts": {
+        "fakk_paras": 4,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 7
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "49bf87adedaf84c0",
+          "e641cb04f18e201e",
+          "d27861358d461270",
+          "b25529830b76dcd2"
+        ],
+        "amthilah": [
+          "08058b340e6e5c5d",
+          "34baa69ac0a32e31",
+          "44f123dd15710caa"
+        ],
+        "aqwal": [
+          "8fb649eb709e482f",
+          "1ccd86dd371a15f1"
+        ],
+        "proofs": [
+          "dcb5c169202643a3",
+          "269054ff5595a23f",
+          "44f1eb7f9d9efe8d"
+        ],
+        "reasons": [
+          "ed1d7d05b81ef10a"
+        ],
+        "fruits": [
+          "eb76037ef7846491",
+          "0167a94b4f8187e3"
+        ],
+        "quyud": [
+          "1ce8f3b717c7b2fd",
+          "ad107aebfcdc25d0"
+        ],
+        "citations": [
+          "9d4d33e38f8cff12",
+          "8908eaab9b597c02",
+          "da0e944480eb9277",
+          "84a754e085354b3d",
+          "3096aff82a287160",
+          "fda06a12f6ac63e1",
+          "38a38a4927391a77"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "122.4",
+      "source_confidence": "partial",
+      "targets": [
+        667
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 4,
+        "aqwal": 5,
+        "adillah_groups": 5,
+        "proofs": 6,
+        "reasons": 3,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "019a05fd0c15fcbe"
+        ],
+        "amthilah": [
+          "a50d728e4865be06",
+          "ff446dfebd483010",
+          "3cc2447571d662da",
+          "4c3aa7de3f536edd"
+        ],
+        "aqwal": [
+          "867ccf96d51bb441",
+          "fd657fe365ceb7b6",
+          "e1daf8edca9416d9",
+          "91bcc16fdd0350cb",
+          "614144e24a2c0229"
+        ],
+        "proofs": [
+          "851d45d943765d84",
+          "c34955075ecf151a",
+          "b6a3d4481fc8035e",
+          "d79b9d5154e71aa0",
+          "2da1781bee2ce048",
+          "a9f040e216554886"
+        ],
+        "reasons": [
+          "978d4b9fbd7afde8",
+          "319cb3aa21172c92",
+          "367341a75cf2aad0"
+        ],
+        "fruits": [
+          "530de6ba6fa2a181",
+          "c46121584c787c2c"
+        ],
+        "quyud": [
+          "63b33dbea266f83c",
+          "7f408d7a3c94e055",
+          "8a49e827ba9290a4"
+        ],
+        "citations": [
+          "75737869f7f19663",
+          "beba8dcffee58f9c",
+          "a04d00f47205502a",
+          "385b5a1e3e700340",
+          "5d6e87ac1dcdba60"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "123.1",
+      "source_confidence": "exact",
+      "targets": [
+        668
+      ],
+      "counts": {
+        "fakk_paras": 6,
+        "tahrir": 1,
+        "amthilah": 2,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "1429bf5ebf5b0cbc",
+          "8ddcdd9b2641eebd",
+          "dd34adc290c1683a",
+          "daf7d57ceaf53c9a",
+          "6959e6bb6a377267",
+          "2d9e384a59ee8625"
+        ],
+        "amthilah": [
+          "d6db2b257dd0da6c",
+          "c739a3c63a71d18b"
+        ],
+        "aqwal": [
+          "2e223f6092cdf6bd",
+          "4c385196780a0f4b"
+        ],
+        "proofs": [
+          "5872972c0c6c6127",
+          "b46ff81b8b43fd54",
+          "4c32880fdd7b7324"
+        ],
+        "reasons": [
+          "8e1cbf392f469b7e",
+          "119616c46fc4a533"
+        ],
+        "fruits": [
+          "ce89dbd3b7612b32",
+          "a067f0e83ba6112b"
+        ],
+        "quyud": [
+          "01ce5da1194eb829",
+          "53bb275ac8f592a8",
+          "5897d0137637095b"
+        ],
+        "citations": [
+          "e11d41bf97185fee",
+          "1bb9c07b53914fbd",
+          "ee0f3caf2dff47fa",
+          "bccc16745a9de4c9",
+          "71af0a42f4ed275f"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "123.2",
+      "source_confidence": "partial",
+      "targets": [
+        669
+      ],
+      "counts": {
+        "fakk_paras": 4,
+        "tahrir": 1,
+        "amthilah": 2,
+        "aqwal": 1,
+        "adillah_groups": 1,
+        "proofs": 1,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "4f5b71b87fdbaf38",
+          "394410429995cab7",
+          "b768e8f5817d40f2",
+          "74198b7bc1ff977f"
+        ],
+        "amthilah": [
+          "13c2f53790c1a478",
+          "99ab01ce505cce4f"
+        ],
+        "aqwal": [
+          "0d2ec9105c2731b7"
+        ],
+        "proofs": [
+          "7a513b33efdeedc1"
+        ],
+        "reasons": [
+          "90abf7431acd486e"
+        ],
+        "fruits": [
+          "ffdd8b09a3b7a856",
+          "90a10e3ea6bb9002"
+        ],
+        "quyud": [
+          "9c9c3db3abbed187",
+          "f67affa9d31184da"
+        ],
+        "citations": [
+          "6d5cf84e3bcd6007",
+          "0fe857e31eb66057",
+          "9108ffbae076ad52",
+          "8f78d4c9358470e5",
+          "0f817bc1256516ef"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "123.3",
+      "source_confidence": "exact",
+      "targets": [
+        670
+      ],
+      "counts": {
+        "fakk_paras": 3,
+        "tahrir": 1,
+        "amthilah": 2,
+        "aqwal": 1,
+        "adillah_groups": 1,
+        "proofs": 1,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "1be993852b4fca3e",
+          "10002ae14d984da3",
+          "160d4cc1b1283e81"
+        ],
+        "amthilah": [
+          "33a0f1fee70a9c8d",
+          "8a8cd2d8f22a5e1b"
+        ],
+        "aqwal": [
+          "caa17cab7451be90"
+        ],
+        "proofs": [
+          "70b3e772ac604990"
+        ],
+        "reasons": [
+          "f15a7cdd0c35a72a"
+        ],
+        "fruits": [
+          "b17d26cfcf4117d7",
+          "84fb469fd8fecd7c"
+        ],
+        "quyud": [
+          "46244e58c84ee5eb",
+          "e144b02b4cb6d066"
+        ],
+        "citations": [
+          "3b66a7045d9058c4",
+          "0f0c8d4b9faaa5b1",
+          "72fa61dd75e36712",
+          "2f11192801e83bf3",
+          "0f817bc1256516ef"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "123.4",
+      "source_confidence": "exact",
+      "targets": [
+        671
+      ],
+      "counts": {
+        "fakk_paras": 6,
+        "tahrir": 1,
+        "amthilah": 2,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 2,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 6
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "fbc80110b5e8b16c",
+          "308b61c4425780d9",
+          "29bee16977fc4b57",
+          "b861617c23e42ff1",
+          "6ccf60ba801ebc9e",
+          "ea0cea899d1e91ca"
+        ],
+        "amthilah": [
+          "c4725cf96baa09e1",
+          "15d8926c54c397d1"
+        ],
+        "aqwal": [
+          "a8f481dcc42883cd",
+          "32871d282d804781"
+        ],
+        "proofs": [
+          "092c521744762c7a",
+          "8690a697f100deda"
+        ],
+        "reasons": [
+          "3a9c8c3d4ea91d8e"
+        ],
+        "fruits": [
+          "5d883829575744a5",
+          "eaf8d6407870cf61"
+        ],
+        "quyud": [
+          "a473b1f05e86f0ec",
+          "588a08fbe307894c"
+        ],
+        "citations": [
+          "3b66a7045d9058c4",
+          "37265e7c2b5bf143",
+          "a120e94c2b57181f",
+          "5fc060d021aecab9",
+          "a478642504ac5d83",
+          "9e50993ff7ed628b"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "123.5",
+      "source_confidence": "partial",
+      "targets": [
+        672
+      ],
+      "counts": {
+        "fakk_paras": 10,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 5,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 6
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "8728a5375d50d07a",
+          "b08ea91a8d7272b1",
+          "5aed4d5cfe69c2e1",
+          "2f96987a763c79b2",
+          "c1235f97b78320c6",
+          "f20024d5cfb545c8",
+          "0eb30b9ed8cbdc8b",
+          "09b01dd083981407",
+          "c2572241ab761959",
+          "13f1196413d34d6d"
+        ],
+        "amthilah": [
+          "00754514ccc621d4",
+          "8a4f3c2554f80f1b",
+          "e006928f9cbfef25"
+        ],
+        "aqwal": [
+          "9b3f07c15103ce63",
+          "c3e7e60b4f436b63",
+          "0e6fa3b5eb98f09f"
+        ],
+        "proofs": [
+          "0a0cd2e8f6806122",
+          "beb9ea535bb5014f",
+          "5136bc64d5eac685",
+          "b24b80bca9f7e7e9",
+          "2985969f72e4796c"
+        ],
+        "reasons": [
+          "a19bf8639c4f16ca",
+          "59990af865f1d79a"
+        ],
+        "fruits": [
+          "002a2ed7337b2b36",
+          "0b7a91748d5407ed"
+        ],
+        "quyud": [
+          "5326caf1faa42379",
+          "898ccbaef9750d8e",
+          "da2936d80e7a20e7",
+          "5f763cbbd381ed89"
+        ],
+        "citations": [
+          "953c51503c2eea81",
+          "3fe3d2b19f2e0e72",
+          "f723770d221ae1f5",
+          "4fc1215b61569928",
+          "84bdcd156603935b",
+          "6de713cfe0e3e2c2"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "124.1",
+      "source_confidence": "exact",
+      "targets": [
+        673
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 2,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 6
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "18600d2e347a2657"
+        ],
+        "amthilah": [
+          "f230d26c30ff86c8",
+          "e8c9a4d527677aa6"
+        ],
+        "aqwal": [
+          "3d76eb8562b8f6ec",
+          "a0f7384b480bebac"
+        ],
+        "proofs": [
+          "971fda508ab68e2e",
+          "53e442cecd379ee5",
+          "1e03906f43606731"
+        ],
+        "reasons": [
+          "248eda1da6e9bee0"
+        ],
+        "fruits": [
+          "8f55e52469935b42",
+          "091d5aa2fdb04381"
+        ],
+        "quyud": [
+          "d8c0c6aa6a18b3ec",
+          "78ed0f83801bbbaa"
+        ],
+        "citations": [
+          "e5defc0ebe5c9a29",
+          "d1fe87c7ddee6722",
+          "b9eb1dabf2f79b3c",
+          "ca9ed85066a33e43",
+          "bdf27cc797d40a3b",
+          "12a27e468d15c935"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "124.2",
+      "source_confidence": "partial",
+      "targets": [
+        674
+      ],
+      "counts": {
+        "fakk_paras": 6,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 13
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "be2c61c9ce379e86",
+          "53585cae90a7d099",
+          "edaccad11cafbb3c",
+          "8c915fbc5425761c",
+          "30211be2380cb023",
+          "97636fb9b6c1b4cf"
+        ],
+        "amthilah": [
+          "90cf3f6fc5f9d862",
+          "34e4f4446a2992ed",
+          "64f3e745c4eb0c75"
+        ],
+        "aqwal": [
+          "57f2712532acb418",
+          "f59a5cbfe7905161",
+          "7c6cd28edb47c94c"
+        ],
+        "proofs": [
+          "b3ef1a13846845a6",
+          "dbf7a34e3ed2ee18",
+          "8ba34b45fb9e10d9",
+          "f5c734fbeb2f7c3a"
+        ],
+        "reasons": [
+          "402a1597b933c663",
+          "103bf779e822fd23"
+        ],
+        "fruits": [
+          "ba0f373fc7542071",
+          "7bb0b55485f5210e"
+        ],
+        "quyud": [
+          "fe41af5431ad2bf4",
+          "15a0092acdc58748"
+        ],
+        "citations": [
+          "3c18d12c395301d9",
+          "cbe51b7230b0609c",
+          "1bcac229761a2223",
+          "e97a457cb1cdd98e",
+          "84b564f96061f242",
+          "152bf02d1a3d3094",
+          "d61f4ae9592967fd",
+          "c16ac4875a319c49",
+          "97f423ca984ecf49",
+          "968f987103507056",
+          "7bd1cf60004e028a",
+          "1782529e42e8998a",
+          "f6563999cf206aa7"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "124.3",
+      "source_confidence": "partial",
+      "targets": [
+        674
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "50ff38981d2328cb"
+        ],
+        "amthilah": [
+          "f6e9b41e93de714e",
+          "1d5f539ce6d705f2",
+          "e2fd180f64768fa2"
+        ],
+        "aqwal": [
+          "137943f875b3f201",
+          "a60980b0ca9d0436",
+          "c14c21634b43facb"
+        ],
+        "proofs": [
+          "42f28f375c222d03",
+          "3a3a3a875854287a",
+          "857e9579fdd03620",
+          "fe6417ccf68177d7"
+        ],
+        "reasons": [
+          "25766ecf65afa808",
+          "1cac5f3f3ab20bd0"
+        ],
+        "fruits": [
+          "e1c2bc22d024d608",
+          "4c5116b575ca94d1"
+        ],
+        "quyud": [
+          "528629d3f5939121",
+          "5d016054cdf3f8c2",
+          "da0baba74c1f86a7",
+          "8962c1716d557da5"
+        ],
+        "citations": [
+          "b41f5db9c91cb83a",
+          "c96078ec7938cd23",
+          "0cb9c0e4fbc04451",
+          "4311e6b392e6330d",
+          "2ebd220e01b8cb05"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "124.4",
+      "source_confidence": "exact",
+      "targets": [
+        679
+      ],
+      "counts": {
+        "fakk_paras": 5,
+        "tahrir": 1,
+        "amthilah": 2,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 2,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "42fd3c0a6c8d67c5",
+          "a20866462efae503",
+          "99968d6e89629032",
+          "dbb7ffc6dffc614d",
+          "cd568291e1cdfee9"
+        ],
+        "amthilah": [
+          "10c24a0422a3eb1e",
+          "e7d0c42887d6cc84"
+        ],
+        "aqwal": [
+          "46a2f39fc9e256f2",
+          "1acd89a36e566507"
+        ],
+        "proofs": [
+          "eb4e6697bd3321e9",
+          "1330d53d191bd9dc"
+        ],
+        "reasons": [
+          "31184ea4e93103aa"
+        ],
+        "fruits": [
+          "8bdc0a5b77ae9b59",
+          "70eb609256dfa065"
+        ],
+        "quyud": [
+          "c6970be662a897fa",
+          "a73daf5cebddbda9"
+        ],
+        "citations": [
+          "5c0783ea191bf3a7",
+          "64e4622ce2fbba64",
+          "99c1044698fc7018",
+          "8e939ad3bf625b81",
+          "ba1899128a45921d"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "125.1",
+      "source_confidence": "exact",
+      "targets": [
+        680
+      ],
+      "counts": {
+        "fakk_paras": 5,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 2,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 1,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "dddff88e60db2aff",
+          "a969dccf0ea32a54",
+          "cef415c7df993005",
+          "e8d7e156ec1dd8b9",
+          "8ed51265cfce36f1"
+        ],
+        "amthilah": [
+          "e8aedb9627cd9ea6",
+          "601f1521cf0bd152",
+          "1449a6734c09ae7c"
+        ],
+        "aqwal": [
+          "7117359cf59dc1cd",
+          "4746bf4fd1fe6fa9"
+        ],
+        "proofs": [
+          "ed01248328ab204e",
+          "48f0aed58972c82a"
+        ],
+        "reasons": [
+          "612f4d94914b6867"
+        ],
+        "fruits": [
+          "234e7b096a836314",
+          "1ba56da4aac74e55"
+        ],
+        "quyud": [
+          "5aba9cd87ac73425"
+        ],
+        "citations": [
+          "a037b8be31698088",
+          "3728423e108f9a0a",
+          "18b4af7d6e4537c5",
+          "acff539c0d5cd0d3",
+          "ec508b70c91bcfca"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "125.2",
+      "source_confidence": "exact",
+      "targets": [
+        681
+      ],
+      "counts": {
+        "fakk_paras": 5,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "7e3293672cd230f7",
+          "79c777577507280f",
+          "94bf8bb99f7804b0",
+          "21ff3b742594085b",
+          "0a06dad16d858921"
+        ],
+        "amthilah": [
+          "e9cf181b2b1b7d65",
+          "8bbd7eacf850358a",
+          "3145653f6c57ee5f"
+        ],
+        "aqwal": [
+          "9f950516551aae48",
+          "f5f786f15d002311"
+        ],
+        "proofs": [
+          "849a305cd93252c3",
+          "9077a748b968f0b6",
+          "c4f66c30a6382139"
+        ],
+        "reasons": [
+          "6d1a82c527fb398d"
+        ],
+        "fruits": [
+          "a16a9baa886a5eab",
+          "c23bde3c70a07c87"
+        ],
+        "quyud": [
+          "57e5f8e95b63f2e2",
+          "89115ca203008444"
+        ],
+        "citations": [
+          "9da32987370bf734",
+          "575a423f570e8f3e",
+          "b639323b2e1d22ac",
+          "5574228be0533101",
+          "d1962c36035b6504"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "125.3",
+      "source_confidence": "exact",
+      "targets": [
+        682
+      ],
+      "counts": {
+        "fakk_paras": 7,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 2,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "caad722df363ca6d",
+          "7aed73801c40e7e6",
+          "4b7a64b1e2583c6d",
+          "7bf1580d4c8ce590",
+          "2c93fa713a2135d8",
+          "daa34fddcaf2c63b",
+          "4b8d37b6a646d4d7"
+        ],
+        "amthilah": [
+          "a607236cbc9fac33",
+          "98575af598ec866f",
+          "4776ec56cf85bf3c"
+        ],
+        "aqwal": [
+          "f291dc7cda2c6039",
+          "cbf94d162214f1fd",
+          "9933b135ff2cc417"
+        ],
+        "proofs": [
+          "919e747b3814d05c",
+          "8722ba913fca32ec",
+          "e21d4479711d8c82",
+          "3a08f32622f66960"
+        ],
+        "reasons": [
+          "f5d13affc2fbf442",
+          "204e239e3c24e14e"
+        ],
+        "fruits": [
+          "b800bcafd3dbb486",
+          "e7e6eb2a053ae090"
+        ],
+        "quyud": [
+          "5049ceb574a0eb7b",
+          "80ded4a4a6fefcd9"
+        ],
+        "citations": [
+          "ffa7fca4216c8160",
+          "1515bd3627875ed3",
+          "9ff728b689c47d39",
+          "5ba0f3975a17415a",
+          "a9118f620c092cdc"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "125.4",
+      "source_confidence": "exact",
+      "targets": [
+        683
+      ],
+      "counts": {
+        "fakk_paras": 5,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "9bda35e3c7347402",
+          "62d58b661d495d26",
+          "14926e23665d072d",
+          "cd9421c751746103",
+          "5f3508275fae88b3"
+        ],
+        "amthilah": [
+          "be098a99564d269e",
+          "a2979c07efb28a93",
+          "380e6737fc0c90f9"
+        ],
+        "aqwal": [
+          "fc44602595dd5ab1",
+          "2376d627020a9202",
+          "bcd40179ebef6110"
+        ],
+        "proofs": [
+          "41c2b532b228dd32",
+          "7d924627d2149496",
+          "aa5a65d3cd7b7f86",
+          "0e2657f61e3c950c"
+        ],
+        "reasons": [
+          "0b65eba19d776ce6",
+          "83e4f862fde71c1f"
+        ],
+        "fruits": [
+          "a8dd8ae4fddae174",
+          "5dc11f1922e6518b"
+        ],
+        "quyud": [
+          "43d564c44e4c8a96",
+          "5b54f4ffb03c350c",
+          "54ee528068be8bac",
+          "a082c89edcd1a1ce"
+        ],
+        "citations": [
+          "012bc8cc11d78a35",
+          "2109a6c9b6dc64cc",
+          "cf99e49cc6808774",
+          "2534fa6e08b83b4a",
+          "55eaa72f053b1044"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "126.1",
+      "source_confidence": "partial",
+      "targets": [
+        684
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "165117deac95b6d4"
+        ],
+        "amthilah": [
+          "710f8d3f4c679023",
+          "3c213adf33b340f1",
+          "d1eef45e0c7a5415"
+        ],
+        "aqwal": [
+          "28dfe69302a6c52a",
+          "706db5bce4555584",
+          "3f2c9cfa6fa8ab78"
+        ],
+        "proofs": [
+          "4de1922cef85e1c1",
+          "137bf9dcc3fc4d99",
+          "6e12d833175e6614",
+          "fe679a80dd97fbd1"
+        ],
+        "reasons": [
+          "50415d45060efe9f"
+        ],
+        "fruits": [
+          "55ef985ef89de6f3",
+          "bf0fbff7fede6230"
+        ],
+        "quyud": [
+          "c71aa9b6adc861ca",
+          "f8e123d32771d60a",
+          "c0bbc7b7939e2298"
+        ],
+        "citations": [
+          "b215d2c08b00b5e0",
+          "93ff62e8ed57737e",
+          "d7b2d34515215153",
+          "c89dab6ddcec551a",
+          "328168b77615b7af"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "126.2",
+      "source_confidence": "exact",
+      "targets": [
+        685
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 7
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "14ed6812fabd8607"
+        ],
+        "amthilah": [
+          "3635fdd12ed60f3b",
+          "e00da4d96802d6ad",
+          "6889c0ef137ea99b"
+        ],
+        "aqwal": [
+          "fb58311fcdb0359c",
+          "b96e4486dfe3f198"
+        ],
+        "proofs": [
+          "b417206f9441bfe9",
+          "e874006a741b3020",
+          "c4b52ac476f8b692"
+        ],
+        "reasons": [
+          "383059288bf7014c"
+        ],
+        "fruits": [
+          "6ced8296a64bb328",
+          "a4fc8bd601e17d20"
+        ],
+        "quyud": [
+          "73d30c72e0a23d79",
+          "98b38d9775e4cd4b",
+          "3a6e7c26f1eeb0f0"
+        ],
+        "citations": [
+          "7372d99b1aaf42a9",
+          "119423fa9880aa99",
+          "359ee3cddfcf5aa2",
+          "06a56042558d5239",
+          "f787fd6a7616ad90",
+          "98c94daf4e5bd960",
+          "c6f70393dfbd5c29"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "126.3",
+      "source_confidence": "partial",
+      "targets": [
+        686
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 7
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "bdf031adcba0d478"
+        ],
+        "amthilah": [
+          "c060d39dbb50d16c",
+          "bf0f4bf529dc991c",
+          "6c0188511a5a53ea"
+        ],
+        "aqwal": [
+          "c541da69d0f0daa6",
+          "1f5fba1736df6f6d",
+          "c22ab530821dd5ca"
+        ],
+        "proofs": [
+          "7583446f773ce232",
+          "14d9f4458c36d8c5",
+          "52bf0928bf7eea8e",
+          "4d0200037f9a785a"
+        ],
+        "reasons": [
+          "27e7b66cdeb89f41",
+          "b00a440e73059877"
+        ],
+        "fruits": [
+          "4f25350a1f4185ed",
+          "4def419a437ed01a"
+        ],
+        "quyud": [
+          "60f170d91021d502",
+          "c3b87777aa13c7cb",
+          "2821840c9bad335b"
+        ],
+        "citations": [
+          "e56d2f64e1bc794c",
+          "ec693df4fe91fc23",
+          "a87eee15c2f15c69",
+          "3755a1ada57a72f4",
+          "e6702d7bcb32221f",
+          "d244a27abf8cbcbe",
+          "a838e987bdbcea7d"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "126.4",
+      "source_confidence": "partial",
+      "targets": [
+        687
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 5,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 7
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "3049cfb0fe81ace9"
+        ],
+        "amthilah": [
+          "964a98758ef5b290",
+          "0ea07f14a5107d27",
+          "b8df74ab2b9f9e32"
+        ],
+        "aqwal": [
+          "d9f49e9dc5fe8240",
+          "78475e0acc3747a9",
+          "d00b889e2cd91e0b"
+        ],
+        "proofs": [
+          "341a930458f84f83",
+          "f46ff9a80cb8b7d1",
+          "5c3fb6fdf691ee2a",
+          "2dc63ca9deb6b33e",
+          "e128bcbded1a94ea"
+        ],
+        "reasons": [
+          "fece19eec5d8ef43",
+          "5a21ac97dc292581"
+        ],
+        "fruits": [
+          "a74f260d23fc6341",
+          "3c9443205d650554"
+        ],
+        "quyud": [
+          "43144c7abab22dcd",
+          "76bf24cadee19ebf",
+          "3cccf71ff849cfd9"
+        ],
+        "citations": [
+          "35a90d31158ece7e",
+          "68847739baf7aec6",
+          "35ee716864a00073",
+          "6dc828634fc978ae",
+          "58ff81fdb177eec8",
+          "ba580529566de31f",
+          "9b934e3e71010795"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "127.1",
+      "source_confidence": "exact",
+      "targets": [
+        688
+      ],
+      "counts": {
+        "fakk_paras": 4,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 12
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "276ebe9da1e2ce96",
+          "665fdda9487e53fe",
+          "f619e20d34d5ee26",
+          "a2943452d1575f02"
+        ],
+        "amthilah": [
+          "03c072d94ef073ef",
+          "0bb6c59865f2432e",
+          "970de9cd0634016b"
+        ],
+        "aqwal": [
+          "f163bd8333d44afe",
+          "0ba0c8cd515fad9c"
+        ],
+        "proofs": [
+          "fffc102a2dadd2d0",
+          "8bc837f7548b30c6",
+          "c6153ff5cd9c2212"
+        ],
+        "reasons": [
+          "4ad496bdecf16e82"
+        ],
+        "fruits": [
+          "a3d9007ab0cdb396",
+          "6d3f26dd2a91c9b6"
+        ],
+        "quyud": [
+          "b34b6ab40c60abbd",
+          "94ea8096553a1b4a",
+          "10af5e961eb9408f"
+        ],
+        "citations": [
+          "d86b592bf3e5badf",
+          "d9fd873559f8826b",
+          "8eb23fb822ff0175",
+          "32abab99b88e5368",
+          "7d2371aaf1df1dcb",
+          "2102e213fb5a3d79",
+          "9bb3c311f30c90f5",
+          "4a02277408cd1195",
+          "87d6bf57f210df38",
+          "fea528a6c55da7be",
+          "1df2ade42ef85a37",
+          "77f2409b042ce010"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "127.2",
+      "source_confidence": "exact",
+      "targets": [
+        689
+      ],
+      "counts": {
+        "fakk_paras": 4,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 3,
+        "adillah_groups": 3,
+        "proofs": 4,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 14
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "861adc5afdbc4371",
+          "cd3873c169981466",
+          "562892193b2620dd",
+          "0cda92b7ea2b4bdf"
+        ],
+        "amthilah": [
+          "e102dca7c60bd4e0",
+          "0a9e6da4186ca9dc",
+          "607592bf1a79cf68"
+        ],
+        "aqwal": [
+          "776faa58546eb3f9",
+          "03abc2b3d49fb890",
+          "b942c8b7dcca7d60"
+        ],
+        "proofs": [
+          "f41072d3d7168608",
+          "cac72a7a4dfbc7c2",
+          "1fcb3c864387b634",
+          "05bba966065fdbbc"
+        ],
+        "reasons": [
+          "f0ccafee17217845",
+          "033f947ef500da32"
+        ],
+        "fruits": [
+          "8397b1ad22ad4e70",
+          "9a7b2fca54554b6a"
+        ],
+        "quyud": [
+          "1127fc4f1faeb4bf",
+          "bd254f9d1041f168",
+          "18cc0dee7997feba"
+        ],
+        "citations": [
+          "97a9d1c8c32252af",
+          "02e533389a74cc14",
+          "8309ef315bf3b410",
+          "58d967421c583416",
+          "e21528a3e3fdb8da",
+          "ad99f38ea74efb6e",
+          "60e06ecb17648f8d",
+          "e5ce886c0b086900",
+          "9bb3c311f30c90f5",
+          "4a02277408cd1195",
+          "87d6bf57f210df38",
+          "fea528a6c55da7be",
+          "1df2ade42ef85a37",
+          "77f2409b042ce010"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "128.1",
+      "source_confidence": "multi",
+      "targets": [
+        675,
+        676,
+        677,
+        678
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 0,
+        "fruits": 2,
+        "quyud": 3,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "fee3034d5d447fdf"
+        ],
+        "amthilah": [
+          "6799aeb560d0c44c",
+          "441b02f15ae432e6",
+          "59a06712d1f41506"
+        ],
+        "aqwal": [
+          "720d627bd0c38374",
+          "36da5c116588922a"
+        ],
+        "proofs": [
+          "08bbdbf54c945038",
+          "83fe827c3a1be8d3",
+          "6087777e02cf778f"
+        ],
+        "reasons": [],
+        "fruits": [
+          "78a28ae15724ae5b",
+          "6fee5581f601c6fe"
+        ],
+        "quyud": [
+          "c72ccda3dbce17c5",
+          "7548fa496a8b8748",
+          "c534e7d84ce448de"
+        ],
+        "citations": [
+          "dd93f6fb6ed1ba05",
+          "6a6213eaf68faa0b",
+          "521eb6a50950817d",
+          "5ad95b1dd46b0e66",
+          "d293c4651253192d"
+        ]
+      },
+      "routed_100_percent": true,
+      "split_details": {
+        "fakk": [
+          {
+            "para_idx": 0,
+            "targets": [
+              675,
+              676,
+              677,
+              678
+            ],
+            "mode": "auto_lemma_sliced",
+            "slice_count": 4,
+            "hash": "fee3034d5d447fdf"
+          }
+        ],
+        "amthilah": [
+          {
+            "idx": 0,
+            "targets": [
+              676
+            ],
+            "hash": "125b29d0b95ab4c1"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              675
+            ],
+            "hash": "a8b9164bd6d31a3d"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              678
+            ],
+            "hash": "98c3d1791cafc4c0"
+          }
+        ],
+        "quyud": [
+          {
+            "idx": 0,
+            "targets": [
+              675
+            ],
+            "hash": "55a59da692f92ac6"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              678
+            ],
+            "hash": "7548fa496a8b8748"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              676
+            ],
+            "hash": "2cd005e6612ff93c"
+          }
+        ],
+        "dispute": {
+          "aqwal": [
+            {
+              "idx": 0,
+              "targets": [
+                675
+              ],
+              "hash": "720d627bd0c38374"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                675
+              ],
+              "hash": "36da5c116588922a"
+            }
+          ],
+          "adillah": [
+            {
+              "idx": 0,
+              "targets": [
+                675
+              ],
+              "proofs": 2,
+              "hash": "22dadb1a739eb36c"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                675
+              ],
+              "proofs": 1,
+              "hash": "c99f3834596ce6d8"
+            }
+          ],
+          "reasons": [],
+          "fruits": [
+            {
+              "idx": 0,
+              "targets": [
+                677
+              ],
+              "hash": "78a28ae15724ae5b"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                676
+              ],
+              "hash": "6fee5581f601c6fe"
+            }
+          ],
+          "tahrir": [
+            {
+              "targets": [
+                675
+              ],
+              "hash": "1e9ba5a11f0b3a74"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source_sub_id": "117.1",
+      "source_confidence": "multi",
+      "targets": [
+        690,
+        691,
+        692,
+        693
+      ],
+      "counts": {
+        "fakk_paras": 1,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 5,
+        "reasons": 2,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 14
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "453e9f480e28cdb4"
+        ],
+        "amthilah": [
+          "771124951f8acaee",
+          "8a4e6d80cbe71bba",
+          "653e548d62ae68b5"
+        ],
+        "aqwal": [
+          "0d0b6ef364b3ce07",
+          "eceb71597ac20e78"
+        ],
+        "proofs": [
+          "c9974f5ba5f19f94",
+          "b99f491a7aa02c48",
+          "911c94d9467bb398",
+          "e16a8c6c2c92f35d",
+          "bdec2671c850d333"
+        ],
+        "reasons": [
+          "8f185d42b34755a3",
+          "d8f2ff0ed5e8edd1"
+        ],
+        "fruits": [
+          "886ca6578a412e6e",
+          "eef9626ae1533595"
+        ],
+        "quyud": [
+          "a9494cc59f560ed9",
+          "f323eb023aae981c",
+          "7831548a927dab18",
+          "785bc72be9b5ebe1"
+        ],
+        "citations": [
+          "d4f5dcfd0d8990b5",
+          "d8bb69bb8e5fe321",
+          "15761d03a9ceb864",
+          "65d691a1b82c87e1",
+          "02c9a5eeb4adf6d2",
+          "b177ed1b9bb0c3ce",
+          "a90187346ace4ff2",
+          "4d24bf25aea82d0a",
+          "ffc181365ed4773c",
+          "30f6e53dd3761b15",
+          "29f37ddcb438f403",
+          "a3c55a22cfbb6c26",
+          "efec9aaf21433bf8",
+          "210e3b160c355818"
+        ]
+      },
+      "routed_100_percent": true,
+      "split_details": {
+        "fakk": [
+          {
+            "para_idx": 0,
+            "targets": [
+              690,
+              691,
+              692,
+              693
+            ],
+            "mode": "auto_lemma_sliced",
+            "slice_count": 4,
+            "hash": "453e9f480e28cdb4"
+          }
+        ],
+        "amthilah": [
+          {
+            "idx": 0,
+            "targets": [
+              691
+            ],
+            "hash": "37c29c84fa0f4925"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              691
+            ],
+            "hash": "3bcb7f2b7935a1f3"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              692
+            ],
+            "hash": "1551e68f61731c90"
+          }
+        ],
+        "quyud": [
+          {
+            "idx": 0,
+            "targets": [
+              692
+            ],
+            "hash": "f6e8120c376be5a0"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              692
+            ],
+            "hash": "f301826338c1623a"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              692
+            ],
+            "hash": "bcd0b484b91bc9c5"
+          },
+          {
+            "idx": 3,
+            "targets": [
+              692
+            ],
+            "hash": "1d6fc2fd843156cc"
+          }
+        ],
+        "dispute": {
+          "aqwal": [
+            {
+              "idx": 0,
+              "targets": [
+                692
+              ],
+              "hash": "0d0b6ef364b3ce07"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                692
+              ],
+              "hash": "eceb71597ac20e78"
+            }
+          ],
+          "adillah": [
+            {
+              "idx": 0,
+              "targets": [
+                692
+              ],
+              "proofs": 3,
+              "hash": "8566dbaf2f85e376"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                692
+              ],
+              "proofs": 2,
+              "hash": "6cb229dc71b2c696"
+            }
+          ],
+          "reasons": [
+            {
+              "idx": 0,
+              "targets": [
+                692
+              ],
+              "hash": "8f185d42b34755a3"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                692
+              ],
+              "hash": "d8f2ff0ed5e8edd1"
+            }
+          ],
+          "fruits": [
+            {
+              "idx": 0,
+              "targets": [
+                692
+              ],
+              "hash": "886ca6578a412e6e"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                692
+              ],
+              "hash": "eef9626ae1533595"
+            }
+          ],
+          "tahrir": [
+            {
+              "targets": [
+                692
+              ],
+              "hash": "60aa11aea03bb684"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source_sub_id": "117.2",
+      "source_confidence": "multi",
+      "targets": [
+        697,
+        698
+      ],
+      "counts": {
+        "fakk_paras": 5,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 11
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "af4bc6c972875714",
+          "94cf80e59d347ca6",
+          "8f690b19b4b095ad",
+          "b0c3658676f9c293",
+          "de1903e4aa008a0e"
+        ],
+        "amthilah": [
+          "a1c579f14c2f9712",
+          "595116eeb0b27120",
+          "c0a3c7c9d5455b50"
+        ],
+        "aqwal": [
+          "da2948fc75ea0a79",
+          "d48ce285edd35772"
+        ],
+        "proofs": [
+          "284f500292718256",
+          "fa2b2439b193a470",
+          "02375b4905469663"
+        ],
+        "reasons": [
+          "b248e26bb344a27d"
+        ],
+        "fruits": [
+          "cf275394774ce69d",
+          "a34297862a032feb"
+        ],
+        "quyud": [
+          "2446ff8b95d5f66b",
+          "3521785664ff890f",
+          "58c91008e110ef3c",
+          "5d53e37873da83b6"
+        ],
+        "citations": [
+          "e8b61345093cf71d",
+          "c2694a2ec1b0a0aa",
+          "1a34c74398a9ed05",
+          "ec3cc54842500a59",
+          "dd04e297c97e6da5",
+          "ada582e4a7a4bad2",
+          "3728423e108f9a0a",
+          "69e933ab2c1b4eab",
+          "7ec603499b98652c",
+          "f56d8804cb497316",
+          "4925276b787327b2"
+        ]
+      },
+      "routed_100_percent": true,
+      "split_details": {
+        "fakk": [
+          {
+            "para_idx": 0,
+            "targets": [
+              697
+            ],
+            "mode": "auto_scored",
+            "hash": "af4bc6c972875714"
+          },
+          {
+            "para_idx": 1,
+            "targets": [
+              697
+            ],
+            "mode": "auto_scored",
+            "hash": "94cf80e59d347ca6"
+          },
+          {
+            "para_idx": 2,
+            "targets": [
+              697
+            ],
+            "mode": "auto_scored",
+            "hash": "8f690b19b4b095ad"
+          },
+          {
+            "para_idx": 3,
+            "targets": [
+              698
+            ],
+            "mode": "auto_scored",
+            "hash": "b0c3658676f9c293"
+          },
+          {
+            "para_idx": 4,
+            "targets": [
+              697
+            ],
+            "mode": "auto_scored",
+            "hash": "de1903e4aa008a0e"
+          }
+        ],
+        "amthilah": [
+          {
+            "idx": 0,
+            "targets": [
+              697
+            ],
+            "hash": "a1c579f14c2f9712"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              697
+            ],
+            "hash": "832a2ebc3f3adb30"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              698
+            ],
+            "hash": "0d3db2527c5cf7e4"
+          }
+        ],
+        "quyud": [
+          {
+            "idx": 0,
+            "targets": [
+              697
+            ],
+            "hash": "bb7b2979d191ff9e"
+          },
+          {
+            "idx": 1,
+            "targets": [
+              698
+            ],
+            "hash": "87b3b69905a57d49"
+          },
+          {
+            "idx": 2,
+            "targets": [
+              697
+            ],
+            "hash": "af588750d4ae3bea"
+          },
+          {
+            "idx": 3,
+            "targets": [
+              697
+            ],
+            "hash": "f7c362dec5be85ca"
+          }
+        ],
+        "dispute": {
+          "aqwal": [
+            {
+              "idx": 0,
+              "targets": [
+                698
+              ],
+              "hash": "da2948fc75ea0a79"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                698
+              ],
+              "hash": "d48ce285edd35772"
+            }
+          ],
+          "adillah": [
+            {
+              "idx": 0,
+              "targets": [
+                698
+              ],
+              "proofs": 2,
+              "hash": "60fdf3d4813da79a"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                698
+              ],
+              "proofs": 1,
+              "hash": "d7d6d5ae08d10afa"
+            }
+          ],
+          "reasons": [
+            {
+              "idx": 0,
+              "targets": [
+                698
+              ],
+              "hash": "b248e26bb344a27d"
+            }
+          ],
+          "fruits": [
+            {
+              "idx": 0,
+              "targets": [
+                697
+              ],
+              "hash": "cf275394774ce69d"
+            },
+            {
+              "idx": 1,
+              "targets": [
+                697
+              ],
+              "hash": "a34297862a032feb"
+            }
+          ],
+          "tahrir": [
+            {
+              "targets": [
+                698
+              ],
+              "hash": "796f5a77e6d003d8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source_sub_id": "117.3",
+      "source_confidence": "partial",
+      "targets": [
+        705
+      ],
+      "counts": {
+        "fakk_paras": 5,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 2,
+        "adillah_groups": 2,
+        "proofs": 3,
+        "reasons": 1,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "f2d74e3d3f038a08",
+          "e778f42ba0541081",
+          "40e192bfc517f632",
+          "101f04d3e4957426",
+          "5b7983e54a13abf9"
+        ],
+        "amthilah": [
+          "ffcaade281f3361b",
+          "25c2b4129d9df2dc",
+          "c2d62a02768bce31"
+        ],
+        "aqwal": [
+          "d39f296cabe20d8c",
+          "076077eafa85d4ea"
+        ],
+        "proofs": [
+          "cae77b572971f554",
+          "23944ccbf93cbd38",
+          "4c30a90572730dba"
+        ],
+        "reasons": [
+          "16765c5c59689153"
+        ],
+        "fruits": [
+          "caf4a0312ab2e27c",
+          "ede1b6606d1e373f"
+        ],
+        "quyud": [
+          "71bdeaad1f14d00b",
+          "309a05aeca133c2f",
+          "66b13b0055bed0a8",
+          "0347f9674b7960c8"
+        ],
+        "citations": [
+          "a393b07a42d89eb3",
+          "bdf662654b107de7",
+          "e750aa6c1769034c",
+          "d13c8af52ff0e698",
+          "5fb1f2daaedc5908"
+        ]
+      },
+      "routed_100_percent": true
+    },
+    {
+      "source_sub_id": "117.4",
+      "source_confidence": "partial",
+      "targets": [
+        708
+      ],
+      "counts": {
+        "fakk_paras": 4,
+        "tahrir": 1,
+        "amthilah": 3,
+        "aqwal": 1,
+        "adillah_groups": 1,
+        "proofs": 3,
+        "reasons": 0,
+        "fruits": 2,
+        "quyud": 4,
+        "citations": 5
+      },
+      "unit_hashes": {
+        "fakk_paras": [
+          "27a2215adb3961c4",
+          "6ecec7fab8abfb22",
+          "8be8ad6bd963db5f",
+          "8d3e1f69c9c2ae26"
+        ],
+        "amthilah": [
+          "588dfb06abf3a149",
+          "f0e0a95bb23b7dee",
+          "b2d0cde486718174"
+        ],
+        "aqwal": [
+          "b1204c640dcfd1b4"
+        ],
+        "proofs": [
+          "ba11f7f4492993cb",
+          "8c51e216cd506e39",
+          "38d71a9887d54180"
+        ],
+        "reasons": [],
+        "fruits": [
+          "6c4763506a694900",
+          "a8f623a8b5545b23"
+        ],
+        "quyud": [
+          "e9d995da46269e16",
+          "3d0f1e0492039f7c",
+          "a95cdc2e830f5184",
+          "99611c3ae21e8694"
+        ],
+        "citations": [
+          "e023ea6e120a405a",
+          "8951bb871a4148c2",
+          "9e7fd947cb0d5cc2",
+          "04abec98d6a74836",
+          "f6543e952ecb93fb"
+        ]
+      },
+      "routed_100_percent": true
+    }
+  ],
+  "xrefs": []
+}

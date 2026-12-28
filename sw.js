@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v16';
+const CACHE_NAME = 'encyclopedia-v17';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
@@ -33,8 +33,8 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(e.request));
     return;
   }
-  const isTatawwurData = url.includes('/data/tatawwur/') || url.includes('/data/tatawwur-ui.js');
-  if (e.request.mode === 'navigate' || e.request.destination === 'document' || isTatawwurData) {
+  const isDynamicData = url.includes('/data/tatawwur/') || url.includes('/data/tatawwur-ui.js') || url.includes('/data/mutairi_810/') || url.includes('/data/mutairi-810-sharh-ui.js');
+  if (e.request.mode === 'navigate' || e.request.destination === 'document' || isDynamicData) {
     e.respondWith(
       fetch(e.request, { cache: 'no-cache' })
         .then((res) => {

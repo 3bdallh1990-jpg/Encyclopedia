@@ -1,0 +1,103 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 408,
+  "book_index": 6,
+  "book_or_bab": "الأمر والنهي والعموم والخصوص",
+  "chapter_or_fasl": "باب في العموم والخصوص",
+  "printed_pages": [
+    144
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "للعموم صيغة خاصة به",
+  "title": "ثبوت صيغة تخص العموم حقيقةً فيه ومجازًا في الخصوص",
+  "matn_text": "وَلِلْعُمُومِ: صِيغَةٌ تَخُصُّهُ: (1) حَقِيقَةٌ: فِيهِ. (2) مَجَازٌ: فِي الخُصُوصِ.",
+  "sub_items": [
+    {
+      "code": "408.1",
+      "mutairi_marker": "(1)",
+      "text": "حَقِيقَةٌ: فِيهِ.",
+      "children": []
+    },
+    {
+      "code": "408.2",
+      "mutairi_marker": "(2)",
+      "text": "مَجَازٌ: فِي الخُصُوصِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
+  "covered_sub_items": [
+    "408.1",
+    "408.2"
+  ],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلِلْعُمُومِ: صِيغَةٌ تَخُصُّهُ: (1) حَقِيقَةٌ: فِيهِ. (2) مَجَازٌ: فِي الخُصُوصِ.",
+      "fakk_al_ibarah": "الثانية: «وللعموم صيغةٌ تخصه حقيقةٌ فيه مجازٌ في الخصوص» أي أن في لسان العرب ألفاظاً وصيغاً موضوعةً لإفادة العموم خاصةً به، تدل عليه بطريق الحقيقة، فإذا استُعملت في الخصوص كانت مجازاً.",
+      "tahrir_mahall_al_niza": "هذا الموضع من المتن مقرر في بيان الحدّ أو القاعدة المتفق عليها بين الأصحاب دون خلاف أصولي مستقل.",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "المقرر المعتمد في المذهب الحنبلي هو ما جزم به المصنف في المتن.",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "مسألة تعريفية أو متفق عليها في هذا الموضع من المتن لا يُحكى فيها خلاف أصولي مستقل.",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "تظهر فائدة هذه المسألة في ضبط المصطلح الأصولي وتحرير مراد المصنف في أبواب الكتاب.",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": [
+      {
+        "bookKey": "tahbir",
+        "book": "التحبير شرح التحرير في أصول الفقه",
+        "vol": 5,
+        "pages": "2323–2326، 2337–2338",
+        "pdfPages": "2323–2326، 2337–2338"
+      },
+      {
+        "bookKey": "ithaf",
+        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
+        "vol": 6,
+        "pages": "10، 17–18، 32",
+        "pdfPages": "10، 17–18، 32"
+      },
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 3,
+        "pages": "105–111"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "461–462"
+      },
+      {
+        "bookKey": "uddah",
+        "book": "العدة في أصول الفقه",
+        "vol": 2,
+        "pages": "496"
+      },
+      {
+        "bookKey": "ibn_muflih",
+        "book": "أصول الفقه لابن مفلح",
+        "vol": 2,
+        "pages": "749–751"
+      }
+    ]
+  }
+}

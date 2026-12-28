@@ -1,0 +1,108 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 55,
+  "book_index": 2,
+  "book_or_bab": "مباحث اللغة والدلالة",
+  "chapter_or_fasl": "فصل في مباحث اللغة",
+  "printed_pages": [
+    36
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "إطلاقات المفرد / إطلاقات الكلمة / إطلاقات الكلام",
+  "title": "إطلاقات «المفرد» و«الكلمة» و«الكلام»",
+  "matn_text": "وَيُرَادُ: (1) بِمُفْرَدٍ: 1) مُقَابِلُهَا. 2) وَمُقَابِلُ مُثَنًّى وَجَمْعٍ. 3) وَمُقَابِلُ مُرَكَّبٍ. (2) وَبِكَلِمَةٍ: الكَلَامُ. (3) وَبِهِ: 1) الكَلِمَةُ. 2) وَالكَلِمُ الَّذِي لَمْ يُفِدْ.",
+  "sub_items": [
+    {
+      "code": "55.1",
+      "mutairi_marker": "(1)",
+      "text": "إطلاقات المفرد — بِمُفْرَدٍ:",
+      "children": [
+        {
+          "code": "55.1.1",
+          "mutairi_marker": "1)",
+          "text": "مُقَابِلُهَا (مقابل الجملة).",
+          "children": []
+        },
+        {
+          "code": "55.1.2",
+          "mutairi_marker": "2)",
+          "text": "وَمُقَابِلُ مُثَنًّى وَجَمْعٍ.",
+          "children": []
+        },
+        {
+          "code": "55.1.3",
+          "mutairi_marker": "3)",
+          "text": "وَمُقَابِلُ مُرَكَّبٍ.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "code": "55.2",
+      "mutairi_marker": "(2)",
+      "text": "إطلاقات الكلمة — وَبِكَلِمَةٍ: الكَلَامُ.",
+      "children": []
+    },
+    {
+      "code": "55.3",
+      "mutairi_marker": "(3)",
+      "text": "إطلاقات الكلام — وَبِهِ:",
+      "children": [
+        {
+          "code": "55.3.1",
+          "mutairi_marker": "1)",
+          "text": "الكَلِمَةُ.",
+          "children": []
+        },
+        {
+          "code": "55.3.2",
+          "mutairi_marker": "2)",
+          "text": "وَالكَلِمُ الَّذِي لَمْ يُفِدْ.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "55.1",
+    "55.1.1",
+    "55.1.2",
+    "55.1.3",
+    "55.2",
+    "55.3",
+    "55.3.1",
+    "55.3.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيُرَادُ: (1) بِمُفْرَدٍ: 1) مُقَابِلُهَا. 2) وَمُقَابِلُ مُثَنًّى وَجَمْعٍ. 3) وَمُقَابِلُ مُرَكَّبٍ. (2) وَبِكَلِمَةٍ: الكَلَامُ. (3) وَبِهِ: 1) الكَلِمَةُ. 2) وَالكَلِمُ الَّذِي لَمْ يُفِدْ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

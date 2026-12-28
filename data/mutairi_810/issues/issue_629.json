@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 629,
+  "book_index": 9,
+  "book_or_bab": "القياس ومباحثه",
+  "chapter_or_fasl": "مسالك العلة — المسلك الثالث: السبر والتقسيم",
+  "printed_pages": [
+    211
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "",
+  "title": "ثبوت العلة لكل حكم شرعي تفضلًا من الله تعالى",
+  "matn_text": "وَلِكُلِّ حُكْمٍ: عِلَّةٌ تَفَضُّلًا.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلِكُلِّ حُكْمٍ: عِلَّةٌ تَفَضُّلًا.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

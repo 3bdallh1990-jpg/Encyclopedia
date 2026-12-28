@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 252,
+  "book_index": 4,
+  "book_or_bab": "الأدلة المتفق عليها",
+  "chapter_or_fasl": "باب في الدليل الثاني السنة",
+  "printed_pages": [
+    92
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "المعصية قبل البعثة",
+  "title": "حكم وقوع المعصية من النبي قبل البعثة عقلًا",
+  "matn_text": "وَلَا تَمْتَنِعُ عَقْلًا مَعْصِيَةٌ قَبْلَ البَعْثَةِ.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلَا تَمْتَنِعُ عَقْلًا مَعْصِيَةٌ قَبْلَ البَعْثَةِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 745,
+  "book_index": 11,
+  "book_or_bab": "الاستدلال والاجتهاد والتقليد",
+  "chapter_or_fasl": "باب في أحكام الاجتهاد — فصل في نقض الحكم وتغير الاجتهاد وحكم المقلد",
+  "printed_pages": [
+    260,
+    261
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "هل يصح حكم المقلد؟",
+  "title": "صحة حكم المقلد ونقض ما خالف فيه مذهب إمامه، وحكم مخالفة المفتي نص إمامه",
+  "matn_text": "وَيَصِحُّ فِي قَوْلٍ: حُكْمُ مُقَلِّدٍ. وَيُنْقَضُ فِي قَوْلٍ: مَا خَالَفَ فِيهِ مَذْهَبَ إِمَامِهِ. وَفِي قَوْلٍ: مُخَالَفَةُ المُفْتِي نَصَّ إِمَامِهِ كَمُخَالَفَةِ نَصِّ الشَّارِعِ.",
+  "sub_items": [
+    {
+      "code": "745.1",
+      "mutairi_marker": "",
+      "text": "صحة حكم المقلد في قول: وَيَصِحُّ فِي قَوْلٍ: حُكْمُ مُقَلِّدٍ.",
+      "children": []
+    },
+    {
+      "code": "745.2",
+      "mutairi_marker": "",
+      "text": "نقض ما خالف فيه مذهب إمامه في قول: وَيُنْقَضُ فِي قَوْلٍ: مَا خَالَفَ فِيهِ مَذْهَبَ إِمَامِهِ.",
+      "children": []
+    },
+    {
+      "code": "745.3",
+      "mutairi_marker": "",
+      "text": "مخالفة المفتي نص إمامه في قول: وَفِي قَوْلٍ: مُخَالَفَةُ المُفْتِي نَصَّ إِمَامِهِ كَمُخَالَفَةِ نَصِّ الشَّارِعِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "745.1",
+    "745.2",
+    "745.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيَصِحُّ فِي قَوْلٍ: حُكْمُ مُقَلِّدٍ. وَيُنْقَضُ فِي قَوْلٍ: مَا خَالَفَ فِيهِ مَذْهَبَ إِمَامِهِ. وَفِي قَوْلٍ: مُخَالَفَةُ المُفْتِي نَصَّ إِمَامِهِ كَمُخَالَفَةِ نَصِّ الشَّارِعِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

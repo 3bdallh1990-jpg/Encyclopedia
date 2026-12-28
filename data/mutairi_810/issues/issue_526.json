@@ -1,0 +1,101 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 526,
+  "book_index": 7,
+  "book_or_bab": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+  "chapter_or_fasl": "باب في الظاهر والتأويل",
+  "printed_pages": [
+    177
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "حد التأويل الصحيح",
+  "title": "تعريف التأويل الصحيح",
+  "matn_text": "وَزِدْ لِصَحِيحِهِ: بِدَلِيلٍ يُصَيِّرُهُ رَاجِحًا.",
+  "sub_items": [],
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَزِدْ لِصَحِيحِهِ: بِدَلِيلٍ يُصَيِّرُهُ رَاجِحًا.",
+      "fakk_al_ibarah": "«وزِدْ لصحيحهِ: بدليلٍ يُصيّرُه راجحاً» أي إن أردت حدّ التأويل الصحيح المقبول زدتَ قيد الدليل المرجّح الذي يصير به المعنى المرجوح أغلب على الظن من الظاهر.",
+      "tahrir_mahall_al_niza": "هذا الموضع من المتن مقرر في بيان الحدّ أو القاعدة المتفق عليها بين الأصحاب دون خلاف أصولي مستقل.",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "المقرر المعتمد في المذهب الحنبلي هو ما جزم به المصنف في المتن.",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "مسألة تعريفية أو متفق عليها في هذا الموضع من المتن لا يُحكى فيها خلاف أصولي مستقل.",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "تظهر فائدة هذه المسألة في ضبط المصطلح الأصولي وتحرير مراد المصنف في أبواب الكتاب.",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": [
+      {
+        "bookKey": "tahbir",
+        "book": "التحبير شرح التحرير في أصول الفقه",
+        "vol": 6,
+        "pages": "2847–2851",
+        "pdfPages": "2847–2851"
+      },
+      {
+        "bookKey": "ithaf",
+        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
+        "vol": 5,
+        "pages": "80–87",
+        "pdfPages": "80–87"
+      },
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 3,
+        "pages": "459–462"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "574–576"
+      },
+      {
+        "bookKey": "ibn_muflih",
+        "book": "أصول الفقه لابن مفلح",
+        "vol": 3,
+        "pages": "1044–1045"
+      },
+      {
+        "bookKey": "tahbir",
+        "book": "التحبير شرح التحرير في أصول الفقه",
+        "vol": 6,
+        "pages": "2848–2851",
+        "pdfPages": "2848–2851"
+      },
+      {
+        "bookKey": "ithaf",
+        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
+        "vol": 5,
+        "pages": "83–91",
+        "pdfPages": "83–91"
+      },
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 3,
+        "pages": "460–462"
+      }
+    ]
+  }
+}

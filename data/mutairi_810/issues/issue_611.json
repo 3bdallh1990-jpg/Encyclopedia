@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 611,
+  "book_index": 9,
+  "book_or_bab": "القياس ومباحثه",
+  "chapter_or_fasl": "فصل في شروط العلة",
+  "printed_pages": [
+    203
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "تعليل الحكم بعلة زالت وإذا عادت يعود",
+  "title": "حكم تعليل الحكم بعلة زالت بحيث يعود الحكم إذا عادت",
+  "matn_text": "وَتَعْلِيلُهُ بِعِلَّةٍ زَالَتْ، وَإِذَا عَادَتْ عَادَ: فِيهِ نَظَرٌ.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَتَعْلِيلُهُ بِعِلَّةٍ زَالَتْ، وَإِذَا عَادَتْ عَادَ: فِيهِ نَظَرٌ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

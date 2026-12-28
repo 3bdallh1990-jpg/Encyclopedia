@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 704,
+  "book_index": 10,
+  "book_or_bab": "قوادح العلة والجدل",
+  "chapter_or_fasl": "فصل في الجدل",
+  "printed_pages": [
+    246
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "عزو الحديث",
+  "title": "عدم كفاية عزو الحديث إلى غير أهله في المناظرة",
+  "matn_text": "وَلَا يَكْفِي عَزْوُ حَدِيثٍ إِلَى غَيْرِ أَهْلِهِ.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلَا يَكْفِي عَزْوُ حَدِيثٍ إِلَى غَيْرِ أَهْلِهِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

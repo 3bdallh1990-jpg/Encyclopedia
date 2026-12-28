@@ -1,0 +1,86 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 613,
+  "book_index": 9,
+  "book_or_bab": "القياس ومباحثه",
+  "chapter_or_fasl": "فصل فيما لا يشترط في العلة",
+  "printed_pages": [
+    204
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "ما لا يشترط في العلة",
+  "title": "ما لا يُشترط في العلة (القطع، وانتفاء مخالفة مذهب صحابي، والنص أو الإجماع عليها)",
+  "matn_text": "لا يُشْتَرَطُ: (1) القَطْعُ: 1) بِحُكْمِ الأَصْلِ. 2) وَلَا بِوُجُودِهَا فِي الفَرْعِ. (2) وَلَا انْتِفَاءُ مُخَالَفَةِ مَذْهَبِ صَحَابِيٍّ إِنْ لَمْ يَكُنْ حُجَّةً. (3) وَلَا النَّصُّ عَلَيْهَا، أَوِ الإِجْمَاعُ عَلَى تَعْلِيلِهِ.",
+  "sub_items": [
+    {
+      "code": "613.1",
+      "mutairi_marker": "(1)",
+      "text": "القَطْعُ:",
+      "children": [
+        {
+          "code": "613.1.1",
+          "mutairi_marker": "1)",
+          "text": "بِحُكْمِ الأَصْلِ.",
+          "children": []
+        },
+        {
+          "code": "613.1.2",
+          "mutairi_marker": "2)",
+          "text": "وَلَا بِوُجُودِهَا فِي الفَرْعِ.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "code": "613.2",
+      "mutairi_marker": "(2)",
+      "text": "وَلَا انْتِفَاءُ مُخَالَفَةِ مَذْهَبِ صَحَابِيٍّ إِنْ لَمْ يَكُنْ حُجَّةً.",
+      "children": []
+    },
+    {
+      "code": "613.3",
+      "mutairi_marker": "(3)",
+      "text": "وَلَا النَّصُّ عَلَيْهَا، أَوِ الإِجْمَاعُ عَلَى تَعْلِيلِهِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "613.1",
+    "613.1.1",
+    "613.1.2",
+    "613.2",
+    "613.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "لا يُشْتَرَطُ: (1) القَطْعُ: 1) بِحُكْمِ الأَصْلِ. 2) وَلَا بِوُجُودِهَا فِي الفَرْعِ. (2) وَلَا انْتِفَاءُ مُخَالَفَةِ مَذْهَبِ صَحَابِيٍّ إِنْ لَمْ يَكُنْ حُجَّةً. (3) وَلَا النَّصُّ عَلَيْهَا، أَوِ الإِجْمَاعُ عَلَى تَعْلِيلِهِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

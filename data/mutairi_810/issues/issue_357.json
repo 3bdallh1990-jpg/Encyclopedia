@@ -1,0 +1,85 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 357,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في مستند الصحابي وغيره",
+  "printed_pages": [
+    127
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "جواز: أجزت لك مجازاتي. ونحوه / من تجوز له الإجازة",
+  "title": "الإجازة بالمجاز به ومن تجوز لهم الإجازة",
+  "matn_text": "وَتَجُوزُ إِجَازَةُ: (1) بِمُجَازٍ بِهِ. (2) وَلِطِفْلٍ. (3) وَمَجْنُونٍ. (4) وَغَائِبٍ. (5) وَكَافِرٍ.",
+  "sub_items": [
+    {
+      "code": "357.1",
+      "mutairi_marker": "(1)",
+      "text": "بِمُجَازٍ بِهِ.",
+      "children": []
+    },
+    {
+      "code": "357.2",
+      "mutairi_marker": "(2)",
+      "text": "وَلِطِفْلٍ.",
+      "children": []
+    },
+    {
+      "code": "357.3",
+      "mutairi_marker": "(3)",
+      "text": "وَمَجْنُونٍ.",
+      "children": []
+    },
+    {
+      "code": "357.4",
+      "mutairi_marker": "(4)",
+      "text": "وَغَائِبٍ.",
+      "children": []
+    },
+    {
+      "code": "357.5",
+      "mutairi_marker": "(5)",
+      "text": "وَكَافِرٍ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "357.1",
+    "357.2",
+    "357.3",
+    "357.4",
+    "357.5"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَتَجُوزُ إِجَازَةُ: (1) بِمُجَازٍ بِهِ. (2) وَلِطِفْلٍ. (3) وَمَجْنُونٍ. (4) وَغَائِبٍ. (5) وَكَافِرٍ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

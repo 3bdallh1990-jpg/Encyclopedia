@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 352,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في مستند الصحابي وغيره",
+  "printed_pages": [
+    124
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "",
+  "title": "حكم قول غير الصحابي «يرفعه» ونحوه وقول التابعي «أُمرنا» ونحوه",
+  "matn_text": "وَقَوْلُ: 1) غَيْرِ صَحَابِيٍّ: عَنْهُ: «يَرْفَعُهُ»، أَوْ «يَنْمِيهِ»، أَوْ «يَبْلُغُ بِهِ»، أَوْ «رِوَايَةً»: كَمَرْفُوعٍ صَرِيحًا. 2) وَتَابِعِيٍّ: «أُمِرْنَا»، وَ«نُهِينَا»، وَ«مِنَ السُّنَّةِ»، وَ«كَانُوا يَفْعَلُونَ»: كَصَحَابِيٍّ حُجَّةً.",
+  "sub_items": [
+    {
+      "code": "352.1",
+      "mutairi_marker": "1)",
+      "text": "غَيْرِ صَحَابِيٍّ: عَنْهُ: «يَرْفَعُهُ»، أَوْ «يَنْمِيهِ»، أَوْ «يَبْلُغُ بِهِ»، أَوْ «رِوَايَةً»: كَمَرْفُوعٍ صَرِيحًا.",
+      "children": []
+    },
+    {
+      "code": "352.2",
+      "mutairi_marker": "2)",
+      "text": "وَتَابِعِيٍّ: «أُمِرْنَا»، وَ«نُهِينَا»، وَ«مِنَ السُّنَّةِ»، وَ«كَانُوا يَفْعَلُونَ»: كَصَحَابِيٍّ حُجَّةً.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "352.1",
+    "352.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَقَوْلُ: 1) غَيْرِ صَحَابِيٍّ: عَنْهُ: «يَرْفَعُهُ»، أَوْ «يَنْمِيهِ»، أَوْ «يَبْلُغُ بِهِ»، أَوْ «رِوَايَةً»: كَمَرْفُوعٍ صَرِيحًا. 2) وَتَابِعِيٍّ: «أُمِرْنَا»، وَ«نُهِينَا»، وَ«مِنَ السُّنَّةِ»، وَ«كَانُوا يَفْعَلُونَ»: كَصَحَابِيٍّ حُجَّةً.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

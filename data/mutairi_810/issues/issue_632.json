@@ -1,0 +1,78 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 632,
+  "book_index": 9,
+  "book_or_bab": "القياس ومباحثه",
+  "chapter_or_fasl": "مسالك العلة — المسلك الرابع: المناسبة",
+  "printed_pages": [
+    212
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "لحصول المقصود من شرع الحكم مراتب",
+  "title": "مراتب حصول المقصود من شرع الحكم الأربعة (العلم، والظن، والشك، والتوهم)",
+  "matn_text": "وَالمَقْصُودُ مِنْ شَرْعِ الحُكْمِ: قَدْ: 1) يُعْلَمُ حُصُولُهُ، كَبَيْعٍ. 2) أَوْ: يُظَنُّ، كَقِصَاصٍ. 3) أَوْ: يُشَكُّ فِيهِ، كَحَدِّ خَمْرٍ. 4) أَوْ: يُتَوَهَّمُ، كَنِكَاحِ آيِسَةٍ لِلتَّوَالُدِ.",
+  "sub_items": [
+    {
+      "code": "632.1",
+      "mutairi_marker": "1)",
+      "text": "يُعْلَمُ حُصُولُهُ، كَبَيْعٍ.",
+      "children": []
+    },
+    {
+      "code": "632.2",
+      "mutairi_marker": "2)",
+      "text": "أَوْ: يُظَنُّ، كَقِصَاصٍ.",
+      "children": []
+    },
+    {
+      "code": "632.3",
+      "mutairi_marker": "3)",
+      "text": "أَوْ: يُشَكُّ فِيهِ، كَحَدِّ خَمْرٍ.",
+      "children": []
+    },
+    {
+      "code": "632.4",
+      "mutairi_marker": "4)",
+      "text": "أَوْ: يُتَوَهَّمُ، كَنِكَاحِ آيِسَةٍ لِلتَّوَالُدِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "632.1",
+    "632.2",
+    "632.3",
+    "632.4"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَالمَقْصُودُ مِنْ شَرْعِ الحُكْمِ: قَدْ: 1) يُعْلَمُ حُصُولُهُ، كَبَيْعٍ. 2) أَوْ: يُظَنُّ، كَقِصَاصٍ. 3) أَوْ: يُشَكُّ فِيهِ، كَحَدِّ خَمْرٍ. 4) أَوْ: يُتَوَهَّمُ، كَنِكَاحِ آيِسَةٍ لِلتَّوَالُدِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

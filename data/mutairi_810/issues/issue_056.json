@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 56,
+  "book_index": 2,
+  "book_or_bab": "مباحث اللغة والدلالة",
+  "chapter_or_fasl": "فصل في مباحث اللغة",
+  "printed_pages": [
+    36
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "مسمى الكلام والقول عند الإطلاق",
+  "title": "مسمى «الكلام» و«القول» عند الإطلاق (اللفظ والمعنى معًا)",
+  "matn_text": "وَتَنَاوُلُ «الكَلَامِ» وَ«القَوْلِ» عِنْدَ الإِطْلَاقِ: لِلَّفْظِ وَالمَعْنَى جَمِيعًا، كَـ: «الإِنْسَانِ»: لِلرُّوحِ وَالبَدَنِ.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَتَنَاوُلُ «الكَلَامِ» وَ«القَوْلِ» عِنْدَ الإِطْلَاقِ: لِلَّفْظِ وَالمَعْنَى جَمِيعًا، كَـ: «الإِنْسَانِ»: لِلرُّوحِ وَالبَدَنِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

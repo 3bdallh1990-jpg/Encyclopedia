@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 173,
+  "book_index": 3,
+  "book_or_bab": "الأحكام الشرعية",
+  "chapter_or_fasl": "فصل في الحكم التكليفي الثاني: الحرام",
+  "printed_pages": [
+    71
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "اشتباه محرم بمباح",
+  "title": "حكم اشتباه المحرم بالمباح وتفريع طلاق إحدى المرأتين مبهمة أو معينة منسية",
+  "matn_text": "وَلَوْ اشْتَبَهَ مُحَرَّمٌ بِمُبَاحٍ: وَجَبَ الكَفُّ، وَلَا يَحْرُمُ المُبَاحُ. وَلَوْ طَلَّقَ إِحْدَى امْرَأَتَيْهِ، مُبْهَمَةً أَوْ مُعَيَّنَةً وَأُنْسِيَهَا: وَجَبَ الكَفُّ إِلَى القُرْعَةِ.",
+  "sub_items": [
+    {
+      "code": "173.1",
+      "mutairi_marker": "",
+      "text": "وَلَوْ اشْتَبَهَ مُحَرَّمٌ بِمُبَاحٍ: وَجَبَ الكَفُّ، وَلَا يَحْرُمُ المُبَاحُ.",
+      "children": []
+    },
+    {
+      "code": "173.2",
+      "mutairi_marker": "",
+      "text": "وَلَوْ طَلَّقَ إِحْدَى امْرَأَتَيْهِ، مُبْهَمَةً أَوْ مُعَيَّنَةً وَأُنْسِيَهَا: وَجَبَ الكَفُّ إِلَى القُرْعَةِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "173.1",
+    "173.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلَوْ اشْتَبَهَ مُحَرَّمٌ بِمُبَاحٍ: وَجَبَ الكَفُّ، وَلَا يَحْرُمُ المُبَاحُ. وَلَوْ طَلَّقَ إِحْدَى امْرَأَتَيْهِ، مُبْهَمَةً أَوْ مُعَيَّنَةً وَأُنْسِيَهَا: وَجَبَ الكَفُّ إِلَى القُرْعَةِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

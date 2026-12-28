@@ -1,0 +1,145 @@
+{
+  "scope": "all_810",
+  "gates": {
+    "gate1_zero_loss": {
+      "passed": true,
+      "totals": {
+        "fakk_paras": 2039,
+        "tahrir": 491,
+        "amthilah": 1534,
+        "aqwal": 1552,
+        "proofs": 2145,
+        "reasons": 865,
+        "fruits": 1142,
+        "quyud": 1413,
+        "citations": 3147
+      },
+      "verified": {
+        "fakk_paras": 2039,
+        "tahrir": 491,
+        "amthilah": 1534,
+        "aqwal": 1552,
+        "proofs": 2145,
+        "reasons": 865,
+        "fruits": 1142,
+        "quyud": 1413,
+        "citations": 3147
+      },
+      "error_count": 0,
+      "sample_errors": []
+    },
+    "gate2_bijection_taxonomy": {
+      "passed": true,
+      "issues_checked": 810,
+      "sub_items_verified": 2227,
+      "error_count": 0,
+      "sample_errors": []
+    },
+    "gate3_boundaries": {
+      "passed": true,
+      "error_count": 0,
+      "warning_count": 3,
+      "sample_errors": [],
+      "sample_warnings": [
+        "Issue [512] quotes «إظهارُ المعنى للمخاطَبِ» matching neighbor [513]",
+        "Issue [512] quotes «العلمُ عن دليلٍ» matching neighbor [513]",
+        "Issue [587] quotes «رد فرع إلى أصل بعلة جامعة» matching neighbor [586]"
+      ]
+    },
+    "gate4_scholarly_audit": {
+      "passed": true,
+      "error_count": 0,
+      "sample_errors": []
+    },
+    "gate5_data_cleanliness": {
+      "passed": true,
+      "error_count": 0,
+      "sample_errors": []
+    },
+    "gate6_ui_readiness": {
+      "passed": true,
+      "status": "VERIFIED",
+      "error_count": 0,
+      "uses_mutairi_810_bundles": true,
+      "legacy_hits_by_ui_scope": {
+        "homeHeroHeader": 0,
+        "tab-home": 0,
+        "tab-sharh": 0,
+        "sharh_modals": 0,
+        "mutairi-810-sharh-ui.js": 0
+      },
+      "sample_errors": []
+    },
+    "gate7_pdf_readiness": {
+      "passed": true,
+      "status": "VERIFIED",
+      "error_count": 0,
+      "pdf_plan_schema": "sharh_muwahhad_mutairi_810_volumes_v3",
+      "summary": {
+        "volumes": [
+          {
+            "vol": 1,
+            "filename": "الشرح_الموحد_المجلد_الأول.pdf",
+            "pages": 639,
+            "issues": "[1]–[125]",
+            "issue_count": 125,
+            "bookmarks": 150
+          },
+          {
+            "vol": 2,
+            "filename": "الشرح_الموحد_المجلد_الثاني.pdf",
+            "pages": 624,
+            "issues": "[126]–[228]",
+            "issue_count": 103,
+            "bookmarks": 119
+          },
+          {
+            "vol": 3,
+            "filename": "الشرح_الموحد_المجلد_الثالث.pdf",
+            "pages": 656,
+            "issues": "[229]–[373]",
+            "issue_count": 145,
+            "bookmarks": 167
+          },
+          {
+            "vol": 4,
+            "filename": "الشرح_الموحد_المجلد_الرابع.pdf",
+            "pages": 615,
+            "issues": "[374]–[468]",
+            "issue_count": 95,
+            "bookmarks": 111
+          },
+          {
+            "vol": 5,
+            "filename": "الشرح_الموحد_المجلد_الخامس.pdf",
+            "pages": 594,
+            "issues": "[469]–[572]",
+            "issue_count": 104,
+            "bookmarks": 121
+          },
+          {
+            "vol": 6,
+            "filename": "الشرح_الموحد_المجلد_السادس.pdf",
+            "pages": 618,
+            "issues": "[573]–[687]",
+            "issue_count": 115,
+            "bookmarks": 140
+          },
+          {
+            "vol": 7,
+            "filename": "الشرح_الموحد_المجلد_السابع.pdf",
+            "pages": 586,
+            "issues": "[688]–[810]",
+            "issue_count": 123,
+            "bookmarks": 147
+          }
+        ],
+        "total_pages": 4332,
+        "total_bookmarks": 955,
+        "unique_issue_bookmarks": 810
+      },
+      "sample_errors": []
+    }
+  },
+  "all_passed": true
+}

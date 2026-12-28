@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 327,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الرواية",
+  "printed_pages": [
+    118
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "حكم الإقدام على ما لا يعلم جوازه",
+  "title": "تحريم الإقدام على ما لم يُعلم جوازه إجماعًا",
+  "matn_text": "وَحَرَامٌ إِجْمَاعًا: إِقْدَامٌ عَلَى مَا لَمْ يَعْلَمْ جَوَازَهُ.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَحَرَامٌ إِجْمَاعًا: إِقْدَامٌ عَلَى مَا لَمْ يَعْلَمْ جَوَازَهُ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

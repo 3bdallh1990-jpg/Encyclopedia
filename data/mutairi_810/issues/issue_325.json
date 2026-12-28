@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 325,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الرواية",
+  "printed_pages": [
+    117
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "حد الكبيرة",
+  "title": "ضابط الكبيرة وتعريفها",
+  "matn_text": "وَالكَبِيرَةُ: مَا فِيهِ حَدٌّ فِي الدُّنْيَا، أَوْ وَعِيدٌ خَاصٌّ فِي الآخِرَةِ. وَزِيدَ: أَوْ لَعْنَةٌ، أَوْ غَضَبٌ، أَوْ نَفْيُ إِيمَانٍ.",
+  "sub_items": [
+    {
+      "code": "325.1",
+      "mutairi_marker": "",
+      "text": "وَالكَبِيرَةُ: مَا فِيهِ حَدٌّ فِي الدُّنْيَا، أَوْ وَعِيدٌ خَاصٌّ فِي الآخِرَةِ.",
+      "children": []
+    },
+    {
+      "code": "325.2",
+      "mutairi_marker": "",
+      "text": "وَزِيدَ: أَوْ لَعْنَةٌ، أَوْ غَضَبٌ، أَوْ نَفْيُ إِيمَانٍ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "325.1",
+    "325.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَالكَبِيرَةُ: مَا فِيهِ حَدٌّ فِي الدُّنْيَا، أَوْ وَعِيدٌ خَاصٌّ فِي الآخِرَةِ. وَزِيدَ: أَوْ لَعْنَةٌ، أَوْ غَضَبٌ، أَوْ نَفْيُ إِيمَانٍ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

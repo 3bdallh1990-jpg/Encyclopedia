@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 765,
+  "book_index": 11,
+  "book_or_bab": "الاستدلال والاجتهاد والتقليد",
+  "chapter_or_fasl": "باب في أحكام التقليد",
+  "printed_pages": [
+    264
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "الرزق للمفتي",
+  "title": "جواز أخذ المفتي رزقًا من بيت المال وأجرة خطه عند التعذر",
+  "matn_text": "وَلِمُفْتٍ: أَخْذُ رِزْقٍ مِنْ بَيْتِ المَالِ. فَإِنْ تَعَذَّرَ: أَخَذَ أُجْرَةَ خَطِّهِ.",
+  "sub_items": [
+    {
+      "code": "765.1",
+      "mutairi_marker": "",
+      "text": "الأخذ من بيت المال: وَلِمُفْتٍ: أَخْذُ رِزْقٍ مِنْ بَيْتِ المَالِ.",
+      "children": []
+    },
+    {
+      "code": "765.2",
+      "mutairi_marker": "",
+      "text": "أخذ أجرة الخط عند التعذر: فَإِنْ تَعَذَّرَ: أَخَذَ أُجْرَةَ خَطِّهِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "765.1",
+    "765.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلِمُفْتٍ: أَخْذُ رِزْقٍ مِنْ بَيْتِ المَالِ. فَإِنْ تَعَذَّرَ: أَخَذَ أُجْرَةَ خَطِّهِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

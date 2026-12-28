@@ -1,0 +1,746 @@
+/* ============================================================================
+ * الشرح الموحّد — واجهة التسلسل الصافي [1]–[810] + مقدمة المتن وخاتمة الكتاب
+ * مبنية حصراً على data/mutairi_810/bundles/manifest.js وحزم الكتب الـ 12
+ * ============================================================================ */
+(function () {
+  'use strict';
+
+  const BUNDLE_CACHE = new Map();
+  const BOOK_LOAD_PROMISES = new Map();
+
+  const uiState = {
+    initialized: false,
+    bookFilter: 'all',       // 'all' | 1..12
+    statusFilter: 'all',     // 'all' | 'complete' | 'partial_branches' | 'pending_sharh'
+    searchQuery: '',
+    showRoadmap: true,
+    selectedKey: '1',        // 'intro' | '1'..'810' | 'outro'
+    navOrder: [],            // ['intro', '1', ..., '810', 'outro']
+    flatItems: [],           // metadata index for fast filtering/search
+    byKey: new Map(),
+  };
+
+  function getBuildV() {
+    return (typeof window.APP_BUILD_VERSION === 'string' && window.APP_BUILD_VERSION)
+      ? `?v=${encodeURIComponent(window.APP_BUILD_VERSION)}`
+      : '?v=20261228.0620';
+  }
+
+  function escHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normAr(s) {
+    if (typeof window.normalizeArabicForSearch === 'function') {
+      return window.normalizeArabicForSearch(s || '');
+    }
+    return String(s || '')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function formatPagesChip(pages) {
+    if (!Array.isArray(pages) || !pages.length) return '';
+    if (pages.length === 1) return `ص ${pages[0]}`;
+    return `ص ${Math.min(...pages)}–${Math.max(...pages)}`;
+  }
+
+  function parseIssueNumQuery(raw) {
+    const s = String(raw || '').trim()
+      .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    const m = /^(?:مسألة\s*)?(?:#|\[)?(\d{1,3})(?:\])?(?:\.(\d+))?$/.exec(s);
+    if (!m) return null;
+    const num = parseInt(m[1], 10);
+    if (num < 1 || num > 810) return null;
+    return { num, branch: m[2] || null, explicit: /[#\[\]]|مسألة/.test(s) };
+  }
+
+  function statusBadgeHtml(status, compact) {
+    if (status === 'pending_sharh') {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border tint-warning text-[var(--warning)] whitespace-nowrap">${compact ? 'بانتظار الشرح' : 'بانتظار استكمال الشرح'}</span>`;
+    }
+    if (status === 'partial_branches') {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border tint-chart1 text-[var(--chart-1)] whitespace-nowrap">${compact ? 'مشروح جزئياً' : 'مشروح جزئياً (فروع قيد الاستكمال)'}</span>`;
+    }
+    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border tint-success text-[var(--success)] whitespace-nowrap">${compact ? 'مشروح' : 'مشروح بالكامل'}</span>`;
+  }
+
+  function statusDotColor(status) {
+    if (status === 'pending_sharh') return 'bg-[var(--warning)]';
+    if (status === 'partial_branches') return 'bg-[var(--chart-1)]';
+    return 'bg-[var(--success)]';
+  }
+
+  function ensureIndexBuilt() {
+    if (uiState.flatItems.length > 0) return true;
+    const mf = window.MUTAIRI_810_MANIFEST;
+    if (!mf || !Array.isArray(mf.books)) return false;
+
+    uiState.flatItems = [];
+    uiState.navOrder = [];
+    uiState.byKey.clear();
+
+    const introEntry = {
+      key: 'intro',
+      kind: 'intro',
+      issue_number: 0,
+      book_index: 1,
+      book_or_bab: 'مقدمة المتن',
+      chapter_or_fasl: 'مقدمة المتن',
+      bundle_file: 'book_01.js',
+      title: mf.intro ? mf.intro.title : 'مقدمة المتن',
+      mutairi_marginal_title: 'مقدمة المتن / مادة المتن / اصطلاح الماتن',
+      printed_pages: (mf.intro && mf.intro.printed_pages) || [20],
+      sharh_status: 'complete',
+      sharh_status_label: 'مشروح بالكامل',
+      sub_items_count: 4,
+    };
+    introEntry._search = normAr(`${introEntry.title} ${introEntry.mutairi_marginal_title} مقدمه الخطبه البسمله الحمدله`);
+    uiState.flatItems.push(introEntry);
+    uiState.navOrder.push('intro');
+    uiState.byKey.set('intro', introEntry);
+
+    for (const book of mf.books) {
+      for (const ch of book.chapters) {
+        for (const it of ch.issues) {
+          const key = String(it.issue_number);
+          const entry = {
+            key,
+            kind: 'issue',
+            issue_number: it.issue_number,
+            book_index: book.book_index,
+            book_or_bab: book.book_or_bab,
+            chapter_or_fasl: ch.chapter_or_fasl,
+            bundle_file: book.bundle_file,
+            title: it.title,
+            mutairi_marginal_title: it.mutairi_marginal_title || '',
+            printed_pages: it.printed_pages || [],
+            sharh_status: it.sharh_status,
+            sharh_status_label: it.sharh_status_label,
+            sub_items_count: it.sub_items_count || 0,
+          };
+          entry._search = normAr(`[${it.issue_number}] ${it.issue_number} ${it.title} ${it.mutairi_marginal_title || ''} ${ch.chapter_or_fasl} ${book.book_or_bab}`);
+          uiState.flatItems.push(entry);
+          uiState.navOrder.push(key);
+          uiState.byKey.set(key, entry);
+        }
+      }
+    }
+
+    const outroEntry = {
+      key: 'outro',
+      kind: 'outro',
+      issue_number: 811,
+      book_index: 12,
+      book_or_bab: 'خاتمة الكتاب',
+      chapter_or_fasl: 'خاتمة الكتاب',
+      bundle_file: 'book_12.js',
+      title: mf.outro ? mf.outro.title : 'خاتمة الكتاب',
+      mutairi_marginal_title: 'خاتمة الكتاب',
+      printed_pages: (mf.outro && mf.outro.printed_pages) || [291],
+      sharh_status: 'complete',
+      sharh_status_label: 'مشروح بالكامل',
+      sub_items_count: 0,
+    };
+    outroEntry._search = normAr(`${outroEntry.title} خاتمه الكتاب اخر المختصر`);
+    uiState.flatItems.push(outroEntry);
+    uiState.navOrder.push('outro');
+    uiState.byKey.set('outro', outroEntry);
+
+    return true;
+  }
+
+  function loadBookBundle(bookIndex) {
+    const bi = Number(bookIndex) || 1;
+    const bundleFile = `book_${String(bi).padStart(2, '0')}.js`;
+    if (BUNDLE_CACHE.get(bundleFile)) return Promise.resolve(true);
+    if (BOOK_LOAD_PROMISES.has(bundleFile)) return BOOK_LOAD_PROMISES.get(bundleFile);
+
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = `./data/mutairi_810/bundles/${bundleFile}${getBuildV()}`;
+      s.async = true;
+      s.onload = () => {
+        BUNDLE_CACHE.set(bundleFile, true);
+        resolve(true);
+      };
+      s.onerror = () => {
+        BOOK_LOAD_PROMISES.delete(bundleFile);
+        reject(new Error(`تعذر تحميل الحزمة ${bundleFile}`));
+      };
+      document.head.appendChild(s);
+    });
+    BOOK_LOAD_PROMISES.set(bundleFile, p);
+    return p;
+  }
+
+  function getFilteredItems() {
+    ensureIndexBuilt();
+    const qRaw = uiState.searchQuery.trim();
+    const parsedNum = parseIssueNumQuery(qRaw);
+    const qNorm = normAr(qRaw);
+
+    return uiState.flatItems.filter(it => {
+      // Status filter applies cleanly to the 810 numbered issues; keep intro/outro when status=all or complete
+      if (uiState.statusFilter !== 'all') {
+        if (it.kind !== 'issue') return false;
+        if (it.sharh_status !== uiState.statusFilter) return false;
+      }
+      if (uiState.bookFilter !== 'all') {
+        if (it.kind === 'intro' || it.kind === 'outro') {
+          if (uiState.bookFilter !== it.kind) return false;
+        } else if (Number(it.book_index) !== Number(uiState.bookFilter)) {
+          return false;
+        }
+      }
+      if (parsedNum) {
+        return it.kind === 'issue' && it.issue_number === parsedNum.num;
+      }
+      if (qNorm.length >= 2) {
+        if (it._search.includes(qNorm)) return true;
+        // Also search loaded full record (matn_text + fakk_al_ibarah) if its bundle is loaded
+        const full = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[it.key];
+        if (full) {
+          const blob = normAr(`${full.matn_text || ''} ${(full.elements && full.elements.fakk_wa_surah && full.elements.fakk_wa_surah.fakk_al_ibarah) || ''}`);
+          if (blob.includes(qNorm)) return true;
+        }
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function renderBookFilterPills() {
+    const wrap = document.getElementById('categoryFilters');
+    const mf = window.MUTAIRI_810_MANIFEST;
+    if (!wrap || !mf) return;
+
+    const pills = [
+      { id: 'all', label: `الكل - خريطة الأبواب (${mf.total_issues})` },
+      { id: 'intro', label: 'مقدمة المتن' },
+      ...mf.books.map(b => ({
+        id: String(b.book_index),
+        label: `${b.book_or_bab} (${b.issue_count})`,
+      })),
+      { id: 'outro', label: 'خاتمة الكتاب' },
+    ];
+
+    wrap.innerHTML = pills.map(p => {
+      const active = String(uiState.bookFilter) === p.id && (p.id !== 'all' || uiState.showRoadmap);
+      return `<button type="button" data-book-filter="${escHtml(p.id)}" class="cat-btn ${active ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition">${escHtml(p.label)}</button>`;
+    }).join('');
+
+    wrap.querySelectorAll('button[data-book-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-book-filter');
+        if (val === 'intro') {
+          openKey('intro');
+          return;
+        }
+        if (val === 'outro') {
+          openKey('outro');
+          return;
+        }
+        if (val === 'all') {
+          uiState.bookFilter = 'all';
+          uiState.showRoadmap = (uiState.statusFilter === 'all' && !uiState.searchQuery.trim());
+          renderTab();
+          return;
+        }
+        uiState.bookFilter = Number(val);
+        uiState.showRoadmap = false;
+        const list = getFilteredItems();
+        if (list.length) uiState.selectedKey = list[0].key;
+        renderTab();
+      });
+    });
+  }
+
+  function syncStatusFilterButtons() {
+    document.querySelectorAll('#sharhStatusFilters button[data-sharh-status]').forEach(btn => {
+      const st = btn.getAttribute('data-sharh-status');
+      const active = uiState.statusFilter === st;
+      btn.classList.toggle('active-tab', active);
+      btn.classList.toggle('inactive-tab', !active);
+    });
+  }
+
+  function renderRoadmapView() {
+    const grid = document.getElementById('sharhRoadmapGrid');
+    const mf = window.MUTAIRI_810_MANIFEST;
+    if (!grid || !mf) return;
+
+    const introCard = `
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 flex flex-col justify-between gap-2.5">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">المقدمة</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص 20</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0">مقدمة المتن (الخطبة ومنهج المصنف واصطلاحه)</h4>
+          <p class="text-[11px] text-[var(--muted-foreground)] m-0">البسملة والحمدلة والصلاة، والتعريف بأصل «تحرير المنقول» واصطلاح ابن النجار في الرموز والترجيح.</p>
+        </div>
+        <button type="button" onclick="window.openMutairi810Issue('intro')" class="w-full px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">فتح شرح مقدمة المتن ←</button>
+      </div>`;
+
+    const bookCards = mf.books.map(book => {
+      const sc = book.status_counts || {};
+      const comp = sc.complete || 0;
+      const part = sc.partial_branches || 0;
+      const pend = sc.pending_sharh || 0;
+      const chRows = book.chapters.map(ch => {
+        const rng = ch.start_issue === ch.end_issue ? `[${ch.start_issue}]` : `[${ch.start_issue}]–[${ch.end_issue}]`;
+        return `
+          <button type="button" onclick="window.openMutairi810Issue('${ch.start_issue}')" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2 text-xs cursor-pointer">
+            <span class="font-semibold text-[var(--foreground)] truncate">${escHtml(ch.chapter_or_fasl)}</span>
+            <span class="text-[10px] font-bold text-[var(--primary)] shrink-0">${escHtml(rng)}</span>
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="roadmap-book-card rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">[${book.start_issue}]–[${book.end_issue}]</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص ${book.printed_pages_range[0]}–${book.printed_pages_range[1]} • ${book.issue_count} مسألة</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0 leading-snug">${escHtml(book.book_or_bab)}</h4>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+            <span class="px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">مشروح: ${comp}</span>
+            ${part ? `<span class="px-2 py-0.5 rounded-full tint-chart1 border text-[var(--chart-1)]">جزئي: ${part}</span>` : ''}
+            ${pend ? `<span class="px-2 py-0.5 rounded-full tint-warning border text-[var(--warning)]">بانتظار الشرح: ${pend}</span>` : ''}
+          </div>
+          <details class="roadmap-chapters-details">
+            <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none py-1">الفصول (${book.chapters_count})</summary>
+            <div class="mt-2 space-y-1.5 max-h-64 overflow-y-auto pl-1">${chRows}</div>
+          </details>
+          <div class="pt-1 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+            <button type="button" onclick="window.openMutairi810Book(${book.book_index})" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition cursor-pointer">تصفّح مسائل الباب ←</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    const outroCard = `
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 flex flex-col justify-between gap-2.5">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">الخاتمة</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص 291</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0">خاتمة كتاب «مختصر التحرير»</h4>
+          <p class="text-[11px] text-[var(--muted-foreground)] m-0">بيان تمام المختصر وجمعه وحمده ودعاؤه في ختام الكتاب.</p>
+        </div>
+        <button type="button" onclick="window.openMutairi810Issue('outro')" class="w-full px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">فتح شرح خاتمة الكتاب ←</button>
+      </div>`;
+
+    grid.innerHTML = introCard + bookCards + outroCard;
+  }
+
+  function renderSubItemsTree(subItems) {
+    if (!Array.isArray(subItems) || !subItems.length) return '';
+    const renderList = (items, depth) => `
+      <ul class="space-y-1.5 ${depth > 0 ? 'mr-4 border-r border-[var(--card-border)] pr-3 mt-1.5' : 'm-0 p-0 list-none'}">
+        ${items.map(si => `
+          <li class="text-xs sm:text-sm leading-relaxed">
+            <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--primary)] font-bold text-[11px] ml-1.5">${escHtml(si.code)}</span>
+            <span class="text-[var(--foreground)]">${escHtml(si.text || '')}</span>
+            ${(si.children && si.children.length) ? renderList(si.children, depth + 1) : ''}
+          </li>
+        `).join('')}
+      </ul>`;
+    return `
+      <details class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+        <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none">تفريع ألفاظ المسألة في المتن (${subItems.length})</summary>
+        <div class="mt-2.5">${renderList(subItems, 0)}</div>
+      </details>`;
+  }
+
+  function renderSidebarList(filtered) {
+    const listEl = document.getElementById('issueList');
+    const countEl = document.getElementById('filteredCount');
+    if (countEl) countEl.textContent = String(filtered.length);
+    if (!listEl) return;
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="p-4 text-center text-xs text-[var(--muted-foreground)]">لا توجد مسائل مطابقة للتصفية أو البحث الحالي.</div>`;
+      return;
+    }
+
+    let lastChapter = '';
+    const htmlParts = [];
+    for (const it of filtered) {
+      const chKey = `${it.book_or_bab} — ${it.chapter_or_fasl}`;
+      if (chKey !== lastChapter) {
+        lastChapter = chKey;
+        htmlParts.push(`
+          <div class="px-2 pt-2.5 pb-1 text-[10px] font-extrabold text-[var(--primary)] border-b border-[var(--card-border)]/70">
+            ${escHtml(it.chapter_or_fasl)}
+          </div>`);
+      }
+      const isSelected = it.key === uiState.selectedKey;
+      const numChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : `[${it.issue_number}]`);
+      const pgChip = formatPagesChip(it.printed_pages);
+      htmlParts.push(`
+        <button
+          type="button"
+          data-issue-key="${escHtml(it.key)}"
+          onclick="window.openMutairi810Issue('${escHtml(it.key)}')"
+          class="w-full text-right p-2.5 rounded-lg border transition cursor-pointer ${isSelected ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] hover:border-[var(--primary)] text-[var(--foreground)] border-[var(--card-border)]'}"
+        >
+          <div class="flex items-center justify-between gap-1.5 mb-1">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-white' : statusDotColor(it.sharh_status)} shrink-0"></span>
+              <span class="text-[11px] font-extrabold">${escHtml(numChip)}</span>
+            </span>
+            ${pgChip ? `<span class="text-[10px] ${isSelected ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold">${escHtml(pgChip)}</span>` : ''}
+          </div>
+          <div class="text-xs font-bold leading-snug line-clamp-2">${escHtml(it.title)}</div>
+        </button>`);
+    }
+    listEl.innerHTML = htmlParts.join('');
+  }
+
+  function renderDetailView(filtered) {
+    const detailEl = document.getElementById('issueDetail');
+    if (!detailEl) return;
+
+    const meta = uiState.byKey.get(uiState.selectedKey) || (filtered.length ? filtered[0] : uiState.flatItems[0]);
+    if (!meta) return;
+    uiState.selectedKey = meta.key;
+
+    const loaded = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[meta.key];
+    if (!loaded) {
+      detailEl.innerHTML = `
+        <div class="p-8 text-center space-y-2">
+          <div class="inline-block w-6 h-6 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></div>
+          <div class="text-xs font-bold text-[var(--primary)]">جارٍ تحميل بيانات المسألة...</div>
+        </div>`;
+      loadBookBundle(meta.book_index).then(() => {
+        renderDetailView(filtered);
+        // Prefetch adjacent book silently for instant prev/next
+        if (meta.book_index < 12) loadBookBundle(meta.book_index + 1).catch(() => {});
+      }).catch(err => {
+        detailEl.innerHTML = `<div class="p-6 text-center text-xs text-red-600 font-bold">${escHtml(err.message)}</div>`;
+      });
+      return;
+    }
+
+    const q = uiState.searchQuery.trim();
+    const navIdx = uiState.navOrder.indexOf(meta.key);
+    const prevKey = navIdx > 0 ? uiState.navOrder[navIdx - 1] : null;
+    const nextKey = navIdx >= 0 && navIdx < uiState.navOrder.length - 1 ? uiState.navOrder[navIdx + 1] : null;
+    const prevMeta = prevKey ? uiState.byKey.get(prevKey) : null;
+    const nextMeta = nextKey ? uiState.byKey.get(nextKey) : null;
+
+    const pgChip = formatPagesChip(loaded.printed_pages || meta.printed_pages);
+    const numBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : `[${meta.issue_number}]`);
+    const headingTitle = meta.kind === 'issue'
+      ? `المسألة [${meta.issue_number}]: ${loaded.title}`
+      : loaded.title;
+
+    let bodyHtml = '';
+    if (loaded.sharh_status === 'pending_sharh') {
+      const matn = String(loaded.matn_text || '').trim();
+      bodyHtml = `
+        <div class="p-4 sm:p-5 rounded-xl tint-primary border space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">متن «مختصر التحرير» — المسألة [${meta.issue_number}]</span>
+            ${pgChip ? `<span class="text-xs font-semibold text-[var(--muted-foreground)]">${escHtml(pgChip)}</span>` : ''}
+          </div>
+          <blockquote class="matn-text sharh-matn-box-text text-base sm:text-xl font-bold m-0">${escHtml(matn)}</blockquote>
+        </div>
+        ${renderSubItemsTree(loaded.sub_items)}
+        <div class="p-5 rounded-xl tint-warning border space-y-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            ${statusBadgeHtml('pending_sharh', false)}
+            ${loaded.mutairi_marginal_title ? `<span class="text-xs font-bold text-[var(--foreground)]">العنوان الجانبي: «${escHtml(loaded.mutairi_marginal_title)}»</span>` : ''}
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--foreground)] prose-ar m-0 leading-relaxed">
+            أُفردت هذه المسألة في موضعها التسلسلي الصحيح ضمن المسائل الـ <strong>810</strong> بنصها المشكول وفروعها دون دمجها مع جارتها، وهي <strong>بانتظار استكمال الشرح</strong> بالمنهجية السداسية الموحّدة.
+          </p>
+        </div>`;
+    } else {
+      const unitForRenderer = {
+        id: meta.kind === 'issue' ? `[${meta.issue_number}]` : meta.title,
+        issue_number: meta.kind === 'issue' ? meta.issue_number : null,
+        section_kind: meta.kind,
+        matn: loaded.matn_text || loaded.text || (loaded.elements && loaded.elements.fakk_wa_surah && loaded.elements.fakk_wa_surah.matn) || '',
+        elements: loaded.elements || {},
+        documentation: loaded.documentation || { citations: [] },
+        footnotes: loaded.footnotes || [],
+      };
+      const pillarsHtml = (typeof window.renderSixPillarsUnifiedBody === 'function')
+        ? window.renderSixPillarsUnifiedBody(unitForRenderer, q, false)
+        : `<div class="p-4 text-xs">جارٍ تهيئة عارض الشرح...</div>`;
+
+      const partialNotice = (loaded.sharh_status === 'partial_branches' && Array.isArray(loaded.pending_sub_items) && loaded.pending_sub_items.length)
+        ? `<div class="p-3.5 rounded-xl tint-chart1 border text-xs sm:text-sm space-y-1">
+             <div class="font-bold text-[var(--chart-1)]">تنبيه استكمال الفروع</div>
+             <p class="m-0 text-[var(--foreground)]">الفروع الآتية من هذه المسألة بانتظار استكمال شرحها المستقل: <strong>${escHtml(loaded.pending_sub_items.join('، '))}</strong>.</p>
+           </div>`
+        : '';
+
+      bodyHtml = renderSubItemsTree(loaded.sub_items) + pillarsHtml + partialNotice;
+    }
+
+    const navButtons = (compactTop) => `
+      <div class="flex items-center justify-between gap-2 flex-wrap ${compactTop ? 'pb-3 border-b border-[var(--card-border)]' : 'pt-4 border-t border-[var(--card-border)]'}">
+        <button
+          type="button"
+          ${prevMeta ? `onclick="window.openMutairi810Issue('${escHtml(prevMeta.key)}')"` : 'disabled'}
+          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${prevMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+        >→ السابق${prevMeta ? `: ${escHtml(prevMeta.kind === 'issue' ? `[${prevMeta.issue_number}]` : prevMeta.title)}` : ''}</button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.showMutairi810Roadmap()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">خريطة الأبواب (810)</button>
+          <input
+            type="number"
+            min="1"
+            max="810"
+            placeholder="انتقال 1–810"
+            class="w-28 px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-center"
+            onkeydown="if(event.key==='Enter'){const v=parseInt(this.value,10);if(v>=1&&v<=810){window.openMutairi810Issue(String(v));this.value='';}}"
+          />
+        </div>
+        <button
+          type="button"
+          ${nextMeta ? `onclick="window.openMutairi810Issue('${escHtml(nextMeta.key)}')"` : 'disabled'}
+          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${nextMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+        >التالي${nextMeta ? `: ${escHtml(nextMeta.kind === 'issue' ? `[${nextMeta.issue_number}]` : nextMeta.title)}` : ''} ←</button>
+      </div>`;
+
+    detailEl.innerHTML = `
+      ${navButtons(true)}
+      <header class="space-y-2.5">
+        <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
+          <span>${escHtml(meta.book_or_bab)}</span>
+          ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${escHtml(meta.chapter_or_fasl)}</span>` : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${escHtml(numBadge)}</span>
+          ${pgChip ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs font-bold text-[var(--foreground)]">${escHtml(pgChip)}</span>` : ''}
+          ${statusBadgeHtml(loaded.sharh_status, false)}
+          ${(loaded.mutairi_marginal_title && loaded.mutairi_marginal_title !== loaded.title && meta.kind === 'issue')
+            ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(loaded.mutairi_marginal_title)}</span>`
+            : ''}
+        </div>
+        <h3 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0 leading-snug">${escHtml(headingTitle)}</h3>
+      </header>
+      <div class="space-y-4">${bodyHtml}</div>
+      ${navButtons(false)}
+    `;
+  }
+
+  function renderTab() {
+    if (!ensureIndexBuilt()) return;
+    renderBookFilterPills();
+    syncStatusFilterButtons();
+
+    const roadmapPanel = document.getElementById('sharhRoadmapPanel');
+    const masterGrid = document.getElementById('sharhMasterDetailGrid');
+    const filtered = getFilteredItems();
+
+    if (uiState.showRoadmap && uiState.bookFilter === 'all' && uiState.statusFilter === 'all' && !uiState.searchQuery.trim()) {
+      if (roadmapPanel) roadmapPanel.classList.remove('hidden');
+      if (masterGrid) masterGrid.classList.add('hidden');
+      renderRoadmapView();
+      if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
+      return;
+    }
+
+    if (roadmapPanel) roadmapPanel.classList.add('hidden');
+    if (masterGrid) masterGrid.classList.remove('hidden');
+    if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
+
+    if (filtered.length && !filtered.some(x => x.key === uiState.selectedKey)) {
+      uiState.selectedKey = filtered[0].key;
+    }
+    renderSidebarList(filtered);
+    renderDetailView(filtered);
+  }
+
+  function openKey(key, opts) {
+    ensureIndexBuilt();
+    const k = String(key || '1');
+    const meta = uiState.byKey.get(k) || uiState.byKey.get('1');
+    if (!meta) return;
+
+    uiState.selectedKey = meta.key;
+    uiState.showRoadmap = false;
+    if (opts && opts.resetFilters) {
+      uiState.bookFilter = 'all';
+      uiState.statusFilter = 'all';
+      uiState.searchQuery = '';
+      const inp = document.getElementById('sharhLocalSearch');
+      if (inp) inp.value = '';
+    } else if (uiState.bookFilter !== 'all' && Number(uiState.bookFilter) !== Number(meta.book_index)) {
+      uiState.bookFilter = 'all';
+    }
+    if (uiState.statusFilter !== 'all' && meta.sharh_status !== uiState.statusFilter) {
+      uiState.statusFilter = 'all';
+    }
+
+    if (window.state && window.state.activeTab !== 'sharh' && typeof window.switchTab === 'function') {
+      window.switchTab('sharh', { skipHash: true, skipScroll: true });
+    }
+
+    renderTab();
+    if (typeof window.updateUrlHash === 'function' && !(opts && opts.skipHash)) {
+      window.updateUrlHash(`sharh/${meta.key}`);
+    }
+    if (window.innerWidth < 768 && typeof window.closeMobileIndexDrawer === 'function') {
+      window.closeMobileIndexDrawer();
+    }
+    const detailEl = document.getElementById('issueDetail');
+    if (detailEl && !(opts && opts.skipScroll)) {
+      detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function searchForGlobal(rawQuery, qNorm) {
+    if (!ensureIndexBuilt()) return [];
+    const parsedNum = parseIssueNumQuery(rawQuery);
+    if (parsedNum) {
+      const it = uiState.byKey.get(String(parsedNum.num));
+      if (!it) return [];
+      const pg = formatPagesChip(it.printed_pages);
+      return [{
+        key: it.key,
+        title: `[${it.issue_number}] ${it.title}`,
+        meta: `${it.book_or_bab}${pg ? ` • ${pg}` : ''} • ${it.sharh_status_label}`,
+        status: it.sharh_status,
+      }];
+    }
+    if (!qNorm || qNorm.length < 2) return [];
+    const hits = [];
+    for (const it of uiState.flatItems) {
+      if (it._search.includes(qNorm)) {
+        const pg = formatPagesChip(it.printed_pages);
+        const prefix = it.kind === 'issue' ? `[${it.issue_number}] ` : '';
+        hits.push({
+          key: it.key,
+          title: `${prefix}${it.title}`,
+          meta: `${it.book_or_bab}${pg ? ` • ${pg}` : ''} • ${it.sharh_status_label}`,
+          status: it.sharh_status,
+        });
+        if (hits.length >= 8) break;
+      }
+    }
+    return hits;
+  }
+
+  function initControls() {
+    if (uiState.initialized) return;
+    uiState.initialized = true;
+
+    document.querySelectorAll('#sharhStatusFilters button[data-sharh-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = btn.getAttribute('data-sharh-status') || 'all';
+        uiState.statusFilter = st;
+        uiState.showRoadmap = (st === 'all' && uiState.bookFilter === 'all' && !uiState.searchQuery.trim());
+        renderTab();
+      });
+    });
+
+    const searchInput = document.getElementById('sharhLocalSearch');
+    const clearBtn = document.getElementById('sharhLocalSearchClear');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        uiState.searchQuery = searchInput.value || '';
+        if (clearBtn) clearBtn.classList.toggle('hidden', !uiState.searchQuery.trim());
+        if (uiState.searchQuery.trim()) {
+          uiState.showRoadmap = false;
+        }
+        renderTab();
+      });
+      searchInput.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          const p = parseIssueNumQuery(searchInput.value);
+          if (p) openKey(String(p.num), { resetFilters: false });
+        }
+      });
+    }
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        uiState.searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderTab();
+      });
+    }
+
+    const pillarSel = document.getElementById('pillarFocus');
+    if (pillarSel) {
+      pillarSel.addEventListener('change', () => {
+        if (window.state) window.state.pillarFocus = pillarSel.value;
+        if (!uiState.showRoadmap) renderTab();
+      });
+    }
+  }
+
+  // Public API
+  window.MUTAIRI_810_UI = {
+    renderTab: function () {
+      initControls();
+      renderTab();
+    },
+    openKey,
+    openBook: function (bookIndex) {
+      initControls();
+      ensureIndexBuilt();
+      uiState.bookFilter = Number(bookIndex);
+      uiState.showRoadmap = false;
+      const list = getFilteredItems();
+      if (list.length) uiState.selectedKey = list[0].key;
+      renderTab();
+    },
+    setQuery: function (q) {
+      initControls();
+      const val = String(q || '');
+      uiState.searchQuery = val;
+      const inp = document.getElementById('sharhLocalSearch');
+      const clr = document.getElementById('sharhLocalSearchClear');
+      if (inp && inp.value !== val) inp.value = val;
+      if (clr) clr.classList.toggle('hidden', !val.trim());
+      if (val.trim()) uiState.showRoadmap = false;
+      renderTab();
+    },
+    showRoadmap: function () {
+      initControls();
+      uiState.bookFilter = 'all';
+      uiState.statusFilter = 'all';
+      uiState.searchQuery = '';
+      uiState.showRoadmap = true;
+      const inp = document.getElementById('sharhLocalSearch');
+      if (inp) inp.value = '';
+      renderTab();
+      if (typeof window.updateUrlHash === 'function') window.updateUrlHash('sharh');
+    },
+    searchForGlobal,
+    isRoadmapVisible: function () {
+      return uiState.showRoadmap;
+    },
+    getSelectedKey: function () {
+      return uiState.selectedKey;
+    },
+  };
+
+  window.openMutairi810Issue = function (key, opts) {
+    initControls();
+    openKey(key, opts);
+  };
+  window.openMutairi810Book = function (bookIndex) {
+    window.MUTAIRI_810_UI.openBook(bookIndex);
+  };
+  window.showMutairi810Roadmap = function () {
+    window.MUTAIRI_810_UI.showRoadmap();
+  };
+})();

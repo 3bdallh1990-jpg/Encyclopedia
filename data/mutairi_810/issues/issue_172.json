@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 172,
+  "book_index": 3,
+  "book_or_bab": "الأحكام الشرعية",
+  "chapter_or_fasl": "فصل في الحكم التكليفي الثاني: الحرام",
+  "printed_pages": [
+    71
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "النهي عن واحد لا بعينه",
+  "title": "جواز النهي عن واحد لا بعينه (الحرام المخير)",
+  "matn_text": "وَيَجُوزُ النَّهْيُ عَنْ وَاحِدٍ لا بِعَيْنِهِ، كَمِلْكِهِ أُخْتَيْنِ وَوَطْئِهِمَا، وَلَهُ فِعْلُ أَحَدِهِمَا.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيَجُوزُ النَّهْيُ عَنْ وَاحِدٍ لا بِعَيْنِهِ، كَمِلْكِهِ أُخْتَيْنِ وَوَطْئِهِمَا، وَلَهُ فِعْلُ أَحَدِهِمَا.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

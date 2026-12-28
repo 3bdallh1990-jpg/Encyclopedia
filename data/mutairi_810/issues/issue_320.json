@@ -1,0 +1,102 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 320,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الرواية",
+  "printed_pages": [
+    116,
+    117
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "حد العدالة",
+  "title": "تعريف العدالة وأركانها",
+  "matn_text": "وَهِيَ: صِفَةٌ رَاسِخَةٌ فِي النَّفْسِ تَحْمِلُ عَلَى: 1) مُلَازَمَةِ: 1- التَّقْوَى. 2- وَالمُرُوءَةِ. 2) وَتَرْكِ: 1- الكَبَائِرِ، وَمِنْهَا: غِيبَةٌ وَنَمِيمَةٌ. 2- وَالرَّذَائِلِ. 3) بِلَا بِدْعَةٍ مُغَلَّظَةٍ.",
+  "sub_items": [
+    {
+      "code": "320.1",
+      "mutairi_marker": "1)",
+      "text": "مُلَازَمَةِ:",
+      "children": [
+        {
+          "code": "320.1.1",
+          "mutairi_marker": "1-",
+          "text": "التَّقْوَى.",
+          "children": []
+        },
+        {
+          "code": "320.1.2",
+          "mutairi_marker": "2-",
+          "text": "وَالمُرُوءَةِ.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "code": "320.2",
+      "mutairi_marker": "2)",
+      "text": "وَتَرْكِ:",
+      "children": [
+        {
+          "code": "320.2.1",
+          "mutairi_marker": "1-",
+          "text": "الكَبَائِرِ، وَمِنْهَا: غِيبَةٌ وَنَمِيمَةٌ.",
+          "children": []
+        },
+        {
+          "code": "320.2.2",
+          "mutairi_marker": "2-",
+          "text": "وَالرَّذَائِلِ.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "code": "320.3",
+      "mutairi_marker": "3)",
+      "text": "بِلَا بِدْعَةٍ مُغَلَّظَةٍ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "320.1",
+    "320.1.1",
+    "320.1.2",
+    "320.2",
+    "320.2.1",
+    "320.2.2",
+    "320.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَهِيَ: صِفَةٌ رَاسِخَةٌ فِي النَّفْسِ تَحْمِلُ عَلَى: 1) مُلَازَمَةِ: 1- التَّقْوَى. 2- وَالمُرُوءَةِ. 2) وَتَرْكِ: 1- الكَبَائِرِ، وَمِنْهَا: غِيبَةٌ وَنَمِيمَةٌ. 2- وَالرَّذَائِلِ. 3) بِلَا بِدْعَةٍ مُغَلَّظَةٍ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

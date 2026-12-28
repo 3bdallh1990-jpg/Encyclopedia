@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 139,
+  "book_index": 3,
+  "book_or_bab": "الأحكام الشرعية",
+  "chapter_or_fasl": "فصل فيه نبذة من معاني الأحكام",
+  "printed_pages": [
+    63
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "هل تعلل أفعال الله تعالى؟",
+  "title": "مسألة تعليل أفعال الله تعالى وأمره",
+  "matn_text": "وَفِعْلُهُ تَعَالَى وَأَمْرُهُ: لا لِعِلَّةٍ وَحِكْمَةٍ فِي قَوْلٍ. وَعَلَيْهِ: مُجَرَّدُ مَشِيئَتِهِ مُرَجِّحٌ.",
+  "sub_items": [
+    {
+      "code": "139.1",
+      "mutairi_marker": "",
+      "text": "وَفِعْلُهُ تَعَالَى وَأَمْرُهُ: لا لِعِلَّةٍ وَحِكْمَةٍ فِي قَوْلٍ.",
+      "children": []
+    },
+    {
+      "code": "139.2",
+      "mutairi_marker": "",
+      "text": "وَعَلَيْهِ: مُجَرَّدُ مَشِيئَتِهِ مُرَجِّحٌ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "139.1",
+    "139.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَفِعْلُهُ تَعَالَى وَأَمْرُهُ: لا لِعِلَّةٍ وَحِكْمَةٍ فِي قَوْلٍ. وَعَلَيْهِ: مُجَرَّدُ مَشِيئَتِهِ مُرَجِّحٌ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

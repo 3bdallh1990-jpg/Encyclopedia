@@ -1,0 +1,71 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 614,
+  "book_index": 9,
+  "book_or_bab": "القياس ومباحثه",
+  "chapter_or_fasl": "فصل فيما لا يشترط في العلة",
+  "printed_pages": [
+    204
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "شرط التعليل بوجود مانع أو عدم شرط",
+  "title": "شرط التعليل لانتفاء الحكم بوجود مانع أو عدم شرط (لزوم وجود المقتضي)",
+  "matn_text": "وَإِذَا كَانَتْ عِلَّةُ انْتِفَاءِ الحُكْمِ: (1) وُجُودَ مَانِعٍ. (2) أَوْ عَدَمَ شَرْطٍ. = لَزِمَ وُجُودُ المُقْتَضِي.",
+  "sub_items": [
+    {
+      "code": "614.1",
+      "mutairi_marker": "(1)",
+      "text": "وُجُودَ مَانِعٍ.",
+      "children": []
+    },
+    {
+      "code": "614.2",
+      "mutairi_marker": "(2)",
+      "text": "أَوْ عَدَمَ شَرْطٍ.",
+      "children": []
+    },
+    {
+      "code": "614.3",
+      "mutairi_marker": "=",
+      "text": "الحكم: لَزِمَ وُجُودُ المُقْتَضِي.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "614.1",
+    "614.2",
+    "614.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَإِذَا كَانَتْ عِلَّةُ انْتِفَاءِ الحُكْمِ: (1) وُجُودَ مَانِعٍ. (2) أَوْ عَدَمَ شَرْطٍ. = لَزِمَ وُجُودُ المُقْتَضِي.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

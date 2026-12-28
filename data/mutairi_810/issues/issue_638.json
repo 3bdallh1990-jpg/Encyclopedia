@@ -1,0 +1,71 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 638,
+  "book_index": 9,
+  "book_or_bab": "القياس ومباحثه",
+  "chapter_or_fasl": "فائدة في مراتب الوصف والحكم والتأثير",
+  "printed_pages": [
+    216
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "مراتب التأثير",
+  "title": "مراتب التأثير بين الأخص والأعم",
+  "matn_text": "وَتَأْثِيرُ: (1) الأَخَصِّ فِي الأَخَصِّ: أَقْوَى. (2) وَالأَعَمِّ فِي الأَعَمِّ: يُقَابِلُهُ. (3) وَالأَخَصِّ فِي الأَعَمِّ، وَعَكْسُهُ: وَاسِطَتَانِ.",
+  "sub_items": [
+    {
+      "code": "638.1",
+      "mutairi_marker": "(1)",
+      "text": "الأَخَصِّ فِي الأَخَصِّ: أَقْوَى.",
+      "children": []
+    },
+    {
+      "code": "638.2",
+      "mutairi_marker": "(2)",
+      "text": "وَالأَعَمِّ فِي الأَعَمِّ: يُقَابِلُهُ.",
+      "children": []
+    },
+    {
+      "code": "638.3",
+      "mutairi_marker": "(3)",
+      "text": "وَالأَخَصِّ فِي الأَعَمِّ، وَعَكْسُهُ: وَاسِطَتَانِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "638.1",
+    "638.2",
+    "638.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَتَأْثِيرُ: (1) الأَخَصِّ فِي الأَخَصِّ: أَقْوَى. (2) وَالأَعَمِّ فِي الأَعَمِّ: يُقَابِلُهُ. (3) وَالأَخَصِّ فِي الأَعَمِّ، وَعَكْسُهُ: وَاسِطَتَانِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

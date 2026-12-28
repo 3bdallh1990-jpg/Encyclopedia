@@ -1,0 +1,87 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 510,
+  "book_index": 7,
+  "book_or_bab": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+  "chapter_or_fasl": "باب في المبين",
+  "printed_pages": [
+    174
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "المبين اصطلاحًا",
+  "title": "تعريف المبيَّن اصطلاحًا",
+  "matn_text": "المُبَيَّنُ: يُقَابِلُ المُجْمَلَ.",
+  "sub_items": [],
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "المُبَيَّنُ: يُقَابِلُ المُجْمَلَ.",
+      "fakk_al_ibarah": "يفتتح باب المبيَّن والبيان بتحديد المبيّن وإطلاقات البيان الثلاثة ثم حكم وجوبه: فـ«المبيَّنُ» — اسم مفعول — «يُقابل المجملَ» كما يقابل البيانُ الإجمالَ؛ فما ذُكر من حدود للمجمل يُؤخذ ضدُّها في المبيَّن: فإن قيل المجمل ما تردد بين محتملين فأكثر على السواء، فالمبيَّن ما نصّ على معنى معين من غير إبهام؛",
+      "tahrir_mahall_al_niza": "هذا الموضع من المتن مقرر في بيان الحدّ أو القاعدة المتفق عليها بين الأصحاب دون خلاف أصولي مستقل.",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "المقرر المعتمد في المذهب الحنبلي هو ما جزم به المصنف في المتن.",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "مسألة تعريفية أو متفق عليها في هذا الموضع من المتن لا يُحكى فيها خلاف أصولي مستقل.",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "تظهر فائدة هذه المسألة في ضبط المصطلح الأصولي وتحرير مراد المصنف في أبواب الكتاب.",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": [
+      {
+        "bookKey": "tahbir",
+        "book": "التحبير شرح التحرير في أصول الفقه",
+        "vol": 6,
+        "pages": "2797–2803",
+        "pdfPages": "2797–2803"
+      },
+      {
+        "bookKey": "ithaf",
+        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
+        "vol": 5,
+        "pages": "143–148",
+        "pdfPages": "143–148"
+      },
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 3,
+        "pages": "437–441"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "563–565"
+      },
+      {
+        "bookKey": "wadih",
+        "book": "الواضح في أصول الفقه",
+        "vol": 1,
+        "pages": "183"
+      },
+      {
+        "bookKey": "ibn_muflih",
+        "book": "أصول الفقه لابن مفلح",
+        "vol": 3,
+        "pages": "1018–1020"
+      }
+    ]
+  }
+}

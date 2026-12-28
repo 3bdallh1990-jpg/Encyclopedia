@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 45,
+  "book_index": 2,
+  "book_or_bab": "مباحث اللغة والدلالة",
+  "chapter_or_fasl": "فصل في مباحث اللغة",
+  "printed_pages": [
+    33
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "المعاني التي لم تخل من لفظ يفيدها وعكسه",
+  "title": "المعاني التي لم تخلُ من لفظ يفيدها وما يجوز خلوه من لفظ",
+  "matn_text": "فَمَا الحَاجَةُ إِلَيْهِ، وَالظَّاهِرُ: أَوْ كَثُرَتْ: لَمْ تَخْلُ مِنْ لَفْظٍ لَهُ. وَيَجُوزُ خُلُوُّهَا مِنْ لَفْظٍ لِعَكْسِهِمَا.",
+  "sub_items": [
+    {
+      "code": "45.1",
+      "mutairi_marker": "",
+      "text": "فَمَا الحَاجَةُ إِلَيْهِ، وَالظَّاهِرُ: أَوْ كَثُرَتْ: لَمْ تَخْلُ مِنْ لَفْظٍ لَهُ.",
+      "children": []
+    },
+    {
+      "code": "45.2",
+      "mutairi_marker": "",
+      "text": "وَيَجُوزُ خُلُوُّهَا مِنْ لَفْظٍ لِعَكْسِهِمَا.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "45.1",
+    "45.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "فَمَا الحَاجَةُ إِلَيْهِ، وَالظَّاهِرُ: أَوْ كَثُرَتْ: لَمْ تَخْلُ مِنْ لَفْظٍ لَهُ. وَيَجُوزُ خُلُوُّهَا مِنْ لَفْظٍ لِعَكْسِهِمَا.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

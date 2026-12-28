@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 542,
+  "book_index": 8,
+  "book_or_bab": "المنطوق والمفهوم والنسخ",
+  "chapter_or_fasl": "باب في المنطوق والمفهوم",
+  "printed_pages": [
+    183
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "العمل بمفهوم الصفة قبل البحث عن معارضه",
+  "title": "حكم العمل بمفهوم الصفة في البحث عما يعارضه (أنه كالعام)",
+  "matn_text": "وَهُوَ فِي بَحْثٍ عَمَّا يُعَارِضُهُ: كَعَامٍّ.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَهُوَ فِي بَحْثٍ عَمَّا يُعَارِضُهُ: كَعَامٍّ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

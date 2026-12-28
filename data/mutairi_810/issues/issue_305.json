@@ -1,0 +1,71 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 305,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الخبر",
+  "printed_pages": [
+    111
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "ضابط الاستدلال بالمتواتر / امتناع كتمان أهل التواتر / امتناع الكذب على عدد التواتر عادة",
+  "title": "ما يمتنع في باب التواتر (الاستدلال به على من لم يحصل له به علم، وكتمان أهله، والكذب على عددهم عادة)",
+  "matn_text": "وَيَمْتَنِعُ: (1) اسْتِدْلَالٌ بِهِ: عَلَى مَنْ لَمْ يَحْصُلْ لَهُ بِهِ عِلْمٌ. (2) وَكِتْمَانُ أَهْلِهِ مَا يُحْتَاجُ إِلَى نَقْلِهِ. (3) كَكَذِبٍ عَلَى عَدَدِهِمْ عَادَةً.",
+  "sub_items": [
+    {
+      "code": "305.1",
+      "mutairi_marker": "(1)",
+      "text": "اسْتِدْلَالٌ بِهِ: عَلَى مَنْ لَمْ يَحْصُلْ لَهُ بِهِ عِلْمٌ.",
+      "children": []
+    },
+    {
+      "code": "305.2",
+      "mutairi_marker": "(2)",
+      "text": "وَكِتْمَانُ أَهْلِهِ مَا يُحْتَاجُ إِلَى نَقْلِهِ.",
+      "children": []
+    },
+    {
+      "code": "305.3",
+      "mutairi_marker": "(3)",
+      "text": "كَكَذِبٍ عَلَى عَدَدِهِمْ عَادَةً.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "305.1",
+    "305.2",
+    "305.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيَمْتَنِعُ: (1) اسْتِدْلَالٌ بِهِ: عَلَى مَنْ لَمْ يَحْصُلْ لَهُ بِهِ عِلْمٌ. (2) وَكِتْمَانُ أَهْلِهِ مَا يُحْتَاجُ إِلَى نَقْلِهِ. (3) كَكَذِبٍ عَلَى عَدَدِهِمْ عَادَةً.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

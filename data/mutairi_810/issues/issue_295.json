@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 295,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الخبر",
+  "printed_pages": [
+    109
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "الخبر قسمان: صدق وكذب",
+  "title": "انقسام الخبر إلى صدق وكذب وضابط كل منهما",
+  "matn_text": "الخَبَرُ: (1) إِنْ طَابَقَ: صِدْقٌ. (2) وَإِلَّا: كَذِبٌ.",
+  "sub_items": [
+    {
+      "code": "295.1",
+      "mutairi_marker": "(1)",
+      "text": "إِنْ طَابَقَ: صِدْقٌ.",
+      "children": []
+    },
+    {
+      "code": "295.2",
+      "mutairi_marker": "(2)",
+      "text": "وَإِلَّا: كَذِبٌ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "295.1",
+    "295.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "الخَبَرُ: (1) إِنْ طَابَقَ: صِدْقٌ. (2) وَإِلَّا: كَذِبٌ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

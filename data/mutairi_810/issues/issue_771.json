@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 771,
+  "book_index": 11,
+  "book_or_bab": "الاستدلال والاجتهاد والتقليد",
+  "chapter_or_fasl": "باب في أحكام التقليد",
+  "printed_pages": [
+    265
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "حكم ما إذا تكررت الواقعة",
+  "title": "لزوم تكرير النظر للمفتي وتكرير السؤال للمستفتي عند تكرر الواقعة",
+  "matn_text": "وَيَلْزَمُ: (1) مُفْتٍ: تَكْرِيرُ النَّظَرِ (2) وَمُسْتَفْتٍ: تَكْرِيرُ السُّؤَالِ = عِنْدَ تَكَرُّرِ الوَاقِعَةِ.",
+  "sub_items": [
+    {
+      "code": "771.1",
+      "mutairi_marker": "(1)",
+      "text": "مُفْتٍ: تَكْرِيرُ النَّظَرِ (عِنْدَ تَكَرُّرِ الوَاقِعَةِ).",
+      "children": []
+    },
+    {
+      "code": "771.2",
+      "mutairi_marker": "(2)",
+      "text": "وَمُسْتَفْتٍ: تَكْرِيرُ السُّؤَالِ (عِنْدَ تَكَرُّرِ الوَاقِعَةِ).",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "771.1",
+    "771.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيَلْزَمُ: (1) مُفْتٍ: تَكْرِيرُ النَّظَرِ (2) وَمُسْتَفْتٍ: تَكْرِيرُ السُّؤَالِ = عِنْدَ تَكَرُّرِ الوَاقِعَةِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

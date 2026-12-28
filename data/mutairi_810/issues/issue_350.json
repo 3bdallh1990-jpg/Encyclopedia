@@ -1,0 +1,71 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 350,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الصحابة والتابعين",
+  "printed_pages": [
+    123
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "تثبت الصحبة ولو من طريق خفي",
+  "title": "بم تثبت الصحبة والتابعية وحكم دعوى المعاصر العدل والتابعي العدل",
+  "matn_text": "وَلَا يُعْتَبَرُ: عِلْمٌ بِثُبُوتِ الصُّحْبَةِ، فَلَوْ قَالَ: (1) مُعَاصِرٌ عَدْلٌ: «أَنَا صَحَابِيٌّ». قُبِلَ. (2) لا تَابِعِيٌّ عَدْلٌ: «فُلَانٌ صَحَابِيٌّ». : «وَأَنَا تَابِعِيٌّ». قَالَ فِي الأَصْلِ: «فَالظَّاهِرُ كَصَحَابِيٍّ».",
+  "sub_items": [
+    {
+      "code": "350.1",
+      "mutairi_marker": "(1)",
+      "text": "مُعَاصِرٌ عَدْلٌ: «أَنَا صَحَابِيٌّ». قُبِلَ.",
+      "children": []
+    },
+    {
+      "code": "350.2",
+      "mutairi_marker": "(2)",
+      "text": "لا تَابِعِيٌّ عَدْلٌ: «فُلَانٌ صَحَابِيٌّ».",
+      "children": []
+    },
+    {
+      "code": "350.3",
+      "mutairi_marker": "",
+      "text": ": «وَأَنَا تَابِعِيٌّ». قَالَ فِي الأَصْلِ: «فَالظَّاهِرُ كَصَحَابِيٍّ».",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "350.1",
+    "350.2",
+    "350.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلَا يُعْتَبَرُ: عِلْمٌ بِثُبُوتِ الصُّحْبَةِ، فَلَوْ قَالَ: (1) مُعَاصِرٌ عَدْلٌ: «أَنَا صَحَابِيٌّ». قُبِلَ. (2) لا تَابِعِيٌّ عَدْلٌ: «فُلَانٌ صَحَابِيٌّ». : «وَأَنَا تَابِعِيٌّ». قَالَ فِي الأَصْلِ: «فَالظَّاهِرُ كَصَحَابِيٍّ».",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 296,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الخبر",
+  "printed_pages": [
+    109
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "الخبر عن المستقبل يقبل التصديق والتكذيب كالماضي",
+  "title": "دخول الصدق والكذب في الخبر عن المستقبل كالماضي",
+  "matn_text": "وَيَكُونَانِ: 1) فِي مُسْتَقْبَلٍ. 2) كَمَاضٍ.",
+  "sub_items": [
+    {
+      "code": "296.1",
+      "mutairi_marker": "1)",
+      "text": "فِي مُسْتَقْبَلٍ.",
+      "children": []
+    },
+    {
+      "code": "296.2",
+      "mutairi_marker": "2)",
+      "text": "كَمَاضٍ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "296.1",
+    "296.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيَكُونَانِ: 1) فِي مُسْتَقْبَلٍ. 2) كَمَاضٍ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 243,
+  "book_index": 4,
+  "book_or_bab": "الأدلة المتفق عليها",
+  "chapter_or_fasl": "باب في الدليل الأول القرآن",
+  "printed_pages": [
+    91
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "معنى المحكم",
+  "title": "معنى «المحكم» في القرآن",
+  "matn_text": "وَمَا اتَّضَحَ مَعْنَاهُ: «مُحْكَمٌ».",
+  "sub_items": [],
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَمَا اتَّضَحَ مَعْنَاهُ: «مُحْكَمٌ».",
+      "fakk_al_ibarah": "«المُحكَم» في اللغة اسم مفعول من «أحكمتُ الشيء إحكاماً» إذا أتقنته فكان في غاية ما ينبغي من الحكمة، ومنه «بناءٌ مُحكَم» أي ثابت متقن يبعد انهدامه؛ و«المُتشابِه» متفاعل من الشَّبه والشبهة والشبيهة، وهو ما بينه وبين غيره أمر مشترك يشتبه ويلتبس به.\n\nوفي الاصطلاح الأصولي الأصحّ أن قوله «وما اتّضح معناه محكمٌ» يشمل النصوص والظواهر التي استقلت بنفسها ووضحت فلم تحتج إلى غيرها لبيانها، فكانت من البيان في غاية الإحكام والإتقان،",
+      "tahrir_mahall_al_niza": "هذا الموضع من المتن مقرر في بيان الحدّ أو القاعدة المتفق عليها بين الأصحاب دون خلاف أصولي مستقل.",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "المقرر المعتمد في المذهب الحنبلي هو ما جزم به المصنف في المتن.",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "مسألة تعريفية أو متفق عليها في هذا الموضع من المتن لا يُحكى فيها خلاف أصولي مستقل.",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "تظهر فائدة هذه المسألة في ضبط المصطلح الأصولي وتحرير مراد المصنف في أبواب الكتاب.",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": [
+      {
+        "bookKey": "tahbir",
+        "book": "التحبير شرح التحرير في أصول الفقه",
+        "vol": 3,
+        "pages": "1395–1398"
+      },
+      {
+        "bookKey": "ithaf",
+        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
+        "vol": 2,
+        "pages": "330–331، 336، 338–339"
+      },
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير",
+        "vol": 2,
+        "pages": "140–143"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "279–281"
+      },
+      {
+        "bookKey": "uddah",
+        "book": "العدة في أصول الفقه",
+        "vol": 2,
+        "pages": "684"
+      },
+      {
+        "bookKey": "ibn_muflih",
+        "book": "أصول الفقه لابن مفلح",
+        "vol": 1,
+        "pages": "316"
+      }
+    ]
+  }
+}

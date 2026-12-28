@@ -1,0 +1,121 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 291,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "printed_pages": [
+    107
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "النوع الثاني من أنواع الكلام: الإنشاء والتنبيه / ما يندرج في الإنشاء والتنبيه",
+  "title": "الإنشاء والتنبيه والأنواع المندرجة فيهما",
+  "matn_text": "وَغَيْرُهُ: إِنْشَاءٌ وَتَنْبِيهٌ. وَمِنْهُ: (1) أَمْرٌ. (2) وَنَهْيٌ. (3) وَاسْتِفْهَامٌ. (4) وَتَمَنٍّ. (5) وَتَرَجٍّ. (6) وَقَسَمٌ. (7) وَنِدَاءٌ. (8) وَصِيغَةُ: 1) عَقْدٍ. 2) وَفَسْخٍ.",
+  "sub_items": [
+    {
+      "code": "291.1",
+      "mutairi_marker": "(1)",
+      "text": "أَمْرٌ.",
+      "children": []
+    },
+    {
+      "code": "291.2",
+      "mutairi_marker": "(2)",
+      "text": "وَنَهْيٌ.",
+      "children": []
+    },
+    {
+      "code": "291.3",
+      "mutairi_marker": "(3)",
+      "text": "وَاسْتِفْهَامٌ.",
+      "children": []
+    },
+    {
+      "code": "291.4",
+      "mutairi_marker": "(4)",
+      "text": "وَتَمَنٍّ.",
+      "children": []
+    },
+    {
+      "code": "291.5",
+      "mutairi_marker": "(5)",
+      "text": "وَتَرَجٍّ.",
+      "children": []
+    },
+    {
+      "code": "291.6",
+      "mutairi_marker": "(6)",
+      "text": "وَقَسَمٌ.",
+      "children": []
+    },
+    {
+      "code": "291.7",
+      "mutairi_marker": "(7)",
+      "text": "وَنِدَاءٌ.",
+      "children": []
+    },
+    {
+      "code": "291.8",
+      "mutairi_marker": "(8)",
+      "text": "وَصِيغَةُ:",
+      "children": [
+        {
+          "code": "291.8.1",
+          "mutairi_marker": "1)",
+          "text": "عَقْدٍ.",
+          "children": []
+        },
+        {
+          "code": "291.8.2",
+          "mutairi_marker": "2)",
+          "text": "وَفَسْخٍ.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "291.1",
+    "291.2",
+    "291.3",
+    "291.4",
+    "291.5",
+    "291.6",
+    "291.7",
+    "291.8",
+    "291.8.1",
+    "291.8.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَغَيْرُهُ: إِنْشَاءٌ وَتَنْبِيهٌ. وَمِنْهُ: (1) أَمْرٌ. (2) وَنَهْيٌ. (3) وَاسْتِفْهَامٌ. (4) وَتَمَنٍّ. (5) وَتَرَجٍّ. (6) وَقَسَمٌ. (7) وَنِدَاءٌ. (8) وَصِيغَةُ: 1) عَقْدٍ. 2) وَفَسْخٍ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

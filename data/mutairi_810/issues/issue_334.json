@@ -1,0 +1,71 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 334,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الجرح والتعديل",
+  "printed_pages": [
+    120
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "الجرح والتزكية بالاستفاضة",
+  "title": "حكم الجرح والتزكية بالاستفاضة والخلاف في التزكية بشيوع العدالة",
+  "matn_text": "وَلَهُ جَرْحٌ: بِاسْتِفَاضَةٍ. لا: تَزْكِيَةٌ. وَقِيلَ: بَلَى إِذَا شَاعَتْ عَدَالَتُهُ، كَأَحَدِ الأَئِمَّةِ، وَجَعَلَهُ: المَذْهَبَ فِي أَصْلِهِ.",
+  "sub_items": [
+    {
+      "code": "334.1",
+      "mutairi_marker": "",
+      "text": "وَلَهُ جَرْحٌ: بِاسْتِفَاضَةٍ.",
+      "children": []
+    },
+    {
+      "code": "334.2",
+      "mutairi_marker": "",
+      "text": "لا: تَزْكِيَةٌ.",
+      "children": []
+    },
+    {
+      "code": "334.3",
+      "mutairi_marker": "",
+      "text": "وَقِيلَ: بَلَى إِذَا شَاعَتْ عَدَالَتُهُ، كَأَحَدِ الأَئِمَّةِ، وَجَعَلَهُ: المَذْهَبَ فِي أَصْلِهِ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "334.1",
+    "334.2",
+    "334.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلَهُ جَرْحٌ: بِاسْتِفَاضَةٍ. لا: تَزْكِيَةٌ. وَقِيلَ: بَلَى إِذَا شَاعَتْ عَدَالَتُهُ، كَأَحَدِ الأَئِمَّةِ، وَجَعَلَهُ: المَذْهَبَ فِي أَصْلِهِ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 711,
+  "book_index": 11,
+  "book_or_bab": "الاستدلال والاجتهاد والتقليد",
+  "chapter_or_fasl": "باب في أنواع الاستدلال",
+  "printed_pages": [
+    250
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "الاقتصار على إحدى المقدمتين دعوى دليل",
+  "title": "الاقتصار على إحدى المقدمتين (التلازم بين الحكم والسبب أو الشرط أو المانع) دعوى دليل لا نفسه",
+  "matn_text": "وَنَحْوُ: (1) «وُجِدَ السَّبَبُ فَثَبَتَ الحُكْمُ». (2) وَ: «وُجِدَ المَانِعُ أَوْ فَاتَ الشَّرْطُ فَانْتَفَى». = دَعْوَى دَلِيلٍ، لا نَفْسُهُ.",
+  "sub_items": [
+    {
+      "code": "711.1",
+      "mutairi_marker": "(1)",
+      "text": "«وُجِدَ السَّبَبُ فَثَبَتَ الحُكْمُ».",
+      "children": []
+    },
+    {
+      "code": "711.2",
+      "mutairi_marker": "(2)",
+      "text": "وَ: «وُجِدَ المَانِعُ أَوْ فَاتَ الشَّرْطُ فَانْتَفَى».",
+      "children": []
+    },
+    {
+      "code": "711.3",
+      "mutairi_marker": "=",
+      "text": "الحكم: دَعْوَى دَلِيلٍ، لا نَفْسُهُ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "711.1",
+    "711.2",
+    "711.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَنَحْوُ: (1) «وُجِدَ السَّبَبُ فَثَبَتَ الحُكْمُ». (2) وَ: «وُجِدَ المَانِعُ أَوْ فَاتَ الشَّرْطُ فَانْتَفَى». = دَعْوَى دَلِيلٍ، لا نَفْسُهُ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

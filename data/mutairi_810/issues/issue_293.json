@@ -1,0 +1,93 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 293,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "printed_pages": [
+    107,
+    108
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "اثنا عشر حقيقة تتعلق بمعدوم مستقبلي",
+  "title": "ما يتعلق بمعدوم مستقبل من الحقائق الكلامية",
+  "matn_text": "وَيَتَعَلَّقُ بِمَعْدُومٍ مُسْتَقْبَلٍ: (1) أَمْرٌ، وَنَهْيٌ، وَدُعَاءٌ. (2) وَشَرْطٌ، وَجَزَاءٌ. (3) وَوَعْدٌ، وَوَعِيدٌ. (4) وَتَمَنٍّ، وَتَرَجٍّ. (5) وَإِبَاحَةٌ. (6) وَعَرْضٌ، وَتَحْضِيضٌ.",
+  "sub_items": [
+    {
+      "code": "293.1",
+      "mutairi_marker": "(1)",
+      "text": "أَمْرٌ، وَنَهْيٌ، وَدُعَاءٌ.",
+      "children": []
+    },
+    {
+      "code": "293.2",
+      "mutairi_marker": "(2)",
+      "text": "وَشَرْطٌ، وَجَزَاءٌ.",
+      "children": []
+    },
+    {
+      "code": "293.3",
+      "mutairi_marker": "(3)",
+      "text": "وَوَعْدٌ، وَوَعِيدٌ.",
+      "children": []
+    },
+    {
+      "code": "293.4",
+      "mutairi_marker": "(4)",
+      "text": "وَتَمَنٍّ، وَتَرَجٍّ.",
+      "children": []
+    },
+    {
+      "code": "293.5",
+      "mutairi_marker": "(5)",
+      "text": "وَإِبَاحَةٌ.",
+      "children": []
+    },
+    {
+      "code": "293.6",
+      "mutairi_marker": "(6)",
+      "text": "وَعَرْضٌ، وَتَحْضِيضٌ.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "293.1",
+    "293.2",
+    "293.3",
+    "293.4",
+    "293.5",
+    "293.6"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَيَتَعَلَّقُ بِمَعْدُومٍ مُسْتَقْبَلٍ: (1) أَمْرٌ، وَنَهْيٌ، وَدُعَاءٌ. (2) وَشَرْطٌ، وَجَزَاءٌ. (3) وَوَعْدٌ، وَوَعِيدٌ. (4) وَتَمَنٍّ، وَتَرَجٍّ. (5) وَإِبَاحَةٌ. (6) وَعَرْضٌ، وَتَحْضِيضٌ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

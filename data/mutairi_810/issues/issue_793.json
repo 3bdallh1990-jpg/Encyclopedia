@@ -1,0 +1,71 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 793,
+  "book_index": 12,
+  "book_or_bab": "ترتيب الأدلة والتعادل والتعارض والترجيح",
+  "chapter_or_fasl": "باب في ترتيب الأدلة والتعادل والتعارض والترجيح",
+  "printed_pages": [
+    272
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "ما لا ترجيح فيه",
+  "title": "المواضع التي لا يدخلها الترجيح",
+  "matn_text": "وَلَا تَرْجِيحَ: (1) فِي الشَّهَادَةِ. (2) وَلَا: فِي المَذَاهِبِ الخَالِيَةِ عَنْ دَلِيلٍ. (3) وَلَا: بَيْنَ عِلَّتَيْنِ، إِلَّا أَنْ تَكُونَ كُلٌّ مِنْهُمَا طَرِيقًا لِلْحُكْمِ مُنْفَرِدَةً.",
+  "sub_items": [
+    {
+      "code": "793.1",
+      "mutairi_marker": "(1)",
+      "text": "فِي الشَّهَادَةِ.",
+      "children": []
+    },
+    {
+      "code": "793.2",
+      "mutairi_marker": "(2)",
+      "text": "وَلَا: فِي المَذَاهِبِ الخَالِيَةِ عَنْ دَلِيلٍ.",
+      "children": []
+    },
+    {
+      "code": "793.3",
+      "mutairi_marker": "(3)",
+      "text": "وَلَا: بَيْنَ عِلَّتَيْنِ، إِلَّا أَنْ تَكُونَ كُلٌّ مِنْهُمَا طَرِيقًا لِلْحُكْمِ مُنْفَرِدَةً.",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "793.1",
+    "793.2",
+    "793.3"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلَا تَرْجِيحَ: (1) فِي الشَّهَادَةِ. (2) وَلَا: فِي المَذَاهِبِ الخَالِيَةِ عَنْ دَلِيلٍ. (3) وَلَا: بَيْنَ عِلَّتَيْنِ، إِلَّا أَنْ تَكُونَ كُلٌّ مِنْهُمَا طَرِيقًا لِلْحُكْمِ مُنْفَرِدَةً.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

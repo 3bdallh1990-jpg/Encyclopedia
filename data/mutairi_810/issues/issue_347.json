@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 347,
+  "book_index": 5,
+  "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+  "chapter_or_fasl": "فصل في الصحابة والتابعين",
+  "printed_pages": [
+    123
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "تعريف الصحابي",
+  "title": "تعريف الصحابي وشموله لمن ارتد ثم أسلم وللجني في الأظهر",
+  "matn_text": "الصَّحَابِيُّ: مَنْ لَقِيَهُ ﷺ أَوْ رَآهُ يَقَظَةً حَيًّا مُسْلِمًا، وَلَوْ ارْتَدَّ ثُمَّ أَسْلَمَ وَلَمْ يَرَهُ وَمَاتَ مُسْلِمًا. قَالَ فِي الأَصْلِ: «وَلَوْ جِنِّيًّا فِي الأَظْهَرِ».",
+  "sub_items": [
+    {
+      "code": "347.1",
+      "mutairi_marker": "",
+      "text": "الصَّحَابِيُّ: مَنْ لَقِيَهُ ﷺ أَوْ رَآهُ يَقَظَةً حَيًّا مُسْلِمًا، وَلَوْ ارْتَدَّ ثُمَّ أَسْلَمَ وَلَمْ يَرَهُ وَمَاتَ مُسْلِمًا.",
+      "children": []
+    },
+    {
+      "code": "347.2",
+      "mutairi_marker": "",
+      "text": "قَالَ فِي الأَصْلِ: «وَلَوْ جِنِّيًّا فِي الأَظْهَرِ».",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "347.1",
+    "347.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "الصَّحَابِيُّ: مَنْ لَقِيَهُ ﷺ أَوْ رَآهُ يَقَظَةً حَيًّا مُسْلِمًا، وَلَوْ ارْتَدَّ ثُمَّ أَسْلَمَ وَلَمْ يَرَهُ وَمَاتَ مُسْلِمًا. قَالَ فِي الأَصْلِ: «وَلَوْ جِنِّيًّا فِي الأَظْهَرِ».",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

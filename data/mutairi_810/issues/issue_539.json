@@ -1,0 +1,81 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 539,
+  "book_index": 8,
+  "book_or_bab": "المنطوق والمفهوم والنسخ",
+  "chapter_or_fasl": "باب في المنطوق والمفهوم",
+  "printed_pages": [
+    183
+  ],
+  "has_mutairi_asterisk": false,
+  "mutairi_marginal_title": "حجية مفهوم الصفة",
+  "title": "حجية مفهوم الصفة وكون دلالته لغوية",
+  "matn_text": "وَهُوَ: حُجَّةٌ لُغَةً.",
+  "sub_items": [],
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَهُوَ: حُجَّةٌ لُغَةً.",
+      "fakk_al_ibarah": "«وهو حجةٌ لغةً» أي ثابت بوضع اللسان العربي على الأصح؛",
+      "tahrir_mahall_al_niza": "هذا الموضع من المتن مقرر في بيان الحدّ أو القاعدة المتفق عليها بين الأصحاب دون خلاف أصولي مستقل.",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "المقرر المعتمد في المذهب الحنبلي هو ما جزم به المصنف في المتن.",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "مسألة تعريفية أو متفق عليها في هذا الموضع من المتن لا يُحكى فيها خلاف أصولي مستقل.",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "تظهر فائدة هذه المسألة في ضبط المصطلح الأصولي وتحرير مراد المصنف في أبواب الكتاب.",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": [
+      {
+        "bookKey": "tahbir",
+        "book": "التحبير شرح التحرير في أصول الفقه",
+        "vol": 6,
+        "pages": "2904، 2910، 2917",
+        "pdfPages": "2904, 2910, 2917"
+      },
+      {
+        "bookKey": "ithaf",
+        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
+        "vol": 6,
+        "pages": "474، 478–479، 483",
+        "pdfPages": "474, 478–479, 483"
+      },
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 3,
+        "pages": "498–505"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "591–595"
+      },
+      {
+        "bookKey": "ibn_muflih",
+        "book": "أصول الفقه لابن مفلح",
+        "vol": 3,
+        "pages": "1069–1070، 1088–1089"
+      }
+    ]
+  }
+}

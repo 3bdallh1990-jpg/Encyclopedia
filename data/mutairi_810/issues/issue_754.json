@@ -1,0 +1,48 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 754,
+  "book_index": 11,
+  "book_or_bab": "الاستدلال والاجتهاد والتقليد",
+  "chapter_or_fasl": "باب في أحكام الاجتهاد — فصل في النافي للحكم والاجتهاد في مسألة لا قول فيها",
+  "printed_pages": [
+    262
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "الاجتهاد في مسألة لا قول فيها",
+  "title": "جواز الاجتهاد وأفضليته في مسألة حادثة لا قول فيها",
+  "matn_text": "وَإِذَا حَدَثَتْ مَسْأَلَةٌ لا قَوْلَ فِيهَا: سَاغَ الاِجْتِهَادُ فِيهَا، وَهُوَ أَفْضَلُ.",
+  "sub_items": [],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَإِذَا حَدَثَتْ مَسْأَلَةٌ لا قَوْلَ فِيهَا: سَاغَ الاِجْتِهَادُ فِيهَا، وَهُوَ أَفْضَلُ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

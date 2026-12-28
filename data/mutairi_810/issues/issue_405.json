@@ -1,0 +1,86 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 405,
+  "book_index": 6,
+  "book_or_bab": "الأمر والنهي والعموم والخصوص",
+  "chapter_or_fasl": "باب في العموم والخصوص",
+  "printed_pages": [
+    143
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "أقسام العام والخاص بحسب المراتب علوًا ونزولًا وتوسطًا",
+  "title": "مراتب العام والخاص علوًا ونزولًا وتوسطًا (العام والخاص النسبي)",
+  "matn_text": "وَلَا: (1) أَعَمَّ: مِنْ مُتَصَوَّرٍ. (2) وَأَخَصَّ: مِنْ عَلَمِ الشَّخْصِ. (3) وَكَحَيَوَانٍ: 1) عَامٌّ 2) خَاصٌّ = نِسْبِيٌّ.",
+  "sub_items": [
+    {
+      "code": "405.1",
+      "mutairi_marker": "(1)",
+      "text": "أَعَمَّ: مِنْ مُتَصَوَّرٍ.",
+      "children": []
+    },
+    {
+      "code": "405.2",
+      "mutairi_marker": "(2)",
+      "text": "وَأَخَصَّ: مِنْ عَلَمِ الشَّخْصِ.",
+      "children": []
+    },
+    {
+      "code": "405.3",
+      "mutairi_marker": "(3)",
+      "text": "وَكَحَيَوَانٍ:",
+      "children": [
+        {
+          "code": "405.3.1",
+          "mutairi_marker": "1)",
+          "text": "عَامٌّ = نِسْبِيٌّ.",
+          "children": []
+        },
+        {
+          "code": "405.3.2",
+          "mutairi_marker": "2)",
+          "text": "خَاصٌّ = نِسْبِيٌّ.",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "405.1",
+    "405.2",
+    "405.3",
+    "405.3.1",
+    "405.3.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَلَا: (1) أَعَمَّ: مِنْ مُتَصَوَّرٍ. (2) وَأَخَصَّ: مِنْ عَلَمِ الشَّخْصِ. (3) وَكَحَيَوَانٍ: 1) عَامٌّ 2) خَاصٌّ = نِسْبِيٌّ.",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}

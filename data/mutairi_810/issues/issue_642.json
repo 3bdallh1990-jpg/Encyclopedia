@@ -1,0 +1,64 @@
+{
+  "schema": "mutairi_810_issue_v1",
+  "issue_number": 642,
+  "book_index": 9,
+  "book_or_bab": "القياس ومباحثه",
+  "chapter_or_fasl": "مسالك العلة — المسلك السادس: الدوران",
+  "printed_pages": [
+    218
+  ],
+  "has_mutairi_asterisk": true,
+  "mutairi_marginal_title": "أقسام العلة من حيث التأثير",
+  "title": "أقسام العلة (العقلية والشرعية) من حيث التأثير",
+  "matn_text": "وَتَنْقَسِمُ العِلَّةُ - عَقْلِيَّةً أَوْ شَرْعِيَّةً -: 1) إِلَى: مَا تُؤَثِّرُ فِي مَعْلُولِهَا، كَوُجُودِ عِلَّةِ الأَصْلِ فِي الفَرْعِ. 2) وَإِلَى: مَا يُؤَثِّرُ فِيهَا مَعْلُولُهَا، كَـ «الدَّوَرَانِ».",
+  "sub_items": [
+    {
+      "code": "642.1",
+      "mutairi_marker": "1)",
+      "text": "إِلَى: مَا تُؤَثِّرُ فِي مَعْلُولِهَا، كَوُجُودِ عِلَّةِ الأَصْلِ فِي الفَرْعِ.",
+      "children": []
+    },
+    {
+      "code": "642.2",
+      "mutairi_marker": "2)",
+      "text": "وَإِلَى: مَا يُؤَثِّرُ فِيهَا مَعْلُولُهَا، كَـ «الدَّوَرَانِ».",
+      "children": []
+    }
+  ],
+  "sharh_status": "pending_sharh",
+  "sharh_status_label": "بانتظار استكمال الشرح",
+  "covered_sub_items": [],
+  "pending_sub_items": [
+    "642.1",
+    "642.2"
+  ],
+  "elements": {
+    "fakk_wa_surah": {
+      "matn": "وَتَنْقَسِمُ العِلَّةُ - عَقْلِيَّةً أَوْ شَرْعِيَّةً -: 1) إِلَى: مَا تُؤَثِّرُ فِي مَعْلُولِهَا، كَوُجُودِ عِلَّةِ الأَصْلِ فِي الفَرْعِ. 2) وَإِلَى: مَا يُؤَثِّرُ فِيهَا مَعْلُولُهَا، كَـ «الدَّوَرَانِ».",
+      "fakk_al_ibarah": "",
+      "tahrir_mahall_al_niza": "",
+      "amthilah": []
+    },
+    "aqwal_al_ulama": {
+      "muatamad": "",
+      "aqwal": []
+    },
+    "adillah_wa_munaqashah": [],
+    "sabab_al_khilaf": {
+      "found_in_sources": false,
+      "summary": "",
+      "reasons": []
+    },
+    "thamarat_al_khilaf": {
+      "summary": "",
+      "fruits": []
+    },
+    "quyud_wa_shurut": []
+  },
+  "documentation": {
+    "pipelineVersion": "3.0.0-mutairi-810",
+    "strictSourceScope": true,
+    "rawQuotesExcluded": true,
+    "citations": []
+  }
+}
