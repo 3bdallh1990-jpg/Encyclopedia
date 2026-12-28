@@ -3,22 +3,116 @@
   "numbering_system": "1-810",
   "schedule": "Daily at 00:00 Asia/Kuwait (21:00 UTC)",
   "cycle_number": 1,
-  "current_batch": 5,
+  "current_batch": 6,
   "total_batches": 13,
-  "last_run": "2026-12-28T14:39:28Z",
+  "last_run": "2026-12-28T14:51:16Z",
   "batches": [
-    { "id": 1, "name": "ملفات الواجهة والبحث والتهيئة", "scope": ["index.html", "data/mushajjarat-ui.js", "sw.js", "README.md"] },
-    { "id": 2, "name": "الباب الأول", "scope": ["data/shuruh_810/book_01.js", "data/tatawwur_810/book_01.js"] },
-    { "id": 3, "name": "الباب الثاني", "scope": ["data/shuruh_810/book_02.js", "data/tatawwur_810/book_02.js"] },
-    { "id": 4, "name": "الباب الثالث", "scope": ["data/shuruh_810/book_03.js", "data/tatawwur_810/book_03.js"] },
-    { "id": 5, "name": "الباب الرابع", "scope": ["data/shuruh_810/book_04.js", "data/tatawwur_810/book_04.js"] },
-    { "id": 6, "name": "الباب الخامس", "scope": ["data/shuruh_810/book_05.js", "data/tatawwur_810/book_05.js"] },
-    { "id": 7, "name": "الباب السادس", "scope": ["data/shuruh_810/book_06.js", "data/tatawwur_810/book_06.js"] },
-    { "id": 8, "name": "الباب السابع", "scope": ["data/shuruh_810/book_07.js", "data/tatawwur_810/book_07.js"] },
-    { "id": 9, "name": "الباب الثامن", "scope": ["data/shuruh_810/book_08.js", "data/tatawwur_810/book_08.js"] },
-    { "id": 10, "name": "الباب التاسع", "scope": ["data/shuruh_810/book_09.js", "data/tatawwur_810/book_09.js"] },
-    { "id": 11, "name": "الباب العاشر", "scope": ["data/shuruh_810/book_10.js", "data/tatawwur_810/book_10.js"] },
-    { "id": 12, "name": "الباب الحادي عشر", "scope": ["data/shuruh_810/book_11.js", "data/tatawwur_810/book_11.js"] },
-    { "id": 13, "name": "الباب الثاني عشر وكشافات PDF", "scope": ["data/shuruh_810/book_12.js", "data/tatawwur_810/book_12.js", "tatawwur_pdf/"] }
+    {
+      "id": 1,
+      "name": "ملفات الواجهة والبحث والتهيئة",
+      "scope": [
+        "index.html",
+        "data/mushajjarat-ui.js",
+        "sw.js",
+        "README.md"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "الباب الأول",
+      "scope": [
+        "data/shuruh_810/book_01.js",
+        "data/tatawwur_810/book_01.js"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "الباب الثاني",
+      "scope": [
+        "data/shuruh_810/book_02.js",
+        "data/tatawwur_810/book_02.js"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "الباب الثالث",
+      "scope": [
+        "data/shuruh_810/book_03.js",
+        "data/tatawwur_810/book_03.js"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "الباب الرابع",
+      "scope": [
+        "data/shuruh_810/book_04.js",
+        "data/tatawwur_810/book_04.js"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "الباب الخامس",
+      "scope": [
+        "data/shuruh_810/book_05.js",
+        "data/tatawwur_810/book_05.js"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "الباب السادس",
+      "scope": [
+        "data/shuruh_810/book_06.js",
+        "data/tatawwur_810/book_06.js"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "الباب السابع",
+      "scope": [
+        "data/shuruh_810/book_07.js",
+        "data/tatawwur_810/book_07.js"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "الباب الثامن",
+      "scope": [
+        "data/shuruh_810/book_08.js",
+        "data/tatawwur_810/book_08.js"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "الباب التاسع",
+      "scope": [
+        "data/shuruh_810/book_09.js",
+        "data/tatawwur_810/book_09.js"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "الباب العاشر",
+      "scope": [
+        "data/shuruh_810/book_10.js",
+        "data/tatawwur_810/book_10.js"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "الباب الحادي عشر",
+      "scope": [
+        "data/shuruh_810/book_11.js",
+        "data/tatawwur_810/book_11.js"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "الباب الثاني عشر وكشافات PDF",
+      "scope": [
+        "data/shuruh_810/book_12.js",
+        "data/tatawwur_810/book_12.js",
+        "tatawwur_pdf/"
+      ]
+    }
   ]
 }
