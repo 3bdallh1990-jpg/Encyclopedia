@@ -1,0 +1,179 @@
+{
+  "overall": "PASS",
+  "gates": {
+    "Gate 1: Shuruh Nine Zero-Loss & {{FN:n}} Parity": {
+      "status": "PASS",
+      "details": {
+        "primary_cells": 3968,
+        "ref_cells": 826,
+        "footnotes_output": 21758,
+        "footnotes_tokens": 21758,
+        "footnotes_deduped": 4070,
+        "footnotes_total_conserved": 25828,
+        "broken_refs": 0,
+        "errors": []
+      }
+    },
+    "Gate 2: Tatawwur Zero-Loss & Zero X.Y Cross-Refs": {
+      "status": "PASS",
+      "details": {
+        "source_sub_issues": 576,
+        "source_entries_accounted": "7611/7611",
+        "primary_entries_output": 8038,
+        "deduped_exact_entries": 371,
+        "xrefs_rewritten": 119,
+        "leftover_xy_refs": 0,
+        "broken_refs": 0,
+        "errors": []
+      }
+    },
+    "Gate 3: 1-to-1 Bijection [1]–[810] + Intro/Outro": {
+      "status": "PASS",
+      "details": {
+        "expected_records": 812,
+        "shuruh_records": 812,
+        "tatawwur_records": 812,
+        "books": 12,
+        "chapters": 105,
+        "covered_issues": 640,
+        "pending_issues": 170,
+        "errors": []
+      }
+    },
+    "Gate 4: UI, HTML & JS Cleanliness": {
+      "status": "PASS",
+      "details": {
+        "js_syntax_checked": 3,
+        "legacy_hits": 0,
+        "errors": []
+      }
+    },
+    "Gate 5: Playwright Headless E2E Smoke Test": {
+      "status": "PASS",
+      "details": {
+        "shuruh_detail_len": 67104,
+        "shuruh_fn_buttons": 0,
+        "tatawwur_detail_len": 119145,
+        "tatawwur_spines": 12,
+        "tatawwur_analysis_axes": 4,
+        "printed_lib_cards": 12,
+        "pending_issue_verified": true,
+        "console_errors": 0,
+        "page_errors": 0,
+        "failed_local_requests": 0,
+        "errors": []
+      }
+    },
+    "Gate 6: PyMuPDF Audit of Rebuilt tatawwur_pdf/ & 6 Indexes": {
+      "status": "PASS",
+      "details": {
+        "volumes_count": 12,
+        "total_pages": 6879,
+        "total_mb": 79.64,
+        "issue_bookmarks_found": "810/810",
+        "intro_bookmark": true,
+        "outro_bookmark": true,
+        "meta_legacy_hits": 0,
+        "volumes": [
+          {
+            "vol": 1,
+            "title": "المجلد الأول: المقدمة المنطقية إلى الأحكام الشرعية",
+            "range": "[1]–[156]",
+            "pages": 615,
+            "mb": 10.85,
+            "bookmarks": 190
+          },
+          {
+            "vol": 2,
+            "title": "المجلد الثاني: الأحكام الشرعية والأدلة المتفق عليها",
+            "range": "[157]–[229]",
+            "pages": 562,
+            "mb": 6.72,
+            "bookmarks": 86
+          },
+          {
+            "vol": 3,
+            "title": "المجلد الثالث: الأدلة المتفق عليها (القسم الثاني)",
+            "range": "[230]–[283]",
+            "pages": 665,
+            "mb": 6.78,
+            "bookmarks": 64
+          },
+          {
+            "vol": 4,
+            "title": "المجلد الرابع: الأدلة المتفق عليها والأبحاث المشتركة بين الكتاب والسنة والإجماع",
+            "range": "[284]–[373]",
+            "pages": 590,
+            "mb": 7.4,
+            "bookmarks": 105
+          },
+          {
+            "vol": 5,
+            "title": "المجلد الخامس: الأمر والنهي والعموم والخصوص (القسم الأول)",
+            "range": "[374]–[418]",
+            "pages": 602,
+            "mb": 5.91,
+            "bookmarks": 53
+          },
+          {
+            "vol": 6,
+            "title": "المجلد السادس: الأمر والنهي والعموم والخصوص والتخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+            "range": "[419]–[468]",
+            "pages": 644,
+            "mb": 6.59,
+            "bookmarks": 62
+          },
+          {
+            "vol": 7,
+            "title": "المجلد السابع: التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل (القسم الثاني)",
+            "range": "[469]–[523]",
+            "pages": 558,
+            "mb": 6.12,
+            "bookmarks": 66
+          },
+          {
+            "vol": 8,
+            "title": "المجلد الثامن: التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل والمنطوق والمفهوم والنسخ",
+            "range": "[524]–[583]",
+            "pages": 618,
+            "mb": 6.72,
+            "bookmarks": 71
+          },
+          {
+            "vol": 9,
+            "title": "المجلد التاسع: المنطوق والمفهوم والنسخ والقياس ومباحثه",
+            "range": "[584]–[658]",
+            "pages": 593,
+            "mb": 6.87,
+            "bookmarks": 95
+          },
+          {
+            "vol": 10,
+            "title": "المجلد العاشر: قوادح العلة والجدل",
+            "range": "[659]–[708]",
+            "pages": 614,
+            "mb": 5.84,
+            "bookmarks": 59
+          },
+          {
+            "vol": 11,
+            "title": "المجلد الحادي عشر: الاستدلال والاجتهاد والتقليد وترتيب الأدلة والتعادل والتعارض والترجيح",
+            "range": "[709]–[810]",
+            "pages": 640,
+            "mb": 8.33,
+            "bookmarks": 123
+          },
+          {
+            "vol": 12,
+            "title": "المجلد الثاني عشر: الكشافات العلمية الجامعة",
+            "range": "الكشافات الستة",
+            "pages": 178,
+            "mb": 1.51,
+            "bookmarks": 9
+          }
+        ],
+        "errors": []
+      }
+    }
+  }
+}

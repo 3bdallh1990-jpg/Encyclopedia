@@ -380,12 +380,13 @@
     }
     const maxShow = 10;
     const shown = sampleSubissues.slice(0, maxShow);
-    const chips = shown.map(sid => {
-      const parentId = parseInt(String(sid).split('.')[0], 10) || 1;
-      return `<button type="button" onclick="window.jumpFromAalamToTahbir(${parentId}, '${esc(sid)}')" class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)] text-[11px] font-bold transition" title="انتقل مباشرةً إلى نص «التحبير» في الجزئية ${esc(sid)}">جزئية ${esc(sid)} ◂</button>`;
+    const chips = shown.map(key => {
+      const k = String(key);
+      const lbl = k === 'intro' ? 'مقدمة المتن' : (k === 'outro' ? 'خاتمة الكتاب' : `مسألة [${k}]`);
+      return `<button type="button" onclick="window.jumpFromAalamToTahbir('${esc(k)}')" class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)] text-[11px] font-bold transition" title="انتقل مباشرةً إلى نص «التحبير» في ${esc(lbl)}">${esc(lbl)} ◂</button>`;
     }).join('');
     const more = totalSubs > maxShow
-      ? `<span class="text-[11px] text-[var(--muted-foreground)] font-semibold px-1">+${totalSubs - maxShow} جزئية أخرى</span>`
+      ? `<span class="text-[11px] text-[var(--muted-foreground)] font-semibold px-1">+${totalSubs - maxShow} موضعاً آخر</span>`
       : '';
     return `<div class="flex flex-wrap items-center gap-1.5">${chips}${more}</div>`;
   }
@@ -1081,20 +1082,15 @@
     syncAalamExpandToggleBtn();
   };
 
-  function jumpFromAalamToTahbir(parentId, subId) {
+  function jumpFromAalamToTahbir(keyOrLegacy, maybeSubId) {
     closeTahbirRefModal();
+    const key = String(keyOrLegacy || maybeSubId || '1');
+    if (typeof window.openShuruhIssue810 === 'function') {
+      window.openShuruhIssue810(key, 'tahbir', { resetFilters: true });
+      return;
+    }
     if (typeof window.switchTab === 'function') {
       window.switchTab('shuruh', { skipScroll: true, skipHash: true });
-    }
-    const runOpen = () => {
-      if (typeof window.openDeepSearchResult === 'function') {
-        window.openDeepSearchResult(parentId, subId, 'tahbir');
-      }
-    };
-    if (window.EncyclopediaLoader && typeof window.EncyclopediaLoader.ensureSubIssuesData === 'function') {
-      window.EncyclopediaLoader.ensureSubIssuesData().then(runOpen);
-    } else {
-      runOpen();
     }
   }
 

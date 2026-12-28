@@ -1,9 +1,9 @@
-/* الحقل الحادي عشر: تطور المسائل الأصولية عند الحنابلة — منظّم على المسائل الأم الـ 150 والتصنيفات الـ 12 */
+/* سادساً: تطور المسائل الأصولية عند الحنابلة — على التسلسل الصافي لمختصر التحرير [1]–[810] والتبويب الحرفي لابن النجار (12 باباً و105 فصول) */
 (function () {
   'use strict';
-  const V = '?v=' + encodeURIComponent(window.APP_BUILD_VERSION || '20261227.1826');
-  const cache = {};
-  const loading = {};
+  const V = '?v=' + encodeURIComponent(window.APP_BUILD_VERSION || '20261228.0705');
+  const bookCache = {};
+  const bookLoading = {};
 
   const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
   const toArDigits = s => String(s == null ? '' : s).replace(/[0-9]/g, d => AR_DIGITS[Number(d)]);
@@ -18,60 +18,39 @@
   const SVG_VOL_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>';
   const SVG_PDF_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
   const SVG_DL_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-
-  const CATEGORIES = [
-    { key: 'all', label: 'الكل' },
-    { key: 'muqaddimat', label: 'المقدمات' },
-    { key: 'lughawiyat', label: 'المباحث اللغوية' },
-    { key: 'pre_ahkam', label: 'مقدمات الأحكام' },
-    { key: 'taklifi', label: 'الأحكام التكليفية' },
-    { key: 'wadai', label: 'الوضع والتكليف' },
-    { key: 'adillah', label: 'الكتاب والسنة والإجماع' },
-    { key: 'amr_nahy', label: 'الأمر والنهي' },
-    { key: 'amm_takhsis', label: 'العام والتخصيص' },
-    { key: 'dalalat_naskh', label: 'الدلالات والنسخ' },
-    { key: 'qiyas', label: 'القياس والجدل' },
-    { key: 'istidlal_ijtihad', label: 'الاستدلال والاجتهاد والتعارض' }
-  ];
-
-  const SPINE_SHORT_SCOPES = {
-    1: 'المقدمات واللغة',
-    2: 'الأحكام والكتاب',
-    3: 'السنة والإجماع',
-    4: 'تتمة الأدلة والأمر',
-    5: 'الأمر والنهي والعام',
-    6: 'العام والتخصيص',
-    7: 'التخصيص والدلالات',
-    8: 'الدلالات والنسخ',
-    9: 'القياس ومسالك العلة',
-    10: 'قوادح العلة والجدل',
-    11: 'الاستدلال والاجتهاد',
-    12: 'الكشافات الجامعة'
-  };
+  const SVG_INTRO_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
 
   const INDEX_VOL_SECTIONS = [
     { num: '١', title: 'كشّاف الآيات القرآنية الكريمة', desc: 'مرتَّب على ترتيب سور المصحف الشريف وآياته مع الإحالة الدقيقة لمواضع الاستشهاد في المجلدات.' },
-    { num: '٢', title: 'كشّاف الأحاديث والآثار', desc: 'جامع للأحاديث النبوية وآثار الصحابة والتابعين المستدل بها في مسائل الكتاب.' },
+    { num: '٢', title: 'كشّاف الأحاديث والآثار', desc: 'جامع للأحاديث النبوية وآثار الصحابة والتابعين وروايات الإمام أحمد المستدل بها في مسائل الكتاب.' },
     { num: '٣', title: 'كشّاف الأعلام والفرق والمذاهب', desc: 'يشمل أئمة الحنابلة وسائر الأصوليين والفرق المذكورة عبر الأطوار الثلاثة للمذهب.' },
     { num: '٤', title: 'كشّاف الكتب والمصنفات', desc: 'مسرد لمصادر الكتاب الأربعة والعشرين والمؤلفات الأصولية والفقهية المحال إليها.' },
     { num: '٥', title: 'كشّاف القواعد والضوابط الأصولية والفقهية', desc: 'مفتاح سريع للقواعد والضوابط الكلية والتفريعات الفقهية المبنية عليها.' },
-    { num: '٦', title: 'الفهرس التفصيلي والثبت العام', desc: 'فهرس جامع لمسائل الموسوعة الأم الـ ١٥٠ وجزئياتها الـ ٥٧٦ موزعةً على المجلدات الـ ١١.' }
+    { num: '٦', title: 'الفهرس التفصيلي والثبت العام [١]–[٨١٠]', desc: 'فهرس هجائي وموضوعي شامل لمسائل «مختصر التحرير» [١]–[٨١٠] ومقدمة المتن وخاتمته عبر المجلدات.' }
   ];
 
   const st = {
-    category: 'all',
-    vol: -1,             // -1 = all printed volumes; 1..12 = active printed volume
-    showcaseVol: 1,      // active volume highlighted in inline 3D book & 12-spine shelf
-    modalShowcaseVol: 1, // active volume highlighted in Printed Library modal showcase
+    bookFilter: 'all',     // 'all' | 1..12 (Ibn al-Najjar's literal books)
+    coverageFilter: 'all', // 'all' | 'covered' | 'pending'
+    vol: -1,               // -1 = all printed volumes; 1..N = active printed volume
+    showcaseVol: 1,
+    modalShowcaseVol: 1,
     inlineCardsOpen: false,
-    indexVolView: false, // true when viewing Volume 12 interactive indexes overview
+    indexVolView: false,
     q: '',
-    parentId: 0,         // resolved dynamically to first covered parent issue (or hash target)
-    sel: '',             // active sub-issue ID within parentId
-    subTab: 'texts'      // 'texts' | 'analysis' | 'all'
+    selKey: 'intro',       // 'intro' | '1'..'810' | 'outro'
+    subTab: 'texts'        // 'texts' | 'analysis' | 'all'
   };
 
-  window.TATAWWUR_REGISTER = function (n, arr) { cache[n] = arr; };
+  window.TATAWWUR_810_DATA = window.TATAWWUR_810_DATA || {};
+  window.TATAWWUR_810_REGISTER = function (bookIdx, arr) {
+    bookCache[Number(bookIdx)] = arr;
+    if (Array.isArray(arr)) {
+      arr.forEach(it => {
+        if (it && it.key) window.TATAWWUR_810_DATA[String(it.key)] = it;
+      });
+    }
+  };
 
   let __indexCache = null;
 
@@ -101,181 +80,171 @@
       document.head.appendChild(s);
     });
   }
+
+  let __manifestPromise = null;
   function ensureManifest() {
-    if (window.TATAWWUR_MANIFEST) return Promise.resolve();
-    return loadScript('./data/tatawwur/manifest.js' + V);
-  }
-  function ensureVol(n) {
-    if (cache[n]) return Promise.resolve();
-    if (!loading[n]) loading[n] = loadScript('./data/tatawwur/vol_' + n + '.js' + V);
-    return loading[n];
-  }
-
-  function cleanTitle(t) {
-    return String(t || '').replace(/^المسألة \([^)]*\):\s*/, '');
-  }
-
-  function issueMatchesCategory(item, cat) {
-    if (!cat || cat === 'all') return true;
-    if (cat === 'amm_takhsis') {
-      return ['amm_takhsis', 'aam_khass', 'takhsis_taqyid'].includes(item.category);
+    if (window.TATAWWUR_810_MANIFEST) return Promise.resolve();
+    if (!__manifestPromise) {
+      __manifestPromise = loadScript('./data/tatawwur_810/manifest.js' + V).catch(err => {
+        __manifestPromise = null;
+        throw err;
+      });
     }
-    return item.category === cat;
+    return __manifestPromise;
+  }
+
+  function ensureBook(bookIdx) {
+    const b = Number(bookIdx);
+    if (bookCache[b]) return Promise.resolve();
+    if (!bookLoading[b]) {
+      const pad = String(b).padStart(2, '0');
+      bookLoading[b] = loadScript(`./data/tatawwur_810/book_${pad}.js` + V).catch(err => {
+        delete bookLoading[b];
+        throw err;
+      });
+    }
+    return bookLoading[b];
+  }
+
+  function formatPagesLabel(pp) {
+    if (!Array.isArray(pp) || !pp.length) return '';
+    return pp.length === 1 ? `ص ${pp[0]}` : `ص ${pp[0]}–${pp[pp.length - 1]}`;
+  }
+
+  function formatKeyBadge(item) {
+    if (!item) return '';
+    if (item.kind === 'intro') return 'مقدمة المتن';
+    if (item.kind === 'outro') return 'خاتمة الكتاب';
+    return `[${item.num || item.issue_number || item.k || item.key}]`;
+  }
+
+  function formatCoversLabel(nums) {
+    if (!Array.isArray(nums) || nums.length <= 1) return '';
+    const s = nums.slice().sort((a, b) => a - b);
+    if (s[s.length - 1] - s[0] + 1 === s.length) {
+      return `يشمل المسائل [${s[0]}]–[${s[s.length - 1]}]`;
+    }
+    return 'يشمل المسائل ' + s.map(n => `[${n}]`).join('، ');
   }
 
   function getMasterIndex() {
     if (__indexCache && __indexCache.ready) return __indexCache;
-    const M = window.TATAWWUR_MANIFEST || [];
-    const issues = Array.isArray(window.ISSUES) ? window.ISSUES : [];
-    const subsByParent = new Map();
-    const subById = new Map();
-    const orderedSubs = [];
-
-    M.forEach(v => {
-      (v.items || []).forEach(raw => {
-        const pid = Number(raw.p || String(raw.id).split('.')[0]);
-        const item = {
-          id: String(raw.id),
-          p: pid,
-          c: raw.c || '',
-          t: raw.t || '',
-          n: Number(raw.n || 0),
-          vol: v.vol,
-          volLabel: v.label || ''
-        };
-        if (!subsByParent.has(pid)) subsByParent.set(pid, []);
-        subsByParent.get(pid).push(item);
-        subById.set(item.id, item);
-        orderedSubs.push(item);
-      });
+    const M = window.TATAWWUR_810_MANIFEST;
+    if (!M || !Array.isArray(M.items)) {
+      return {
+        ready: false,
+        books: [],
+        bookByIdx: new Map(),
+        items: [],
+        byKey: new Map(),
+        stats: { total_issues: 810, covered_issues: 640, pending_issues: 170, primary_entries_total: 0, total_sources: 24 }
+      };
+    }
+    const bookByIdx = new Map();
+    (M.books || []).forEach(b => bookByIdx.set(Number(b.book_index), b));
+    const byKey = new Map();
+    const items = M.items.map(raw => {
+      const bObj = bookByIdx.get(Number(raw.b));
+      const it = {
+        k: String(raw.k),
+        kind: raw.kind || 'issue',
+        num: raw.num != null ? Number(raw.num) : null,
+        b: Number(raw.b),
+        bT: bObj ? bObj.title : '',
+        ch: Number(raw.ch || 0),
+        chT: raw.chT || '',
+        t: raw.t || '',
+        mg: raw.mg || '',
+        pp: Array.isArray(raw.pp) ? raw.pp : [],
+        st: raw.st || 'pending',
+        n: Number(raw.n || 0),
+        lnk: Number(raw.lnk || 0),
+        hasAn: Boolean(raw.hasAn),
+        mn: raw.mn || '',
+        searchBlob: norm(`${raw.k} ${raw.t || ''} ${raw.mg || ''} ${raw.chT || ''} ${bObj ? bObj.title : ''} ${raw.mn || ''}`)
+      };
+      byKey.set(it.k, it);
+      return it;
     });
 
-    const parentList = issues.length
-      ? issues
-          .map(it => {
-            const subs = subsByParent.get(it.id) || [];
-            const vols = Array.from(new Set(subs.map(s => s.vol)));
-            const covered = subs.length > 0;
-            return {
-              id: it.id,
-              title: it.title || `المسألة (${it.id})`,
-              shortTitle: it.shortTitle || cleanTitle(it.title),
-              category: it.category || '',
-              categoryLabel: it.categoryLabel || '',
-              matn: it.matn || '',
-              subs,
-              vols,
-              covered,
-              totalTexts: subs.reduce((acc, s) => acc + s.n, 0),
-              searchBlob: norm(
-                `${it.id} ${it.title || ''} ${it.shortTitle || ''} ${it.categoryLabel || ''} ${it.matn || ''} ` +
-                subs.map(s => `${s.id} ${s.t} ${s.c}`).join(' ')
-              )
-            };
-          })
-      : Array.from(subsByParent.entries())
-          .sort((a, b) => a[0] - b[0])
-          .map(([pid, subs]) => ({
-            id: pid,
-            title: subs[0].pt || `المسألة (${pid})`,
-            shortTitle: subs[0].pt || cleanTitle(subs[0].t),
-            category: '',
-            categoryLabel: subs[0].c || '',
-            matn: '',
-            subs,
-            vols: Array.from(new Set(subs.map(s => s.vol))),
-            covered: true,
-            totalTexts: subs.reduce((acc, s) => acc + s.n, 0),
-            searchBlob: norm(`${pid} ` + subs.map(s => `${s.id} ${s.t} ${s.c}`).join(' '))
-          }));
-
-    const parentById = new Map();
-    parentList.forEach(p => parentById.set(p.id, p));
-    const coveredParents = parentList.filter(p => p.covered);
-    const firstCoveredParent = coveredParents[0] || null;
-    const lastCoveredParent = coveredParents[coveredParents.length - 1] || null;
-
     __indexCache = {
-      ready: M.length > 0,
+      ready: true,
       manifest: M,
-      parentList,
-      parentById,
-      subsByParent,
-      subById,
-      orderedSubs,
-      coveredParentCount: coveredParents.length,
-      firstCoveredParentId: firstCoveredParent ? firstCoveredParent.id : 1,
-      firstCoveredSubId: firstCoveredParent && firstCoveredParent.subs[0] ? firstCoveredParent.subs[0].id : '1.1',
-      lastCoveredParentId: lastCoveredParent ? lastCoveredParent.id : 150,
-      totalSubIssues: orderedSubs.length,
-      totalEntries: orderedSubs.reduce((acc, s) => acc + s.n, 0)
+      books: M.books || [],
+      bookByIdx,
+      items,
+      byKey,
+      stats: M.stats || {}
     };
     return __indexCache;
   }
 
-  function parentMatchesPrintedVol(parent, printedVolNum) {
+  function getPrintedLibrary() {
+    if (Array.isArray(window.TATAWWUR_810_PRINTED_LIBRARY) && window.TATAWWUR_810_PRINTED_LIBRARY.length) {
+      return window.TATAWWUR_810_PRINTED_LIBRARY;
+    }
+    return [];
+  }
+
+  function itemMatchesPrintedVol(item, printedVolNum) {
     if (printedVolNum < 0) return true;
     const lib = getPrintedLibrary();
     const pv = lib.find(v => Number(v.vol) === Number(printedVolNum));
-    if (!pv) return true;
-    if (pv.isIndexVolume) return true;
-    if (typeof pv.parentStart === 'number' && typeof pv.parentEnd === 'number') {
-      return parent.id >= pv.parentStart && parent.id <= pv.parentEnd;
+    if (!pv || pv.isIndexVolume) return true;
+    if (item.kind === 'intro') return Number(pv.vol) === 1;
+    if (item.kind === 'outro') return Number(pv.vol) === lib.filter(x => !x.isIndexVolume).length;
+    if (typeof pv.issueStart === 'number' && typeof pv.issueEnd === 'number' && item.num != null) {
+      return item.num >= pv.issueStart && item.num <= pv.issueEnd;
     }
-    return parent.vols.includes(printedVolNum);
+    return true;
   }
 
-  function getFilteredParents() {
+  function getPrintedVolForKey(key) {
+    const lib = getPrintedLibrary();
+    if (!lib.length) return null;
+    const k = String(key || '');
+    if (k === 'intro') return 1;
+    const contentVols = lib.filter(v => !v.isIndexVolume);
+    if (k === 'outro') return contentVols.length ? Number(contentVols[contentVols.length - 1].vol) : 1;
+    const num = parseInt(k, 10);
+    if (!isNaN(num)) {
+      const hit = contentVols.find(v => typeof v.issueStart === 'number' && typeof v.issueEnd === 'number' && num >= v.issueStart && num <= v.issueEnd);
+      if (hit) return Number(hit.vol);
+    }
+    return 1;
+  }
+
+  function getFilteredItems() {
     const idx = getMasterIndex();
+    if (!idx.ready) return [];
     const qRaw = st.q.trim();
-    const qAscii = toAscii(qRaw);
-    const qNorm = norm(qAscii);
+    const qAscii = toAscii(qRaw).replace(/^[\[#\s]+|[\]\s]+$/g, '');
+    const qNorm = norm(qRaw);
 
-    const exactSub = /^\d+\.\d+$/.exec(qAscii);
-    if (exactSub && idx.subById.has(exactSub[0])) {
-      const sub = idx.subById.get(exactSub[0]);
-      const parent = idx.parentById.get(sub.p);
-      if (parent && issueMatchesCategory(parent, st.category) && parentMatchesPrintedVol(parent, st.vol)) {
-        return [parent];
+    if (/^\d{1,3}$/.test(qAscii)) {
+      const exact = idx.byKey.get(String(parseInt(qAscii, 10)));
+      if (exact) {
+        const matchesFilters =
+          (st.bookFilter === 'all' || exact.b === Number(st.bookFilter)) &&
+          (st.coverageFilter === 'all' || exact.st === st.coverageFilter) &&
+          itemMatchesPrintedVol(exact, st.vol);
+        if (matchesFilters) return [exact];
       }
     }
 
-    const exactParentNum = /^\d+$/.exec(qAscii) ? parseInt(qAscii, 10) : null;
-    if (exactParentNum && idx.parentById.has(exactParentNum)) {
-      const parent = idx.parentById.get(exactParentNum);
-      if (issueMatchesCategory(parent, st.category) && parentMatchesPrintedVol(parent, st.vol)) {
-        return [parent];
-      }
-    }
-
-    return idx.parentList.filter(p => {
-      if (!issueMatchesCategory(p, st.category)) return false;
-      if (!parentMatchesPrintedVol(p, st.vol)) return false;
-      if (qNorm && !p.searchBlob.includes(qNorm)) return false;
+    return idx.items.filter(it => {
+      if (st.bookFilter !== 'all' && it.b !== Number(st.bookFilter)) return false;
+      if (st.coverageFilter !== 'all' && it.kind === 'issue' && it.st !== st.coverageFilter) return false;
+      if (st.coverageFilter === 'pending' && it.kind !== 'issue') return false;
+      if (!itemMatchesPrintedVol(it, st.vol)) return false;
+      if (qNorm && !it.searchBlob.includes(qNorm)) return false;
       return true;
     });
   }
 
-  function prevNextParentFor(parentId, filtered) {
-    const list = filtered && filtered.length ? filtered : getMasterIndex().parentList;
-    const i = list.findIndex(p => p.id === parentId);
-    if (i < 0) return { prev: null, next: null };
-    return {
-      prev: i > 0 ? list[i - 1] : null,
-      next: i < list.length - 1 ? list[i + 1] : null
-    };
-  }
-
-  function prevNextSubFor(subId, filteredParents) {
-    const subs = [];
-    const parents = filteredParents && filteredParents.length ? filteredParents : getMasterIndex().parentList;
-    parents.forEach(p => {
-      p.subs.forEach(s => {
-        subs.push(s);
-      });
-    });
-    const list = subs.length ? subs : getMasterIndex().orderedSubs;
-    const i = list.findIndex(s => s.id === subId);
+  function prevNextFor(key, filtered) {
+    const list = filtered && filtered.length ? filtered : getMasterIndex().items;
+    const i = list.findIndex(it => it.k === String(key));
     if (i < 0) return { prev: null, next: null };
     return {
       prev: i > 0 ? list[i - 1] : null,
@@ -285,8 +254,8 @@
 
   /* -------------------- Accordion State Persistence -------------------- */
 
-  const TEXTS_MODE_KEY = 'hanbali_tatawwur_texts_mode_v2';
-  const AXES_MODE_KEY = 'hanbali_tatawwur_axes_mode_v1';
+  const TEXTS_MODE_KEY = 'hanbali_tatawwur_texts_mode_v3';
+  const AXES_MODE_KEY = 'hanbali_tatawwur_axes_mode_v2';
 
   function getAccMode(key, fallback) {
     try {
@@ -355,24 +324,27 @@
 
   function copyIssueText(x, btn) {
     const lines = [
-      x.title,
-      x.mukhtasar_location,
+      `${formatKeyBadge(x)} ${x.title}`,
+      x.mukhtasar_location || '',
       '',
-      'نص الفتوحي: ' + x.futuhi_matn,
-      'تحرير محل النزاع: ' + x.mahall_niza,
-      '',
-      '--- النصوص الحرفية مرتبة زمنياً ---'
+      'نص الفتوحي: ' + (x.futuhi_matn || '')
     ];
-    x.entries.slice().sort((a, b) => a.order - b.order).forEach((e, k) => {
-      lines.push(`\n${k + 1}. ${e.book} — ${e.author} (${e.citation}):\n${e.verbatim_text}`);
-    });
+    if (x.mahall_niza) lines.push('تحرير محل النزاع: ' + x.mahall_niza);
+    const entries = Array.isArray(x.entries) ? x.entries.slice().sort((a, b) => (a.order || 99) - (b.order || 99)) : [];
+    if (entries.length) {
+      lines.push('', '--- الشواهد الحنبلية مرتبة زمنياً ---');
+      entries.forEach((e, k) => {
+        lines.push(`\n${k + 1}. ${e.book} — ${e.author} (${e.citation || ''}):\n${e.verbatim_text}`);
+      });
+    }
     const a = x.analysis || {};
-    lines.push('\n--- دراسة التطور ---');
-    if (a.tahrir_evolution) lines.push('\n1. تطور الصياغة والتحرير: ' + a.tahrir_evolution);
-    if (a.aqwal_evolution) lines.push('\n2. تطور الأقوال والروايات والتقاسيم: ' + a.aqwal_evolution);
-    if (a.influences) lines.push('\n3. الأثر والتأثير والمؤثرات: ' + a.influences);
-    if (a.madhhab_stability) lines.push('\n4. خلاصة استقرار المذهب: ' + a.madhhab_stability);
-
+    if (a.tahrir_evolution || a.aqwal_evolution || a.influences || a.madhhab_stability) {
+      lines.push('\n--- دراسة التطور ---');
+      if (a.tahrir_evolution) lines.push('\n1. تطور الصياغة والتحرير: ' + a.tahrir_evolution);
+      if (a.aqwal_evolution) lines.push('\n2. تطور الأقوال والروايات والتقاسيم: ' + a.aqwal_evolution);
+      if (a.influences) lines.push('\n3. الأثر والتأثير والمؤثرات: ' + a.influences);
+      if (a.madhhab_stability) lines.push('\n4. خلاصة استقرار المذهب: ' + a.madhhab_stability);
+    }
     copyPlainText(lines.join('\n'), btn, 'تم نسخ المسألة ودراسة التطور بنجاح');
   }
 
@@ -381,8 +353,8 @@
     if (typeof window.setSuggestionContext === 'function') {
       window.setSuggestionContext(
         'تطور المسائل الأصولية',
-        `تطور المسألة (${x.sub_id}): ${x.title}`,
-        `${x.title} — ${x.category_label || ''}`
+        `تطور المسألة ${formatKeyBadge(x)}: ${x.title}`,
+        `${x.book_title || ''} — ${x.chapter_title || ''}`
       );
     }
     setTimeout(() => {
@@ -391,20 +363,32 @@
     }, 120);
   }
 
-  /* -------------------- Sidebar Tree & Quick Parent Selector Bar -------------------- */
+  /* -------------------- Filter Pills, Sidebar & Quick Nav -------------------- */
 
-  function renderCategoryPills() {
-    const wrap = document.getElementById('twCategoryFilters');
-    if (!wrap) return;
+  function renderBookAndCoveragePills() {
+    const bookWrap = document.getElementById('twBookFilters');
+    const covWrap = document.getElementById('twCoverageFilters');
     const idx = getMasterIndex();
-    wrap.innerHTML = CATEGORIES.map(c => {
-      const count = c.key === 'all'
-        ? idx.parentList.length
-        : idx.parentList.filter(p => issueMatchesCategory(p, c.key)).length;
-      if (c.key !== 'all' && count === 0) return '';
-      const active = st.category === c.key;
-      return `<button type="button" data-tw-cat="${esc(c.key)}" class="tw-cat-btn ${active ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">${esc(c.label)} (${count})</button>`;
-    }).join('');
+    if (bookWrap && idx.ready) {
+      const allBtn = `<button type="button" data-tw-book="all" class="tw-cat-btn ${st.bookFilter === 'all' ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">الكل (810)</button>`;
+      const bookBtns = idx.books.map(b => {
+        const active = st.bookFilter !== 'all' && Number(st.bookFilter) === Number(b.book_index);
+        return `<button type="button" data-tw-book="${b.book_index}" class="tw-cat-btn ${active ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer" title="${esc(b.title)} ([${b.issue_start}]–[${b.issue_end}])">${esc(b.title)} (${b.total_issues})</button>`;
+      }).join('');
+      bookWrap.innerHTML = allBtn + bookBtns;
+    }
+    if (covWrap && idx.ready) {
+      const s = idx.stats;
+      const pills = [
+        { k: 'all', lbl: `الكل (${s.total_issues || 810})` },
+        { k: 'covered', lbl: `مشمولة بالشواهد (${s.covered_issues || 640})` },
+        { k: 'pending', lbl: `بانتظار الاستكمال (${s.pending_issues || 170})` }
+      ];
+      covWrap.innerHTML = pills.map(p => {
+        const active = st.coverageFilter === p.k;
+        return `<button type="button" data-tw-cov="${p.k}" class="${active ? 'active-tab' : 'inactive-tab'} px-2.5 py-1 rounded-lg border text-xs font-semibold transition cursor-pointer">${p.lbl}</button>`;
+      }).join('');
+    }
   }
 
   function renderSidebarTree(filtered) {
@@ -418,83 +402,69 @@
       return;
     }
 
-    listEl.innerHTML = filtered.map(p => {
-      const active = p.id === st.parentId;
-      const badge = p.covered
-        ? `<span class="px-1.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[10px] font-bold">${p.subs.length} ${p.subs.length <= 10 && p.subs.length >= 3 ? 'جزئيات' : 'جزئية'}</span>`
-        : '<span class="px-1.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] text-[10px] font-semibold">قريباً</span>';
+    let html = '';
+    let lastChapKey = '';
+    filtered.forEach(it => {
+      const chapKey = `${it.b}:${it.ch}`;
+      if (it.kind === 'issue' && chapKey !== lastChapKey) {
+        lastChapKey = chapKey;
+        html += `<div class="px-2 pt-2.5 pb-1 text-[11px] font-extrabold text-[var(--primary)] border-b border-[var(--card-border)]/70 truncate" title="${esc(it.bT)} — ${esc(it.chT)}">${esc(it.chT)}</div>`;
+      }
+      const active = it.k === st.selKey && !st.indexVolView;
+      const badgeText = formatKeyBadge(it);
+      let statusBadge = '';
+      if (it.st === 'pending') {
+        statusBadge = '<span class="px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-200 text-[10px] font-semibold shrink-0">قيد الاستكمال</span>';
+      } else if (it.n > 0) {
+        statusBadge = `<span class="px-1.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[10px] font-bold shrink-0" title="${it.n} شاهداً نصياً">${it.n}</span>`;
+      } else if (it.lnk > 0) {
+        statusBadge = '<span class="px-1.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[10px] font-semibold shrink-0" title="مُحال إلى شواهد المسألة الرئيسة">إحالة</span>';
+      }
+      const pgStr = formatPagesLabel(it.pp);
 
-      const subTreeHtml = (active && p.subs.length) ? `
-        <div class="mt-1.5 mr-2 pr-2 border-r-2 border-[var(--primary)] space-y-1">
-          ${p.subs.map(s => {
-            const isSubActive = s.id === st.sel;
-            return `
-              <button
-                type="button"
-                data-tw-sub-id="${esc(s.id)}"
-                data-tw-parent-id="${p.id}"
-                class="w-full text-right px-2 py-1.5 rounded-md text-[11px] leading-snug transition flex items-start justify-between gap-1.5 cursor-pointer ${
-                  isSubActive
-                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold shadow-sm'
-                    : 'bg-[var(--card)] hover:bg-[var(--content)] text-[var(--foreground)] border border-[var(--card-border)]'
-                }"
-              >
-                <span class="flex items-start gap-1.5 min-w-0">
-                  <span class="shrink-0 font-bold font-mono opacity-90">${esc(s.id)}</span>
-                  <span class="min-w-0">${esc(cleanTitle(s.t))}</span>
-                </span>
-                <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold ${isSubActive ? 'bg-white/20 text-white' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}" title="${s.n} نصاً موثقاً">${s.n}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      ` : '';
-
-      return `
-        <div>
-          <button
-            type="button"
-            data-tw-select-parent="${p.id}"
-            class="w-full text-right p-2.5 rounded-lg border transition cursor-pointer ${
-              active
-                ? 'tint-primary border text-[var(--foreground)] font-bold'
-                : 'bg-[var(--content)] border-transparent hover:border-[var(--border)] text-[var(--foreground)]'
-            }"
-          >
-            <div class="flex items-center justify-between gap-1.5 text-xs flex-wrap">
-              <div class="flex items-center gap-1.5">
-                <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${p.id}</span>
-                ${badge}
-              </div>
-              <span class="text-[var(--muted-foreground)] text-[11px] truncate max-w-[135px]">${esc(p.categoryLabel)}</span>
+      html += `
+        <button
+          type="button"
+          data-tw-key="${esc(it.k)}"
+          class="w-full text-right p-2 rounded-lg border transition cursor-pointer ${
+            active
+              ? 'tint-primary border text-[var(--foreground)] font-bold'
+              : 'bg-[var(--content)] border-transparent hover:border-[var(--border)] text-[var(--foreground)]'
+          }"
+        >
+          <div class="flex items-center justify-between gap-1.5 text-[11px]">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-1.5 py-0.5 rounded ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'} font-bold font-mono shrink-0">${esc(badgeText)}</span>
+              ${pgStr ? `<span class="text-[10px] text-[var(--muted-foreground)] shrink-0">${esc(pgStr)}</span>` : ''}
             </div>
-            <div class="text-xs sm:text-sm mt-1 leading-snug">${esc(p.shortTitle)}</div>
-          </button>
-          ${subTreeHtml}
-        </div>
+            ${statusBadge}
+          </div>
+          <div class="text-xs mt-1 leading-snug line-clamp-2">${esc(it.t)}</div>
+        </button>
       `;
-    }).join('');
+    });
+    listEl.innerHTML = html;
   }
 
-  function renderQuickParentBar(filtered) {
+  function renderQuickNavBar(filtered) {
     const bar = document.getElementById('twQuickNavBar');
     if (!bar) return;
-    const { prev, next } = prevNextParentFor(st.parentId, filtered);
+    const { prev, next } = prevNextFor(st.selKey, filtered);
 
     const optionsHtml = filtered.length
-      ? filtered.map(p => {
-          const suffix = p.covered ? ` (${p.subs.length} جزئية)` : ' (خارج نطاق التطور التجريبي)';
-          return `<option value="${p.id}" ${p.id === st.parentId ? 'selected' : ''}>${p.id} — ${esc(p.shortTitle)}${suffix}</option>`;
+      ? filtered.map(it => {
+          const stLbl = it.st === 'pending' ? ' (قيد الاستكمال)' : (it.n ? ` (${it.n} نصاً)` : ' (إحالة)');
+          return `<option value="${esc(it.k)}" ${it.k === st.selKey ? 'selected' : ''}>${esc(formatKeyBadge(it))} — ${esc(it.t)}${stLbl}</option>`;
         }).join('')
       : '<option value="">لا توجد مسائل مطابقة</option>';
 
     bar.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center gap-2">
         <div class="flex items-center gap-1.5 flex-1 min-w-0">
-          <label for="twParentSelect" class="text-xs font-bold text-[var(--primary)] shrink-0">المسألة الأم (${filtered.length}):</label>
+          <label for="twIssueSelect" class="text-xs font-bold text-[var(--primary)] shrink-0">المسألة (${filtered.length}):</label>
           <select
-            id="twParentSelect"
-            aria-label="اختيار المسألة الأم من المسائل الـ 150"
+            id="twIssueSelect"
+            aria-label="اختيار المسألة من التسلسل [1]–[810]"
             class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           >${optionsHtml}</select>
         </div>
@@ -502,32 +472,29 @@
           <button
             type="button"
             id="twTopPrevBtn"
-            ${prev ? `data-tw-parent-nav="${prev.id}"` : 'disabled'}
+            ${prev ? `data-tw-nav-key="${esc(prev.k)}"` : 'disabled'}
             class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${prev ? 'hover:border-[var(--primary)] text-[var(--foreground)] cursor-pointer' : 'opacity-40 cursor-not-allowed text-[var(--muted-foreground)]'}"
-            title="${prev ? `المسألة السابقة (${prev.id}): ${esc(prev.shortTitle)}` : 'أول مسألة'}"
           >→ السابقة</button>
           <button
             type="button"
             id="twTopNextBtn"
-            ${next ? `data-tw-parent-nav="${next.id}"` : 'disabled'}
+            ${next ? `data-tw-nav-key="${esc(next.k)}"` : 'disabled'}
             class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold transition ${next ? 'hover:opacity-90 cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
-            title="${next ? `المسألة التالية (${next.id}): ${esc(next.shortTitle)}` : 'آخر مسألة'}"
           >التالية ←</button>
         </div>
       </div>
     `;
 
-    const sel = document.getElementById('twParentSelect');
+    const sel = document.getElementById('twIssueSelect');
     if (sel) {
       sel.addEventListener('change', () => {
-        const pid = parseInt(sel.value, 10);
-        if (!isNaN(pid)) selectParentIssue(pid, null, false, false);
+        if (sel.value) selectIssueKey(sel.value, false, false);
       });
     }
-    bar.querySelectorAll('[data-tw-parent-nav]').forEach(btn => {
+    bar.querySelectorAll('[data-tw-nav-key]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const pid = parseInt(btn.getAttribute('data-tw-parent-nav'), 10);
-        if (!isNaN(pid)) selectParentIssue(pid, null, false, false);
+        const k = btn.getAttribute('data-tw-nav-key');
+        if (k) selectIssueKey(k, false, false);
       });
     });
   }
@@ -535,122 +502,114 @@
   function syncResetBtn() {
     const btn = document.getElementById('twResetBtn');
     if (!btn) return;
-    const active = st.category !== 'all' || st.vol >= 0 || st.q.trim().length > 0;
+    const active = st.bookFilter !== 'all' || st.coverageFilter !== 'all' || st.vol >= 0 || st.q.trim().length > 0;
     btn.classList.toggle('hidden', !active);
   }
 
-  /* -------------------- Parent Header + Sub-Issue Grid + Detail View -------------------- */
+  /* -------------------- Issue Detail Rendering (Covered & Pending) -------------------- */
 
-  function parentBannerHtml(parent, activeSubId) {
-    const targetRef = activeSubId || String(parent.id);
-    const volLabels = parent.covered
-      ? Array.from(new Set(parent.subs.map(s => s.volLabel).filter(Boolean))).join(' • ')
-      : '';
-
-    const subGridHtml = parent.covered ? `
-      <div class="pt-2 space-y-2">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="font-bold text-[var(--primary)]">التنقل المباشر بين المسائل الجزئية (${parent.subs.length})</span>
-          <span class="text-[11px] text-[var(--muted-foreground)]">${parent.totalTexts} نصاً موثقاً</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          ${parent.subs.map(s => {
-            const isCur = s.id === activeSubId;
-            return `
-              <button
-                type="button"
-                data-tw-sub-pill="${esc(s.id)}"
-                class="h-full w-full text-right px-3 py-2.5 rounded-xl border text-xs transition flex items-start gap-2 cursor-pointer ${
-                  isCur
-                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold shadow-sm'
-                    : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'
-                }"
-              >
-                <span class="px-1.5 py-0.5 rounded text-[11px] font-bold font-mono shrink-0 mt-0.5 ${isCur ? 'bg-white/20' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${esc(s.id)}</span>
-                <span class="leading-snug flex-1 min-w-0">${esc(cleanTitle(s.t))}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    ` : '';
-
+  function navFooterHtml(prev, next) {
     return `
-      <div class="border-b border-[var(--card-border)] pb-4 space-y-2.5">
+      <nav aria-label="التنقل المتسلسل بين المسائل [1]–[810]" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
+        ${prev ? `
+          <button type="button" data-tw-nav-key="${esc(prev.k)}" class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer">
+            <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">السابقة ${esc(formatKeyBadge(prev))}</span>
+              <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(prev.t)}</span>
+            </span>
+          </button>
+        ` : '<div class="hidden sm:block"></div>'}
+        ${next ? `
+          <button type="button" data-tw-nav-key="${esc(next.k)}" class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer">
+            <span class="min-w-0 flex-1 text-left">
+              <span class="block text-[11px] font-semibold opacity-85">التالية ${esc(formatKeyBadge(next))}</span>
+              <span class="block text-xs sm:text-sm font-bold truncate">${esc(next.t)}</span>
+            </span>
+            <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
+          </button>
+        ` : '<div class="hidden sm:block"></div>'}
+      </nav>
+    `;
+  }
+
+  function detailHtml(x, filtered) {
+    const key = String(x.key);
+    const badgeStr = formatKeyBadge(x);
+    const pgStr = formatPagesLabel(x.printed_pages);
+    const coversStr = formatCoversLabel(x.covers_issues);
+    const { prev, next } = prevNextFor(key, filtered);
+    const printedVol = getPrintedVolForKey(key);
+
+    const headerHtml = `
+      <div class="border-b border-[var(--card-border)] pb-4 space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
-          <div class="space-y-1 min-w-0 flex-1">
+          <div class="space-y-1.5 min-w-0 flex-1">
             <div class="flex items-center gap-1.5 flex-wrap text-xs">
-              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">المسألة ${parent.id}</span>
-              ${parent.categoryLabel ? `<span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-semibold">${esc(parent.categoryLabel)}</span>` : ''}
-              ${volLabels ? `<span class="text-[11px] text-[var(--muted-foreground)]">${esc(volLabels)}</span>` : ''}
+              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold font-mono">${esc(badgeStr)}</span>
+              ${pgStr ? `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${esc(pgStr)}</span>` : ''}
+              ${x.book_title ? `<span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-semibold">${esc(x.book_title)}</span>` : ''}
+              ${x.chapter_title && x.kind === 'issue' ? `<span class="text-[11px] text-[var(--muted-foreground)]">${esc(x.chapter_title)}</span>` : ''}
+              ${coversStr ? `<span class="px-2 py-0.5 rounded-full tint-success border text-[var(--success)] text-[11px] font-bold">${esc(coversStr)}</span>` : ''}
             </div>
-            <h3 class="text-base sm:text-lg font-extrabold leading-snug text-[var(--foreground)] m-0">${esc(parent.title)}</h3>
+            <h3 class="text-base sm:text-lg font-extrabold leading-snug text-[var(--foreground)] m-0">${esc(x.title)}</h3>
+            ${x.mutairi_marginal_title && x.mutairi_marginal_title !== x.title ? `<div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">العنوان الجانبي:</strong> ${esc(x.mutairi_marginal_title)}</div>` : ''}
           </div>
           <div class="flex items-center gap-1.5 flex-wrap shrink-0 self-end sm:self-start text-xs">
-            <a href="#sharh/${esc(targetRef)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(targetRef)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الموحّد ←</a>
-            <a href="#shuruh/${esc(targetRef)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(targetRef)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition whitespace-nowrap">الشروح التسعة ←</a>
+            <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الموحّد ←</a>
+            <a href="#shuruh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition whitespace-nowrap">الشروح التسعة ←</a>
           </div>
         </div>
-        ${subGridHtml}
-      </div>
-    `;
-  }
-
-  function uncoveredParentHtml(parent, filtered) {
-    const idx = getMasterIndex();
-    const { prev, next } = prevNextParentFor(parent.id, filtered);
-    return `
-      <div class="space-y-4">
-        ${parentBannerHtml(parent, null)}
-
-        ${parent.matn ? `
-          <blockquote class="rounded-xl tint-primary border p-3.5 sm:p-4 space-y-1.5 m-0">
-            <div class="text-xs font-bold text-[var(--primary)]">موضع المسألة في «مختصر التحرير» لابن النجار الفتوحي (ت 972 هـ)</div>
-            <div class="matn-text text-sm sm:text-base leading-relaxed font-semibold text-[var(--foreground)]">${esc(parent.matn)}</div>
-          </blockquote>
-        ` : ''}
-
-        <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5 space-y-3">
-          <div class="text-sm font-bold text-[var(--foreground)]">هذه المسألة (${parent.id}: ${esc(parent.categoryLabel)}) غير مدرجة بعدُ في النسخة التجريبية لتطور المسائل</div>
-          <p class="text-xs sm:text-sm prose-ar text-[var(--muted-foreground)] m-0 leading-relaxed">
-            تغطّي المصفوفة الاستقرائية التاريخية حالياً المسائل من <strong class="text-[var(--foreground)]">المسألة رقم ${idx.firstCoveredParentId}</strong> حتى <strong class="text-[var(--foreground)]">المسألة رقم ${idx.lastCoveredParentId}</strong> بواقع <strong class="text-[var(--foreground)]">${idx.coveredParentCount} مسألة أم (${idx.totalSubIssues} جزئية)</strong>؛ بينما سائر المسائل (ومنها المقدمات والمباحث اللغوية) متوفرة كاملةً في الشرح الموحّد وشروح مختصر التحرير التسعة وجارٍ استكمال إدراجها في هذا الحقل.
-          </p>
-          <div class="flex items-center gap-2 flex-wrap pt-1 text-xs">
-            <button type="button" data-tw-jump-first="${idx.firstCoveredParentId}" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition cursor-pointer">الانتقال لأول مسألة مشمولة بالتطور (${esc(idx.firstCoveredSubId)}) ←</button>
-            <a href="#sharh/${parent.id}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${parent.id}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">فتح المسألة (${parent.id}) في الشرح الموحّد</a>
-            <a href="#shuruh/${parent.id}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${parent.id}');return false;}" class="px-3 py-2 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition">فتح المسألة (${parent.id}) في الشروح التسعة</a>
+        <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+          <div class="text-xs text-[var(--muted-foreground)]">
+            ${x.status === 'pending'
+              ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-200 font-bold">بانتظار استكمال شواهد التطور والتحليل</span>'
+              : `<span><strong class="text-[var(--foreground)]">${(x.entries || []).length}</strong> شاهداً نصياً مباشراً${(x.linked_witness_refs || []).length ? ` • <strong class="text-[var(--primary)]">${x.linked_witness_refs.reduce((s, r) => s + Number(r.count || 0), 0)}</strong> شاهداً متصلاً بالإحالة` : ''}</span>`
+            }
+          </div>
+          <div class="card-actions-group flex-wrap">
+            ${printedVol !== null && getPrintedLibrary().length ? `<button type="button" id="twSubVolLibBtn" class="tw-lib-sub-btn" data-vol="${printedVol}" title="فتح المكتبة المطبوعة على مجلد هذه المسألة">${SVG_VOL_ICON}<span>تحميل مجلد المسألة</span></button>` : ''}
+            <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('tatawwur/${esc(key)}', 'تطور المسألة ${esc(badgeStr)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
+            <button type="button" id="twCopyBtn" class="card-action-icon" title="نسخ المسألة" aria-label="نسخ المسألة">📋</button>
+            <button type="button" id="twSuggestBtn" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
           </div>
         </div>
-
-        <nav aria-label="التنقل بين المسائل الأم" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-[var(--card-border)]">
-          ${prev ? `
-            <button type="button" data-tw-parent-nav="${prev.id}" class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer">
-              <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">المسألة السابقة (${prev.id})</span>
-                <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(prev.shortTitle)}</span>
-              </span>
-            </button>
-          ` : '<div class="hidden sm:block"></div>'}
-          ${next ? `
-            <button type="button" data-tw-parent-nav="${next.id}" class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer">
-              <span class="min-w-0 flex-1 text-left">
-                <span class="block text-[11px] font-semibold opacity-85">المسألة التالية (${next.id})</span>
-                <span class="block text-xs sm:text-sm font-bold truncate">${esc(next.shortTitle)}</span>
-              </span>
-              <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
-            </button>
-          ` : '<div class="hidden sm:block"></div>'}
-        </nav>
       </div>
     `;
-  }
 
-  function detailHtml(parent, x, filtered) {
-    const sorted = x.entries.slice().sort((a, b) => a.order - b.order);
+    const matnHtml = x.futuhi_matn ? `
+      <blockquote class="rounded-xl tint-primary border p-3.5 sm:p-4 space-y-1.5 m-0">
+        <div class="text-xs font-bold text-[var(--primary)]">نص عبارة ابن النجار الفتوحي (ت 972 هـ) في «مختصر التحرير»</div>
+        <div class="matn-text text-sm sm:text-lg leading-relaxed font-semibold text-[var(--foreground)]">${fmtQuranHtml(x.futuhi_matn)}</div>
+      </blockquote>
+    ` : '';
+
+    // Pending issue (170 issues)
+    if (x.status === 'pending') {
+      return `
+        <div class="space-y-4">
+          ${headerHtml}
+          ${matnHtml}
+          <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5 space-y-3">
+            <div class="text-sm font-bold text-[var(--foreground)]">بانتظار استكمال شواهد التطور والتحليل الرباعي للمسألة ${esc(badgeStr)}</div>
+            <p class="text-xs sm:text-sm prose-ar text-[var(--muted-foreground)] m-0 leading-relaxed">
+              أُدرجت هذه المسألة في موضعها الرقمي الدقيق ضمن التسلسل الصافي <strong class="text-[var(--foreground)]">[1]–[810]</strong> بنصها المشكول وعنوانها الجانبي، تمهيداً لإفراد شواهدها التاريخية من المصادر الحنبلية الـ ٢٤ وتحليلها الرباعي المستقل دون دمجها مع غيرها.
+            </p>
+            <div class="flex items-center gap-2 flex-wrap pt-1 text-xs">
+              <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">عرض المسألة ${esc(badgeStr)} في الشرح الموحّد</a>
+              <a href="#shuruh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition">عرض المسألة ${esc(badgeStr)} في الشروح التسعة</a>
+            </div>
+          </div>
+          ${navFooterHtml(prev, next)}
+        </div>
+      `;
+    }
+
+    // Covered issue
+    const sorted = (x.entries || []).slice().sort((a, b) => (a.order || 99) - (b.order || 99));
     const textsAllOpen = shouldTextStartOpen();
     const axesAllOpen = getAccMode(AXES_MODE_KEY, 'default') === 'all';
-    const { prev, next } = prevNextSubFor(x.sub_id, filtered);
+    const linkedRefs = Array.isArray(x.linked_witness_refs) ? x.linked_witness_refs : [];
 
     const sourceCards = sorted.map((e, k) => `
       <details class="sharh-pillar-accordion tw-text-accordion" ${textsAllOpen ? 'open' : ''}>
@@ -662,6 +621,7 @@
               <span class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs font-semibold text-[var(--primary)] leading-snug">${esc(e.author)}</span>
                 ${e.citation ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--card-border)] text-[11px] font-semibold text-[var(--muted-foreground)]">${esc(e.citation)}</span>` : ''}
+                ${Array.isArray(e.covers_issues) && e.covers_issues.length > 1 ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md tint-primary border text-[10px] font-bold text-[var(--primary)]">${esc(formatCoversLabel(e.covers_issues))}</span>` : ''}
               </span>
             </span>
           </span>
@@ -670,76 +630,105 @@
         <div class="pillar-accordion-body space-y-2">
           <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
             <span class="text-[var(--muted-foreground)] font-semibold">${esc(e.book)}${e.citation ? ` — ${esc(e.citation)}` : ''}</span>
-            <button
-              type="button"
-              data-tw-copy-entry="${k}"
-              class="card-action-icon !w-7 !h-7 text-xs"
-              title="نسخ هذا النص مع العزو"
-              aria-label="نسخ هذا النص"
-            >📋</button>
+            <button type="button" data-tw-copy-entry="${k}" class="card-action-icon !w-7 !h-7 text-xs" title="نسخ هذا النص مع العزو" aria-label="نسخ هذا النص">📋</button>
           </div>
           <div class="text-sm prose-ar leading-loose text-[var(--foreground)]" style="white-space:pre-wrap">${fmtQuranHtml(e.verbatim_text)}</div>
         </div>
       </details>
     `).join('');
 
-    const a = x.analysis || {};
-    const axisDefs = [
+    const linkedRefsHtml = linkedRefs.length ? `
+      <div class="rounded-xl tint-primary border p-3.5 sm:p-4 space-y-2.5">
+        <div class="text-xs sm:text-sm font-extrabold text-[var(--primary)]">إحالة مرجعية إلى الشواهد التراثية المتصلة (دون بتر لكلام المصنفين)</div>
+        ${linkedRefs.map(lr => `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3">
+            <div class="space-y-1 min-w-0 flex-1 prose-ar">
+              <div class="font-bold text-[var(--foreground)]">المسألة [${esc(lr.primary_issue_number)}]: ${esc(lr.primary_title || '')}</div>
+              <div class="text-[var(--muted-foreground)]">تضم <strong class="text-[var(--foreground)]">${lr.count}</strong> شاهداً تراثياً متصلاً يشمل هذه المسألة${Array.isArray(lr.books) && lr.books.length ? ` (منها: ${esc(lr.books.slice(0, 5).join('، '))}${lr.books.length > 5 ? '…' : ''})` : ''}.</div>
+            </div>
+            <button type="button" data-tw-jump-ref="${esc(lr.primary_key)}" data-tw-ref-tab="texts" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition shrink-0 cursor-pointer">فتح المسألة [${esc(lr.primary_issue_number)}] ←</button>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    const a = x.analysis || null;
+    const axisDefs = a ? [
       { idx: 0, num: 1, title: 'تطور الصياغة والتحرير', body: a.tahrir_evolution, badgeBg: 'bg-[var(--primary)]' },
       { idx: 1, num: 2, title: 'تطور الأقوال والروايات والتقاسيم', body: a.aqwal_evolution, badgeBg: 'bg-[var(--success)]' },
       { idx: 2, num: 3, title: 'الأثر والتأثير والمؤثرات', body: a.influences, badgeBg: 'bg-[var(--chart-1)]' },
       { idx: 3, num: 4, title: 'خلاصة استقرار المذهب', body: a.madhhab_stability, badgeBg: 'bg-[var(--warning)]' }
-    ];
-    const axHtml = axisDefs.map(p => `
-      <details class="sharh-pillar-accordion tw-axis-accordion" ${shouldAxisStartOpen(p.idx) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full ${p.badgeBg} text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">${p.num}</span>
-            <span class="unified-sharh-pillar-title">${p.title}</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body">
-          <div class="text-sm prose-ar leading-relaxed text-[var(--foreground)]" style="white-space:pre-wrap">${fmtQuranHtml(p.body)}</div>
+    ].filter(p => p.body && String(p.body).trim()) : [];
+
+    const axHtml = axisDefs.length
+      ? axisDefs.map(p => `
+        <details class="sharh-pillar-accordion tw-axis-accordion" ${shouldAxisStartOpen(p.idx) ? 'open' : ''}>
+          <summary>
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full ${p.badgeBg} text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">${p.num}</span>
+              <span class="unified-sharh-pillar-title">${p.title}</span>
+            </span>
+            <span class="pillar-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="pillar-accordion-body">
+            <div class="text-sm prose-ar leading-relaxed text-[var(--foreground)]" style="white-space:pre-wrap">${fmtQuranHtml(p.body)}</div>
+          </div>
+        </details>
+      `).join('')
+      : (x.shared_analysis_ref ? `
+        <div class="rounded-xl tint-primary border p-4 space-y-2.5">
+          <div class="text-sm font-bold text-[var(--primary)]">دراسة التطور المقارنة (المحاور الأربعة)</div>
+          <p class="text-xs sm:text-sm prose-ar text-[var(--foreground)] m-0 leading-relaxed">
+            حُرِّرَت الدراسة التحليلية الرباعية وتحرير محل النزاع لهذا المبحث بتمامها في المسألة الرئيسة
+            <strong>[${esc(x.shared_analysis_ref.primary_issue_number)}]: ${esc(x.shared_analysis_ref.primary_title || '')}</strong>
+            صوناً لوحدة السياق ومنعاً للتكرار.
+          </p>
+          <button type="button" data-tw-jump-ref="${esc(x.shared_analysis_ref.primary_key)}" data-tw-ref-tab="analysis" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">
+            الانتقال لدراسة التطور في المسألة [${esc(x.shared_analysis_ref.primary_issue_number)}] ←
+          </button>
         </div>
-      </details>
-    `).join('');
+      ` : '<p class="text-xs text-[var(--muted-foreground)]">لا تتوفر دراسة تحليلية مفردة لهذا الموضع بعد.</p>');
 
     const textsSectionHtml = `
       <section class="tw-acc-group space-y-2.5" data-acc-key="${TEXTS_MODE_KEY}">
-        <div class="flex items-center justify-between gap-2 flex-wrap px-0.5">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-sm font-bold text-[var(--primary)]">النصوص الحنبلية المرتبة زمنياً</span>
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">(${sorted.length} نصاً حرفياً موثقاً)</span>
+        ${sorted.length ? `
+          <div class="flex items-center justify-between gap-2 flex-wrap px-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm font-bold text-[var(--primary)]">النصوص الحنبلية المرتبة زمنياً</span>
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">(${sorted.length} نصاً حرفياً موثقاً)</span>
+            </div>
+            <button
+              type="button"
+              data-collapse-label="عرض موجز للكل"
+              data-expand-label="عرض مفصل للكل"
+              aria-expanded="${textsAllOpen ? 'true' : 'false'}"
+              class="tw-acc-toggle-all inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+            >
+              ${textsAllOpen ? '<span aria-hidden="true">▴</span><span>عرض موجز للكل</span>' : '<span aria-hidden="true">▾</span><span>عرض مفصل للكل</span>'}
+            </button>
           </div>
-          <button
-            type="button"
-            data-collapse-label="عرض موجز للكل"
-            data-expand-label="عرض مفصل للكل"
-            aria-expanded="${textsAllOpen ? 'true' : 'false'}"
-            class="tw-acc-toggle-all inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-          >
-            ${textsAllOpen ? '<span aria-hidden="true">▴</span><span>عرض موجز للكل</span>' : '<span aria-hidden="true">▾</span><span>عرض مفصل للكل</span>'}
-          </button>
-        </div>
-        <div class="space-y-2">${sourceCards}</div>
+          <div class="space-y-2">${sourceCards}</div>
+        ` : ''}
+        ${linkedRefsHtml}
       </section>
     `;
 
     const analysisSectionHtml = `
       <section class="tw-acc-group space-y-2.5" data-acc-key="${AXES_MODE_KEY}">
-        <div class="flex items-center justify-between gap-2 flex-wrap px-0.5">
-          <span class="text-sm font-bold text-[var(--primary)]">دراسة تطور المسألة (المحاور الأربعة)</span>
-          <button
-            type="button"
-            data-collapse-label="عرض موجز للكل"
-            data-expand-label="عرض مفصل للكل"
-            aria-expanded="${axesAllOpen ? 'true' : 'false'}"
-            class="tw-acc-toggle-all inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-          >
-            ${axesAllOpen ? '<span aria-hidden="true">▴</span><span>عرض موجز للكل</span>' : '<span aria-hidden="true">▾</span><span>عرض مفصل للكل</span>'}
-          </button>
-        </div>
+        ${axisDefs.length ? `
+          <div class="flex items-center justify-between gap-2 flex-wrap px-0.5">
+            <span class="text-sm font-bold text-[var(--primary)]">دراسة تطور المسألة (المحاور الأربعة)</span>
+            <button
+              type="button"
+              data-collapse-label="عرض موجز للكل"
+              data-expand-label="عرض مفصل للكل"
+              aria-expanded="${axesAllOpen ? 'true' : 'false'}"
+              class="tw-acc-toggle-all inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+            >
+              ${axesAllOpen ? '<span aria-hidden="true">▴</span><span>عرض موجز للكل</span>' : '<span aria-hidden="true">▾</span><span>عرض مفصل للكل</span>'}
+            </button>
+          </div>
+        ` : ''}
         <div class="space-y-2.5">${axHtml}</div>
       </section>
     `;
@@ -750,120 +739,61 @@
         ? `<div class="space-y-5">${textsSectionHtml}${analysisSectionHtml}</div>`
         : textsSectionHtml);
 
-    const subPrintedVol = getPrintedVolForSub(x.sub_id, x.parent_id);
+    const totalWitnessDisplay = sorted.length + linkedRefs.reduce((s, r) => s + Number(r.count || 0), 0);
 
-    return `<div class="space-y-4">
-      <!-- Parent Issue Header + Direct Sub-Issue CSS Grid -->
-      ${parentBannerHtml(parent, x.sub_id)}
-
-      <!-- Selected Sub-Issue Header & Actions -->
-      <div class="space-y-1.5">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-          <div class="space-y-1 min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 flex-wrap text-xs">
-              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold font-mono">الجزئية ${esc(x.sub_id)}</span>
-              <span class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${sorted.length}</strong> نصاً حرفياً موثقاً</span>
-            </div>
-            <h4 class="text-sm sm:text-base font-bold leading-snug text-[var(--foreground)] m-0">${esc(x.title)}</h4>
+    return `
+      <div class="space-y-4">
+        ${headerHtml}
+        ${matnHtml}
+        ${x.mahall_niza ? `
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/45 p-3.5 text-sm prose-ar leading-relaxed">
+            <strong class="text-[var(--primary)]">تحرير محل النزاع:</strong> ${fmtQuranHtml(x.mahall_niza)}
           </div>
-          <div class="card-actions-group flex-wrap shrink-0 self-end sm:self-start">
-            ${subPrintedVol !== null ? `<button type="button" id="twSubVolLibBtn" class="tw-lib-sub-btn" data-vol="${subPrintedVol}" title="فتح المكتبة المطبوعة مع تسليط الضوء على مجلد هذه المسألة">${SVG_VOL_ICON}<span>تحميل مجلد المسألة</span></button>` : ''}
-            <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('tatawwur/${esc(x.sub_id)}', 'تطور المسألة ${esc(x.sub_id)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
-            <button type="button" id="twCopyBtn" class="card-action-icon" title="نسخ نص المسألة كاملاً" aria-label="نسخ نص المسألة">📋</button>
-            <button type="button" id="twSuggestBtn" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
+        ` : ''}
+
+        <div class="space-y-3.5">
+          <div class="haqiba-unified-tablist" role="tablist" aria-label="تبويبات عرض مسألة التطور">
+            <button type="button" role="tab" data-tw-subtab="texts" aria-selected="${st.subTab === 'texts' ? 'true' : 'false'}" class="haqiba-unified-tab">الشواهد الحنبلية (${totalWitnessDisplay})</button>
+            <button type="button" role="tab" data-tw-subtab="analysis" aria-selected="${st.subTab === 'analysis' ? 'true' : 'false'}" class="haqiba-unified-tab">دراسة التطور (٤ محاور)</button>
+            <button type="button" role="tab" data-tw-subtab="all" aria-selected="${st.subTab === 'all' ? 'true' : 'false'}" class="haqiba-unified-tab">عرض الكل</button>
           </div>
-        </div>
-        <div class="text-xs leading-relaxed text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">موضعها:</strong> ${esc(x.mukhtasar_location)}</div>
-      </div>
-
-      <!-- Matn Box -->
-      <blockquote class="rounded-xl tint-primary border p-3.5 sm:p-4 space-y-1.5 m-0">
-        <div class="text-xs font-bold text-[var(--primary)]">نص عبارة ابن النجار الفتوحي (ت 972 هـ) في «مختصر التحرير»</div>
-        <div class="matn-text text-sm sm:text-lg leading-relaxed font-semibold text-[var(--foreground)]">${fmtQuranHtml(x.futuhi_matn)}</div>
-      </blockquote>
-
-      <!-- Mahall al-Niza -->
-      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/45 p-3.5 text-sm prose-ar leading-relaxed">
-        <strong class="text-[var(--primary)]">تحرير محل النزاع:</strong> ${fmtQuranHtml(x.mahall_niza)}
-      </div>
-
-      <!-- Unified Single-Row Scrollable Tabs for the Selected Sub-Issue -->
-      <div class="space-y-3.5">
-        <div class="haqiba-unified-tablist" role="tablist" aria-label="تبويبات عرض مسألة التطور">
-          <button type="button" role="tab" data-tw-subtab="texts" aria-selected="${st.subTab === 'texts' ? 'true' : 'false'}" class="haqiba-unified-tab">النصوص الحرفية (${sorted.length})</button>
-          <button type="button" role="tab" data-tw-subtab="analysis" aria-selected="${st.subTab === 'analysis' ? 'true' : 'false'}" class="haqiba-unified-tab">دراسة التطور (٤ محاور)</button>
-          <button type="button" role="tab" data-tw-subtab="all" aria-selected="${st.subTab === 'all' ? 'true' : 'false'}" class="haqiba-unified-tab">عرض الكل</button>
+          <div id="twSubTabPanel" role="tabpanel">${subTabContentHtml}</div>
         </div>
 
-        <div id="twSubTabPanel" role="tabpanel">
-          ${subTabContentHtml}
-        </div>
+        ${navFooterHtml(prev, next)}
       </div>
-
-      <!-- Bottom Sequential Navigation across Sub-Issues -->
-      <nav aria-label="التنقل بين جزئيات التطور" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
-        ${prev ? `
-          <button
-            type="button"
-            data-tw-sub-nav="${esc(prev.id)}"
-            class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer"
-          >
-            <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">الجزئية السابقة (${esc(prev.id)})</span>
-              <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(cleanTitle(prev.t))}</span>
-            </span>
-          </button>
-        ` : '<div class="hidden sm:block"></div>'}
-
-        ${next ? `
-          <button
-            type="button"
-            data-tw-sub-nav="${esc(next.id)}"
-            class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer"
-          >
-            <span class="min-w-0 flex-1 text-left">
-              <span class="block text-[11px] font-semibold opacity-85">الجزئية التالية (${esc(next.id)})</span>
-              <span class="block text-xs sm:text-sm font-bold truncate">${esc(cleanTitle(next.t))}</span>
-            </span>
-            <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
-          </button>
-        ` : '<div class="hidden sm:block"></div>'}
-      </nav>
-    </div>`;
+    `;
   }
 
-  /* -------------------- Binding & Navigation Logic -------------------- */
+  /* -------------------- Detail Event Binding & Navigation -------------------- */
 
-  function bindDetailEvents(d, parent, x, filtered) {
-    d.querySelectorAll('[data-tw-sub-pill]').forEach(btn => {
+  function bindDetailEvents(d, x, filtered) {
+    d.querySelectorAll('[data-tw-nav-key]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const sid = btn.getAttribute('data-tw-sub-pill');
-        if (sid) selectParentIssue(parent.id, sid, false, false);
+        const k = btn.getAttribute('data-tw-nav-key');
+        if (k) selectIssueKey(k, false, true);
       });
     });
 
-    d.querySelectorAll('[data-tw-parent-nav]').forEach(btn => {
+    d.querySelectorAll('[data-tw-jump-ref]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const pid = parseInt(btn.getAttribute('data-tw-parent-nav'), 10);
-        if (!isNaN(pid)) selectParentIssue(pid, null, false, true);
-      });
-    });
-
-    d.querySelectorAll('[data-tw-jump-first]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pid = parseInt(btn.getAttribute('data-tw-jump-first'), 10) || getMasterIndex().firstCoveredParentId || 1;
-        st.category = 'all';
-        st.vol = -1;
-        st.q = '';
-        syncFilterInputs();
-        selectParentIssue(pid, null, false, true);
+        const k = btn.getAttribute('data-tw-jump-ref');
+        const tab = btn.getAttribute('data-tw-ref-tab');
+        if (tab === 'analysis' || tab === 'texts' || tab === 'all') st.subTab = tab;
+        if (k) {
+          st.bookFilter = 'all';
+          st.coverageFilter = 'all';
+          st.vol = -1;
+          st.q = '';
+          syncFilterInputs();
+          selectIssueKey(k, false, true);
+        }
       });
     });
 
     if (!x) return;
 
-    const sorted = x.entries.slice().sort((a, b) => a.order - b.order);
+    const sorted = (x.entries || []).slice().sort((a, b) => (a.order || 99) - (b.order || 99));
     const subVolBtn = document.getElementById('twSubVolLibBtn');
     if (subVolBtn) {
       subVolBtn.addEventListener('click', () => {
@@ -881,12 +811,8 @@
         const nextTab = tabBtn.getAttribute('data-tw-subtab') || 'texts';
         if (nextTab === st.subTab) return;
         st.subTab = nextTab;
-        d.innerHTML = detailHtml(parent, x, filtered);
-        bindDetailEvents(d, parent, x, filtered);
-        const activeTab = d.querySelector('[data-tw-subtab][aria-selected="true"]');
-        if (activeTab && typeof activeTab.scrollIntoView === 'function') {
-          try { activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
-        }
+        d.innerHTML = detailHtml(x, filtered);
+        bindDetailEvents(d, x, filtered);
       });
     });
 
@@ -897,8 +823,7 @@
         const k = Number(btn.getAttribute('data-tw-copy-entry'));
         const e = sorted[k];
         if (!e) return;
-        const txt = `${e.book} — ${e.author} (${e.citation}):\n${e.verbatim_text}`;
-        copyPlainText(txt, btn, `تم نسخ نص «${e.book}» مع العزو`);
+        copyPlainText(`${e.book} — ${e.author} (${e.citation || ''}):\n${e.verbatim_text}`, btn, `تم نسخ نص «${e.book}» مع العزو`);
       });
     });
 
@@ -909,8 +834,7 @@
         toggleBtn.addEventListener('click', () => {
           const items = Array.from(group.querySelectorAll('details.sharh-pillar-accordion'));
           if (!items.length) return;
-          const allOpen = items.every(el => el.open);
-          const nextOpen = !allOpen;
+          const nextOpen = !items.every(el => el.open);
           items.forEach(el => { el.open = nextOpen; });
           if (storageKey) setAccMode(storageKey, nextOpen ? 'all' : 'collapsed');
           syncGroupToggleBtn(group);
@@ -923,44 +847,23 @@
       }, true);
       syncGroupToggleBtn(group);
     });
-
-    d.querySelectorAll('[data-tw-sub-nav]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const sid = btn.getAttribute('data-tw-sub-nav');
-        const sub = getMasterIndex().subById.get(sid);
-        if (sub) selectParentIssue(sub.p, sub.id, false, true);
-      });
-    });
   }
 
-  function selectParentIssue(parentId, subId, noHash, doScroll) {
+  function selectIssueKey(key, noHash, doScroll) {
     const idx = getMasterIndex();
-    const parent = idx.parentById.get(Number(parentId));
-    if (!parent) return;
+    if (!idx.ready) return;
+    const meta = idx.byKey.get(String(key)) || idx.items[0];
+    if (!meta) return;
 
     st.indexVolView = false;
-    st.parentId = parent.id;
-    let targetSub = null;
-    if (parent.covered) {
-      if (subId && parent.subs.some(s => s.id === String(subId))) {
-        targetSub = parent.subs.find(s => s.id === String(subId));
-      } else {
-        targetSub = parent.subs[0];
-      }
-      st.sel = targetSub.id;
-    } else {
-      st.sel = '';
-    }
+    st.selKey = meta.k;
+    const activeVol = getPrintedVolForKey(meta.k);
+    if (activeVol !== null) st.showcaseVol = activeVol;
 
-    const activePrintedVol = getPrintedVolForSub(st.sel, st.parentId);
-    if (activePrintedVol !== null) {
-      st.showcaseVol = activePrintedVol;
-    }
-
-    const filtered = getFilteredParents();
-    renderCategoryPills();
+    const filtered = getFilteredItems();
+    renderBookAndCoveragePills();
     renderSidebarTree(filtered);
-    renderQuickParentBar(filtered);
+    renderQuickNavBar(filtered);
     syncResetBtn();
     syncInlineShowcaseDom(st.showcaseVol);
 
@@ -971,34 +874,35 @@
     const d = document.getElementById('twDetail');
     if (!d) return;
 
-    if (!parent.covered || !targetSub) {
+    const expectedKey = meta.k;
+    const cachedRec = window.TATAWWUR_810_DATA[expectedKey];
+    if (cachedRec) {
       d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0';
-      d.innerHTML = uncoveredParentHtml(parent, filtered);
-      bindDetailEvents(d, parent, null, filtered);
-      if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + parent.id);
+      d.innerHTML = detailHtml(cachedRec, filtered);
+      bindDetailEvents(d, cachedRec, filtered);
+      if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + expectedKey);
       if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
       return;
     }
 
-    const expectedSubId = targetSub.id;
     d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0 min-h-[12rem] text-sm text-[var(--muted-foreground)]';
     d.textContent = 'جارٍ تحميل بيانات المسألة…';
 
-    ensureVol(targetSub.vol).then(() => {
-      if (st.sel !== expectedSubId || st.indexVolView) return;
-      const x = (cache[targetSub.vol] || []).find(i => i.sub_id === expectedSubId);
+    ensureBook(meta.b).then(() => {
+      if (st.selKey !== expectedKey || st.indexVolView) return;
+      const x = window.TATAWWUR_810_DATA[expectedKey];
       if (!x) {
-        d.textContent = 'لم يُعثر على بيانات هذه الجزئية.';
+        d.textContent = 'لم يُعثر على بيانات هذه المسألة.';
         return;
       }
-      const curFiltered = getFilteredParents();
+      const curFiltered = getFilteredItems();
       d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0';
-      d.innerHTML = detailHtml(parent, x, curFiltered);
-      bindDetailEvents(d, parent, x, curFiltered);
-      if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + expectedSubId);
+      d.innerHTML = detailHtml(x, curFiltered);
+      bindDetailEvents(d, x, curFiltered);
+      if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + expectedKey);
       if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }).catch(() => {
-      d.textContent = 'تعذّر تحميل بيانات هذا المجلد.';
+      d.textContent = 'تعذّر تحميل بيانات هذا الباب.';
     });
   }
 
@@ -1010,157 +914,63 @@
   }
 
   function onFiltersUpdated(autoSelectFirstIfOutOfView) {
-    const filtered = getFilteredParents();
-    renderCategoryPills();
+    const filtered = getFilteredItems();
+    renderBookAndCoveragePills();
     renderSidebarTree(filtered);
-    renderQuickParentBar(filtered);
+    renderQuickNavBar(filtered);
     syncResetBtn();
     syncInlineShowcaseDom(st.showcaseVol);
 
-    if (autoSelectFirstIfOutOfView && filtered.length && !filtered.some(p => p.id === st.parentId)) {
-      const firstCovered = filtered.find(p => p.covered) || filtered[0];
-      selectParentIssue(firstCovered.id, null, false, false);
+    if (autoSelectFirstIfOutOfView && filtered.length && !filtered.some(it => it.k === st.selKey)) {
+      selectIssueKey(filtered[0].k, false, false);
     }
   }
 
   function jumpToTatawwurIssue(rawInput) {
     const inp = document.getElementById('twJumpInput');
-    const val = toAscii(String(rawInput !== undefined ? rawInput : (inp ? inp.value : '')).trim());
+    const val = toAscii(String(rawInput !== undefined ? rawInput : (inp ? inp.value : '')).trim())
+      .replace(/^[\[#\s]+|[\]\s]+$/g, '')
+      .toLowerCase();
     if (!val) {
-      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة (1–150) أو جزئية مثل 29.1');
+      if (typeof window.showToast === 'function') window.showToast('يرجى إدخال رقم مسألة من 1 إلى 810');
       if (inp) inp.focus();
       return;
     }
     const idx = getMasterIndex();
-    // Exact sub-issue ID (e.g. 29.2)
-    if (idx.subById.has(val)) {
-      const sub = idx.subById.get(val);
-      st.category = 'all';
+    const targetKey = (val === 'intro' || val === 'outro') ? val : (/^\d{1,3}$/.test(val) ? String(parseInt(val, 10)) : '');
+    if (targetKey && idx.byKey.has(targetKey)) {
+      st.bookFilter = 'all';
+      st.coverageFilter = 'all';
       st.vol = -1;
       st.q = '';
       st.indexVolView = false;
       syncFilterInputs();
-      selectParentIssue(sub.p, sub.id, false, true);
-      if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى الجزئية (${sub.id})`);
+      selectIssueKey(targetKey, false, true);
+      if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى ${formatKeyBadge(idx.byKey.get(targetKey))}`);
       return;
     }
-    // Parent issue ID (1..150)
-    if (/^\d+$/.test(val)) {
-      const pid = parseInt(val, 10);
-      if (idx.parentById.has(pid)) {
-        st.category = 'all';
-        st.vol = -1;
-        st.q = '';
-        st.indexVolView = false;
-        syncFilterInputs();
-        selectParentIssue(pid, null, false, true);
-        if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى المسألة (${pid})`);
-        return;
-      }
-    }
-    if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» ضمن مسائل الموسوعة (1–150)`);
+    if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» ضمن التسلسل [1]–[810]`);
     if (inp) inp.focus();
   }
 
-  /* -------------------- Printed Library & Interactive 12-Spine 3D Showcase -------------------- */
-
-  function getPrintedLibrary() {
-    if (Array.isArray(window.TATAWWUR_PRINTED_LIBRARY) && window.TATAWWUR_PRINTED_LIBRARY.length) {
-      return window.TATAWWUR_PRINTED_LIBRARY;
-    }
-    const M = Array.isArray(window.TATAWWUR_MANIFEST) ? window.TATAWWUR_MANIFEST : [];
-    const list = M.filter(v => v.pdf || v.docx).map(v => {
-      const items = Array.isArray(v.items) ? v.items : [];
-      const firstId = items.length ? String(items[0].id) : '';
-      const lastId = items.length ? String(items[items.length - 1].id) : '';
-      const entriesSum = items.reduce((s, it) => s + Number(it.n || 0), 0);
-      const parts = String(v.label || '').split(':');
-      return {
-        vol: v.vol,
-        badge: parts[0] ? parts[0].trim() : `المجلد ${v.vol}`,
-        title: v.label || '',
-        subject: parts[1] ? parts[1].trim() : (v.label || ''),
-        issueRange: firstId && lastId ? `${firstId}–${lastId}` : '',
-        subCount: items.length,
-        entriesCount: entriesSum,
-        pages: Number(v.pages || 0),
-        pdf: v.pdf || '',
-        pdfSizeMB: Number(v.pdfSizeMB || 0),
-        docx: v.docx || '',
-        docxSizeMB: Number(v.docxSizeMB || 0),
-        coverWebp: `assets/covers/tatawwur/vol_${v.vol}.webp`,
-        coverPng: `assets/covers/tatawwur/vol_${v.vol}.png`,
-        firstSubId: firstId,
-        isIndexVolume: false
-      };
-    });
-    if (window.TATAWWUR_INDEX_VOL && (window.TATAWWUR_INDEX_VOL.pdf || window.TATAWWUR_INDEX_VOL.docx)) {
-      const iv = window.TATAWWUR_INDEX_VOL;
-      list.push({
-        vol: 12,
-        badge: 'المجلد الثاني عشر',
-        title: iv.label || 'المجلد الثاني عشر: الكشافات العلمية الجامعة',
-        subject: 'الكشافات العلمية الجامعة',
-        issueRange: iv.subtitle || '٦ كشافات + الثبت العام',
-        subCount: 0,
-        entriesCount: 0,
-        pages: Number(iv.pages || 180),
-        pdf: iv.pdf || '',
-        pdfSizeMB: Number(iv.pdfSizeMB || 0),
-        docx: iv.docx || '',
-        docxSizeMB: Number(iv.docxSizeMB || 0),
-        coverWebp: 'assets/covers/tatawwur/vol_12.webp',
-        coverPng: 'assets/covers/tatawwur/vol_12.png',
-        firstSubId: '',
-        isIndexVolume: true
-      });
-    }
-    return list;
-  }
-
-  function getPrintedVolForSub(subId, parentId) {
-    const lib = getPrintedLibrary();
-    let pid = Number(parentId);
-    if (!pid && subId) {
-      pid = parseInt(String(subId).split('.')[0], 10);
-    }
-    if (pid && lib.length) {
-      const hit = lib.find(v => !v.isIndexVolume && typeof v.parentStart === 'number' && typeof v.parentEnd === 'number' && pid >= v.parentStart && pid <= v.parentEnd);
-      if (hit) return Number(hit.vol);
-    }
-    if (subId) {
-      const sub = getMasterIndex().subById.get(String(subId));
-      if (sub && typeof sub.vol === 'number') return sub.vol;
-    }
-    return null;
-  }
+  /* -------------------- Printed Library & Interactive 3D Showcase -------------------- */
 
   function getCurrentActiveVol() {
-    if (st.indexVolView) return 12;
+    const lib = getPrintedLibrary();
+    const idxVolObj = lib.find(v => v.isIndexVolume);
+    if (st.indexVolView && idxVolObj) return Number(idxVolObj.vol);
     if (st.vol >= 1) return st.vol;
-    if (st.sel) {
-      const pv = getPrintedVolForSub(st.sel, st.parentId);
-      if (pv !== null) return pv;
-    }
-    if (st.parentId) {
-      const pv = getPrintedVolForSub('', st.parentId);
-      if (pv !== null) return pv;
-    }
-    return st.showcaseVol || 1;
-  }
-
-  function getSpineScopeLabel(v) {
-    if (!v) return '';
-    return SPINE_SHORT_SCOPES[Number(v.vol)] || v.subject || v.badge || '';
+    const pv = getPrintedVolForKey(st.selKey);
+    return pv !== null ? pv : (st.showcaseVol || 1);
   }
 
   function getVolRangeBadge(v) {
     if (!v) return '';
-    if (v.isIndexVolume) return `${v.badge} • ${v.issueRange || '٦ كشافات + الثبت العام'}`;
-    if (typeof v.parentStart === 'number' && typeof v.parentEnd === 'number') {
-      return `${v.badge} • المسائل (${toArDigits(v.parentStart)}–${toArDigits(v.parentEnd)})`;
+    if (v.isIndexVolume) return `${v.badge} • ٦ كشافات + الفهرس التفصيلي [١]–[٨١٠]`;
+    if (typeof v.issueStart === 'number' && typeof v.issueEnd === 'number') {
+      return `${v.badge} • المسائل [${toArDigits(v.issueStart)}]–[${toArDigits(v.issueEnd)}]`;
     }
-    return `${v.badge}${v.issueRange ? ' • ' + toArDigits(v.issueRange) : ''}`;
+    return v.badge || '';
   }
 
   function getVolFeaturedStatsHtml(v) {
@@ -1168,7 +978,7 @@
     if (v.isIndexVolume) {
       return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>٦</strong> كشافات + الثبت العام</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span>`;
     }
-    return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>${fmtArInt(v.subCount)}</strong> جزئية</span><span>•</span><span><strong>${fmtArInt(v.entriesCount)}</strong> نصاً موثقاً</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span>`;
+    return `<span><strong>${fmtArInt(v.pages)}</strong> صفحة</span><span>•</span><span><strong>${fmtArInt(v.issueCount)}</strong> مسألة</span><span>•</span><span><strong>${fmtArInt(v.entriesCount)}</strong> نصاً موثقاً</span><span>•</span><span>PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></span>`;
   }
 
   function downloadAllTatawwurVolumes() {
@@ -1200,7 +1010,7 @@
           <img src="./assets/logo-emblem.webp${V}" alt="" width="38" height="38" class="rounded-lg shrink-0 border border-[#C59B27]/60" />
           <div class="min-w-0">
             <div class="text-sm font-extrabold text-[var(--foreground)]">المجموعة الكاملة — تطور المسائل الأصولية عند الحنابلة (${fmtVolCountAr(lib.length)} PDF)</div>
-            <div class="text-xs text-[var(--muted-foreground)]">طبعة تراثية محققة بأغلفة مذهّبة وكشافات جامعة • الإجمالي: <strong>${fmtArInt(totalPages)} صفحة</strong> (${fmtArDec(totalPdfMB)} م.ب)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">طبعة تراثية على التسلسل الصافي [١]–[٨١٠] بأغلفة مذهّبة وكشافات جامعة • الإجمالي: <strong>${fmtArInt(totalPages)} صفحة</strong> (${fmtArDec(totalPdfMB)} م.ب)</div>
           </div>
         </div>
         <button type="button" data-tw-dl-all="pdf" id="${scopePrefix}DownloadAllPdfBtn" class="tw-dl-all-btn shrink-0">
@@ -1212,7 +1022,7 @@
   }
 
   function buildVolumeCardsHtml(lib, activeVolNum, mode) {
-    const contentVolCount = lib.filter(v => !v.isIndexVolume).length || 11;
+    const contentVolCount = lib.filter(v => !v.isIndexVolume).length;
     const isModal = mode === 'modal';
     return lib.map(v => {
       const isActive = activeVolNum !== null && activeVolNum !== undefined && Number(v.vol) === Number(activeVolNum);
@@ -1221,24 +1031,23 @@
       const pngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
       const metaRows = v.isIndexVolume
         ? `
-          <div>المحتوى: <strong>${esc(v.issueRange || '٦ كشافات + الثبت العام')}</strong></div>
+          <div>المحتوى: <strong>٦ كشافات + الفهرس التفصيلي [١]–[٨١٠]</strong></div>
           <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
           <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></div>
         `
         : `
-          <div>النطاق: <strong>${esc(toArDigits(v.issueRange))}</strong> (${fmtArInt(v.subCount)} جزئية • ${fmtArInt(v.entriesCount)} نصاً)</div>
+          <div>النطاق: <strong>[${toArDigits(v.issueStart)}]–[${toArDigits(v.issueEnd)}]</strong> (${fmtArInt(v.issueCount)} مسألة • ${fmtArInt(v.entriesCount)} نصاً)</div>
           <div>الصفحات: <strong>${fmtArInt(v.pages)} صفحة</strong></div>
           <div>الحجم: PDF <strong>${fmtArDec(v.pdfSizeMB)} م.ب</strong></div>
         `;
 
-      const browseBtnHtml = !v.isIndexVolume && v.firstSubId
-        ? `<button type="button" class="tw-lib-browse-btn" data-tw-browse-vol="${v.vol}" data-tw-lib-browse="${esc(v.firstSubId)}">تصفّح مسائل المجلد تفاعلياً ←</button>`
+      const browseBtnHtml = !v.isIndexVolume
+        ? `<button type="button" class="tw-lib-browse-btn" data-tw-browse-vol="${v.vol}">تصفّح مسائل المجلد تفاعلياً ←</button>`
         : `<button type="button" class="tw-lib-browse-btn" data-tw-browse-vol="${v.vol}" data-tw-lib-browse-index="1">عرض الكشافات الستة تفاعلياً ←</button>`;
 
       return `
         <article class="tw-lib-card${isActive ? ' tw-lib-card--active' : ''}${v.isIndexVolume ? ' tw-lib-card--index' : ''}" data-lib-vol="${v.vol}" data-tw-card-scope="${isModal ? 'modal' : 'inline'}">
           ${isActive ? '<span class="tw-lib-active-pill">المجلد المحدد</span>' : ''}
-
           <a class="tw-lib-cover-link" href="${pdfHref}" target="_blank" rel="noopener" title="معاينة ${esc(v.title)} بصيغة PDF">
             <picture>
               ${webpHref ? `<source srcset="${webpHref}" type="image/webp">` : ''}
@@ -1252,13 +1061,11 @@
             </div>
             <span class="tw-lib-cover-hint">معاينة PDF ↗</span>
           </a>
-
           <div class="tw-lib-card-info">
             <div class="tw-lib-vol-badge">${esc(v.badge)}</div>
             <h3 class="tw-lib-vol-subject">${esc(v.subject)}</h3>
             <div class="tw-lib-meta-rows">${metaRows}</div>
           </div>
-
           <div class="tw-lib-actions">
             ${pdfHref ? `
               <div class="tw-lib-pdf-group">
@@ -1285,6 +1092,7 @@
     const activeWebpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
     const activePngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
     const numAr = toArDigits(v.vol);
+    const totalCountAr = fmtVolCountAr(lib.length);
 
     const spinesHtml = lib.map(item => {
       const isSel = Number(item.vol) === Number(v.vol);
@@ -1293,7 +1101,7 @@
         <button type="button" class="sharh-spine${isSel ? ' is-selected' : ''}" ${spineAttr}="${item.vol}" aria-pressed="${isSel ? 'true' : 'false'}" title="${esc(item.badge)}: ${esc(item.subject)}">
           <span class="sharh-spine-top">تطور<br>المسائل</span>
           <span class="sharh-spine-shamsa" aria-label="${esc(item.badge)}">${itemNumAr}</span>
-          <span class="sharh-spine-scope">${esc(getSpineScopeLabel(item))}</span>
+          <span class="sharh-spine-scope">${esc(item.spineShort || item.subject)}</span>
           <span class="sharh-spine-author">الحريتي</span>
         </button>`;
     }).join('');
@@ -1302,19 +1110,17 @@
 
     const captionRightHtml = mode === 'inline'
       ? `
-        <span>رفُّ المجلدات الاثني عشر <span class="whitespace-nowrap">(١–١٢)</span> — اضغط على أي كعب للتصفح التفاعلي</span>
+        <span>رفُّ المجلدات (${totalCountAr}) — اضغط على أي كعب للتصفح التفاعلي</span>
         <div class="tw-showcase-caption-actions">
-          <button type="button" id="twInlineAllVolsPill" class="tw-showcase-pill-btn${st.vol < 0 && !st.indexVolView ? ' is-active' : ''}" aria-pressed="${st.vol < 0 && !st.indexVolView ? 'true' : 'false'}">كل المجلدات (١–١٥٠)</button>
-          <button type="button" id="twInlineToggleCardsBtn" class="tw-showcase-pill-btn${st.inlineCardsOpen ? ' is-active' : ''}" aria-expanded="${st.inlineCardsOpen ? 'true' : 'false'}">بطاقات الأغلفة الـ ١٢ (PDF) ${st.inlineCardsOpen ? '▴' : '▾'}</button>
+          <button type="button" id="twInlineAllVolsPill" class="tw-showcase-pill-btn${st.vol < 0 && !st.indexVolView ? ' is-active' : ''}" aria-pressed="${st.vol < 0 && !st.indexVolView ? 'true' : 'false'}">كل المجلدات [١–٨١٠]</button>
+          <button type="button" id="twInlineToggleCardsBtn" class="tw-showcase-pill-btn${st.inlineCardsOpen ? ' is-active' : ''}" aria-expanded="${st.inlineCardsOpen ? 'true' : 'false'}">بطاقات الأغلفة (PDF) ${st.inlineCardsOpen ? '▴' : '▾'}</button>
         </div>`
       : `
-        <span>رفُّ المجلدات الاثني عشر <span class="whitespace-nowrap">(١–١٢)</span></span>
+        <span>رفُّ المجلدات (${totalCountAr})</span>
         <span>اضغط على أي كعب لمعاينة غلافه ومسائله</span>`;
 
-    const featuredHeading = `تطور المسائل الأصولية — ${v.badge}`;
-
     return `
-      <section class="sharh-showcase-stage tw-showcase-stage" id="${prefix}ShowcaseStage" aria-label="العرض ثلاثي الأبعاد لأغلفة وكعوب المجلدات الاثني عشر لتطور المسائل الأصولية">
+      <section class="sharh-showcase-stage tw-showcase-stage" id="${prefix}ShowcaseStage" aria-label="العرض ثلاثي الأبعاد لأغلفة وكعوب مجلدات تطور المسائل الأصولية">
         <div class="sharh-showcase-grid">
           <div class="sharh-featured-col">
             <div class="sharh-3d-scene">
@@ -1336,7 +1142,7 @@
             </div>
             <div class="sharh-featured-info">
               <span id="${prefix}FeaturedBadge" class="sharh-featured-eyebrow">${esc(getVolRangeBadge(v))}</span>
-              <h3 id="${prefix}FeaturedTitle" class="sharh-featured-title">${esc(featuredHeading)}</h3>
+              <h3 id="${prefix}FeaturedTitle" class="sharh-featured-title">تطور المسائل الأصولية — ${esc(v.badge)}</h3>
               <p id="${prefix}FeaturedScope" class="sharh-featured-scope">${esc(v.subject)}</p>
               <div id="${prefix}FeaturedStats" class="sharh-featured-stats">${getVolFeaturedStatsHtml(v)}</div>
               <div class="sharh-featured-actions">
@@ -1348,11 +1154,9 @@
           </div>
 
           <div class="sharh-spines-col">
-            <div class="sharh-spines-caption">
-              ${captionRightHtml}
-            </div>
+            <div class="sharh-spines-caption">${captionRightHtml}</div>
             <div class="sharh-spines-shelf-wrap">
-              <div class="sharh-spines-row" role="group" aria-label="كعوب المجلدات الاثني عشر">${spinesHtml}</div>
+              <div class="sharh-spines-row" role="group" aria-label="كعوب المجلدات">${spinesHtml}</div>
               <div class="sharh-shelf-ledge" aria-hidden="true"></div>
             </div>
           </div>
@@ -1371,22 +1175,15 @@
     const pdfHref = v.pdf ? './' + encodeURI(v.pdf) : '#';
     const webpHref = v.coverWebp ? './' + encodeURI(v.coverWebp) + V : '';
     const pngHref = v.coverPng ? './' + encodeURI(v.coverPng) + V : '';
-    const numAr = toArDigits(v.vol);
 
     const bookLink = container.querySelector(`#${prefix}FeaturedBookLink`);
-    if (bookLink) {
-      bookLink.href = pdfHref;
-      bookLink.title = `معاينة ${v.title} بصيغة PDF`;
-    }
+    if (bookLink) { bookLink.href = pdfHref; bookLink.title = `معاينة ${v.title} بصيغة PDF`; }
     const srcWebp = container.querySelector(`#${prefix}FeaturedCoverWebp`);
     if (srcWebp) srcWebp.setAttribute('srcset', webpHref);
     const imgCover = container.querySelector(`#${prefix}FeaturedCoverImg`);
-    if (imgCover) {
-      imgCover.src = pngHref;
-      imgCover.alt = `غلاف ${v.title}`;
-    }
+    if (imgCover) { imgCover.src = pngHref; imgCover.alt = `غلاف ${v.title}`; }
     const spineNum = container.querySelector(`#${prefix}FeaturedSpineNum`);
-    if (spineNum) spineNum.textContent = numAr;
+    if (spineNum) spineNum.textContent = toArDigits(v.vol);
 
     const badgeEl = container.querySelector(`#${prefix}FeaturedBadge`);
     if (badgeEl) badgeEl.textContent = getVolRangeBadge(v);
@@ -1448,7 +1245,7 @@
     if (toggleBtn) {
       toggleBtn.classList.toggle('is-active', st.inlineCardsOpen);
       toggleBtn.setAttribute('aria-expanded', st.inlineCardsOpen ? 'true' : 'false');
-      toggleBtn.textContent = `بطاقات الأغلفة الـ ١٢ (PDF) ${st.inlineCardsOpen ? '▴' : '▾'}`;
+      toggleBtn.textContent = `بطاقات الأغلفة (PDF) ${st.inlineCardsOpen ? '▴' : '▾'}`;
     }
   }
 
@@ -1466,26 +1263,28 @@
 
   function renderIndexVolumeDetail(doScroll) {
     const lib = getPrintedLibrary();
-    const vol12 = lib.find(v => v.isIndexVolume || Number(v.vol) === 12);
-    if (!vol12) return;
+    const volIdx = lib.find(v => v.isIndexVolume);
+    if (!volIdx) return;
+    const contentCount = lib.filter(v => !v.isIndexVolume).length;
 
-    st.vol = 12;
-    st.showcaseVol = 12;
+    st.vol = Number(volIdx.vol);
+    st.showcaseVol = Number(volIdx.vol);
     st.indexVolView = true;
-    st.category = 'all';
+    st.bookFilter = 'all';
+    st.coverageFilter = 'all';
     st.q = '';
     syncFilterInputs();
 
-    const filtered = getFilteredParents();
-    renderCategoryPills();
+    const filtered = getFilteredItems();
+    renderBookAndCoveragePills();
     renderSidebarTree(filtered);
-    renderQuickParentBar(filtered);
+    renderQuickNavBar(filtered);
     syncResetBtn();
-    syncInlineShowcaseDom(12);
+    syncInlineShowcaseDom(volIdx.vol);
 
     const d = document.getElementById('twDetail');
     if (!d) return;
-    const pdfHref = vol12.pdf ? './' + encodeURI(vol12.pdf) : '#';
+    const pdfHref = volIdx.pdf ? './' + encodeURI(volIdx.pdf) : '#';
 
     d.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0';
     d.innerHTML = `
@@ -1493,16 +1292,16 @@
         <div class="border-b border-[var(--card-border)] pb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div class="space-y-1.5 min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap text-xs">
-              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">${esc(vol12.badge)}</span>
-              <span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${fmtArInt(vol12.pages)} صفحة</span>
-              <span class="text-[var(--muted-foreground)]">مرجع كشافي شامل للمجلدات الـ ١١ (١٥٠ مسألة أم • ٥٧٦ جزئية)</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">${esc(volIdx.badge)}</span>
+              <span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${fmtArInt(volIdx.pages)} صفحة</span>
+              <span class="text-[var(--muted-foreground)]">مرجع كشافي شامل لمجلدات المتن الـ ${fmtArInt(contentCount)} (مسائل «مختصر التحرير» [١]–[٨١٠])</span>
             </div>
-            <h3 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">${esc(vol12.title)}</h3>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] m-0 leading-relaxed">يجمع هذا المجلد ستة كشافات علمية مفصّلة مع الثبت العام للمسائل والأصول والمصادر، لتمكين الباحث من الوصول المباشر إلى أي آية أو حديث أو علم أو كتاب أو قاعدة أصولية في مجلدات السلسلة الاثني عشر.</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">${esc(volIdx.title)}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] m-0 leading-relaxed">يجمع هذا المجلد ستة كشافات علمية محققة مع الثبت العام للمصادر الـ ٢٤، لتمكين الباحث من الوصول المباشر إلى أي آية أو حديث أو علم أو كتاب أو قاعدة أصولية أو مسألة من [١] إلى [٨١٠] بأرقام الصفحات الفعلية.</p>
           </div>
           <div class="tw-lib-pdf-group shrink-0">
-            <a href="${pdfHref}" target="_blank" rel="noopener" class="tw-lib-btn-pdf px-3 py-2 text-xs">${SVG_PDF_ICON}<span>معاينة PDF (${fmtArDec(vol12.pdfSizeMB)} م.ب)</span></a>
-            <a href="${pdfHref}" download class="tw-lib-btn-pdf-dl px-3 py-2 text-xs" title="تحميل ملف PDF مباشرةً" aria-label="تحميل PDF ${esc(vol12.badge)}">${SVG_DL_ICON}<span> تحميل</span></a>
+            <a href="${pdfHref}" target="_blank" rel="noopener" class="tw-lib-btn-pdf px-3 py-2 text-xs">${SVG_PDF_ICON}<span>معاينة PDF (${fmtArDec(volIdx.pdfSizeMB)} م.ب)</span></a>
+            <a href="${pdfHref}" download class="tw-lib-btn-pdf-dl px-3 py-2 text-xs" title="تحميل ملف PDF مباشرةً" aria-label="تحميل PDF ${esc(volIdx.badge)}">${SVG_DL_ICON}<span> تحميل</span></a>
           </div>
         </div>
 
@@ -1519,8 +1318,8 @@
         </div>
 
         <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--card-border)]">
-          <span class="text-xs text-[var(--muted-foreground)]">اختر أي مسألة من الفهرس الجانبي أو انقر على أي كعب مجلد (١–١١) للعودة إلى التصفح التفاعلي للنصوص ودراسة التطور.</span>
-          <button type="button" id="twIndexBackToAllBtn" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">العودة لتصفح جميع المسائل (١–١٥٠) ←</button>
+          <span class="text-xs text-[var(--muted-foreground)]">اختر أي مسألة من الفهرس الجانبي أو انقر على أي كعب مجلد للعودة إلى التصفح التفاعلي للنصوص ودراسة التطور.</span>
+          <button type="button" id="twIndexBackToAllBtn" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">العودة لتصفح جميع المسائل [١–٨١٠] ←</button>
         </div>
       </div>
     `;
@@ -1531,7 +1330,7 @@
         st.vol = -1;
         st.indexVolView = false;
         syncFilterInputs();
-        selectParentIssue(st.parentId || getMasterIndex().firstCoveredParentId || 1, st.sel || null, false, false);
+        selectIssueKey(st.selKey || '1', false, false);
       });
     }
     if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -1550,20 +1349,17 @@
     }
 
     st.vol = Number(v.vol);
-    st.category = 'all';
+    st.bookFilter = 'all';
+    st.coverageFilter = 'all';
     st.q = '';
     st.indexVolView = false;
     syncFilterInputs();
 
-    const filtered = getFilteredParents();
-    const currentInVol = !opts.forceFirst && filtered.some(p => p.id === st.parentId);
-    const targetParent = currentInVol
-      ? filtered.find(p => p.id === st.parentId)
-      : (filtered.find(p => p.covered) || filtered[0]);
-
-    if (targetParent) {
-      const targetSubId = (!currentInVol && v.firstSubId) ? v.firstSubId : (currentInVol ? st.sel : null);
-      selectParentIssue(targetParent.id, targetSubId, false, Boolean(opts.scrollToDetail));
+    const filtered = getFilteredItems();
+    const currentInVol = !opts.forceFirst && filtered.some(it => it.k === st.selKey);
+    const target = currentInVol ? filtered.find(it => it.k === st.selKey) : filtered[0];
+    if (target) {
+      selectIssueKey(target.k, false, Boolean(opts.scrollToDetail));
     } else {
       onFiltersUpdated(false);
     }
@@ -1579,7 +1375,6 @@
     if (idx < 0) return;
 
     let nextIdx = -1;
-    // RTL visual order: ArrowLeft advances to next volume, ArrowRight moves to previous volume
     if (ev.key === 'ArrowLeft') nextIdx = Math.min(spines.length - 1, idx + 1);
     else if (ev.key === 'ArrowRight') nextIdx = Math.max(0, idx - 1);
     else if (ev.key === 'Home') nextIdx = 0;
@@ -1609,47 +1404,29 @@
     dlg.setAttribute('closedby', 'any');
     dlg.setAttribute('aria-labelledby', 'twPrintedLibTitle');
 
-    // Safari / non-closedby fallback: light-dismiss only when both pointerdown & pointerup occur outside dialog box
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       let downOutside = false;
       const isOutside = (ev) => {
         const r = dlg.getBoundingClientRect();
         return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
       };
-      dlg.addEventListener('pointerdown', (ev) => {
-        downOutside = ev.target === dlg && isOutside(ev);
-      });
+      dlg.addEventListener('pointerdown', (ev) => { downOutside = ev.target === dlg && isOutside(ev); });
       dlg.addEventListener('pointerup', (ev) => {
-        if (downOutside && ev.target === dlg && isOutside(ev)) {
-          dlg.close('dismiss');
-        }
+        if (downOutside && ev.target === dlg && isOutside(ev)) dlg.close('dismiss');
         downOutside = false;
       });
     }
 
-    dlg.addEventListener('close', () => {
-      dlg.returnValue = '';
-    });
-
+    dlg.addEventListener('close', () => { dlg.returnValue = ''; });
     dlg.addEventListener('keydown', (ev) => {
       handleSpinesRowKeydown(ev, 'data-tw-modal-spine', (vNum) => selectModalShowcaseVolume(vNum));
     });
-
     dlg.addEventListener('click', (ev) => {
-      if (ev.target.closest('#twPrintedLibClose')) {
-        dlg.close('close');
-        return;
-      }
+      if (ev.target.closest('#twPrintedLibClose')) { dlg.close('close'); return; }
       const dlAllBtn = ev.target.closest('[data-tw-dl-all]');
-      if (dlAllBtn) {
-        downloadAllTatawwurVolumes(dlAllBtn.getAttribute('data-tw-dl-all'));
-        return;
-      }
+      if (dlAllBtn) { downloadAllTatawwurVolumes(); return; }
       const spineBtn = ev.target.closest('[data-tw-modal-spine]');
-      if (spineBtn) {
-        selectModalShowcaseVolume(Number(spineBtn.getAttribute('data-tw-modal-spine')));
-        return;
-      }
+      if (spineBtn) { selectModalShowcaseVolume(Number(spineBtn.getAttribute('data-tw-modal-spine'))); return; }
       const featBrowseBtn = ev.target.closest('[data-tw-featured-browse]');
       if (featBrowseBtn) {
         const vNum = Number(featBrowseBtn.getAttribute('data-tw-featured-browse'));
@@ -1670,8 +1447,6 @@
         if (!isNaN(vNum)) selectModalShowcaseVolume(vNum);
       }
     });
-
-    // Automatic burgundy-gold cover fallback if an image fails to load
     dlg.addEventListener('error', (ev) => {
       const t = ev.target;
       if (t && t.tagName === 'IMG' && t.classList.contains('tw-lib-cover-img')) {
@@ -1688,30 +1463,21 @@
     const dlg = ensurePrintedLibraryDialog();
     const lib = getPrintedLibrary();
     const idx = getMasterIndex();
-    const totalParents = idx.parentList.length || 150;
-    const totalSubs = idx.totalSubIssues || 576;
-    const totalEntries = idx.totalEntries || 7611;
+    const totalEntries = idx.stats.primary_entries_total || 8038;
     const totalPages = lib.reduce((s, v) => s + Number(v.pages || 0), 0);
-
     const activeVol = lib.find(item => Number(item.vol) === Number(highlightVol)) || lib[0];
     st.modalShowcaseVol = activeVol ? Number(activeVol.vol) : 1;
-
-    const showcaseHtml = buildShowcaseStageHtml(lib, activeVol, { mode: 'modal' });
-    const downloadAllHtml = buildDownloadAllBarHtml(lib, 'twModal');
-    const cardsHtml = buildVolumeCardsHtml(lib, st.modalShowcaseVol, 'modal');
 
     dlg.innerHTML = `
       <header class="tw-lib-header">
         <div class="min-w-0 flex-1">
           <h1 id="twPrintedLibTitle" class="tw-lib-title">تطور المسائل الأصولية عند الحنابلة — المكتبة المطبوعة (٢١ × ٢٩٫٧ سم — A4)</h1>
           <div class="tw-lib-stats">
-            <span><strong>${fmtArInt(lib.length)}</strong> ${lib.length >= 11 ? 'مجلداً' : 'مجلدات'} (PDF)</span>
+            <span><strong>${fmtVolCountAr(lib.length)}</strong> (PDF)</span>
             <span aria-hidden="true">•</span>
-            <span><strong>${fmtArInt(totalParents)}</strong> مسألة أم</span>
+            <span>مسائل «مختصر التحرير» <strong>[١]–[٨١٠]</strong></span>
             <span aria-hidden="true">•</span>
-            <span><strong>${fmtArInt(totalSubs)}</strong> مسألة جزئية</span>
-            <span aria-hidden="true">•</span>
-            <span><strong>${fmtArInt(totalEntries)}</strong> نصاً موثقاً</span>
+            <span><strong>${fmtArInt(totalEntries)}</strong> شاهداً نصياً</span>
             <span aria-hidden="true">•</span>
             <span><strong>${fmtArInt(totalPages)}</strong> صفحة</span>
             <span aria-hidden="true">•</span>
@@ -1721,9 +1487,9 @@
         <button type="button" id="twPrintedLibClose" class="tw-lib-close" title="إغلاق النافذة (Esc)" aria-label="إغلاق نافذة المكتبة المطبوعة" autofocus>✕</button>
       </header>
       <div class="tw-lib-body">
-        ${showcaseHtml}
-        ${downloadAllHtml}
-        <div id="twPdfVolumesGrid" class="tw-lib-grid">${cardsHtml}</div>
+        ${buildShowcaseStageHtml(lib, activeVol, { mode: 'modal' })}
+        ${buildDownloadAllBarHtml(lib, 'twModal')}
+        <div id="twPdfVolumesGrid" class="tw-lib-grid">${buildVolumeCardsHtml(lib, st.modalShowcaseVol, 'modal')}</div>
       </div>
     `;
     return dlg;
@@ -1735,27 +1501,13 @@
       const hasExplicit = volIndex !== undefined && volIndex !== null && !isNaN(Number(volIndex));
       const targetVol = hasExplicit ? Number(volIndex) : getCurrentActiveVol();
       const dlg = renderPrintedLibraryModal(targetVol);
-      if (!dlg.open) {
-        dlg.showModal();
-      }
-      if (hasExplicit) {
-        const activeCard = dlg.querySelector(`[data-lib-vol="${targetVol}"]`);
-        if (activeCard && typeof activeCard.scrollIntoView === 'function') {
-          requestAnimationFrame(() => {
-            try { activeCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-          });
-        }
-      }
+      if (!dlg.open) dlg.showModal();
     }).catch(() => {
-      if (typeof window.showToast === 'function') {
-        window.showToast('تعذّر تحميل بيانات المكتبة المطبوعة.');
-      }
+      if (typeof window.showToast === 'function') window.showToast('تعذّر تحميل بيانات المكتبة المطبوعة.');
     });
   }
 
-  /* -------------------- Project Introduction & Methodology Modal -------------------- */
-
-  const SVG_INTRO_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+  /* -------------------- Project Introduction Modal -------------------- */
 
   function ensureProjectIntroDialog() {
     let dlg = document.getElementById('twProjectIntroDialog');
@@ -1771,46 +1523,25 @@
         const r = dlg.getBoundingClientRect();
         return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
       };
-      dlg.addEventListener('pointerdown', (ev) => {
-        downOutside = ev.target === dlg && isOutside(ev);
-      });
+      dlg.addEventListener('pointerdown', (ev) => { downOutside = ev.target === dlg && isOutside(ev); });
       dlg.addEventListener('pointerup', (ev) => {
-        if (downOutside && ev.target === dlg && isOutside(ev)) {
-          dlg.close('dismiss');
-        }
+        if (downOutside && ev.target === dlg && isOutside(ev)) dlg.close('dismiss');
         downOutside = false;
       });
     }
-
-    dlg.addEventListener('close', () => {
-      dlg.returnValue = '';
-    });
-
+    dlg.addEventListener('close', () => { dlg.returnValue = ''; });
     dlg.addEventListener('click', (ev) => {
-      if (ev.target.closest('#twProjectIntroClose')) {
-        dlg.close('close');
-      }
+      if (ev.target.closest('#twProjectIntroClose')) dlg.close('close');
     });
-
     document.body.appendChild(dlg);
     return dlg;
   }
 
   function renderProjectIntroModal() {
     const dlg = ensureProjectIntroDialog();
-    const intro = window.TATAWWUR_PROJECT_INTRO;
+    const intro = window.TATAWWUR_810_PROJECT_INTRO;
     if (!intro) return dlg;
-
     const renderP = (txt) => `<p class="tw-intro-p">${fmtQuranHtml(txt)}</p>`;
-    const openingHtml = (intro.opening_paragraphs || []).map(renderP).join('');
-    const sectionsHtml = (intro.sections || []).map(sec => `
-      <section class="tw-intro-sec">
-        <h2 class="tw-intro-subhead">${esc(sec.heading || '')}</h2>
-        ${(sec.paragraphs || []).map(renderP).join('')}
-      </section>
-    `).join('');
-    const closingHtml = (intro.closing_paragraphs || []).map(renderP).join('');
-
     dlg.innerHTML = `
       <header class="tw-lib-header">
         <div class="min-w-0 flex-1">
@@ -1826,9 +1557,14 @@
       <div class="tw-intro-body">
         <article class="tw-intro-article">
           ${intro.basmala ? `<div class="tw-intro-basmala">${esc(intro.basmala)}</div>` : ''}
-          ${openingHtml}
-          ${sectionsHtml}
-          ${closingHtml}
+          ${(intro.opening_paragraphs || []).map(renderP).join('')}
+          ${(intro.sections || []).map(sec => `
+            <section class="tw-intro-sec">
+              <h2 class="tw-intro-subhead">${esc(sec.heading || '')}</h2>
+              ${(sec.paragraphs || []).map(renderP).join('')}
+            </section>
+          `).join('')}
+          ${(intro.closing_paragraphs || []).map(renderP).join('')}
           <footer class="tw-intro-sig">
             <div class="tw-intro-sig-role">${esc(intro.signature_role || 'إعداد')}</div>
             <div class="tw-intro-sig-name">${esc(intro.signature_name || 'عبدالله أحمد الحريتي')}</div>
@@ -1841,53 +1577,36 @@
 
   function openProjectIntro() {
     return ensureManifest().then(() => {
-      if (!window.TATAWWUR_PROJECT_INTRO) {
-        if (typeof window.showToast === 'function') {
-          window.showToast('مقدمة الكتاب غير متاحة حالياً.');
-        }
+      if (!window.TATAWWUR_810_PROJECT_INTRO) {
+        if (typeof window.showToast === 'function') window.showToast('مقدمة الكتاب غير متاحة حالياً.');
         return;
       }
       const dlg = renderProjectIntroModal();
-      if (!dlg.open) {
-        dlg.showModal();
-      }
+      if (!dlg.open) dlg.showModal();
       const body = dlg.querySelector('.tw-intro-body');
       if (body) body.scrollTop = 0;
     }).catch(() => {
-      if (typeof window.showToast === 'function') {
-        window.showToast('تعذّر تحميل مقدمة الكتاب.');
-      }
+      if (typeof window.showToast === 'function') window.showToast('تعذّر تحميل مقدمة الكتاب.');
     });
   }
 
-  /* -------------------- Main Frame Layout (Twin of Tab 3 Sharh & Tab 9 Shuruh) -------------------- */
+  /* -------------------- Main Frame Layout -------------------- */
 
   function frame() {
     const idx = getMasterIndex();
-    const M = idx.manifest;
+    const s = idx.stats || {};
     const printedLib = getPrintedLibrary();
-    const totalPrintableVols = printedLib.length || (M.filter(v => v.pdf || v.docx).length + (window.TATAWWUR_INDEX_VOL ? 1 : 0));
-    const totalPages = printedLib.reduce((s, v) => s + Number(v.pages || 0), 0);
-    const allCovered = idx.coveredParentCount >= idx.parentList.length;
-    const parentStatLabel = allCovered
-      ? `<strong>${idx.parentList.length}</strong> مسألة أم (1–${idx.parentList.length})`
-      : `<strong>${idx.coveredParentCount}</strong> / ${idx.parentList.length} مسألة أم`;
-
-    const statusBadgeHtml = allCovered
-      ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">تغطية كاملة (${idx.totalSubIssues} جزئية)</span>`
-      : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-200">نسخة تجريبية</span>`;
-
+    const totalPrintableVols = printedLib.length;
+    const totalPages = printedLib.reduce((sum, v) => sum + Number(v.pages || 0), 0);
     const initialShowcaseVol = printedLib.find(v => Number(v.vol) === Number(st.showcaseVol)) || printedLib[0];
     const inlineShowcaseHtml = printedLib.length
       ? buildShowcaseStageHtml(printedLib, initialShowcaseVol, { mode: 'inline' })
       : '';
 
-    const volOptionsHtml = printedLib.length
-      ? printedLib.map(v => {
-          const countHint = v.isIndexVolume ? '٦ كشافات' : `${v.subCount} جزئية`;
-          return `<option value="${v.vol}" ${st.vol === Number(v.vol) ? 'selected' : ''}>${esc(v.title)} (${countHint})</option>`;
-        }).join('')
-      : M.map(v => `<option value="${v.vol}" ${st.vol === v.vol ? 'selected' : ''}>${esc(v.label)} (${v.items.length})</option>`).join('');
+    const volOptionsHtml = printedLib.map(v => {
+      const countHint = v.isIndexVolume ? '٦ كشافات' : `[${v.issueStart}]–[${v.issueEnd}]`;
+      return `<option value="${v.vol}" ${st.vol === Number(v.vol) ? 'selected' : ''}>${esc(v.title)} (${countHint})</option>`;
+    }).join('');
 
     root().innerHTML = `
       <!-- 1. Compact Header + Book Intro Modal + Printed Library Trigger + Stats Strip -->
@@ -1895,100 +1614,97 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-bold flex flex-wrap items-center gap-2 m-0">
             <span>سادساً: تطور المسائل الأصولية عند الحنابلة</span>
-            ${statusBadgeHtml}
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">مسائل «مختصر التحرير» [1]–[810]</span>
           </h2>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="twOpenIntroBtn" class="tw-intro-trigger-btn">
               ${SVG_INTRO_ICON}
               <span>مقدمة الكتاب ومنهجه</span>
             </button>
-
-            <button type="button" id="twOpenLibBtn" class="tw-lib-trigger-btn">
-              ${SVG_BOOKS_ICON}
-              <span>المكتبة المطبوعة (${fmtVolCountAr(totalPrintableVols)})</span>
-            </button>
+            ${totalPrintableVols ? `
+              <button type="button" id="twOpenLibBtn" class="tw-lib-trigger-btn">
+                ${SVG_BOOKS_ICON}
+                <span>المكتبة المطبوعة (${fmtVolCountAr(totalPrintableVols)})</span>
+              </button>
+            ` : ''}
           </div>
         </div>
 
         <div class="sec-stats-strip">
-          <span>${parentStatLabel}</span>
+          <span><strong>${s.total_issues || 810}</strong> مسألة ([1]–[810])</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>${idx.totalSubIssues}</strong> جزئية</span>
+          <span><strong>${s.covered_issues || 640}</strong> مشمولة بالشواهد</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>${idx.totalEntries.toLocaleString('en-US')}</strong> نصاً موثقاً</span>
+          <span><strong>${s.pending_issues || 170}</strong> قيد الاستكمال</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>24</strong> مصدراً حنبلياً</span>
+          <span><strong>${Number(s.primary_entries_total || 8038).toLocaleString('en-US')}</strong> شاهداً نصياً</span>
           <span class="sec-stats-dot">•</span>
-          <span><strong>${totalPrintableVols}</strong> ${totalPrintableVols >= 11 ? 'مجلداً' : 'مجلدات'} (PDF)</span>
+          <span><strong>${s.total_sources || 24}</strong> مصدراً حنبلياً</span>
+          ${totalPrintableVols ? `<span class="sec-stats-dot">•</span><span><strong>${totalPrintableVols}</strong> ${totalPrintableVols >= 11 ? 'مجلداً' : 'مجلدات'} (PDF)</span>` : ''}
           ${totalPages ? `<span class="sec-stats-dot">•</span><span><strong>${totalPages.toLocaleString('en-US')}</strong> صفحة</span>` : ''}
         </div>
       </div>
 
-      <!-- 2. Interactive 3D Hero Book & 12 Standing Book Spines Shelf (Unified with Sharh Muwahhad) -->
+      <!-- 2. Interactive 3D Hero Book & Standing Book Spines Shelf -->
       <div id="twInlineShowcaseHost">${inlineShowcaseHtml}</div>
 
-      <!-- 3. Covered Category Pills + Search & Direct Jump -->
+      <!-- 3. Ibn al-Najjar's 12 Books + Coverage Filter + Search & Direct Jump -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 whitespace-nowrap lg:flex-wrap lg:whitespace-normal" id="twCategoryFilters"></div>
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 whitespace-nowrap lg:flex-wrap lg:whitespace-normal" id="twBookFilters"></div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap" id="twCoverageFilters"></div>
+        </div>
 
         <div class="flex flex-col xl:flex-row xl:items-center gap-2">
           <div class="relative flex-1 min-w-0">
             <input
               id="twQ"
               type="search"
-              aria-label="بحث في مسائل التطور وجزئياتها"
-              placeholder="ابحث برقم المسألة (مثل 1.1 أو 29.1) أو في عناوين المسائل وجزئياتها..."
+              aria-label="بحث في مسائل تطور المسائل الأصولية [1]–[810]"
+              placeholder="ابحث برقم المسألة (1–810) أو في عناوين المسائل ومحل النزاع..."
               class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               value="${esc(st.q)}"
             />
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            <select
-              id="twVol"
-              aria-label="تصفية حسب المجلد المطبوع"
-              class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-            >
-              <option value="-1" ${st.vol < 0 ? 'selected' : ''}>كل المجلدات (${idx.totalSubIssues} جزئية)</option>
-              ${volOptionsHtml}
-            </select>
+            ${totalPrintableVols ? `
+              <select
+                id="twVol"
+                aria-label="تصفية حسب المجلد المطبوع"
+                class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+              >
+                <option value="-1" ${st.vol < 0 ? 'selected' : ''}>كل المجلدات ([1]–[810])</option>
+                ${volOptionsHtml}
+              </select>
+            ` : ''}
 
             <div class="flex items-center gap-1.5 bg-[var(--content)] border border-[var(--border)] rounded-lg px-2 py-1">
               <label for="twJumpInput" class="text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">مسألة رقم:</label>
               <input
                 id="twJumpInput"
                 type="text"
-                inputmode="decimal"
-                placeholder="1.1 أو 29"
+                inputmode="numeric"
+                placeholder="1–810"
                 class="w-20 text-xs text-center rounded-md px-2 py-1 bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               />
-              <button
-                id="twJumpBtn"
-                type="button"
-                class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-              >انتقال</button>
+              <button id="twJumpBtn" type="button" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">انتقال</button>
             </div>
 
-            <button
-              id="twResetBtn"
-              type="button"
-              class="hidden px-2.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-            >إعادة ضبط</button>
+            <button id="twResetBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg tint-warning border text-[var(--warning)] text-xs font-bold hover:opacity-90 transition cursor-pointer">إعادة ضبط</button>
           </div>
         </div>
       </div>
 
-      <!-- 4. Master-Detail Grid (Matches Tab 3 Unified Sharh & Tab 9 Shuruh 100%) -->
-      <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4 items-start">
-        <!-- Sidebar Parent Issues (1..150) Expanding into Sub-Issues (Desktop Sidebar / Mobile Slide-over Drawer) -->
+      <!-- 4. Master-Detail Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-[310px_1fr] gap-4 items-start">
         <aside id="twIssueListPanel" class="hidden md:block mobile-drawer-panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 md:sticky md:top-32 max-h-[75vh] overflow-y-auto">
           <div class="flex items-center justify-between px-1 pb-2 border-b border-[var(--card-border)] shrink-0">
-            <span class="text-xs font-bold text-[var(--muted-foreground)]">فهرس المسائل (<span id="twFilteredCount">${idx.parentList.length}</span>)</span>
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">فهرس المسائل (<span id="twFilteredCount">${idx.items.length}</span>)</span>
             <button id="twCloseMobileList" type="button" onclick="window.closeMobileIndexDrawer && window.closeMobileIndexDrawer()" class="md:hidden px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">إغلاق ✕</button>
           </div>
           <div id="twList" class="space-y-1.5"></div>
         </aside>
 
-        <!-- Main Detail Column -->
         <div class="min-w-0 space-y-3">
           <div id="twQuickNavBar" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"></div>
           <article id="twDetail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 min-w-0 min-h-[12rem] text-sm text-[var(--muted-foreground)]">جارٍ تحميل المسألة…</article>
@@ -1998,7 +1714,6 @@
 
     const openIntroBtn = document.getElementById('twOpenIntroBtn');
     if (openIntroBtn) openIntroBtn.addEventListener('click', () => openProjectIntro());
-
     const openLibBtn = document.getElementById('twOpenLibBtn');
     if (openLibBtn) openLibBtn.addEventListener('click', () => openPrintedLibrary());
 
@@ -2009,25 +1724,15 @@
           browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: false });
         });
       });
-
       showcaseHost.addEventListener('click', (ev) => {
-        const dlAllBtn = ev.target.closest('[data-tw-dl-all]');
-        if (dlAllBtn) {
-          downloadAllTatawwurVolumes(dlAllBtn.getAttribute('data-tw-dl-all'));
-          return;
-        }
-        const allVolsBtn = ev.target.closest('#twInlineAllVolsPill');
-        if (allVolsBtn) {
-          st.vol = -1;
-          st.category = 'all';
-          st.q = '';
-          st.indexVolView = false;
+        if (ev.target.closest('[data-tw-dl-all]')) { downloadAllTatawwurVolumes(); return; }
+        if (ev.target.closest('#twInlineAllVolsPill')) {
+          st.vol = -1; st.bookFilter = 'all'; st.coverageFilter = 'all'; st.q = ''; st.indexVolView = false;
           syncFilterInputs();
-          selectParentIssue(st.parentId || idx.firstCoveredParentId || 1, st.sel || null, false, false);
+          selectIssueKey(st.selKey || 'intro', false, false);
           return;
         }
-        const toggleCardsBtn = ev.target.closest('#twInlineToggleCardsBtn');
-        if (toggleCardsBtn) {
+        if (ev.target.closest('#twInlineToggleCardsBtn')) {
           st.inlineCardsOpen = !st.inlineCardsOpen;
           renderInlineCardsGrid();
           syncInlineShowcaseDom(st.showcaseVol);
@@ -2057,7 +1762,6 @@
           if (!isNaN(vNum)) browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: false });
         }
       });
-
       showcaseHost.addEventListener('error', (ev) => {
         const t = ev.target;
         if (t && t.tagName === 'IMG' && t.classList.contains('tw-lib-cover-img')) {
@@ -2065,23 +1769,16 @@
           if (link) link.classList.add('is-fallback');
         }
       }, true);
-
       if (st.inlineCardsOpen) renderInlineCardsGrid();
     }
 
-    const catWrap = document.getElementById('twCategoryFilters');
-    const qEl = document.getElementById('twQ');
-    const volEl = document.getElementById('twVol');
-    const jumpInp = document.getElementById('twJumpInput');
-    const jumpBtn = document.getElementById('twJumpBtn');
-    const resetBtn = document.getElementById('twResetBtn');
-    const listEl = document.getElementById('twList');
-
-    if (catWrap) {
-      catWrap.addEventListener('click', e => {
-        const b = e.target.closest('[data-tw-cat]');
+    const bookWrap = document.getElementById('twBookFilters');
+    if (bookWrap) {
+      bookWrap.addEventListener('click', e => {
+        const b = e.target.closest('[data-tw-book]');
         if (!b) return;
-        st.category = b.getAttribute('data-tw-cat') || 'all';
+        const val = b.getAttribute('data-tw-book');
+        st.bookFilter = val === 'all' ? 'all' : Number(val);
         st.vol = -1;
         st.indexVolView = false;
         syncFilterInputs();
@@ -2089,6 +1786,18 @@
       });
     }
 
+    const covWrap = document.getElementById('twCoverageFilters');
+    if (covWrap) {
+      covWrap.addEventListener('click', e => {
+        const b = e.target.closest('[data-tw-cov]');
+        if (!b) return;
+        st.coverageFilter = b.getAttribute('data-tw-cov') || 'all';
+        st.indexVolView = false;
+        onFiltersUpdated(true);
+      });
+    }
+
+    const qEl = document.getElementById('twQ');
     if (qEl) {
       qEl.addEventListener('input', () => {
         st.q = qEl.value;
@@ -2097,6 +1806,7 @@
       });
     }
 
+    const volEl = document.getElementById('twVol');
     if (volEl) {
       volEl.addEventListener('change', () => {
         const vNum = Number(volEl.value);
@@ -2104,64 +1814,49 @@
           st.vol = -1;
           st.indexVolView = false;
           onFiltersUpdated(false);
-          if (!document.querySelector('#twDetail .tw-acc-group')) {
-            selectParentIssue(st.parentId || idx.firstCoveredParentId || 1, st.sel || null, false, false);
-          }
+          selectIssueKey(st.selKey || 'intro', false, false);
           return;
         }
         browsePrintedVolume(vNum, { forceFirst: false, scrollToDetail: false });
       });
     }
 
+    const jumpBtn = document.getElementById('twJumpBtn');
+    const jumpInp = document.getElementById('twJumpInput');
     if (jumpBtn) jumpBtn.addEventListener('click', () => jumpToTatawwurIssue());
     if (jumpInp) {
       jumpInp.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          jumpToTatawwurIssue();
-        }
+        if (e.key === 'Enter') { e.preventDefault(); jumpToTatawwurIssue(); }
       });
     }
 
+    const resetBtn = document.getElementById('twResetBtn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        st.category = 'all';
+        st.bookFilter = 'all';
+        st.coverageFilter = 'all';
         st.vol = -1;
         st.q = '';
         st.indexVolView = false;
         syncFilterInputs();
         if (jumpInp) jumpInp.value = '';
-        selectParentIssue(st.parentId || idx.firstCoveredParentId || 1, st.sel || null, false, false);
+        selectIssueKey(st.selKey || 'intro', false, false);
       });
     }
 
+    const listEl = document.getElementById('twList');
     if (listEl) {
       listEl.addEventListener('click', e => {
-        const subBtn = e.target.closest('[data-tw-sub-id]');
-        if (subBtn) {
-          const sid = subBtn.getAttribute('data-tw-sub-id');
-          const pid = parseInt(subBtn.getAttribute('data-tw-parent-id'), 10);
-          if (!isNaN(pid) && sid) selectParentIssue(pid, sid, false, true);
-          return;
-        }
-        const pBtn = e.target.closest('[data-tw-select-parent]');
-        if (pBtn) {
-          const pid = parseInt(pBtn.getAttribute('data-tw-select-parent'), 10);
-          if (!isNaN(pid)) selectParentIssue(pid, null, false, true);
+        const btn = e.target.closest('[data-tw-key]');
+        if (btn) {
+          const k = btn.getAttribute('data-tw-key');
+          if (k) selectIssueKey(k, false, true);
         }
       });
     }
 
-    // Open initial target (from hash or default Issue 1.1)
-    if (st.sel && idx.subById.has(st.sel)) {
-      const sub = idx.subById.get(st.sel);
-      selectParentIssue(sub.p, sub.id, true, false);
-    } else if (st.parentId && idx.parentById.has(st.parentId)) {
-      selectParentIssue(st.parentId, null, true, false);
-    } else {
-      const firstCovered = idx.parentList.find(p => p.covered) || idx.parentList[0];
-      if (firstCovered) selectParentIssue(firstCovered.id, null, true, false);
-    }
+    const initKey = idx.byKey.has(st.selKey) ? st.selKey : 'intro';
+    selectIssueKey(initKey, true, false);
   }
 
   /* -------------------- Global Search Integration API -------------------- */
@@ -2183,57 +1878,74 @@
     return (start > 0 ? '...' : '') + s.slice(start, end) + (end < s.length ? '...' : '');
   }
 
-  let __allVolsLoading = null;
+  let __allBooksLoading = null;
   function ensureAllVolumesForSearch() {
-    if (__allVolsLoading) return __allVolsLoading;
-    __allVolsLoading = ensureManifest().then(() => {
-      const M = window.TATAWWUR_MANIFEST || [];
-      return Promise.all(M.map(v => ensureVol(v.vol).catch(() => {})));
+    if (__allBooksLoading) return __allBooksLoading;
+    __allBooksLoading = ensureManifest().then(() => {
+      const books = (window.TATAWWUR_810_MANIFEST && window.TATAWWUR_810_MANIFEST.books) || [];
+      return Promise.all(books.map(b => ensureBook(b.book_index).catch(() => {})));
     }).then(() => {
       if (typeof window.refreshActiveGlobalSearch === 'function') {
         window.refreshActiveGlobalSearch();
       }
     });
-    return __allVolsLoading;
+    return __allBooksLoading;
   }
 
   function searchForGlobal(qNormRaw, limit) {
     const maxItems = limit || 6;
     const qNorm = norm(qNormRaw);
-    if (qNorm.length < 2) {
-      return { ready: Boolean(window.TATAWWUR_MANIFEST), allVolsLoaded: false, loadedVols: 0, totalVols: 7, items: [] };
+    const qNumOnly = toAscii(String(qNormRaw || '')).replace(/^[\[#\s]+|[\]\s]+$/g, '');
+    const isNumQuery = /^\d{1,3}$/.test(qNumOnly);
+    if (qNorm.length < 2 && !isNumQuery) {
+      return { ready: Boolean(window.TATAWWUR_810_MANIFEST), allVolsLoaded: false, loadedVols: 0, totalVols: 12, items: [] };
     }
-    if (!window.TATAWWUR_MANIFEST) {
+    if (!window.TATAWWUR_810_MANIFEST) {
       ensureManifest().then(() => {
         __indexCache = null;
-        if (typeof window.refreshActiveGlobalSearch === 'function') {
-          window.refreshActiveGlobalSearch();
-        }
+        if (typeof window.refreshActiveGlobalSearch === 'function') window.refreshActiveGlobalSearch();
       }).catch(() => {});
-      return { ready: false, allVolsLoaded: false, loadedVols: 0, totalVols: 7, items: [] };
+      return { ready: false, allVolsLoaded: false, loadedVols: 0, totalVols: 12, items: [] };
     }
 
     const idx = getMasterIndex();
-    const M = idx.manifest || [];
-    const loadedVolNums = M.filter(v => Array.isArray(cache[v.vol])).map(v => v.vol);
-    const allVolsLoaded = M.length > 0 && loadedVolNums.length === M.length;
+    const totalBooks = idx.books.length || 12;
+    const loadedBooks = idx.books.filter(b => Array.isArray(bookCache[Number(b.book_index)])).map(b => Number(b.book_index));
+    const allVolsLoaded = loadedBooks.length === totalBooks;
     const items = [];
     const seen = new Set();
 
-    // 1. Search loaded full volume records first (title, mahall_niza, futuhi_matn, 4 analysis axes)
-    for (let vi = 0; vi < loadedVolNums.length && items.length < maxItems; vi++) {
-      const vNum = loadedVolNums[vi];
-      const arr = cache[vNum] || [];
+    // Exact numeric issue match first
+    if (isNumQuery) {
+      const k = String(parseInt(qNumOnly, 10));
+      const it = idx.byKey.get(k);
+      if (it) {
+        seen.add(it.k);
+        items.push({
+          key: it.k,
+          keyLabel: formatKeyBadge(it),
+          title: it.t,
+          category: `${it.bT} — ${it.chT}`,
+          entriesCount: it.n,
+          matchField: 'رقم المسألة',
+          snippet: it.mn || '',
+          openSubTab: 'texts'
+        });
+      }
+    }
+
+    // 1. Search loaded full bundles (mahall_niza, futuhi_matn, 4 analysis axes)
+    for (let bi = 0; bi < loadedBooks.length && items.length < maxItems; bi++) {
+      const arr = bookCache[loadedBooks[bi]] || [];
       for (let i = 0; i < arr.length && items.length < maxItems; i++) {
         const x = arr[i];
-        if (!x || seen.has(x.sub_id)) continue;
+        if (!x || seen.has(x.key)) continue;
         let matchField = '';
         let snippet = '';
         let openSubTab = 'texts';
-
-        if (norm(`${x.sub_id} ${x.title || ''} ${x.parent_title || ''} ${x.category_label || ''}`).includes(qNorm)) {
+        if (norm(`${x.title || ''} ${x.mutairi_marginal_title || ''}`).includes(qNorm)) {
           matchField = 'عنوان المسألة';
-          snippet = String(x.mahall_niza || '').slice(0, 120) + (String(x.mahall_niza || '').length > 120 ? '...' : '');
+          snippet = String(x.mahall_niza || x.futuhi_matn || '').slice(0, 120);
         } else if (norm(x.mahall_niza || '').includes(qNorm)) {
           matchField = 'تحرير محل النزاع';
           snippet = makeSnippet(x.mahall_niza, qNorm);
@@ -2252,14 +1964,13 @@
             }
           }
         }
-
         if (matchField) {
-          seen.add(x.sub_id);
+          seen.add(x.key);
           items.push({
-            subId: x.sub_id,
-            parentId: Number(x.parent_id || String(x.sub_id).split('.')[0]),
-            title: cleanTitle(x.title),
-            category: x.category_label || '',
+            key: x.key,
+            keyLabel: formatKeyBadge(x),
+            title: x.title,
+            category: `${x.book_title || ''} — ${x.chapter_title || ''}`,
             entriesCount: Array.isArray(x.entries) ? x.entries.length : 0,
             matchField,
             snippet,
@@ -2269,22 +1980,20 @@
       }
     }
 
-    // 2. Search manifest index across all 576 sub-issues (titles, IDs, categories)
-    for (let i = 0; i < idx.orderedSubs.length && items.length < maxItems; i++) {
-      const s = idx.orderedSubs[i];
-      if (seen.has(s.id)) continue;
-      const parent = idx.parentById.get(s.p);
-      const blob = norm(`${s.id} ${s.t} ${s.c} ${parent ? parent.title : ''}`);
-      if (blob.includes(qNorm)) {
-        seen.add(s.id);
+    // 2. Search manifest index across all 812 records
+    for (let i = 0; i < idx.items.length && items.length < maxItems; i++) {
+      const it = idx.items[i];
+      if (seen.has(it.k)) continue;
+      if (it.searchBlob.includes(qNorm)) {
+        seen.add(it.k);
         items.push({
-          subId: s.id,
-          parentId: s.p,
-          title: cleanTitle(s.t),
-          category: s.c || (parent ? parent.categoryLabel : ''),
-          entriesCount: s.n,
-          matchField: 'عنوان الجزئية',
-          snippet: '',
+          key: it.k,
+          keyLabel: formatKeyBadge(it),
+          title: it.t,
+          category: `${it.bT} — ${it.chT}`,
+          entriesCount: it.n,
+          matchField: 'فهرس المسائل',
+          snippet: it.mn || '',
           openSubTab: 'texts'
         });
       }
@@ -2293,57 +2002,47 @@
     return {
       ready: true,
       allVolsLoaded,
-      loadedVols: loadedVolNums.length,
-      totalVols: M.length || 7,
-      loadingAll: Boolean(__allVolsLoading && !allVolsLoaded),
+      loadedVols: loadedBooks.length,
+      totalVols: totalBooks,
+      loadingAll: Boolean(__allBooksLoading && !allVolsLoaded),
       items
     };
   }
 
-  function openSubIssueFromGlobal(subId, preferredSubTab) {
-    const clean = toAscii(String(subId || '').trim());
+  function openIssueFromGlobal(key, preferredSubTab) {
+    const clean = toAscii(String(key || '').trim()).toLowerCase();
     if (!clean) return;
     if (preferredSubTab === 'analysis' || preferredSubTab === 'texts' || preferredSubTab === 'all') {
       st.subTab = preferredSubTab;
     }
-    st.category = 'all';
+    st.bookFilter = 'all';
+    st.coverageFilter = 'all';
     st.vol = -1;
     st.q = '';
     st.indexVolView = false;
-    if (clean.includes('.')) {
-      st.sel = clean;
-      st.parentId = parseInt(clean.split('.')[0], 10) || 1;
-    } else if (/^\d+$/.test(clean)) {
-      st.parentId = parseInt(clean, 10) || 1;
-      st.sel = '';
-    }
+    st.selKey = (clean === 'intro' || clean === 'outro') ? clean : (/^\d{1,3}$/.test(clean) ? String(Math.max(1, Math.min(810, parseInt(clean, 10)))) : '1');
+
     if (typeof window.switchTab === 'function') {
       window.switchTab('tatawwur', { skipScroll: true });
     }
     const r = root();
     if (!r) return;
-    if (r.dataset.ready && window.TATAWWUR_MANIFEST) {
+    if (r.dataset.ready && window.TATAWWUR_810_MANIFEST) {
       syncFilterInputs();
-      const idx = getMasterIndex();
-      const sub = idx.subById.get(clean);
-      if (sub) {
-        selectParentIssue(sub.p, sub.id, false, true);
-      } else {
-        selectParentIssue(st.parentId, st.sel || null, false, true);
-      }
+      selectIssueKey(st.selKey, false, true);
       return;
     }
     window.renderTatawwurTab();
   }
 
   window.jumpToTatawwurIssue = jumpToTatawwurIssue;
-  window.selectTatawwurParent = (pid, sid) => selectParentIssue(pid, sid || null, false, true);
   window.TATAWWUR_UI = {
     ensureManifest,
-    ensureVol,
+    ensureBook,
     ensureAllVolumesForSearch,
     searchForGlobal,
-    openSubIssue: openSubIssueFromGlobal,
+    openIssue: openIssueFromGlobal,
+    openSubIssue: openIssueFromGlobal,
     browsePrintedVolume,
     downloadAllVolumes: downloadAllTatawwurVolumes,
     openPrintedLibrary,
@@ -2365,20 +2064,16 @@
   };
 
   window.openTatawwurFromHash = function (id) {
-    const clean = toAscii(String(id || '').trim());
-    if (clean.includes('.')) {
-      st.sel = clean;
-      st.parentId = parseInt(clean.split('.')[0], 10) || 1;
-    } else if (/^\d+$/.test(clean)) {
-      st.parentId = parseInt(clean, 10) || 1;
-      st.sel = '';
+    const clean = toAscii(String(id || '').trim()).toLowerCase();
+    if (clean === 'intro' || clean === 'outro') {
+      st.selKey = clean;
+    } else if (/^\d{1,3}$/.test(clean)) {
+      st.selKey = String(Math.max(1, Math.min(810, parseInt(clean, 10))));
     }
     const r = root();
     if (!r) return;
-    if (r.dataset.ready && window.TATAWWUR_MANIFEST) {
-      const idx = getMasterIndex();
-      const targetPid = idx.parentById.has(st.parentId) ? st.parentId : (idx.firstCoveredParentId || 1);
-      selectParentIssue(targetPid, st.sel || null, true, false);
+    if (r.dataset.ready && window.TATAWWUR_810_MANIFEST) {
+      selectIssueKey(st.selKey, true, false);
       return;
     }
     window.renderTatawwurTab();

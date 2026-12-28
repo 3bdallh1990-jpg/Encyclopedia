@@ -1249,12 +1249,15 @@ def merge_cover_into_docx(front_png_path: str, target_docx_path: str) -> float:
 
 
 def render_pdf_to_png(pdf_path: str, out_png_path: str, dpi: int = 300, page_num: int = 1) -> None:
-    """Render a single page of a PDF to PNG using pdftoppm."""
-    prefix = out_png_path[:-4] if out_png_path.endswith(".png") else out_png_path
-    subprocess.run(
-        ["pdftoppm", "-png", "-r", str(dpi), "-f", str(page_num), "-l", str(page_num), "-singlefile", pdf_path, prefix],
-        check=True,
-    )
+    """Render a single page of a PDF to PNG using PyMuPDF (no external poppler required)."""
+    import fitz
+    doc = fitz.open(pdf_path)
+    try:
+        pg = doc[max(0, page_num - 1)]
+        pix = pg.get_pixmap(dpi=dpi, alpha=False)
+        pix.save(out_png_path)
+    finally:
+        doc.close()
 
 
 def build_previews(results: list[dict]) -> None:
@@ -1363,7 +1366,9 @@ def load_dynamic_cover_specs() -> list[dict]:
     for v in plan["volumes"]:
         vn = int(v["vol"])
         if v.get("is_index_volume"):
-            scope = "٦ كشافات علمية محققة — الثبت العام للمصادر الـ ٢٤"
+            scope = "٦ كشافات علمية محققة — الفهرس التفصيلي [١]–[٨١٠] والثبت العام"
+        elif "issue_start" in v and "issue_end" in v:
+            scope = f"المسائل [{to_ar_num(v['issue_start'])}]–[{to_ar_num(v['issue_end'])}] — {to_ar_num(v['issue_count'])} مسألة"
         else:
             scope = f"المسائل ({to_ar_num(v['parent_start'])}–{to_ar_num(v['parent_end'])}) — {to_ar_num(v['sub_count'])} مسألة جزئية"
         VOLUME_COVER_META[vn] = {
@@ -1388,6 +1393,7 @@ def main() -> int:
     parser.add_argument("--paper-thickness-mm", type=float, default=0.105, help="Single sheet thickness in mm (default: 0.105 for 80gsm chamois)")
     parser.add_argument("--custom-calligraphy", default=None, help="Optional path to custom SVG or transparent PNG for main title")
     parser.add_argument("--no-merge", action="store_true", help="Generate covers & spreads only without merging into PDF/DOCX")
+    parser.add_argument("--pdf-only", action="store_true", help="Merge covers into PDFs only (do not touch tatawwur_docx/)")
     args = parser.parse_args()
 
     os.makedirs(ASSETS_COVERS_DIR, exist_ok=True)
@@ -1441,13 +1447,14 @@ def main() -> int:
         )
         weasyprint.HTML(string=spread_html).write_pdf(spread_pdf)
 
-        # 3. Safe Merge into PDF & DOCX
+        # 3. Safe Merge into PDF (and optionally DOCX)
         merged_pdf_pages = interior_pages + 1
         merged_pdf_mb = round(os.path.getsize(target_pdf) / (1024 * 1024), 2)
-        merged_docx_mb = round(os.path.getsize(target_docx) / (1024 * 1024), 2)
+        merged_docx_mb = round(os.path.getsize(target_docx) / (1024 * 1024), 2) if (not args.pdf_only and os.path.exists(target_docx)) else 0.0
         if not args.no_merge:
             merged_pdf_pages, merged_pdf_mb = merge_cover_into_pdf(front_pdf, target_pdf)
-            merged_docx_mb = merge_cover_into_docx(front_png, target_docx)
+            if not args.pdf_only and os.path.exists(target_docx):
+                merged_docx_mb = merge_cover_into_docx(front_png, target_docx)
 
         rec = {
             "vol": vn,
@@ -1474,7 +1481,7 @@ def main() -> int:
         print(
             f"  [vol_{vn:02d}] interior={interior_pages:4d}p | spine={spine_mm:5.2f}mm | "
             f"thumb={thumb_webp_kb}KB(webp)/{thumb_png_kb}KB(png) | "
-            f"merged_pdf={merged_pdf_mb}MB ({merged_pdf_pages}p) | merged_docx={merged_docx_mb}MB",
+            f"merged_pdf={merged_pdf_mb}MB ({merged_pdf_pages}p)",
             flush=True,
         )
 

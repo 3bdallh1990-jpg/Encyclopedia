@@ -1,0 +1,115 @@
+{
+  "overall_pass": true,
+  "gates": {
+    "gate_1_zero_legacy_web_files": true,
+    "gate_2_zero_legacy_active_bundles": true,
+    "gate_3_zero_docx_in_published_web": true,
+    "gate_4_all_14_docx_preserved_in_repo": true,
+    "gate_5_seo_jsonld_and_810_alignment": true,
+    "gate_6_js_syntax_node_check": true
+  },
+  "web_files_audit": {
+    "files_scanned": 17,
+    "sitemap_present": false,
+    "legacy_hits": [],
+    "docx_hits": []
+  },
+  "active_bundles_audit": {
+    "bundles_scanned": 36,
+    "legacy_hits": [],
+    "docx_hits": []
+  },
+  "seo_and_indices_audit": {
+    "jsonld_ok": true,
+    "terms_checked": 435,
+    "aalam_xy_samples": 0,
+    "books": 12,
+    "chapters": 105,
+    "issues_count": 810,
+    "branches_count": 2227,
+    "issues": []
+  },
+  "docx_in_repo": {
+    "count": 14,
+    "expected_count": 14,
+    "all_non_empty": true,
+    "pass": true,
+    "files": [
+      {
+        "path": "mukhtasar_tahrir_mutairi/mukhtasar_tahrir_numbered.docx",
+        "size_mb": 0.21,
+        "size_bytes": 217942
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الأول_المقدمات_واللغة_وبداية_الأحكام.docx",
+        "size_mb": 2.66,
+        "size_bytes": 2787396
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_التاسع_القياس_ومسالك_العلة.docx",
+        "size_mb": 2.48,
+        "size_bytes": 2604258
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الثالث_السنة_النبوية_والإجماع.docx",
+        "size_mb": 2.51,
+        "size_bytes": 2628412
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الثامن_تتمة_الدلالات_والنسخ_وبداية_القياس.docx",
+        "size_mb": 2.5,
+        "size_bytes": 2617012
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الثاني_الأحكام_والوضع_والتكليف_والكتاب.docx",
+        "size_mb": 2.58,
+        "size_bytes": 2708634
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الثاني_عشر_الكشافات_العلمية_الجامعة.docx",
+        "size_mb": 2.03,
+        "size_bytes": 2126318
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الحادي_عشر_الاستدلال_والاجتهاد_والتعارض_والترجيح.docx",
+        "size_mb": 2.58,
+        "size_bytes": 2708546
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الخامس_الأمر_والنهي_وبداية_العام_والخاص.docx",
+        "size_mb": 2.53,
+        "size_bytes": 2657126
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_الرابع_تتمة_الأدلة_المتفق_عليها_وبداية_الأمر.docx",
+        "size_mb": 2.57,
+        "size_bytes": 2695505
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_السابع_التخصيص_والدلالات_وبداية_النسخ.docx",
+        "size_mb": 2.59,
+        "size_bytes": 2720453
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_السادس_العام_والخاص_والتخصيص.docx",
+        "size_mb": 2.49,
+        "size_bytes": 2610680
+      },
+      {
+        "path": "tatawwur_docx/تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_العاشر_قوادح_العلة_والجدل_وبداية_الاستدلال.docx",
+        "size_mb": 2.49,
+        "size_bytes": 2610177
+      },
+      {
+        "path": "الشرح_الموحد_لمختصر_التحرير_كاملا.docx",
+        "size_mb": 3.6,
+        "size_bytes": 3774885
+      }
+    ]
+  },
+  "js_syntax_audit": {
+    "checked": 52,
+    "failures": [],
+    "pass": true
+  }
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v17';
+const CACHE_NAME = 'encyclopedia-v19';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
@@ -28,12 +28,22 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url || '';
-  // Network-Only for large printed book downloads (PDF / Word / high-res covers) so browser cache is never bloated
-  if (url.includes('/tatawwur_pdf/') || url.includes('/tatawwur_docx/') || url.includes('/tatawwur_covers/') || url.includes('/sharh_muwahhad_pdf/')) {
+  // Network-Only for large printed book PDFs and high-res covers so browser cache is never bloated
+  if (url.includes('/tatawwur_pdf/') || url.includes('/tatawwur_covers/') || url.includes('/sharh_muwahhad_pdf/')) {
     e.respondWith(fetch(e.request));
     return;
   }
-  const isDynamicData = url.includes('/data/tatawwur/') || url.includes('/data/tatawwur-ui.js') || url.includes('/data/mutairi_810/') || url.includes('/data/mutairi-810-sharh-ui.js');
+  const isDynamicData =
+    url.includes('/data/mutairi_810/') ||
+    url.includes('/data/mutairi-810-sharh-ui.js') ||
+    url.includes('/data/shuruh_810/') ||
+    url.includes('/data/shuruh-mukhtasar-ui.js') ||
+    url.includes('/data/tatawwur_810/') ||
+    url.includes('/data/tatawwur-ui.js') ||
+    url.includes('/data/mushajjarat-ui.js') ||
+    url.includes('/data/tahbir-aalam-masadir-data.js') ||
+    url.includes('/data/tahbir-aalam-masadir-ui.js') ||
+    url.includes('/data/intro-video-ui.js');
   if (e.request.mode === 'navigate' || e.request.destination === 'document' || isDynamicData) {
     e.respondWith(
       fetch(e.request, { cache: 'no-cache' })

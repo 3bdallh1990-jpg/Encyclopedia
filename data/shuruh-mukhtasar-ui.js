@@ -1,40 +1,40 @@
 /* ==========================================================================
- * الحقل الثامن: شروح مختصر التحرير (7 شروح أصيلة + خانتا «لمن أراد الاستزادة» × 576 جزئية)
- * تحميل ديناميكي رشيق للحزم (data/shuruh/chunk_01..15.js) متوافق مع https:// و file://
+ * الشروح التسعة (7 شروح أصيلة + 2 للاستزادة) — التسلسل الصافي [1]–[810] + المقدمة والخاتمة
+ * تحميل ديناميكي رشيق لحزم الكتب الـ 12 (data/shuruh_810/book_01..12.js)
  * ========================================================================== */
 (function () {
   'use strict';
 
-  const PREFS_STORAGE_KEY = 'hanbali_shuruh_mukhtasar_prefs_v1';
+  const PREFS_STORAGE_KEY = 'hanbali_shuruh_mukhtasar_prefs_v2';
   const FONT_SIZES_REM = [0.92, 1.0, 1.12, 1.24, 1.36];
 
   const shuruhState = {
-    category: 'all',
+    bookFilter: 'all',       // 'all' | 1..12
+    coverageFilter: 'all',   // 'all' | 'available' | 'pending'
     showRoadmap: true,
-    selectedIssueId: 1,
-    selectedSubIssueId: '1.1',
+    selectedKey: '1',        // 'intro' | '1'..'810' | 'outro'
     query: '',
-    multiOpen: true,        // true = فتح عدة شروح معاً للمقارنة | false = فتح شرح واحد فقط
-    openBooks: {},          // { kawkab: true, dhukhr: true, ... }
-    openUnavailableInfo: {},// { saadi: true } عند النقر على شرح غير متاح لمعرفة نطاق شرح المؤلف
-    fontStep: 1,            // index in FONT_SIZES_REM (default 1.0rem)
-    showInlinePages: true,  // إظهار أو إخفاء شارات وفواصل الصفحات داخل السياق
-    wideLineSpacing: false, // التباعد بين السطور: false = مريح | true = واسع
+    multiOpen: true,
+    openBooks: {},
+    openUnavailableInfo: {},
+    fontStep: 1,
+    showInlinePages: true,
+    wideLineSpacing: false,
     booksDirectoryOpen: false,
-    loadingChunkFile: null,
+    loadingBookFile: null,
     chunkError: null,
-    // Full-corpus search across all 15 chunks
     deepSearchActive: false,
     deepSearchRunning: false,
     deepSearchLoadedCount: 0,
-    deepSearchTotalChunks: 15,
+    deepSearchTotalChunks: 12,
     deepSearchBookFilter: 'all',
     deepSearchResults: [],
     deepSearchQueryExecuted: ''
   };
 
   let __indexCache = null;
-  const __chunkPromises = {};
+  const __bundlePromises = {};
+  const __loadedBundles = new Set();
   const __normTextCache = new Map();
 
   /* -------------------- Basic Escaping & Arabic Normalization -------------------- */
@@ -72,6 +72,21 @@
 
   function notify(msg) {
     if (typeof window.showToast === 'function') window.showToast(msg);
+  }
+
+  function formatPagesChip(pages) {
+    if (!Array.isArray(pages) || !pages.length) return '';
+    if (pages.length === 1) return `ص ${pages[0]}`;
+    return `ص ${Math.min(...pages)}–${Math.max(...pages)}`;
+  }
+
+  function parseIssueNumQuery(raw) {
+    const s = toAscii(String(raw || '').trim());
+    const m = /^(?:مسألة\s*)?(?:#|\[)?(\d{1,3})(?:\])?$/.exec(s);
+    if (!m) return null;
+    const num = parseInt(m[1], 10);
+    if (num < 1 || num > 810) return null;
+    return num;
   }
 
   function buildHighlightRegex(query) {
@@ -121,7 +136,6 @@
           if (typeof p.wideLineSpacing === 'boolean') shuruhState.wideLineSpacing = p.wideLineSpacing;
         }
       }
-      // Integrate smoothly with global reading font scale if present
       const globalScale = parseFloat(localStorage.getItem('hanbali_usul_font_scale_v1'));
       if (!isNaN(globalScale)) {
         let bestIdx = shuruhState.fontStep;
@@ -132,9 +146,7 @@
         });
         shuruhState.fontStep = bestIdx;
       }
-    } catch (e) {
-      // Ignore storage errors
-    }
+    } catch (e) {}
   }
 
   function savePrefs() {
@@ -145,9 +157,7 @@
         showInlinePages: shuruhState.showInlinePages,
         wideLineSpacing: shuruhState.wideLineSpacing
       }));
-    } catch (e) {
-      // Ignore storage errors
-    }
+    } catch (e) {}
   }
 
   function syncStickyHeaderOffset() {
@@ -158,68 +168,86 @@
     }
   }
 
-  /* -------------------- Manifest & Master Sub-Issues Index -------------------- */
+  /* -------------------- Pure [1]–[810] Manifest & Master Index -------------------- */
 
   function getManifest() {
-    return window.SHURUH_MUKHTASAR_MANIFEST || null;
-  }
-
-  function getIssuesList() {
-    return Array.isArray(window.ISSUES) ? window.ISSUES : [];
-  }
-
-  function getSubsForParent(issueId) {
-    if (typeof window.getSubIssuesForParent === 'function') {
-      return window.getSubIssuesForParent(issueId);
-    }
-    const store = window.SUB_ISSUES_BY_PARENT || {};
-    const list = store[String(issueId)] || store[issueId];
-    return Array.isArray(list) && list.length > 0 ? list : null;
+    return window.SHURUH_810_MANIFEST || null;
   }
 
   function getShuruhIndex() {
-    const issues = getIssuesList();
     const manifest = getManifest();
-    const subStore = window.SUB_ISSUES_BY_PARENT || {};
-    if (!issues.length || !manifest || Object.keys(subStore).length === 0) return { ready: false };
+    if (!manifest || !Array.isArray(manifest.books)) return { ready: false };
     if (__indexCache && __indexCache.ready) return __indexCache;
 
-    const issueById = new Map();
-    const subById = new Map();
-    const orderedSubs = [];
-    const issueMetaBlob = new Map();
-    const subMetaBlob = new Map();
-    const suggestionTargets = [];
+    const flatItems = [];
+    const navOrder = [];
+    const byKey = new Map();
 
-    issues.forEach(iss => {
-      issueById.set(iss.id, iss);
-      issueMetaBlob.set(
-        iss.id,
-        normAr(`${iss.id} مسألة ${iss.id} ${iss.title || ''} ${iss.shortTitle || ''} ${iss.bab || ''} ${iss.categoryLabel || ''}`)
-      );
-      const subs = getSubsForParent(iss.id) || [];
-      subs.forEach((s, idx) => {
-        const entry = {
-          sub: s,
-          parent: iss,
-          indexInParent: idx,
-          totalInParent: subs.length,
-          globalIndex: orderedSubs.length
-        };
-        orderedSubs.push(entry);
-        subById.set(String(s.id), entry);
-        subMetaBlob.set(
-          String(s.id),
-          normAr(`${s.id} جزئية ${s.id} ${s.title || ''} ${s.shortTitle || ''} ${s.matn || ''} ${s.matnUnlock || ''}`)
-        );
-        suggestionTargets.push({
-          value: `جزئية ${s.id}: ${s.shortTitle || s.title}`,
-          label: `جزئية ${s.id} (مسألة ${iss.id} — ${iss.categoryLabel}): ${s.shortTitle || s.title}`
+    const introMeta = {
+      key: 'intro',
+      kind: 'intro',
+      issue_number: 0,
+      book_index: 1,
+      book_or_bab: 'مقدمة المتن',
+      chapter_or_fasl: 'مقدمة المتن',
+      bundle_file: 'book_01.js',
+      title: (manifest.intro && manifest.intro.title) || 'مقدمة المتن',
+      marginal: 'خطبة المصنف ومنهجه واصطلاحه',
+      printed_pages: (manifest.intro && manifest.intro.printed_pages) || [20],
+      status: 'available',
+      available_books: (manifest.intro && manifest.intro.available_books) || [],
+    };
+    introMeta._search = normAr(`${introMeta.title} ${introMeta.marginal} مقدمه الخطبه البسمله`);
+    flatItems.push(introMeta);
+    navOrder.push('intro');
+    byKey.set('intro', introMeta);
+
+    manifest.books.forEach(book => {
+      (book.chapters || []).forEach(ch => {
+        (ch.issues || []).forEach(it => {
+          const key = String(it.issue_number);
+          const entry = {
+            key,
+            kind: 'issue',
+            issue_number: it.issue_number,
+            book_index: book.book_index,
+            book_or_bab: book.book_or_bab,
+            chapter_or_fasl: ch.chapter_or_fasl,
+            bundle_file: book.bundle_file,
+            title: it.title,
+            marginal: it.mutairi_marginal_title || '',
+            printed_pages: it.printed_pages || [],
+            status: it.status || 'pending',
+            available_books: it.available_books || [],
+          };
+          entry._search = normAr(`[${it.issue_number}] ${it.issue_number} ${it.title} ${entry.marginal} ${ch.chapter_or_fasl} ${book.book_or_bab}`);
+          flatItems.push(entry);
+          navOrder.push(key);
+          byKey.set(key, entry);
         });
       });
     });
 
-    const books = [...(manifest.books || [])].sort((a, b) => (a.order || a.id) - (b.order || b.id));
+    const outroMeta = {
+      key: 'outro',
+      kind: 'outro',
+      issue_number: 811,
+      book_index: 12,
+      book_or_bab: 'خاتمة الكتاب',
+      chapter_or_fasl: 'خاتمة الكتاب',
+      bundle_file: 'book_12.js',
+      title: (manifest.outro && manifest.outro.title) || 'خاتمة الكتاب',
+      marginal: 'خاتمة كتاب مختصر التحرير',
+      printed_pages: (manifest.outro && manifest.outro.printed_pages) || [291],
+      status: 'available',
+      available_books: (manifest.outro && manifest.outro.available_books) || [],
+    };
+    outroMeta._search = normAr(`${outroMeta.title} خاتمه الكتاب اخر المختصر`);
+    flatItems.push(outroMeta);
+    navOrder.push('outro');
+    byKey.set('outro', outroMeta);
+
+    const books = [...(manifest.commentaries || [])].sort((a, b) => (a.order || a.id) - (b.order || b.id));
     const primaryBooks = books.filter(b => b.group !== 'enrichment');
     const enrichmentBooks = books.filter(b => b.group === 'enrichment');
     const bookByKey = new Map();
@@ -232,75 +260,70 @@
       primaryBooks,
       enrichmentBooks,
       bookByKey,
-      issues,
-      issueById,
-      subById,
-      orderedSubs,
-      issueMetaBlob,
-      subMetaBlob,
-      suggestionTargets
+      flatItems,
+      navOrder,
+      byKey,
     };
     return __indexCache;
   }
 
-  window.onSubIssuesDataReady = function () {
-    __indexCache = null;
-  };
+  /* -------------------- Dynamic <script> Bundle Loader (book_01..12.js) -------------------- */
 
-  /* -------------------- Dynamic <script> Chunk Loader (CORS-free on file:// & https://) -------------------- */
+  function loadBookBundle(bundleFile) {
+    if (!bundleFile) return Promise.reject(new Error('Missing bundle filename'));
+    if (__loadedBundles.has(bundleFile)) return Promise.resolve(bundleFile);
+    if (__bundlePromises[bundleFile]) return __bundlePromises[bundleFile];
 
-  function isChunkLoadedForIssue(issueId) {
-    const idx = getShuruhIndex();
-    if (!idx.ready) return false;
-    const store = window.SHURUH_MUKHTASAR_DATA || {};
-    const subs = getSubsForParent(issueId);
-    if (!subs || !subs.length) return false;
-    return Boolean(store[String(subs[0].id)]);
-  }
-
-  function loadChunkFile(chunkFile) {
-    if (!chunkFile) return Promise.reject(new Error('Missing chunk filename'));
-    if (__chunkPromises[chunkFile]) return __chunkPromises[chunkFile];
-
-    const rawUrl = `./data/shuruh/${chunkFile}`;
+    const rawUrl = `./data/shuruh_810/${bundleFile}`;
     const versionedUrl = typeof window.withBuildVersion === 'function' ? window.withBuildVersion(rawUrl) : rawUrl;
 
-    __chunkPromises[chunkFile] = new Promise((resolve, reject) => {
+    __bundlePromises[bundleFile] = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = versionedUrl;
       script.async = true;
       script.onload = () => {
-        resolve(chunkFile);
+        __loadedBundles.add(bundleFile);
+        resolve(bundleFile);
       };
       script.onerror = () => {
-        delete __chunkPromises[chunkFile];
+        delete __bundlePromises[bundleFile];
         if (script.parentNode) script.parentNode.removeChild(script);
-        reject(new Error(`تعذّر تحميل حزمة البيانات: data/shuruh/${chunkFile}`));
+        reject(new Error(`تعذّر تحميل حزمة الشروح: data/shuruh_810/${bundleFile}`));
       };
       document.head.appendChild(script);
     });
 
-    return __chunkPromises[chunkFile];
+    return __bundlePromises[bundleFile];
   }
 
-  function ensureChunkForIssue(issueId) {
-    const idx = getShuruhIndex();
-    if (!idx.ready) return Promise.resolve();
-    if (isChunkLoadedForIssue(issueId)) return Promise.resolve();
-    const chunkFile = idx.manifest.issueToChunk[String(issueId)];
-    if (!chunkFile) return Promise.reject(new Error(`لا توجد حزمة مسجّلة للمسألة ${issueId}`));
-    return loadChunkFile(chunkFile);
+  function loadMutairiMatnBundle(bookIndex) {
+    const bi = Number(bookIndex) || 1;
+    const bfile = `book_${String(bi).padStart(2, '0')}.js`;
+    const cacheKey = `m810_${bfile}`;
+    if (__loadedBundles.has(cacheKey)) return Promise.resolve(true);
+    if (__bundlePromises[cacheKey]) return __bundlePromises[cacheKey];
+    const rawUrl = `./data/mutairi_810/bundles/${bfile}`;
+    const versionedUrl = typeof window.withBuildVersion === 'function' ? window.withBuildVersion(rawUrl) : rawUrl;
+    __bundlePromises[cacheKey] = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = versionedUrl;
+      s.async = true;
+      s.onload = () => { __loadedBundles.add(cacheKey); resolve(true); };
+      s.onerror = () => { delete __bundlePromises[cacheKey]; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return __bundlePromises[cacheKey];
   }
 
-  function getNormalizedCommentaryBlob(sid) {
-    const store = window.SHURUH_MUKHTASAR_DATA;
-    if (!store || !store[sid]) return '';
-    if (__normTextCache.has(sid)) return __normTextCache.get(sid);
-    const cellMap = store[sid];
+  function getNormalizedCommentaryBlob(key) {
+    const store = window.SHURUH_810_DATA;
+    if (!store || !store[key]) return '';
+    if (__normTextCache.has(key)) return __normTextCache.get(key);
+    const cellMap = store[key];
     const parts = [];
-    Object.keys(cellMap).forEach(k => {
-      const c = cellMap[k];
-      if (c && c.available && c.text) {
+    Object.keys(cellMap).forEach(bk => {
+      const c = cellMap[bk];
+      if (c && c.available && !c.isReference && c.text) {
         parts.push(c.pageCitation || '', c.text);
         if (Array.isArray(c.footnotes) && c.footnotes.length) {
           for (const fn of c.footnotes) {
@@ -310,53 +333,41 @@
       }
     });
     const norm = normAr(parts.join(' '));
-    __normTextCache.set(sid, norm);
+    __normTextCache.set(key, norm);
     return norm;
   }
 
-  /* -------------------- Category & Query Filtering -------------------- */
+  /* -------------------- Book, Coverage & Query Filtering -------------------- */
 
-  function issueMatchesCategory(item, cat) {
-    if (!cat || cat === 'all') return true;
-    if (cat === 'amm_takhsis') {
-      return ['amm_takhsis', 'aam_khass', 'takhsis_taqyid'].includes(item.category);
-    }
-    return item.category === cat;
-  }
-
-  function subMatchesQuery(sid, qNorm, idx) {
-    if (!qNorm) return true;
-    const meta = idx.subMetaBlob.get(String(sid)) || '';
-    if (meta.includes(qNorm)) return true;
-    // Also match inside already-loaded commentary chunks (including the active sub-issue!)
-    const loadedComm = getNormalizedCommentaryBlob(String(sid));
-    if (loadedComm && loadedComm.includes(qNorm)) return true;
-    return false;
-  }
-
-  function getFilteredIssues() {
+  function getFilteredItems() {
     const idx = getShuruhIndex();
     if (!idx.ready) return [];
     const qRaw = shuruhState.query.trim();
-    const qAscii = toAscii(qRaw);
-    const qNorm = normAr(qAscii);
+    const parsedNum = parseIssueNumQuery(qRaw);
+    const qNorm = normAr(qRaw);
 
-    // Direct exact sub-issue ID pattern like "14.2"
-    const exactSidMatch = /^\d+\.\d+$/.exec(qAscii);
-    if (exactSidMatch && idx.subById.has(exactSidMatch[0])) {
-      const entry = idx.subById.get(exactSidMatch[0]);
-      if (issueMatchesCategory(entry.parent, shuruhState.category)) {
-        return [entry.parent];
+    return idx.flatItems.filter(it => {
+      if (shuruhState.coverageFilter !== 'all') {
+        if (it.kind !== 'issue') return false;
+        if (it.status !== shuruhState.coverageFilter) return false;
       }
-    }
-
-    return idx.issues.filter(item => {
-      if (!issueMatchesCategory(item, shuruhState.category)) return false;
-      if (!qNorm) return true;
-      const pBlob = idx.issueMetaBlob.get(item.id) || '';
-      if (pBlob.includes(qNorm)) return true;
-      const subs = getSubsForParent(item.id) || [];
-      return subs.some(s => subMatchesQuery(s.id, qNorm, idx));
+      if (shuruhState.bookFilter !== 'all') {
+        if (it.kind === 'intro' || it.kind === 'outro') {
+          if (shuruhState.bookFilter !== it.kind) return false;
+        } else if (Number(it.book_index) !== Number(shuruhState.bookFilter)) {
+          return false;
+        }
+      }
+      if (parsedNum) {
+        return it.kind === 'issue' && it.issue_number === parsedNum;
+      }
+      if (qNorm.length >= 2) {
+        if (it._search.includes(qNorm)) return true;
+        const blob = getNormalizedCommentaryBlob(it.key);
+        if (blob && blob.includes(qNorm)) return true;
+        return false;
+      }
+      return true;
     });
   }
 
@@ -1212,7 +1223,7 @@
       btn.setAttribute('aria-expanded', shuruhState.booksDirectoryOpen ? 'true' : 'false');
       btn.textContent = shuruhState.booksDirectoryOpen
         ? 'إخفاء بطاقات التعريف بالشروح التسعة ✕'
-        : 'بطاقات التعريف بالشروح التسعة ومصوراتها (7 + 2)';
+        : 'التعريف بالشروح التسعة ومصوراتها (7 + 2)';
     }
 
     if (!shuruhState.booksDirectoryOpen) return;
@@ -1220,12 +1231,14 @@
     if (!idx.ready) return;
 
     const renderDirCard = (b, isEnrich) => {
+      const avail = b.availableIssues || 0;
+      const tot = b.totalIssues || 810;
       const covCls = b.isPartial
         ? 'tint-warning text-[var(--warning)]'
         : 'tint-success text-[var(--success)]';
       const covTxt = b.isPartial
-        ? (isEnrich ? `مربوط على ${b.availableSubIssues} من 576 جزئية` : `شرح قطعة (${b.availableSubIssues} من 576 جزئية)`)
-        : (isEnrich ? 'مربوط على كامل الـ 576 جزئية' : 'شرح كامل (576 من 576 جزئية)');
+        ? (isEnrich ? `مربوط على ${avail} من ${tot} مسألة` : `شرح قطعة (${avail} من ${tot} مسألة)`)
+        : (isEnrich ? `مربوط على ${avail} من ${tot} مسألة` : `متاح في ${avail} من ${tot} مسألة`);
       const badgeCls = isEnrich
         ? 'bg-[var(--chart-1)] text-white'
         : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
@@ -1275,1214 +1288,777 @@
     `;
   }
 
-  /* -------------------- Sidebar & Main Detail Rendering -------------------- */
+  /* -------------------- Book Filter Pills, Coverage Filters & Roadmap -------------------- */
 
-  function renderCategoryButtons() {
-    document.querySelectorAll('.shuruh-cat-btn').forEach(btn => {
-      const active = btn.dataset.shuruhCat === shuruhState.category;
+  function renderBookFilterPills(idx) {
+    const wrap = document.getElementById('shuruhCategoryFilters');
+    if (!wrap || !idx.ready) return;
+
+    const pills = [
+      { id: 'all', label: `الكل - خريطة الأبواب (${idx.manifest.total_issues})` },
+      { id: 'intro', label: 'مقدمة المتن' },
+      ...idx.manifest.books.map(b => ({
+        id: String(b.book_index),
+        label: `${b.book_or_bab} (${b.issue_count})`
+      })),
+      { id: 'outro', label: 'خاتمة الكتاب' }
+    ];
+
+    wrap.innerHTML = pills.map(p => {
+      const active = String(shuruhState.bookFilter) === p.id && (p.id !== 'all' || shuruhState.showRoadmap);
+      return `<button type="button" data-shuruh-book="${esc(p.id)}" class="shuruh-cat-btn ${active ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition">${esc(p.label)}</button>`;
+    }).join('');
+
+    wrap.querySelectorAll('button[data-shuruh-book]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-shuruh-book');
+        if (val === 'intro' || val === 'outro') {
+          window.openShuruhIssue810(val);
+          return;
+        }
+        if (val === 'all') {
+          shuruhState.bookFilter = 'all';
+          shuruhState.showRoadmap = (shuruhState.coverageFilter === 'all' && !shuruhState.query.trim());
+          renderShuruhTab();
+          if (shuruhState.showRoadmap && typeof window.updateUrlHash === 'function') window.updateUrlHash('shuruh');
+          return;
+        }
+        shuruhState.bookFilter = Number(val);
+        shuruhState.showRoadmap = false;
+        const list = getFilteredItems();
+        if (list.length) shuruhState.selectedKey = list[0].key;
+        renderShuruhTab();
+        if (typeof window.updateUrlHash === 'function') window.updateUrlHash(`shuruh/${shuruhState.selectedKey}`);
+      });
+    });
+  }
+
+  function syncCoverageButtons() {
+    document.querySelectorAll('#shuruhCoverageFilters button[data-shuruh-cov]').forEach(btn => {
+      const val = btn.getAttribute('data-shuruh-cov') || 'all';
+      const active = shuruhState.coverageFilter === val;
       btn.classList.toggle('active-tab', active);
       btn.classList.toggle('inactive-tab', !active);
     });
   }
 
+  function renderShuruhRoadmapGrid(idx) {
+    const grid = document.getElementById('shuruhRoadmapGrid');
+    if (!grid || !idx.ready) return;
+
+    const introCard = `
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 flex flex-col justify-between gap-2.5">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">المقدمة</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص 20</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0">مقدمة المتن (الخطبة ومنهج المصنف)</h4>
+          <p class="text-[11px] text-[var(--muted-foreground)] m-0">شروح الخطبة والبسملة واصطلاح ابن النجار في الشروح التسعة.</p>
+        </div>
+        <button type="button" onclick="window.openShuruhIssue810('intro')" class="w-full px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">عرض شروح مقدمة المتن ←</button>
+      </div>`;
+
+    const bookCards = idx.manifest.books.map(book => {
+      const chRows = (book.chapters || []).map(ch => {
+        const rng = ch.start_issue === ch.end_issue ? `[${ch.start_issue}]` : `[${ch.start_issue}]–[${ch.end_issue}]`;
+        return `
+          <button type="button" onclick="window.openShuruhIssue810('${ch.start_issue}')" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2 text-xs cursor-pointer">
+            <span class="font-semibold text-[var(--foreground)] truncate">${esc(ch.chapter_or_fasl)}</span>
+            <span class="text-[10px] font-bold text-[var(--primary)] shrink-0">${esc(rng)}</span>
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="roadmap-book-card rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">[${book.start_issue}]–[${book.end_issue}]</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص ${book.printed_pages_range[0]}–${book.printed_pages_range[1]} • ${book.issue_count} مسألة</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0 leading-snug">${esc(book.book_or_bab)}</h4>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+            <span class="px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">شروح متاحة: ${book.covered_count}</span>
+            ${book.pending_count ? `<span class="px-2 py-0.5 rounded-full tint-warning border text-[var(--warning)]">بانتظار الاستكمال: ${book.pending_count}</span>` : ''}
+          </div>
+          <details class="roadmap-chapters-details">
+            <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none py-1">الفصول (${book.chapters_count})</summary>
+            <div class="mt-2 space-y-1.5 max-h-64 overflow-y-auto pl-1">${chRows}</div>
+          </details>
+          <div class="pt-1 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+            <button type="button" onclick="window.openShuruhBook810(${book.book_index})" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition cursor-pointer">تصفّح شروح الباب ←</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    const outroCard = `
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 flex flex-col justify-between gap-2.5">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">الخاتمة</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص 291</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0">خاتمة كتاب «مختصر التحرير»</h4>
+          <p class="text-[11px] text-[var(--muted-foreground)] m-0">تعليقات الشراح على خاتمة ابن النجار الفتوحي.</p>
+        </div>
+        <button type="button" onclick="window.openShuruhIssue810('outro')" class="w-full px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">عرض شروح خاتمة الكتاب ←</button>
+      </div>`;
+
+    grid.innerHTML = introCard + bookCards + outroCard;
+  }
+
   function isShuruhRoadmapVisible() {
     return Boolean(
       shuruhState.showRoadmap &&
-      shuruhState.category === 'all' &&
+      shuruhState.bookFilter === 'all' &&
+      shuruhState.coverageFilter === 'all' &&
       !shuruhState.query.trim() &&
       !shuruhState.deepSearchActive
     );
   }
   window.isShuruhRoadmapVisible = isShuruhRoadmapVisible;
 
-  function renderShuruhTab(opts) {
-    const options = opts || {};
-    syncStickyHeaderOffset();
-    renderCategoryButtons();
-    renderBooksDirectory();
+  /* -------------------- Reading Preferences DOM Sync -------------------- */
 
-    const showRoadmap = isShuruhRoadmapVisible();
-    const roadmapPanel = document.getElementById('shuruhRoadmapPanel');
-    const masterDetailGrid = document.getElementById('shuruhMasterDetailGrid');
-    if (roadmapPanel) roadmapPanel.classList.toggle('hidden', !showRoadmap);
-    if (masterDetailGrid) masterDetailGrid.classList.toggle('hidden', showRoadmap);
+  function applyGlobalReadingPrefAttrs() {
+    if (typeof document === 'undefined') return;
+    const detail = document.getElementById('shuruhDetail');
+    if (!detail) return;
+    detail.style.setProperty('--shuruh-font-size', `${FONT_SIZES_REM[shuruhState.fontStep] || 1.0}rem`);
+  }
 
-    const resetBtn = document.getElementById('shuruhResetFiltersBtn');
-    const hasFilters = shuruhState.category !== 'all' || shuruhState.query.trim().length > 0;
-    if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
+  /* -------------------- Sidebar & Main Detail Rendering -------------------- */
 
-    const deepBtn = document.getElementById('shuruhDeepSearchBtn');
-    if (deepBtn) {
-      deepBtn.classList.toggle('tint-primary', shuruhState.query.trim().length >= 2);
-    }
-
-    if (showRoadmap) {
-      if (typeof window.renderRoadmapInto === 'function') {
-        window.renderRoadmapInto('shuruhRoadmapGrid', 'shuruh');
-      }
-      const countEl = document.getElementById('shuruhFilteredCount');
-      if (countEl) countEl.textContent = getIssuesList().length || 150;
-      if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
-      return;
-    }
-
-    if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
-
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-
-    const filtered = getFilteredIssues();
-    const countEl = document.getElementById('shuruhFilteredCount');
-    if (countEl) countEl.textContent = filtered.length;
-
+  function renderSidebarList(filtered) {
     const listEl = document.getElementById('shuruhIssueList');
-    const detailEl = document.getElementById('shuruhDetail');
-    if (!listEl || !detailEl) return;
+    const countEl = document.getElementById('shuruhFilteredCount');
+    if (countEl) countEl.textContent = String(filtered.length);
+    if (!listEl) return;
 
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="p-4 text-center text-xs text-[var(--muted-foreground)]">لا توجد مسائل مطابقة في الفهرس.</div>`;
-      detailEl.innerHTML = `
-        <div class="p-8 text-center space-y-3">
-          <div class="text-base font-bold">لا توجد مسائل مطابقة في عناوين الفهرس أو المتن</div>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0">
-            إذا كنت تبحث عن عبارة دقيقة أو علمٍ أو فرعٍ فقهيٍّ داخل بطون الشروح التسعة كلها (الشروح السبعة وخانتَي الاستزادة)، اضغط الزر أدناه لفحص جميع حزم الشروح:
-          </p>
-          <div class="flex items-center justify-center gap-2.5 flex-wrap pt-1">
-            ${shuruhState.query.trim().length >= 2 ? `
-              <button type="button" onclick="runShuruhDeepSearch()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 transition">
-                البحث الشامل في نصوص الشروح التسعة عن «${esc(shuruhState.query.trim())}»
-              </button>
-            ` : ''}
-            <button type="button" onclick="resetShuruhFilters()" class="px-4 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition">
-              إعادة ضبط الفلاتر
-            </button>
-          </div>
-        </div>
-      `;
+    if (!filtered.length) {
+      listEl.innerHTML = `
+        <div class="p-4 text-center space-y-2">
+          <div class="text-xs text-[var(--muted-foreground)]">لا توجد مسائل مطابقة للتصفية الحالية.</div>
+          <button type="button" onclick="runShuruhDeepSearch()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">ابحث في كامل نصوص الشروح التسعة</button>
+        </div>`;
       return;
     }
 
-    // Ensure selectedIssueId is within filtered
-    if (!filtered.some(i => i.id === shuruhState.selectedIssueId)) {
-      shuruhState.selectedIssueId = filtered[0].id;
-      shuruhState.selectedSubIssueId = null;
-    }
-
-    const selectedIssue = filtered.find(i => i.id === shuruhState.selectedIssueId) || filtered[0];
-    const activeSubs = getSubsForParent(selectedIssue.id) || [];
-    const qRaw = shuruhState.query.trim();
-    const qAscii = toAscii(qRaw);
-    const qNorm = normAr(qAscii);
-    const rx = buildHighlightRegex(qRaw);
-
-    if (activeSubs.length > 0) {
-      const exactSid = /^\d+\.\d+$/.test(qAscii) ? qAscii : null;
-      if (exactSid && activeSubs.some(s => String(s.id) === exactSid)) {
-        shuruhState.selectedSubIssueId = exactSid;
-      } else {
-        const currentValid = activeSubs.some(s => String(s.id) === String(shuruhState.selectedSubIssueId));
-        if (!currentValid) {
-          const matchedSub = qNorm ? activeSubs.find(s => subMatchesQuery(s.id, qNorm, idx)) : null;
-          shuruhState.selectedSubIssueId = String((matchedSub || activeSubs[0]).id);
-        }
+    let lastCh = '';
+    const parts = [];
+    for (const it of filtered) {
+      const chKey = `${it.book_or_bab} — ${it.chapter_or_fasl}`;
+      if (chKey !== lastCh) {
+        lastCh = chKey;
+        parts.push(`<div class="px-2 pt-2.5 pb-1 text-[10px] font-extrabold text-[var(--primary)] border-b border-[var(--card-border)]/70">${esc(it.chapter_or_fasl)}</div>`);
       }
-    }
-
-    const availMap = idx.manifest.availCounts || {};
-
-    // Render Sidebar (150 issues expanding into sub-issues, matching Tab 2)
-    listEl.innerHTML = filtered.map(item => {
-      const active = item.id === selectedIssue.id;
-      const subs = getSubsForParent(item.id) || [];
-      const subBadge = subs.length
-        ? `<span class="px-1.5 py-0.5 rounded-full tint-success border text-[var(--success)] text-[10px] font-bold">${subs.length} جزئية</span>`
-        : '';
-
-      const subTreeHtml = (active && subs.length) ? `
-        <div class="mt-1.5 mr-2 pr-2 border-r-2 border-[var(--primary)] space-y-1">
-          ${subs.map(s => {
-            const sidStr = String(s.id);
-            const isSubActive = sidStr === String(shuruhState.selectedSubIssueId);
-            const avCnt = availMap[sidStr] || 8;
-            return `
-              <button
-                type="button"
-                onclick="selectShuruhSubIssue(${item.id}, '${esc(sidStr)}')"
-                class="w-full text-right px-2 py-1.5 rounded-md text-[11px] leading-snug transition flex items-start justify-between gap-1.5 ${
-                  isSubActive
-                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold shadow-sm'
-                    : 'bg-[var(--card)] hover:bg-[var(--content)] text-[var(--foreground)] border border-[var(--card-border)]'
-                }"
-              >
-                <span class="flex items-start gap-1.5 min-w-0">
-                  <span class="shrink-0 font-bold opacity-90">${esc(sidStr)}</span>
-                  <span class="min-w-0">${hiWithRegex(s.shortTitle || s.title, rx)}</span>
-                </span>
-                <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold ${isSubActive ? 'bg-white/20 text-white' : 'bg-[var(--content)] text-[var(--muted-foreground)]'}" title="${avCnt} شروح متاحة">${avCnt}/8</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      ` : '';
-
-      return `
-        <div>
-          <button
-            type="button"
-            onclick="selectShuruhIssue(${item.id})"
-            class="w-full text-right p-2.5 rounded-lg border transition ${
-              active
-                ? 'tint-primary border text-[var(--foreground)] font-bold'
-                : 'bg-[var(--content)] border-transparent hover:border-[var(--border)] text-[var(--foreground)]'
-            }"
-          >
-            <div class="flex items-center justify-between gap-1.5 text-xs flex-wrap">
-              <div class="flex items-center gap-1.5">
-                <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${item.id}</span>
-                ${subBadge}
-              </div>
-              <span class="text-[var(--muted-foreground)] text-[11px] truncate max-w-[140px]">${esc(item.categoryLabel)}</span>
-            </div>
-            <div class="text-xs sm:text-sm mt-1 leading-snug">${hiWithRegex(item.shortTitle, rx)}</div>
-          </button>
-          ${subTreeHtml}
-        </div>
-      `;
-    }).join('');
-
-    // Ensure chunk for selectedIssue.id is loaded, then render detail
-    if (!isChunkLoadedForIssue(selectedIssue.id)) {
-      const targetChunk = idx.manifest.issueToChunk[String(selectedIssue.id)];
-      shuruhState.loadingChunkFile = targetChunk;
-      shuruhState.chunkError = null;
-      renderShuruhDetail(selectedIssue, activeSubs, filtered, rx);
-
-      ensureChunkForIssue(selectedIssue.id)
-        .then(() => {
-          shuruhState.loadingChunkFile = null;
-          shuruhState.chunkError = null;
-          if (shuruhState.selectedIssueId === selectedIssue.id) {
-            const curFiltered = getFilteredIssues();
-            const curSubs = getSubsForParent(selectedIssue.id) || [];
-            renderShuruhDetail(selectedIssue, curSubs, curFiltered, buildHighlightRegex(shuruhState.query.trim()));
-            if (options.scrollToBookKey) {
-              scrollToBookCard(options.scrollToBookKey);
-            }
-          }
-        })
-        .catch(err => {
-          shuruhState.loadingChunkFile = null;
-          shuruhState.chunkError = err && err.message ? err.message : 'تعذّر تحميل حزمة الشروح';
-          if (shuruhState.selectedIssueId === selectedIssue.id) {
-            renderShuruhDetail(selectedIssue, activeSubs, filtered, rx);
-          }
-        });
-    } else {
-      shuruhState.loadingChunkFile = null;
-      shuruhState.chunkError = null;
-      renderShuruhDetail(selectedIssue, activeSubs, filtered, rx);
-      if (options.scrollToBookKey) {
-        scrollToBookCard(options.scrollToBookKey);
-      }
-    }
-  }
-
-  function computePrevNextSubIssue(selectedIssue, activeSubIdx, activeSubs, filteredIssues) {
-    let prevTarget = null;
-    let nextTarget = null;
-
-    if (activeSubIdx > 0) {
-      const ps = activeSubs[activeSubIdx - 1];
-      prevTarget = { parentId: selectedIssue.id, subId: String(ps.id), label: `الجزئية السابقة (${ps.id}): ${ps.shortTitle}` };
-    } else {
-      const pIdx = filteredIssues.findIndex(i => i.id === selectedIssue.id);
-      if (pIdx > 0) {
-        const prevIssue = filteredIssues[pIdx - 1];
-        const prevIssueSubs = getSubsForParent(prevIssue.id) || [];
-        if (prevIssueSubs.length > 0) {
-          const lastSub = prevIssueSubs[prevIssueSubs.length - 1];
-          prevTarget = { parentId: prevIssue.id, subId: String(lastSub.id), label: `الجزئية السابقة (${lastSub.id}): ${lastSub.shortTitle}` };
-        }
-      }
-    }
-
-    if (activeSubIdx < activeSubs.length - 1) {
-      const ns = activeSubs[activeSubIdx + 1];
-      nextTarget = { parentId: selectedIssue.id, subId: String(ns.id), label: `الجزئية التالية (${ns.id}): ${ns.shortTitle}` };
-    } else {
-      const pIdx = filteredIssues.findIndex(i => i.id === selectedIssue.id);
-      if (pIdx >= 0 && pIdx < filteredIssues.length - 1) {
-        const nextIssue = filteredIssues[pIdx + 1];
-        const nextIssueSubs = getSubsForParent(nextIssue.id) || [];
-        if (nextIssueSubs.length > 0) {
-          const firstSub = nextIssueSubs[0];
-          nextTarget = { parentId: nextIssue.id, subId: String(firstSub.id), label: `الجزئية التالية (${firstSub.id}): ${firstSub.shortTitle}` };
-        }
-      }
-    }
-
-    return { prevTarget, nextTarget };
-  }
-
-  function renderShuruhDetail(selectedIssue, activeSubs, filteredIssues, rx) {
-    const detailEl = document.getElementById('shuruhDetail');
-    const idx = getShuruhIndex();
-    if (!detailEl || !idx.ready || !activeSubs.length) return;
-
-    if (window.EncyclopediaFootnotes) {
-      window.EncyclopediaFootnotes.clearScope('shuruh');
-    }
-
-    let activeSubIdx = activeSubs.findIndex(s => String(s.id) === String(shuruhState.selectedSubIssueId));
-    if (activeSubIdx < 0) {
-      activeSubIdx = 0;
-      shuruhState.selectedSubIssueId = String(activeSubs[0].id);
-    }
-    const activeSub = activeSubs[activeSubIdx];
-    const sid = String(activeSub.id);
-    const { prevTarget, nextTarget } = computePrevNextSubIssue(selectedIssue, activeSubIdx, activeSubs, filteredIssues);
-
-    // Sub-issue pills bar (Uniform CSS Grid)
-    const subPillsHtml = activeSubs.map(s => {
-      const sIdStr = String(s.id);
-      const isCur = sIdStr === sid;
-      return `
+      const isSel = it.key === shuruhState.selectedKey;
+      const numChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : `[${it.issue_number}]`);
+      const pgChip = formatPagesChip(it.printed_pages);
+      const dotCls = it.status === 'available' ? 'bg-[var(--success)]' : 'bg-[var(--warning)]';
+      parts.push(`
         <button
           type="button"
-          onclick="selectShuruhSubIssue(${selectedIssue.id}, '${esc(sIdStr)}')"
-          class="h-full w-full text-right px-3 py-2.5 rounded-xl border text-xs transition flex items-start gap-2 ${
-            isCur
-              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold shadow-sm'
-              : 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'
-          }"
+          data-shuruh-key="${esc(it.key)}"
+          onclick="window.openShuruhIssue810('${esc(it.key)}')"
+          class="w-full text-right p-2.5 rounded-lg border transition cursor-pointer ${isSel ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] hover:border-[var(--primary)] text-[var(--foreground)] border-[var(--card-border)]'}"
         >
-          <span class="px-1.5 py-0.5 rounded text-[11px] font-bold shrink-0 mt-0.5 ${isCur ? 'bg-white/20' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${esc(sIdStr)}</span>
-          <span class="leading-snug flex-1 min-w-0">${hiWithRegex(s.shortTitle || s.title, rx)}</span>
-        </button>
-      `;
-    }).join('');
+          <div class="flex items-center justify-between gap-1.5 mb-1">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full ${isSel ? 'bg-white' : dotCls} shrink-0"></span>
+              <span class="text-[11px] font-extrabold">${esc(numChip)}</span>
+            </span>
+            <span class="text-[10px] ${isSel ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold">${it.available_books.length ? `${it.available_books.length}/9` : 'بانتظار الشرح'}${pgChip ? ` • ${esc(pgChip)}` : ''}</span>
+          </div>
+          <div class="text-xs font-bold leading-snug line-clamp-2">${esc(it.title)}</div>
+        </button>`);
+    }
+    listEl.innerHTML = parts.join('');
+  }
 
-    const store = window.SHURUH_MUKHTASAR_DATA || {};
-    const subShuruhData = store[sid] || null;
-    const primaryAvailCount = (idx.manifest.primaryAvailCounts && idx.manifest.primaryAvailCounts[sid] != null)
-      ? idx.manifest.primaryAvailCounts[sid]
-      : (subShuruhData ? idx.primaryBooks.filter(b => subShuruhData[b.key] && subShuruhData[b.key].available).length : 0);
-    const enrichmentAvailCount = (idx.manifest.enrichmentAvailCounts && idx.manifest.enrichmentAvailCounts[sid] != null)
-      ? idx.manifest.enrichmentAvailCounts[sid]
-      : (subShuruhData ? idx.enrichmentBooks.filter(b => subShuruhData[b.key] && subShuruhData[b.key].available).length : 0);
-    const availCount = primaryAvailCount + enrichmentAvailCount;
+  function renderCommentaryCardHtml(book, cell, key, idx, rx, isEnrichment) {
+    const isAvail = Boolean(cell && cell.available);
+    const isRef = Boolean(isAvail && cell.isReference);
+    const isOpen = isAvail ? Boolean(shuruhState.openBooks[book.key]) : Boolean(shuruhState.openUnavailableInfo[book.key]);
 
-    const fontRem = FONT_SIZES_REM[shuruhState.fontStep] || 1.0;
-
-    // Helper to render one commentary card (primary 1..7 or enrichment 1..2)
-    const renderBookCard = (book, isEnrich) => {
-      const cell = subShuruhData[book.key] || { available: false, pageCitation: '', text: '' };
-      const isAvail = Boolean(cell.available);
-      const isOpen = isAvail
-        ? Boolean(shuruhState.openBooks[book.key])
-        : Boolean(shuruhState.openUnavailableInfo[book.key]);
-
-      const textMatchCount = (isAvail && rx) ? countMatchesWithRegex(cell.text, rx) : 0;
-      const matchedCellFootnotes = (isAvail && rx && Array.isArray(cell.footnotes) && cell.footnotes.length)
-        ? cell.footnotes.filter(fn => {
-            if (!fn || !fn.text) return false;
-            rx.lastIndex = 0;
-            return rx.test(fn.text);
-          })
-        : [];
-      const fnMatchCount = (isAvail && rx && matchedCellFootnotes.length)
-        ? matchedCellFootnotes.reduce((acc, fn) => acc + countMatchesWithRegex(fn.text, rx), 0)
-        : 0;
-      const matchCount = textMatchCount + fnMatchCount;
-      const bookDriveUrl = cell.driveUrl || book.driveUrl || '';
-      const dispNum = book.groupOrder || book.order;
-
-      const pdfRangeLabel = (cell.pdfPageStart && cell.pdfPageEnd)
-        ? (cell.pdfPageStart === cell.pdfPageEnd ? `PDF ص ${cell.pdfPageStart}` : `PDF ص ${cell.pdfPageStart}–${cell.pdfPageEnd}`)
-        : (cell.pdfPageStart ? `PDF ص ${cell.pdfPageStart}` : '');
-
-      const fnCount = Array.isArray(cell.footnotes) ? cell.footnotes.length : 0;
-      const fnShortLabel = fnCount > 0
-        ? (fnCount === 1 ? 'هامش واحد' : (fnCount === 2 ? 'هامشَان' : (fnCount <= 10 ? `${fnCount} هوامش` : `${fnCount} هامشاً`)))
-        : '';
-      const inlineMetaParts = [];
-      if (isAvail) {
-        if (cell.pageCitation) inlineMetaParts.push(cell.pageCitation);
-        if (fnShortLabel) inlineMetaParts.push(fnShortLabel);
-      } else {
-        inlineMetaParts.push(isEnrich ? 'غير مفرد بمبحث مقابل' : 'غير مشروح في هذه القطعة');
+    // Resolve actual display cell (if reference, pull text from primaryIssueKey within same loaded bundle)
+    let resolvedCell = cell;
+    let primaryMeta = null;
+    if (isRef && cell.primaryIssueKey) {
+      const store = window.SHURUH_810_DATA || {};
+      const pRow = store[cell.primaryIssueKey];
+      if (pRow && pRow[book.key] && pRow[book.key].available) {
+        resolvedCell = pRow[book.key];
       }
-      const inlineMetaHtml = inlineMetaParts.length
-        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] font-semibold text-[var(--muted-foreground)]" title="${isAvail ? 'العزو وعدد الهوامش المنبثقة' : 'بيان النطاق'}">${esc(inlineMetaParts.join(' • '))}</span>`
-        : '';
+      primaryMeta = idx.byKey.get(String(cell.primaryIssueKey)) || null;
+    }
 
-      const sharedList = Array.isArray(cell.sharedWith) ? cell.sharedWith : [];
-      const sharedHtml = (isAvail && isOpen && sharedList.length > 0) ? `
-        <div class="px-3.5 py-2.5 rounded-lg tint-chart1 border text-xs flex flex-wrap items-center gap-1.5">
-          <span class="font-bold text-[var(--chart-1)]">تنبيه منهجي:</span>
-          <span class="text-[var(--foreground)]">دمج الشارح الكلام على هذه الجزئية في موضعٍ متصلٍ مع:</span>
-          ${sharedList.map(partnerSid => {
-            const pEntry = idx.subById.get(String(partnerSid));
-            const pParentId = pEntry ? pEntry.parent.id : parseInt(String(partnerSid).split('.')[0], 10);
-            const pTitle = pEntry ? pEntry.sub.shortTitle : '';
-            return `
-              <button
-                type="button"
-                onclick="selectShuruhSubIssue(${pParentId}, '${esc(partnerSid)}', '${esc(book.key)}')"
-                class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-bold text-[var(--link)] hover:border-[var(--primary)] transition"
-                title="${esc(pTitle)}"
-              >الجزئية ${esc(partnerSid)} ←</button>
-            `;
-          }).join('')}
-        </div>
-      ` : '';
+    const bodyText = (resolvedCell && resolvedCell.text) || '';
+    const matchCount = (isAvail && rx && bodyText) ? countMatchesWithRegex(bodyText, rx) : 0;
+    const fnCount = (resolvedCell && Array.isArray(resolvedCell.footnotes)) ? resolvedCell.footnotes.length : 0;
+    const cite = (cell && cell.pageCitation) || (resolvedCell && resolvedCell.pageCitation) || '';
+    const driveUrl = (cell && cell.driveUrl) || (resolvedCell && resolvedCell.driveUrl) || book.driveUrl || '';
 
-      const fnSearchMatchesHtml = (isAvail && isOpen && matchedCellFootnotes.length > 0 && window.EncyclopediaFootnotes) ? `
-        <div class="px-3.5 py-2.5 rounded-xl tint-warning border space-y-1.5 text-xs">
-          <div class="font-bold text-[var(--warning)]">
-            مطابقات البحث داخل حواشي هذا الشرح (${matchedCellFootnotes.length} ${matchedCellFootnotes.length === 1 ? 'حاشية' : 'حواشٍ'}):
-          </div>
-          <div class="space-y-1.5">
-            ${matchedCellFootnotes.slice(0, 6).map(fn => {
-              const fnId = window.EncyclopediaFootnotes.register('shuruh', {
-                num: fn.num,
-                text: fn.text,
-                html: hiWithRegex(fn.text, rx),
-                page: fn.page || '',
-                source: `حاشية «${book.title}»`
-              });
-              return `
-                <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] flex items-start gap-2 prose-ar">
-                  ${window.EncyclopediaFootnotes.renderButton(fnId, fn.num)}
-                  <span class="flex-1 text-[var(--foreground)]">${hiWithRegex(fn.text, rx)}${fn.page ? ` <span class="text-[11px] text-[var(--muted-foreground)]">[${esc(fn.page)}]</span>` : ''}</span>
-                </div>
-              `;
-            }).join('')}
-            ${matchedCellFootnotes.length > 6 ? `<div class="text-[11px] text-[var(--muted-foreground)]">وهناك ${matchedCellFootnotes.length - 6} حواشٍ مطابقة أخرى داخل النص (تظهر مميّزة عند فتح رقم الهامش).</div>` : ''}
-          </div>
-        </div>
-      ` : '';
+    const accentBorder = isOpen
+      ? (isEnrichment ? 'border-[var(--chart-1)]' : 'border-[var(--primary)]')
+      : 'border-[var(--card-border)]';
+    const badgeBg = isEnrichment ? 'bg-[var(--chart-1)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+    const dispOrder = book.groupOrder || book.order;
 
-      let expandedPanelHtml = '';
-      if (isOpen && isAvail) {
-        expandedPanelHtml = `
-          <div class="px-3.5 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[var(--card-border)] space-y-3.5 bg-[var(--card)] rounded-b-xl">
-            <!-- Documentation & Actions Toolbar -->
-            <div class="p-2.5 sm:p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                <span class="px-2 py-0.5 rounded-md ${isEnrich ? 'tint-chart1 text-[var(--chart-1)]' : 'tint-primary text-[var(--primary)]'} border font-bold">
-                  العزو: ${esc(cell.pageCitation || 'موثّق')}
-                </span>
-                ${pdfRangeLabel ? `
-                  <span class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--card-border)] font-semibold text-[var(--muted-foreground)]">
-                    ${esc(pdfRangeLabel)}
-                  </span>
-                ` : ''}
-                ${book.edition ? `
-                  <span class="text-[11px] text-[var(--muted-foreground)]">${esc(book.edition)}</span>
-                ` : ''}
-              </div>
+    let scopeBanner = '';
+    if (isRef && cell.primaryIssueKey) {
+      const covList = Array.isArray(cell.coversIssues) ? cell.coversIssues.map(n => `[${n}]`).join('، ') : `[${cell.primaryIssueKey}]`;
+      scopeBanner = `
+        <div class="p-3 rounded-lg tint-primary border text-xs flex flex-wrap items-center justify-between gap-2">
+          <span><strong>نص تراثي متصل:</strong> أورد المصنّف شرح هذه المسألة متصلاً ضمن المسألة <strong>[${esc(cell.primaryIssueKey)}]</strong> (يشمل المسائل: ${esc(covList)}) دون بترٍ لكلامه.</span>
+          <button type="button" onclick="window.openShuruhIssue810('${esc(cell.primaryIssueKey)}', '${esc(book.key)}')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold hover:opacity-90 transition cursor-pointer shrink-0">الانتقال إلى المسألة [${esc(cell.primaryIssueKey)}] ←</button>
+        </div>`;
+    } else if (cell && Array.isArray(cell.coversIssues) && cell.coversIssues.length > 1) {
+      const covList = cell.coversIssues.map(n => `[${n}]`).join('، ');
+      scopeBanner = `
+        <div class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">
+          نطاق هذا المقطع التراثي المتصل: يشمل المسائل <strong>${esc(covList)}</strong>.
+        </div>`;
+    }
 
-              <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                ${bookDriveUrl ? `
-                  <a
-                    href="${esc(bookDriveUrl)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="px-2.5 py-1 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition shrink-0"
-                    title="فتح النسخة المصورة PDF في قوقل درايف (${esc(pdfRangeLabel)})"
-                  >المصورة PDF ↗</a>
-                ` : ''}
-                <div class="card-actions-group">
-                  <button
-                    type="button"
-                    onclick="copyDeepLink('shuruh/${esc(sid)}/${esc(book.key)}', '${esc(book.title)} — ${esc(sid)}')"
-                    class="card-action-icon"
-                    title="نسخ رابط مباشر لهذا الشرح في هذه الجزئية"
-                    aria-label="نسخ رابط الموضع"
-                  >🔗</button>
-                  <button
-                    type="button"
-                    onclick="copySingleSharhWithCitation('${esc(sid)}', '${esc(book.key)}')"
-                    class="card-action-icon"
-                    title="نسخ الشرح الكامل مع العزو"
-                    aria-label="نسخ الشرح مع العزو"
-                  >📋</button>
-                  <button
-                    type="button"
-                    onclick="openSuggestionForShuruh('${esc(sid)}', '${esc(book.key)}')"
-                    class="card-action-icon card-action-icon--note"
-                    title="إرسال ملاحظة على هذا الشرح"
-                    aria-label="إرسال ملاحظة"
-                  >💬</button>
-                </div>
-              </div>
+    let bodySection = '';
+    if (isOpen && isAvail) {
+      const formatted = formatCommentaryBodyHtml(bodyText, book.key, rx, resolvedCell.footnotes || [], book.title);
+      const surfaceCls = [
+        'shuruh-reading-surface',
+        shuruhState.wideLineSpacing ? 'shuruh-spacing-wide' : '',
+        !shuruhState.showInlinePages ? 'shuruh-hide-inline-pages' : ''
+      ].filter(Boolean).join(' ');
+      bodySection = `
+        <div class="p-3.5 sm:p-5 border-t border-[var(--card-border)] space-y-3 bg-[var(--card)]">
+          ${scopeBanner}
+          <div class="flex items-center justify-between flex-wrap gap-2 text-[11px] pb-2 border-b border-[var(--card-border)]">
+            <div class="flex items-center gap-2 flex-wrap text-[var(--muted-foreground)]">
+              ${cite ? `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] font-bold text-[var(--foreground)]">${esc(cite)}</span>` : ''}
+              ${fnCount ? `<span class="px-2 py-0.5 rounded tint-warning border text-[var(--warning)] font-bold">${fnCount} حاشية تفاعلية</span>` : ''}
             </div>
-
-            ${sharedHtml}
-            ${fnSearchMatchesHtml}
-            ${book.key === 'tahbir' && window.TAHBIR_AALAM_MASADIR_UI && typeof window.TAHBIR_AALAM_MASADIR_UI.renderTahbirLinkerBar === 'function'
-              ? window.TAHBIR_AALAM_MASADIR_UI.renderTahbirLinkerBar()
-              : ''}
-
-            <!-- Full Unabridged Formatted Commentary Text -->
-            <div
-              class="prose-ar shuruh-reading-surface${shuruhState.wideLineSpacing ? ' shuruh-spacing-wide' : ''}${!shuruhState.showInlinePages ? ' shuruh-hide-inline-pages' : ''}"
-              style="font-size: ${fontRem}rem;"
-              dir="rtl"
-            >
-              ${formatCommentaryBodyHtml(cell.text, book.key, rx, cell.footnotes, book.title)}
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${driveUrl ? `<a href="${esc(driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--link)] font-bold hover:border-[var(--primary)] transition">المصورة ↗</a>` : ''}
+              <button type="button" onclick="window.copyShuruhBookText810('${esc(key)}','${esc(book.key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ النص</button>
+              <button type="button" onclick="copyDeepLink('shuruh/${esc(key)}/${esc(book.key)}', '${esc(book.title)} — ${esc(key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ الرابط</button>
             </div>
           </div>
-        `;
-      } else if (isOpen && !isAvail) {
-        expandedPanelHtml = `
-          <div class="px-4 py-3.5 border-t border-[var(--card-border)] bg-[var(--content)]/60 rounded-b-xl space-y-2 text-xs">
-            <div class="font-bold text-[var(--warning)]">بيان نطاق الشرح في هذا المصدر:</div>
-            <p class="prose-ar text-[var(--muted-foreground)] m-0">
-              ${esc(book.coverageNote || 'هذا الموضع غير مشمول في القطعة المشروحة من هذا الكتاب.')}
-            </p>
-            ${bookDriveUrl ? `
-              <div class="pt-1">
-                <a
-                  href="${esc(bookDriveUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-[var(--link)] font-bold hover:underline"
-                >الاطلاع على مصورة الكتاب في قوقل درايف ↗</a>
-              </div>
-            ` : ''}
+          <div class="${surfaceCls}" style="font-size:${FONT_SIZES_REM[shuruhState.fontStep] || 1.0}rem">${formatted}</div>
+        </div>`;
+    } else if (isOpen && !isAvail) {
+      const note = (cell && cell.text) || book.coverageNote || 'لم يرد شرح مستقل لهذا الموضع في هذا الكتاب.';
+      bodySection = `
+        <div class="p-3.5 border-t border-[var(--card-border)] bg-[var(--content)]/60 text-xs text-[var(--muted-foreground)] prose-ar">
+          ${esc(note)}
+        </div>`;
+    }
+
+    return `
+      <div id="shuruh-book-card-${esc(book.key)}" class="rounded-xl border ${accentBorder} overflow-hidden transition ${isOpen ? 'shuruh-card-open shadow-sm' : 'bg-[var(--content)]'}">
+        <div
+          class="${isOpen ? 'shuruh-open-sticky-header' : ''} px-3.5 py-3 bg-[var(--content)] flex items-center justify-between gap-2.5 flex-wrap cursor-pointer select-none"
+          onclick="if(!event.target.closest('button,a')){toggleShuruhBook('${esc(book.key)}', ${isAvail});}"
+        >
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg ${isAvail ? badgeBg : 'bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]'} text-xs font-extrabold shrink-0">${dispOrder}</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-[var(--foreground)] truncate">${esc(book.title)}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] truncate">${esc(book.author)}${cite ? ` • ${esc(cite)}` : ''}</div>
+            </div>
           </div>
-        `;
-      }
-
-      const cardBorderCls = isOpen && isAvail
-        ? 'shuruh-card-open bg-[var(--card)]'
-        : (isAvail
-          ? (isEnrich
-            ? 'bg-[var(--card)] border-[var(--chart-1)]/35 hover:border-[var(--chart-1)]'
-            : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]')
-          : 'bg-[var(--content)]/65 border-[var(--card-border)] opacity-80 hover:opacity-100');
-
-      const orderBadgeCls = isAvail
-        ? (isOpen
-          ? (isEnrich ? 'bg-[var(--chart-1)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]')
-          : (isEnrich ? 'tint-chart1 border text-[var(--chart-1)]' : 'tint-primary border text-[var(--primary)]'))
-        : 'bg-[var(--secondary)] text-[var(--muted-foreground)]';
-
-      const stickyHeaderCls = isOpen && isAvail ? 'shuruh-open-sticky-header' : '';
-
-      return `
-        <div id="shuruh-book-card-${esc(book.key)}" class="rounded-xl border transition ${cardBorderCls}">
-          <div
-            onclick="if(!event.target.closest('button,a')){toggleShuruhBook('${esc(book.key)}', ${isAvail});}"
-            class="${stickyHeaderCls} p-3 sm:p-3.5 flex items-center justify-between gap-2.5 cursor-pointer"
-          >
-            <!-- Right Side: Order + Exact Title + Author & Quiet Inline Page/Footnotes Badge -->
+          <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+            ${matchCount ? `<span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold">${matchCount} مطابقة</span>` : ''}
+            ${isRef ? `<span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[10px] font-bold">متصل مع [${esc(cell.primaryIssueKey)}]</span>` : ''}
+            ${!isAvail ? `<span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] text-[10px] font-semibold">غير متاح هنا</span>` : ''}
             <button
               type="button"
               onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
-              aria-expanded="${isOpen ? 'true' : 'false'}"
-              class="flex-1 text-right flex items-start gap-2.5 sm:gap-3 min-w-0 bg-transparent border-0 p-0 cursor-pointer"
-            >
-              <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs sm:text-sm font-extrabold shrink-0 mt-0.5 ${orderBadgeCls}">
-                ${dispNum}
-              </span>
-              <div class="min-w-0 space-y-1 flex-1">
-                <div class="text-xs sm:text-base font-bold text-[var(--foreground)] leading-snug">
-                  ${esc(book.title)}
-                </div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-xs sm:text-[0.82rem] font-semibold ${isAvail ? (isEnrich ? 'text-[var(--chart-1)]' : 'text-[var(--primary)]') : 'text-[var(--muted-foreground)]'} leading-snug">
-                    ${esc(book.author)}
-                  </span>
-                  ${inlineMetaHtml}
-                  ${matchCount > 0 ? `
-                    <span class="px-2 py-0.5 rounded-full tint-warning border text-[var(--warning)] text-[11px] font-bold">
-                      ${matchCount} ${matchCount === 1 ? 'مطابقة' : (matchCount === 2 ? 'مطابقتان' : 'مطابقات')}
-                    </span>
-                  ` : ''}
-                </div>
-              </div>
-            </button>
-
-            <!-- Left Side: Compact Quick Copy (when open) + Collapse/Expand Toggle -->
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${isOpen && isAvail ? `
-                <button
-                  type="button"
-                  onclick="copySingleSharhWithCitation('${esc(sid)}', '${esc(book.key)}')"
-                  class="card-action-icon"
-                  title="نسخ نص الشرح الكامل مع العزو"
-                  aria-label="نسخ الشرح"
-                >📋</button>
-              ` : ''}
-
-              <button
-                type="button"
-                onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
-                aria-expanded="${isOpen ? 'true' : 'false'}"
-                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition shrink-0 ${
-                  isOpen
-                    ? (isEnrich ? 'bg-[var(--chart-1)] text-white hover:opacity-90' : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90')
-                    : 'bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)]'
-                }"
-              >
-                <span>${isOpen ? 'طيّ' : (isAvail ? 'عرض' : 'النطاق')}</span>
-                <span aria-hidden="true">${isOpen ? '▴' : '◂'}</span>
-              </button>
-            </div>
+              class="px-2.5 py-1 rounded-lg border text-xs font-bold transition cursor-pointer ${isOpen ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}"
+            >${isOpen ? 'إغلاق ▴' : (isAvail ? 'قراءة الشرح ▾' : 'التوضيح ▾')}</button>
           </div>
-
-          ${expandedPanelHtml}
         </div>
-      `;
-    };
+        ${bodySection}
+      </div>`;
+  }
 
-    // Build 7 primary commentaries + «لمن أراد الاستزادة» (2 enrichment works) HTML
-    let commentariesHtml = '';
-    if (shuruhState.loadingChunkFile && !subShuruhData) {
-      commentariesHtml = `
-        <div class="p-8 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-center space-y-2.5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full tint-primary border text-xs font-bold text-[var(--primary)]">
-            <span>جارٍ تحميل حزمة الشروح لهذه المسألة (${esc(shuruhState.loadingChunkFile)})...</span>
+  function renderDetailView(idx, opts) {
+    const detailEl = document.getElementById('shuruhDetail');
+    if (!detailEl) return;
+
+    const meta = idx.byKey.get(shuruhState.selectedKey) || idx.flatItems[0];
+    if (!meta) return;
+    shuruhState.selectedKey = meta.key;
+
+    const store = window.SHURUH_810_DATA || {};
+    const mStore = window.MUTAIRI_810_DATA || {};
+    const needShuruh = !store[meta.key];
+    const needMatn = !mStore[meta.key];
+
+    if (needShuruh || needMatn) {
+      shuruhState.loadingBookFile = meta.bundle_file;
+      detailEl.innerHTML = `
+        <div class="p-8 text-center space-y-2">
+          <div class="inline-block w-6 h-6 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></div>
+          <div class="text-xs font-bold text-[var(--primary)]">جارٍ تحميل نصوص الشروح التسعة لهذا الباب...</div>
+        </div>`;
+      Promise.all([
+        needShuruh ? loadBookBundle(meta.bundle_file) : Promise.resolve(),
+        needMatn ? loadMutairiMatnBundle(meta.book_index) : Promise.resolve()
+      ]).then(() => {
+        shuruhState.loadingBookFile = null;
+        shuruhState.chunkError = null;
+        renderDetailView(idx, opts);
+      }).catch(err => {
+        shuruhState.loadingBookFile = null;
+        shuruhState.chunkError = err.message;
+        detailEl.innerHTML = `
+          <div class="p-6 text-center space-y-3">
+            <div class="text-xs text-red-600 font-bold">${esc(err.message)}</div>
+            <button type="button" onclick="retryLoadCurrentShuruhChunk()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">إعادة المحاولة</button>
+          </div>`;
+      });
+      return;
+    }
+
+    if (window.EncyclopediaFootnotes) window.EncyclopediaFootnotes.clearScope('shuruh');
+
+    const row = store[meta.key] || {};
+    const matnRec = mStore[meta.key] || null;
+    const matnText = (matnRec && (matnRec.matn_text || matnRec.text)) || '';
+    const rx = buildHighlightRegex(shuruhState.query);
+
+    const navIdx = idx.navOrder.indexOf(meta.key);
+    const prevKey = navIdx > 0 ? idx.navOrder[navIdx - 1] : null;
+    const nextKey = navIdx >= 0 && navIdx < idx.navOrder.length - 1 ? idx.navOrder[navIdx + 1] : null;
+    const prevMeta = prevKey ? idx.byKey.get(prevKey) : null;
+    const nextMeta = nextKey ? idx.byKey.get(nextKey) : null;
+
+    const pgChip = formatPagesChip(meta.printed_pages);
+    const numBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : `[${meta.issue_number}]`);
+    const headingTitle = meta.kind === 'issue' ? `المسألة [${meta.issue_number}]: ${meta.title}` : meta.title;
+
+    const navBar = (isTop) => `
+      <div class="flex items-center justify-between gap-2 flex-wrap ${isTop ? 'pb-3 border-b border-[var(--card-border)]' : 'pt-4 border-t border-[var(--card-border)]'}">
+        <button
+          type="button"
+          ${prevMeta ? `onclick="window.openShuruhIssue810('${esc(prevMeta.key)}')"` : 'disabled'}
+          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${prevMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+        >→ السابق${prevMeta ? `: ${esc(prevMeta.kind === 'issue' ? `[${prevMeta.issue_number}]` : prevMeta.title)}` : ''}</button>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="window.showShuruhRoadmapView()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">خريطة الأبواب (810)</button>
+          <button type="button" onclick="window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true })" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 cursor-pointer">فتح في الشرح الموحّد ↗</button>
+          <input
+            type="number"
+            min="1"
+            max="810"
+            placeholder="انتقال 1–810"
+            class="w-28 px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-center"
+            onkeydown="if(event.key==='Enter'){const v=parseInt(this.value,10);if(v>=1&&v<=810){window.openShuruhIssue810(String(v));this.value='';}}"
+          />
+        </div>
+        <button
+          type="button"
+          ${nextMeta ? `onclick="window.openShuruhIssue810('${esc(nextMeta.key)}')"` : 'disabled'}
+          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${nextMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+        >التالي${nextMeta ? `: ${esc(nextMeta.kind === 'issue' ? `[${nextMeta.issue_number}]` : nextMeta.title)}` : ''} ←</button>
+      </div>`;
+
+    let bodyHtml = '';
+    if (meta.status === 'pending' && meta.available_books.length === 0) {
+      bodyHtml = `
+        <div class="p-5 rounded-xl tint-warning border space-y-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border tint-warning text-[var(--warning)]">بانتظار استكمال ربط الشروح التسعة</span>
+            ${meta.marginal ? `<span class="text-xs font-bold text-[var(--foreground)]">العنوان الجانبي: «${esc(meta.marginal)}»</span>` : ''}
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] m-0">تُحمّل الحزمة عند الطلب في جزء من الثانية لحفظ خفّة وسرعة الموسوعة.</p>
-        </div>
-      `;
-    } else if (shuruhState.chunkError && !subShuruhData) {
-      commentariesHtml = `
-        <div class="p-6 rounded-xl tint-error border text-center space-y-3">
-          <div class="text-sm font-bold text-[var(--error)]">${esc(shuruhState.chunkError)}</div>
-          <button type="button" onclick="retryLoadCurrentShuruhChunk()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
-            إعادة المحاولة
-          </button>
-        </div>
-      `;
-    } else if (subShuruhData) {
-      const primaryCardsHtml = idx.primaryBooks.map(book => renderBookCard(book, false)).join('');
-      const enrichmentCardsHtml = idx.enrichmentBooks.map(book => renderBookCard(book, true)).join('');
+          <p class="text-xs sm:text-sm text-[var(--foreground)] prose-ar m-0 leading-relaxed">
+            أُفردت هذه المسألة في موضعها التسلسلي الصحيح ضمن التسلسل الصافي <strong>[1]–[810]</strong> بنصها المشكول، وهي بانتظار استكمال ربط نصوص الشروح التسعة عليها.
+          </p>
+        </div>`;
+    } else {
+      const availPrimary = idx.primaryBooks.filter(b => row[b.key] && row[b.key].available).length;
+      const availEnrich = idx.enrichmentBooks.filter(b => row[b.key] && row[b.key].available).length;
+      const primaryCards = idx.primaryBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, false)).join('');
+      const enrichCards = idx.enrichmentBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, true)).join('');
 
-      commentariesHtml = `
-        <div class="space-y-2.5">
-          ${primaryCardsHtml}
+      bodyHtml = `
+        <div class="flex items-center justify-between flex-wrap gap-2 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-xs font-bold text-[var(--foreground)]">
+            الشروح المتاحة في هذه المسألة: <span class="text-[var(--primary)]">${availPrimary}</span> أصيلة + <span class="text-[var(--chart-1)]">${availEnrich}</span> للاستزادة
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="expandAllAvailableShuruh('${esc(meta.key)}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">فتح جميع الشروح المتاحة</button>
+            <button type="button" onclick="collapseAllShuruh()" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">طيّ الكل</button>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="text-xs font-extrabold text-[var(--primary)]">أولاً: شروح «مختصر التحرير» السبعة بترتيبها الزمني</div>
+          <div class="space-y-2.5">${primaryCards}</div>
         </div>
         ${idx.enrichmentBooks.length ? `
-          <section class="mt-5 rounded-2xl border border-[var(--chart-1)]/35 bg-[var(--content)]/45 p-3.5 sm:p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-[var(--card-border)]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full bg-[var(--chart-1)] text-white text-[11px] font-bold">قسم الاستزادة المرجعية</span>
-                <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">لمن أراد الاستزادة</h4>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--chart-1)] text-xs font-bold shrink-0">
-                ${enrichmentAvailCount} من ${idx.enrichmentBooks.length} متاح
-              </span>
-            </div>
-            <div class="space-y-2.5">
-              ${enrichmentCardsHtml}
-            </div>
-          </section>
-        ` : ''}
-      `;
+          <div class="space-y-3 pt-2 border-t border-[var(--card-border)]">
+            <div class="text-xs font-extrabold text-[var(--chart-1)]">ثانياً: لمن أراد الاستزادة (التحبير وإتحاف ذوي البصائر)</div>
+            <div class="space-y-2.5">${enrichCards}</div>
+          </div>
+        ` : ''}`;
     }
-
-    const openAvailCount = subShuruhData
-      ? idx.books.filter(b => subShuruhData[b.key] && subShuruhData[b.key].available && shuruhState.openBooks[b.key]).length
-      : 0;
 
     detailEl.innerHTML = `
-      <!-- 1. Parent Issue Header -->
-      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[var(--card-border)] pb-3.5">
-        <div class="space-y-1.5 min-w-0">
-          <div class="flex items-center gap-2 flex-wrap text-xs">
-            <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] font-semibold">${esc(selectedIssue.categoryLabel)}</span>
-            <span class="text-[var(--muted-foreground)]">مسألة ${selectedIssue.id} من ${idx.issues.length} • ${activeSubs.length} جزئيات</span>
-          </div>
-          <h2 class="text-base sm:text-xl font-bold leading-snug m-0">${hiWithRegex(selectedIssue.title, rx)}</h2>
+      ${navBar(true)}
+      <header class="space-y-2.5">
+        <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
+          <span>${esc(meta.book_or_bab)}</span>
+          ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${esc(meta.chapter_or_fasl)}</span>` : ''}
         </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          ${prevTarget ? `
-            <button
-              type="button"
-              onclick="selectShuruhSubIssue(${prevTarget.parentId}, '${esc(prevTarget.subId)}')"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition"
-              title="${esc(prevTarget.label)}"
-            >→ السابقة (${esc(prevTarget.subId)})</button>
-          ` : ''}
-          ${nextTarget ? `
-            <button
-              type="button"
-              onclick="selectShuruhSubIssue(${nextTarget.parentId}, '${esc(nextTarget.subId)}')"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition"
-              title="${esc(nextTarget.label)}"
-            >التالية (${esc(nextTarget.subId)}) ←</button>
-          ` : ''}
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${esc(numBadge)}</span>
+          ${pgChip ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs font-bold text-[var(--foreground)]">${esc(pgChip)}</span>` : ''}
+          ${meta.marginal && meta.marginal !== meta.title && meta.kind === 'issue' ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${esc(meta.marginal)}</span>` : ''}
         </div>
-      </div>
-
-      <!-- 2. Direct Sub-Issues Navigation Strip (Uniform CSS Grid) -->
-      <div class="p-3.5 rounded-xl bg-[var(--content)]/60 border border-[var(--card-border)] space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-xs font-bold text-[var(--foreground)]">المسائل الجزئية لمتن «مختصر التحرير» (${activeSubIdx + 1} من ${activeSubs.length}):</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-stretch">
-          ${subPillsHtml}
-        </div>
-      </div>
-
-      <!-- 3. FIRST (ALWAYS AT TOP): Prominent Sub-Issue Matn Card -->
-      <div class="p-4 sm:p-5 rounded-xl tint-primary border space-y-3 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-2.5 border-b border-[var(--card-border)]">
-          <div class="space-y-1 min-w-0 flex-1">
-            <div class="flex items-center gap-2 flex-wrap text-xs">
-              <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
-                المسألة الجزئية ${esc(sid)}
-              </span>
-              <span class="font-bold text-[var(--primary)]">متن «مختصر التحرير»</span>
+        <h3 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0 leading-snug">${esc(headingTitle)}</h3>
+        ${matnText ? `
+          <div class="p-3.5 sm:p-4 rounded-xl tint-primary border space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[var(--primary)]">متن «مختصر التحرير»</span>
+              <button type="button" onclick="copyShuruhMatnOnly('${esc(meta.key)}')" class="text-[11px] font-semibold text-[var(--primary)] hover:underline cursor-pointer">نسخ المتن</button>
             </div>
-            <h3 class="text-sm sm:text-lg font-bold text-[var(--foreground)] leading-snug m-0">
-              ${hiWithRegex(activeSub.title, rx)}
-            </h3>
+            <blockquote class="matn-text sharh-matn-box-text text-base sm:text-lg font-bold m-0">${hiWithRegex(matnText, rx)}</blockquote>
           </div>
-
-          <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-            <button
-              type="button"
-              onclick="openUnifiedSharhFromShuruh(${selectedIssue.id}, '${esc(sid)}')"
-              class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition shadow-sm shrink-0"
-            >
-              الشرح الموحّد ←
-            </button>
-            <div class="card-actions-group">
-              <button
-                type="button"
-                onclick="copyDeepLink('shuruh/${esc(sid)}', 'شروح الجزئية ${esc(sid)}')"
-                class="card-action-icon"
-                title="نسخ رابط مباشر لهذه الجزئية في حقل شروح مختصر التحرير"
-                aria-label="نسخ رابط الموضع"
-              >🔗</button>
-              <button
-                type="button"
-                onclick="copyShuruhMatnOnly(${selectedIssue.id}, '${esc(sid)}')"
-                class="card-action-icon"
-                title="نسخ متن الجزئية"
-                aria-label="نسخ متن الجزئية"
-              >📋</button>
-              <button
-                type="button"
-                onclick="openSuggestionForIssue(${selectedIssue.id})"
-                class="card-action-icon card-action-icon--note"
-                title="إرسال ملاحظة على هذه الجزئية"
-                aria-label="إرسال ملاحظة"
-              >💬</button>
-            </div>
-          </div>
-        </div>
-
-        <blockquote class="matn-text text-base sm:text-xl font-bold text-[var(--foreground)] m-0 leading-[2.15]">
-          ${window.EncyclopediaFootnotes ? window.EncyclopediaFootnotes.renderInlineTokens(hiWithRegex(activeSub.matn, rx), activeSub.footnotes, 'shuruh', 'حاشية متن مختصر التحرير') : hiWithRegex(activeSub.matn, rx)}
-        </blockquote>
-      </div>
-
-      <!-- 4. SECOND (DIRECTLY BELOW MATN): 7 Primary Commentaries + «لمن أراد الاستزادة» (2) -->
-      <div class="space-y-3">
-        <!-- Controls Bar above the Commentaries -->
-        <div class="p-3 sm:p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
-              الشروح على الجزئية (${esc(sid)}):
-            </span>
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">
-              ${primaryAvailCount}/${idx.primaryBooks.length} شروح${idx.enrichmentBooks.length ? ` • +${enrichmentAvailCount} للاستزادة` : ''}${openAvailCount > 0 ? ` • ${openAvailCount} مفتوح` : ''}
-            </span>
-          </div>
-
-          <div class="flex items-center gap-1.5 flex-wrap text-xs shrink-0">
-            <button
-              type="button"
-              onclick="expandAllAvailableShuruh('${esc(sid)}')"
-              class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition"
-            >فتح المتاح (${availCount})</button>
-
-            <button
-              type="button"
-              onclick="collapseAllShuruh()"
-              class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition"
-            >طيّ الكل</button>
-          </div>
-        </div>
-
-        <!-- The 9 Ordered Commentary Fields (7 primary + 2 enrichment) -->
-        <div class="space-y-2.5">
-          ${commentariesHtml}
-        </div>
-      </div>
-
-      <!-- 5. Bottom Sequential Navigation -->
-      <nav aria-label="التنقل بين الجزئيات" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
-        ${prevTarget ? `
-          <button
-            type="button"
-            onclick="selectShuruhSubIssue(${prevTarget.parentId}, '${esc(prevTarget.subId)}')"
-            class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer"
-          >
-            <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">الجزئية السابقة (${esc(prevTarget.subId)})</span>
-              <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(prevTarget.label.replace(/^الجزئية السابقة\s*\([^)]*\):\s*/, ''))}</span>
-            </span>
-          </button>
-        ` : '<div class="hidden sm:block"></div>'}
-
-        ${nextTarget ? `
-          <button
-            type="button"
-            onclick="selectShuruhSubIssue(${nextTarget.parentId}, '${esc(nextTarget.subId)}')"
-            class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer"
-          >
-            <span class="min-w-0 flex-1 text-left">
-              <span class="block text-[11px] font-semibold opacity-85">الجزئية التالية (${esc(nextTarget.subId)})</span>
-              <span class="block text-xs sm:text-sm font-bold truncate">${esc(nextTarget.label.replace(/^الجزئية التالية\s*\([^)]*\):\s*/, ''))}</span>
-            </span>
-            <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
-          </button>
-        ` : '<div class="hidden sm:block"></div>'}
-      </nav>
+        ` : ''}
+      </header>
+      <div class="space-y-4">${bodyHtml}</div>
+      ${navBar(false)}
     `;
-  }
 
-  function scrollToBookCard(bookKey) {
-    setTimeout(() => {
-      const el = document.getElementById(`shuruh-book-card-${bookKey}`);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
-  }
-
-  /* -------------------- Full-Corpus Deep Search Across All 15 Chunks -------------------- */
-
-  async function runShuruhDeepSearch() {
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-    const qRaw = shuruhState.query.trim();
-    if (qRaw.length < 2) {
-      notify('يرجى كتابة كلمتين أو حرفين على الأقل للبحث الشامل في الشروح');
-      const inp = document.getElementById('shuruhSearchInput');
-      if (inp) inp.focus();
-      return;
-    }
-
-    const panel = document.getElementById('shuruhDeepSearchPanel');
-    if (panel) panel.classList.remove('hidden');
-
-    shuruhState.deepSearchActive = true;
-    shuruhState.deepSearchRunning = true;
-    shuruhState.deepSearchResults = [];
-    shuruhState.deepSearchQueryExecuted = qRaw;
-
-    const chunks = idx.manifest.chunks || [];
-    shuruhState.deepSearchTotalChunks = chunks.length;
-    shuruhState.deepSearchLoadedCount = 0;
-    renderDeepSearchPanel();
-
-    try {
-      for (let i = 0; i < chunks.length; i++) {
-        await loadChunkFile(chunks[i].file);
-        shuruhState.deepSearchLoadedCount = i + 1;
-        renderDeepSearchPanel();
-      }
-    } catch (err) {
-      shuruhState.deepSearchRunning = false;
-      notify('تعذّر تحميل بعض حزم الشروح أثناء البحث الشامل');
-      renderDeepSearchPanel();
-      return;
-    }
-
-    const rx = buildHighlightRegex(qRaw);
-    const store = window.SHURUH_MUKHTASAR_DATA || {};
-    const results = [];
-
-    for (const entry of idx.orderedSubs) {
-      const sid = String(entry.sub.id);
-      const cellMap = store[sid];
-      if (!cellMap) continue;
-
-      for (const book of idx.books) {
-        if (shuruhState.deepSearchBookFilter !== 'all' && shuruhState.deepSearchBookFilter !== book.key) {
-          continue;
-        }
-        const cell = cellMap[book.key];
-        if (!cell || !cell.available || !cell.text) continue;
-        if (!rx) continue;
-
-        rx.lastIndex = 0;
-        const firstMatch = rx.exec(cell.text);
-        const textCount = firstMatch ? countMatchesWithRegex(cell.text, rx) : 0;
-
-        let fnCount = 0;
-        let firstFnMatch = null;
-        if (Array.isArray(cell.footnotes) && cell.footnotes.length) {
-          for (const fn of cell.footnotes) {
-            if (!fn || !fn.text) continue;
-            rx.lastIndex = 0;
-            const fm = rx.exec(fn.text);
-            if (fm) {
-              fnCount += countMatchesWithRegex(fn.text, rx);
-              if (!firstFnMatch) {
-                const fPos = fm.index;
-                const fStart = Math.max(0, fPos - 75);
-                const fEnd = Math.min(fn.text.length, fPos + fm[0].length + 105);
-                firstFnMatch = {
-                  num: String(fn.num || ''),
-                  page: fn.page ? String(fn.page) : '',
-                  snippet: (fStart > 0 ? '... ' : '') +
-                    fn.text.slice(fStart, fEnd).replace(/\s+/g, ' ').trim() +
-                    (fEnd < fn.text.length ? ' ...' : '')
-                };
-              }
-            }
-          }
-        }
-
-        if (textCount > 0 || fnCount > 0) {
-          let snippet = '';
-          if (firstMatch) {
-            const pos = firstMatch.index;
-            const start = Math.max(0, pos - 85);
-            const end = Math.min(cell.text.length, pos + firstMatch[0].length + 115);
-            snippet = (start > 0 ? '... ' : '') +
-              cell.text.slice(start, end).replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '').replace(/\s+/g, ' ').trim() +
-              (end < cell.text.length ? ' ...' : '');
-          } else if (firstFnMatch) {
-            snippet = firstFnMatch.snippet;
-          }
-
-          const matchScope = (textCount > 0 && fnCount > 0)
-            ? 'both'
-            : (fnCount > 0 ? 'footnotes' : 'text');
-
-          results.push({
-            parentId: entry.parent.id,
-            subId: sid,
-            subTitle: entry.sub.shortTitle || entry.sub.title,
-            categoryLabel: entry.parent.categoryLabel,
-            bookOrder: book.order,
-            bookKey: book.key,
-            bookTitle: book.title,
-            bookAuthor: book.author,
-            pageCitation: cell.pageCitation,
-            matchCount: textCount + fnCount,
-            textMatchCount: textCount,
-            fnMatchCount: fnCount,
-            matchScope,
-            firstFnMatch,
-            snippet
-          });
-        }
-      }
-    }
-
-    shuruhState.deepSearchRunning = false;
-    shuruhState.deepSearchResults = results;
-    if (typeof window.trackEncyclopediaEvent === 'function') {
-      window.trackEncyclopediaEvent('search_query', {
-        search_term: qRaw,
-        search_scope: 'shuruh_deep',
-        book_filter: shuruhState.deepSearchBookFilter || 'all',
-        results_count: results.length
+    applyGlobalReadingPrefAttrs();
+    if (opts && opts.scrollToBookKey) {
+      requestAnimationFrame(() => {
+        const card = document.getElementById(`shuruh-book-card-${opts.scrollToBookKey}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
-    renderDeepSearchPanel();
-    // Refresh sidebar too since all chunks are now in memory!
-    renderShuruhTab();
   }
+
+  /* -------------------- Full-Corpus Deep Search across all 12 Book Bundles -------------------- */
 
   function renderDeepSearchPanel() {
     const panel = document.getElementById('shuruhDeepSearchPanel');
     if (!panel) return;
     if (!shuruhState.deepSearchActive) {
       panel.classList.add('hidden');
+      panel.innerHTML = '';
       return;
     }
     panel.classList.remove('hidden');
 
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-
     if (shuruhState.deepSearchRunning) {
-      const pct = Math.round((shuruhState.deepSearchLoadedCount / Math.max(1, shuruhState.deepSearchTotalChunks)) * 100);
       panel.innerHTML = `
-        <div class="p-4 sm:p-5 space-y-2.5 text-center">
-          <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">
-            جارٍ فحص نصوص الشروح التسعة وحواشيها كاملةً (${shuruhState.deepSearchLoadedCount} من ${shuruhState.deepSearchTotalChunks} حزمة — ${pct}%)...
-          </div>
-          <div class="w-full max-w-md mx-auto h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
-            <div class="h-full bg-[var(--primary)] transition-all" style="width: ${pct}%"></div>
-          </div>
-        </div>
-      `;
+        <div class="p-5 text-center space-y-2">
+          <div class="inline-block w-5 h-5 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></div>
+          <div class="text-xs font-bold text-[var(--primary)]">جارٍ تحميل والبحث في نصوص وحواشي الشروح التسعة (${shuruhState.deepSearchLoadedCount}/${shuruhState.deepSearchTotalChunks})...</div>
+        </div>`;
       return;
     }
 
+    const idx = getShuruhIndex();
     const q = shuruhState.deepSearchQueryExecuted;
     const rx = buildHighlightRegex(q);
-    const list = shuruhState.deepSearchResults;
-    const shown = list.slice(0, 80);
+    const filtered = shuruhState.deepSearchBookFilter === 'all'
+      ? shuruhState.deepSearchResults
+      : shuruhState.deepSearchResults.filter(r => r.bookKey === shuruhState.deepSearchBookFilter);
 
-    const bookOptionsHtml = [
-      `<option value="all" ${shuruhState.deepSearchBookFilter === 'all' ? 'selected' : ''}>جميع الشروح التسعة (7 للمختصر + 2 للاستزادة)</option>`,
-      `<optgroup label="شروح مختصر التحرير السبعة (1–7)">`,
-      ...idx.primaryBooks.map(b =>
-        `<option value="${esc(b.key)}" ${shuruhState.deepSearchBookFilter === b.key ? 'selected' : ''}>${b.groupOrder || b.order}. ${esc(b.title)} — ${esc(b.author.split('(')[0].trim())}</option>`
-      ),
-      `</optgroup>`,
-      ...(idx.enrichmentBooks.length ? [
-        `<optgroup label="لمن أراد الاستزادة (1–2)">`,
-        ...idx.enrichmentBooks.map(b =>
-          `<option value="${esc(b.key)}" ${shuruhState.deepSearchBookFilter === b.key ? 'selected' : ''}>${b.groupOrder || b.order}. ${esc(b.title)} — ${esc(b.author.split('(')[0].trim())}</option>`
-        ),
-        `</optgroup>`
-      ] : [])
+    const bookCounts = {};
+    shuruhState.deepSearchResults.forEach(r => { bookCounts[r.bookKey] = (bookCounts[r.bookKey] || 0) + 1; });
+
+    const filterPills = [
+      `<button type="button" onclick="filterDeepSearchByBook('all')" class="px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer ${shuruhState.deepSearchBookFilter === 'all' ? 'active-tab' : 'inactive-tab'}">الكل (${shuruhState.deepSearchResults.length})</button>`,
+      ...idx.books.filter(b => bookCounts[b.key]).map(b =>
+        `<button type="button" onclick="filterDeepSearchByBook('${esc(b.key)}')" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${shuruhState.deepSearchBookFilter === b.key ? 'active-tab' : 'inactive-tab'}">${esc(b.shortTitle || b.title)} (${bookCounts[b.key]})</button>`
+      )
     ].join('');
 
-    panel.innerHTML = `
-      <div class="p-4 sm:p-5 space-y-3.5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pb-3 border-b border-[var(--card-border)]">
-          <div class="space-y-0.5">
-            <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
-              نتائج البحث الشامل في نصوص الشروح التسعة وحواشيها عن «<span class="text-[var(--primary)]">${esc(q)}</span>»:
-              <span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-xs mr-1">${list.length} موضع</span>
-            </div>
-            ${list.length > 80 ? `<div class="text-[11px] text-[var(--muted-foreground)]">يُعرض أول 80 موضعاً مطابقاً؛ يمكنك تضييق البحث باختيار شرح محدّد.</div>` : ''}
-          </div>
-
-          <div class="flex items-center gap-2 flex-wrap">
-            <select
-              onchange="filterDeepSearchByBook(this.value)"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] max-w-xs"
-            >${bookOptionsHtml}</select>
-            <button
-              type="button"
-              onclick="closeShuruhDeepSearch()"
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]"
-            >إغلاق النتائج ✕</button>
-          </div>
+    const rowsHtml = filtered.slice(0, 120).map(r => `
+      <button type="button" onclick="openDeepSearchResult('${esc(r.key)}','${esc(r.bookKey)}')" class="w-full text-right p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] transition space-y-1 cursor-pointer">
+        <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
+          <span class="font-extrabold text-[var(--foreground)]">${esc(r.issueLabel)} — ${esc(r.bookTitle)}</span>
+          <span class="text-[10px] font-bold text-[var(--primary)]">${esc(r.pageCitation || '')}${r.inFootnote ? ' • في الحاشية' : ''}</span>
         </div>
+        <div class="text-xs text-[var(--muted-foreground)] prose-ar leading-relaxed">${hiWithRegex(r.snippet, rx)}</div>
+      </button>`).join('');
 
-        ${shown.length === 0 ? `
-          <div class="p-4 text-center text-xs text-[var(--muted-foreground)]">
-            لم يُعثر على مطابقات لعبارة «${esc(q)}» في المتون أو الحواشي ضمن النطاق المحدد.
-          </div>
-        ` : `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1">
-            ${shown.map(r => {
-              const scopeBadge = r.matchScope === 'footnotes'
-                ? `<span class="px-2 py-0.5 rounded tint-warning border text-[var(--warning)] font-bold">في الهامش (${esc(r.firstFnMatch ? r.firstFnMatch.num : '')})${r.firstFnMatch && r.firstFnMatch.page ? ` • ${esc(r.firstFnMatch.page)}` : ''}</span>`
-                : (r.matchScope === 'both'
-                  ? `<span class="px-2 py-0.5 rounded tint-chart1 border text-[var(--chart-1)] font-bold">في المتن (${r.textMatchCount}) والهوامش (${r.fnMatchCount})</span>`
-                  : `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-semibold">في المتن</span>`);
-              return `
-              <button
-                type="button"
-                onclick="openDeepSearchResult(${r.parentId}, '${esc(r.subId)}', '${esc(r.bookKey)}')"
-                class="text-right p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] transition space-y-1.5"
-              >
-                <div class="flex items-center justify-between gap-2 flex-wrap text-[11px]">
-                  <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">جزئية ${esc(r.subId)}</span>
-                  ${scopeBadge}
-                  <span class="font-bold text-[var(--success)]">${esc(r.pageCitation)}</span>
-                  <span class="text-[var(--warning)] font-bold">${r.matchCount} مطابقة</span>
-                </div>
-                <div class="text-xs font-bold text-[var(--foreground)]">${r.bookOrder}. ${esc(r.bookTitle)} — <span class="text-[var(--primary)]">${esc(r.bookAuthor.split('(')[0].trim())}</span></div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">${esc(r.subTitle)}</div>
-                <p class="text-xs prose-ar text-[var(--foreground)] m-0 pt-1 border-t border-[var(--card-border)]">${hiWithRegex(r.snippet, rx)}</p>
-                ${(r.matchScope === 'both' && r.firstFnMatch) ? `
-                  <p class="text-[11px] prose-ar text-[var(--muted-foreground)] m-0 pt-1 border-t border-dashed border-[var(--card-border)]">
-                    <strong class="text-[var(--warning)]">حاشية (${esc(r.firstFnMatch.num)}):</strong> ${hiWithRegex(r.firstFnMatch.snippet, rx)}
-                  </p>
-                ` : ''}
-              </button>
-              `;
-            }).join('')}
-          </div>
-        `}
-      </div>
-    `;
+    panel.innerHTML = `
+      <div class="p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
+          <div class="text-xs sm:text-sm font-extrabold text-[var(--foreground)]">نتائج البحث العميق في الشروح التسعة وحواشيها عن «<span class="text-[var(--primary)]">${esc(q)}</span>» (${filtered.length} موضع)</div>
+          <button type="button" onclick="closeShuruhDeepSearch()" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold cursor-pointer">إغلاق النتائج ✕</button>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">${filterPills}</div>
+        <div class="space-y-2 max-h-[60vh] overflow-y-auto">${rowsHtml || '<div class="p-4 text-center text-xs text-[var(--muted-foreground)]">لم يُعثر على مطابقات في نصوص وحواشي الشروح التسعة.</div>'}</div>
+      </div>`;
   }
 
-  /* -------------------- Public Interactive Handlers (Window Exports) -------------------- */
-
-  window.toggleShuruhBooksDirectory = function (forceState) {
-    shuruhState.booksDirectoryOpen = typeof forceState === 'boolean'
-      ? forceState
-      : !shuruhState.booksDirectoryOpen;
-    renderBooksDirectory();
-  };
-
-  window.showShuruhRoadmapView = function (opts) {
-    const options = opts || {};
-    shuruhState.category = 'all';
-    shuruhState.showRoadmap = true;
-    shuruhState.query = '';
-    shuruhState.deepSearchActive = false;
+  function runShuruhDeepSearch() {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
     const inp = document.getElementById('shuruhSearchInput');
-    if (inp) inp.value = '';
+    const q = String((inp && inp.value) || shuruhState.query || '').trim();
+    if (q.length < 2) {
+      notify('يرجى كتابة حرفين على الأقل للبحث العميق في الشروح التسعة');
+      return;
+    }
+    shuruhState.query = q;
+    shuruhState.deepSearchActive = true;
+    shuruhState.deepSearchRunning = true;
+    shuruhState.deepSearchLoadedCount = 0;
+    shuruhState.deepSearchTotalChunks = idx.manifest.bundles.length;
+    shuruhState.deepSearchQueryExecuted = q;
+    shuruhState.deepSearchBookFilter = 'all';
     renderDeepSearchPanel();
-    if (!options.skipRender) {
-      renderShuruhTab();
-      if (typeof window.updateUrlHash === 'function') {
-        window.updateUrlHash('shuruh');
+
+    const bundles = idx.manifest.bundles.map(b => b.file);
+    Promise.all(bundles.map(bf => loadBookBundle(bf).then(() => {
+      shuruhState.deepSearchLoadedCount++;
+      renderDeepSearchPanel();
+    }).catch(() => { shuruhState.deepSearchLoadedCount++; }))).then(() => {
+      const qNorm = normAr(q);
+      const store = window.SHURUH_810_DATA || {};
+      const results = [];
+      for (const it of idx.flatItems) {
+        const row = store[it.key];
+        if (!row) continue;
+        for (const bk of idx.books) {
+          const cell = row[bk.key];
+          if (!cell || !cell.available || cell.isReference) continue;
+          const plain = String(cell.text || '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
+          const nPlain = normAr(plain);
+          let snippet = '';
+          let inFn = false;
+          if (nPlain.includes(qNorm)) {
+            const pos = plain.search(buildHighlightRegex(q) || /$^/);
+            const s = Math.max(0, pos - 60);
+            snippet = (s > 0 ? '...' : '') + plain.slice(s, s + 210) + (s + 210 < plain.length ? '...' : '');
+          } else if (Array.isArray(cell.footnotes)) {
+            for (const fn of cell.footnotes) {
+              if (fn && fn.text && normAr(fn.text).includes(qNorm)) {
+                inFn = true;
+                snippet = `حاشية (${fn.num}): ${String(fn.text).slice(0, 190)}${String(fn.text).length > 190 ? '...' : ''}`;
+                break;
+              }
+            }
+          }
+          if (snippet) {
+            results.push({
+              key: it.key,
+              issueLabel: it.kind === 'issue' ? `[${it.issue_number}] ${it.title}` : it.title,
+              bookKey: bk.key,
+              bookTitle: bk.title,
+              pageCitation: cell.pageCitation || '',
+              inFootnote: inFn,
+              snippet
+            });
+          }
+        }
       }
+      shuruhState.deepSearchResults = results;
+      shuruhState.deepSearchRunning = false;
+      renderDeepSearchPanel();
+    });
+  }
+
+  /* -------------------- Main Tab Render -------------------- */
+
+  function renderShuruhTab(opts) {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
+
+    syncStickyHeaderOffset();
+    renderBookFilterPills(idx);
+    syncCoverageButtons();
+    renderBooksDirectory();
+
+    const showRoadmap = isShuruhRoadmapVisible();
+    const roadmapPanel = document.getElementById('shuruhRoadmapPanel');
+    const masterGrid = document.getElementById('shuruhMasterDetailGrid');
+    if (roadmapPanel) roadmapPanel.classList.toggle('hidden', !showRoadmap);
+    if (masterGrid) masterGrid.classList.toggle('hidden', showRoadmap);
+
+    const resetBtn = document.getElementById('shuruhResetFiltersBtn');
+    const hasFilters = shuruhState.bookFilter !== 'all' || shuruhState.coverageFilter !== 'all' || shuruhState.query.trim().length > 0;
+    if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
+
+    const deepBtn = document.getElementById('shuruhDeepSearchBtn');
+    if (deepBtn) deepBtn.classList.toggle('tint-primary', shuruhState.query.trim().length >= 2);
+
+    if (showRoadmap) {
+      renderShuruhRoadmapGrid(idx);
+      const countEl = document.getElementById('shuruhFilteredCount');
+      if (countEl) countEl.textContent = String(idx.manifest.total_issues);
+      if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
+      return;
     }
-  };
 
-  window.openShuruhCategoryFromMap = function (cat) {
-    shuruhState.category = cat || 'all';
-    shuruhState.showRoadmap = shuruhState.category === 'all';
-    renderShuruhTab();
-    if (typeof window.updateUrlHash === 'function') {
-      window.updateUrlHash(
-        isShuruhRoadmapVisible() ? 'shuruh' : `shuruh/${shuruhState.selectedSubIssueId || shuruhState.selectedIssueId}`
-      );
+    if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
+    const filtered = getFilteredItems();
+    if (filtered.length && !filtered.some(x => x.key === shuruhState.selectedKey)) {
+      shuruhState.selectedKey = filtered[0].key;
     }
-  };
+    renderSidebarList(filtered);
+    renderDetailView(idx, opts);
+  }
 
-  window.openShuruhIssueFromMap = function (issueId) {
-    const numId = Number(issueId);
-    const issues = getIssuesList();
-    const iss = issues.find(i => i.id === numId);
-    const pillCat = typeof window.resolvePillCategoryForIssue === 'function'
-      ? window.resolvePillCategoryForIssue(iss)
-      : (iss && iss.category ? iss.category : 'all');
-    const hasPill = Boolean(document.querySelector(`.shuruh-cat-btn[data-shuruh-cat="${pillCat}"]`));
-    shuruhState.category = hasPill ? pillCat : 'all';
-    shuruhState.showRoadmap = false;
-    shuruhState.query = '';
-    shuruhState.deepSearchActive = false;
-    const inp = document.getElementById('shuruhSearchInput');
-    if (inp) inp.value = '';
-    renderDeepSearchPanel();
-    shuruhState.selectedIssueId = numId;
-    shuruhState.selectedSubIssueId = null;
+  /* -------------------- Global Search Integration -------------------- */
 
-    const finishOpen = () => {
-      shuruhState.showRoadmap = false;
-      shuruhState.selectedIssueId = numId;
-      renderShuruhTab();
-      if (typeof window.trackEncyclopediaEvent === 'function') {
-        window.trackEncyclopediaEvent('issue_open', {
-          section: 'shuruh_eight',
-          issue_id: String(numId),
-          sub_issue_id: shuruhState.selectedSubIssueId ? String(shuruhState.selectedSubIssueId) : '',
-          issue_title: iss ? (iss.shortTitle || iss.title || '') : '',
-          source: 'shuruh_roadmap'
+  function searchForGlobal(rawQuery, qNorm) {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return [];
+    const results = [];
+    const store = window.SHURUH_810_DATA || {};
+    const parsedNum = parseIssueNumQuery(rawQuery);
+    if (parsedNum) {
+      const it = idx.byKey.get(String(parsedNum));
+      if (it && it.available_books.length) {
+        const bk = idx.bookByKey.get(it.available_books[0]);
+        results.push({
+          key: it.key,
+          bookKey: bk ? bk.key : 'kawkab',
+          bookTitle: bk ? bk.title : 'الشروح التسعة',
+          issueTitle: `[${it.issue_number}] ${it.title}`,
+          pageCitation: `${it.available_books.length} شروح متاحة`,
+          snippet: ''
         });
       }
-      if (typeof window.updateUrlHash === 'function') {
-        window.updateUrlHash(`shuruh/${shuruhState.selectedSubIssueId || numId}`);
+      return results;
+    }
+    if (!qNorm || qNorm.length < 2) return [];
+    const loadedKeys = Object.keys(store);
+    for (let ki = 0; ki < loadedKeys.length && results.length < 5; ki++) {
+      const k = loadedKeys[ki];
+      const row = store[k];
+      const meta = idx.byKey.get(k);
+      if (!row || !meta) continue;
+      for (let bi = 0; bi < idx.books.length && results.length < 5; bi++) {
+        const bk = idx.books[bi];
+        const c = row[bk.key];
+        if (!c || !c.available || c.isReference || !c.text) continue;
+        const inText = normAr(c.text).includes(qNorm);
+        let fnHit = null;
+        if (!inText && Array.isArray(c.footnotes)) {
+          for (const f of c.footnotes) {
+            if (f && f.text && normAr(f.text).includes(qNorm)) {
+              fnHit = { num: f.num, snippet: String(f.text).slice(0, 120) };
+              break;
+            }
+          }
+        }
+        if (inText || fnHit) {
+          results.push({
+            key: k,
+            bookKey: bk.key,
+            bookTitle: bk.title,
+            issueTitle: meta.kind === 'issue' ? `[${meta.issue_number}] ${meta.title}` : meta.title,
+            pageCitation: fnHit ? `في الحاشية (${fnHit.num})` : (c.pageCitation || ''),
+            snippet: fnHit ? fnHit.snippet : ''
+          });
+        }
       }
-      const detailEl = document.getElementById('shuruhDetail');
-      if (detailEl) detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-
-    if (!getShuruhIndex().ready && window.EncyclopediaLoader && typeof window.EncyclopediaLoader.ensureSubIssuesData === 'function') {
-      renderShuruhTab();
-      window.EncyclopediaLoader.ensureSubIssuesData().then(finishOpen);
-    } else {
-      finishOpen();
     }
-  };
+    return results;
+  }
 
-  window.selectShuruhIssue = function (issueId) {
+  /* -------------------- Public Window Actions & Exports -------------------- */
+
+  window.openShuruhIssue810 = function (key, autoOpenBookKey, opts) {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
+    const k = String(key || '1');
+    const meta = idx.byKey.get(k) || idx.byKey.get('1');
+    if (!meta) return;
+
+    shuruhState.selectedKey = meta.key;
     shuruhState.showRoadmap = false;
-    shuruhState.selectedIssueId = Number(issueId);
-    shuruhState.selectedSubIssueId = null;
-    renderShuruhTab();
-    if (typeof window.trackEncyclopediaEvent === 'function') {
-      const idx = getShuruhIndex();
-      const parent = idx.ready ? idx.issueById.get(Number(issueId)) : null;
-      window.trackEncyclopediaEvent('issue_open', {
-        section: 'shuruh_eight',
-        issue_id: String(issueId),
-        sub_issue_id: shuruhState.selectedSubIssueId ? String(shuruhState.selectedSubIssueId) : '',
-        issue_title: parent ? (parent.shortTitle || parent.title || '') : ''
-      });
+    shuruhState.deepSearchActive = false;
+    if (opts && opts.resetFilters) {
+      shuruhState.bookFilter = 'all';
+      shuruhState.coverageFilter = 'all';
+      shuruhState.query = '';
+      const inp = document.getElementById('shuruhSearchInput');
+      if (inp) inp.value = '';
+    } else if (shuruhState.bookFilter !== 'all' && Number(shuruhState.bookFilter) !== Number(meta.book_index)) {
+      shuruhState.bookFilter = 'all';
     }
-    if (typeof window.updateUrlHash === 'function') {
-      window.updateUrlHash(`shuruh/${shuruhState.selectedSubIssueId || issueId}`);
+    if (shuruhState.coverageFilter !== 'all' && meta.status !== shuruhState.coverageFilter) {
+      shuruhState.coverageFilter = 'all';
     }
-    if (window.innerWidth < 768) {
-      if (typeof window.closeMobileIndexDrawer === 'function') window.closeMobileIndexDrawer();
-      const panel = document.getElementById('shuruhIssueListPanel');
-      if (panel) panel.classList.add('hidden');
-    }
-    const detailEl = document.getElementById('shuruhDetail');
-    if (detailEl) detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  window.selectShuruhSubIssue = function (parentId, subId, autoOpenBookKey) {
-    shuruhState.showRoadmap = false;
-    shuruhState.selectedIssueId = Number(parentId);
-    shuruhState.selectedSubIssueId = String(subId);
     if (autoOpenBookKey) {
       if (!shuruhState.multiOpen) shuruhState.openBooks = {};
       shuruhState.openBooks[autoOpenBookKey] = true;
     }
+
+    if (window.state && window.state.activeTab !== 'shuruh' && typeof window.switchTab === 'function') {
+      window.switchTab('shuruh', { skipHash: true, skipScroll: true });
+    }
+    renderDeepSearchPanel();
     renderShuruhTab({ scrollToBookKey: autoOpenBookKey || null });
-    if (typeof window.trackEncyclopediaEvent === 'function') {
-      const idx = getShuruhIndex();
-      const entry = idx.ready ? idx.subById.get(String(subId)) : null;
-      window.trackEncyclopediaEvent('issue_open', {
-        section: 'shuruh_eight',
-        issue_id: String(parentId),
-        sub_issue_id: String(subId),
-        book_key: autoOpenBookKey || '',
-        issue_title: entry ? (entry.sub.shortTitle || entry.sub.title || '') : ''
-      });
+    if (typeof window.updateUrlHash === 'function' && !(opts && opts.skipHash)) {
+      window.updateUrlHash(autoOpenBookKey ? `shuruh/${meta.key}/${autoOpenBookKey}` : `shuruh/${meta.key}`);
     }
-    if (typeof window.updateUrlHash === 'function') {
-      window.updateUrlHash(autoOpenBookKey ? `shuruh/${subId}/${autoOpenBookKey}` : `shuruh/${subId}`);
+    if (window.innerWidth < 768 && typeof window.closeMobileIndexDrawer === 'function') {
+      window.closeMobileIndexDrawer();
     }
-    if (window.innerWidth < 768) {
-      if (typeof window.closeMobileIndexDrawer === 'function') window.closeMobileIndexDrawer();
-      const panel = document.getElementById('shuruhIssueListPanel');
-      if (panel) panel.classList.add('hidden');
+    if (!autoOpenBookKey && !(opts && opts.skipScroll)) {
+      const det = document.getElementById('shuruhDetail');
+      if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    if (!autoOpenBookKey) {
-      const detailEl = document.getElementById('shuruhDetail');
-      if (detailEl) detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.openShuruhBook810 = function (bookIndex) {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
+    shuruhState.bookFilter = Number(bookIndex);
+    shuruhState.showRoadmap = false;
+    const list = getFilteredItems();
+    if (list.length) shuruhState.selectedKey = list[0].key;
+    renderShuruhTab();
+    if (typeof window.updateUrlHash === 'function') window.updateUrlHash(`shuruh/${shuruhState.selectedKey}`);
+  };
+
+  window.toggleShuruhBooksDirectory = function (forceState) {
+    shuruhState.booksDirectoryOpen = typeof forceState === 'boolean' ? forceState : !shuruhState.booksDirectoryOpen;
+    renderBooksDirectory();
+  };
+
+  window.showShuruhRoadmapView = function (opts) {
+    shuruhState.bookFilter = 'all';
+    shuruhState.coverageFilter = 'all';
+    shuruhState.query = '';
+    shuruhState.showRoadmap = true;
+    shuruhState.deepSearchActive = false;
+    const inp = document.getElementById('shuruhSearchInput');
+    if (inp) inp.value = '';
+    renderDeepSearchPanel();
+    if (!(opts && opts.skipRender)) {
+      renderShuruhTab();
+      if (typeof window.updateUrlHash === 'function') window.updateUrlHash('shuruh');
     }
   };
 
   window.toggleShuruhBook = function (bookKey, isAvail) {
-    if (!isAvail) {
-      shuruhState.openUnavailableInfo[bookKey] = !shuruhState.openUnavailableInfo[bookKey];
-      renderShuruhTab();
-      return;
-    }
-    const currentlyOpen = Boolean(shuruhState.openBooks[bookKey]);
-    if (currentlyOpen) {
-      delete shuruhState.openBooks[bookKey];
+    if (isAvail) {
+      const wasOpen = Boolean(shuruhState.openBooks[bookKey]);
+      if (!shuruhState.multiOpen) shuruhState.openBooks = {};
+      shuruhState.openBooks[bookKey] = !wasOpen;
     } else {
-      if (!shuruhState.multiOpen) {
-        shuruhState.openBooks = {};
-      }
-      shuruhState.openBooks[bookKey] = true;
+      shuruhState.openUnavailableInfo[bookKey] = !shuruhState.openUnavailableInfo[bookKey];
     }
     renderShuruhTab();
   };
 
-  window.expandAllAvailableShuruh = function (sid) {
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-    const store = window.SHURUH_MUKHTASAR_DATA || {};
-    const cellMap = store[String(sid)] || {};
+  window.expandAllAvailableShuruh = function (key) {
+    const store = window.SHURUH_810_DATA || {};
+    const row = store[String(key)] || {};
     shuruhState.multiOpen = true;
     savePrefs();
-    idx.books.forEach(b => {
-      if (cellMap[b.key] && cellMap[b.key].available) {
-        shuruhState.openBooks[b.key] = true;
-      }
+    Object.keys(row).forEach(bk => {
+      if (row[bk] && row[bk].available) shuruhState.openBooks[bk] = true;
     });
     renderShuruhTab();
   };
@@ -2493,81 +2069,49 @@
     renderShuruhTab();
   };
 
-  function applyGlobalReadingPrefAttrs() {
-    if (typeof document === 'undefined') return;
-    const root = document.documentElement;
-    if (shuruhState.wideLineSpacing) {
-      root.setAttribute('data-line-spacing', 'wide');
-    } else {
-      root.removeAttribute('data-line-spacing');
-    }
-    if (!shuruhState.showInlinePages) {
-      root.setAttribute('data-hide-inline-pages', 'true');
-    } else {
-      root.removeAttribute('data-hide-inline-pages');
-    }
-  }
-
   window.getShuruhReadingPrefs = function () {
     return {
-      multiOpen: Boolean(shuruhState.multiOpen),
-      wideLineSpacing: Boolean(shuruhState.wideLineSpacing),
-      showInlinePages: Boolean(shuruhState.showInlinePages),
-      fontStep: shuruhState.fontStep
+      multiOpen: shuruhState.multiOpen,
+      fontStep: shuruhState.fontStep,
+      showInlinePages: shuruhState.showInlinePages,
+      wideLineSpacing: shuruhState.wideLineSpacing
     };
   };
 
   window.toggleShuruhOpenMode = function () {
     shuruhState.multiOpen = !shuruhState.multiOpen;
-    if (!shuruhState.multiOpen) {
-      const openKeys = Object.keys(shuruhState.openBooks).filter(k => shuruhState.openBooks[k]);
-      if (openKeys.length > 1) {
-        shuruhState.openBooks = { [openKeys[0]]: true };
-      }
-    }
     savePrefs();
     if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
-    notify(shuruhState.multiOpen ? 'وضع فتح الشروح: متعدد للمقارنة' : 'وضع فتح الشروح: شرح واحد (مفرد)');
-    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
+    notify(shuruhState.multiOpen ? 'تم تفعيل وضع المقارنة (فتح عدة شروح معاً)' : 'تم تفعيل وضع الشرح الواحد');
   };
 
   window.adjustShuruhFont = function (delta) {
-    const next = shuruhState.fontStep + Number(delta);
-    if (next < 0 || next >= FONT_SIZES_REM.length) return;
-    shuruhState.fontStep = next;
+    shuruhState.fontStep = Math.max(0, Math.min(FONT_SIZES_REM.length - 1, shuruhState.fontStep + Number(delta || 0)));
     savePrefs();
-    if (typeof window.setGlobalFontStep === 'function') {
-      window.setGlobalFontStep(next, { fromShuruh: true });
-    }
-    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
+    applyGlobalReadingPrefAttrs();
+    renderShuruhTab();
   };
 
   window.syncShuruhFontStepFromGlobal = function (stepIdx) {
-    const clamped = Math.max(0, Math.min(FONT_SIZES_REM.length - 1, Number(stepIdx)));
-    if (shuruhState.fontStep === clamped) return;
-    shuruhState.fontStep = clamped;
-    savePrefs();
-    if (window.state && window.state.activeTab === 'shuruh') {
-      renderShuruhTab();
+    if (typeof stepIdx === 'number' && stepIdx >= 0 && stepIdx < FONT_SIZES_REM.length) {
+      shuruhState.fontStep = stepIdx;
+      savePrefs();
+      applyGlobalReadingPrefAttrs();
     }
   };
 
   window.toggleShuruhInlinePages = function () {
     shuruhState.showInlinePages = !shuruhState.showInlinePages;
     savePrefs();
-    applyGlobalReadingPrefAttrs();
     if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
-    notify(shuruhState.showInlinePages ? 'تم إظهار فواصل الصفحات' : 'تم إخفاء فواصل الصفحات');
-    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
+    renderShuruhTab();
   };
 
   window.toggleShuruhLineSpacing = function () {
     shuruhState.wideLineSpacing = !shuruhState.wideLineSpacing;
     savePrefs();
-    applyGlobalReadingPrefAttrs();
     if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
-    notify(shuruhState.wideLineSpacing ? 'تباعد الأسطر: واسع' : 'تباعد الأسطر: مريح');
-    if (window.state && window.state.activeTab === 'shuruh') renderShuruhTab();
+    renderShuruhTab();
   };
 
   window.retryLoadCurrentShuruhChunk = function () {
@@ -2576,209 +2120,49 @@
   };
 
   window.resetShuruhFilters = function () {
-    shuruhState.category = 'all';
-    shuruhState.showRoadmap = true;
-    shuruhState.query = '';
-    shuruhState.deepSearchActive = false;
-    const inp = document.getElementById('shuruhSearchInput');
-    if (inp) inp.value = '';
-    if (window.state && window.state.activeTab === 'shuruh') {
-      const gInp = document.getElementById('globalSearch');
-      const cBtn = document.getElementById('clearSearchBtn');
-      if (gInp) gInp.value = '';
-      if (cBtn) cBtn.classList.add('hidden');
-    }
-    renderDeepSearchPanel();
-    renderShuruhTab();
-    if (typeof window.updateUrlHash === 'function') {
-      window.updateUrlHash('shuruh');
+    window.showShuruhRoadmapView();
+  };
+
+  window.copyShuruhMatnOnly = function (key) {
+    const rec = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[String(key)];
+    const txt = rec && (rec.matn_text || rec.text);
+    if (txt && typeof window.copyTextReliable === 'function') {
+      window.copyTextReliable(txt, 'تم نسخ نص المتن بنجاح');
     }
   };
 
-  window.copyShuruhMatnOnly = function (parentId, subId) {
-    const subs = getSubsForParent(parentId) || [];
-    const sub = subs.find(s => String(s.id) === String(subId));
-    if (!sub) return;
-    const cleanMatn = String(sub.matn || '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
-    const txt = `متن «مختصر التحرير» لابن النجار الفتوحي — المسألة الجزئية (${sub.id}: ${sub.shortTitle || sub.title}):\n${cleanMatn}`;
-    if (typeof window.copyTextReliable === 'function') {
-      window.copyTextReliable(txt, `تم نسخ متن الجزئية (${sub.id})`);
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => notify(`تم نسخ متن الجزئية (${sub.id})`));
+  window.copyShuruhBookText810 = function (key, bookKey) {
+    const store = window.SHURUH_810_DATA || {};
+    let c = store[String(key)] && store[String(key)][bookKey];
+    if (c && c.isReference && c.primaryIssueKey && store[c.primaryIssueKey]) {
+      c = store[c.primaryIssueKey][bookKey];
+    }
+    if (c && c.text && typeof window.copyTextReliable === 'function') {
+      const clean = String(c.text).replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
+      window.copyTextReliable(clean, 'تم نسخ نص الشرح بنجاح');
+    }
+  };
+
+  window.openShuruhFromHash = function (keyRaw, bookKey) {
+    const clean = toAscii(String(keyRaw || '')).trim().toLowerCase();
+    if (clean === 'intro' || clean === 'outro' || /^\d{1,3}$/.test(clean)) {
+      const k = (clean === 'intro' || clean === 'outro') ? clean : String(Math.max(1, Math.min(810, parseInt(clean, 10))));
+      window.openShuruhIssue810(k, bookKey || null, { skipHash: true, resetFilters: true });
     } else {
-      notify('تعذّر النسخ التلقائي في هذا المتصفح');
+      window.showShuruhRoadmapView();
     }
   };
 
-  window.copySingleSharhWithCitation = function (subId, bookKey) {
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-    const entry = idx.subById.get(String(subId));
-    const book = idx.bookByKey.get(bookKey);
-    const store = window.SHURUH_MUKHTASAR_DATA || {};
-    const cell = store[String(subId)] && store[String(subId)][bookKey];
-    if (!entry || !book || !cell || !cell.available) return;
-
-    const pdfInfo = (cell.pdfPageStart && cell.pdfPageEnd)
-      ? (cell.pdfPageStart === cell.pdfPageEnd ? ` (PDF ص ${cell.pdfPageStart})` : ` (PDF ص ${cell.pdfPageStart}–${cell.pdfPageEnd})`)
-      : '';
-
-    const cleanCopyText = String(cell.text || '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
-    const cleanMatn = String(entry.sub.matn || '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
-    const fnSection = Array.isArray(cell.footnotes) && cell.footnotes.length
-      ? ['----------------------------------------', 'الحواشي:', ...cell.footnotes.map(f => `(${f.num})${f.page ? ` [${f.page}]` : ''} ${f.text}`)]
-      : [];
-
-    const payload = [
-      `【${book.title} — ${book.author}】`,
-      `المسألة الجزئية (${entry.sub.id}): ${entry.sub.title}`,
-      `متن مختصر التحرير: ${cleanMatn}`,
-      `العزو: ${cell.pageCitation || ''}${pdfInfo}${book.edition ? ` | ${book.edition}` : ''}`,
-      `----------------------------------------`,
-      cleanCopyText,
-      ...fnSection
-    ].join('\n');
-
-    if (typeof window.copyTextReliable === 'function') {
-      window.copyTextReliable(payload, `تم نسخ شرح «${book.title}» للجزئية (${subId}) مع عزوه`);
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(payload).then(() => {
-        notify(`تم نسخ شرح «${book.title}» للجزئية (${subId}) مع عزوه`);
-      });
-    } else {
-      notify('تعذّر النسخ التلقائي في هذا المتصفح');
-    }
-  };
-
-  /* -------------------- Bidirectional Cross-Jump & Deep Linking (Tab 2 <-> Tab 8) -------------------- */
-
-  window.openShuruhFromHash = function (sidOrIssue, bookKey) {
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-    const raw = toAscii(String(sidOrIssue || '').trim());
-    shuruhState.category = 'all';
-    shuruhState.showRoadmap = false;
-    shuruhState.query = '';
-    const inp = document.getElementById('shuruhSearchInput');
-    if (inp) inp.value = '';
-
-    if (idx.subById.has(raw)) {
-      const entry = idx.subById.get(raw);
-      shuruhState.selectedIssueId = entry.parent.id;
-      shuruhState.selectedSubIssueId = raw;
-    } else if (/^\d+$/.test(raw) && idx.issueById.has(parseInt(raw, 10))) {
-      shuruhState.selectedIssueId = parseInt(raw, 10);
-      shuruhState.selectedSubIssueId = null;
-    }
-
-    if (bookKey && idx.bookByKey.has(bookKey)) {
-      if (!shuruhState.multiOpen) shuruhState.openBooks = {};
-      shuruhState.openBooks[bookKey] = true;
-    }
-
-    renderShuruhTab({ scrollToBookKey: (bookKey && idx.bookByKey.has(bookKey)) ? bookKey : null });
-    requestAnimationFrame(() => {
-      const det = document.getElementById('shuruhDetail');
-      if (det && !bookKey) {
-        det.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        det.classList.add('deeplink-highlight');
-        setTimeout(() => det.classList.remove('deeplink-highlight'), 2400);
-      }
-    });
-  };
-
-  window.openShuruhForSubIssue = function (parentId, subId) {
-    shuruhState.category = 'all';
-    shuruhState.showRoadmap = false;
-    shuruhState.selectedIssueId = Number(parentId);
-    shuruhState.selectedSubIssueId = subId ? String(subId) : null;
-    if (typeof window.switchTab === 'function') {
-      window.switchTab('shuruh', { skipHash: true });
-    }
-    if (typeof window.trackEncyclopediaEvent === 'function') {
-      window.trackEncyclopediaEvent('issue_open', {
-        section: 'shuruh_eight',
-        issue_id: String(parentId),
-        sub_issue_id: subId ? String(subId) : '',
-        source: 'sharh_crosslink'
-      });
-    }
-    if (typeof window.updateUrlHash === 'function') {
-      window.updateUrlHash(`shuruh/${subId || parentId}`);
-    }
-  };
-
-  window.openUnifiedSharhFromShuruh = function (parentId, subId) {
-    if (!window.state) return;
-    window.state.category = 'all';
-    window.state.sharhShowRoadmap = false;
-    window.state.pillarFocus = 'all';
-    const pf = document.getElementById('pillarFocus');
-    if (pf) pf.value = 'all';
-    document.querySelectorAll('.cat-btn').forEach(b => {
-      const active = b.dataset.cat === 'all';
-      b.classList.toggle('active-tab', active);
-      b.classList.toggle('inactive-tab', !active);
-    });
-    window.state.selectedIssueId = Number(parentId);
-    window.state.selectedSubIssueId = String(subId);
-    window.state.subIssueViewMode = 'single';
-    if (typeof window.switchTab === 'function') {
-      window.switchTab('sharh');
-    }
-    if (typeof window.trackEncyclopediaEvent === 'function') {
-      window.trackEncyclopediaEvent('issue_open', {
-        section: 'unified_sharh',
-        issue_id: String(parentId),
-        sub_issue_id: subId ? String(subId) : '',
-        source: 'shuruh_crosslink'
-      });
-    }
-  };
-
-  /* -------------------- Suggestions & Global Search Integration -------------------- */
-
-  window.getShuruhSuggestionTargets = function () {
-    const idx = getShuruhIndex();
-    return idx.ready ? idx.suggestionTargets : [];
-  };
-
-  window.openSuggestionForShuruh = function (subId, bookKey) {
-    const idx = getShuruhIndex();
-    if (!idx.ready) return;
-    const entry = idx.subById.get(String(subId));
-    const book = idx.bookByKey.get(bookKey);
-    const store = window.SHURUH_MUKHTASAR_DATA || {};
-    const cell = store[String(subId)] && store[String(subId)][bookKey];
-    if (!entry) return;
-
-    const targetVal = `جزئية ${entry.sub.id}: ${entry.sub.shortTitle || entry.sub.title}`;
-    const banner = book
-      ? `شروح مختصر التحرير — [${book.order}. ${book.title} — ${book.author}] على الجزئية (${entry.sub.id})${cell && cell.pageCitation ? ` (${cell.pageCitation})` : ''}`
-      : `شروح مختصر التحرير — الجزئية (${entry.sub.id}): ${entry.sub.title}`;
-
-    if (typeof window.switchTab === 'function' && typeof window.setSuggestionContext === 'function') {
-      window.switchTab('suggestions');
-      window.setSuggestionContext('شروح مختصر التحرير (9 شروح)', targetVal, banner);
-      if (book && cell && cell.pageCitation) {
-        const refInput = document.getElementById('sugReference');
-        if (refInput && !refInput.value.trim()) {
-          refInput.value = `${book.title} — ${book.author.split('(')[0].trim()} (${cell.pageCitation})`;
-        }
-      }
-      setTimeout(() => {
-        const msgEl = document.getElementById('sugMessage');
-        if (msgEl) msgEl.focus();
-      }, 120);
-    }
+  window.selectShuruhSubIssue = function (keyOrParent, maybeSub, autoBook) {
+    const k = String(keyOrParent || '1');
+    window.openShuruhIssue810(k, autoBook || null);
   };
 
   window.setShuruhQueryFromGlobal = function (val) {
     shuruhState.query = String(val ?? '');
     const inp = document.getElementById('shuruhSearchInput');
-    if (inp && inp.value !== shuruhState.query) {
-      inp.value = shuruhState.query;
-    }
+    if (inp && inp.value !== shuruhState.query) inp.value = shuruhState.query;
+    if (shuruhState.query.trim()) shuruhState.showRoadmap = false;
     renderShuruhTab();
   };
 
@@ -2786,10 +2170,7 @@
 
   window.filterDeepSearchByBook = function (bookKey) {
     shuruhState.deepSearchBookFilter = bookKey || 'all';
-    if (!shuruhState.query.trim() && shuruhState.deepSearchQueryExecuted) {
-      shuruhState.query = shuruhState.deepSearchQueryExecuted;
-    }
-    runShuruhDeepSearch();
+    renderDeepSearchPanel();
   };
 
   window.closeShuruhDeepSearch = function () {
@@ -2798,26 +2179,18 @@
     renderShuruhTab();
   };
 
-  window.openDeepSearchResult = function (parentId, subId, bookKey) {
-    shuruhState.category = 'all';
-    shuruhState.showRoadmap = false;
-    shuruhState.selectedIssueId = Number(parentId);
-    shuruhState.selectedSubIssueId = String(subId);
-    if (!shuruhState.multiOpen) shuruhState.openBooks = {};
-    shuruhState.openBooks[bookKey] = true;
-    renderShuruhTab({ scrollToBookKey: bookKey });
-    if (typeof window.trackEncyclopediaEvent === 'function') {
-      window.trackEncyclopediaEvent('issue_open', {
-        section: 'shuruh_eight',
-        issue_id: String(parentId),
-        sub_issue_id: String(subId),
-        book_key: bookKey || '',
-        source: 'shuruh_deep_search'
-      });
-    }
-    if (typeof window.updateUrlHash === 'function') {
-      window.updateUrlHash(`shuruh/${subId}/${bookKey}`);
-    }
+  window.openDeepSearchResult = function (key, bookKey) {
+    window.openShuruhIssue810(String(key), bookKey, { resetFilters: false });
+  };
+
+  window.SHURUH_810_UI = {
+    renderTab: renderShuruhTab,
+    openKey: window.openShuruhIssue810,
+    openBook: window.openShuruhBook810,
+    showRoadmap: window.showShuruhRoadmapView,
+    searchForGlobal,
+    isRoadmapVisible: isShuruhRoadmapVisible,
+    getSelectedKey: () => shuruhState.selectedKey
   };
 
   window.renderShuruhTab = renderShuruhTab;
@@ -2839,32 +2212,32 @@
       }
     }
 
-    document.querySelectorAll('.shuruh-cat-btn').forEach(btn => {
+    document.querySelectorAll('#shuruhCoverageFilters button[data-shuruh-cov]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const cat = btn.dataset.shuruhCat || 'all';
-        if (cat === 'all') {
-          window.showShuruhRoadmapView();
-        } else {
-          shuruhState.category = cat;
-          shuruhState.showRoadmap = false;
-          renderShuruhTab();
-          if (typeof window.updateUrlHash === 'function') {
-            window.updateUrlHash(`shuruh/${shuruhState.selectedSubIssueId || shuruhState.selectedIssueId}`);
-          }
-        }
+        const val = btn.getAttribute('data-shuruh-cov') || 'all';
+        shuruhState.coverageFilter = val;
+        shuruhState.showRoadmap = (val === 'all' && shuruhState.bookFilter === 'all' && !shuruhState.query.trim());
+        renderShuruhTab();
       });
     });
 
     const searchEl = document.getElementById('shuruhSearchInput');
     if (searchEl) {
       searchEl.addEventListener('input', e => {
-        shuruhState.query = e.target.value;
+        shuruhState.query = e.target.value || '';
+        if (shuruhState.query.trim()) shuruhState.showRoadmap = false;
         renderShuruhTab();
       });
       searchEl.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && shuruhState.query.trim().length >= 2) {
-          e.preventDefault();
-          runShuruhDeepSearch();
+        if (e.key === 'Enter') {
+          const num = parseIssueNumQuery(shuruhState.query);
+          if (num) {
+            e.preventDefault();
+            window.openShuruhIssue810(String(num));
+          } else if (shuruhState.query.trim().length >= 2) {
+            e.preventDefault();
+            runShuruhDeepSearch();
+          }
         }
       });
     }

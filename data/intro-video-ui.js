@@ -108,7 +108,7 @@
     },
     {
       start: 94.54, end: 98.86, scene: 3, kind: 'ui', bg: 'wc_03_trees.webp', img: 'ui_09_sharh_roadmap.webp',
-      badge: 'فهرس «خريطة الأبواب» الشامل لـ ١٥٠ مسألة',
+      badge: 'فهرس «خريطة الأبواب» الشامل لـ ٨١٠ مسائل',
       from: { s: 1.0, x: 0, y: 0 }, to: { s: 1.06, x: -0.5, y: -1.5 },
       cursor: { from: [76, 30], to: [56, 52], clickAt: 0.65 }
     },
@@ -358,7 +358,7 @@
           <div class="iv-card-sub">إعداد: عبد الله أحمد الحريتي</div>
           <div class="iv-card-pills">
             <span>قراءة وبحث وتحميل مجاني</span>
-            <span>١٥٠ مسألة • ٥٧٦ جزئية</span>
+            <span>٨١٠ مسائل • ٢٬٢٢٧ فرعاً</span>
             <span>٩ شروح معتمدة</span>
           </div>
           <div class="iv-outro-actions">

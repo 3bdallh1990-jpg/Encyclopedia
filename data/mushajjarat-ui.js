@@ -1,109 +1,16 @@
 /* ==========================================================================
  * أولاً: مشجّرات «مختصر التحرير» التفاعلية (Interactive Hierarchical Mindmaps)
- * نظام تشجير أصولي بصري تفاعلي مستوحى من منهجية مشجرات «لب الأصول»:
- * - تفرّع هرمي واضح (الكتاب/الباب -> الفصول والمباحث -> المسائل الأم الـ150 -> الجزئيات الـ576)
- * - منحنيات بيزييه (SVG Cubic Bezier) ملونة حسب كل فرع أصولي
+ * نظام تشجير أصولي بصري تفاعلي مبني على التسلسل الصافي [1]–[810] والتبويب الحرفي:
+ * - تفرّع هرمي واضح (متن مختصر التحرير -> الأبواب الـ 12 -> الفصول الـ 105 -> المسائل [1]–[810] مع 2,227 فرعاً)
+ * - منحنيات بيزييه (SVG Cubic Bezier) ملونة حسب كل باب وفصل
  * - طيّ وتوسيع الفروع، تكبير وتصغير وتحريك سلس (Zoom & Pan + Pinch)، وبحث فوري داخل المشجرة
- * - ربط مباشر لكل مسألة وجزئية بـ «الشرح الموحّد» و«الشروح التسعة»
+ * - ربط مباشر لكل مسألة بـ «الشرح الموحّد» و«الشروح التسعة» و«تطور المسائل الأصولية»
  * ========================================================================== */
 (function () {
   'use strict';
 
-  const CHAPTER_DEFS = [
-    {
-      key: 'all',
-      shortLabel: 'المشجرة الجامعة',
-      num: 'المتن كاملاً',
-      title: 'متن «مختصر التحرير» لابن النجار الفتوحي',
-      subtitle: 'المشجرة الأصولية الجامعة للمقدمات والأبواب الثمانية عشر والخاتمة',
-      accent: '#347E78',
-      cats: null
-    },
-    {
-      key: 'muqaddimat',
-      shortLabel: 'المقدمات',
-      num: 'المقدمات',
-      title: 'المقدمات ومبادئ أصول الفقه والمنطق الأصولي',
-      subtitle: 'خطبة الكتاب، مبادئ الفن، الدليل، النظر، العلم، المعلوم، العقل، والحد',
-      accent: '#469B94',
-      cats: ['muqaddimat']
-    },
-    {
-      key: 'lughawiyat',
-      shortLabel: 'المباحث اللغوية',
-      num: 'المباحث اللغوية',
-      title: 'المباحث اللغوية ودلالات الألفاظ والحروف',
-      subtitle: 'الدلالة، الوضع، اللفظ، الترادف، المشترك، الحقيقة، المجاز، الكناية، الاشتقاق، والحروف',
-      accent: '#0284c7',
-      cats: ['lughawiyat']
-    },
-    {
-      key: 'taklifi',
-      shortLabel: 'الأحكام والتكليف',
-      num: 'باب الأحكام',
-      title: 'الأحكام التكليفية وخطاب الوضع والتكليف',
-      subtitle: 'مقدمات الأحكام، الأحكام التكليفية الخمسة، خطاب الوضع، المحكوم فيه وعليه، والعزيمة والرخصة',
-      accent: '#d97706',
-      cats: ['pre_ahkam', 'taklifi', 'wadai']
-    },
-    {
-      key: 'adillah',
-      shortLabel: 'الكتاب والسنة والإجماع',
-      num: 'الأبواب 1–3',
-      title: 'الأدلة المتفق عليها: الكتاب والسنة والإجماع',
-      subtitle: 'الباب الأول: الكتاب • الباب الثاني: السنة النبوية • الباب الثالث: الإجماع',
-      accent: '#059669',
-      cats: ['adillah']
-    },
-    {
-      key: 'amr_nahy',
-      shortLabel: 'الأمر والنهي',
-      num: 'البابان 4–5',
-      title: 'باب الأمر وباب النهي',
-      subtitle: 'صيغة الأمر ومقتضاها والفور والتكرار • حقيقة النهي واقتضاؤه التحريم والفساد',
-      accent: '#e11d48',
-      cats: ['amr_nahy']
-    },
-    {
-      key: 'amm_takhsis',
-      shortLabel: 'العام والتخصيص',
-      num: 'البابان 6–7',
-      title: 'باب العام والخاص وباب التخصيص',
-      subtitle: 'صيغ العموم ومسائله • التخصيص والمخصصات المتصلة والمنفصلة',
-      accent: '#4f46e5',
-      cats: ['amm_takhsis', 'aam_khass', 'takhsis_taqyid']
-    },
-    {
-      key: 'dalalat_naskh',
-      shortLabel: 'الدلالات والنسخ',
-      num: 'الأبواب 8–13',
-      title: 'المطلق والمجمل والمبيّن والظاهر والمفهوم والنسخ',
-      subtitle: 'الأبواب من الثامن إلى الثالث عشر في دلالات الألفاظ والنسخ وأحكامه',
-      accent: '#0891b2',
-      cats: ['dalalat_naskh']
-    },
-    {
-      key: 'qiyas',
-      shortLabel: 'القياس والجدل',
-      num: 'الباب 14',
-      title: 'باب القياس وقوادح العلة وفصل الجدل',
-      subtitle: 'حقيقة القياس وأركانه وشروطه ومسالك العلة والقوادح الأربعة والعشرون والجدل',
-      accent: '#c2410c',
-      cats: ['qiyas']
-    },
-    {
-      key: 'istidlal_ijtihad',
-      shortLabel: 'الاستدلال والاجتهاد والتعارض',
-      num: 'الأبواب 15–18',
-      title: 'الاستدلال والاجتهاد والتقليد والترجيح والخاتمة',
-      subtitle: 'الأدلة المختلف فيها • الاجتهاد • التقليد والإفتاء • ترتيب الأدلة والتعارض والترجيح',
-      accent: '#2563eb',
-      cats: ['istidlal_ijtihad']
-    }
-  ];
-
   const SECTION_PALETTE = [
-    '#0d9488',
+    '#347E78',
     '#0284c7',
     '#d97706',
     '#059669',
@@ -111,13 +18,16 @@
     '#4f46e5',
     '#0891b2',
     '#c2410c',
-    '#2563eb'
+    '#2563eb',
+    '#0d9488',
+    '#7c3aed',
+    '#b45309'
   ];
 
   const mjState = {
     initialized: false,
-    chapterKey: 'muqaddimat', // Starts on a rich, scannable chapter or overview — let's default to 'all' for full overview!
-    orientation: 'rtl',       // 'rtl' (horizontal right-to-left) | 'vertical' (top-down)
+    chapterKey: 'all',
+    orientation: 'rtl',
     fullscreen: false,
     query: '',
     scale: 0.9,
@@ -131,13 +41,9 @@
     currentTree: null,
     nodeIndex: new Map(),
     parentIndex: new Map(),
-    lastSubIssuesCount: 0,
     edgesRaf: null,
     resizeObserver: null
   };
-
-  // Start on the panoramic Overview Master Tree ("المشجرة الجامعة") so users immediately see the entire book structure
-  mjState.chapterKey = 'all';
 
   /* -------------------- Helpers -------------------- */
 
@@ -165,173 +71,99 @@
       .toLowerCase();
   }
 
-  function getIssues() {
-    return Array.isArray(window.ISSUES) ? window.ISSUES : [];
-  }
-
-  function getSubs(issueId) {
-    if (typeof window.getSubIssuesForParent === 'function') {
-      return window.getSubIssuesForParent(issueId) || [];
-    }
-    const store = window.SUB_ISSUES_BY_PARENT || {};
-    return store[String(issueId)] || store[issueId] || [];
-  }
-
-  function countLoadedSubIssues() {
-    const store = window.SUB_ISSUES_BY_PARENT || {};
-    return Object.keys(store).length;
-  }
-
-  function stripFnTokens(str) {
-    return String(str ?? '').replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '').trim();
-  }
-
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
   }
 
-  /* -------------------- Scholarly Section Grouping (150 Issues -> Authentic Fصول & أبواب) -------------------- */
-
-  function getSectionBucketForIssue(chapterKey, iss) {
-    const id = Number(iss.id);
-    const bab = String(iss.bab || '').trim();
-
-    if (chapterKey === 'muqaddimat') {
-      if (id <= 2) return { key: 'muq_1', tag: 'المبحث الأول', title: 'خطبة الكتاب ومبادئ أصول الفقه' };
-      return { key: 'muq_2', tag: 'المبحث الثاني', title: 'الدليل والنظر والعلم والمعلوم والعقل والحد' };
-    }
-
-    if (chapterKey === 'lughawiyat') {
-      if (id <= 9) return { key: 'lugh_1', tag: 'القسم الأول', title: 'الدلالة ومبدأ اللغات واللفظ والترادف والمشترك' };
-      if (id <= 13) return { key: 'lugh_2', tag: 'القسم الثاني', title: 'الحقيقة والمجاز والكناية والاشتقاق' };
-      return { key: 'lugh_3', tag: 'القسم الثالث', title: 'فصل في الحروف وتتمة المباحث اللغوية' };
-    }
-
-    if (chapterKey === 'taklifi') {
-      if (iss.category === 'pre_ahkam') return { key: 'ahk_1', tag: 'القسم الأول', title: 'مقدمات الأحكام (التحسين والتقبيح وحكم الأعيان)' };
-      if (iss.category === 'taklifi') return { key: 'ahk_2', tag: 'القسم الثاني', title: 'الأحكام التكليفية الخمسة ومسائلها' };
-      return { key: 'ahk_3', tag: 'القسم الثالث', title: 'خطاب الوضع والتكليف والعزيمة والرخصة' };
-    }
-
-    if (chapterKey === 'adillah') {
-      if (bab.includes('الباب 1')) return { key: 'adl_1', tag: 'الباب 1', title: 'الكتاب (القرآن الكريم)' };
-      if (bab.includes('الباب 2')) return { key: 'adl_2', tag: 'الباب 2', title: 'السنة النبوية وأخبار الآحاد' };
-      return { key: 'adl_3', tag: 'الباب 3', title: 'الإجماع وحجيته وشروطه' };
-    }
-
-    if (chapterKey === 'amr_nahy') {
-      if (bab.includes('الباب 4')) return { key: 'an_1', tag: 'الباب 4', title: 'الأمر وصيغته ومقتضياته' };
-      return { key: 'an_2', tag: 'الباب 5', title: 'النهي وحقيقته واقتضاؤه الفساد' };
-    }
-
-    if (chapterKey === 'amm_takhsis') {
-      if (bab.includes('الباب 6') || iss.category === 'aam_khass') {
-        return { key: 'am_1', tag: 'الباب 6', title: 'العام والخاص وصيغ العموم' };
-      }
-      return { key: 'am_2', tag: 'الباب 7', title: 'التخصيص والمخصصات المتصلة والمنفصلة' };
-    }
-
-    if (chapterKey === 'dalalat_naskh') {
-      if (bab.includes('الباب 8')) return { key: 'dn_8', tag: 'الباب 8', title: 'المطلق والمقيّد' };
-      if (bab.includes('الباب 9')) return { key: 'dn_9', tag: 'الباب 9', title: 'المجمل' };
-      if (bab.includes('الباب 10')) return { key: 'dn_10', tag: 'الباب 10', title: 'المبيَّن والبيان' };
-      if (bab.includes('الباب 11')) return { key: 'dn_11', tag: 'الباب 11', title: 'الظاهر والتأويل' };
-      if (bab.includes('الباب 12')) return { key: 'dn_12', tag: 'الباب 12', title: 'المنطوق والمفهوم' };
-      return { key: 'dn_13', tag: 'الباب 13', title: 'النسخ وشروطه وأقسامه' };
-    }
-
-    if (chapterKey === 'qiyas') {
-      if ([113, 114, 115].includes(id)) return { key: 'qy_2', tag: 'المبحث الثاني', title: 'مسالك العلة النقلية والاستنباطية' };
-      if (id === 116 || (id >= 121 && id <= 127)) return { key: 'qy_3', tag: 'المبحث الثالث', title: 'قوادح العلة الأربعة والعشرون وخاتمتها' };
-      if (id === 117 || id === 128) return { key: 'qy_4', tag: 'المبحث الرابع', title: 'فصل في الجدل وآداب المناظرة' };
-      return { key: 'qy_1', tag: 'المبحث الأول', title: 'حقيقة القياس وحجيته ومجاله وأركانه وشروطه' };
-    }
-
-    if (chapterKey === 'istidlal_ijtihad') {
-      if (bab.includes('الباب 15')) return { key: 'is_15', tag: 'الباب 15', title: 'الاستدلال والأدلة المختلف فيها وفوائد الأصول' };
-      if (bab.includes('الباب 16')) return { key: 'is_16', tag: 'الباب 16', title: 'الاجتهاد وشروطه ومسائله' };
-      if (bab.includes('الباب 17')) return { key: 'is_17', tag: 'الباب 17', title: 'التقليد والإفتاء وآدابهما' };
-      return { key: 'is_18', tag: 'الباب 18', title: 'ترتيب الأدلة والتعارض والترجيح والخاتمة' };
-    }
-
-    return { key: 'sec_misc', tag: 'فصل', title: bab || iss.categoryLabel || 'مبحث أصولي' };
+  function getBooksManifest() {
+    const m = window.MUTAIRI_810_MANIFEST;
+    return (m && Array.isArray(m.books)) ? m.books : [];
   }
 
-  function buildIssueNode(iss, accent, breadcrumbParts) {
-    const subs = getSubs(iss.id);
-    const issueBread = [...breadcrumbParts, `مسألة ${iss.id}: ${iss.shortTitle}`];
-    const subNodes = subs.map(s => ({
-      id: `sub_${s.id}`,
-      type: 'sub',
-      level: 3,
-      accent,
-      issueId: iss.id,
-      subId: String(s.id),
-      badge: String(s.id),
-      title: s.shortTitle || s.title || '',
-      fullTitle: s.title || s.shortTitle || '',
-      matn: stripFnTokens(s.matn || ''),
-      breadcrumb: [...issueBread, `جزئية ${s.id}`],
-      children: []
-    }));
+  function getChapterDefs() {
+    const books = getBooksManifest();
+    const totalIssues = books.reduce((s, b) => s + Number(b.issue_count || 0), 0) || 810;
+    const totalChapters = books.reduce((s, b) => s + ((b.chapters && b.chapters.length) || 0), 0) || 105;
+    const totalBranches = books.reduce((s, b) => s + (b.chapters || []).reduce((cs, ch) => cs + (ch.issues || []).reduce((is, x) => is + Number(x.sub_items_count || 0), 0), 0), 0);
 
-    return {
-      id: `iss_${iss.id}`,
-      type: 'issue',
-      level: 2,
-      accent,
-      issueId: iss.id,
-      subId: null,
-      badge: `مسألة ${iss.id}`,
-      title: iss.shortTitle || iss.title || '',
-      fullTitle: iss.title || iss.shortTitle || '',
-      subCount: subs.length,
-      matn: stripFnTokens(iss.matn || ''),
-      breadcrumb: issueBread,
-      children: subNodes
-    };
-  }
+    const defs = [{
+      key: 'all',
+      shortLabel: 'المشجرة الجامعة',
+      num: 'المتن كاملاً',
+      title: 'متن «مختصر التحرير» لابن النجار الفتوحي',
+      subtitle: 'المشجرة الأصولية الجامعة للأبواب الاثني عشر والفصول المئة والخمسة [1]–[810]',
+      accent: '#347E78',
+      bookIndex: null,
+      issueCount: totalIssues,
+      chapterCount: totalChapters,
+      branchCount: totalBranches
+    }];
 
-  function buildChapterSections(chapDef, baseBreadcrumb) {
-    const allIssues = getIssues();
-    const chapIssues = allIssues.filter(iss => chapDef.cats.includes(iss.category));
-    const bucketMap = new Map();
-    const orderedBuckets = [];
-
-    chapIssues.forEach(iss => {
-      const b = getSectionBucketForIssue(chapDef.key, iss);
-      if (!bucketMap.has(b.key)) {
-        const rec = { ...b, issues: [] };
-        bucketMap.set(b.key, rec);
-        orderedBuckets.push(rec);
-      }
-      bucketMap.get(b.key).issues.push(iss);
+    books.forEach((b, idx) => {
+      const bi = Number(b.book_index || idx + 1);
+      const chCount = (b.chapters || []).length;
+      const brCount = (b.chapters || []).reduce((cs, ch) => cs + (ch.issues || []).reduce((is, x) => is + Number(x.sub_items_count || 0), 0), 0);
+      defs.push({
+        key: `book_${bi}`,
+        shortLabel: b.book_or_bab,
+        num: `[${b.start_issue}]–[${b.end_issue}]`,
+        title: b.book_or_bab,
+        subtitle: `المسائل [${b.start_issue}]–[${b.end_issue}] • ${chCount} فصول • ${b.issue_count} مسألة`,
+        accent: SECTION_PALETTE[idx % SECTION_PALETTE.length],
+        bookIndex: bi,
+        bookObj: b,
+        issueCount: Number(b.issue_count || 0),
+        chapterCount: chCount,
+        branchCount: brCount
+      });
     });
+    return defs;
+  }
 
-    // Keep natural scholarly ordering inside qiyas buckets
-    if (chapDef.key === 'qiyas') {
-      const order = { qy_1: 1, qy_2: 2, qy_3: 3, qy_4: 4 };
-      orderedBuckets.sort((a, b) => (order[a.key] || 9) - (order[b.key] || 9));
-    }
-
-    return orderedBuckets.map((bucket, idx) => {
-      const accent = orderedBuckets.length > 1
-        ? SECTION_PALETTE[(idx + CHAPTER_DEFS.findIndex(c => c.key === chapDef.key)) % SECTION_PALETTE.length]
-        : chapDef.accent;
-      const secBread = [...baseBreadcrumb, bucket.title];
-      const issueNodes = bucket.issues.map(iss => buildIssueNode(iss, accent, secBread));
-      const subTotal = issueNodes.reduce((sum, n) => sum + (n.children.length || 0), 0);
-
+  function buildBookSectionNodes(bookObj, accentBase, baseBreadcrumb, baseLevel) {
+    const chaps = Array.isArray(bookObj.chapters) ? bookObj.chapters : [];
+    const bi = Number(bookObj.book_index || 1);
+    return chaps.map((ch, cIdx) => {
+      const accent = chaps.length > 1
+        ? SECTION_PALETTE[(bi + cIdx) % SECTION_PALETTE.length]
+        : accentBase;
+      const secBread = [...baseBreadcrumb, ch.chapter_or_fasl];
+      const issues = Array.isArray(ch.issues) ? ch.issues : [];
+      const issueNodes = issues.map(iss => {
+        const num = Number(iss.issue_number);
+        const brCnt = Number(iss.sub_items_count || 0);
+        const pg = Array.isArray(iss.printed_pages) && iss.printed_pages.length
+          ? (iss.printed_pages.length === 1 ? `ص ${iss.printed_pages[0]}` : `ص ${iss.printed_pages[0]}–${iss.printed_pages[iss.printed_pages.length - 1]}`)
+          : '';
+        return {
+          id: `iss_${num}`,
+          type: 'issue',
+          level: baseLevel + 1,
+          accent,
+          issueId: num,
+          badge: `[${num}]`,
+          pageBadge: pg,
+          title: iss.title || iss.mutairi_marginal_title || `المسألة [${num}]`,
+          fullTitle: `[${num}] ${iss.title || ''}`,
+          marginal: iss.mutairi_marginal_title || '',
+          branchCount: brCnt,
+          status: iss.sharh_status || 'complete',
+          matn: iss.mutairi_marginal_title ? `العنوان الجانبي: ${iss.mutairi_marginal_title}` : '',
+          breadcrumb: [...secBread, `المسألة [${num}]`],
+          children: []
+        };
+      });
+      const brTotal = issueNodes.reduce((s, n) => s + (n.branchCount || 0), 0);
       return {
-        id: `sec_${chapDef.key}_${bucket.key}`,
+        id: `sec_b${bi}_c${cIdx + 1}`,
         type: 'section',
-        level: 1,
+        level: baseLevel,
         accent,
-        tag: bucket.tag,
-        title: bucket.title,
+        tag: `[${ch.start_issue}]–[${ch.end_issue}]`,
+        title: ch.chapter_or_fasl,
         issueCount: issueNodes.length,
-        subCount: subTotal,
-        chapterKey: chapDef.key,
+        branchCount: brTotal,
+        chapterKey: `book_${bi}`,
         breadcrumb: secBread,
         children: issueNodes
       };
@@ -339,41 +171,31 @@
   }
 
   function buildTree(chapterKey) {
-    const def = CHAPTER_DEFS.find(c => c.key === chapterKey) || CHAPTER_DEFS[0];
-    const allIssues = getIssues();
+    const defs = getChapterDefs();
+    const def = defs.find(c => c.key === chapterKey) || defs[0];
 
     if (def.key === 'all') {
-      const chapNodes = CHAPTER_DEFS.slice(1).map((cDef) => {
-        const chapBread = [def.title, `${cDef.num}: ${cDef.shortLabel}`];
-        const secNodes = buildChapterSections(cDef, chapBread).map(sec => ({
-          ...sec,
-          level: 2,
-          children: sec.children.map(issNode => ({
-            ...issNode,
-            level: 3,
-            children: issNode.children.map(subNode => ({ ...subNode, level: 4 }))
-          }))
-        }));
-        const issueCount = secNodes.reduce((s, x) => s + x.issueCount, 0);
-        const subCount = secNodes.reduce((s, x) => s + x.subCount, 0);
+      const chapNodes = defs.slice(1).map(bDef => {
+        const chapBread = [def.title, bDef.title];
+        const secNodes = buildBookSectionNodes(bDef.bookObj, bDef.accent, chapBread, 2);
         return {
-          id: `chap_${cDef.key}`,
+          id: `chap_${bDef.key}`,
           type: 'chapter',
           level: 1,
-          accent: cDef.accent,
-          tag: cDef.num,
-          title: cDef.title,
-          shortLabel: cDef.shortLabel,
-          subtitle: cDef.subtitle,
-          chapterKey: cDef.key,
-          issueCount,
-          subCount,
+          accent: bDef.accent,
+          tag: bDef.num,
+          title: bDef.title,
+          shortLabel: bDef.shortLabel,
+          subtitle: bDef.subtitle,
+          chapterKey: bDef.key,
+          issueCount: bDef.issueCount,
+          chapterCount: bDef.chapterCount,
+          branchCount: bDef.branchCount,
           breadcrumb: chapBread,
           children: secNodes
         };
       });
 
-      const totalSubs = chapNodes.reduce((s, c) => s + c.subCount, 0);
       return {
         id: 'root_all',
         type: 'root',
@@ -382,17 +204,15 @@
         kicker: 'المشجرة الأصولية الجامعة',
         title: def.title,
         subtitle: def.subtitle,
-        issueCount: allIssues.length,
-        subCount: totalSubs || 576,
+        chapterCount: def.chapterCount,
+        issueCount: def.issueCount,
+        branchCount: def.branchCount,
         breadcrumb: [def.title],
         children: chapNodes
       };
     }
 
-    const secNodes = buildChapterSections(def, [`${def.num}: ${def.shortLabel}`]);
-    const issueCount = secNodes.reduce((s, x) => s + x.issueCount, 0);
-    const subCount = secNodes.reduce((s, x) => s + x.subCount, 0);
-
+    const secNodes = buildBookSectionNodes(def.bookObj, def.accent, [def.title], 1);
     return {
       id: `root_${def.key}`,
       type: 'root',
@@ -402,9 +222,10 @@
       title: def.title,
       subtitle: def.subtitle,
       chapterKey: def.key,
-      issueCount,
-      subCount,
-      breadcrumb: [`${def.num}: ${def.shortLabel}`],
+      chapterCount: def.chapterCount,
+      issueCount: def.issueCount,
+      branchCount: def.branchCount,
+      breadcrumb: [def.title],
       children: secNodes
     };
   }
@@ -539,8 +360,9 @@
           <div class="mj-root-title">${esc(node.title)}</div>
           ${node.subtitle ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-1 leading-relaxed">${esc(node.subtitle)}</div>` : ''}
           <div class="mj-root-meta">
-            <span class="mj-root-pill">${node.issueCount} مسألة أمّ</span>
-            ${node.subCount ? `<span class="mj-root-pill">${node.subCount} جزئية</span>` : ''}
+            ${node.chapterCount ? `<span class="mj-root-pill">${node.chapterCount} فصلاً</span>` : ''}
+            <span class="mj-root-pill">${node.issueCount} مسألة</span>
+            ${node.branchCount ? `<span class="mj-root-pill">${node.branchCount.toLocaleString('en-US')} فرعاً</span>` : ''}
           </div>
         </div>
       `;
@@ -567,34 +389,21 @@
           <div class="mj-sec-title">${esc(node.title)}</div>
         </div>
       `;
-    } else if (node.type === 'issue') {
-      const subBadge = node.subCount
-        ? `<span class="mj-sec-count">${node.subCount} جزئية</span>`
-        : '';
+    } else {
+      const brBadge = node.branchCount
+        ? `<span class="mj-sec-count">${node.branchCount} فروع</span>`
+        : (node.pageBadge ? `<span class="mj-sec-count">${esc(node.pageBadge)}</span>` : '');
       cardHtml = `
         <div class="mj-card mj-card--issue${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
           <div class="mj-issue-top">
             <span class="mj-num-badge">${esc(node.badge)}</span>
-            ${subBadge}
+            ${brBadge}
           </div>
           <div class="mj-issue-title">${esc(node.title)}</div>
           <div class="mj-node-links">
-            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" title="فتح في الشرح الموحّد">الشرح الموحّد ←</button>
-            <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${node.issueId}" title="فتح في الشروح التسعة">الشروح التسعة ←</button>
-          </div>
-        </div>
-      `;
-    } else {
-      // Sub-issue leaf node
-      cardHtml = `
-        <div class="mj-card mj-card--sub${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
-          <div class="mj-sub-head">
-            <span class="mj-sub-id">${esc(node.badge)}</span>
-            <span class="mj-sub-title">${esc(node.title)}</span>
-          </div>
-          <div class="mj-node-links">
-            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" data-mj-jump-sub="${esc(node.subId)}" title="فتح الجزئية في الشرح الموحّد">الموحّد ←</button>
-            <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${node.issueId}" data-mj-jump-sub="${esc(node.subId)}" title="فتح الجزئية في الشروح التسعة">التسعة ←</button>
+            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" title="فتح في الشرح الموحّد">الموحّد ←</button>
+            <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${node.issueId}" title="فتح في الشروح التسعة">التسعة ←</button>
+            <button type="button" class="mj-mini-link" data-mj-jump-tatawwur="${node.issueId}" title="فتح في تطور المسائل">التطور ←</button>
           </div>
         </div>
       `;
@@ -816,19 +625,23 @@
 
     let actionsHtml = '';
     if (node.type === 'issue' || node.type === 'sub') {
-      const subAttr = node.subId ? ` data-mj-jump-sub="${esc(node.subId)}"` : '';
       actionsHtml = `
         <div class="flex items-center gap-2 flex-wrap">
           <button
             type="button"
-            data-mj-jump-sharh="${node.issueId}"${subAttr}
+            data-mj-jump-sharh="${esc(node.issueId)}"
             class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
           >فتح في الشرح الموحّد ←</button>
           <button
             type="button"
-            data-mj-jump-shuruh="${node.issueId}"${subAttr}
+            data-mj-jump-shuruh="${esc(node.issueId)}"
             class="px-3 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
           >فتح في الشروح التسعة ←</button>
+          <button
+            type="button"
+            data-mj-jump-tatawwur="${esc(node.issueId)}"
+            class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+          >فتح في تطور المسائل ←</button>
         </div>
       `;
     } else if (node.type === 'chapter' && node.chapterKey) {
@@ -841,7 +654,7 @@
       `;
     } else if (node.type === 'section' && node.chapterKey) {
       actionsHtml = `
-        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">انقر على أي مسألة متفرعة للانتقال إلى الشرح الموحّد أو الشروح التسعة</span>
+        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">انقر على أي مسألة متفرعة للانتقال إلى الشرح الموحّد أو الشروح التسعة أو تطور المسائل</span>
       `;
     } else {
       actionsHtml = `
@@ -868,10 +681,10 @@
   /* -------------------- Full Workspace & Canvas Rendering -------------------- */
 
   function renderChapterStripHtml() {
-    const allIssues = getIssues();
-    return CHAPTER_DEFS.map(def => {
+    const defs = getChapterDefs();
+    return defs.map(def => {
       const active = mjState.chapterKey === def.key;
-      const cnt = def.cats ? allIssues.filter(i => def.cats.includes(i.category)).length : allIssues.length;
+      const cnt = Number(def.issueCount || 0);
       return `
         <button
           type="button"
@@ -931,9 +744,9 @@
           </div>
 
           <div class="mj-toolbar-group">
-            <button type="button" class="mj-tool-btn" data-mj-depth="1" title="عرض مستوى الأبواب والفصول فقط">الأبواب</button>
-            <button type="button" class="mj-tool-btn" data-mj-depth="2" title="توسيع حتى مستوى المسائل الأم">المسائل</button>
-            <button type="button" class="mj-tool-btn" data-mj-depth="4" title="توسيع كامل شامل للجزئيات التفصيلية">توسيع الكل</button>
+            <button type="button" class="mj-tool-btn" data-mj-depth="1" title="عرض مستوى الأبواب والفصول فقط">الأبواب والفصول</button>
+            <button type="button" class="mj-tool-btn" data-mj-depth="2" title="توسيع حتى مستوى المسائل [1]–[810]">المسائل</button>
+            <button type="button" class="mj-tool-btn" data-mj-depth="4" title="توسيع كامل لجميع الأبواب والفصول والمسائل">توسيع الكل</button>
             <button type="button" class="mj-tool-btn" data-mj-action="orient" title="التبديل بين التخطيط الأفقي والعمودي">
               ${mjState.orientation === 'vertical' ? '↔ أفقي' : '↕ عمودي'}
             </button>
@@ -963,7 +776,7 @@
             <svg id="mjEdgesSvg" class="mj-edges-svg" aria-hidden="true"></svg>
             <div id="mjTreeRoot" class="mj-tree-root"></div>
           </div>
-          <div class="mj-hint-pill">اسحب للتحريك • Ctrl + عجلة الفأرة للتكبير • انقر (+) لتوسيع الجزئيات</div>
+          <div class="mj-hint-pill">اسحب للتحريك • Ctrl + عجلة الفأرة للتكبير • انقر (+) لتوسيع الفصول والمسائل</div>
         </div>
 
         <!-- Bottom Scholarly Inspector & Direct Jump Bar -->
@@ -981,7 +794,7 @@
     });
   }
 
-  /* -------------------- Navigation Jumps to Unified Sharh & Nine Shuruh -------------------- */
+  /* -------------------- Navigation Jumps to Unified Sharh, Nine Shuruh & Tatawwur -------------------- */
 
   function exitFullscreenIfNeeded() {
     if (mjState.fullscreen) {
@@ -992,63 +805,47 @@
     }
   }
 
-  function jumpToUnifiedSharh(issueId, subId) {
+  function jumpToUnifiedSharh(issueId) {
     exitFullscreenIfNeeded();
-    const numId = Number(issueId);
-    if (!window.state) return;
-    const iss = getIssues().find(i => i.id === numId);
-    const pillCat = typeof window.resolvePillCategoryForIssue === 'function'
-      ? window.resolvePillCategoryForIssue(iss)
-      : 'all';
-    const hasPill = Boolean(document.querySelector(`.cat-btn[data-cat="${pillCat}"]`));
-    window.state.category = hasPill ? pillCat : 'all';
-    window.state.sharhShowRoadmap = false;
-    window.state.searchQuery = '';
-    window.state.selectedIssueId = numId;
-    window.state.selectedSubIssueId = subId ? String(subId) : null;
-    window.state.subIssueViewMode = 'single';
-
-    document.querySelectorAll('.cat-btn').forEach(b => {
-      const active = b.dataset.cat === window.state.category;
-      b.classList.toggle('active-tab', active);
-      b.classList.toggle('inactive-tab', !active);
-    });
-
+    const key = String(issueId || '').trim();
+    if (!key) return;
     if (typeof window.switchTab === 'function') {
-      window.switchTab('sharh', { skipScroll: true });
+      window.switchTab('sharh', { skipScroll: true, skipHash: true });
     }
-    if (window.EncyclopediaLoader && typeof window.EncyclopediaLoader.ensureSubIssuesData === 'function') {
-      window.EncyclopediaLoader.ensureSubIssuesData().then(() => {
-        window.state.sharhShowRoadmap = false;
-        window.state.selectedIssueId = numId;
-        if (subId) window.state.selectedSubIssueId = String(subId);
-        if (typeof window.renderIssueList === 'function') window.renderIssueList();
-        if (typeof window.updateUrlHash === 'function') {
-          window.updateUrlHash(`sharh/${subId || window.state.selectedSubIssueId || numId}`);
-        }
-        const det = document.getElementById('issueDetail');
-        if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    } else {
-      const det = document.getElementById('issueDetail');
-      if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof window.openMutairi810Issue === 'function') {
+      window.openMutairi810Issue(key, { resetFilters: true });
+    } else if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`sharh/${key}`);
     }
+    const det = document.getElementById('issueDetail');
+    if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function jumpToNineShuruh(issueId, subId) {
+  function jumpToNineShuruh(issueId) {
     exitFullscreenIfNeeded();
-    const numId = Number(issueId);
-    if (subId && typeof window.openShuruhForSubIssue === 'function') {
-      window.openShuruhForSubIssue(numId, String(subId));
-      return;
-    }
+    const key = String(issueId || '').trim();
+    if (!key) return;
     if (typeof window.switchTab === 'function') {
       window.switchTab('shuruh', { skipScroll: true, skipHash: true });
     }
-    if (typeof window.openShuruhIssueFromMap === 'function') {
-      window.openShuruhIssueFromMap(numId);
-    } else if (typeof window.openShuruhForSubIssue === 'function') {
-      window.openShuruhForSubIssue(numId, null);
+    if (typeof window.openShuruhIssue810 === 'function') {
+      window.openShuruhIssue810(key, null, { resetFilters: true });
+    } else if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`shuruh/${key}`);
+    }
+  }
+
+  function jumpToTatawwur(issueId) {
+    exitFullscreenIfNeeded();
+    const key = String(issueId || '').trim();
+    if (!key) return;
+    if (typeof window.switchTab === 'function') {
+      window.switchTab('tatawwur', { skipScroll: true, skipHash: true });
+    }
+    if (window.TATAWWUR_UI && typeof window.TATAWWUR_UI.openIssue === 'function') {
+      window.TATAWWUR_UI.openIssue(key, 'texts');
+    } else if (typeof window.updateUrlHash === 'function') {
+      window.updateUrlHash(`tatawwur/${key}`);
     }
   }
 
@@ -1056,7 +853,8 @@
 
   function selectChapterTree(chapterKey, opts) {
     const options = opts || {};
-    const valid = CHAPTER_DEFS.some(c => c.key === chapterKey) ? chapterKey : 'all';
+    const defs = getChapterDefs();
+    const valid = defs.some(c => c.key === chapterKey) ? chapterKey : 'all';
     mjState.chapterKey = valid;
     mjState.query = '';
     mjState.matchNodeIds.clear();
@@ -1065,12 +863,10 @@
 
     mjState.currentTree = buildTree(valid);
     indexTree(mjState.currentTree);
-    mjState.lastSubIssuesCount = countLoadedSubIssues();
 
     // Smart default expansion depth:
-    // - Overview master tree ('all'): expand level 0 (Root -> 9 chapters) and level 1 (9 chapters -> 26 sections)
-    // - Specific chapter tree: expand level 0 & 1 so all parent issues in that chapter are immediately visible,
-    //   while Level 3 sub-issues expand cleanly on click!
+    // - Overview master tree ('all'): expand level 0 (Root -> 12 books)
+    // - Specific book tree: expand level 0 & 1 so all chapters and issues in that book are readily browsable
     const defaultDepth = valid === 'all' ? 1 : 2;
     applyDefaultCollapseDepth(mjState.currentTree, defaultDepth);
     mjState.selectedNodeId = mjState.currentTree.id;
@@ -1126,14 +922,21 @@
       const jumpSharhBtn = e.target.closest('[data-mj-jump-sharh]');
       if (jumpSharhBtn) {
         e.stopPropagation();
-        jumpToUnifiedSharh(jumpSharhBtn.dataset.mjJumpSharh, jumpSharhBtn.dataset.mjJumpSub || null);
+        jumpToUnifiedSharh(jumpSharhBtn.dataset.mjJumpSharh);
         return;
       }
 
       const jumpShuruhBtn = e.target.closest('[data-mj-jump-shuruh]');
       if (jumpShuruhBtn) {
         e.stopPropagation();
-        jumpToNineShuruh(jumpShuruhBtn.dataset.mjJumpShuruh, jumpShuruhBtn.dataset.mjJumpSub || null);
+        jumpToNineShuruh(jumpShuruhBtn.dataset.mjJumpShuruh);
+        return;
+      }
+
+      const jumpTatBtn = e.target.closest('[data-mj-jump-tatawwur]');
+      if (jumpTatBtn) {
+        e.stopPropagation();
+        jumpToTatawwur(jumpTatBtn.dataset.mjJumpTatawwur);
         return;
       }
 
@@ -1153,7 +956,7 @@
       const depthBtn = e.target.closest('[data-mj-depth]');
       if (depthBtn && mjState.currentTree) {
         const d = parseInt(depthBtn.dataset.mjDepth, 10);
-        // For overview tree, shift by +1 so "المسائل" opens through parent issues
+        // For overview tree, shift by +1 so "المسائل" opens through book -> chapters -> issues
         const effectiveDepth = mjState.chapterKey === 'all' ? d + 1 : d;
         applyDefaultCollapseDepth(mjState.currentTree, effectiveDepth);
         renderTreeCanvasOnly();
@@ -1393,18 +1196,16 @@
     const mount = document.getElementById('mushajjaratMount');
     if (!mount) return;
 
-    const requestedKey = options.chapterKey && CHAPTER_DEFS.some(c => c.key === options.chapterKey)
+    const defs = getChapterDefs();
+    const requestedKey = options.chapterKey && defs.some(c => c.key === options.chapterKey)
       ? options.chapterKey
       : null;
-
-    const currentSubsCount = countLoadedSubIssues();
 
     if (!mjState.initialized) {
       mjState.initialized = true;
       if (requestedKey) mjState.chapterKey = requestedKey;
       mjState.currentTree = buildTree(mjState.chapterKey);
       indexTree(mjState.currentTree);
-      mjState.lastSubIssuesCount = currentSubsCount;
       applyDefaultCollapseDepth(mjState.currentTree, mjState.chapterKey === 'all' ? 1 : 2);
       mjState.selectedNodeId = mjState.currentTree.id;
       renderShell();
@@ -1413,23 +1214,6 @@
 
     if (requestedKey && requestedKey !== mjState.chapterKey) {
       selectChapterTree(requestedKey, { skipHash: Boolean(options.skipHash) });
-      return;
-    }
-
-    // If deferred sub-issues (576) just finished loading, refresh tree data in place while preserving pan/zoom/collapsed state!
-    if (currentSubsCount !== mjState.lastSubIssuesCount) {
-      mjState.lastSubIssuesCount = currentSubsCount;
-      mjState.currentTree = buildTree(mjState.chapterKey);
-      indexTree(mjState.currentTree);
-      // Keep newly added Level 2/3 issue sub-branches collapsed by default so view doesn't explode unexpectedly
-      mjState.nodeIndex.forEach((node) => {
-        if (node.type === 'issue' && node.children.length > 0 && !mjState.query) {
-          mjState.collapsed.add(node.id);
-        }
-      });
-      renderTreeCanvasOnly();
-      renderInspector();
-      scheduleDrawEdges();
       return;
     }
 
