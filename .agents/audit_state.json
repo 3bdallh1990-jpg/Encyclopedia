@@ -3,9 +3,9 @@
   "numbering_system": "1-810",
   "schedule": "Daily at 00:00 Asia/Kuwait (21:00 UTC)",
   "cycle_number": 1,
-  "current_batch": 3,
+  "current_batch": 4,
   "total_batches": 13,
-  "last_run": "2026-12-28T14:16:11Z",
+  "last_run": "2026-12-28T14:29:01Z",
   "batches": [
     { "id": 1, "name": "ملفات الواجهة والبحث والتهيئة", "scope": ["index.html", "data/mushajjarat-ui.js", "sw.js", "README.md"] },
     { "id": 2, "name": "الباب الأول", "scope": ["data/shuruh_810/book_01.js", "data/tatawwur_810/book_01.js"] },
