@@ -1,0 +1,206 @@
+{
+  "edition": "تحقيق د. عبد الرحمن بن حمود المطيري",
+  "total_planned_batches": 12,
+  "completed_batches_count": 12,
+  "last_completed_batch": 12,
+  "last_printed_page": 291,
+  "last_issue_number": 810,
+  "next_issue_number": 811,
+  "total_issues_extracted": 810,
+  "needs_review_total": 0,
+  "updated_at": "2026-12-28T00:33:37.655091+00:00",
+  "batches": [
+    {
+      "batch_number": 1,
+      "batch_title": "مقدمة المتن والمقدمات المنطقية والحدود",
+      "printed_pages": {
+        "start": 20,
+        "end": 32
+      },
+      "pdf_pages": {
+        "start": 26,
+        "end": 38
+      },
+      "issue_count": 41,
+      "first_issue": 1,
+      "last_issue": 41,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 2,
+      "batch_title": "مباحث اللغة والدلالة والحقيقة والمجاز والكناية والتعريض والاشتقاق وثبوت اللغة بالقياس ومعاني الحروف والأسماء",
+      "printed_pages": {
+        "start": 33,
+        "end": 61
+      },
+      "pdf_pages": {
+        "start": 39,
+        "end": 67
+      },
+      "issue_count": 92,
+      "first_issue": 42,
+      "last_issue": 133,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 3,
+      "batch_title": "مباحث الأحكام الشرعية (الحكم التكليفي والوضعي والمحكوم فيه وموانع التكليف)",
+      "printed_pages": {
+        "start": 62,
+        "end": 87
+      },
+      "pdf_pages": {
+        "start": 68,
+        "end": 93
+      },
+      "issue_count": 95,
+      "first_issue": 134,
+      "last_issue": 228,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 4,
+      "batch_title": "الأدلة المتفق عليها: القرآن والسنة والإجماع",
+      "printed_pages": {
+        "start": 88,
+        "end": 105
+      },
+      "pdf_pages": {
+        "start": 94,
+        "end": 111
+      },
+      "issue_count": 59,
+      "first_issue": 229,
+      "last_issue": 287,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 5,
+      "batch_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع (السند والخبر والرواية والجرح والتعديل والصحابة ونقل الحديث بالمعنى والمراسيل)",
+      "printed_pages": {
+        "start": 106,
+        "end": 132
+      },
+      "pdf_pages": {
+        "start": 112,
+        "end": 138
+      },
+      "issue_count": 86,
+      "first_issue": 288,
+      "last_issue": 373,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 6,
+      "batch_title": "الأمر والنهي والعموم والخصوص ودلالة الاقتران",
+      "printed_pages": {
+        "start": 133,
+        "end": 156
+      },
+      "pdf_pages": {
+        "start": 139,
+        "end": 162
+      },
+      "issue_count": 77,
+      "first_issue": 374,
+      "last_issue": 450,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 7,
+      "batch_title": "التخصيص والمخصصات والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "printed_pages": {
+        "start": 157,
+        "end": 178
+      },
+      "pdf_pages": {
+        "start": 163,
+        "end": 184
+      },
+      "issue_count": 78,
+      "first_issue": 451,
+      "last_issue": 528,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 8,
+      "batch_title": "المنطوق والمفهوم وتخصيص أحد النوعين بالذكر وما يفيد الحصر والنسخ",
+      "printed_pages": {
+        "start": 179,
+        "end": 194
+      },
+      "pdf_pages": {
+        "start": 185,
+        "end": 200
+      },
+      "issue_count": 57,
+      "first_issue": 529,
+      "last_issue": 585,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 9,
+      "batch_title": "القياس ومباحثه وشروط العلة والفرع ومسالك العلة الستة وبعض مباحث القياس",
+      "printed_pages": {
+        "start": 195,
+        "end": 220
+      },
+      "pdf_pages": {
+        "start": 201,
+        "end": 226
+      },
+      "issue_count": 73,
+      "first_issue": 586,
+      "last_issue": 658,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 10,
+      "batch_title": "قوادح العلة الأربع والعشرون وفوائد الألفاظ الجدلية وفصل في الجدل",
+      "printed_pages": {
+        "start": 221,
+        "end": 249
+      },
+      "pdf_pages": {
+        "start": 227,
+        "end": 255
+      },
+      "issue_count": 50,
+      "first_issue": 659,
+      "last_issue": 708,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 11,
+      "batch_title": "أنواع الاستدلال وقواعد الفقه والاجتهاد والتفويض والتقليد وآداب المستفتي والمفتي",
+      "printed_pages": {
+        "start": 250,
+        "end": 269
+      },
+      "pdf_pages": {
+        "start": 256,
+        "end": 275
+      },
+      "issue_count": 78,
+      "first_issue": 709,
+      "last_issue": 786,
+      "needs_review_issues": []
+    },
+    {
+      "batch_number": 12,
+      "batch_title": "ترتيب الأدلة والتعادل والتعارض والترجيح وخاتمة الترجيح في الحدود السمعية والقاعدة الكلية وخاتمة الكتاب",
+      "printed_pages": {
+        "start": 270,
+        "end": 291
+      },
+      "pdf_pages": {
+        "start": 276,
+        "end": 297
+      },
+      "issue_count": 24,
+      "first_issue": 787,
+      "last_issue": 810,
+      "needs_review_issues": []
+    }
+  ]
+}

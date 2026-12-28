@@ -1,0 +1,2237 @@
+{
+  "batch_number": 6,
+  "batch_title": "الأمر والنهي والعموم والخصوص ودلالة الاقتران",
+  "edition": "تحقيق د. عبد الرحمن بن حمود المطيري",
+  "printed_pages": {
+    "start": 133,
+    "end": 156
+  },
+  "pdf_pages": {
+    "start": 139,
+    "end": 162
+  },
+  "issues": [
+    {
+      "issue_number": 374,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "لفظ: «الأمر»: حقيقة ونوع ومجاز",
+      "title": "إطلاقات لفظ «الأمر» حقيقةً ونوعًا ومجازًا",
+      "matn_text": "«الأَمْرُ»: (1) حَقِيقَةٌ: فِي القَوْلِ المَخْصُوصِ. وَنَوْعٌ مِنَ الكَلَامِ. (2) وَمَجَازٌ: فِي الفِعْلِ.",
+      "sub_items": [
+        {
+          "code": "374.1",
+          "mutairi_marker": "(1)",
+          "text": "حَقِيقَةٌ: فِي القَوْلِ المَخْصُوصِ. وَنَوْعٌ مِنَ الكَلَامِ.",
+          "children": []
+        },
+        {
+          "code": "374.2",
+          "mutairi_marker": "(2)",
+          "text": "وَمَجَازٌ: فِي الفِعْلِ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 375,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "حد الأمر اصطلاحًا",
+      "title": "تعريف «الأمر» اصطلاحًا",
+      "matn_text": "وَحَدُّهُ: اقْتِضَاءُ أَوْ اسْتِدْعَاءُ مُسْتَعْلٍ مِمَّنْ دُونَهُ فِعْلًا بِقَوْلٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 376,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "إرادة النطق معتبرة",
+      "title": "اعتبار إرادة النطق بصيغة الأمر",
+      "matn_text": "وَتُعْتَبَرُ: إِرَادَةُ النُّطْقِ بِالصِّيغَةِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 377,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "دلالة الصيغة على الأمر",
+      "title": "دلالة الصيغة بمجردها على الأمر لغةً",
+      "matn_text": "وَتَدُلُّ بِمُجَرَّدِهَا عَلَيْهِ لُغَةً.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 378,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمر لا تشترط له إرادة",
+      "title": "عدم اشتراط إرادة الفعل في الأمر",
+      "matn_text": "لَا: إِرَادَةُ الفِعْلِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 379,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "المراد بالاستعلاء والعلو",
+      "title": "تعريف «الاستعلاء» في الأمر",
+      "matn_text": "وَ«الِاسْتِعْلَاءُ»: طَلَبٌ بِغِلْظَةٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 380,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "المراد بالاستعلاء والعلو",
+      "title": "تعريف «العلو» في الأمر",
+      "matn_text": "وَ«العُلُوُّ»: كَوْنُ طَالِبٍ أَعْلَى رُتْبَةً.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 381,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        133,
+        134,
+        135
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "معاني صيغة «افْعَلْ»",
+      "title": "المعاني التي ترد لها صيغة «افْعَلْ» (ثمانية وعشرون معنًى)",
+      "matn_text": "وَتَرِدُ صِيغَةُ «افْعَلْ»: (1) لِوُجُوبٍ. (2) وَنَدْبٍ. (3) وَإِبَاحَةٍ. (4) وَإِرْشَادٍ. (5) وَإِذْنٍ. (6) وَتَأْدِيبٍ. (7) وَامْتِنَانٍ. (8) وَإِكْرَامٍ. (9) وَجَزَاءٍ. (10) وَوَعْدٍ. (11) وَتَهْدِيدٍ. (12) وَإِنْذَارٍ. (13) وَتَحْسِيرٍ. (14) وَتَسْخِيرٍ. (15) وَتَعْجِيزٍ. (16) وَإِهَانَةٍ. (17) وَاحْتِقَارٍ. (18) وَتَسْوِيَةٍ. (19) وَدُعَاءٍ. (20) وَتَمَنٍّ. (21) وَكَمَالِ القُدْرَةِ. (22) وَخَبَرٍ. (23) وَتَفْوِيضٍ. (24) وَتَكْذِيبٍ. (25) وَمَشُورَةٍ. (26) وَاعْتِبَارٍ. (27) وَتَعَجُّبٍ. (28) وَإِرَادَةِ امْتِثَالِ أَمْرٍ آخَرَ.",
+      "sub_items": [
+        {
+          "code": "381.1",
+          "mutairi_marker": "(1)",
+          "text": "لِوُجُوبٍ.",
+          "children": []
+        },
+        {
+          "code": "381.2",
+          "mutairi_marker": "(2)",
+          "text": "وَنَدْبٍ.",
+          "children": []
+        },
+        {
+          "code": "381.3",
+          "mutairi_marker": "(3)",
+          "text": "وَإِبَاحَةٍ.",
+          "children": []
+        },
+        {
+          "code": "381.4",
+          "mutairi_marker": "(4)",
+          "text": "وَإِرْشَادٍ.",
+          "children": []
+        },
+        {
+          "code": "381.5",
+          "mutairi_marker": "(5)",
+          "text": "وَإِذْنٍ.",
+          "children": []
+        },
+        {
+          "code": "381.6",
+          "mutairi_marker": "(6)",
+          "text": "وَتَأْدِيبٍ.",
+          "children": []
+        },
+        {
+          "code": "381.7",
+          "mutairi_marker": "(7)",
+          "text": "وَامْتِنَانٍ.",
+          "children": []
+        },
+        {
+          "code": "381.8",
+          "mutairi_marker": "(8)",
+          "text": "وَإِكْرَامٍ.",
+          "children": []
+        },
+        {
+          "code": "381.9",
+          "mutairi_marker": "(9)",
+          "text": "وَجَزَاءٍ.",
+          "children": []
+        },
+        {
+          "code": "381.10",
+          "mutairi_marker": "(10)",
+          "text": "وَوَعْدٍ.",
+          "children": []
+        },
+        {
+          "code": "381.11",
+          "mutairi_marker": "(11)",
+          "text": "وَتَهْدِيدٍ.",
+          "children": []
+        },
+        {
+          "code": "381.12",
+          "mutairi_marker": "(12)",
+          "text": "وَإِنْذَارٍ.",
+          "children": []
+        },
+        {
+          "code": "381.13",
+          "mutairi_marker": "(13)",
+          "text": "وَتَحْسِيرٍ.",
+          "children": []
+        },
+        {
+          "code": "381.14",
+          "mutairi_marker": "(14)",
+          "text": "وَتَسْخِيرٍ.",
+          "children": []
+        },
+        {
+          "code": "381.15",
+          "mutairi_marker": "(15)",
+          "text": "وَتَعْجِيزٍ.",
+          "children": []
+        },
+        {
+          "code": "381.16",
+          "mutairi_marker": "(16)",
+          "text": "وَإِهَانَةٍ.",
+          "children": []
+        },
+        {
+          "code": "381.17",
+          "mutairi_marker": "(17)",
+          "text": "وَاحْتِقَارٍ.",
+          "children": []
+        },
+        {
+          "code": "381.18",
+          "mutairi_marker": "(18)",
+          "text": "وَتَسْوِيَةٍ.",
+          "children": []
+        },
+        {
+          "code": "381.19",
+          "mutairi_marker": "(19)",
+          "text": "وَدُعَاءٍ.",
+          "children": []
+        },
+        {
+          "code": "381.20",
+          "mutairi_marker": "(20)",
+          "text": "وَتَمَنٍّ.",
+          "children": []
+        },
+        {
+          "code": "381.21",
+          "mutairi_marker": "(21)",
+          "text": "وَكَمَالِ القُدْرَةِ.",
+          "children": []
+        },
+        {
+          "code": "381.22",
+          "mutairi_marker": "(22)",
+          "text": "وَخَبَرٍ.",
+          "children": []
+        },
+        {
+          "code": "381.23",
+          "mutairi_marker": "(23)",
+          "text": "وَتَفْوِيضٍ.",
+          "children": []
+        },
+        {
+          "code": "381.24",
+          "mutairi_marker": "(24)",
+          "text": "وَتَكْذِيبٍ.",
+          "children": []
+        },
+        {
+          "code": "381.25",
+          "mutairi_marker": "(25)",
+          "text": "وَمَشُورَةٍ.",
+          "children": []
+        },
+        {
+          "code": "381.26",
+          "mutairi_marker": "(26)",
+          "text": "وَاعْتِبَارٍ.",
+          "children": []
+        },
+        {
+          "code": "381.27",
+          "mutairi_marker": "(27)",
+          "text": "وَتَعَجُّبٍ.",
+          "children": []
+        },
+        {
+          "code": "381.28",
+          "mutairi_marker": "(28)",
+          "text": "وَإِرَادَةِ امْتِثَالِ أَمْرٍ آخَرَ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 382,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر",
+      "printed_pages": [
+        135
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "معنى لفظي: «دَعْ» وَ«اتْرُكْ»",
+      "title": "إلحاق لفظَي «دَعْ» و«اتْرُكْ» بالنهي",
+      "matn_text": "وَكَنَهْيٍ: «دَعْ» وَ«اتْرُكْ».",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 383,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        136
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمر المجرد / الأمر المعلق بمستحيل / الأمر المعلق بشرط أو صفة",
+      "title": "مقتضى الأمر المجرد عن قرينة (الوجوب والتكرار وفعل المرة والفور) وحكم الأمر المعلق بمستحيل أو بشرط أو صفة",
+      "matn_text": "الأَمْرُ مُجَرَّدًا عَنْ قَرِينَةٍ: (1) حَقِيقَةٌ فِي الوُجُوبِ شَرْعًا. (2) وَلِتَكْرَارٍ حَسَبَ الإِمْكَانِ. (3) وَفِعْلُ المَرَّةِ بِالِالْتِزَامِ. وَمُعَلَّقٌ: 1) بِمُسْتَحِيلٍ: لَيْسَ أَمْرًا. 2) وَبِشَرْطٍ أَوْ صِفَةٍ لَيْسَا بِعِلَّةٍ: لَمْ يَتَكَرَّرْ بِتَكَرُّرِهِ. (4) وَلِلْفَوْرِ.",
+      "sub_items": [
+        {
+          "code": "383.1",
+          "mutairi_marker": "(1)",
+          "text": "حَقِيقَةٌ فِي الوُجُوبِ شَرْعًا.",
+          "children": []
+        },
+        {
+          "code": "383.2",
+          "mutairi_marker": "(2)",
+          "text": "وَلِتَكْرَارٍ حَسَبَ الإِمْكَانِ.",
+          "children": []
+        },
+        {
+          "code": "383.3",
+          "mutairi_marker": "(3)",
+          "text": "وَفِعْلُ المَرَّةِ بِالِالْتِزَامِ.",
+          "children": []
+        },
+        {
+          "code": "383.4",
+          "mutairi_marker": "",
+          "text": "وَمُعَلَّقٌ:",
+          "children": [
+            {
+              "code": "383.4.1",
+              "mutairi_marker": "1)",
+              "text": "بِمُسْتَحِيلٍ: لَيْسَ أَمْرًا.",
+              "children": []
+            },
+            {
+              "code": "383.4.2",
+              "mutairi_marker": "2)",
+              "text": "وَبِشَرْطٍ أَوْ صِفَةٍ لَيْسَا بِعِلَّةٍ: لَمْ يَتَكَرَّرْ بِتَكَرُّرِهِ.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "code": "383.5",
+          "mutairi_marker": "(4)",
+          "text": "وَلِلْفَوْرِ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 384,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        136
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "القضاء بالأمر الأول لا بأمر جديد",
+      "title": "القضاء بالأمر الأول في العبادة غير المقيدة بوقت أو المقيدة به بعد فواته",
+      "matn_text": "وَفِعْلُ عِبَادَةٍ: (1) لَمْ يُقَيَّدْ بِوَقْتٍ مُتَرَاخِيًا (2) أَوْ مُقَيَّدٌ بِهِ بَعْدَهُ = قَضَاءٌ بِالأَمْرِ الأَوَّلِ.",
+      "sub_items": [
+        {
+          "code": "384.1",
+          "mutairi_marker": "(1)",
+          "text": "لَمْ يُقَيَّدْ بِوَقْتٍ مُتَرَاخِيًا = قَضَاءٌ بِالأَمْرِ الأَوَّلِ.",
+          "children": []
+        },
+        {
+          "code": "384.2",
+          "mutairi_marker": "(2)",
+          "text": "أَوْ مُقَيَّدٌ بِهِ بَعْدَهُ = قَضَاءٌ بِالأَمْرِ الأَوَّلِ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 385,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمر بمعين وعكسه",
+      "title": "الأمر بمعيَّن نهيٌ عن ضده معنًى والعكس ولو تعدد الضد",
+      "matn_text": "وَالأَمْرُ بِمُعَيَّنٍ: نَهْيٌ عَنْ ضِدِّهِ مَعْنًى، وَكَذَا العَكْسُ، وَلَوْ تَعَدَّدَ ضِدٌّ.",
+      "sub_items": [
+        {
+          "code": "385.1",
+          "mutairi_marker": "",
+          "text": "الأمر بمعيَّن: وَالأَمْرُ بِمُعَيَّنٍ: نَهْيٌ عَنْ ضِدِّهِ مَعْنًى.",
+          "children": []
+        },
+        {
+          "code": "385.2",
+          "mutairi_marker": "",
+          "text": "العكس ولو تعدد الضد: وَكَذَا العَكْسُ، وَلَوْ تَعَدَّدَ ضِدٌّ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 386,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "إلحاق الندب بالإيجاب في كونه نهيًا عن ضده معنًى",
+      "matn_text": "وَنَدْبٌ: كَإِيجَابٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 387,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأوامر المقترنة بغيرها",
+      "title": "الأمر بعد حظر أو استئذان أو بماهية مخصوصة بعد سؤال تعليم يفيد الإباحة",
+      "matn_text": "وَالأَمْرُ بَعْدَ: (1) حَظْرٍ (2) أَوِ اسْتِئْذَانٍ (3) أَوْ بِمَاهِيَّةٍ مَخْصُوصَةٍ بَعْدَ سُؤَالِ تَعْلِيمٍ = لِلْإِبَاحَةِ.",
+      "sub_items": [
+        {
+          "code": "387.1",
+          "mutairi_marker": "(1)",
+          "text": "حَظْرٍ = لِلْإِبَاحَةِ.",
+          "children": []
+        },
+        {
+          "code": "387.2",
+          "mutairi_marker": "(2)",
+          "text": "أَوِ اسْتِئْذَانٍ = لِلْإِبَاحَةِ.",
+          "children": []
+        },
+        {
+          "code": "387.3",
+          "mutairi_marker": "(3)",
+          "text": "أَوْ بِمَاهِيَّةٍ مَخْصُوصَةٍ بَعْدَ سُؤَالِ تَعْلِيمٍ = لِلْإِبَاحَةِ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 388,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "النهي بعد الأمر",
+      "title": "دلالة النهي بعد الأمر على التحريم",
+      "matn_text": "وَنَهْيٌ بَعْدَ أَمْرٍ: لِلتَّحْرِيمِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 389,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمر الذي بلفظ الخبر كالأمر الصريح",
+      "title": "الخبر الذي بمعنى الأمر كالأمر الصريح",
+      "matn_text": "وَكَأَمْرٍ: خَبَرٌ بِمَعْنَاهُ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 390,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمر بالأمر بالشيء",
+      "title": "الأمر بالأمر بالشيء ليس أمرًا به وتطبيقه في آية أخذ الصدقة",
+      "matn_text": "وَأَمْرٌ بِأَمْرٍ بِشَيْءٍ: لَيْسَ أَمْرًا بِهِ. وَ ﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً﴾: لَيْسَ أَمْرًا لَهُمْ بِإِعْطَاءٍ.",
+      "sub_items": [
+        {
+          "code": "390.1",
+          "mutairi_marker": "",
+          "text": "القاعدة: وَأَمْرٌ بِأَمْرٍ بِشَيْءٍ: لَيْسَ أَمْرًا بِهِ.",
+          "children": []
+        },
+        {
+          "code": "390.2",
+          "mutairi_marker": "",
+          "text": "التطبيق: وَ ﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً﴾: لَيْسَ أَمْرًا لَهُمْ بِإِعْطَاءٍ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 391,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمر بصفة في الفعل",
+      "title": "الأمر بصفةٍ في الفعل أمرٌ بالموصوف",
+      "matn_text": "وَأَمْرٌ بِصِفَةٍ: أَمْرٌ بِالمَوْصُوفِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 392,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        137
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمر بفعل مطلق",
+      "title": "حكم الأمر المطلق ببيع وتناوله للبيع بغبن فاحش مع الصحة وضمان النقص",
+      "matn_text": "وَأَمْرٌ مُطْلَقٌ بِبَيْعٍ: يَتَنَاوَلُهُ وَلَوْ بِغَبْنٍ فَاحِشٍ، وَيَصِحُّ، وَيَضْمَنُ النَّقْصَ.",
+      "sub_items": [
+        {
+          "code": "392.1",
+          "mutairi_marker": "",
+          "text": "يَتَنَاوَلُهُ وَلَوْ بِغَبْنٍ فَاحِشٍ.",
+          "children": []
+        },
+        {
+          "code": "392.2",
+          "mutairi_marker": "",
+          "text": "وَيَصِحُّ.",
+          "children": []
+        },
+        {
+          "code": "392.3",
+          "mutairi_marker": "",
+          "text": "وَيَضْمَنُ النَّقْصَ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 393,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في الأمر — فصل",
+      "printed_pages": [
+        138,
+        139
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الأمران المتعاقبان لهما حالتان: أ. أن يكونا بلا عطف وهو قسمان: 1. كون المأمور بهما مختلفين / 2. كون المأمور بهما متماثلين / ب. أن يكونا بعطف وهو قسمان: 1. كون المأمور بهما مختلفين / 2. كون المأمور بهما متماثلين وهو نوعان: الأول: أن العطف لا يقبل التكرار / الثاني: أن العطف يقبل التكرار",
+      "title": "أحكام الأمرين المتعاقبين بلا عطف وبعطف (التأسيس والتأكيد)",
+      "matn_text": "وَالأَمْرَانِ المُتَعَاقِبَانِ: (1) بِلَا عَطْفٍ: 1) إِنِ اخْتَلَفَا: عُمِلَ بِهِمَا. 2) وَإِلَّا: 1 - وَلَمْ يَقْبَلِ التَّكْرَارَ = 2 - أَوْ قَبِلَ: 1. وَمَنَعَتِ العَادَةُ = 2. أَوْ عُرِّفَ ثَانٍ = 3. أَوْ بَيْنَ آمِرٍ وَمَأْمُورٍ عَهْدٌ ذِهْنِيٌّ = فَتَأْكِيدٌ. 4. وَإِلَّا: فَتَأْسِيسٌ، كَبَعْدِ امْتِثَالٍ. (2) وَبِهِ: 1) إِنِ اخْتَلَفَا: عُمِلَ بِهِمَا. 2) وَإِلَّا: 1 - وَلَمْ يَقْبَلْ التَّكْرَارَ: فَتَأْكِيدٌ. 2 - وَإِنْ قَبِلَ: 1. وَلَمْ تَمْنَعْ عَادَةٌ وَلَا عُرِّفَ ثَانٍ: فَتَأْسِيسٌ. 2. وَإِنْ مَنَعَتْ عَادَةٌ: تَعَارَضَا، وَإِلَّا رُجِّحَ فِي قَوْلٍ: التَّأْسِيسُ. 3. وَإِلَّا: وَعُرِّفَ ثَانٍ: فَتَأْكِيدٌ.",
+      "sub_items": [
+        {
+          "code": "393.1",
+          "mutairi_marker": "(1)",
+          "text": "بِلَا عَطْفٍ:",
+          "children": [
+            {
+              "code": "393.1.1",
+              "mutairi_marker": "1)",
+              "text": "إِنِ اخْتَلَفَا: عُمِلَ بِهِمَا.",
+              "children": []
+            },
+            {
+              "code": "393.1.2",
+              "mutairi_marker": "2)",
+              "text": "وَإِلَّا:",
+              "children": [
+                {
+                  "code": "393.1.2.1",
+                  "mutairi_marker": "1 -",
+                  "text": "وَلَمْ يَقْبَلِ التَّكْرَارَ = فَتَأْكِيدٌ.",
+                  "children": []
+                },
+                {
+                  "code": "393.1.2.2",
+                  "mutairi_marker": "2 -",
+                  "text": "أَوْ قَبِلَ:",
+                  "children": [
+                    {
+                      "code": "393.1.2.2.1",
+                      "mutairi_marker": "1.",
+                      "text": "وَمَنَعَتِ العَادَةُ = فَتَأْكِيدٌ.",
+                      "children": []
+                    },
+                    {
+                      "code": "393.1.2.2.2",
+                      "mutairi_marker": "2.",
+                      "text": "أَوْ عُرِّفَ ثَانٍ = فَتَأْكِيدٌ.",
+                      "children": []
+                    },
+                    {
+                      "code": "393.1.2.2.3",
+                      "mutairi_marker": "3.",
+                      "text": "أَوْ بَيْنَ آمِرٍ وَمَأْمُورٍ عَهْدٌ ذِهْنِيٌّ = فَتَأْكِيدٌ.",
+                      "children": []
+                    },
+                    {
+                      "code": "393.1.2.2.4",
+                      "mutairi_marker": "4.",
+                      "text": "وَإِلَّا: فَتَأْسِيسٌ، كَبَعْدِ امْتِثَالٍ.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "393.2",
+          "mutairi_marker": "(2)",
+          "text": "وَبِهِ:",
+          "children": [
+            {
+              "code": "393.2.1",
+              "mutairi_marker": "1)",
+              "text": "إِنِ اخْتَلَفَا: عُمِلَ بِهِمَا.",
+              "children": []
+            },
+            {
+              "code": "393.2.2",
+              "mutairi_marker": "2)",
+              "text": "وَإِلَّا:",
+              "children": [
+                {
+                  "code": "393.2.2.1",
+                  "mutairi_marker": "1 -",
+                  "text": "وَلَمْ يَقْبَلْ التَّكْرَارَ: فَتَأْكِيدٌ.",
+                  "children": []
+                },
+                {
+                  "code": "393.2.2.2",
+                  "mutairi_marker": "2 -",
+                  "text": "وَإِنْ قَبِلَ:",
+                  "children": [
+                    {
+                      "code": "393.2.2.2.1",
+                      "mutairi_marker": "1.",
+                      "text": "وَلَمْ تَمْنَعْ عَادَةٌ وَلَا عُرِّفَ ثَانٍ: فَتَأْسِيسٌ.",
+                      "children": []
+                    },
+                    {
+                      "code": "393.2.2.2.2",
+                      "mutairi_marker": "2.",
+                      "text": "وَإِنْ مَنَعَتْ عَادَةٌ: تَعَارَضَا، وَإِلَّا رُجِّحَ فِي قَوْلٍ: التَّأْسِيسُ.",
+                      "children": []
+                    },
+                    {
+                      "code": "393.2.2.2.3",
+                      "mutairi_marker": "3.",
+                      "text": "وَإِلَّا: وَعُرِّفَ ثَانٍ: فَتَأْكِيدٌ.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 394,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        140
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "النهي مقابل للأمر",
+      "title": "مقابلة النهي للأمر في كل حاله",
+      "matn_text": "النَّهْيُ: مُقَابِلٌ لِلْأَمْرِ فِي كُلِّ حَالِهِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 395,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        140
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "صيغة النهي",
+      "title": "صيغة النهي الموضوعة له",
+      "matn_text": "وَصِيغَتُهُ: «لَا تَفْعَلْ».",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 396,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        140,
+        141
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "معاني النهي",
+      "title": "المعاني التي ترد لها صيغة النهي (خمسة عشر معنًى)",
+      "matn_text": "وَتَرِدُ: (1) لِتَحْرِيمٍ. (2) وَكَرَاهَةٍ. (3) وَتَحْقِيرٍ. (4) وَبَيَانِ العَاقِبَةِ. (5) وَدُعَاءٍ. (6) وَيَأْسٍ. (7) وَإِرْشَادٍ. (8) وَأَدَبٍ. (9) وَتَهْدِيدٍ. (10) وَإِبَاحَةِ التَّرْكِ. (11) وَالْتِمَاسٍ. (12) وَتَصَبُّرٍ. (13) وَإِيقَاعِ أَمْنٍ. (14) وَتَسْوِيَةٍ. (15) وَتَحْذِيرٍ.",
+      "sub_items": [
+        {
+          "code": "396.1",
+          "mutairi_marker": "(1)",
+          "text": "لِتَحْرِيمٍ.",
+          "children": []
+        },
+        {
+          "code": "396.2",
+          "mutairi_marker": "(2)",
+          "text": "وَكَرَاهَةٍ.",
+          "children": []
+        },
+        {
+          "code": "396.3",
+          "mutairi_marker": "(3)",
+          "text": "وَتَحْقِيرٍ.",
+          "children": []
+        },
+        {
+          "code": "396.4",
+          "mutairi_marker": "(4)",
+          "text": "وَبَيَانِ العَاقِبَةِ.",
+          "children": []
+        },
+        {
+          "code": "396.5",
+          "mutairi_marker": "(5)",
+          "text": "وَدُعَاءٍ.",
+          "children": []
+        },
+        {
+          "code": "396.6",
+          "mutairi_marker": "(6)",
+          "text": "وَيَأْسٍ.",
+          "children": []
+        },
+        {
+          "code": "396.7",
+          "mutairi_marker": "(7)",
+          "text": "وَإِرْشَادٍ.",
+          "children": []
+        },
+        {
+          "code": "396.8",
+          "mutairi_marker": "(8)",
+          "text": "وَأَدَبٍ.",
+          "children": []
+        },
+        {
+          "code": "396.9",
+          "mutairi_marker": "(9)",
+          "text": "وَتَهْدِيدٍ.",
+          "children": []
+        },
+        {
+          "code": "396.10",
+          "mutairi_marker": "(10)",
+          "text": "وَإِبَاحَةِ التَّرْكِ.",
+          "children": []
+        },
+        {
+          "code": "396.11",
+          "mutairi_marker": "(11)",
+          "text": "وَالْتِمَاسٍ.",
+          "children": []
+        },
+        {
+          "code": "396.12",
+          "mutairi_marker": "(12)",
+          "text": "وَتَصَبُّرٍ.",
+          "children": []
+        },
+        {
+          "code": "396.13",
+          "mutairi_marker": "(13)",
+          "text": "وَإِيقَاعِ أَمْنٍ.",
+          "children": []
+        },
+        {
+          "code": "396.14",
+          "mutairi_marker": "(14)",
+          "text": "وَتَسْوِيَةٍ.",
+          "children": []
+        },
+        {
+          "code": "396.15",
+          "mutairi_marker": "(15)",
+          "text": "وَتَحْذِيرٍ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 397,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        141
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "صيغة النهي المجرد",
+      "title": "دلالة صيغة النهي المجردة عن القرينة على التحريم",
+      "matn_text": "فَإِنْ تَجَرَّدَتْ: فَلِتَحْرِيمٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 398,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        141
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "النهي عن الشيء لعينه / النهي عن الشيء لوصفه / النهي لمعنى في غير المنهي عنه",
+      "title": "اقتضاء النهي المطلق الفساد شرعًا (لعينه أو لوصفه أو لمعنى في غيره) والاستثناء منه لحق آدمي",
+      "matn_text": "وَمُطْلَقَةً عَنْ شَيْءٍ: (1) لِعَيْنِهِ (2) أَوْ وَصْفِهِ = يَقْتَضِي فَسَادَهُ شَرْعًا. (3) وَكَذَا لِمَعْنًى فِي غَيْرِهِ، كَبَيْعٍ بَعْدَ نِدَاءِ جُمُعَةٍ. لَا: عَنْ غَيْرِهِ لِحَقِّ آدَمِيٍّ، كَتَلَقٍّ، وَنَجْشٍ، وَسَوْمٍ، وَخِطْبَةٍ، وَتَدْلِيسٍ: فَيَصِحُّ.",
+      "sub_items": [
+        {
+          "code": "398.1",
+          "mutairi_marker": "(1)",
+          "text": "لِعَيْنِهِ = يَقْتَضِي فَسَادَهُ شَرْعًا.",
+          "children": []
+        },
+        {
+          "code": "398.2",
+          "mutairi_marker": "(2)",
+          "text": "أَوْ وَصْفِهِ = يَقْتَضِي فَسَادَهُ شَرْعًا.",
+          "children": []
+        },
+        {
+          "code": "398.3",
+          "mutairi_marker": "(3)",
+          "text": "وَكَذَا لِمَعْنًى فِي غَيْرِهِ، كَبَيْعٍ بَعْدَ نِدَاءِ جُمُعَةٍ.",
+          "children": []
+        },
+        {
+          "code": "398.4",
+          "mutairi_marker": "",
+          "text": "المستثنى: لَا: عَنْ غَيْرِهِ لِحَقِّ آدَمِيٍّ، كَتَلَقٍّ، وَنَجْشٍ، وَسَوْمٍ، وَخِطْبَةٍ، وَتَدْلِيسٍ: فَيَصِحُّ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 399,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        142
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "النهي يقتضي الفور والدوام",
+      "title": "اقتضاء النهي الفور والدوام",
+      "matn_text": "وَالنَّهْيُ يَقْتَضِي: (1) الفَوْرَ. (2) وَالدَّوَامَ.",
+      "sub_items": [
+        {
+          "code": "399.1",
+          "mutairi_marker": "(1)",
+          "text": "الفَوْرَ.",
+          "children": []
+        },
+        {
+          "code": "399.2",
+          "mutairi_marker": "(2)",
+          "text": "وَالدَّوَامَ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 400,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        142
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "صيغة: «لا تفعله مرة»",
+      "title": "مقتضى صيغة «لا تفعله مرةً» في تكرار الترك",
+      "matn_text": "وَلَا تَفْعَلْهُ مَرَّةً. يَقْتَضِي تَكْرَارَ التَّرْكِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 401,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في النهي",
+      "printed_pages": [
+        142
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "متعلق النهي",
+      "title": "أقسام متعلَّق النهي (الواحد والمتعدد جمعًا وفرقًا وجميعًا)",
+      "matn_text": "وَيَكُونُ عَنْ: (1) وَاحِدٍ. (2) وَمُتَعَدِّدٍ: 1) جَمْعًا. 2) وَفَرْقًا. 3) وَجَمِيعًا.",
+      "sub_items": [
+        {
+          "code": "401.1",
+          "mutairi_marker": "(1)",
+          "text": "وَاحِدٍ.",
+          "children": []
+        },
+        {
+          "code": "401.2",
+          "mutairi_marker": "(2)",
+          "text": "وَمُتَعَدِّدٍ:",
+          "children": [
+            {
+              "code": "401.2.1",
+              "mutairi_marker": "1)",
+              "text": "جَمْعًا.",
+              "children": []
+            },
+            {
+              "code": "401.2.2",
+              "mutairi_marker": "2)",
+              "text": "وَفَرْقًا.",
+              "children": []
+            },
+            {
+              "code": "401.2.3",
+              "mutairi_marker": "3)",
+              "text": "وَجَمِيعًا.",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 402,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        143
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "العام اصطلاحًا",
+      "title": "تعريف «العام» اصطلاحًا",
+      "matn_text": "العَامُّ: لَفْظٌ دَالٌّ عَلَى جَمِيعِ أَجْزَاءِ مَاهِيَّةِ مَدْلُولِهِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 403,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        143
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "المجاز يعم بصيغته",
+      "title": "كون العام مجازًا (جريان العموم في المجاز)",
+      "matn_text": "وَيَكُونُ: مَجَازًا.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 404,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        143
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الخاص اصطلاحًا",
+      "title": "تعريف «الخاص» اصطلاحًا",
+      "matn_text": "وَالخَاصُّ: مَا دَلَّ وَلَيْسَ بِعَامٍّ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 405,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        143
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "أقسام العام والخاص بحسب المراتب علوًا ونزولًا وتوسطًا",
+      "title": "مراتب العام والخاص علوًا ونزولًا وتوسطًا (العام والخاص النسبي)",
+      "matn_text": "وَلَا: (1) أَعَمَّ: مِنْ مُتَصَوَّرٍ. (2) وَأَخَصَّ: مِنْ عَلَمِ الشَّخْصِ. (3) وَكَحَيَوَانٍ: 1) عَامٌّ 2) خَاصٌّ = نِسْبِيٌّ.",
+      "sub_items": [
+        {
+          "code": "405.1",
+          "mutairi_marker": "(1)",
+          "text": "أَعَمَّ: مِنْ مُتَصَوَّرٍ.",
+          "children": []
+        },
+        {
+          "code": "405.2",
+          "mutairi_marker": "(2)",
+          "text": "وَأَخَصَّ: مِنْ عَلَمِ الشَّخْصِ.",
+          "children": []
+        },
+        {
+          "code": "405.3",
+          "mutairi_marker": "(3)",
+          "text": "وَكَحَيَوَانٍ:",
+          "children": [
+            {
+              "code": "405.3.1",
+              "mutairi_marker": "1)",
+              "text": "عَامٌّ = نِسْبِيٌّ.",
+              "children": []
+            },
+            {
+              "code": "405.3.2",
+              "mutairi_marker": "2)",
+              "text": "خَاصٌّ = نِسْبِيٌّ.",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 406,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        143
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "صفة اللفظ وصفة المعنى",
+      "title": "التفريق الاصطلاحي بين وصف اللفظ بـ«عام وخاص» ووصف المعنى بـ«أعم وأخص»",
+      "matn_text": "وَيُقَالُ (1) لِلَّفْظِ: «عَامٌّ وَخَاصٌّ». (2) وَلِلْمَعْنَى: «أَعَمُّ وَأَخَصُّ».",
+      "sub_items": [
+        {
+          "code": "406.1",
+          "mutairi_marker": "(1)",
+          "text": "لِلَّفْظِ: «عَامٌّ وَخَاصٌّ».",
+          "children": []
+        },
+        {
+          "code": "406.2",
+          "mutairi_marker": "(2)",
+          "text": "وَلِلْمَعْنَى: «أَعَمُّ وَأَخَصُّ».",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 407,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        144
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "العموم من عوارض الألفاظ والمعاني",
+      "title": "كون العموم من عوارض الألفاظ حقيقةً ومن عوارض المعاني في قولٍ",
+      "matn_text": "وَالعُمُومُ - بِمَعْنَى الشَّرِكَةِ فِي المَفْهُومِ -: (1) مِنْ عَوَارِضِ الأَلْفَاظِ حَقِيقَةً. (2) وَكَذَا: المَعَانِي فِي قَوْلٍ.",
+      "sub_items": [
+        {
+          "code": "407.1",
+          "mutairi_marker": "(1)",
+          "text": "مِنْ عَوَارِضِ الأَلْفَاظِ حَقِيقَةً.",
+          "children": []
+        },
+        {
+          "code": "407.2",
+          "mutairi_marker": "(2)",
+          "text": "وَكَذَا: المَعَانِي فِي قَوْلٍ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 408,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        144
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "للعموم صيغة خاصة به",
+      "title": "ثبوت صيغة تخص العموم حقيقةً فيه ومجازًا في الخصوص",
+      "matn_text": "وَلِلْعُمُومِ: صِيغَةٌ تَخُصُّهُ: (1) حَقِيقَةٌ: فِيهِ. (2) مَجَازٌ: فِي الخُصُوصِ.",
+      "sub_items": [
+        {
+          "code": "408.1",
+          "mutairi_marker": "(1)",
+          "text": "حَقِيقَةٌ: فِيهِ.",
+          "children": []
+        },
+        {
+          "code": "408.2",
+          "mutairi_marker": "(2)",
+          "text": "مَجَازٌ: فِي الخُصُوصِ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 409,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        144
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "مدلول العموم",
+      "title": "مدلول العموم (كونه كليةً لا كليًّا ولا كلًّا)",
+      "matn_text": "وَمَدْلُولُهُ: كُلِّيَّةٌ. أَيْ: مَحْكُومٌ فِيهِ عَلَى كُلِّ فَرْدٍ مُطَابَقَةً إِثْبَاتًا وَسَلْبًا. لَا: كُلِّيٌّ. وَلَا: كُلٌّ.",
+      "sub_items": [
+        {
+          "code": "409.1",
+          "mutairi_marker": "",
+          "text": "وَمَدْلُولُهُ: كُلِّيَّةٌ. أَيْ: مَحْكُومٌ فِيهِ عَلَى كُلِّ فَرْدٍ مُطَابَقَةً إِثْبَاتًا وَسَلْبًا.",
+          "children": []
+        },
+        {
+          "code": "409.2",
+          "mutairi_marker": "",
+          "text": "لَا: كُلِّيٌّ.",
+          "children": []
+        },
+        {
+          "code": "409.3",
+          "mutairi_marker": "",
+          "text": "وَلَا: كُلٌّ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 410,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        144
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "دلالة العموم",
+      "title": "دلالة العموم على أصل المعنى قطعية وعلى كل فرد بخصوصه بلا قرينة ظنية",
+      "matn_text": "وَدَلَالَتُهُ: (1) عَلَى أَصْلِ المَعْنَى: قَطْعِيَّةٌ. (2) وَعَلَى كُلِّ فَرْدٍ بِخُصُوصِهِ بِلَا قَرِينَةٍ: ظَنِّيَّةٌ.",
+      "sub_items": [
+        {
+          "code": "410.1",
+          "mutairi_marker": "(1)",
+          "text": "عَلَى أَصْلِ المَعْنَى: قَطْعِيَّةٌ.",
+          "children": []
+        },
+        {
+          "code": "410.2",
+          "mutairi_marker": "(2)",
+          "text": "وَعَلَى كُلِّ فَرْدٍ بِخُصُوصِهِ بِلَا قَرِينَةٍ: ظَنِّيَّةٌ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 411,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        145
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "عموم الأشخاص يعم متعلقاته",
+      "title": "استلزام عموم الأشخاص عمومَ الأحوال والأزمنة والبقاع والمتعلقات",
+      "matn_text": "وَعُمُومُ الأَشْخَاصِ: يَسْتَلْزِمُ عُمُومَ: الأَحْوَالِ، وَالأَزْمِنَةِ، وَالبِقَاعِ، وَالمُتَعَلَّقَاتِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 412,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        145,
+        146,
+        147,
+        148
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "صيغ العموم",
+      "title": "صيغ العموم التسع وأحكامها وشروطها",
+      "matn_text": "وَصِيَغُهُ: (1) اسْمُ: شَرْطٍ وَاسْتِفْهَامٍ، كَـ: 1) «مَنْ»: فِي عَاقِلٍ. 2) وَ«مَا»: فِي غَيْرِهِ. 3) وَ«أَيْنَ» = 4) وَ«أَنَّى» = 5) وَ«حَيْثُ» = لِلْمَكَانِ. 6) وَ«مَتَى» لِزَمَانٍ مُبْهَمٍ. 7) وَ«أَيٌّ» لِلْكُلِّ. وَتَعُمُّ: «مَنْ» وَ«أَيٌّ» المُضَافَةُ إِلَى الشَّخْصِ: ضَمِيرَهُمَا، فَاعِلًا أَوْ مَفْعُولًا. (2) وَمَوْصُولٌ. (3) وَ«كُلٌّ». (4) وَ«جَمِيعٌ». 1) وَنَحْوُهُمَا. 2) وَ«مَعْشَرٌ». 3) وَ«مَعَاشِرُ». 4) وَ«عَامَّةٌ». 5) وَ«كَافَّةٌ». 6) وَ«قَاطِبَةٌ». (5) وَجَمْعٌ مُطْلَقًا مُعَرَّفٌ: 1) بِلَامٍ. 2) أَوْ إِضَافَةٍ. (6) وَاسْمُ جِنْسٍ مُعَرَّفٌ تَعْرِيفَ جِنْسٍ. لَا: مَعَ قَرِينَةِ عَهْدٍ، وَيَعُمُّ مَعَ جَهْلِهَا. وَإِنْ عَارَضَ الِاسْتِغْرَاقَ: 1) عُرْفٌ. 2) أَوِ احْتِمَالُ تَعْرِيفِ جِنْسٍ: = لَمْ يَعُمَّ. (7) وَمُفْرَدٌ مُحَلًّى بِلَامٍ غَيْرِ عَهْدِيَّةٍ لَفْظًا. (8) وَمُفْرَدٌ مُضَافٌ لِمَعْرِفَةٍ. (9) وَنَكِرَةٌ فِي: 1) نَفْيٍ 2) وَنَهْيٍ وَضْعًا. 1 - نَصًّا. 2 - وَظَاهِرًا. 3) وَإِثْبَاتٍ لِامْتِنَانٍ. 4) وَفِي اسْتِفْهَامٍ إِنْكَارِيٍّ. 5) وَشَرْطٍ.",
+      "sub_items": [
+        {
+          "code": "412.1",
+          "mutairi_marker": "(1)",
+          "text": "اسْمُ: شَرْطٍ وَاسْتِفْهَامٍ، كَـ:",
+          "children": [
+            {
+              "code": "412.1.1",
+              "mutairi_marker": "1)",
+              "text": "«مَنْ»: فِي عَاقِلٍ.",
+              "children": []
+            },
+            {
+              "code": "412.1.2",
+              "mutairi_marker": "2)",
+              "text": "وَ«مَا»: فِي غَيْرِهِ.",
+              "children": []
+            },
+            {
+              "code": "412.1.3",
+              "mutairi_marker": "3)",
+              "text": "وَ«أَيْنَ» = لِلْمَكَانِ.",
+              "children": []
+            },
+            {
+              "code": "412.1.4",
+              "mutairi_marker": "4)",
+              "text": "وَ«أَنَّى» = لِلْمَكَانِ.",
+              "children": []
+            },
+            {
+              "code": "412.1.5",
+              "mutairi_marker": "5)",
+              "text": "وَ«حَيْثُ» = لِلْمَكَانِ.",
+              "children": []
+            },
+            {
+              "code": "412.1.6",
+              "mutairi_marker": "6)",
+              "text": "وَ«مَتَى» لِزَمَانٍ مُبْهَمٍ.",
+              "children": []
+            },
+            {
+              "code": "412.1.7",
+              "mutairi_marker": "7)",
+              "text": "وَ«أَيٌّ» لِلْكُلِّ.",
+              "children": []
+            },
+            {
+              "code": "412.1.8",
+              "mutairi_marker": "",
+              "text": "وَتَعُمُّ: «مَنْ» وَ«أَيٌّ» المُضَافَةُ إِلَى الشَّخْصِ: ضَمِيرَهُمَا، فَاعِلًا أَوْ مَفْعُولًا.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "code": "412.2",
+          "mutairi_marker": "(2)",
+          "text": "وَمَوْصُولٌ.",
+          "children": []
+        },
+        {
+          "code": "412.3",
+          "mutairi_marker": "(3)",
+          "text": "وَ«كُلٌّ».",
+          "children": []
+        },
+        {
+          "code": "412.4",
+          "mutairi_marker": "(4)",
+          "text": "وَ«جَمِيعٌ».",
+          "children": [
+            {
+              "code": "412.4.1",
+              "mutairi_marker": "1)",
+              "text": "وَنَحْوُهُمَا.",
+              "children": []
+            },
+            {
+              "code": "412.4.2",
+              "mutairi_marker": "2)",
+              "text": "وَ«مَعْشَرٌ».",
+              "children": []
+            },
+            {
+              "code": "412.4.3",
+              "mutairi_marker": "3)",
+              "text": "وَ«مَعَاشِرُ».",
+              "children": []
+            },
+            {
+              "code": "412.4.4",
+              "mutairi_marker": "4)",
+              "text": "وَ«عَامَّةٌ».",
+              "children": []
+            },
+            {
+              "code": "412.4.5",
+              "mutairi_marker": "5)",
+              "text": "وَ«كَافَّةٌ».",
+              "children": []
+            },
+            {
+              "code": "412.4.6",
+              "mutairi_marker": "6)",
+              "text": "وَ«قَاطِبَةٌ».",
+              "children": []
+            }
+          ]
+        },
+        {
+          "code": "412.5",
+          "mutairi_marker": "(5)",
+          "text": "وَجَمْعٌ مُطْلَقًا مُعَرَّفٌ:",
+          "children": [
+            {
+              "code": "412.5.1",
+              "mutairi_marker": "1)",
+              "text": "بِلَامٍ.",
+              "children": []
+            },
+            {
+              "code": "412.5.2",
+              "mutairi_marker": "2)",
+              "text": "أَوْ إِضَافَةٍ.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "code": "412.6",
+          "mutairi_marker": "(6)",
+          "text": "وَاسْمُ جِنْسٍ مُعَرَّفٌ تَعْرِيفَ جِنْسٍ. لَا: مَعَ قَرِينَةِ عَهْدٍ، وَيَعُمُّ مَعَ جَهْلِهَا. وَإِنْ عَارَضَ الِاسْتِغْرَاقَ:",
+          "children": [
+            {
+              "code": "412.6.1",
+              "mutairi_marker": "1)",
+              "text": "عُرْفٌ = لَمْ يَعُمَّ.",
+              "children": []
+            },
+            {
+              "code": "412.6.2",
+              "mutairi_marker": "2)",
+              "text": "أَوِ احْتِمَالُ تَعْرِيفِ جِنْسٍ: = لَمْ يَعُمَّ.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "code": "412.7",
+          "mutairi_marker": "(7)",
+          "text": "وَمُفْرَدٌ مُحَلًّى بِلَامٍ غَيْرِ عَهْدِيَّةٍ لَفْظًا.",
+          "children": []
+        },
+        {
+          "code": "412.8",
+          "mutairi_marker": "(8)",
+          "text": "وَمُفْرَدٌ مُضَافٌ لِمَعْرِفَةٍ.",
+          "children": []
+        },
+        {
+          "code": "412.9",
+          "mutairi_marker": "(9)",
+          "text": "وَنَكِرَةٌ فِي:",
+          "children": [
+            {
+              "code": "412.9.1",
+              "mutairi_marker": "1)",
+              "text": "نَفْيٍ (وَضْعًا)",
+              "children": []
+            },
+            {
+              "code": "412.9.2",
+              "mutairi_marker": "2)",
+              "text": "وَنَهْيٍ، وَضْعًا:",
+              "children": [
+                {
+                  "code": "412.9.2.1",
+                  "mutairi_marker": "1 -",
+                  "text": "نَصًّا.",
+                  "children": []
+                },
+                {
+                  "code": "412.9.2.2",
+                  "mutairi_marker": "2 -",
+                  "text": "وَظَاهِرًا.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "code": "412.9.3",
+              "mutairi_marker": "3)",
+              "text": "وَإِثْبَاتٍ لِامْتِنَانٍ.",
+              "children": []
+            },
+            {
+              "code": "412.9.4",
+              "mutairi_marker": "4)",
+              "text": "وَفِي اسْتِفْهَامٍ إِنْكَارِيٍّ.",
+              "children": []
+            },
+            {
+              "code": "412.9.5",
+              "mutairi_marker": "5)",
+              "text": "وَشَرْطٍ.",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 413,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        148
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "عموم الجمع المنكر",
+      "title": "عدم عموم الجمع المنكَّر غير المضاف",
+      "matn_text": "وَلَا يَعُمُّ جَمْعٌ مُنَكَّرٌ غَيْرُ مُضَافٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 414,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        148
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "أقل الجمع ثلاثة حقيقة",
+      "title": "حمل الجمع المنكر على أقل الجمع وأنه ثلاثةٌ حقيقةً",
+      "matn_text": "وَيُحْمَلُ عَلَى أَقَلِّ جَمْعٍ، وَهُوَ: ثَلَاثَةٌ حَقِيقَةً.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 415,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        148
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "ما لا يحمل على أقل الجمع",
+      "title": "المستثنيات مما يُحمل على أقل الجمع",
+      "matn_text": "وَالمُرَادُ غَيْرُ: (1) لَفْظِ: «جَمْعٍ». (2) وَ«نَحْنُ». (3) وَنَحْوِ: 1) «قُلْنَا». 2) وَ«قُلُوبُكُمَا». مِمَّا فِي الإِنْسَانِ مِنْهُ وَاحِدٌ.",
+      "sub_items": [
+        {
+          "code": "415.1",
+          "mutairi_marker": "(1)",
+          "text": "لَفْظِ: «جَمْعٍ».",
+          "children": []
+        },
+        {
+          "code": "415.2",
+          "mutairi_marker": "(2)",
+          "text": "وَ«نَحْنُ».",
+          "children": []
+        },
+        {
+          "code": "415.3",
+          "mutairi_marker": "(3)",
+          "text": "وَنَحْوِ:",
+          "children": [
+            {
+              "code": "415.3.1",
+              "mutairi_marker": "1)",
+              "text": "«قُلْنَا».",
+              "children": []
+            },
+            {
+              "code": "415.3.2",
+              "mutairi_marker": "2)",
+              "text": "وَ«قُلُوبُكُمَا». مِمَّا فِي الإِنْسَانِ مِنْهُ وَاحِدٌ.",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 416,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        148
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "الجماعة في الصلاة تتحقق باثنين",
+      "title": "أقل الجماعة في غير الصلاة ثلاثةٌ",
+      "matn_text": "وَأَقَلُّ الجَمَاعَةِ فِي غَيْرِ صَلَاةٍ: ثَلَاثَةٌ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 417,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        148
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "دليل عموم اللفظ",
+      "title": "معيار العموم ودليله (صحة الاستثناء من غير عدد)",
+      "matn_text": "وَمِعْيَارُ العُمُومِ: صِحَّةُ الِاسْتِثْنَاءِ مِنْ غَيْرِ عَدَدٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 418,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص",
+      "printed_pages": [
+        148
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "معنى سائر الشيء",
+      "title": "فائدة في معنى «سائر الشيء» (بمعنى باقيه)",
+      "matn_text": "فَائِدَةٌ: سَائِرُ الشَّيْءِ بِمَعْنَى بَاقِيهِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 419,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في العام المخصوص والعام الذي أريد به الخصوص",
+      "printed_pages": [
+        149
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "أحكام العام المخصوص",
+      "title": "أحكام العام المخصوص (الحقيقة والحجية وإرادة التناول والقرينة اللفظية)",
+      "matn_text": "العَامُّ بَعْدَ تَخْصِيصِهِ: حَقِيقَةٌ. وَهُوَ: حُجَّةٌ إِنْ خُصَّ بِمُبَيَّنٍ. وَعُمُومُهُ مُرَادٌ تَنَاوُلًا، لَا حُكْمًا. وَقَرِينَتُهُ لَفْظِيَّةٌ قَدْ تَنْفَكُّ.",
+      "sub_items": [
+        {
+          "code": "419.1",
+          "mutairi_marker": "",
+          "text": "العَامُّ بَعْدَ تَخْصِيصِهِ: حَقِيقَةٌ.",
+          "children": []
+        },
+        {
+          "code": "419.2",
+          "mutairi_marker": "",
+          "text": "وَهُوَ: حُجَّةٌ إِنْ خُصَّ بِمُبَيَّنٍ.",
+          "children": []
+        },
+        {
+          "code": "419.3",
+          "mutairi_marker": "",
+          "text": "وَعُمُومُهُ مُرَادٌ تَنَاوُلًا، لَا حُكْمًا.",
+          "children": []
+        },
+        {
+          "code": "419.4",
+          "mutairi_marker": "",
+          "text": "وَقَرِينَتُهُ لَفْظِيَّةٌ قَدْ تَنْفَكُّ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 420,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في العام المخصوص والعام الذي أريد به الخصوص",
+      "printed_pages": [
+        149
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "تعريف العام الذي أريد به الخصوص / أحكام العام الذي أريد به الخصوص",
+      "title": "تعريف العام الذي أريد به الخصوص وأحكامه وفروقه عن العام المخصوص",
+      "matn_text": "وَالعَامُّ الَّذِي أُرِيدَ بِهِ الخُصُوصُ: كُلِّيٌّ اسْتُعْمِلَ فِي جُزْئِيٍّ. وَمِنْ ثَمَّ كَانَ مَجَازًا، وَأَخَصُّ، وَعُمُومُهُ غَيْرُ مُرَادٍ، وَقَرِينَتُهُ عَقْلِيَّةٌ لَا تَنْفَكُّ.",
+      "sub_items": [
+        {
+          "code": "420.1",
+          "mutairi_marker": "",
+          "text": "التعريف: وَالعَامُّ الَّذِي أُرِيدَ بِهِ الخُصُوصُ: كُلِّيٌّ اسْتُعْمِلَ فِي جُزْئِيٍّ.",
+          "children": []
+        },
+        {
+          "code": "420.2",
+          "mutairi_marker": "",
+          "text": "الأحكام: وَمِنْ ثَمَّ كَانَ مَجَازًا، وَأَخَصُّ، وَعُمُومُهُ غَيْرُ مُرَادٍ، وَقَرِينَتُهُ عَقْلِيَّةٌ لَا تَنْفَكُّ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 421,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في العام المخصوص والعام الذي أريد به الخصوص",
+      "printed_pages": [
+        149,
+        150
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "جواب الشارع قسمان: أ. الجواب إن لم يكن مستقلاً بالسؤال / ب. الجواب الذي لو ورد ابتداء لأفاد العموم",
+      "title": "أقسام جواب الشارع عن السؤال وحكم ورود العام على سبب خاص بلا سؤال",
+      "matn_text": "وَالجَوَابُ: (1) لَا المُسْتَقِلُّ: تَابِعٌ لِسُؤَالٍ فِي عُمُومِهِ. وَفِي قَوْلٍ: وَخُصُوصِهِ. (2) وَالمُسْتَقِلُّ: 1) إِنْ سَاوَى السُّؤَالَ: تَابَعَهُ فِيمَا فِيهِ مِنْهُمَا. 2) وَإِنْ كَانَ أَخَصَّ: اخْتَصَّ بِهِ السُّؤَالُ. 3) وَإِنْ كَانَ أَعَمَّ: = أَوْ وَرَدَ عَامٌّ عَلَى سَبَبٍ خَاصٍّ بِلَا سُؤَالٍ: = اعْتُبِرَ عُمُومُهُ.",
+      "sub_items": [
+        {
+          "code": "421.1",
+          "mutairi_marker": "(1)",
+          "text": "لَا المُسْتَقِلُّ: تَابِعٌ لِسُؤَالٍ فِي عُمُومِهِ. وَفِي قَوْلٍ: وَخُصُوصِهِ.",
+          "children": [
+            {
+              "code": "421.1.1",
+              "mutairi_marker": "",
+              "text": "تَابِعٌ لِسُؤَالٍ فِي عُمُومِهِ.",
+              "children": []
+            },
+            {
+              "code": "421.1.2",
+              "mutairi_marker": "",
+              "text": "وَفِي قَوْلٍ: وَخُصُوصِهِ.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "code": "421.2",
+          "mutairi_marker": "(2)",
+          "text": "وَالمُسْتَقِلُّ:",
+          "children": [
+            {
+              "code": "421.2.1",
+              "mutairi_marker": "1)",
+              "text": "إِنْ سَاوَى السُّؤَالَ: تَابَعَهُ فِيمَا فِيهِ مِنْهُمَا.",
+              "children": []
+            },
+            {
+              "code": "421.2.2",
+              "mutairi_marker": "2)",
+              "text": "وَإِنْ كَانَ أَخَصَّ: اخْتَصَّ بِهِ السُّؤَالُ.",
+              "children": []
+            },
+            {
+              "code": "421.2.3",
+              "mutairi_marker": "3)",
+              "text": "وَإِنْ كَانَ أَعَمَّ، أَوْ وَرَدَ عَامٌّ عَلَى سَبَبٍ خَاصٍّ بِلَا سُؤَالٍ: اعْتُبِرَ عُمُومُهُ.",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 422,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في العام المخصوص والعام الذي أريد به الخصوص",
+      "printed_pages": [
+        150
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "صورة السبب لا تخص",
+      "title": "قطعية دخول صورة السبب وعدم تخصيصها بالاجتهاد",
+      "matn_text": "وَصُورَةُ السَّبَبِ: قَطْعِيَّةُ الدُّخُولِ فَلَا تُخَصُّ بِاجْتِهَادٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 423,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في العام المخصوص والعام الذي أريد به الخصوص",
+      "printed_pages": [
+        150
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "ما قيل: أنه لم يخص",
+      "title": "فائدة فيما قيل إنه عامٌّ في القرآن لم يُخَصَّ",
+      "matn_text": "فَائِدَةٌ: قِيلَ: لَيْسَ فِي القُرْآنِ عَامٌّ لَمْ يُخَصَّ إِلَّا: ﴿وَمَا مِنْ دَابَّةٍ﴾، ﴿وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ﴾.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 424,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص — فصل",
+      "printed_pages": [
+        151
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "ما يطلق على معانيه دفعة واحدة / إطلاق اللفظ على حقيقته ومجازه دفعة واحدة",
+      "title": "صحة إطلاق جمع المشترك ومثناه على معانيه وإطلاق اللفظ على حقيقته ومجازه الراجح أو المجازين المتساويين معًا",
+      "matn_text": "يَصِحُّ إِطْلَاقُ: (1) جَمْعِ المُشْتَرَكِ وَمُثَنَّاهُ كَمُفْرَدِهِ: عَلَى كُلِّ مَا لَهُ مَعًا. (2) وَاللَّفْظِ عَلَى حَقِيقَتِهِ وَمَجَازِهِ الرَّاجِحِ مَعًا: مَجَازًا. وَهُوَ: ظَاهِرٌ فِيهِمَا إِذْ لَا قَرِينَةَ: فَيُحْمَلُ عَلَيْهِمَا، كَعَامٍّ. وَإِنْ تَنَافَيَا - كَافْعَلْ، أَمْرًا وَتَهْدِيدًا -: امْتَنَعَ. وَأُلْحِقَ بِذَلِكَ: المَجَازَانِ المُتَسَاوِيَانِ.",
+      "sub_items": [
+        {
+          "code": "424.1",
+          "mutairi_marker": "(1)",
+          "text": "جَمْعِ المُشْتَرَكِ وَمُثَنَّاهُ كَمُفْرَدِهِ: عَلَى كُلِّ مَا لَهُ مَعًا.",
+          "children": []
+        },
+        {
+          "code": "424.2",
+          "mutairi_marker": "(2)",
+          "text": "وَاللَّفْظِ عَلَى حَقِيقَتِهِ وَمَجَازِهِ الرَّاجِحِ مَعًا: مَجَازًا.",
+          "children": [
+            {
+              "code": "424.2.1",
+              "mutairi_marker": "",
+              "text": "وَهُوَ: ظَاهِرٌ فِيهِمَا إِذْ لَا قَرِينَةَ: فَيُحْمَلُ عَلَيْهِمَا، كَعَامٍّ.",
+              "children": []
+            },
+            {
+              "code": "424.2.2",
+              "mutairi_marker": "",
+              "text": "وَإِنْ تَنَافَيَا - كَافْعَلْ، أَمْرًا وَتَهْدِيدًا -: امْتَنَعَ.",
+              "children": []
+            },
+            {
+              "code": "424.2.3",
+              "mutairi_marker": "",
+              "text": "وَأُلْحِقَ بِذَلِكَ: المَجَازَانِ المُتَسَاوِيَانِ.",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 425,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص — فصل",
+      "printed_pages": [
+        151
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "المقتضى والمضمر عامان",
+      "title": "عموم دلالة الاقتضاء والإضمار",
+      "matn_text": "وَدَلَالَةُ الِاقْتِضَاءِ وَالإِضْمَارِ: عَامَّةٌ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 426,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص — فصل",
+      "printed_pages": [
+        151
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "عموم الفعل المتعدي الذي حذف مفعوله",
+      "title": "عموم الفعل المتعدي المحذوف مفعوله في مفعولاته ومكانه وزمانه وقبول التخصيص فيه باطنًا",
+      "matn_text": "وَمِثْلُ: «لَا آكُلُ»، أَوْ: «إِنْ أَكَلْتُ فَعَبْدِي حُرٌّ». يَعُمُّ مَفْعُولَاتِهِ، فَيُقْبَلُ تَخْصِيصُهُ. فَلَوْ نَوَى مُعَيَّنًا: قُبِلَ بَاطِنًا. وَيَعُمُّ المَكَانَ وَالزَّمَانَ.",
+      "sub_items": [
+        {
+          "code": "426.1",
+          "mutairi_marker": "",
+          "text": "وَمِثْلُ: «لَا آكُلُ»، أَوْ: «إِنْ أَكَلْتُ فَعَبْدِي حُرٌّ». يَعُمُّ مَفْعُولَاتِهِ، فَيُقْبَلُ تَخْصِيصُهُ.",
+          "children": []
+        },
+        {
+          "code": "426.2",
+          "mutairi_marker": "",
+          "text": "فَلَوْ نَوَى مُعَيَّنًا: قُبِلَ بَاطِنًا.",
+          "children": []
+        },
+        {
+          "code": "426.3",
+          "mutairi_marker": "",
+          "text": "وَيَعُمُّ المَكَانَ وَالزَّمَانَ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 427,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص — فصل",
+      "printed_pages": [
+        151
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "تخصيص العموم بالنية",
+      "title": "قبول تخصيص العموم بالنية مطلقًا إذا ذُكر المفعول العام (مثل: لا آكل لحمًا)",
+      "matn_text": "فَلَوْ زَادَ لَحْمًا وَنَوَى مُعَيَّنًا: قُبِلَ مُطْلَقًا.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 428,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص — فصل",
+      "printed_pages": [
+        152
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "العام في شيء",
+      "title": "العام في شيء عامٌّ في متعلقاته",
+      "matn_text": "وَالعَامُّ فِي شَيْءٍ: عَامٌّ فِي مُتَعَلَّقَاتِهِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 429,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص — فصل",
+      "printed_pages": [
+        152
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "نفي المساواة بين الشيئين يقتضي نفي الاستواء في جميع الأمور",
+      "title": "إفادة نفي المساواة للعموم",
+      "matn_text": "وَنَفْيُ المُسَاوَاةِ: لِلْعُمُومِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 430,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "باب في العموم والخصوص — فصل",
+      "printed_pages": [
+        152
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "عموم المفهوم",
+      "title": "عموم المفهوم مطلقًا فيما سوى المنطوق وقبوله التخصيص حتى برفع كله",
+      "matn_text": "وَالمَفْهُومُ مُطْلَقًا: عَامٌّ فِيمَا سِوَى المَنْطُوقِ، يُخَصَّصُ بِمَا يُخَصَّصُ بِهِ العَامُّ. وَرَفْعُ كُلِّهِ: تَخْصِيصٌ أَيْضًا.",
+      "sub_items": [
+        {
+          "code": "430.1",
+          "mutairi_marker": "",
+          "text": "وَالمَفْهُومُ مُطْلَقًا: عَامٌّ فِيمَا سِوَى المَنْطُوقِ، يُخَصَّصُ بِمَا يُخَصَّصُ بِهِ العَامُّ.",
+          "children": []
+        },
+        {
+          "code": "430.2",
+          "mutairi_marker": "",
+          "text": "وَرَفْعُ كُلِّهِ: تَخْصِيصٌ أَيْضًا.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 431,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في عموم أفعال النبي ﷺ",
+      "printed_pages": [
+        153
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الفعل المثبت لا عموم له",
+      "title": "عدم عموم فعل النبي ﷺ لأقسامه وجهاته وتطبيقه في حديث الجمع في السفر",
+      "matn_text": "فِعْلُهُ ﷺ لَا يَعُمُّ أَقْسَامَهُ وَجِهَاتِهِ. «وَكَانَ ﷺ يَجْمَعُ بَيْنَ الصَّلَاتَيْنِ فِي السَّفَرِ»: لَا يَعُمُّ: (1) وَقْتَيْهِمَا. (2) وَلَا كُلَّ سَفَرٍ.",
+      "sub_items": [
+        {
+          "code": "431.1",
+          "mutairi_marker": "",
+          "text": "القاعدة: فِعْلُهُ ﷺ لَا يَعُمُّ أَقْسَامَهُ وَجِهَاتِهِ.",
+          "children": []
+        },
+        {
+          "code": "431.2",
+          "mutairi_marker": "",
+          "text": "المثال: «وَكَانَ ﷺ يَجْمَعُ بَيْنَ الصَّلَاتَيْنِ فِي السَّفَرِ»: لَا يَعُمُّ:",
+          "children": [
+            {
+              "code": "431.2.1",
+              "mutairi_marker": "(1)",
+              "text": "وَقْتَيْهِمَا.",
+              "children": []
+            },
+            {
+              "code": "431.2.2",
+              "mutairi_marker": "(2)",
+              "text": "وَلَا كُلَّ سَفَرٍ.",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 432,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في عموم أفعال النبي ﷺ",
+      "printed_pages": [
+        153
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "إفادة لفظة: «كَانَ»",
+      "title": "إفادة لفظة «كَانَ» لدوام الفعل وتكراره",
+      "matn_text": "وَ«كَانَ»: لِدَوَامِ الفِعْلِ وَتَكْرَارِهِ، فَتُفِيدُ: تَكَرُّرَهُ مِنْهُ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 433,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في عموم أفعال النبي ﷺ",
+      "printed_pages": [
+        153
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "فعله ﷺ لا عموم له بالنسبة إلى أمته",
+      "title": "عدم دخول الأمة في فعله ﷺ إلا بدليل قول أو قرينة تأسٍّ أو قياس",
+      "matn_text": "وَلَمْ تَدْخُلِ الأُمَّةُ بِفِعْلِهِ ﷺ، بَلْ بِدَلِيلٍ: (1) قَوْلٍ. (2) أَوْ قَرِينَةِ تَأَسٍّ. (3) أَوْ قِيَاسٍ عَلَى فِعْلِهِ.",
+      "sub_items": [
+        {
+          "code": "433.1",
+          "mutairi_marker": "(1)",
+          "text": "قَوْلٍ.",
+          "children": []
+        },
+        {
+          "code": "433.2",
+          "mutairi_marker": "(2)",
+          "text": "أَوْ قَرِينَةِ تَأَسٍّ.",
+          "children": []
+        },
+        {
+          "code": "433.3",
+          "mutairi_marker": "(3)",
+          "text": "أَوْ قِيَاسٍ عَلَى فِعْلِهِ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 434,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في عموم أفعال النبي ﷺ",
+      "printed_pages": [
+        153
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الخطاب يعم غير المخاطب",
+      "title": "تعدي الخطاب الخاص به ﷺ أو بالأمة أو بواحد منها إلى غير المخاطب إلا بدليل، وحكم تعدي فعله ﷺ",
+      "matn_text": "وَالخِطَابُ: (1) الخَاصُّ بِهِ (2) أَوْ بِالأُمَّةِ = لَا يَخْتَصُّ بِالمُخَاطَبِ إِلَّا بِدَلِيلٍ. (3) وَكَذَا خِطَابُهُ ﷺ لِوَاحِدٍ مِنَ الأُمَّةِ. وَفِعْلُهُ ﷺ فِي تَعَدِّيهِ إِلَيْهَا كَخِطَابٍ خَاصٍّ بِهِ.",
+      "sub_items": [
+        {
+          "code": "434.1",
+          "mutairi_marker": "(1)",
+          "text": "الخَاصُّ بِهِ = لَا يَخْتَصُّ بِالمُخَاطَبِ إِلَّا بِدَلِيلٍ.",
+          "children": []
+        },
+        {
+          "code": "434.2",
+          "mutairi_marker": "(2)",
+          "text": "أَوْ بِالأُمَّةِ = لَا يَخْتَصُّ بِالمُخَاطَبِ إِلَّا بِدَلِيلٍ.",
+          "children": []
+        },
+        {
+          "code": "434.3",
+          "mutairi_marker": "(3)",
+          "text": "وَكَذَا خِطَابُهُ ﷺ لِوَاحِدٍ مِنَ الأُمَّةِ.",
+          "children": []
+        },
+        {
+          "code": "434.4",
+          "mutairi_marker": "",
+          "text": "وَفِعْلُهُ ﷺ فِي تَعَدِّيهِ إِلَيْهَا كَخِطَابٍ خَاصٍّ بِهِ.",
+          "children": []
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "issue_number": 435,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في عموم أفعال النبي ﷺ — فائدة",
+      "printed_pages": [
+        154
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "إذا وقع في لفظ الصحابي عام بطريق الإخبار",
+      "title": "عموم الحكاية الواقعة بلفظ عام من الصحابي بطريق الإخبار",
+      "matn_text": "نَحْوُ قَوْلِ الصَّحَابِيِّ: «نَهَى عَنْ بَيْعِ الغَرَرِ». يَعُمُّ كُلَّ غَرَرٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 436,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الألفاظ الخاصة بالرجال أو النساء",
+      "title": "عدم شمول الألفاظ الخاصة بالرجال للنساء وبالعكس",
+      "matn_text": "لَفْظُ: «الرِّجَالِ» وَ«الرَّهْطِ»: لَا يَعُمُّ النِّسَاءَ، وَلَا العَكْسُ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 437,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الألفاظ التي تعم الرجال والنساء",
+      "title": "شمول نحو «النَّاسِ» و«القَوْمِ» للرجال والنساء جميعًا",
+      "matn_text": "وَيَعُمُّ نَحْوُ «النَّاسِ» وَ«القَوْمِ»: الكُلَّ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 438,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "الألفاظ التي مما يغلب فيها المذكر",
+      "title": "دخول النساء تبعًا في جمع المذكر السالم وضمير الذكور",
+      "matn_text": "وَكَـ «المُسْلِمِينَ» وَ«فَعَلُوا» يَعُمُّ: النِّسَاءَ تَبَعًا.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 439,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "شمول لفظَي «إخوة» و«عمومة» للذكر والأنثى",
+      "matn_text": "وَ«إِخْوَةٌ» وَ«عُمُومَةٌ»: لِذَكَرٍ وَأُنْثَى.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 440,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "شمول «مَنْ» الشرطية للمؤنث",
+      "matn_text": "وَتَعُمُّ «مَنْ» الشَّرْطِيَّةُ: المُؤَنَّثَ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 441,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "دخول العبد والمبعَّض في «الناس» و«المؤمنون» ونحوهما",
+      "matn_text": "وَيَعُمُّ «النَّاسُ» وَ«المُؤْمِنُونَ» وَنَحْوُهُمَا: عَبْدًا وَمُبَعَّضًا.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 442,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "دخول الكفار في «الناس» ونحوه إلا مع قرينة",
+      "matn_text": "وَيَدْخُلُ كُفَّارٌ فِي «النَّاسِ» وَنَحْوِهِ، إِلَّا مَعَ قَرِينَةٍ فَيُعْمَلُ بِهَا.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 443,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "عدم شمول خطاب ﴿يا أهل الكتاب﴾ لأمة محمد ﷺ",
+      "matn_text": "وَ: ﴿يَا أَهْلَ الكِتَابِ﴾ لَا يَشْمَلُ الأُمَّةَ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 444,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "دخول النبي ﷺ في عموم ﴿يا أيها الناس﴾ و﴿يا عبادي﴾ حيث لا قرينة",
+      "matn_text": "وَيَعُمُّهُ ﷺ ﴿يَا أَيُّهَا النَّاسُ﴾، وَ: ﴿يَا عِبَادِيَ﴾ حَيْثُ لَا قَرِينَةَ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 445,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": false,
+      "mutairi_marginal_title": "عموم الخطاب الوارد شفاها في الكتاب والسنة",
+      "title": "عموم الخطاب الشفاهي للغائب والمعدوم إذا وُجد وكُلِّف لغةً",
+      "matn_text": "وَيَعُمُّ: غَائِبًا وَمَعْدُومًا إِذَا وُجِدَ وَكُلِّفَ لُغَةً.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 446,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "المخاطب داخل في عموم متعلق خطابه",
+      "title": "دخول المتكلم في عموم كلامه مطلقًا إن صلح له",
+      "matn_text": "وَالمُتَكَلِّمُ دَاخِلٌ فِي عُمُومِ كَلَامِهِ مُطْلَقًا إِنْ صَلَحَ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 447,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "تضمُّن العام مدحًا أو ذمًّا لا يمنع عمومه",
+      "matn_text": "وَتَضَمُّنُ عَامٍّ مَدْحًا أَوْ ذَمًّا كَالأَبْرَارِ وَالفُجَّارِ: لَا يَمْنَعُ عُمُومَهُ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 448,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في ألفاظ العام",
+      "printed_pages": [
+        155
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "اقتضاء نحو ﴿خذ من أموالهم صدقة﴾ الأخذَ من كل نوع من المال",
+      "matn_text": "وَمِثْلُ: ﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً﴾ يَقْتَضِي أَخْذَهَا مِنْ كُلِّ نَوْعٍ مِنَ المَالِ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 449,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في دلالة الاقتران",
+      "printed_pages": [
+        156
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "",
+      "title": "حكم دلالة الاقتران في اللفظ على التسوية في الحكم",
+      "matn_text": "القِرَانُ بَيْنَ شَيْئَيْنِ لَفْظًا لَا يَقْتَضِي تَسْوِيَةً بَيْنَهُمَا حُكْمًا فِي غَيْرِ المَذْكُورِ إِلَّا بِدَلِيلٍ.",
+      "sub_items": [],
+      "needs_review": false
+    },
+    {
+      "issue_number": 450,
+      "book_or_bab": "الأمر والنهي والعموم والخصوص",
+      "chapter_or_fasl": "فصل في دلالة الاقتران",
+      "printed_pages": [
+        156
+      ],
+      "has_mutairi_asterisk": true,
+      "mutairi_marginal_title": "رجوع الضمير إلى بعض العام المتقدم لا يخصصه",
+      "title": "عدم لزوم إضمار الشيء في المعطوف عليه تبعًا لإضماره في المعطوف",
+      "matn_text": "وَلَا يَلْزَمُ مِنْ إِضْمَارِ شَيْءٍ فِي مَعْطُوفٍ أَنْ يُضْمَرَ فِي مَعْطُوفٍ عَلَيْهِ.",
+      "sub_items": [],
+      "needs_review": false
+    }
+  ]
+}
