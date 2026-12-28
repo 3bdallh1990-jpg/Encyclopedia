@@ -3,9 +3,9 @@
   "numbering_system": "1-810",
   "schedule": "Daily at 00:00 Asia/Kuwait (21:00 UTC)",
   "cycle_number": 2,
-  "current_batch": "2-b",
+  "current_batch": 3,
   "total_batches": 13,
-  "last_run": "2026-12-28T22:15:00Z",
+  "last_run": "2026-12-28T22:28:00Z",
   "permanent_rules": [
     {
       "id": "METH-NO-OVERFRAGMENTATION-01",
@@ -17,12 +17,14 @@
         "data/shuruh_810/"
       ],
       "periodic_review_threshold": "1-3 texts",
-      "pilot_merged_on_main": "grp_001_009 ([1]–[9] — 69 texts, 4 axes, SUG-20261229-6950, commit a80d072)"
+      "pilot_merged_on_main": "grp_001_009 ([1]–[9] — 69 texts, 4 axes, SUG-20261229-6950, commit a80d072)",
+      "active_groups_total": 10
     }
   ],
   "completed_cycle2_milestones": [
     "الدفعة 1 (مُدمجة على main — commit a80d072): تأسيس القاعدة المنهجية الدائمة + إنشاء data/issue_groups_map.json + توسيع النطاق ليشمل data/mutairi_810/ + التصحيح العقدي العاجل SUG-20261219-7380 + التحقق من SUG-20261227-0491",
-    "الدفعة 2-أ (مُدمجة ومنشورة على GitHub Pages — commit a80d072): دمج المسائل [1]–[9] في الأقسام الثلاثة بأربعة محاور (69 نصاً تطورياً، 65 مقطعاً و200 حاشية في الشروح التسعة، 9 ملفات في الشرح الموحّد) مع إبقاء [10] و[11] مستقلتين وتحديث إحالتهما"
+    "الدفعة 2-أ (مُدمجة ومنشورة على GitHub Pages — commit a80d072): دمج المسائل [1]–[9] في الأقسام الثلاثة بأربعة محاور (69 نصاً تطورياً، 65 مقطعاً و200 حاشية في الشروح التسعة، 9 ملفات في الشرح الموحّد)",
+    "الدفعة 2-ب (مكتملة على الفرع feat/cycle2-batch-2b-book1 وبانتظار المراجعة قبل الدمج في main): 28 إصلاحاً نصياً ولغوياً + ضبط محاذاة صفحات «إتحاف ذوي البصائر — ج1» ([18]، [21]، [29]، [31]) من ملف Drive + دمج المجموعات الـ 9 المعتمدة ([10–11]، [13–14]، [15–17]، [18–20]، [21–23]، [24–26]، [27–28]، [33–34]، [37–38]) عبر الأقسام الثلاثة مع حفظ 110/110 نصاً تطورياً و145/145 مقطعاً شرحياً و362/362 حاشية متوازنة وإبقاء المسائل الـ 10 مستقلة"
   ],
   "batches": [
     {
@@ -65,18 +67,22 @@
     {
       "id": "2-b",
       "name": "بقية الباب الأول: المقدمة المنطقية ([10]–[41])",
-      "status": "audited_awaiting_group_approval",
+      "status": "completed_on_branch",
       "working_branch": "feat/cycle2-batch-2b-book1",
       "scope": [
+        "data/issue_groups_map.json",
+        "data/issue-groups-map.js",
         "data/shuruh_810/book_01.js",
+        "data/shuruh_810/manifest.js",
         "data/tatawwur_810/book_01.js",
+        "data/tatawwur_810/manifest.js",
         "data/mutairi_810/bundles/book_01.js",
         "data/mutairi_810/issues/issue_010.json..issue_041.json"
       ],
       "fragmentation_candidates": {
-        "tatawwur_0_to_3_texts": 7,
-        "proposed_groups_count": 9,
-        "proposed_groups": [
+        "tatawwur_0_to_3_texts_resolved": 7,
+        "merged_groups_count": 9,
+        "merged_groups": [
           "[10–11]",
           "[13–14]",
           "[15–17]",
@@ -88,7 +94,7 @@
           "[37–38]"
         ],
         "independent_issues": [12, 29, 30, 31, 32, 35, 36, 39, 40, 41],
-        "notes": "أُنجز الجرد الشامل والإصلاحات النصية المأذون بها (28 إصلاحاً عبر الأقسام الثلاثة) على الفرع feat/cycle2-batch-2b-book1؛ وجُمّدت المجموعات الـ 9 المقترحة في OBSERVATIONS.md بانتظار اعتمادها قبل التعديل على data/issue_groups_map.json."
+        "notes": "أُنجزت الدفعة 2-ب بالكامل على فرع feat/cycle2-batch-2b-book1 (28 إصلاحاً نصياً + ضبط محاذاة الإتحاف ج1 + دمج 9 مجموعات معتمدة بصفر فقدان 179/179 نصاً تطورياً و210/210 مقطعاً شرحياً و755/755 حاشية متوازنة في الباب الأول)، بانتظار المراجعة قبل الدمج في main."
       }
     },
     {

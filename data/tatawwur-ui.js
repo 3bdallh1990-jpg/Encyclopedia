@@ -739,10 +739,12 @@
                   <span class="px-2 py-0.5 rounded-md ${axisBadgeCls(ax.axis_index)} text-xs font-extrabold shrink-0">المحور ${ax.axis_index} • ${esc(ax.range_label)}</span>
                   <h4 class="text-xs sm:text-sm font-extrabold text-[var(--foreground)] m-0">${esc(ax.title)}</h4>
                 </div>
-                <span class="text-[11px] font-bold text-[var(--primary)] shrink-0">${axEntries.length} نصاً مرتباً زمنياً</span>
+                <span class="text-[11px] font-bold text-[var(--primary)] shrink-0">${axEntries.length ? `${axEntries.length} نصاً مرتباً زمنياً` : 'شواهده مدمجة في سياق المحور السابق'}</span>
               </div>
               ${ax.matn ? `<div class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-3 py-2 text-xs sm:text-sm matn-text font-semibold text-[var(--foreground)] leading-relaxed" style="white-space:pre-wrap">${fmtQuranHtml(ax.matn)}</div>` : ''}
-              <div class="space-y-2">${axEntries.map((e, idxInAx) => renderEntryCard(e, idxInAx + 1, false)).join('')}</div>
+              ${axEntries.length
+                ? `<div class="space-y-2">${axEntries.map((e, idxInAx) => renderEntryCard(e, idxInAx + 1, false)).join('')}</div>`
+                : `<div class="rounded-lg bg-[var(--card)]/70 border border-dashed border-[var(--card-border)] px-3 py-2.5 text-xs text-[var(--muted-foreground)] prose-ar">شواهد هذا المحور التراثية واردةٌ متصلةً في سياق المحاور السابقة أعلاه (دون بترٍ لكلام الأئمة)، ويمكن مطالعة شرحه المفصّل في قسمَي «الشرح الموحّد» و«الشروح التسعة».</div>`}
             </div>
           `;
         }).join('');

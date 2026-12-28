@@ -1544,10 +1544,14 @@
       primaryMeta = idx.byKey.get(String(cell.primaryIssueKey)) || null;
     }
 
-    // Optional single-axis slice for grouped multi-axis issues ([1-9], etc.)
+    // Optional single-axis slice for grouped multi-axis issues ([1-9], [10-11], etc.)
+    // When this cell is an external isReference to another grouped issue (e.g., [10-11] -> [1-9] Axis 4),
+    // slice by cell.externalAxisIndex instead of the current issue's local activeAxisFilter!
     let axisSlice = null;
     let axisMissingInBook = false;
-    if (activeAxisFilter && activeAxisFilter !== 'all' && resolvedCell && Array.isArray(resolvedCell.axisSegments)) {
+    if (isRef && cell.externalAxisIndex && resolvedCell && Array.isArray(resolvedCell.axisSegments)) {
+      axisSlice = resolvedCell.axisSegments.find(seg => Number(seg.axis_index) === Number(cell.externalAxisIndex)) || null;
+    } else if (!isRef && activeAxisFilter && activeAxisFilter !== 'all' && resolvedCell && Array.isArray(resolvedCell.axisSegments)) {
       axisSlice = resolvedCell.axisSegments.find(seg => Number(seg.axis_index) === Number(activeAxisFilter)) || null;
       if (!axisSlice) axisMissingInBook = true;
     }
@@ -1568,10 +1572,16 @@
     let scopeBanner = '';
     if (isRef && cell.primaryIssueKey) {
       const covList = Array.isArray(cell.coversIssues) ? cell.coversIssues.map(n => `[${n}]`).join('، ') : `[${cell.primaryIssueKey}]`;
+      const targetLabel = cell.externalDisplayRange
+        ? `${cell.externalDisplayRange}${cell.externalAxisIndex ? ` (المحور ${cell.externalAxisIndex})` : ''}`
+        : `[${cell.primaryIssueKey}]`;
+      const openCall = cell.externalAxisIndex
+        ? `window.openShuruhIssue810('${esc(cell.primaryIssueKey)}', '${esc(book.key)}', { axisIndex: ${Number(cell.externalAxisIndex)} })`
+        : `window.openShuruhIssue810('${esc(cell.primaryIssueKey)}', '${esc(book.key)}')`;
       scopeBanner = `
         <div class="p-3 rounded-lg tint-primary border text-xs flex flex-wrap items-center justify-between gap-2">
-          <span><strong>نص تراثي متصل:</strong> أورد المصنّف شرح هذه المسألة متصلاً ضمن المسألة <strong>[${esc(cell.primaryIssueKey)}]</strong> (يشمل المسائل: ${esc(covList)}) دون بترٍ لكلامه.</span>
-          <button type="button" onclick="window.openShuruhIssue810('${esc(cell.primaryIssueKey)}', '${esc(book.key)}')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold hover:opacity-90 transition cursor-pointer shrink-0">الانتقال إلى المسألة [${esc(cell.primaryIssueKey)}] ←</button>
+          <span><strong>نص تراثي متصل:</strong> أورد المصنّف شرح هذه المسألة متصلاً ضمن المسألة <strong>${esc(targetLabel)}</strong> (يشمل المسائل: ${esc(covList)}) دون بترٍ لكلامه.</span>
+          <button type="button" onclick="${openCall}" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold hover:opacity-90 transition cursor-pointer shrink-0">الانتقال إلى المسألة ${esc(targetLabel)} ←</button>
         </div>`;
     } else if (cell && Array.isArray(cell.coversIssues) && cell.coversIssues.length > 1) {
       const covList = cell.coversIssues.map(n => `[${n}]`).join('، ');
@@ -1587,7 +1597,7 @@
         bodySection = `
           <div class="p-3.5 sm:p-4 border-t border-[var(--card-border)] bg-[var(--content)]/55 text-xs text-[var(--muted-foreground)] prose-ar flex items-center justify-between flex-wrap gap-2">
             <span>تناول الشارح هذا المحور مدمجاً ضمن سياق المحاور الأخرى من المسألة الموحّدة دون فصل.</span>
-            <button type="button" onclick="window.setShuruhAxisFilter('all')" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold cursor-pointer">عرض كامل شرح المسألة (4 محاور)</button>
+            <button type="button" onclick="window.setShuruhAxisFilter('all')" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold cursor-pointer">عرض كامل شرح المسألة</button>
           </div>`;
       } else {
         const formatted = formatCommentaryBodyHtml(bodyText, book.key, rx, bodyFootnotes, book.title);

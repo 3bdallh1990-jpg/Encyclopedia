@@ -215,6 +215,20 @@ def apply_group_to_tatawwur(group: dict[str, Any], audit_record: dict[str, Any])
             "entries_count": len(ax_entries),
         })
 
+    # Preserve external linked_witness_refs (pointing outside member_set), deduplicated by (primary_key, primary_axis_index)
+    ext_linked_refs: list[dict[str, Any]] = []
+    seen_ext_refs: set[tuple[str, Any]] = set()
+    for num in member_nums:
+        rec = by_key[str(num)]
+        for lr in rec.get("linked_witness_refs") or []:
+            pk = str(lr.get("primary_key") or lr.get("primary_issue_number") or "").strip()
+            if pk.isdigit() and int(pk) in member_set:
+                continue
+            dedup_key = (pk, lr.get("primary_axis_index"))
+            if dedup_key not in seen_ext_refs:
+                seen_ext_refs.add(dedup_key)
+                ext_linked_refs.append(dict(lr))
+
     # Update primary record
     primary["group_id"] = group["group_id"]
     primary["display_range"] = group["display_range"]
@@ -226,7 +240,7 @@ def apply_group_to_tatawwur(group: dict[str, Any], audit_record: dict[str, Any])
     primary["covers_issues"] = member_nums
     primary["axes"] = axes_payload
     primary["entries"] = combined_entries
-    primary["linked_witness_refs"] = []
+    primary["linked_witness_refs"] = ext_linked_refs
     primary["mahall_niza"] = "\n".join(mahall_parts)
     primary["analysis"] = {
         ak: "\n\n".join(parts) for ak, parts in analysis_buckets.items()
@@ -272,10 +286,11 @@ def apply_group_to_tatawwur(group: dict[str, Any], audit_record: dict[str, Any])
 
     write_tatawwur_book(book_idx, items)
 
-    # Update tatawwur manifest
+    # Update tatawwur manifest (upsert group into m["groups"])
     win = load_js_window("data/tatawwur_810/manifest.js")
     m = win["TATAWWUR_810_MANIFEST"]
-    m["groups"] = [
+    existing_groups = [g for g in (m.get("groups") or []) if g.get("group_id") != group["group_id"]]
+    existing_groups.append(
         {
             "group_id": group["group_id"],
             "primary_key": primary_key,
@@ -283,7 +298,9 @@ def apply_group_to_tatawwur(group: dict[str, Any], audit_record: dict[str, Any])
             "issue_numbers": member_nums,
             "title": group["title"],
         }
-    ]
+    )
+    existing_groups.sort(key=lambda g: int(g["primary_key"]))
+    m["groups"] = existing_groups
     for it in m.get("items") or []:
         k = str(it.get("k"))
         if k == primary_key:
@@ -294,7 +311,7 @@ def apply_group_to_tatawwur(group: dict[str, Any], audit_record: dict[str, Any])
             it["mg"] = group["mutairi_marginal_title"]
             it["pp"] = group["printed_pages"]
             it["n"] = len(combined_entries)
-            it["lnk"] = 0
+            it["lnk"] = len(ext_linked_refs)
             it["hasAn"] = True
             it["mn"] = primary["mahall_niza"][:260]
             it["axes"] = [
@@ -371,7 +388,11 @@ def reindex_footnotes_in_text(text: str, footnotes: list[dict[str, Any]], start_
     return new_text, new_fns, cur
 
 
-def apply_group_to_shuruh(group: dict[str, Any], audit_record: dict[str, Any]) -> None:
+def apply_group_to_shuruh(
+    group: dict[str, Any],
+    audit_record: dict[str, Any],
+    member_lookup: dict[int, tuple[dict[str, Any], dict[str, Any]]],
+) -> None:
     book_idx = int(group["book_index"])
     pad = f"{book_idx:02d}"
     s_win = load_js_window(f"data/shuruh_810/book_{pad}.js")
@@ -406,6 +427,7 @@ def apply_group_to_shuruh(group: dict[str, Any], audit_record: dict[str, Any]) -
         pdf_ends: list[int] = []
         drive_url = ""
         fn_counter = 1
+        ext_ref_candidate: dict[str, Any] | None = None
 
         for ax in group["axes"]:
             ax_idx = int(ax["axis_index"])
@@ -451,6 +473,10 @@ def apply_group_to_shuruh(group: dict[str, Any], audit_record: dict[str, Any]) -
                     ax_reindexed_parts.append(loc_txt)
                     ax_origin_issues.append(num)
                     post_segment_hashes.append(sha256_short(txt))
+                elif cell.get("available") and cell.get("isReference") and ext_ref_candidate is None:
+                    raw_pk = str(cell.get("primaryIssueKey") or "").strip()
+                    if raw_pk.isdigit() and int(raw_pk) not in member_set:
+                        ext_ref_candidate = cell
 
             if ax_raw_parts:
                 header_line = f"[المحور {ax_idx} {ax_range} — {ax_title}]"
@@ -470,18 +496,62 @@ def apply_group_to_shuruh(group: dict[str, Any], audit_record: dict[str, Any]) -
         post_fn_total += len(combined_footnotes)
         post_fn_tokens_total += len(FN_TOKEN_RX.findall(full_text))
 
-        merged_row[bk] = {
-            "available": bool(full_text),
-            "groupId": group["group_id"],
-            "displayRange": group["display_range"],
-            "pageCitation": "؛ ".join(citations),
-            "pdfPageStart": min(pdf_starts) if pdf_starts else None,
-            "pdfPageEnd": max(pdf_ends) if pdf_ends else None,
-            "driveUrl": drive_url,
-            "text": full_text,
-            "footnotes": combined_footnotes,
-            "axisSegments": axis_segments,
-        }
+        if full_text:
+            merged_row[bk] = {
+                "available": True,
+                "groupId": group["group_id"],
+                "displayRange": group["display_range"],
+                "pageCitation": "؛ ".join(citations),
+                "pdfPageStart": min(pdf_starts) if pdf_starts else None,
+                "pdfPageEnd": max(pdf_ends) if pdf_ends else None,
+                "driveUrl": drive_url,
+                "text": full_text,
+                "footnotes": combined_footnotes,
+                "axisSegments": axis_segments,
+            }
+        elif ext_ref_candidate is not None:
+            raw_pk_int = int(str(ext_ref_candidate.get("primaryIssueKey")))
+            resolved_pk = str(raw_pk_int)
+            ext_grp_id = None
+            ext_disp_rng = None
+            ext_ax_idx = None
+            ext_ax_title = None
+            if raw_pk_int in member_lookup:
+                tg, tax = member_lookup[raw_pk_int]
+                resolved_pk = str(tg["primary_key"])
+                ext_grp_id = tg["group_id"]
+                ext_disp_rng = tg["display_range"]
+                ext_ax_idx = int(tax["axis_index"])
+                ext_ax_title = tax["title"]
+            merged_row[bk] = {
+                "available": True,
+                "isReference": True,
+                "groupId": group["group_id"],
+                "displayRange": group["display_range"],
+                "primaryIssueKey": resolved_pk,
+                "externalGroupId": ext_grp_id,
+                "externalDisplayRange": ext_disp_rng,
+                "externalAxisIndex": ext_ax_idx,
+                "externalAxisTitle": ext_ax_title,
+                "coversIssues": ext_ref_candidate.get("coversIssues") or member_nums,
+                "pageCitation": str(ext_ref_candidate.get("pageCitation") or ""),
+                "driveUrl": str(ext_ref_candidate.get("driveUrl") or ""),
+                "text": "",
+                "footnotes": [],
+            }
+        else:
+            merged_row[bk] = {
+                "available": False,
+                "groupId": group["group_id"],
+                "displayRange": group["display_range"],
+                "pageCitation": "",
+                "pdfPageStart": None,
+                "pdfPageEnd": None,
+                "driveUrl": "",
+                "text": "",
+                "footnotes": [],
+                "axisSegments": [],
+            }
 
     data_map[primary_key] = merged_row
 
@@ -510,10 +580,11 @@ def apply_group_to_shuruh(group: dict[str, Any], audit_record: dict[str, Any]) -
 
     write_shuruh_book(book_idx, data_map)
 
-    # Update shuruh manifest
+    # Update shuruh manifest (upsert group into sm["groups"])
     m_win = load_js_window("data/shuruh_810/manifest.js")
     sm = m_win["SHURUH_810_MANIFEST"]
-    sm["groups"] = [
+    existing_sg = [g for g in (sm.get("groups") or []) if g.get("group_id") != group["group_id"]]
+    existing_sg.append(
         {
             "group_id": group["group_id"],
             "primary_key": primary_key,
@@ -521,7 +592,9 @@ def apply_group_to_shuruh(group: dict[str, Any], audit_record: dict[str, Any]) -
             "issue_numbers": member_nums,
             "title": group["title"],
         }
-    ]
+    )
+    existing_sg.sort(key=lambda g: int(g["primary_key"]))
+    sm["groups"] = existing_sg
     avail_books_all = [bk for bk in book_keys if merged_row[bk]["available"]]
     for b in sm.get("books") or []:
         if int(b.get("book_index") or 0) != book_idx:
@@ -564,9 +637,110 @@ def apply_group_to_shuruh(group: dict[str, Any], audit_record: dict[str, Any]) -
     )
 
 
+def sync_issue_groups_map_js(groups_doc: dict[str, Any]) -> None:
+    """Regenerate data/issue-groups-map.js directly from data/issue_groups_map.json (Single Source of Truth)."""
+    raw_obj = {
+        "schema": groups_doc.get("schema", "encyclopedia_issue_groups_v1"),
+        "version": groups_doc.get("version", "1.1.0"),
+        "groups": groups_doc.get("groups") or [],
+    }
+    raw_json = json.dumps(raw_obj, ensure_ascii=False, indent=2)
+    js_content = f"""/* مصدر الحقيقة الموحّد لخريطة تجميع المسائل الأصولية عبر الأقسام الثلاثة (تطور المسائل • الشرح الموحّد • الشروح التسعة) */
+/* Auto-synced from data/issue_groups_map.json by scripts/apply_issue_groups.py */
+(function () {{
+  'use strict';
+
+  const RAW = {raw_json};
+
+  const byPrimaryKey = {{}};
+  const byMemberIssue = {{}};
+  const byGroupId = {{}};
+
+  RAW.groups.forEach(g => {{
+    if (g.status !== 'active') return;
+    byPrimaryKey[String(g.primary_key)] = g;
+    byGroupId[g.group_id] = g;
+    (g.axes || []).forEach(ax => {{
+      (ax.issues || []).forEach(num => {{
+        byMemberIssue[String(num)] = {{
+          group: g,
+          axis: ax,
+          axisIndex: ax.axis_index,
+          isPrimary: Number(num) === Number(g.primary_issue)
+        }};
+      }});
+    }});
+  }});
+
+  function resolveKey(rawKey) {{
+    const k = String(rawKey == null ? '' : rawKey).trim();
+    const hit = byMemberIssue[k];
+    if (!hit) {{
+      return {{
+        key: k,
+        isGrouped: false,
+        group: null,
+        axis: null,
+        axisIndex: null,
+        memberNum: /^\\d+$/.test(k) ? Number(k) : null,
+        isSecondary: false
+      }};
+    }}
+    return {{
+      key: String(hit.group.primary_key),
+      isGrouped: true,
+      group: hit.group,
+      axis: hit.axis,
+      axisIndex: hit.axisIndex,
+      memberNum: Number(k),
+      isSecondary: !hit.isPrimary
+    }};
+  }}
+
+  function getGroupByPrimary(key) {{
+    return byPrimaryKey[String(key)] || null;
+  }}
+
+  function isSecondaryMember(numOrKey) {{
+    const hit = byMemberIssue[String(numOrKey)];
+    return Boolean(hit && !hit.isPrimary);
+  }}
+
+  function getAxisForMember(numOrKey) {{
+    const hit = byMemberIssue[String(numOrKey)];
+    return hit ? hit.axis : null;
+  }}
+
+  window.ISSUE_GROUPS_MAP = {{
+    schema: RAW.schema,
+    version: RAW.version,
+    groups: RAW.groups,
+    byPrimaryKey,
+    byMemberIssue,
+    byGroupId,
+    resolveKey,
+    getGroupByPrimary,
+    isSecondaryMember,
+    getAxisForMember
+  }};
+}})();
+"""
+    out_js = ROOT / "data" / "issue-groups-map.js"
+    out_js.write_text(js_content, encoding="utf-8")
+    print(f"[sync] Regenerated data/issue-groups-map.js ({len(raw_obj['groups'])} groups)")
+
+
 def main() -> int:
     groups_doc = json.loads(GROUPS_MAP_PATH.read_text(encoding="utf-8"))
     active_groups = [g for g in groups_doc.get("groups") or [] if g.get("status") == "active"]
+    sync_issue_groups_map_js(groups_doc)
+
+    member_lookup: dict[int, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for g in active_groups:
+        for ax in g.get("axes") or []:
+            for num in ax.get("issues") or []:
+                member_lookup[int(num)] = (g, ax)
+
     audit_out = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_map": "data/issue_groups_map.json",
@@ -580,10 +754,10 @@ def main() -> int:
             "issue_numbers": g["issue_numbers"],
         }
         apply_group_to_tatawwur(g, rec)
-        apply_group_to_shuruh(g, rec)
+        apply_group_to_shuruh(g, rec, member_lookup)
         audit_out["groups_processed"].append(rec)
 
-    # Rebuild mutairi_810 bundles (picks up SUG-20261219-7380 fixes in issue_141.json & issue_594.json too!)
+    # Rebuild mutairi_810 bundles
     print("[mutairi] Rebuilding data/mutairi_810/bundles/ ...")
     subprocess.run([sys.executable, str(ROOT / "scripts/rebuild_mutairi_810_bundles.py")], check=True)
 
