@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-28T21:52:02.082120+00:00",
+  "source_map": "data/issue_groups_map.json",
+  "groups_processed": [
+    {
+      "group_id": "grp_001_009",
+      "display_range": "[1–9]",
+      "issue_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "tatawwur": {
+        "pre_entries_count": 69,
+        "post_entries_count": 69,
+        "axes_counts": [
+          15,
+          14,
+          21,
+          19
+        ],
+        "zero_loss_sha256_match": true,
+        "external_linked_updated": [
+          10,
+          11
+        ]
+      },
+      "shuruh": {
+        "pre_segments": 65,
+        "post_segments": 65,
+        "available_books_count": 9,
+        "footnotes_pre": 200,
+        "footnotes_post": 200,
+        "footnote_tokens_post": 200,
+        "zero_loss_and_fn_balance_pass": true
+      }
+    }
+  ]
+}

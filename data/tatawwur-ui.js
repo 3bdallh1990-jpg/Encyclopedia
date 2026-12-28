@@ -39,7 +39,10 @@
     indexVolView: false,
     q: '',
     selKey: 'intro',       // 'intro' | '1'..'810' | 'outro'
-    subTab: 'texts'        // 'texts' | 'analysis' | 'all'
+    subTab: 'texts',       // 'texts' | 'analysis' | 'all'
+    viewMode: 'by_axis',   // 'by_axis' (default: chronological inside each axis) | 'timeline' (unified chronological)
+    axisFilter: 'all',     // 'all' | 1..N
+    pendingAxisScroll: null
   };
 
   window.TATAWWUR_810_DATA = window.TATAWWUR_810_DATA || {};
@@ -115,7 +118,26 @@
     if (!item) return '';
     if (item.kind === 'intro') return 'مقدمة المتن';
     if (item.kind === 'outro') return 'خاتمة الكتاب';
+    if (item.rng || item.display_range) return String(item.rng || item.display_range);
     return `[${item.num || item.issue_number || item.k || item.key}]`;
+  }
+
+  function resolveTatawwurKey(rawKey) {
+    const k = String(rawKey == null ? '' : rawKey).trim();
+    if (window.ISSUE_GROUPS_MAP && typeof window.ISSUE_GROUPS_MAP.resolveKey === 'function') {
+      const r = window.ISSUE_GROUPS_MAP.resolveKey(k);
+      if (r && r.isGrouped) {
+        return { key: r.key, axisIndex: r.axisIndex, isSecondary: r.isSecondary, group: r.group };
+      }
+    }
+    const idx = __indexCache && __indexCache.ready ? __indexCache : null;
+    if (idx) {
+      const hit = idx.byKey.get(k);
+      if (hit && hit.merged_into) {
+        return { key: String(hit.merged_into), axisIndex: hit.axis_index || null, isSecondary: true, group: null };
+      }
+    }
+    return { key: k, axisIndex: null, isSecondary: false, group: null };
   }
 
   function formatCoversLabel(nums) {
@@ -136,6 +158,7 @@
         books: [],
         bookByIdx: new Map(),
         items: [],
+        visibleItems: [],
         byKey: new Map(),
         stats: { total_issues: 810, covered_issues: 640, pending_issues: 170, primary_entries_total: 0, total_sources: 24 }
       };
@@ -145,6 +168,8 @@
     const byKey = new Map();
     const items = M.items.map(raw => {
       const bObj = bookByIdx.get(Number(raw.b));
+      const axesStr = Array.isArray(raw.axes) ? raw.axes.map(a => `${a.title || ''} ${a.range_label || ''}`).join(' ') : '';
+      const mrgStr = Array.isArray(raw.mrg) ? raw.mrg.join(' ') : '';
       const it = {
         k: String(raw.k),
         kind: raw.kind || 'issue',
@@ -161,11 +186,29 @@
         lnk: Number(raw.lnk || 0),
         hasAn: Boolean(raw.hasAn),
         mn: raw.mn || '',
-        searchBlob: norm(`${raw.k} ${raw.t || ''} ${raw.mg || ''} ${raw.chT || ''} ${bObj ? bObj.title : ''} ${raw.mn || ''}`)
+        grp: raw.grp || null,
+        rng: raw.rng || null,
+        mrg: Array.isArray(raw.mrg) ? raw.mrg : null,
+        merged_into: raw.merged_into ? String(raw.merged_into) : null,
+        axis_index: raw.axis_index ? Number(raw.axis_index) : null,
+        axes: Array.isArray(raw.axes) ? raw.axes : null,
+        searchBlob: norm(`${raw.k} ${raw.rng || ''} ${mrgStr} ${raw.t || ''} ${raw.mg || ''} ${raw.chT || ''} ${bObj ? bObj.title : ''} ${axesStr} ${raw.mn || ''}`)
       };
       byKey.set(it.k, it);
       return it;
     });
+
+    // Fold secondary merged items' titles into their primary item's searchBlob for complete searchability
+    items.forEach(it => {
+      if (it.merged_into) {
+        const host = byKey.get(it.merged_into);
+        if (host) {
+          host.searchBlob += ' ' + norm(`${it.k} ${it.t} ${it.mg}`);
+        }
+      }
+    });
+
+    const visibleItems = items.filter(it => !it.merged_into);
 
     __indexCache = {
       ready: true,
@@ -173,6 +216,7 @@
       books: M.books || [],
       bookByIdx,
       items,
+      visibleItems,
       byKey,
       stats: M.stats || {}
     };
@@ -222,7 +266,8 @@
     const qNorm = norm(qRaw);
 
     if (/^\d{1,3}$/.test(qAscii)) {
-      const exact = idx.byKey.get(String(parseInt(qAscii, 10)));
+      const resolved = resolveTatawwurKey(String(parseInt(qAscii, 10)));
+      const exact = idx.byKey.get(resolved.key);
       if (exact) {
         const matchesFilters =
           (st.bookFilter === 'all' || exact.b === Number(st.bookFilter)) &&
@@ -232,7 +277,7 @@
       }
     }
 
-    return idx.items.filter(it => {
+    return idx.visibleItems.filter(it => {
       if (st.bookFilter !== 'all' && it.b !== Number(st.bookFilter)) return false;
       if (st.coverageFilter !== 'all' && it.kind === 'issue' && it.st !== st.coverageFilter) return false;
       if (st.coverageFilter === 'pending' && it.kind !== 'issue') return false;
@@ -243,7 +288,7 @@
   }
 
   function prevNextFor(key, filtered) {
-    const list = filtered && filtered.length ? filtered : getMasterIndex().items;
+    const list = filtered && filtered.length ? filtered : getMasterIndex().visibleItems;
     const i = list.findIndex(it => it.k === String(key));
     if (i < 0) return { prev: null, next: null };
     return {
@@ -606,22 +651,36 @@
     }
 
     // Covered issue
-    const sorted = (x.entries || []).slice().sort((a, b) => (a.order || 99) - (b.order || 99));
+    const rawEntries = Array.isArray(x.entries) ? x.entries : [];
+    const sorted = rawEntries.slice().sort((a, b) => (a.order || 99) - (b.order || 99) || (a.axis_index || 0) - (b.axis_index || 0));
     const textsAllOpen = shouldTextStartOpen();
     const axesAllOpen = getAccMode(AXES_MODE_KEY, 'default') === 'all';
     const linkedRefs = Array.isArray(x.linked_witness_refs) ? x.linked_witness_refs : [];
+    const hasTopicAxes = Array.isArray(x.axes) && x.axes.length > 0;
 
-    const sourceCards = sorted.map((e, k) => `
+    const AXIS_BADGE_STYLES = [
+      'tint-primary border text-[var(--primary)]',
+      'tint-success border text-[var(--success)]',
+      'tint-chart1 border text-[var(--chart-1)]',
+      'tint-warning border text-[var(--warning)]'
+    ];
+    const axisBadgeCls = (axIdx) => AXIS_BADGE_STYLES[(Math.max(1, Number(axIdx) || 1) - 1) % AXIS_BADGE_STYLES.length];
+
+    const renderEntryCard = (e, displayNum, showAxisBadge) => {
+      const copyIdx = rawEntries.indexOf(e);
+      return `
       <details class="sharh-pillar-accordion tw-text-accordion" ${textsAllOpen ? 'open' : ''}>
         <summary>
           <span class="flex items-start gap-2.5 min-w-0 flex-1">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-lg tint-primary border text-[var(--primary)] text-xs font-extrabold shrink-0 mt-0.5">${k + 1}</span>
+            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-lg tint-primary border text-[var(--primary)] text-xs font-extrabold shrink-0 mt-0.5">${displayNum}</span>
             <span class="min-w-0 flex-1 space-y-0.5 text-right">
               <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] leading-snug">${esc(e.book)}</span>
               <span class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs font-semibold text-[var(--primary)] leading-snug">${esc(e.author)}</span>
                 ${e.citation ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--card-border)] text-[11px] font-semibold text-[var(--muted-foreground)]">${esc(e.citation)}</span>` : ''}
-                ${Array.isArray(e.covers_issues) && e.covers_issues.length > 1 ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md tint-primary border text-[10px] font-bold text-[var(--primary)]">${esc(formatCoversLabel(e.covers_issues))}</span>` : ''}
+                ${showAxisBadge && e.axis_index ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md ${axisBadgeCls(e.axis_index)} text-[10px] font-bold">المحور ${esc(e.axis_index)} ${esc(e.axis_range || '')}: ${esc(e.axis_title || '')}</span>` : ''}
+                ${e.origin_issue ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[10px] font-mono font-bold text-[var(--muted-foreground)]" title="المسألة الأصلية في المتن">[${esc(e.origin_issue)}]</span>` : ''}
+                ${!hasTopicAxes && Array.isArray(e.covers_issues) && e.covers_issues.length > 1 ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md tint-primary border text-[10px] font-bold text-[var(--primary)]">${esc(formatCoversLabel(e.covers_issues))}</span>` : ''}
               </span>
             </span>
           </span>
@@ -629,13 +688,73 @@
         </summary>
         <div class="pillar-accordion-body space-y-2">
           <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
-            <span class="text-[var(--muted-foreground)] font-semibold">${esc(e.book)}${e.citation ? ` — ${esc(e.citation)}` : ''}</span>
-            <button type="button" data-tw-copy-entry="${k}" class="card-action-icon !w-7 !h-7 text-xs" title="نسخ هذا النص مع العزو" aria-label="نسخ هذا النص">📋</button>
+            <span class="text-[var(--muted-foreground)] font-semibold">${esc(e.book)}${e.citation ? ` — ${esc(e.citation)}` : ''}${e.origin_issue ? ` • أصل المسألة [${esc(e.origin_issue)}]` : ''}</span>
+            <button type="button" data-tw-copy-entry="${copyIdx}" class="card-action-icon !w-7 !h-7 text-xs" title="نسخ هذا النص مع العزو" aria-label="نسخ هذا النص">📋</button>
           </div>
           <div class="text-sm prose-ar leading-loose text-[var(--foreground)]" style="white-space:pre-wrap">${fmtQuranHtml(e.verbatim_text)}</div>
         </div>
       </details>
-    `).join('');
+    `;
+    };
+
+    let entriesBodyHtml = '';
+    let axisControlsHtml = '';
+    if (hasTopicAxes) {
+      const curMode = st.viewMode === 'timeline' ? 'timeline' : 'by_axis';
+      const curAxis = st.axisFilter === 'all' ? 'all' : Number(st.axisFilter);
+
+      axisControlsHtml = `
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/60 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-[var(--primary)]">طريقة عرض الشواهد (${sorted.length} نصاً عبر ${x.axes.length} محاور):</span>
+            <div class="inline-flex items-center gap-1.5 flex-wrap" role="group" aria-label="التبديل بين العرض المحوري والخط الزمني الجامع">
+              <button type="button" data-tw-viewmode="by_axis" aria-pressed="${curMode === 'by_axis' ? 'true' : 'false'}" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${curMode === 'by_axis' ? 'active-tab' : 'inactive-tab'}">حسب المحاور (زمنياً داخل كل محور)</button>
+              <button type="button" data-tw-viewmode="timeline" aria-pressed="${curMode === 'timeline' ? 'true' : 'false'}" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${curMode === 'timeline' ? 'active-tab' : 'inactive-tab'}">خط زمني جامع (${sorted.length} نصاً)</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية الشواهد حسب المحور">
+            <button type="button" data-tw-axis-filter="all" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer ${curAxis === 'all' ? 'active-tab' : 'inactive-tab'}">الكل (${sorted.length})</button>
+            ${x.axes.map(ax => `
+              <button type="button" data-tw-axis-filter="${ax.axis_index}" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition cursor-pointer ${curAxis === Number(ax.axis_index) ? 'active-tab' : 'inactive-tab'}">
+                المحور ${ax.axis_index}: ${esc(ax.title)} ${esc(ax.range_label)} (${ax.entries_count})
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (curMode === 'by_axis') {
+        const visibleAxes = curAxis === 'all'
+          ? x.axes
+          : x.axes.filter(ax => Number(ax.axis_index) === curAxis);
+        entriesBodyHtml = visibleAxes.map(ax => {
+          const axEntries = rawEntries
+            .filter(e => Number(e.axis_index) === Number(ax.axis_index))
+            .slice()
+            .sort((a, b) => (a.order || 99) - (b.order || 99) || (a.origin_issue || 0) - (b.origin_issue || 0));
+          return `
+            <div id="tw-axis-${ax.axis_index}" data-tw-axis-section="${ax.axis_index}" class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/30 p-3 sm:p-4 space-y-2.5 scroll-mt-24">
+              <div class="flex items-center justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2">
+                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                  <span class="px-2 py-0.5 rounded-md ${axisBadgeCls(ax.axis_index)} text-xs font-extrabold shrink-0">المحور ${ax.axis_index} • ${esc(ax.range_label)}</span>
+                  <h4 class="text-xs sm:text-sm font-extrabold text-[var(--foreground)] m-0">${esc(ax.title)}</h4>
+                </div>
+                <span class="text-[11px] font-bold text-[var(--primary)] shrink-0">${axEntries.length} نصاً مرتباً زمنياً</span>
+              </div>
+              ${ax.matn ? `<div class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-3 py-2 text-xs sm:text-sm matn-text font-semibold text-[var(--foreground)] leading-relaxed" style="white-space:pre-wrap">${fmtQuranHtml(ax.matn)}</div>` : ''}
+              <div class="space-y-2">${axEntries.map((e, idxInAx) => renderEntryCard(e, idxInAx + 1, false)).join('')}</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const filteredTimeline = curAxis === 'all'
+          ? sorted
+          : sorted.filter(e => Number(e.axis_index) === curAxis);
+        entriesBodyHtml = `<div class="space-y-2">${filteredTimeline.map((e, k) => renderEntryCard(e, k + 1, true)).join('')}</div>`;
+      }
+    } else {
+      entriesBodyHtml = `<div class="space-y-2">${sorted.map((e, k) => renderEntryCard(e, k + 1, false)).join('')}</div>`;
+    }
 
     const linkedRefsHtml = linkedRefs.length ? `
       <div class="rounded-xl tint-primary border p-3.5 sm:p-4 space-y-2.5">
@@ -646,7 +765,7 @@
               <div class="font-bold text-[var(--foreground)]">المسألة [${esc(lr.primary_issue_number)}]: ${esc(lr.primary_title || '')}</div>
               <div class="text-[var(--muted-foreground)]">تضم <strong class="text-[var(--foreground)]">${lr.count}</strong> شاهداً تراثياً متصلاً يشمل هذه المسألة${Array.isArray(lr.books) && lr.books.length ? ` (منها: ${esc(lr.books.slice(0, 5).join('، '))}${lr.books.length > 5 ? '…' : ''})` : ''}.</div>
             </div>
-            <button type="button" data-tw-jump-ref="${esc(lr.primary_key)}" data-tw-ref-tab="texts" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition shrink-0 cursor-pointer">فتح المسألة [${esc(lr.primary_issue_number)}] ←</button>
+            <button type="button" data-tw-jump-ref="${esc(lr.primary_key)}" data-tw-ref-tab="texts" ${lr.primary_axis_index ? `data-tw-ref-axis="${esc(lr.primary_axis_index)}"` : ''} class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition shrink-0 cursor-pointer">فتح المسألة [${esc(lr.primary_issue_number)}]${lr.primary_axis_index ? ` — المحور ${esc(lr.primary_axis_index)}` : ''} ←</button>
           </div>
         `).join('')}
       </div>
@@ -690,7 +809,7 @@
       ` : '<p class="text-xs text-[var(--muted-foreground)]">لا تتوفر دراسة تحليلية مفردة لهذا الموضع بعد.</p>');
 
     const textsSectionHtml = `
-      <section class="tw-acc-group space-y-2.5" data-acc-key="${TEXTS_MODE_KEY}">
+      <section class="tw-acc-group space-y-3" data-acc-key="${TEXTS_MODE_KEY}">
         ${sorted.length ? `
           <div class="flex items-center justify-between gap-2 flex-wrap px-0.5">
             <div class="flex items-center gap-2 flex-wrap">
@@ -707,7 +826,8 @@
               ${textsAllOpen ? '<span aria-hidden="true">▴</span><span>عرض موجز للكل</span>' : '<span aria-hidden="true">▾</span><span>عرض مفصل للكل</span>'}
             </button>
           </div>
-          <div class="space-y-2">${sourceCards}</div>
+          ${axisControlsHtml}
+          <div class="space-y-3">${entriesBodyHtml}</div>
         ` : ''}
         ${linkedRefsHtml}
       </section>
@@ -746,7 +866,7 @@
         ${headerHtml}
         ${matnHtml}
         ${x.mahall_niza ? `
-          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/45 p-3.5 text-sm prose-ar leading-relaxed">
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/45 p-3.5 text-sm prose-ar leading-relaxed" style="white-space:pre-wrap">
             <strong class="text-[var(--primary)]">تحرير محل النزاع:</strong> ${fmtQuranHtml(x.mahall_niza)}
           </div>
         ` : ''}
@@ -767,6 +887,20 @@
 
   /* -------------------- Detail Event Binding & Navigation -------------------- */
 
+  function scrollToTatawwurAxisIfPending(d) {
+    if (!st.pendingAxisScroll) return;
+    const axNum = st.pendingAxisScroll;
+    st.pendingAxisScroll = null;
+    requestAnimationFrame(() => {
+      const target = d.querySelector(`#tw-axis-${axNum}`);
+      if (target) {
+        target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        target.classList.add('ring-2', 'ring-[var(--primary)]');
+        setTimeout(() => target.classList.remove('ring-2', 'ring-[var(--primary)]'), 2200);
+      }
+    });
+  }
+
   function bindDetailEvents(d, x, filtered) {
     d.querySelectorAll('[data-tw-nav-key]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -779,6 +913,7 @@
       btn.addEventListener('click', () => {
         const k = btn.getAttribute('data-tw-jump-ref');
         const tab = btn.getAttribute('data-tw-ref-tab');
+        const refAxis = btn.getAttribute('data-tw-ref-axis');
         if (tab === 'analysis' || tab === 'texts' || tab === 'all') st.subTab = tab;
         if (k) {
           st.bookFilter = 'all';
@@ -786,14 +921,14 @@
           st.vol = -1;
           st.q = '';
           syncFilterInputs();
-          selectIssueKey(k, false, true);
+          selectIssueKey(k, false, true, refAxis ? { axisIndex: Number(refAxis) } : null);
         }
       });
     });
 
     if (!x) return;
 
-    const sorted = (x.entries || []).slice().sort((a, b) => (a.order || 99) - (b.order || 99));
+    const rawEntries = Array.isArray(x.entries) ? x.entries : [];
     const subVolBtn = document.getElementById('twSubVolLibBtn');
     if (subVolBtn) {
       subVolBtn.addEventListener('click', () => {
@@ -816,12 +951,33 @@
       });
     });
 
+    d.querySelectorAll('[data-tw-viewmode]').forEach(modeBtn => {
+      modeBtn.addEventListener('click', () => {
+        const nextMode = modeBtn.getAttribute('data-tw-viewmode') === 'timeline' ? 'timeline' : 'by_axis';
+        if (nextMode === st.viewMode) return;
+        st.viewMode = nextMode;
+        d.innerHTML = detailHtml(x, filtered);
+        bindDetailEvents(d, x, filtered);
+      });
+    });
+
+    d.querySelectorAll('[data-tw-axis-filter]').forEach(axBtn => {
+      axBtn.addEventListener('click', () => {
+        const rawVal = axBtn.getAttribute('data-tw-axis-filter') || 'all';
+        const nextAxis = rawVal === 'all' ? 'all' : Number(rawVal);
+        if (nextAxis === st.axisFilter) return;
+        st.axisFilter = nextAxis;
+        d.innerHTML = detailHtml(x, filtered);
+        bindDetailEvents(d, x, filtered);
+      });
+    });
+
     d.querySelectorAll('[data-tw-copy-entry]').forEach(btn => {
       btn.addEventListener('click', (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
         const k = Number(btn.getAttribute('data-tw-copy-entry'));
-        const e = sorted[k];
+        const e = rawEntries[k];
         if (!e) return;
         copyPlainText(`${e.book} — ${e.author} (${e.citation || ''}):\n${e.verbatim_text}`, btn, `تم نسخ نص «${e.book}» مع العزو`);
       });
@@ -847,13 +1003,26 @@
       }, true);
       syncGroupToggleBtn(group);
     });
+
+    scrollToTatawwurAxisIfPending(d);
   }
 
-  function selectIssueKey(key, noHash, doScroll) {
+  function selectIssueKey(key, noHash, doScroll, opts) {
     const idx = getMasterIndex();
     if (!idx.ready) return;
-    const meta = idx.byKey.get(String(key)) || idx.items[0];
+    const resolved = resolveTatawwurKey(key);
+    const meta = idx.byKey.get(resolved.key) || idx.visibleItems[0];
     if (!meta) return;
+
+    const targetAxis = (opts && opts.axisIndex) ? Number(opts.axisIndex) : (resolved.isSecondary ? resolved.axisIndex : null);
+    if (st.selKey !== meta.k) {
+      st.axisFilter = 'all';
+    }
+    if (targetAxis) {
+      st.viewMode = 'by_axis';
+      st.axisFilter = 'all';
+      st.pendingAxisScroll = targetAxis;
+    }
 
     st.indexVolView = false;
     st.selKey = meta.k;
@@ -881,7 +1050,7 @@
       d.innerHTML = detailHtml(cachedRec, filtered);
       bindDetailEvents(d, cachedRec, filtered);
       if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + expectedKey);
-      if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (doScroll && !targetAxis) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
       return;
     }
 
@@ -900,7 +1069,7 @@
       d.innerHTML = detailHtml(x, curFiltered);
       bindDetailEvents(d, x, curFiltered);
       if (!noHash && typeof window.updateUrlHash === 'function') window.updateUrlHash('tatawwur/' + expectedKey);
-      if (doScroll) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (doScroll && !targetAxis) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }).catch(() => {
       d.textContent = 'تعذّر تحميل بيانات هذا الباب.';
     });
@@ -937,16 +1106,19 @@
       return;
     }
     const idx = getMasterIndex();
-    const targetKey = (val === 'intro' || val === 'outro') ? val : (/^\d{1,3}$/.test(val) ? String(parseInt(val, 10)) : '');
-    if (targetKey && idx.byKey.has(targetKey)) {
+    const rawKey = (val === 'intro' || val === 'outro') ? val : (/^\d{1,3}$/.test(val) ? String(parseInt(val, 10)) : '');
+    const resolved = rawKey ? resolveTatawwurKey(rawKey) : { key: '' };
+    if (resolved.key && idx.byKey.has(resolved.key)) {
       st.bookFilter = 'all';
       st.coverageFilter = 'all';
       st.vol = -1;
       st.q = '';
       st.indexVolView = false;
       syncFilterInputs();
-      selectIssueKey(targetKey, false, true);
-      if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى ${formatKeyBadge(idx.byKey.get(targetKey))}`);
+      selectIssueKey(rawKey, false, true);
+      const targetMeta = idx.byKey.get(resolved.key);
+      const axNote = resolved.isSecondary && resolved.axisIndex ? ` (المحور ${resolved.axisIndex})` : '';
+      if (typeof window.showToast === 'function') window.showToast(`تم الانتقال إلى ${formatKeyBadge(targetMeta)}${axNote}`);
       return;
     }
     if (typeof window.showToast === 'function') window.showToast(`لم يُعثر على مسألة برقم «${val}» ضمن التسلسل [1]–[810]`);
@@ -1917,17 +2089,18 @@
 
     // Exact numeric issue match first
     if (isNumQuery) {
-      const k = String(parseInt(qNumOnly, 10));
-      const it = idx.byKey.get(k);
+      const rawK = String(parseInt(qNumOnly, 10));
+      const resolved = resolveTatawwurKey(rawK);
+      const it = idx.byKey.get(resolved.key);
       if (it) {
         seen.add(it.k);
         items.push({
-          key: it.k,
+          key: rawK,
           keyLabel: formatKeyBadge(it),
           title: it.t,
-          category: `${it.bT} — ${it.chT}`,
+          category: `${it.bT} — ${it.chT}${resolved.isSecondary && resolved.axisIndex ? ` • المحور ${resolved.axisIndex}` : ''}`,
           entriesCount: it.n,
-          matchField: 'رقم المسألة',
+          matchField: resolved.isSecondary ? `المسألة [${rawK}] ضمن ${formatKeyBadge(it)}` : 'رقم المسألة',
           snippet: it.mn || '',
           openSubTab: 'texts'
         });
@@ -1939,7 +2112,7 @@
       const arr = bookCache[loadedBooks[bi]] || [];
       for (let i = 0; i < arr.length && items.length < maxItems; i++) {
         const x = arr[i];
-        if (!x || seen.has(x.key)) continue;
+        if (!x || x.merged_into || seen.has(x.key)) continue;
         let matchField = '';
         let snippet = '';
         let openSubTab = 'texts';
@@ -1980,9 +2153,9 @@
       }
     }
 
-    // 2. Search manifest index across all 812 records
-    for (let i = 0; i < idx.items.length && items.length < maxItems; i++) {
-      const it = idx.items[i];
+    // 2. Search manifest index across all visible records
+    for (let i = 0; i < idx.visibleItems.length && items.length < maxItems; i++) {
+      const it = idx.visibleItems[i];
       if (seen.has(it.k)) continue;
       if (it.searchBlob.includes(qNorm)) {
         seen.add(it.k);
@@ -2020,7 +2193,14 @@
     st.vol = -1;
     st.q = '';
     st.indexVolView = false;
-    st.selKey = (clean === 'intro' || clean === 'outro') ? clean : (/^\d{1,3}$/.test(clean) ? String(Math.max(1, Math.min(810, parseInt(clean, 10)))) : '1');
+    const rawKey = (clean === 'intro' || clean === 'outro') ? clean : (/^\d{1,3}$/.test(clean) ? String(Math.max(1, Math.min(810, parseInt(clean, 10)))) : '1');
+    const resolved = resolveTatawwurKey(rawKey);
+    st.selKey = resolved.key;
+    if (resolved.isSecondary && resolved.axisIndex) {
+      st.viewMode = 'by_axis';
+      st.axisFilter = 'all';
+      st.pendingAxisScroll = resolved.axisIndex;
+    }
 
     if (typeof window.switchTab === 'function') {
       window.switchTab('tatawwur', { skipScroll: true });
@@ -2029,7 +2209,7 @@
     if (!r) return;
     if (r.dataset.ready && window.TATAWWUR_810_MANIFEST) {
       syncFilterInputs();
-      selectIssueKey(st.selKey, false, true);
+      selectIssueKey(rawKey, false, true);
       return;
     }
     window.renderTatawwurTab();
@@ -2065,15 +2245,23 @@
 
   window.openTatawwurFromHash = function (id) {
     const clean = toAscii(String(id || '').trim()).toLowerCase();
+    let rawKey = 'intro';
     if (clean === 'intro' || clean === 'outro') {
-      st.selKey = clean;
+      rawKey = clean;
     } else if (/^\d{1,3}$/.test(clean)) {
-      st.selKey = String(Math.max(1, Math.min(810, parseInt(clean, 10))));
+      rawKey = String(Math.max(1, Math.min(810, parseInt(clean, 10))));
+    }
+    const resolved = resolveTatawwurKey(rawKey);
+    st.selKey = resolved.key;
+    if (resolved.isSecondary && resolved.axisIndex) {
+      st.viewMode = 'by_axis';
+      st.axisFilter = 'all';
+      st.pendingAxisScroll = resolved.axisIndex;
     }
     const r = root();
     if (!r) return;
     if (r.dataset.ready && window.TATAWWUR_810_MANIFEST) {
-      selectIssueKey(st.selKey, true, false);
+      selectIssueKey(rawKey, true, false);
       return;
     }
     window.renderTatawwurTab();

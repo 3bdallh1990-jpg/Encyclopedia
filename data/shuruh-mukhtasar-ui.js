@@ -29,7 +29,8 @@
     deepSearchTotalChunks: 12,
     deepSearchBookFilter: 'all',
     deepSearchResults: [],
-    deepSearchQueryExecuted: ''
+    deepSearchQueryExecuted: '',
+    axisFilter: 'all'
   };
 
   let __indexCache = null;
@@ -174,14 +175,30 @@
     return window.SHURUH_810_MANIFEST || null;
   }
 
+  function resolveShuruhKey(rawKey, idx) {
+    const k = String(rawKey == null ? '' : rawKey).trim();
+    if (idx && idx.aliasToPrimary && idx.aliasToPrimary.has(k)) {
+      return idx.aliasToPrimary.get(k);
+    }
+    if (window.ISSUE_GROUPS_MAP && typeof window.ISSUE_GROUPS_MAP.resolveKey === 'function') {
+      const r = window.ISSUE_GROUPS_MAP.resolveKey(k);
+      if (r && r.isGrouped) {
+        return { primaryKey: r.key, axisIndex: r.axisIndex, isSecondary: r.isSecondary, memberNum: r.memberNum, group: r.group };
+      }
+    }
+    return { primaryKey: k, axisIndex: null, isSecondary: false, memberNum: /^\d+$/.test(k) ? Number(k) : null, group: null };
+  }
+
   function getShuruhIndex() {
     const manifest = getManifest();
     if (!manifest || !Array.isArray(manifest.books)) return { ready: false };
     if (__indexCache && __indexCache.ready) return __indexCache;
 
+    const G = window.ISSUE_GROUPS_MAP || null;
     const flatItems = [];
     const navOrder = [];
     const byKey = new Map();
+    const aliasToPrimary = new Map();
 
     const introMeta = {
       key: 'intro',
@@ -206,6 +223,33 @@
       (book.chapters || []).forEach(ch => {
         (ch.issues || []).forEach(it => {
           const key = String(it.issue_number);
+          const groupInfo = G && typeof G.resolveKey === 'function' ? G.resolveKey(key) : null;
+          const isSec = Boolean(it.merged_into || (groupInfo && groupInfo.isGrouped && groupInfo.isSecondary));
+          if (isSec) {
+            const pKey = String(it.merged_into || (groupInfo && groupInfo.key) || '1');
+            const axIdx = Number(it.axis_index || (groupInfo && groupInfo.axisIndex) || 1);
+            aliasToPrimary.set(key, {
+              primaryKey: pKey,
+              axisIndex: axIdx,
+              isSecondary: true,
+              memberNum: it.issue_number,
+              group: (groupInfo && groupInfo.group) || null,
+            });
+            const host = byKey.get(pKey);
+            if (host) {
+              host._search += ' ' + normAr(`[${it.issue_number}] ${it.issue_number} ${it.title} ${it.mutairi_marginal_title || ''}`);
+            }
+            return;
+          }
+
+          const isPrimaryGroup = Boolean(it.group_id || (groupInfo && groupInfo.isGrouped && !groupInfo.isSecondary));
+          const grp = (groupInfo && groupInfo.group) || null;
+          const displayRange = it.display_range || (grp && grp.display_range) || `[${it.issue_number}]`;
+          const memberKeys = Array.isArray(it.merged_issues)
+            ? it.merged_issues.map(String)
+            : (grp && Array.isArray(grp.issue_numbers) ? grp.issue_numbers.map(String) : [key]);
+          const axesSearch = grp && Array.isArray(grp.axes) ? grp.axes.map(a => `${a.title} ${a.range_label}`).join(' ') : '';
+
           const entry = {
             key,
             kind: 'issue',
@@ -214,13 +258,17 @@
             book_or_bab: book.book_or_bab,
             chapter_or_fasl: ch.chapter_or_fasl,
             bundle_file: book.bundle_file,
-            title: it.title,
-            marginal: it.mutairi_marginal_title || '',
-            printed_pages: it.printed_pages || [],
+            is_group: isPrimaryGroup,
+            group: grp,
+            display_range: displayRange,
+            member_keys: memberKeys,
+            title: (grp && grp.title) || it.title,
+            marginal: (grp && grp.mutairi_marginal_title) || it.mutairi_marginal_title || '',
+            printed_pages: (grp && grp.printed_pages) || it.printed_pages || [],
             status: it.status || 'pending',
             available_books: it.available_books || [],
           };
-          entry._search = normAr(`[${it.issue_number}] ${it.issue_number} ${it.title} ${entry.marginal} ${ch.chapter_or_fasl} ${book.book_or_bab}`);
+          entry._search = normAr(`${displayRange} ${memberKeys.join(' ')} ${entry.title} ${entry.marginal} ${axesSearch} ${ch.chapter_or_fasl} ${book.book_or_bab}`);
           flatItems.push(entry);
           navOrder.push(key);
           byKey.set(key, entry);
@@ -263,6 +311,7 @@
       flatItems,
       navOrder,
       byKey,
+      aliasToPrimary,
     };
     return __indexCache;
   }
@@ -345,6 +394,7 @@
     const qRaw = shuruhState.query.trim();
     const parsedNum = parseIssueNumQuery(qRaw);
     const qNorm = normAr(qRaw);
+    const resolvedTargetKey = parsedNum ? resolveShuruhKey(String(parsedNum), idx).primaryKey : null;
 
     return idx.flatItems.filter(it => {
       if (shuruhState.coverageFilter !== 'all') {
@@ -359,7 +409,7 @@
         }
       }
       if (parsedNum) {
-        return it.kind === 'issue' && it.issue_number === parsedNum;
+        return it.kind === 'issue' && (it.key === resolvedTargetKey || it.issue_number === parsedNum);
       }
       if (qNorm.length >= 2) {
         if (it._search.includes(qNorm)) return true;
@@ -1452,9 +1502,10 @@
         parts.push(`<div class="px-2 pt-2.5 pb-1 text-[10px] font-extrabold text-[var(--primary)] border-b border-[var(--card-border)]/70">${esc(it.chapter_or_fasl)}</div>`);
       }
       const isSel = it.key === shuruhState.selectedKey;
-      const numChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : `[${it.issue_number}]`);
+      const numChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : (it.is_group ? it.display_range : `[${it.issue_number}]`));
       const pgChip = formatPagesChip(it.printed_pages);
       const dotCls = it.status === 'available' ? 'bg-[var(--success)]' : 'bg-[var(--warning)]';
+      const axesBadge = it.is_group && it.group && Array.isArray(it.group.axes) ? `${it.group.axes.length} محاور` : '';
       parts.push(`
         <button
           type="button"
@@ -1465,7 +1516,8 @@
           <div class="flex items-center justify-between gap-1.5 mb-1">
             <span class="inline-flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full ${isSel ? 'bg-white' : dotCls} shrink-0"></span>
-              <span class="text-[11px] font-extrabold">${esc(numChip)}</span>
+              <span class="text-[11px] font-extrabold font-mono">${esc(numChip)}</span>
+              ${axesBadge ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold ${isSel ? 'bg-white/20 text-white' : 'tint-primary text-[var(--primary)]'}">${esc(axesBadge)}</span>` : ''}
             </span>
             <span class="text-[10px] ${isSel ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold">${it.available_books.length ? `${it.available_books.length}/9` : 'بانتظار الشرح'}${pgChip ? ` • ${esc(pgChip)}` : ''}</span>
           </div>
@@ -1475,7 +1527,7 @@
     listEl.innerHTML = parts.join('');
   }
 
-  function renderCommentaryCardHtml(book, cell, key, idx, rx, isEnrichment) {
+  function renderCommentaryCardHtml(book, cell, key, idx, rx, isEnrichment, activeAxisFilter) {
     const isAvail = Boolean(cell && cell.available);
     const isRef = Boolean(isAvail && cell.isReference);
     const isOpen = isAvail ? Boolean(shuruhState.openBooks[book.key]) : Boolean(shuruhState.openUnavailableInfo[book.key]);
@@ -1492,10 +1544,19 @@
       primaryMeta = idx.byKey.get(String(cell.primaryIssueKey)) || null;
     }
 
-    const bodyText = (resolvedCell && resolvedCell.text) || '';
+    // Optional single-axis slice for grouped multi-axis issues ([1-9], etc.)
+    let axisSlice = null;
+    let axisMissingInBook = false;
+    if (activeAxisFilter && activeAxisFilter !== 'all' && resolvedCell && Array.isArray(resolvedCell.axisSegments)) {
+      axisSlice = resolvedCell.axisSegments.find(seg => Number(seg.axis_index) === Number(activeAxisFilter)) || null;
+      if (!axisSlice) axisMissingInBook = true;
+    }
+
+    const bodyText = axisSlice ? (axisSlice.text || '') : (axisMissingInBook ? '' : ((resolvedCell && resolvedCell.text) || ''));
+    const bodyFootnotes = axisSlice ? (axisSlice.footnotes || []) : (axisMissingInBook ? [] : ((resolvedCell && resolvedCell.footnotes) || []));
     const matchCount = (isAvail && rx && bodyText) ? countMatchesWithRegex(bodyText, rx) : 0;
-    const fnCount = (resolvedCell && Array.isArray(resolvedCell.footnotes)) ? resolvedCell.footnotes.length : 0;
-    const cite = (cell && cell.pageCitation) || (resolvedCell && resolvedCell.pageCitation) || '';
+    const fnCount = Array.isArray(bodyFootnotes) ? bodyFootnotes.length : 0;
+    const cite = (axisSlice && axisSlice.pageCitation) || (cell && cell.pageCitation) || (resolvedCell && resolvedCell.pageCitation) || '';
     const driveUrl = (cell && cell.driveUrl) || (resolvedCell && resolvedCell.driveUrl) || book.driveUrl || '';
 
     const accentBorder = isOpen
@@ -1522,28 +1583,37 @@
 
     let bodySection = '';
     if (isOpen && isAvail) {
-      const formatted = formatCommentaryBodyHtml(bodyText, book.key, rx, resolvedCell.footnotes || [], book.title);
-      const surfaceCls = [
-        'shuruh-reading-surface',
-        shuruhState.wideLineSpacing ? 'shuruh-spacing-wide' : '',
-        !shuruhState.showInlinePages ? 'shuruh-hide-inline-pages' : ''
-      ].filter(Boolean).join(' ');
-      bodySection = `
-        <div class="p-3.5 sm:p-5 border-t border-[var(--card-border)] space-y-3 bg-[var(--card)]">
-          ${scopeBanner}
-          <div class="flex items-center justify-between flex-wrap gap-2 text-[11px] pb-2 border-b border-[var(--card-border)]">
-            <div class="flex items-center gap-2 flex-wrap text-[var(--muted-foreground)]">
-              ${cite ? `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] font-bold text-[var(--foreground)]">${esc(cite)}</span>` : ''}
-              ${fnCount ? `<span class="px-2 py-0.5 rounded tint-warning border text-[var(--warning)] font-bold">${fnCount} حاشية تفاعلية</span>` : ''}
+      if (axisMissingInBook) {
+        bodySection = `
+          <div class="p-3.5 sm:p-4 border-t border-[var(--card-border)] bg-[var(--content)]/55 text-xs text-[var(--muted-foreground)] prose-ar flex items-center justify-between flex-wrap gap-2">
+            <span>تناول الشارح هذا المحور مدمجاً ضمن سياق المحاور الأخرى من المسألة الموحّدة دون فصل.</span>
+            <button type="button" onclick="window.setShuruhAxisFilter('all')" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold cursor-pointer">عرض كامل شرح المسألة (4 محاور)</button>
+          </div>`;
+      } else {
+        const formatted = formatCommentaryBodyHtml(bodyText, book.key, rx, bodyFootnotes, book.title);
+        const surfaceCls = [
+          'shuruh-reading-surface',
+          shuruhState.wideLineSpacing ? 'shuruh-spacing-wide' : '',
+          !shuruhState.showInlinePages ? 'shuruh-hide-inline-pages' : ''
+        ].filter(Boolean).join(' ');
+        bodySection = `
+          <div class="p-3.5 sm:p-5 border-t border-[var(--card-border)] space-y-3 bg-[var(--card)]">
+            ${scopeBanner}
+            <div class="flex items-center justify-between flex-wrap gap-2 text-[11px] pb-2 border-b border-[var(--card-border)]">
+              <div class="flex items-center gap-2 flex-wrap text-[var(--muted-foreground)]">
+                ${axisSlice ? `<span class="px-2 py-0.5 rounded tint-primary border text-[var(--primary)] font-bold">المحور ${axisSlice.axis_index} ${esc(axisSlice.range_label)}</span>` : ''}
+                ${cite ? `<span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] font-bold text-[var(--foreground)]">${esc(cite)}</span>` : ''}
+                ${fnCount ? `<span class="px-2 py-0.5 rounded tint-warning border text-[var(--warning)] font-bold">${fnCount} حاشية تفاعلية</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${driveUrl ? `<a href="${esc(driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--link)] font-bold hover:border-[var(--primary)] transition">المصورة ↗</a>` : ''}
+                <button type="button" onclick="window.copyShuruhBookText810('${esc(key)}','${esc(book.key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ النص</button>
+                <button type="button" onclick="copyDeepLink('shuruh/${esc(key)}/${esc(book.key)}', '${esc(book.title)} — ${esc(key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ الرابط</button>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${driveUrl ? `<a href="${esc(driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--link)] font-bold hover:border-[var(--primary)] transition">المصورة ↗</a>` : ''}
-              <button type="button" onclick="window.copyShuruhBookText810('${esc(key)}','${esc(book.key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ النص</button>
-              <button type="button" onclick="copyDeepLink('shuruh/${esc(key)}/${esc(book.key)}', '${esc(book.title)} — ${esc(key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ الرابط</button>
-            </div>
-          </div>
-          <div class="${surfaceCls}" style="font-size:${FONT_SIZES_REM[shuruhState.fontStep] || 1.0}rem">${formatted}</div>
-        </div>`;
+            <div class="${surfaceCls}" style="font-size:${FONT_SIZES_REM[shuruhState.fontStep] || 1.0}rem">${formatted}</div>
+          </div>`;
+      }
     } else if (isOpen && !isAvail) {
       const note = (cell && cell.text) || book.coverageNote || 'لم يرد شرح مستقل لهذا الموضع في هذا الكتاب.';
       bodySection = `
@@ -1567,6 +1637,7 @@
           </div>
           <div class="flex items-center gap-1.5 flex-wrap shrink-0">
             ${matchCount ? `<span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold">${matchCount} مطابقة</span>` : ''}
+            ${axisMissingInBook ? `<span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[10px] font-semibold">مدمج مع المحاور الأخرى</span>` : ''}
             ${isRef ? `<span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[10px] font-bold">متصل مع [${esc(cell.primaryIssueKey)}]</span>` : ''}
             ${!isAvail ? `<span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] text-[10px] font-semibold">غير متاح هنا</span>` : ''}
             <button
@@ -1623,7 +1694,25 @@
 
     const row = store[meta.key] || {};
     const matnRec = mStore[meta.key] || null;
-    const matnText = (matnRec && (matnRec.matn_text || matnRec.text)) || '';
+    const isGrouped = Boolean(meta.is_group && meta.group && Array.isArray(meta.group.axes));
+    const curAxisFilter = isGrouped ? shuruhState.axisFilter : 'all';
+
+    let matnText = (matnRec && (matnRec.matn_text || matnRec.text)) || '';
+    if (isGrouped) {
+      const targetAxes = curAxisFilter === 'all'
+        ? meta.group.axes
+        : meta.group.axes.filter(a => Number(a.axis_index) === Number(curAxisFilter));
+      const groupedMatnParts = targetAxes.map(ax => {
+        const lines = (ax.issues || []).map(num => {
+          const r = mStore[String(num)];
+          const t = r && (r.matn_text || r.text);
+          return t ? `[${num}] ${t}` : '';
+        }).filter(Boolean);
+        return lines.length ? `【المحور ${ax.axis_index} ${ax.range_label}: ${ax.title}】\n${lines.join('\n')}` : '';
+      }).filter(Boolean);
+      if (groupedMatnParts.length) matnText = groupedMatnParts.join('\n\n');
+    }
+
     const rx = buildHighlightRegex(shuruhState.query);
 
     const navIdx = idx.navOrder.indexOf(meta.key);
@@ -1633,8 +1722,8 @@
     const nextMeta = nextKey ? idx.byKey.get(nextKey) : null;
 
     const pgChip = formatPagesChip(meta.printed_pages);
-    const numBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : `[${meta.issue_number}]`);
-    const headingTitle = meta.kind === 'issue' ? `المسألة [${meta.issue_number}]: ${meta.title}` : meta.title;
+    const numBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : (meta.is_group ? meta.display_range : `[${meta.issue_number}]`));
+    const headingTitle = meta.kind === 'issue' ? `المسألة ${numBadge}: ${meta.title}` : meta.title;
 
     const navBar = (isTop) => `
       <div class="flex items-center justify-between gap-2 flex-wrap ${isTop ? 'pb-3 border-b border-[var(--card-border)]' : 'pt-4 border-t border-[var(--card-border)]'}">
@@ -1642,7 +1731,7 @@
           type="button"
           ${prevMeta ? `onclick="window.openShuruhIssue810('${esc(prevMeta.key)}')"` : 'disabled'}
           class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${prevMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
-        >→ السابق${prevMeta ? `: ${esc(prevMeta.kind === 'issue' ? `[${prevMeta.issue_number}]` : prevMeta.title)}` : ''}</button>
+        >→ السابق${prevMeta ? `: ${esc(prevMeta.kind === 'issue' ? (prevMeta.is_group ? prevMeta.display_range : `[${prevMeta.issue_number}]`) : prevMeta.title)}` : ''}</button>
         <div class="flex items-center gap-1.5 flex-wrap">
           <button type="button" onclick="window.showShuruhRoadmapView()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">خريطة الأبواب (810)</button>
           <button type="button" onclick="window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true })" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 cursor-pointer">فتح في الشرح الموحّد ↗</button>
@@ -1659,7 +1748,7 @@
           type="button"
           ${nextMeta ? `onclick="window.openShuruhIssue810('${esc(nextMeta.key)}')"` : 'disabled'}
           class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${nextMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
-        >التالي${nextMeta ? `: ${esc(nextMeta.kind === 'issue' ? `[${nextMeta.issue_number}]` : nextMeta.title)}` : ''} ←</button>
+        >التالي${nextMeta ? `: ${esc(nextMeta.kind === 'issue' ? (nextMeta.is_group ? nextMeta.display_range : `[${nextMeta.issue_number}]`) : nextMeta.title)}` : ''} ←</button>
       </div>`;
 
     let bodyHtml = '';
@@ -1677,10 +1766,28 @@
     } else {
       const availPrimary = idx.primaryBooks.filter(b => row[b.key] && row[b.key].available).length;
       const availEnrich = idx.enrichmentBooks.filter(b => row[b.key] && row[b.key].available).length;
-      const primaryCards = idx.primaryBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, false)).join('');
-      const enrichCards = idx.enrichmentBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, true)).join('');
+      const primaryCards = idx.primaryBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, false, curAxisFilter)).join('');
+      const enrichCards = idx.enrichmentBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, true, curAxisFilter)).join('');
+
+      const axisFilterBar = isGrouped ? `
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/65 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-[var(--primary)]">محاور المسألة الموحّدة ${esc(meta.display_range)} (متسقة مع تطور المسائل والشرح الموحّد):</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">جميع المقاطع والحواشي محفوظة حرفياً</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية الشروح التسعة حسب المحور">
+            <button type="button" onclick="window.setShuruhAxisFilter('all')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer ${curAxisFilter === 'all' ? 'active-tab' : 'inactive-tab'}">الكل (${meta.group.axes.length} محاور)</button>
+            ${meta.group.axes.map(ax => `
+              <button type="button" onclick="window.setShuruhAxisFilter(${ax.axis_index})" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition cursor-pointer ${Number(curAxisFilter) === Number(ax.axis_index) ? 'active-tab' : 'inactive-tab'}">
+                المحور ${ax.axis_index}: ${esc(ax.title)} ${esc(ax.range_label)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
 
       bodyHtml = `
+        ${axisFilterBar}
         <div class="flex items-center justify-between flex-wrap gap-2 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
           <div class="text-xs font-bold text-[var(--foreground)]">
             الشروح المتاحة في هذه المسألة: <span class="text-[var(--primary)]">${availPrimary}</span> أصيلة + <span class="text-[var(--chart-1)]">${availEnrich}</span> للاستزادة
@@ -1710,7 +1817,7 @@
           ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${esc(meta.chapter_or_fasl)}</span>` : ''}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${esc(numBadge)}</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold font-mono">${esc(numBadge)}</span>
           ${pgChip ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs font-bold text-[var(--foreground)]">${esc(pgChip)}</span>` : ''}
           ${meta.marginal && meta.marginal !== meta.title && meta.kind === 'issue' ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${esc(meta.marginal)}</span>` : ''}
         </div>
@@ -1721,7 +1828,7 @@
               <span class="text-xs font-bold text-[var(--primary)]">متن «مختصر التحرير»</span>
               <button type="button" onclick="copyShuruhMatnOnly('${esc(meta.key)}')" class="text-[11px] font-semibold text-[var(--primary)] hover:underline cursor-pointer">نسخ المتن</button>
             </div>
-            <blockquote class="matn-text sharh-matn-box-text text-base sm:text-lg font-bold m-0">${hiWithRegex(matnText, rx)}</blockquote>
+            <blockquote class="matn-text sharh-matn-box-text text-base sm:text-lg font-bold m-0" style="white-space:pre-wrap">${hiWithRegex(matnText, rx)}</blockquote>
           </div>
         ` : ''}
       </header>
@@ -1914,15 +2021,18 @@
     const store = window.SHURUH_810_DATA || {};
     const parsedNum = parseIssueNumQuery(rawQuery);
     if (parsedNum) {
-      const it = idx.byKey.get(String(parsedNum));
+      const resolved = resolveShuruhKey(String(parsedNum), idx);
+      const it = idx.byKey.get(resolved.primaryKey);
       if (it && it.available_books.length) {
         const bk = idx.bookByKey.get(it.available_books[0]);
+        const badge = it.is_group ? it.display_range : `[${it.issue_number}]`;
+        const axNote = resolved.isSecondary && resolved.axisIndex ? ` • المحور ${resolved.axisIndex}` : '';
         results.push({
-          key: it.key,
+          key: String(parsedNum),
           bookKey: bk ? bk.key : 'kawkab',
           bookTitle: bk ? bk.title : 'الشروح التسعة',
-          issueTitle: `[${it.issue_number}] ${it.title}`,
-          pageCitation: `${it.available_books.length} شروح متاحة`,
+          issueTitle: `${badge} ${it.title}`,
+          pageCitation: `${it.available_books.length} شروح متاحة${axNote}`,
           snippet: ''
         });
       }
@@ -1954,7 +2064,7 @@
             key: k,
             bookKey: bk.key,
             bookTitle: bk.title,
-            issueTitle: meta.kind === 'issue' ? `[${meta.issue_number}] ${meta.title}` : meta.title,
+            issueTitle: meta.kind === 'issue' ? `${meta.is_group ? meta.display_range : `[${meta.issue_number}]`} ${meta.title}` : meta.title,
             pageCitation: fnHit ? `في الحاشية (${fnHit.num})` : (c.pageCitation || ''),
             snippet: fnHit ? fnHit.snippet : ''
           });
@@ -1966,12 +2076,27 @@
 
   /* -------------------- Public Window Actions & Exports -------------------- */
 
+  window.setShuruhAxisFilter = function (axisVal) {
+    shuruhState.axisFilter = (axisVal === 'all' || axisVal == null) ? 'all' : Number(axisVal);
+    renderShuruhTab();
+  };
+
   window.openShuruhIssue810 = function (key, autoOpenBookKey, opts) {
     const idx = getShuruhIndex();
     if (!idx.ready) return;
-    const k = String(key || '1');
-    const meta = idx.byKey.get(k) || idx.byKey.get('1');
+    const rawK = String(key || '1');
+    const resolved = resolveShuruhKey(rawK, idx);
+    const meta = idx.byKey.get(resolved.primaryKey) || idx.byKey.get('1');
     if (!meta) return;
+
+    if (shuruhState.selectedKey !== meta.key) {
+      shuruhState.axisFilter = 'all';
+    }
+    if (resolved.isSecondary && resolved.axisIndex) {
+      shuruhState.axisFilter = resolved.axisIndex;
+    } else if (opts && opts.axisIndex) {
+      shuruhState.axisFilter = Number(opts.axisIndex);
+    }
 
     shuruhState.selectedKey = meta.key;
     shuruhState.showRoadmap = false;

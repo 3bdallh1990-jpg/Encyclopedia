@@ -15,10 +15,26 @@
     searchQuery: '',
     showRoadmap: true,
     selectedKey: '1',        // 'intro' | '1'..'810' | 'outro'
+    axisFilter: 'all',       // 'all' | 1..N (for grouped multi-axis issues)
+    pendingAxisScroll: null,
     navOrder: [],            // ['intro', '1', ..., '810', 'outro']
     flatItems: [],           // metadata index for fast filtering/search
     byKey: new Map(),
+    aliasToPrimary: new Map(),
   };
+
+  function resolveSharhKey(rawKey) {
+    const k = String(rawKey == null ? '' : rawKey).trim();
+    const alias = uiState.aliasToPrimary.get(k);
+    if (alias) return alias;
+    if (window.ISSUE_GROUPS_MAP && typeof window.ISSUE_GROUPS_MAP.resolveKey === 'function') {
+      const r = window.ISSUE_GROUPS_MAP.resolveKey(k);
+      if (r && r.isGrouped) {
+        return { primaryKey: r.key, axisIndex: r.axisIndex, isSecondary: r.isSecondary, memberNum: r.memberNum, group: r.group };
+      }
+    }
+    return { primaryKey: k, axisIndex: null, isSecondary: false, memberNum: /^\d+$/.test(k) ? Number(k) : null, group: null };
+  }
 
   function getBuildV() {
     return (typeof window.APP_BUILD_VERSION === 'string' && window.APP_BUILD_VERSION)
@@ -86,9 +102,12 @@
     const mf = window.MUTAIRI_810_MANIFEST;
     if (!mf || !Array.isArray(mf.books)) return false;
 
+    const G = window.ISSUE_GROUPS_MAP || null;
+
     uiState.flatItems = [];
     uiState.navOrder = [];
     uiState.byKey.clear();
+    uiState.aliasToPrimary.clear();
 
     const introEntry = {
       key: 'intro',
@@ -116,6 +135,26 @@
         const chIntro = ch.section_intro || null;
         for (const it of ch.issues) {
           const key = String(it.issue_number);
+          const groupInfo = G && typeof G.resolveKey === 'function' ? G.resolveKey(key) : null;
+
+          if (groupInfo && groupInfo.isGrouped && groupInfo.isSecondary) {
+            uiState.aliasToPrimary.set(key, {
+              primaryKey: groupInfo.key,
+              axisIndex: groupInfo.axisIndex,
+              isSecondary: true,
+              memberNum: it.issue_number,
+              group: groupInfo.group,
+            });
+            const host = uiState.byKey.get(groupInfo.key);
+            if (host) {
+              host._search += ' ' + normAr(`[${it.issue_number}] ${it.issue_number} ${it.title} ${it.mutairi_marginal_title || ''}`);
+            }
+            continue;
+          }
+
+          const isPrimaryGroup = Boolean(groupInfo && groupInfo.isGrouped && !groupInfo.isSecondary && groupInfo.group);
+          const grp = isPrimaryGroup ? groupInfo.group : null;
+          const axesSearch = grp ? (grp.axes || []).map(a => `${a.title} ${a.range_label}`).join(' ') : '';
           const entry = {
             key,
             kind: 'issue',
@@ -133,9 +172,13 @@
             is_first_in_book: it.issue_number === book.start_issue,
             is_first_in_chapter: it.issue_number === ch.start_issue,
             bundle_file: book.bundle_file,
-            title: it.title,
-            mutairi_marginal_title: it.mutairi_marginal_title || '',
-            printed_pages: it.printed_pages || [],
+            is_group: isPrimaryGroup,
+            group: grp,
+            display_range: grp ? grp.display_range : `[${it.issue_number}]`,
+            member_keys: grp ? grp.issue_numbers.map(String) : [key],
+            title: grp ? grp.title : it.title,
+            mutairi_marginal_title: grp ? (grp.mutairi_marginal_title || '') : (it.mutairi_marginal_title || ''),
+            printed_pages: grp ? (grp.printed_pages || it.printed_pages || []) : (it.printed_pages || []),
             sharh_status: it.sharh_status,
             sharh_status_label: it.sharh_status_label,
             sub_items_count: it.sub_items_count || 0,
@@ -144,7 +187,7 @@
             merged_with_title: it.merged_with_title || null,
             merged_direction: it.merged_direction || null,
           };
-          entry._search = normAr(`[${it.issue_number}] ${it.issue_number} ${it.title} ${it.mutairi_marginal_title || ''} ${ch.chapter_or_fasl} ${book.book_or_bab}`);
+          entry._search = normAr(`${entry.display_range} ${entry.member_keys.join(' ')} ${entry.title} ${entry.mutairi_marginal_title} ${axesSearch} ${ch.chapter_or_fasl} ${book.book_or_bab}`);
           uiState.flatItems.push(entry);
           uiState.navOrder.push(key);
           uiState.byKey.set(key, entry);
@@ -204,6 +247,7 @@
     const qRaw = uiState.searchQuery.trim();
     const parsedNum = parseIssueNumQuery(qRaw);
     const qNorm = normAr(qRaw);
+    const resolvedTargetKey = parsedNum ? resolveSharhKey(String(parsedNum.num)).primaryKey : null;
 
     return uiState.flatItems.filter(it => {
       // Status filter applies cleanly to the 810 numbered issues; keep intro/outro when status=all or complete
@@ -219,15 +263,18 @@
         }
       }
       if (parsedNum) {
-        return it.kind === 'issue' && it.issue_number === parsedNum.num;
+        return it.kind === 'issue' && (it.key === resolvedTargetKey || it.issue_number === parsedNum.num);
       }
       if (qNorm.length >= 2) {
         if (it._search.includes(qNorm)) return true;
-        // Also search loaded full record (matn_text + fakk_al_ibarah) if its bundle is loaded
-        const full = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[it.key];
-        if (full) {
-          const blob = normAr(`${full.matn_text || ''} ${(full.elements && full.elements.fakk_wa_surah && full.elements.fakk_wa_surah.fakk_al_ibarah) || ''}`);
-          if (blob.includes(qNorm)) return true;
+        // Also search loaded full record (matn_text + fakk_al_ibarah) across all member keys if loaded
+        const keysToCheck = Array.isArray(it.member_keys) ? it.member_keys : [it.key];
+        for (const mk of keysToCheck) {
+          const full = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[mk];
+          if (full) {
+            const blob = normAr(`${full.matn_text || ''} ${(full.elements && full.elements.fakk_wa_surah && full.elements.fakk_wa_surah.fakk_al_ibarah) || ''}`);
+            if (blob.includes(qNorm)) return true;
+          }
         }
         return false;
       }
@@ -522,8 +569,9 @@
           ><span class="truncate">${escHtml(it.chapter_or_fasl)}</span><span class="text-[9px] font-bold opacity-80 shrink-0">التمهيد ←</span></button>`);
       }
       const isSelected = it.key === uiState.selectedKey;
-      const specialChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : '');
+      const specialChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : (it.is_group ? it.display_range : ''));
       const pgChip = formatPagesChip(it.printed_pages);
+      const groupAxesNote = it.is_group && it.group && Array.isArray(it.group.axes) ? `${it.group.axes.length} محاور` : '';
       htmlParts.push(`
         <button
           type="button"
@@ -534,7 +582,8 @@
           <div class="flex items-center justify-between gap-1.5 mb-1">
             <span class="inline-flex items-center gap-1.5 min-w-0">
               <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-white' : statusDotColor(it.sharh_status)} shrink-0"></span>
-              ${specialChip ? `<span class="text-[11px] font-extrabold">${escHtml(specialChip)}</span>` : `<span class="text-[10px] ${isSelected ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold truncate">${escHtml(pgChip || it.sharh_status_label)}</span>`}
+              ${specialChip ? `<span class="text-[11px] font-extrabold font-mono">${escHtml(specialChip)}</span>` : `<span class="text-[10px] ${isSelected ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold truncate">${escHtml(pgChip || it.sharh_status_label)}</span>`}
+              ${groupAxesNote ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold ${isSelected ? 'bg-white/20 text-white' : 'tint-primary text-[var(--primary)]'}">${escHtml(groupAxesNote)}</span>` : ''}
             </span>
             ${(specialChip && pgChip) ? `<span class="text-[10px] ${isSelected ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold shrink-0">${escHtml(pgChip)}</span>` : ''}
           </div>
@@ -576,9 +625,9 @@
     const prevMeta = prevKey ? uiState.byKey.get(prevKey) : null;
     const nextMeta = nextKey ? uiState.byKey.get(nextKey) : null;
 
-    const pgChip = formatPagesChip(loaded.printed_pages || meta.printed_pages);
-    const specialBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : '');
-    const headingTitle = loaded.title;
+    const pgChip = formatPagesChip(meta.is_group ? meta.printed_pages : (loaded.printed_pages || meta.printed_pages));
+    const specialBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : (meta.is_group ? meta.display_range : ''));
+    const headingTitle = meta.is_group ? meta.title : loaded.title;
     const shortNavTitle = (m) => {
       if (!m) return '';
       const t = String(m.title || '').trim();
@@ -586,7 +635,78 @@
     };
 
     let bodyHtml = '';
-    if (loaded.sharh_status === 'pending_sharh') {
+    if (meta.is_group && meta.group && Array.isArray(meta.group.axes)) {
+      const grp = meta.group;
+      const curAx = uiState.axisFilter === 'all' ? 'all' : Number(uiState.axisFilter);
+      const axisFilterBar = `
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/65 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-[var(--primary)]">مسألة موحّدة مقسّمة إلى ${grp.axes.length} محاور مترابطة (${grp.display_range})</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">جميع نصوص المسائل محفوظة حرفياً دون اختصار</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية محاور الشرح الموحّد">
+            <button type="button" data-sharh-axis-filter="all" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer ${curAx === 'all' ? 'active-tab' : 'inactive-tab'}">جميع المحاور (${grp.axes.length})</button>
+            ${grp.axes.map(ax => `
+              <button type="button" data-sharh-axis-filter="${ax.axis_index}" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition cursor-pointer ${curAx === Number(ax.axis_index) ? 'active-tab' : 'inactive-tab'}">
+                المحور ${ax.axis_index}: ${escHtml(ax.title)} ${escHtml(ax.range_label)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const visibleAxes = curAx === 'all' ? grp.axes : grp.axes.filter(ax => Number(ax.axis_index) === curAx);
+      const axesHtml = visibleAxes.map(ax => {
+        const membersHtml = (ax.issues || []).map(num => {
+          const mRec = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[String(num)];
+          if (!mRec) return '';
+          const unitForRenderer = {
+            id: `[${num}]`,
+            issue_number: num,
+            section_kind: 'issue',
+            issue_classification: mRec.issue_classification || null,
+            merged_with_issue: mRec.merged_with_issue || null,
+            merged_with_title: mRec.merged_with_title || null,
+            merged_direction: mRec.merged_direction || null,
+            matn: mRec.matn_text || mRec.text || (mRec.elements && mRec.elements.fakk_wa_surah && mRec.elements.fakk_wa_surah.matn) || '',
+            elements: mRec.elements || {},
+            documentation: mRec.documentation || { citations: [] },
+            footnotes: mRec.footnotes || [],
+          };
+          const pillarsHtml = (typeof window.renderSixPillarsUnifiedBody === 'function')
+            ? window.renderSixPillarsUnifiedBody(unitForRenderer, q, false)
+            : `<div class="p-4 text-xs">جارٍ تهيئة عارض الشرح...</div>`;
+          return `
+            <article id="sharh-member-${num}" class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3.5 sm:p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-extrabold font-mono">[${num}]</span>
+                  <h5 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(mRec.title)}</h5>
+                </div>
+                ${mRec.mutairi_marginal_title && mRec.mutairi_marginal_title !== mRec.title ? `<span class="text-[11px] text-[var(--muted-foreground)]">${escHtml(mRec.mutairi_marginal_title)}</span>` : ''}
+              </div>
+              ${renderSubItemsTree(mRec.sub_items)}
+              ${pillarsHtml}
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section id="sharh-axis-${ax.axis_index}" class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/35 p-3 sm:p-4 space-y-3.5 scroll-mt-24">
+            <div class="flex items-center justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-xs font-extrabold">المحور ${ax.axis_index} • ${escHtml(ax.range_label)}</span>
+                <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(ax.title)}</h4>
+              </div>
+              <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">${(ax.issues || []).length} مسائل مدمجة في هذا المحور</span>
+            </div>
+            <div class="space-y-4">${membersHtml}</div>
+          </section>
+        `;
+      }).join('');
+
+      bodyHtml = axisFilterBar + axesHtml;
+    } else if (loaded.sharh_status === 'pending_sharh') {
       const matn = String(loaded.matn_text || '').trim();
       const formattedPendingMatn = (typeof window.renderFormattedMatnHtml === 'function')
         ? window.renderFormattedMatnHtml(matn, q, loaded.footnotes)
@@ -675,18 +795,41 @@
           ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${escHtml(meta.chapter_or_fasl)}</span>` : ''}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          ${specialBadge ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${escHtml(specialBadge)}</span>` : ''}
+          ${specialBadge ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold font-mono">${escHtml(specialBadge)}</span>` : ''}
           ${pgChip ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs font-bold text-[var(--foreground)]">${escHtml(pgChip)}</span>` : ''}
           ${statusBadgeHtml(loaded.sharh_status, false)}
-          ${(loaded.mutairi_marginal_title && loaded.mutairi_marginal_title !== loaded.title && meta.kind === 'issue')
-            ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(loaded.mutairi_marginal_title)}</span>`
-            : ''}
+          ${(meta.is_group && meta.mutairi_marginal_title)
+            ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(meta.mutairi_marginal_title)}</span>`
+            : ((loaded.mutairi_marginal_title && loaded.mutairi_marginal_title !== loaded.title && meta.kind === 'issue')
+              ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(loaded.mutairi_marginal_title)}</span>`
+              : '')}
         </div>
         <h3 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0 leading-snug">${escHtml(headingTitle)}</h3>
       </header>
       <div class="space-y-4">${bodyHtml}</div>
       ${navButtons(false)}
     `;
+
+    detailEl.querySelectorAll('[data-sharh-axis-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rawVal = btn.getAttribute('data-sharh-axis-filter') || 'all';
+        uiState.axisFilter = rawVal === 'all' ? 'all' : Number(rawVal);
+        renderDetailView(filtered);
+      });
+    });
+
+    if (uiState.pendingAxisScroll) {
+      const targetAx = uiState.pendingAxisScroll;
+      uiState.pendingAxisScroll = null;
+      requestAnimationFrame(() => {
+        const el = detailEl.querySelector(`#sharh-axis-${targetAx}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.classList.add('ring-2', 'ring-[var(--primary)]');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-[var(--primary)]'), 2200);
+        }
+      });
+    }
   }
 
   function renderTab() {
@@ -719,9 +862,18 @@
 
   function openKey(key, opts) {
     ensureIndexBuilt();
-    const k = String(key || '1');
-    const meta = uiState.byKey.get(k) || uiState.byKey.get('1');
+    const rawK = String(key || '1');
+    const resolved = resolveSharhKey(rawK);
+    const meta = uiState.byKey.get(resolved.primaryKey) || uiState.byKey.get('1');
     if (!meta) return;
+
+    if (uiState.selectedKey !== meta.key) {
+      uiState.axisFilter = 'all';
+    }
+    if (resolved.isSecondary && resolved.axisIndex) {
+      uiState.axisFilter = 'all';
+      uiState.pendingAxisScroll = resolved.axisIndex;
+    }
 
     uiState.selectedKey = meta.key;
     uiState.showRoadmap = false;
@@ -750,7 +902,7 @@
       window.closeMobileIndexDrawer();
     }
     const detailEl = document.getElementById('issueDetail');
-    if (detailEl && !(opts && opts.skipScroll)) {
+    if (detailEl && !(opts && opts.skipScroll) && !resolved.isSecondary) {
       detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -759,13 +911,16 @@
     if (!ensureIndexBuilt()) return [];
     const parsedNum = parseIssueNumQuery(rawQuery);
     if (parsedNum) {
-      const it = uiState.byKey.get(String(parsedNum.num));
+      const resolved = resolveSharhKey(String(parsedNum.num));
+      const it = uiState.byKey.get(resolved.primaryKey);
       if (!it) return [];
       const pg = formatPagesChip(it.printed_pages);
+      const badge = it.is_group ? it.display_range : `[${it.issue_number}]`;
+      const axNote = resolved.isSecondary && resolved.axisIndex ? ` • المحور ${resolved.axisIndex}` : '';
       return [{
-        key: it.key,
-        title: `[${it.issue_number}] ${it.title}`,
-        meta: `${it.book_or_bab}${pg ? ` • ${pg}` : ''} • ${it.sharh_status_label}`,
+        key: String(parsedNum.num),
+        title: `${badge} ${it.title}`,
+        meta: `${it.book_or_bab}${axNote}${pg ? ` • ${pg}` : ''} • ${it.sharh_status_label}`,
         status: it.sharh_status,
       }];
     }
@@ -774,7 +929,7 @@
     for (const it of uiState.flatItems) {
       if (it._search.includes(qNorm)) {
         const pg = formatPagesChip(it.printed_pages);
-        const prefix = it.kind === 'issue' ? `[${it.issue_number}] ` : '';
+        const prefix = it.kind === 'issue' ? `${it.is_group ? it.display_range : `[${it.issue_number}]`} ` : '';
         hits.push({
           key: it.key,
           title: `${prefix}${it.title}`,
