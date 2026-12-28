@@ -111,7 +111,9 @@
     uiState.byKey.set('intro', introEntry);
 
     for (const book of mf.books) {
+      const bookIntro = book.section_intro || null;
       for (const ch of book.chapters) {
+        const chIntro = ch.section_intro || null;
         for (const it of ch.issues) {
           const key = String(it.issue_number);
           const entry = {
@@ -120,7 +122,16 @@
             issue_number: it.issue_number,
             book_index: book.book_index,
             book_or_bab: book.book_or_bab,
+            book_start_issue: book.start_issue,
+            book_end_issue: book.end_issue,
+            book_intro: bookIntro,
+            chapter_key: ch.chapter_key || '',
             chapter_or_fasl: ch.chapter_or_fasl,
+            chapter_start_issue: ch.start_issue,
+            chapter_end_issue: ch.end_issue,
+            chapter_intro: chIntro,
+            is_first_in_book: it.issue_number === book.start_issue,
+            is_first_in_chapter: it.issue_number === ch.start_issue,
             bundle_file: book.bundle_file,
             title: it.title,
             mutairi_marginal_title: it.mutairi_marginal_title || '',
@@ -307,6 +318,15 @@
           </button>`;
       }).join('');
 
+      const bookIntroHtml = (book.section_intro && Array.isArray(book.section_intro.paragraphs) && book.section_intro.paragraphs.length)
+        ? `<details class="roadmap-intro-details rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-2.5 py-1.5">
+             <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none py-0.5">تمهيد القسم</summary>
+             <div class="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] prose-ar">
+               ${book.section_intro.paragraphs.map(p => `<p class="m-0">${escHtml(p)}</p>`).join('')}
+             </div>
+           </details>`
+        : '';
+
       return `
         <div class="roadmap-book-card rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
@@ -319,6 +339,7 @@
             ${part ? `<span class="px-2 py-0.5 rounded-full tint-chart1 border text-[var(--chart-1)]">جزئي: ${part}</span>` : ''}
             ${pend ? `<span class="px-2 py-0.5 rounded-full tint-warning border text-[var(--warning)]">بانتظار الشرح: ${pend}</span>` : ''}
           </div>
+          ${bookIntroHtml}
           <details class="roadmap-chapters-details">
             <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none py-1">الفصول (${book.chapters_count})</summary>
             <div class="mt-2 space-y-1.5 max-h-64 overflow-y-auto pl-1">${chRows}</div>
@@ -343,6 +364,81 @@
       </div>`;
 
     grid.innerHTML = introCard + bookCards + outroCard;
+  }
+
+  function chapterSectionLabel(title) {
+    const t = String(title || '').trim();
+    if (t.includes('— فصل') || t.startsWith('فصل')) return 'تمهيد الفصل';
+    if (t.startsWith('باب')) return 'تمهيد الباب';
+    if (t.startsWith('مقدمة')) return 'تمهيد المقدمة';
+    if (t.startsWith('خاتمة')) return 'تمهيد الخاتمة';
+    if (t.startsWith('تنبيه')) return 'تمهيد التنبيه';
+    if (t.startsWith('مسالك')) return 'تمهيد المسلك';
+    if (t.startsWith('فائدة') || t.startsWith('فوائد')) return 'تمهيد الفائدة';
+    return 'تمهيد المبحث';
+  }
+
+  function renderSectionIntrosHtml(meta) {
+    if (!meta || meta.kind !== 'issue') return '';
+    const blocks = [];
+    const bookIntro = meta.book_intro;
+    const chIntro = meta.chapter_intro;
+    const chLabel = chapterSectionLabel(meta.chapter_or_fasl);
+    const chRange = meta.chapter_start_issue === meta.chapter_end_issue
+      ? `[${meta.chapter_start_issue}]`
+      : `[${meta.chapter_start_issue}]–[${meta.chapter_end_issue}]`;
+
+    if (meta.is_first_in_book && bookIntro && Array.isArray(bookIntro.paragraphs) && bookIntro.paragraphs.length) {
+      blocks.push(`
+        <section class="sharh-book-intro-card space-y-2.5" aria-label="تمهيد القسم">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-extrabold">تمهيد القسم</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.book_or_bab)}</h4>
+            </div>
+            <span class="text-[11px] font-bold text-[var(--muted-foreground)]">[${meta.book_start_issue}]–[${meta.book_end_issue}]</span>
+          </div>
+          <div class="space-y-2 prose-ar">
+            ${bookIntro.paragraphs.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
+          </div>
+        </section>`);
+    }
+
+    if (chIntro && Array.isArray(chIntro.paragraphs) && chIntro.paragraphs.length) {
+      if (meta.is_first_in_chapter) {
+        const td = chIntro.term_definition;
+        const termDefHtml = (td && td.text)
+          ? `<div class="sharh-term-def-box space-y-1" data-term-def="${escHtml(td.term || '')}">
+               <div class="text-xs sm:text-sm font-extrabold text-[var(--primary)]">${escHtml(td.title || `معنى «${td.term}» لغةً واصطلاحاً`)}</div>
+               <p class="sharh-intro-para text-sm sm:text-[15px]">${escHtml(td.text)}</p>
+             </div>`
+          : '';
+        blocks.push(`
+          <section class="sharh-chapter-intro-card space-y-3" aria-label="${escHtml(chLabel)}">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(chLabel)}</span>
+                <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.chapter_or_fasl)}</h4>
+              </div>
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">${escHtml(chRange)}</span>
+            </div>
+            ${termDefHtml}
+            <div class="space-y-2 prose-ar">
+              ${chIntro.paragraphs.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
+            </div>
+          </section>`);
+      } else {
+        blocks.push(`
+          <details class="sharh-chapter-intro-disclosure">
+            <summary class="text-xs sm:text-sm">${escHtml(chLabel)}: ${escHtml(meta.chapter_or_fasl)} (${escHtml(chRange)})</summary>
+            <div class="mt-2.5 space-y-2 prose-ar">
+              ${chIntro.paragraphs.map(p => `<p class="sharh-intro-para text-sm">${escHtml(p)}</p>`).join('')}
+            </div>
+          </details>`);
+      }
+    }
+
+    return blocks.length ? `<div class="space-y-3">${blocks.join('')}</div>` : '';
   }
 
   function renderSubItemsTree(subItems) {
@@ -381,10 +477,13 @@
       const chKey = `${it.book_or_bab} — ${it.chapter_or_fasl}`;
       if (chKey !== lastChapter) {
         lastChapter = chKey;
+        const chTarget = it.kind === 'issue' && it.chapter_start_issue ? String(it.chapter_start_issue) : it.key;
         htmlParts.push(`
-          <div class="px-2 pt-2.5 pb-1 text-[10px] font-extrabold text-[var(--primary)] border-b border-[var(--card-border)]/70">
-            ${escHtml(it.chapter_or_fasl)}
-          </div>`);
+          <button
+            type="button"
+            onclick="window.openMutairi810Issue('${escHtml(chTarget)}')"
+            class="w-full text-right px-2 pt-2.5 pb-1 text-[10px] font-extrabold text-[var(--primary)] hover:underline border-b border-[var(--card-border)]/70 bg-transparent border-x-0 border-t-0 cursor-pointer"
+          >${escHtml(it.chapter_or_fasl)}</button>`);
       }
       const isSelected = it.key === uiState.selectedKey;
       const numChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : `[${it.issue_number}]`);
@@ -517,8 +616,11 @@
         >التالي${nextMeta ? `: ${escHtml(nextMeta.kind === 'issue' ? `[${nextMeta.issue_number}]` : nextMeta.title)}` : ''} ←</button>
       </div>`;
 
+    const sectionIntrosHtml = renderSectionIntrosHtml(meta);
+
     detailEl.innerHTML = `
       ${navButtons(true)}
+      ${sectionIntrosHtml}
       <header class="space-y-2.5">
         <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
           <span>${escHtml(meta.book_or_bab)}</span>

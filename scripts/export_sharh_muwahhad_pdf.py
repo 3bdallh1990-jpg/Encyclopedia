@@ -133,7 +133,7 @@ INTRO_BLOCKS: list[tuple[str, str]] = [
     ("p", "ورابعها كتاب «إتحاف ذوي البصائر بشرح روضة الناظر» للشيخ عبد الكريم بن علي النملة (ت ١٤٣٥هـ) رحمه الله، حيثُ استُفيد منه في تقريب صور بعض المسائل وتوضيح أمثلتها، مع ردِّ الترجيح وتحرير المذهب في كل موضع إلى ما قرره المرداوي وابن النجار."),
     ("h", "منهج العمل في الشرح"),
     ("p", "سار العمل في هذا الشرح على خطة ثابتة التُزمت في جميع أبواب الكتاب وفصوله، وهي مبنية على الأمور الآتية:"),
-    ("p", "الأول: متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، وإفراد كل مسألةٍ من مسائله الثمانمئة والعشر ([١] – [٨١٠]) وحدةً مستقلةً بنصها المشكول وعنوانها وفروعها، مع استيعاب ألفاظ المتن كلها من غير إخلالٍ بحرفٍ منها، وإثبات المسائل التي لم يُفرَغ من تحرير شرحها بعد في مواضعها الرقمية بنصها المشكول ووسمها بأنها «بانتظار استكمال الشرح» حفظاً لوحدة المتن وتسلسله."),
+    ("p", "الأول: متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، وإفراد كل مسألةٍ من مسائله الثمانمئة والعشر ([١] – [٨١٠]) وحدةً مستقلةً بنصها المشكول وعنوانها وفروعها، مع استيعاب ألفاظ المتن كلها من غير إخلالٍ بحرفٍ منها، وإثبات المسائل التي لم يُفرَغ من تحرير شرحها بعد في مواضعها الرقمية بنصها المشكول ووسمها بأنها «بانتظار استكمال الشرح» حفظاً لوحدة المتن وتسلسله. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ بتمهيدٍ موجزٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول."),
     ("p", "الثاني: استيفاء الكلام على كل مسألة مشروحة في ستة مباحث متتابعة على نسق واحد:"),
     ("li", "١. إيراد نص المتن مضبوطاً بالشكل ومميَّزاً بخطٍّ بارز، ثم فكُّ عبارته بتتبع ألفاظ المصنف كلمةً كلمةً مميَّزةً بين علامتي التنصيص « »، وبيان معانيها اللغوية والاصطلاحية وما احترز به المصنف بكل قيد، ثم إيراد الأمثلة الشرعية والفقهية واللغوية التي تتضح بها صورة المسألة، ثم تحرير محل النزاع بتمييز ما اتفق عليه العلماء عما اختلفوا فيه — فإن كان الموضع لبيان حدٍّ متفقٍ عليه أو اصطلاحٍ خاص بالمصنف بُيِّن وجه ضبطه من غير تكلف خلافٍ لا أصل له."),
     ("li", "٢. إفراد كل مسألةٍ فرعيةٍ — إذا تعددت فروع المسألة — كوحدة علمية مستقلة متكاملة بأقوالها وأدلتها وسبب خلافها وثمرته، وسرد أقوال أهل العلم في كل مسألةٍ أو فرعٍ مرتبةً ومنسوبةً إلى قائليها من الحنابلة وسائر المذاهب مع التحرز من إطلاق العزو المبهم ما وُجد السبيل إلى تسمية أصحاب القول من المصادر، والتنصيص الواضح عقب القول الراجح على أنه المعتمد في مذهب الحنابلة ومن صححه من أئمتهم."),
@@ -484,6 +484,7 @@ def load_mutairi_810_chapters() -> tuple[dict, list[dict], dict]:
     for b in manifest["books"]:
         b_idx = int(b["book_index"])
         b_title = b["book_or_bab"]
+        b_intro = b.get("section_intro")
         for ch in b["chapters"]:
             ch_seq += 1
             ch_issues = []
@@ -494,7 +495,10 @@ def load_mutairi_810_chapters() -> tuple[dict, list[dict], dict]:
                 "ch_seq": ch_seq,
                 "book_index": b_idx,
                 "book_or_bab": b_title,
+                "book_section_intro": b_intro,
+                "chapter_key": ch.get("chapter_key", ""),
                 "chapter_or_fasl": ch["chapter_or_fasl"],
+                "chapter_section_intro": ch.get("section_intro"),
                 "start_issue": int(ch["start_issue"]),
                 "end_issue": int(ch["end_issue"]),
                 "issues": ch_issues,
@@ -729,6 +733,32 @@ def build_tex_preamble(pdf_title: str) -> str:
   before skip=4pt, after skip=6pt,
   before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\color{{mutedgray}}\fontsize{{12.5pt}}{{19pt}}\selectfont
+}}
+
+\newtcolorbox{{termdefbox}}{{
+  enhanced,
+  breakable,
+  colback=matnbg,
+  colframe=rulegray,
+  boxrule=0.45pt,
+  borderline east={{2.6pt}}{{0pt}}{{burgundy}},
+  left=3.5mm, right=3.5mm, top=5pt, bottom=5pt,
+  before skip=4pt, after skip=5pt,
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}}},
+  fontupper=\color{{inkblack}}\fontsize{{13.2pt}}{{21pt}}\selectfont
+}}
+
+\newtcolorbox{{sectionintrobox}}{{
+  enhanced,
+  breakable,
+  colback=muatamadbg,
+  colframe=rulegray,
+  boxrule=0.45pt,
+  borderline east={{2.6pt}}{{0pt}}{{gold}},
+  left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
+  before skip=4pt, after skip=8pt,
+  before upper={{\setRTL\setlength{{\parindent}}{{0.4cm}}\setlength{{\parskip}}{{3pt}}}},
+  fontupper=\color{{inkblack}}\fontsize{{13.5pt}}{{21.5pt}}\selectfont
 }}
 
 \newcommand{{\quran}}[1]{{{{\quranfont\textcolor{{qurangreen}}{{#1}}}}}}
@@ -1271,6 +1301,48 @@ def build_bab_opener_tex(
     ]
 
 
+def _chapter_intro_label(title: str) -> str:
+    t = str(title or "").strip()
+    if "— فصل" in t or t.startswith("فصل"):
+        return "تمهيد الفصل"
+    if t.startswith("باب"):
+        return "تمهيد الباب"
+    if t.startswith("مقدمة"):
+        return "تمهيد المقدمة"
+    if t.startswith("خاتمة"):
+        return "تمهيد الخاتمة"
+    if t.startswith("تنبيه"):
+        return "تمهيد التنبيه"
+    if t.startswith("مسالك"):
+        return "تمهيد المسلك"
+    if t.startswith("فائدة") or t.startswith("فوائد"):
+        return "تمهيد الفائدة"
+    return "تمهيد المبحث"
+
+
+def render_section_intro_tex(section_intro: dict | None, heading_label: str) -> str:
+    if not section_intro:
+        return ""
+    paras = [str(p).strip() for p in (section_intro.get("paragraphs") or []) if str(p).strip()]
+    td = section_intro.get("term_definition")
+    if not paras and not td:
+        return ""
+    out: list[str] = []
+    if isinstance(td, dict) and td.get("text"):
+        td_title = str(td.get("title") or f"معنى «{td.get('term', '')}» لغةً واصطلاحاً").strip()
+        out.append(r"\begin{termdefbox}")
+        out.append(r"\noindent\textcolor{burgundy}{\bfseries " + tex_inline(td_title) + r"}\par\vspace{2pt}")
+        out.append(r"\noindent " + tex_inline(str(td["text"]).strip()))
+        out.append(r"\end{termdefbox}")
+    if paras:
+        out.append(r"\begin{sectionintrobox}")
+        out.append(r"\noindent\textcolor{burgundy}{\bfseries " + tex_inline(heading_label) + r"}\par\vspace{3pt}")
+        for p in paras:
+            out.append(tex_inline(p) + "\n")
+        out.append(r"\end{sectionintrobox}")
+    return "\n".join(out)
+
+
 def build_volume_tex(
     vol_spec: dict,
     vol_chapters: list[dict],
@@ -1365,6 +1437,14 @@ def build_volume_tex(
         toc_title = b_title + (" (تتمة)" if is_cont else "")
         parts.extend(build_bab_opener_tex(opener_title, hdr_title, toc_title, ch_list))
 
+        if not is_cont and ch_list:
+            book_intro_tex = render_section_intro_tex(
+                ch_list[0].get("book_section_intro"),
+                f"تمهيد القسم: {b_title}",
+            )
+            if book_intro_tex:
+                parts.append(book_intro_tex)
+
         for ch_idx, ch in enumerate(ch_list):
             if ch_idx > 0:
                 parts.append(r"\clearpage")
@@ -1374,6 +1454,13 @@ def build_volume_tex(
             parts.append(r"\phantomsection")
             parts.append(r"\addcontentsline{toc}{section}{" + tex_esc(ch_label) + "}")
             parts.append(r"\begin{parentbox}" + tex_inline(ch_label) + r"\end{parentbox}")
+
+            ch_intro_tex = render_section_intro_tex(
+                ch.get("chapter_section_intro"),
+                _chapter_intro_label(ch_title),
+            )
+            if ch_intro_tex:
+                parts.append(ch_intro_tex)
 
             iss_list = ch["issues"]
             for i_idx, iss in enumerate(iss_list):
@@ -1417,6 +1504,12 @@ def _measure_chapter_chunk(chunk: list[dict]) -> dict[int, float]:
         parts.append(r"\setbab{" + tex_esc(ch["book_or_bab"]) + "}")
         parts.append(rf"\label{{mch-{cs}}}")
         parts.append(r"\begin{parentbox}" + tex_inline(ch["chapter_or_fasl"]) + r"\end{parentbox}")
+        ch_intro_tex = render_section_intro_tex(
+            ch.get("chapter_section_intro"),
+            _chapter_intro_label(ch["chapter_or_fasl"]),
+        )
+        if ch_intro_tex:
+            parts.append(ch_intro_tex)
         for idx, iss in enumerate(ch["issues"]):
             parts.append(render_issue_810_tex(iss, include_toc=False, is_first_in_chapter=(idx == 0), is_last_in_chapter=(idx == len(ch["issues"]) - 1)))
     parts.append(r"\end{document}")

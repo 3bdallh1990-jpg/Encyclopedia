@@ -1537,11 +1537,32 @@ def build_manifest_and_bundles(mutairi: dict) -> dict:
         "books": books_manifest,
     }
 
+    intros_path = OUT_ROOT / "section_intros.json"
+    if intros_path.exists():
+        intros_obj = json.loads(intros_path.read_text(encoding="utf-8"))
+        books_intros = intros_obj.get("books") or {}
+        chapters_intros = intros_obj.get("chapters") or {}
+        manifest["has_section_intros"] = True
+        manifest["section_intros_methodology"] = intros_obj.get("methodology", {})
+        for b in manifest["books"]:
+            b_in = books_intros.get(str(b["book_index"]))
+            if b_in:
+                b["section_intro"] = {"paragraphs": list(b_in.get("paragraphs") or [])}
+            for ci, ch in enumerate(b["chapters"], 1):
+                ck = f"{b['book_index']}.{ci:02d}"
+                ch["chapter_key"] = ck
+                c_in = chapters_intros.get(ck)
+                if c_in:
+                    ch["section_intro"] = {
+                        "term_definition": c_in.get("term_definition"),
+                        "paragraphs": list(c_in.get("paragraphs") or []),
+                    }
+
     (OUT_ROOT / "books_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (OUT_BUNDLES_DIR / "manifest.js").write_text(
-        "/* فهرس الشرح الموحد المعتمد — التسلسل الكامل [1]–[810] + مقدمة المتن وخاتمة الكتاب */\n"
+        "/* فهرس الشرح الموحد المعتمد — التسلسل الكامل [1]–[810] + مقدمة المتن وخاتمة الكتاب + تمهيدات الأبواب والفصول */\n"
         "window.MUTAIRI_810_MANIFEST = "
         + json.dumps(manifest, ensure_ascii=False, separators=(",", ":"))
         + ";\n",
