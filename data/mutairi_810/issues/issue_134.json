@@ -358,15 +358,15 @@
         "bookKey": "tahbir",
         "book": "التحبير شرح التحرير في أصول الفقه",
         "vol": 2,
-        "pages": "715–725",
-        "pdfPages": "715–725"
+        "pages": "715–728",
+        "pdfPages": "715–728"
       },
       {
         "bookKey": "ithaf",
         "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
         "vol": 2,
-        "pages": "36",
-        "pdfPages": "36"
+        "pages": "35–39",
+        "pdfPages": "35–39"
       },
       {
         "bookKey": "kawkab",
@@ -390,27 +390,7 @@
         "bookKey": "ibn_muflih",
         "book": "أصول الفقه لابن مفلح",
         "vol": 1,
-        "pages": "150"
-      },
-      {
-        "bookKey": "tahbir",
-        "book": "التحبير شرح التحرير في أصول الفقه",
-        "vol": 2,
-        "pages": "715–728",
-        "pdfPages": "715–728"
-      },
-      {
-        "bookKey": "ithaf",
-        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
-        "vol": 2,
-        "pages": "35–39",
-        "pdfPages": "35–39"
-      },
-      {
-        "bookKey": "kawkab",
-        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
-        "vol": 1,
-        "pages": "301–308"
+        "pages": "149–150"
       },
       {
         "bookKey": "wadih",
@@ -429,12 +409,6 @@
         "book": "التمهيد في أصول الفقه",
         "vol": 4,
         "pages": "194–196"
-      },
-      {
-        "bookKey": "ibn_muflih",
-        "book": "أصول الفقه لابن مفلح",
-        "vol": 1,
-        "pages": "149"
       }
     ]
   },

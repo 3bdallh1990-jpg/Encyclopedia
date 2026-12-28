@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
 r"""
 Multi-Volume Print-Ready PDF Exporter (XeLaTeX Arabic Publishing Engine) for:
-  «الشَّرْحُ المُوَحَّدُ — الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ»
+  الشَّرْحُ المُوَحَّدُ أو الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ
   إعداد: عبد الله أحمد الحريتي
 
-v3 (Pure 1-to-1 Mutairi 810 Taxonomy):
+v4 (Complete 810 Mutairi Taxonomy — Four Usuli Classifications & Clean Heritage Print):
   Reads EXCLUSIVELY from `data/mutairi_810/` (`books_manifest.json`, `intro.json`,
   `issues/issue_001.json`..`issue_810.json`, `outro.json`).
-  Strictly follows Ibn al-Najjar's original Books & Chapters taxonomy and pure
-  sequential numbering `[١]` – `[٨١٠]` (+ مقدمة المتن + خاتمة الكتاب), including
-  the 170 pending issues in their exact sequential positions with vocalized Matn
-  and «بانتظار استكمال الشرح» callout. Zero legacy numbering (491/575/576/135/150).
+  - Single-source-of-truth Book Title Configuration (`BOOK_TITLE_USE_MAIN`, etc.)
+  - Natural usuli issue & chapter titles (zero mechanical `[N]` / `N.M` tags)
+  - Full support for all 4 issue classifications (`fakk_only`, `merged_context`,
+    `dispute_single`, `dispute_branched`) with dynamic pillar numbering
+  - Mutairi-style multi-paragraph `matn_text` with RTL sub-level indentation
+  - All 117 section/chapter intros + intro-matn intro + exactly 2 term definitions
+    («الفصل» in Vol 1, «الباب» in Vol 3)
+  - Optional `--dump-tex-dir` for linguistic & typographic auditing
 
 Specifications (Heritage Print Layout Preserved 100%):
   - 17 x 24 cm Portrait, symmetric wide text area (textwidth = 13.4 cm)
   - Twin running header lines spanning exact 13.4 cm with star-cornered outer
-    page-number box and Tajawal Bold burgundy Bab title
+    page-number box (odd: current section/bab; even: running book title)
   - Bottom-of-page footnotes restarting at (١) on EVERY page via perpage,
     with 3.35 cm right-aligned separator rule
   - High-contrast Matn font (\matnfont = Amiri Bold + FakeBold=1.35 in #5E1120)
@@ -51,6 +55,62 @@ PLAN_PATH_PRIMARY = MUTAIRI_810_DIR / "printed_volumes_plan.json"
 PLAN_PATH_COMPAT = REPO_ROOT / "data" / "unified" / "printed_volumes_plan.json"
 COVER_IMAGE_PATH = REPO_ROOT / "assets" / "sharh_muwahhad_cover.jpg"
 PDF_OUT_DIR = REPO_ROOT / "sharh_muwahhad_pdf"
+
+# ---------------------------------------------------------------------------
+# Book Title Configuration (Single Source of Truth)
+# ---------------------------------------------------------------------------
+# To publish solely under «الشرح الكبير على مختصر التحرير», flip
+# BOOK_TITLE_USE_MAIN to False — title pages, running headers, PDF metadata,
+# bookmarks, and printed_volumes_plan.json will all update automatically.
+BOOK_TITLE_USE_MAIN = True
+BOOK_TITLE_MAIN_VOC = "الشَّرْحُ المُوَحَّدُ"
+BOOK_TITLE_MAIN_PLAIN = "الشرح الموحّد"
+BOOK_TITLE_CONJUNCTION = "أو"
+BOOK_TITLE_SUB_VOC = "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ"
+BOOK_TITLE_SUB_PLAIN = "الشرح الكبير على مختصر التحرير"
+BOOK_AUTHOR = "عبد الله أحمد الحريتي"
+
+ALLOWED_TERM_DEF_CHAPTER_KEYS = {"1.02", "4.02"}
+
+PILLAR_ORDINALS = [
+    "أولاً",
+    "ثانياً",
+    "ثالثاً",
+    "رابعاً",
+    "خامساً",
+    "سادساً",
+    "سابعاً",
+]
+
+MATN_INTRO_SECTION_INTRO = {
+    "paragraphs": [
+        "يفتتح المصنّف رحمه الله متنه بمقدمةٍ موجزةٍ جامعةٍ يستهلّها بحمد الله تعالى والصلاة على نبيه ﷺ، ثم يبيّن فيها سبب تأليف «مختصر التحرير»، ومكانته من أصل القاضي علاء الدين المرداوي «التحرير»، والاصطلاحَ المنهجيَّ الدقيق الذي التزمه في الكتاب كله في حكاية المعتمد والأوجه والأقوال؛ مما يجعل إتقان هذه المقدمة مفتاحاً لفهم عبارات المتن في سائر أبوابه وفصوله."
+    ]
+}
+
+
+def get_running_book_title() -> str:
+    if BOOK_TITLE_USE_MAIN:
+        return f"{BOOK_TITLE_MAIN_PLAIN} {BOOK_TITLE_CONJUNCTION} {BOOK_TITLE_SUB_PLAIN}"
+    return BOOK_TITLE_SUB_PLAIN
+
+
+def get_book_pdf_title(vol_label_plain: str = "") -> str:
+    base = get_running_book_title()
+    return f"{base} — {vol_label_plain}" if vol_label_plain else base
+
+
+def get_title_page_heading_tex() -> list[str]:
+    if BOOK_TITLE_USE_MAIN:
+        return [
+            r"  {\ruqaafont\bfseries\fontsize{38pt}{52pt}\selectfont\textcolor{burgundy}{" + tex_esc(BOOK_TITLE_MAIN_VOC) + r"}}\\[0.28cm]",
+            r"  {\bfseries\fontsize{17pt}{24pt}\selectfont\textcolor{darkgold}{" + tex_esc(BOOK_TITLE_CONJUNCTION) + r"}}\\[0.28cm]",
+            r"  {\bfseries\fontsize{19.5pt}{29pt}\selectfont\textcolor{inkblack}{" + tex_esc(BOOK_TITLE_SUB_VOC) + r"}}\\[0.55cm]",
+        ]
+    return [
+        r"  {\ruqaafont\bfseries\fontsize{30pt}{44pt}\selectfont\textcolor{burgundy}{" + tex_esc(BOOK_TITLE_SUB_VOC) + r"}}\\[0.55cm]",
+    ]
+
 
 # ---------------------------------------------------------------------------
 # Arabic Numerals & Ordinals
@@ -122,9 +182,9 @@ INTRO_BLOCKS: list[tuple[str, str]] = [
     ("p", "ولا سبيل إلى صحة هذا الاستنباط وسلامته من الغلط إلا بعلم أصول الفقه؛ فهو العلم الذي تُعرف به أدلة الفقه الإجمالية، ووجوه دلالتها على الأحكام، وحال المستدل بها. فبه يميز الفقيه الصحيحَ من الفاسد في الاستدلال، ويعرف مراتب الأدلة من الكتاب والسنة والإجماع والقياس والاستدلال، ويفرِّق في دلالات الألفاظ بين النص والظاهر والمجمل والمبيَّن، وبين العام والخاص والمطلق والمقيد والمنطوق والمفهوم، ويهتدي إلى مسالك العلة الصحيحة وما يرد عليها من القوادح، ويعرف وجوه الجمع والترجيح عند تعارض الظواهر. وقد كانت هذه القواعد حاضرةً في نفوس الصحابة والتابعين رضي الله عنهم بالسليقة العربية ومشاهدة التنزيل؛ فلما اتسعت البلدان، وضعفت السليقة، وكثرت الأقوال والمناظرات، احتاج الأئمة إلى تدوين هذا العلم وضبط قواعده؛ حتى صار للفقيه كالميزان الذي يزن به الحجج، فلا يستغني عنه طالب فقهٍ يريد أن يعبد الله ويدعو إليه على بصيرة، كما قال تعالى: ﴿قُلْ هَذِهِ سَبِيلِي أَدْعُو إِلَى اللَّهِ عَلَى بَصِيرَةٍ أَنَا وَمَنِ اتَّبَعَنِي﴾ [يوسف: ١٠٨]."),
     ("p", "وقد كان لعلماء الحنابلة رحمهم الله عنايةٌ بالغة بهذا العلم، جروا فيها على أصول إمام المذهب أبي عبد الله أحمد بن محمد بن حنبل (ت ٢٤١هـ) في تعظيم نصوص الكتاب والسنة، وتقديمها على ما سواها، والأخذ بإجماع الصحابة وبقول الواحد منهم إذا لم يُعلم له مخالف، وإعمال القياس الصحيح عند الحاجة، ومراعاة المصالح الشرعية وسدِّ الذرائع المفضية إلى المحرمات، مع الورع في الفتيا والتوقف عند تكافؤ الأدلة. فابتدأ متقدمو الأصحاب باستخراج أصول الإمام أحمد من غضون مسائله ونصوصه، كما فعل أبو بكر الخلَّال (ت ٣١١هـ)، وأبو الحسن التميمي، وأبو عبد الله بن حامد (ت ٤٠٣هـ). ثم صُنِّفت الكتب المبسوطة في أصول المذهب، فوضع القاضي أبو يعلى محمد بن الحسين بن الفراء (ت ٤٥٨هـ) كتابه «العُدَّة في أصول الفقه» فجمع فيه روايات الإمام وأوجه الأصحاب وحججهم، وتبعه تلميذاه أبو الخطاب محفوظ بن أحمد الكَلْوَذَانِيّ (ت ٥١٠هـ) في كتابه «التمهيد»، وأبو الوفاء علي بن عقيل البغدادي (ت ٥١٣هـ) في كتابه الكبير «الواضح»."),
     ("p", "ثم جاء موفق الدين أبو محمد عبد الله بن أحمد بن قدامة المقدسي (ت ٦٢٠هـ) فصنَّف كتابه المشهور «روضة الناظر وجُنَّة المناظر»، فأقبل عليه طلبة المذهب وعلماؤه قراءةً وشرحاً واختصاراً، وكان من أجلِّ مَن خدمه نجم الدين سليمان بن عبد القوي الطُّوفِيّ (ت ٧١٦هـ) في مختصره وشرحه «شرح مختصر الروضة». وجمع آل تيمية الثلاثة — مجد الدين عبد السلام (ت ٦٥٢هـ)، وولده شهاب الدين عبد الحليم (ت ٦٨٢هـ)، وحفيده شيخ الإسلام تقي الدين أحمد بن تيمية (ت ٧٢٨هـ) — كتابهم الحافل «المسوَّدة في أصول الفقه»، مع ما بسطه شيخ الإسلام وتلميذه شمس الدين ابن قيم الجوزية (ت ٧٥١هـ) في مصنفاتهما من تحرير الموافقة بين صريح المعقول وصحيح المنقول، وتصفية مسائل الأصول من التكلفات الدخيلة عليها. ثم جمع شمس الدين محمد بن مفلح المقدسي (ت ٧٦٣هـ) خلاصة ما سبقه من كتب الأصحاب وغيرهم في كتابه الجامع «أصول الفقه»، وتلاه ابن قاضي الجبل (ت ٧٧١هـ) وابن اللَّحَّام (ت ٨٠٣هـ)، إلى أن انتهى تحرير المذهب في الفقه والأصول إلى القاضي علاء الدين أبي الحسن علي بن سليمان المَرْدَاوِيّ (ت ٨٨٥هـ)، فلخَّص مادة كتاب ابن مفلح وأصول الأصحاب في متنه «تحرير المنقول وتهذيب علم الأصول»، ثم شرحه شرحاً واسعاً في كتابه «التحبير شرح التحرير» حرَّر فيه النقول وصحَّح المعتمد في المذهب."),
-    ("p", "ولما كان متن «تحرير المنقول» قد اشتمل على ذكر جملةٍ من الأقوال والخلافات، قصد العلامة تقي الدين محمد بن أحمد الفتوحي المصري المعروف بابن النَّجَّار (ت ٩٧٢هـ) — صاحب «منتهى الإرادات» في الفقه — إلى اختصاره في متنه المشهور «مختصر التحرير» المسمى «الكوكب المنير»، فاقتصر فيه على ما قدَّمه المرداوي أو كان عليه أكثر الأصحاب، وحذف منه القول الثاني وعزو الأقوال إلى قائليها إلا لفائدة تزيد على مجرد معرفة الخلاف، وجعل لنفسه اصطلاحاً دقيقاً التزمه في الكتاب كله؛ فمتى أطلق الحكم فهو المعتمد المقدم، ومتى قال «في وجه» فالمقدم غيره، ومتى قال «في قول» أو «على قول» فلقوة الخلاف أو اختلاف الترجيح أو إطلاق القولين بلا تصحيح وقف عليه. فجاء المتن على صغر حجمه حاوياً لأصول الفن وقواعده ومسائله في مقدمةٍ وأبوابٍ وفصولٍ متتابعةٍ تضمُّ ثمانمئةٍ وعشرَ مسائلَ أصوليةٍ ([١] – [٨١٠]) وخاتمةً، وصار عمدة الدرس الأصولي عند متأخري الحنابلة كما صار كتابه «المنتهى» عمدتهم في الفقه."),
+    ("p", "ولما كان متن «تحرير المنقول» قد اشتمل على ذكر جملةٍ من الأقوال والخلافات، قصد العلامة تقي الدين محمد بن أحمد الفتوحي المصري المعروف بابن النَّجَّار (ت ٩٧٢هـ) — صاحب «منتهى الإرادات» في الفقه — إلى اختصاره في متنه المشهور «مختصر التحرير» المسمى «الكوكب المنير»، فاقتصر فيه على ما قدَّمه المرداوي أو كان عليه أكثر الأصحاب، وحذف منه القول الثاني وعزو الأقوال إلى قائليها إلا لفائدة تزيد على مجرد معرفة الخلاف، وجعل لنفسه اصطلاحاً دقيقاً التزمه في الكتاب كله؛ فمتى أطلق الحكم فهو المعتمد المقدم، ومتى قال «في وجه» فالمقدم غيره، ومتى قال «في قول» أو «على قول» فلقوة الخلاف أو اختلاف الترجيح أو إطلاق القولين بلا تصحيح وقف عليه. فجاء المتن على صغر حجمه حاوياً لأصول الفن وقواعده ومسائله في مقدمةٍ وأبوابٍ وفصولٍ متتابعةٍ تضمُّ ثمانمئةٍ وعشرَ مسائلَ أصوليةٍ وخاتمةً، وصار عمدة الدرس الأصولي عند متأخري الحنابلة كما صار كتابه «المنتهى» عمدتهم في الفقه."),
     ("p", "وبقدر ما حازه «مختصر التحرير» من الإيجاز وحُسن السبك، عظمت حاجة قارئه إلى شرحه وفكِّ عبارته؛ لأن مصنفه رحمه الله ضمَّن ألفاظه الموجزة قيوداً دقيقة ومحترزاتٍ مقصودة، وربما أشار بحرف عطفٍ أو ضميرٍ أو مثالٍ وجيز إلى مسألة كاملة أو فرعٍ فقهي ينبني عليها، فلا يتبين مراد المتن على وجهه إلا بشرحٍ يحلُّ ألفاظه، ويكشف عن محترزات حدوده، ويذكر أدلة مسائله، وينسب الأقوال المجردة إلى أصحابها. وقد تولى ابن النجار نفسه شرح متنه في كتابه الجليل «شرح الكوكب المنير» فبيَّن مقاصده وبسط مسائله، ثم شرحه بعده الشيخ شهاب الدين أحمد بن عبد الله البَعْلِيّ الدمشقي (ت ١١٨٩هـ) في شرحٍ لطيفٍ سمَّاه «الذُّخْر الحرير بشرح مختصر التحرير» اختصر فيه فوائد شرح المصنف بعبارة واضحة قريبة."),
-    ("p", "غير أن المشتغل بهذا المتن يحتاج مع هذين الشرحين إلى الرجوع الدائم إلى أصل الكتاب وهو «التحبير» للمرداوي، وإلى كتاب ابن مفلح وأمهات كتب الأصحاب المتقدمة؛ لاستتمام الروايات والأوجه في المذهب، ومعرفة من قال بكل قول، والوقوف على تمام الحجج والاعتراضات والأجوبة عنها، وتحصيل الأمثلة الفقهية الموافقة لأصول الحنابلة. ومن هنا نشأت الرغبة في جمع هذا الكتاب الموسوم بـ«الشرح الموحَّد»، وجعلتُ له عنواناً آخر دالاً على مقصوده وهو «الشرح الكبير على مختصر التحرير»؛ ليجتمع فيه لطالب العلم والباحث فكُّ عبارة المتن، وتحرير المذهب، وحكاية الأقوال بعزوها، وبسط الأدلة ومناقشتها، على ترتيبٍ واحدٍ مطَّردٍ من أول الكتاب إلى خاتمته، بإفراد كل مسألةٍ من مسائل المتن الثمانمئة والعشر ([١] – [٨١٠]) وحدةً مستقلةً قائمةً بذاتها."),
+    ("p", "غير أن المشتغل بهذا المتن يحتاج مع هذين الشرحين إلى الرجوع الدائم إلى أصل الكتاب وهو «التحبير» للمرداوي، وإلى كتاب ابن مفلح وأمهات كتب الأصحاب المتقدمة؛ لاستتمام الروايات والأوجه في المذهب، ومعرفة من قال بكل قول، والوقوف على تمام الحجج والاعتراضات والأجوبة عنها، وتحصيل الأمثلة الفقهية الموافقة لأصول الحنابلة. ومن هنا نشأت الرغبة في جمع هذا الكتاب الموسوم بـ«الشرح الموحَّد» أو «الشرح الكبير على مختصر التحرير»؛ ليجتمع فيه لطالب العلم والباحث فكُّ عبارة المتن، وتحرير المذهب، وحكاية الأقوال بعزوها، وبسط الأدلة ومناقشتها، على ترتيبٍ واحدٍ مطَّردٍ من أول الكتاب إلى خاتمته، بإفراد كل مسألةٍ من مسائل المتن الثمانمئة والعشر وحدةً مستقلةً قائمةً بذاتها."),
     ("h", "المصادر المعتمدة في الشرح"),
     ("p", "اعتمد هذا الشرح في مادته العلمية وتحرير مسائله وعزو أقواله وأدلته على عشرة مصادر من كتب أصول الحنابلة المعتمدة:"),
     ("p", "أولها وأخصُّها بالمتن شرحُ مؤلفه نفسه: «شرح الكوكب المنير» لابن النجار الفتوحي، ومعه شرح الشيخ أحمد بن عبد الله البعلي «الذخر الحرير بشرح مختصر التحرير»؛ وعليهما كان الاعتماد الأول في حلِّ ألفاظ المتن، وبيان قيوده وضمائره، ومعرفة مراد المصنف من تراكيبه وأمثلته."),
@@ -132,21 +192,19 @@ INTRO_BLOCKS: list[tuple[str, str]] = [
     ("p", "وثالثها أمهات كتب الأصحاب المتقدمة: «العُدَّة في أصول الفقه» للقاضي أبي يعلى، و«التمهيد في أصول الفقه» لأبي الخطاب الكلوذاني، و«الواضح في أصول الفقه» لأبي الوفاء ابن عقيل، و«شرح مختصر الروضة» لنجم الدين الطوفي، و«المسوَّدة في أصول الفقه» لآل تيمية مع مباحث شيخ الإسلام ابن تيمية وتلميذه ابن القيم فيما يتصل بموضوعات الكتاب؛ وبها استُكمل بسط الأدلة والمناقشات، وتحقيق المسائل الاعتقادية المبحوثة في مقدمات الأصول وأبوابها، وتصحيح الفروع الممثَّل بها على مذهب الحنابلة."),
     ("p", "ورابعها كتاب «إتحاف ذوي البصائر بشرح روضة الناظر» للشيخ عبد الكريم بن علي النملة (ت ١٤٣٥هـ) رحمه الله، حيثُ استُفيد منه في تقريب صور بعض المسائل وتوضيح أمثلتها، مع ردِّ الترجيح وتحرير المذهب في كل موضع إلى ما قرره المرداوي وابن النجار."),
     ("h", "منهج العمل في الشرح"),
-    ("p", "سار العمل في هذا الشرح على خطة ثابتة التُزمت في جميع أبواب الكتاب وفصوله، وهي مبنية على الأمور الآتية:"),
-    ("p", "الأول: متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، وإفراد كل مسألةٍ من مسائله الثمانمئة والعشر ([١] – [٨١٠]) وحدةً مستقلةً بنصها المشكول وعنوانها وفروعها، مع استيعاب ألفاظ المتن كلها من غير إخلالٍ بحرفٍ منها، وإثبات المسائل التي لم يُفرَغ من تحرير شرحها بعد في مواضعها الرقمية بنصها المشكول ووسمها بأنها «بانتظار استكمال الشرح» حفظاً لوحدة المتن وتسلسله. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ بتمهيدٍ موجزٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول."),
-    ("p", "الثاني: استيفاء الكلام على كل مسألة مشروحة في ستة مباحث متتابعة على نسق واحد:"),
-    ("li", "١. إيراد نص المتن مضبوطاً بالشكل ومميَّزاً بخطٍّ بارز، ثم فكُّ عبارته بتتبع ألفاظ المصنف كلمةً كلمةً مميَّزةً بين علامتي التنصيص « »، وبيان معانيها اللغوية والاصطلاحية وما احترز به المصنف بكل قيد، ثم إيراد الأمثلة الشرعية والفقهية واللغوية التي تتضح بها صورة المسألة، ثم تحرير محل النزاع بتمييز ما اتفق عليه العلماء عما اختلفوا فيه — فإن كان الموضع لبيان حدٍّ متفقٍ عليه أو اصطلاحٍ خاص بالمصنف بُيِّن وجه ضبطه من غير تكلف خلافٍ لا أصل له."),
-    ("li", "٢. إفراد كل مسألةٍ فرعيةٍ — إذا تعددت فروع المسألة — كوحدة علمية مستقلة متكاملة بأقوالها وأدلتها وسبب خلافها وثمرته، وسرد أقوال أهل العلم في كل مسألةٍ أو فرعٍ مرتبةً ومنسوبةً إلى قائليها من الحنابلة وسائر المذاهب مع التحرز من إطلاق العزو المبهم ما وُجد السبيل إلى تسمية أصحاب القول من المصادر، والتنصيص الواضح عقب القول الراجح على أنه المعتمد في مذهب الحنابلة ومن صححه من أئمتهم."),
-    ("li", "٣. إفراد كل قولٍ من الأقوال المذكورة بأدلته على حدة؛ فيُذكر الدليل من النقل أو العقل أو اللغة، ويُبيَّن وجه الدلالة منه، ثم يُذكر ما أُورد عليه من الاعتراض والمناقشة وما أُجيب به عنه، ليتبين للناظر مأخذ كل فريق ووجه الترجيح بين الحجج."),
-    ("li", "٤. بيان سبب الخلاف والمدرك الذي نشأ عنه اختلاف الأقوال في المسألة، مع النص على انتفاء الخلاف في المواضع الاتفاقية."),
-    ("li", "٥. ذكر ثمرة الخلاف وفائدة المسألة، بربط الأصل الأصولي بما يتفرع عليه من المسائل الفقهية أو المباحث العقدية والمنهجية."),
-    ("li", "٦. خَتْم المسألة بجمع ما تقيَّد به الحكم في المتن والشرح من الشروط والقيود والموانع والاستثناءات؛ ليجتمع للدارس ضابط المسألة ومحترزاتها في موضع واحد."),
+    ("p", "سار العمل في هذا الشرح على خطة علمية محكمة التُزمت في جميع أبواب الكتاب وفصوله، وهي مبنية على الأمور الآتية:"),
+    ("p", "الأول: متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، واستيعاب جميع مسائله الثمانمئة والعشر كاملةً من غير إخلالٍ بحرفٍ من ألفاظ المتن، مع تفقير عباراته على نحوٍ يبرز تقسيماته وفروعه. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ — وكذا مقدمة المتن — بتمهيدٍ موجزٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول."),
+    ("p", "الثاني: مراعاة الطبيعة الأصولية لكل مسألةٍ في عرض أركان شرحها من غير تكلّفٍ ولا حشو؛ وذلك على أربعة أصناف منهجية منضبطة:"),
+    ("li", "١. مسائل التعريفات والتقسيمات والمصطلحات التي لا خلاف أصولياً فيها: يُقتصر فيها على إيراد المتن المشكول وفكِّ عبارته والتمثيل له وبيان قيوده وضوابطه إن وُجدت، دون إقحام عناوين خلافٍ مصطنعة."),
+    ("li", "٢. المسائل التابعة المتصلة بغيرها: يُورد متنها المشكول وفكُّ عبارتها مع صندوقِ ربطٍ علميٍّ واضحٍ يحيل القارئ إلى المسألة المتكاملة التي يندرج تفصيلها في سياقها بعنوانها الأصولي الطبيعي."),
+    ("li", "٣. المسائل الخلافية المفردة: يُستوفى الكلام فيها عبر ستة أركانٍ متتابعة على نسق واحد: فكُّ العبارة والأمثلة وتحرير محل النزاع، ثم أقوال العلماء مع التنصيص الواضح على المعتمد في مذهب الحنابلة، ثم الأدلة والمناقشة بإفراد كل قولٍ بأدلته ووجه الدلالة والاعتراضات والأجوبة، ثم سبب الخلاف، ثم ثمرة الخلاف، ثم القيود والشروط والضوابط."),
+    ("li", "٤. المسائل الخلافية ذات الفروع: يُفكّ فيها المتن ويُحرَّر محل النزاع، ثم يُفرَد كل فرعٍ منها وحدةً علمية مستقلة بأقواله وأدلته ومناقشاته وسبب خلافه وثمرته، ثم تُختم المسألة بجمع قيودها وشروطها وضوابطها."),
     ("p", "الثالث: العناية بضبط النصوص وتوثيقها؛ فكُتبت الآيات القرآنية برسم المصحف الشريف وضبطه التام مع عزوها إلى سورها وأرقام آياتها، وشُكِّل من ألفاظ الشرح والأعلام ما يُخشى فيه اللبس أو التصحيف من غير إثقالٍ للنص، وحُرِّرت العبارة بلغة عربية واضحة تجري على أسلوب أهل العلم في شروحهم، مع توثيق مادة كل مسألة في الحواشي السفلية بعزوها إلى مصادرها بالجزء والصفحة."),
     ("p", "وأسأل الله الكريم ربَّ العرش العظيم أن يتقبل هذا العمل بقبولٍ حسن، وأن يجعله خالصاً لوجهه، نافعاً لمن قرأه أو نظر فيه من طلبة العلم والباحثين، وأن يغفر لي ولوالديَّ ولمشايخي ولعلماء الإسلام الذين حفظ الله بهم هذا الدين؛ فما كان فيه من صوابٍ فمن الله وحده وبفضله وتوفيقه، وما كان فيه من خطأ أو تقصيرٍ فمن نفسي والشيطان، والله ورسوله منه بريئان."),
     ("p", "وصلى الله وسلم وبارك على نبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين."),
 ]
 INTRO_SIG_LINE1 = "إعداد"
-INTRO_SIG_LINE2 = "عبد الله أحمد الحريتي"
+INTRO_SIG_LINE2 = BOOK_AUTHOR
 
 # ---------------------------------------------------------------------------
 # Citation Book Normalization & Thematic Grouping for Bottom-of-Page Footnotes
@@ -197,7 +255,9 @@ NON_MATN_CUE_RE = re.compile(r"(?:تعالى|سبحانه|عز\s+وجل|ﷺ|صل
 def tex_esc(s: str) -> str:
     txt = to_ar_num(str(s or ""))
     txt = txt.replace("\r", "").replace("\t", " ")
-    return TEX_ESCAPE_RE.sub(lambda m: TEX_ESCAPE_MAP[m.group(1)], txt)
+    out = TEX_ESCAPE_RE.sub(lambda m: TEX_ESCAPE_MAP[m.group(1)], txt)
+    out = out.replace("←", r"$\leftarrow$").replace("→", r"$\rightarrow$").replace("↔", r"$\leftrightarrow$")
+    return out
 
 
 def normalize_for_matn_match(s: str) -> str:
@@ -260,17 +320,20 @@ def tex_inline(s: str, matn_text: str = "", highlight_matn_quotes: bool = False)
             esc,
         )
 
-    if not highlight_matn_quotes:
-        parts = QURAN_RE.split(txt)
-        out = []
-        for p in parts:
-            if not p:
+    def _format_with_quran(chunk: str, use_nb: bool = False) -> str:
+        qparts = QURAN_RE.split(chunk)
+        qout = []
+        for qp in qparts:
+            if not qp:
                 continue
-            if p.startswith("﴿") and p.endswith("﴾"):
-                out.append(r"\quran{" + tex_esc(p) + "}")
+            if qp.startswith("﴿") and qp.endswith("﴾"):
+                qout.append(r"\quran{" + tex_esc(qp) + "}")
             else:
-                out.append(_esc_nb(p))
-        return "".join(out)
+                qout.append(_esc_nb(qp) if use_nb else tex_esc(qp))
+        return "".join(qout)
+
+    if not highlight_matn_quotes:
+        return _format_with_quran(txt, use_nb=True)
 
     norm_matn = normalize_for_matn_match(matn_text)
     matn_tokens = norm_matn.split() if norm_matn else []
@@ -290,9 +353,9 @@ def tex_inline(s: str, matn_text: str = "", highlight_matn_quotes: bool = False)
             is_matn_cue = (not is_non_matn) and bool(MATN_CUE_RE.search(before_plain))
             is_lemma = (not is_non_matn) and is_actual_matn_lemma(inner, norm_matn, matn_tokens)
             if is_matn_cue or is_lemma:
-                out.append(r"\matnquote{" + tex_esc(seg) + "}")
+                out.append(r"\matnquote{" + _format_with_quran(seg, use_nb=False) + "}")
             else:
-                out.append(_esc_nb(seg))
+                out.append(_format_with_quran(seg, use_nb=True))
         else:
             out.append(_esc_nb(seg))
     return "".join(out)
@@ -312,10 +375,22 @@ def format_single_citation_tex(c: dict) -> str:
     pages_ar = to_ar_num(pages)
 
     def _rl_vp(v_txt: str, p_txt: str) -> str:
-        return r"\mbox{\RL{(\RL{" + tex_esc(v_txt) + r"}/~\RL{" + tex_esc(p_txt) + r"})}}"
+        parts = [x.strip() for x in re.split(r"[،,]+", p_txt) if x.strip()]
+        if len(parts) <= 1:
+            return r"\mbox{\RL{(\RL{" + tex_esc(v_txt) + r"}/~\RL{" + tex_esc(p_txt) + r"})}}"
+        first = r"\mbox{\RL{(\RL{" + tex_esc(v_txt) + r"}/~\RL{" + tex_esc(parts[0]) + r"}،}}"
+        mids = [r"\mbox{\RL{\RL{" + tex_esc(pt) + r"}،}}" for pt in parts[1:-1]]
+        last = r"\mbox{\RL{\RL{" + tex_esc(parts[-1]) + r"})}}"
+        return " ".join([first] + mids + [last])
 
     def _rl_p(p_txt: str) -> str:
-        return r"\mbox{\RL{(ص~\RL{" + tex_esc(p_txt) + r"})}}"
+        parts = [x.strip() for x in re.split(r"[،,]+", p_txt) if x.strip()]
+        if len(parts) <= 1:
+            return r"\mbox{\RL{(ص~\RL{" + tex_esc(p_txt) + r"})}}"
+        first = r"\mbox{\RL{(ص~\RL{" + tex_esc(parts[0]) + r"}،}}"
+        mids = [r"\mbox{\RL{\RL{" + tex_esc(pt) + r"}،}}" for pt in parts[1:-1]]
+        last = r"\mbox{\RL{\RL{" + tex_esc(parts[-1]) + r"})}}"
+        return " ".join([first] + mids + [last])
 
     pages_norm = re.sub(r"ج\s*([٠-٩]+)\s*ص\s*([٠-٩]+(?:[–\-][٠-٩]+)?)", r"\1/\2", pages_ar)
     vol_str = str(vol).strip() if vol is not None else ""
@@ -347,12 +422,138 @@ def format_single_citation_tex(c: dict) -> str:
     return base_tex
 
 
-def split_citations_into_groups_tex(citations: list[dict]) -> dict[int, str]:
-    buckets: dict[int, list[str]] = {1: [], 2: [], 3: []}
-    seen: set[str] = set()
+AR_TO_ASCII_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+PAGE_RANGE_RE = re.compile(r"^([0-9]+)(?:\s*[–\-]\s*([0-9]+))?$")
+
+
+def _extract_citation_parts(c: dict) -> tuple[str, str, str, str, str]:
+    """Return (book_key, book_name, vol_norm_ar, pages_core_ar, note_suffix)."""
+    bk = str(c.get("bookKey") or "").strip()
+    raw_book = str(c.get("book") or "").strip()
+    vol = c.get("vol")
+    pages = str(c.get("pages") or "").strip()
+    pages_ar = to_ar_num(pages)
+    pages_norm = re.sub(r"ج\s*([٠-٩]+)\s*ص\s*([٠-٩]+(?:[–\-][٠-٩]+)?)", r"\1/\2", pages_ar)
+    vol_str = str(vol).strip() if vol is not None else ""
+
+    vol_ar = ""
+    p_core = ""
+    note_part = ""
+
+    if vol_str:
+        vol_ar = to_ar_num(vol_str)
+        p_clean = re.sub(r"^ص\.?\s*", "", pages_norm).strip()
+        m_note = re.match(r"^([^\(]+?)\s*(\(.+\))$", p_clean)
+        if m_note:
+            p_core = m_note.group(1).strip()
+            note_part = m_note.group(2).strip()
+        else:
+            p_core = p_clean
+    else:
+        m_vp = re.match(r"^([٠-٩]+)\s*/\s*([^\(]+?)(?:\s*(\(.+\)))?$", pages_norm)
+        if m_vp:
+            vol_ar = m_vp.group(1).strip()
+            p_core = m_vp.group(2).strip()
+            note_part = (m_vp.group(3) or "").strip()
+        else:
+            p_clean = re.sub(r"^ص\.?\s*", "", pages_norm).strip()
+            m_note = re.match(r"^([^\(]+?)\s*(\(.+\))$", p_clean)
+            if m_note:
+                p_core = m_note.group(1).strip()
+                note_part = m_note.group(2).strip()
+            else:
+                p_core = p_clean
+
+    return bk, raw_book, vol_ar, p_core, note_part
+
+
+def _merge_page_specs(page_cores: list[str]) -> str:
+    """Merge and consolidate numeric page numbers/ranges cleanly while preserving any non-numeric specs."""
+    intervals: list[tuple[int, int]] = []
+    extras: list[str] = []
+    seen_extras: set[str] = set()
+
+    for core in page_cores:
+        for tok in re.split(r"[،,]+", core):
+            t = tok.strip()
+            if not t:
+                continue
+            t_ascii = t.translate(AR_TO_ASCII_DIGITS)
+            m = PAGE_RANGE_RE.match(t_ascii)
+            if m:
+                s_i = int(m.group(1))
+                e_i = int(m.group(2)) if m.group(2) is not None else s_i
+                if e_i >= s_i:
+                    intervals.append((s_i, e_i))
+                    continue
+            if t not in seen_extras:
+                seen_extras.add(t)
+                extras.append(t)
+
+    merged_strs: list[str] = []
+    if intervals:
+        intervals.sort()
+        cur_s, cur_e = intervals[0]
+        for s_i, e_i in intervals[1:]:
+            if s_i <= cur_e + 1:
+                cur_e = max(cur_e, e_i)
+            else:
+                merged_strs.append(
+                    f"{to_ar_num(cur_s)}–{to_ar_num(cur_e)}" if cur_e > cur_s else to_ar_num(cur_s)
+                )
+                cur_s, cur_e = s_i, e_i
+        merged_strs.append(
+            f"{to_ar_num(cur_s)}–{to_ar_num(cur_e)}" if cur_e > cur_s else to_ar_num(cur_s)
+        )
+
+    merged_strs.extend(extras)
+    return "، ".join(merged_strs)
+
+
+def merge_citations_by_book_vol(citations: list[dict]) -> list[dict]:
+    """Consolidate citations sharing the same (bookKey/book, vol) into a single merged citation."""
+    ordered_keys: list[tuple[str, str, str]] = []
+    grouped: dict[tuple[str, str, str], dict] = {}
+
     for c in citations or []:
         if not isinstance(c, dict):
             continue
+        bk, raw_book, vol_ar, p_core, note_part = _extract_citation_parts(c)
+        if not bk and not raw_book:
+            continue
+        # Keep citations with distinct parenthetical notes separate if notes differ
+        key = (bk or raw_book, vol_ar, note_part)
+        if key not in grouped:
+            ordered_keys.append(key)
+            grouped[key] = {
+                "bookKey": bk,
+                "book": raw_book,
+                "vol": vol_ar if vol_ar else None,
+                "page_cores": [],
+                "note": note_part,
+            }
+        if p_core:
+            grouped[key]["page_cores"].append(p_core)
+
+    merged_list: list[dict] = []
+    for key in ordered_keys:
+        g = grouped[key]
+        p_merged = _merge_page_specs(g["page_cores"])
+        pages_final = f"{p_merged} {g['note']}".strip() if (p_merged and g["note"]) else (p_merged or g["note"])
+        merged_list.append({
+            "bookKey": g["bookKey"],
+            "book": g["book"],
+            "vol": g["vol"],
+            "pages": pages_final,
+        })
+    return merged_list
+
+
+def split_citations_into_groups_tex(citations: list[dict]) -> dict[int, str]:
+    merged_cits = merge_citations_by_book_vol(citations)
+    buckets: dict[int, list[str]] = {1: [], 2: [], 3: []}
+    seen: set[str] = set()
+    for c in merged_cits:
         rendered = format_single_citation_tex(c)
         if not rendered or rendered in seen:
             continue
@@ -507,9 +708,10 @@ def load_mutairi_810_chapters() -> tuple[dict, list[dict], dict]:
 
 
 # ---------------------------------------------------------------------------
-# XeLaTeX Preamble (17x24cm, 13.4cm Text Width, Heritage Palette + Pending Box)
+# XeLaTeX Preamble (17x24cm, 13.4cm Text Width, Heritage Palette)
 # ---------------------------------------------------------------------------
-def build_tex_preamble(pdf_title: str) -> str:
+def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) -> str:
+    run_title = running_book_title if running_book_title is not None else get_running_book_title()
     return rf"""\documentclass[12pt,twoside]{{book}}
 
 % Exact 17 x 24 cm Portrait with expanded symmetrical text width (13.4 cm)
@@ -541,8 +743,8 @@ def build_tex_preamble(pdf_title: str) -> str:
   bookmarksopen=true,
   bookmarksopenlevel=1,
   pdftitle={{{tex_esc(pdf_title)}}},
-  pdfauthor={{عبد الله أحمد الحريتي}},
-  pdfsubject={{أصول الفقه الحنبلي — الشرح الكبير على مختصر التحرير}}
+  pdfauthor={{{tex_esc(BOOK_AUTHOR)}}},
+  pdfsubject={{أصول الفقه الحنبلي — {tex_esc(BOOK_TITLE_SUB_PLAIN)}}}
 ]{{hyperref}}
 \usepackage{{bookmark}}
 
@@ -550,10 +752,12 @@ def build_tex_preamble(pdf_title: str) -> str:
 \definecolor{{burgundy}}{{HTML}}{{6B1426}}
 \definecolor{{darkburgundy}}{{HTML}}{{5E1120}}
 \definecolor{{gold}}{{HTML}}{{B88A2E}}
+\definecolor{{darkgold}}{{HTML}}{{8A6620}}
 \definecolor{{coverivory}}{{HTML}}{{F2E4C9}}
 \definecolor{{matnbg}}{{HTML}}{{FAF6F0}}
 \definecolor{{muatamadbg}}{{HTML}}{{FBF8F1}}
 \definecolor{{branchbg}}{{HTML}}{{F7F1E8}}
+\definecolor{{mergedbg}}{{HTML}}{{FBF7EE}}
 \definecolor{{pendingbg}}{{HTML}}{{F8F5EE}}
 \definecolor{{qurangreen}}{{HTML}}{{14532D}}
 \definecolor{{inkblack}}{{HTML}}{{141414}}
@@ -625,6 +829,7 @@ def build_tex_preamble(pdf_title: str) -> str:
 % Running Header (Exact 13.4 cm twin lines + star-cornered outer page-number box)
 \newcommand{{\currentbab}}{{}}
 \newcommand{{\setbab}}[1]{{\gdef\currentbab{{#1}}}}
+\newcommand{{\bookrunningtitle}}{{{tex_esc(run_title)}}}
 
 \newcommand{{\drawstar}}[2]{{%
   \fill[burgundy] (#1,#2) ++(0,0.095) -- ++(0.028,-0.067) -- ++(0.067,-0.028) -- ++(-0.067,-0.028) -- ++(-0.028,-0.067) -- ++(-0.028,0.067) -- ++(-0.067,0.028) -- ++(0.067,0.028) -- cycle;
@@ -635,7 +840,7 @@ def build_tex_preamble(pdf_title: str) -> str:
     \draw[inkblack,line width=0.8pt] (0,0.055) -- (13.4,0.055);
     \draw[burgundy,line width=1.15pt] (0,-0.055) -- (13.4,-0.055);
     \node[anchor=south east,inner sep=0pt,text=burgundy] at (13.4,0.16) {{%
-      \RL{{\hdrfont\bfseries\fontsize{{9pt}}{{11pt}}\selectfont\currentbab}}%
+      \RL{{\hdrfont\bfseries\fontsize{{8.8pt}}{{11pt}}\selectfont\currentbab}}%
     }};
     \filldraw[fill=white,draw=burgundy,line width=0.85pt] (0,-0.25) rectangle (1.15,0.25);
     \node[anchor=center,inner sep=0pt,text=inkblack] at (0.575,0) {{%
@@ -651,7 +856,7 @@ def build_tex_preamble(pdf_title: str) -> str:
     \draw[inkblack,line width=0.8pt] (0,0.055) -- (13.4,0.055);
     \draw[burgundy,line width=1.15pt] (0,-0.055) -- (13.4,-0.055);
     \node[anchor=south west,inner sep=0pt,text=burgundy] at (0.0,0.16) {{%
-      \RL{{\hdrfont\bfseries\fontsize{{9pt}}{{11pt}}\selectfont\currentbab}}%
+      \RL{{\hdrfont\bfseries\fontsize{{8.8pt}}{{11pt}}\selectfont\bookrunningtitle}}%
     }};
     \filldraw[fill=white,draw=burgundy,line width=0.85pt] (12.25,-0.25) rectangle (13.4,0.25);
     \node[anchor=center,inner sep=0pt,text=inkblack] at (12.825,0) {{%
@@ -691,7 +896,7 @@ def build_tex_preamble(pdf_title: str) -> str:
   borderline east={{2.6pt}}{{0pt}}{{burgundy}},
   left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
   before skip=5pt, after skip=7pt,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt}}\setlength{{\parfillskip}}{{0pt plus 1fil}}\setlength{{\parskip}}{{3pt}}}},
   fontupper=\matnfont\color{{darkburgundy}}\fontsize{{15pt}}{{25.5pt}}\selectfont
 }}
 
@@ -721,6 +926,19 @@ def build_tex_preamble(pdf_title: str) -> str:
   after=\par\nobreak\kern 2pt\nobreak,
   before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\color{{burgundy}}\bfseries\fontsize{{14.5pt}}{{22pt}}\selectfont
+}}
+
+\newtcolorbox{{mergedbox}}{{
+  enhanced,
+  breakable,
+  colback=mergedbg,
+  colframe=gold!65!rulegray,
+  boxrule=0.55pt,
+  borderline east={{2.8pt}}{{0pt}}{{gold}},
+  left=3.5mm, right=3.5mm, top=5pt, bottom=5pt,
+  before skip=4pt, after skip=6pt,
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  fontupper=\color{{inkblack}}\fontsize{{13pt}}{{20.2pt}}\selectfont
 }}
 
 \newtcolorbox{{pendingbox}}{{
@@ -761,6 +979,9 @@ def build_tex_preamble(pdf_title: str) -> str:
   fontupper=\color{{inkblack}}\fontsize{{13.5pt}}{{21.5pt}}\selectfont
 }}
 
+\newcommand{{\issuemark}}{{%
+  \tikz[x=1cm,y=1cm,baseline=-0.06cm]\fill[burgundy] (0,0.095) -- (0.095,0) -- (0,-0.095) -- (-0.095,0) -- cycle;%
+}}
 \newcommand{{\quran}}[1]{{{{\quranfont\textcolor{{qurangreen}}{{#1}}}}}}
 \newcommand{{\matnquote}}[1]{{{{\matnfont\textcolor{{darkburgundy}}{{#1}}}}}}
 \newcommand{{\leadlbl}}[1]{{{{\bfseries\textcolor{{burgundy}}{{#1}}}}}}
@@ -803,15 +1024,22 @@ def build_tex_preamble(pdf_title: str) -> str:
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{darkburgundy}}{{#1}}%
 }}
 \newcommand{{\subdivider}}{{%
-  \par\vspace{{5pt}}\begin{{center}}%
-    \begin{{tikzpicture}}[x=1cm,y=1cm]
-      \draw[gold,line width=0.5pt] (-2.0,0) -- (-0.42,0);
-      \draw[gold,line width=0.5pt] (0.42,0) -- (2.0,0);
-      \foreach \dx in {{-0.24,0,0.24}} {{
-        \fill[gold] (\dx,0.075) -- (\dx+0.075,0) -- (\dx,-0.075) -- (\dx-0.075,0) -- cycle;
-      }}
-    \end{{tikzpicture}}%
-  \end{{center}}\vspace{{3pt}}%
+  \par
+  \ifdim\pagegoal<\maxdimen
+    \ifdim\pagetotal>2.4cm
+      \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.5cm
+        \vspace{{5pt}}\begin{{center}}%
+          \begin{{tikzpicture}}[x=1cm,y=1cm]
+            \draw[gold,line width=0.5pt] (-2.0,0) -- (-0.42,0);
+            \draw[gold,line width=0.5pt] (0.42,0) -- (2.0,0);
+            \foreach \dx in {{-0.24,0,0.24}} {{
+              \fill[gold] (\dx,0.075) -- (\dx+0.075,0) -- (\dx,-0.075) -- (\dx-0.075,0) -- cycle;
+            }}
+          \end{{tikzpicture}}%
+        \end{{center}}\vspace{{3pt}}%
+      \fi
+    \fi
+  \fi
 }}
 """
 
@@ -938,15 +1166,114 @@ def _render_adillah_block_tex(ad_list: list[dict], fn3_tex: str = "") -> list[st
 
 
 # ---------------------------------------------------------------------------
-# Six-Pillar Body Renderer (Shared by [1]..[810], intro, and outro)
+# Mutairi-Style Multi-Paragraph Matn Box Renderer (RTL Sub-Level Indentation)
 # ---------------------------------------------------------------------------
-def _render_six_pillars_tex(elements: dict, citations: list[dict], matn_raw: str) -> list[str]:
+MATN_INDENT_1_RE = re.compile(r"^\([0-9٠-٩]+(?:-[0-9٠-٩]+)?\)(?:\s|$)")
+MATN_INDENT_2_RE = re.compile(r"^(?:[0-9٠-٩]+\)|[أ-ي]\))(?:\s|$)")
+MATN_INDENT_3_RE = re.compile(r"^[0-9٠-٩]+-(?:\s|$)")
+MATN_INDENT_4_RE = re.compile(r"^[0-9٠-٩]+\.(?:\s|$)")
+MATN_EQ_RE = re.compile(r"^=(?:\s|$)")
+
+
+def _detect_matn_line_indent(line: str) -> tuple[str, bool]:
+    """Return (rightskip_dim, is_eq_line) for a Mutairi-formatted matn line."""
+    s = line.strip()
+    if MATN_INDENT_1_RE.match(s):
+        return "0.55cm", False
+    if MATN_INDENT_2_RE.match(s):
+        return "1.10cm", False
+    if MATN_INDENT_3_RE.match(s):
+        return "1.65cm", False
+    if MATN_INDENT_4_RE.match(s):
+        return "2.20cm", False
+    if MATN_EQ_RE.match(s):
+        return "0.25cm", True
+    return "0pt", False
+
+
+def render_matn_box_tex(matn_raw: str) -> list[str]:
+    cleaned = str(matn_raw or "").strip().replace("\r\n", "\n").replace("\r", "\n")
+    cleaned = re.sub(r"[،؛]\s*(»)?$", lambda m: "." + (m.group(1) or ""), cleaned)
+    if not cleaned:
+        return []
+    lines = [ln.strip() for ln in re.split(r"\n+", cleaned) if ln.strip()]
+    if not lines:
+        return []
+
+    out = [r"\begin{matnbox}"]
+    for idx, ln in enumerate(lines):
+        indent_dim, is_eq = _detect_matn_line_indent(ln)
+        body = tex_inline(ln)
+        if idx > 0 and is_eq:
+            out.append(r"\vspace{2pt}")
+        if indent_dim != "0pt":
+            out.append(rf"{{\setlength{{\rightskip}}{{{indent_dim}}}\noindent {body}\par}}")
+        else:
+            out.append(rf"{{\noindent {body}\par}}")
+    out.append(r"\end{matnbox}")
+    return out
+
+
+def _combine_remaining_footnotes_tex(
+    citations: list[dict],
+    fn_groups: dict[int, str],
+    placed: dict[int, bool],
+) -> str:
+    """Combine any unplaced citation groups into a single clean footnote (no adjacent double marks)."""
+    unplaced_groups = [g for g in (1, 2, 3) if g in fn_groups and not placed[g]]
+    if not unplaced_groups:
+        return ""
+    if len(unplaced_groups) == 1:
+        g = unplaced_groups[0]
+        placed[g] = True
+        return r"\footnote{" + fn_groups[g] + "}"
+
+    # Merge all unplaced citations by (bookKey, vol) in canonical order
+    allowed_keys: set[str] = set()
+    include_other = 3 in unplaced_groups
+    for g in unplaced_groups:
+        allowed_keys |= FOOTNOTE_GROUP_KEYS[g]
+        placed[g] = True
+
+    filtered_cits = []
+    for c in citations or []:
+        if not isinstance(c, dict):
+            continue
+        bk = str(c.get("bookKey") or "").strip()
+        in_unplaced = (bk in allowed_keys) or (include_other and bk not in FOOTNOTE_GROUP_KEYS[1] and bk not in FOOTNOTE_GROUP_KEYS[2])
+        if in_unplaced:
+            filtered_cits.append(c)
+
+    merged_items: list[str] = []
+    seen: set[str] = set()
+    for c in merge_citations_by_book_vol(filtered_cits):
+        rendered = format_single_citation_tex(c)
+        if rendered and rendered not in seen:
+            seen.add(rendered)
+            merged_items.append(rendered)
+    if not merged_items:
+        return ""
+    return r"\footnote{\RL{يُنظر: " + "، و".join(merged_items) + r".}}"
+
+
+# ---------------------------------------------------------------------------
+# Four-Classification Body Renderer (Shared by [1]..[810], intro, and outro)
+# ---------------------------------------------------------------------------
+def _render_six_pillars_tex(
+    elements: dict,
+    citations: list[dict],
+    matn_raw: str,
+    classification: str = "",
+    merged_with_title: str = "",
+) -> list[str]:
     fws = elements.get("fakk_wa_surah") or {}
     aq = elements.get("aqwal_al_ulama") or {}
     adillah = elements.get("adillah_wa_munaqashah") or []
     sabab = elements.get("sabab_al_khilaf") or {}
     thamarat = elements.get("thamarat_al_khilaf") or {}
-    quyud = elements.get("quyud_wa_shurut") or []
+    quyud = [q for q in (elements.get("quyud_wa_shurut") or []) if isinstance(q, dict)]
+
+    is_fakk_or_merged = classification in ("fakk_only", "merged_context")
 
     fn_groups = split_citations_into_groups_tex(citations)
     placed = {1: False, 2: False, 3: False}
@@ -959,48 +1286,132 @@ def _render_six_pillars_tex(elements: dict, citations: list[dict], matn_raw: str
 
     out: list[str] = []
 
+    # Merged-context callout box right after matnbox (natural usuli title, zero issue numbers)
+    if classification == "merged_context" and merged_with_title:
+        out.append(
+            r"\begin{mergedbox}"
+            r"\textcolor{burgundy}{\bfseries سياقٌ علميٌّ متّصل:} "
+            + tex_esc("تندرج هذه المسألة في سياق مسألة: ")
+            + r"{\bfseries «" + tex_inline(merged_with_title) + r"»}."
+            + r"\end{mergedbox}"
+        )
+
     fakk_paras = split_clean_paragraphs(fws.get("fakk_al_ibarah") or "")
-    amthilah = fws.get("amthilah") or []
-    tahrir_paras = split_clean_paragraphs(fws.get("tahrir_mahall_al_niza") or "")
+    amthilah = [ex for ex in (fws.get("amthilah") or []) if ex]
+    tahrir_paras = [] if is_fakk_or_merged else split_clean_paragraphs(fws.get("tahrir_mahall_al_niza") or "")
 
-    if fakk_paras or amthilah or tahrir_paras:
-        out.append(r"\elemh{أولاً: فكُّ العبارة والأمثلة وتحرير محل النزاع}")
+    if is_fakk_or_merged:
+        branches, agreed_adillah = None, []
+        aqwal_list: list[dict] = []
+        full_muatamad = ""
+        active_adillah: list[dict] = []
+        sabab_sum: list[str] = []
+        reasons: list[dict] = []
+        tham_sum: list[str] = []
+        fruits: list[dict] = []
+    else:
+        branches, agreed_adillah = group_sub_issue_branches(elements)
+        aqwal_list = [q for q in (aq.get("aqwal") or []) if isinstance(q, dict)]
+        full_muatamad = str(aq.get("muatamad") or "").strip()
+        active_adillah = [g for g in adillah if isinstance(g, dict) and (g.get("proofs") or [])]
+        sabab_sum = split_clean_paragraphs(sabab.get("summary") or "")
+        reasons = [r for r in (sabab.get("reasons") or []) if isinstance(r, dict)]
+        tham_sum = split_clean_paragraphs(thamarat.get("summary") or "")
+        fruits = [fr for fr in (thamarat.get("fruits") or []) if isinstance(fr, dict)]
 
-    if fakk_paras:
-        out.append(r"\elemsubhfirst{فكُّ العبارة:}")
-        for idx, fp in enumerate(fakk_paras):
-            suffix = pop_fn(1) if idx == len(fakk_paras) - 1 else ""
-            out.append(tex_inline(fp, matn_text=matn_raw, highlight_matn_quotes=True) + suffix + "\n")
+    # Determine which pillars will actually be rendered so ordinals never skip
+    has_p1 = bool(fakk_paras or amthilah or tahrir_paras or agreed_adillah)
+    if branches:
+        present_pillars = [
+            k for k, cond in (
+                ("p1", has_p1),
+                ("branches", True),
+                ("quyud", bool(quyud)),
+            ) if cond
+        ]
+    else:
+        present_pillars = [
+            k for k, cond in (
+                ("p1", has_p1),
+                ("aqwal", bool(aqwal_list or full_muatamad)),
+                ("adillah", bool(active_adillah)),
+                ("sabab", bool(sabab_sum or reasons)),
+                ("thamarat", bool(tham_sum or fruits)),
+                ("quyud", bool(quyud)),
+            ) if cond
+        ]
 
-    if amthilah:
-        out.append(r"\elemsubh{الأمثلة:}")
-        for idx, ex in enumerate(amthilah, 1):
-            num_ar = to_ar_num(idx)
-            if isinstance(ex, dict):
-                t = tex_inline(ex.get("title") or "")
-                d = tex_inline(ex.get("detail") or "")
-                if t and d:
-                    out.append(rf"\leadlbl{{{num_ar}- {t}:}} {d}" + "\n")
-                elif t or d:
-                    out.append(rf"\leadlbl{{{num_ar}-}} {t or d}" + "\n")
-            elif str(ex).strip():
-                out.append(rf"\leadlbl{{{num_ar}-}} {tex_inline(str(ex))}" + "\n")
+    use_ordinals = (len(present_pillars) >= 2)
+    pillar_idx = 0
 
-    if tahrir_paras:
-        out.append(r"\elemsubh{تحرير محل النزاع:}")
-        for tp in tahrir_paras:
-            out.append(tex_inline(tp) + "\n")
+    def next_elemh(base_title: str) -> str:
+        nonlocal pillar_idx
+        if use_ordinals:
+            ord_txt = PILLAR_ORDINALS[pillar_idx] if pillar_idx < len(PILLAR_ORDINALS) else to_ar_num(pillar_idx + 1)
+            pillar_idx += 1
+            return rf"\elemh{{{ord_txt}: {base_title}}}"
+        pillar_idx += 1
+        return rf"\elemh{{{base_title}}}"
 
-    branches, agreed_adillah = group_sub_issue_branches(elements)
-    full_muatamad = str(aq.get("muatamad") or "").strip()
+    # --- Pillar 1: Fakk / Amthilah / Tahrir ---
+    if has_p1:
+        if tahrir_paras and amthilah:
+            p1_title = "فكُّ العبارة والأمثلة وتحرير محل النزاع"
+        elif tahrir_paras:
+            p1_title = "فكُّ العبارة وتحرير محل النزاع"
+        elif amthilah:
+            p1_title = "فكُّ العبارة والتمثيل"
+        else:
+            p1_title = "فكُّ العبارة"
+        out.append(next_elemh(p1_title))
 
-    if agreed_adillah:
-        out.append(r"\elemsubhwide{أدلة المسألة المتفق عليها:}")
-        out.extend(_render_adillah_block_tex(agreed_adillah))
+        show_fakk_subh = bool(amthilah or tahrir_paras or agreed_adillah)
+        has_later_text_for_fns = bool(
+            amthilah or tahrir_paras or agreed_adillah or branches
+            or aqwal_list or full_muatamad or active_adillah
+            or sabab_sum or reasons or tham_sum or fruits or quyud
+        )
+        if fakk_paras:
+            if show_fakk_subh:
+                out.append(r"\elemsubhfirst{فكُّ العبارة:}")
+            for idx, fp in enumerate(fakk_paras):
+                if idx == len(fakk_paras) - 1:
+                    suffix = (
+                        pop_fn(1)
+                        if has_later_text_for_fns
+                        else _combine_remaining_footnotes_tex(citations, fn_groups, placed)
+                    )
+                else:
+                    suffix = ""
+                out.append(tex_inline(fp, matn_text=matn_raw, highlight_matn_quotes=True) + suffix + "\n")
 
+        if amthilah:
+            out.append(r"\elemsubh{الأمثلة:}" if fakk_paras else r"\elemsubhfirst{الأمثلة:}")
+            for idx, ex in enumerate(amthilah, 1):
+                num_ar = to_ar_num(idx)
+                if isinstance(ex, dict):
+                    t = tex_inline(ex.get("title") or "")
+                    d = tex_inline(ex.get("detail") or "")
+                    if t and d:
+                        out.append(rf"\leadlbl{{{num_ar}- {t}:}} {d}" + "\n")
+                    elif t or d:
+                        out.append(rf"\leadlbl{{{num_ar}-}} {t or d}" + "\n")
+                elif str(ex).strip():
+                    out.append(rf"\leadlbl{{{num_ar}-}} {tex_inline(str(ex))}" + "\n")
+
+        if tahrir_paras:
+            out.append(r"\elemsubh{تحرير محل النزاع:}" if (fakk_paras or amthilah) else r"\elemsubhfirst{تحرير محل النزاع:}")
+            for tp in tahrir_paras:
+                out.append(tex_inline(tp) + "\n")
+
+        if agreed_adillah:
+            out.append(r"\elemsubhwide{أدلة المسألة المتفق عليها:}")
+            out.extend(_render_adillah_block_tex(agreed_adillah))
+
+    # --- Dispute Pillars (Branched or Single) ---
     if branches:
         out.append(r"\safeneedspace{11.5\baselineskip}")
-        out.append(r"\elemh{ثانياً: فروع المسألة}")
+        out.append(next_elemh("فروع المسألة"))
         for b_idx, br in enumerate(branches):
             b_ord = br["ord"]
             ord_lbl = BRANCH_ORD_AR.get(b_ord, to_ar_num(b_ord))
@@ -1040,71 +1451,64 @@ def _render_six_pillars_tex(elements: dict, citations: list[dict], matn_raw: str
                     prefix = f"{to_ar_num(f_idx)}- " if multi_f else ""
                     head = f"{prefix}{ttl}" + (f" [{dom}]" if dom else "")
                     out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
-
-        quyud_heading = r"\elemh{ثالثاً: القيود والشروط والضوابط}"
-    else:
-        aqwal_list = aq.get("aqwal") or []
+    elif not is_fakk_or_merged:
         if aqwal_list or full_muatamad:
-            out.append(r"\elemh{ثانياً: أقوال العلماء}")
+            out.append(next_elemh("أقوال العلماء"))
             if aqwal_list:
                 out.extend(_render_opinions_block_tex(aqwal_list, pop_fn(2)))
             elif full_muatamad:
-                out.append(tex_inline(full_muatamad) + "\n")
+                out.append(tex_inline(full_muatamad) + pop_fn(2) + "\n")
 
-        if adillah:
-            out.append(r"\elemh{ثالثاً: الأدلة والمناقشة}")
-            out.extend(_render_adillah_block_tex(adillah, pop_fn(3)))
+        if active_adillah:
+            out.append(next_elemh("الأدلة والمناقشة"))
+            out.extend(_render_adillah_block_tex(active_adillah, pop_fn(3)))
 
-        sabab_sum = split_clean_paragraphs(sabab.get("summary") or "")
-        reasons = sabab.get("reasons") or []
         if sabab_sum or reasons:
-            out.append(r"\elemh{رابعاً: سبب الخلاف}")
+            out.append(next_elemh("سبب الخلاف"))
             for sp in sabab_sum:
                 out.append(tex_inline(sp) + "\n")
             multi_r = len(reasons) > 1
             for r_idx, r in enumerate(reasons, 1):
-                if isinstance(r, dict):
-                    cat = tex_inline(r.get("category") or "")
-                    ttl = tex_inline(r.get("title") or "")
-                    det = tex_inline(r.get("detail") or "")
-                    prefix = f"{to_ar_num(r_idx)}- " if multi_r else ""
-                    head = f"{prefix}{ttl}" + (f" ({cat})" if cat else "")
-                    out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
+                cat = tex_inline(r.get("category") or "")
+                ttl = tex_inline(r.get("title") or "")
+                det = tex_inline(r.get("detail") or "")
+                prefix = f"{to_ar_num(r_idx)}- " if multi_r else ""
+                head = f"{prefix}{ttl}" + (f" ({cat})" if cat else "")
+                out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
-        tham_sum = split_clean_paragraphs(thamarat.get("summary") or "")
-        fruits = thamarat.get("fruits") or []
         if tham_sum or fruits:
-            out.append(r"\elemh{خامساً: ثمرة الخلاف}")
+            out.append(next_elemh("ثمرة الخلاف"))
             for tp in tham_sum:
                 out.append(tex_inline(tp) + "\n")
             multi_f = len(fruits) > 1
             for f_idx, fr in enumerate(fruits, 1):
-                if isinstance(fr, dict):
-                    dom = tex_inline(fr.get("domain") or "")
-                    ttl = tex_inline(fr.get("title") or "")
-                    det = tex_inline(fr.get("detail") or "")
-                    prefix = f"{to_ar_num(f_idx)}- " if multi_f else ""
-                    head = f"{prefix}{ttl}" + (f" [{dom}]" if dom else "")
-                    out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
+                dom = tex_inline(fr.get("domain") or "")
+                ttl = tex_inline(fr.get("title") or "")
+                det = tex_inline(fr.get("detail") or "")
+                prefix = f"{to_ar_num(f_idx)}- " if multi_f else ""
+                head = f"{prefix}{ttl}" + (f" [{dom}]" if dom else "")
+                out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
-        quyud_heading = r"\elemh{سادساً: القيود والشروط والضوابط}"
-
-    rem_fns = "".join(pop_fn(g) for g in (1, 2, 3))
+    # --- Quyud wa Shurut + Any Remaining Citations (Single Merged Footnote) ---
+    rem_fns = _combine_remaining_footnotes_tex(citations, fn_groups, placed)
     if quyud:
-        out.append(quyud_heading)
+        out.append(next_elemh("القيود والشروط والضوابط"))
         for q_idx, q in enumerate(quyud, 1):
-            if isinstance(q, dict):
-                qtype = tex_inline(q.get("type") or "")
-                ttl = tex_inline(q.get("title") or "")
-                det = tex_inline(q.get("detail") or "")
-                head = f"{to_ar_num(q_idx)}- {qtype} — {ttl}" if (qtype and ttl) else f"{to_ar_num(q_idx)}- {ttl or qtype}"
-                suffix = rem_fns if q_idx == len(quyud) else ""
-                out.append(rf"\leadlbl{{{head}:}} {det}{suffix}" + "\n")
+            qtype = tex_inline(q.get("type") or "")
+            ttl = tex_inline(q.get("title") or "")
+            det = tex_inline(q.get("detail") or "")
+            head = f"{to_ar_num(q_idx)}- {qtype} — {ttl}" if (qtype and ttl) else f"{to_ar_num(q_idx)}- {ttl or qtype}"
+            suffix = rem_fns if q_idx == len(quyud) else ""
+            out.append(rf"\leadlbl{{{head}:}} {det}{suffix}" + "\n")
         rem_fns = ""
 
     if rem_fns:
+        skip_prefixes = (
+            "\\elemh", "\\elemsubh", "\\qawlhdr", "\\proofgrph",
+            "\\begin", "\\end", "\\safeneedspace",
+        )
         for i in range(len(out) - 1, -1, -1):
-            if out[i].endswith("\n") and not out[i].startswith("\\"):
+            if out[i].endswith("\n") and not out[i].startswith(skip_prefixes):
                 out[i] = out[i][:-1] + rem_fns + "\n"
                 break
 
@@ -1115,8 +1519,18 @@ def format_pages_tag(pages: list[int]) -> str:
     if not pages:
         return ""
     if len(pages) == 1:
-        return f"ص {to_ar_num(pages[0])}"
-    return f"ص {to_ar_num(min(pages))}–{to_ar_num(max(pages))}"
+        return f"ص~{to_ar_num(pages[0])}"
+    return f"ص~{to_ar_num(min(pages))}–{to_ar_num(max(pages))}"
+
+
+def format_pages_tag_tex(pages: list[int]) -> str:
+    if not pages:
+        return ""
+    if len(pages) == 1:
+        num = tex_esc(to_ar_num(pages[0]))
+    else:
+        num = tex_esc(f"{to_ar_num(min(pages))}–{to_ar_num(max(pages))}")
+    return r"\mbox{\RL{(ص~" + num + r")}}"
 
 
 def render_issue_810_tex(
@@ -1125,12 +1539,10 @@ def render_issue_810_tex(
     is_first_in_chapter: bool = False,
     is_last_in_chapter: bool = False,
 ) -> str:
-    n = int(issue["issue_number"])
-    n_ar = to_ar_num(n)
     title = str(issue.get("title") or "").strip()
-    marg = str(issue.get("mutairi_marginal_title") or "").strip()
-    pg_tag = format_pages_tag(issue.get("printed_pages") or [])
-    status = issue.get("sharh_status", "complete")
+    pg_tag_tex = format_pages_tag_tex(issue.get("printed_pages") or [])
+    classification = str(issue.get("issue_classification") or "").strip()
+    merged_with_title = str(issue.get("merged_with_title") or "").strip()
 
     out: list[str] = []
     if is_first_in_chapter:
@@ -1138,47 +1550,35 @@ def render_issue_810_tex(
     else:
         out.append(r"\safeneedspace{9\baselineskip}\par\vspace{6pt}")
 
-    toc_disp = f"[{n_ar}] {title}"
+    # Natural usuli issue title in TOC & bookmarks (zero mechanical [N] prefix)
     if include_toc:
         out.append(r"\phantomsection")
-        out.append(r"\addcontentsline{toc}{subsection}{" + tex_esc(toc_disp) + "}")
+        out.append(r"\addcontentsline{toc}{subsection}{" + tex_esc(title) + "}")
 
     meta_suffix = ""
-    if pg_tag:
-        meta_suffix = r" {\fontsize{10.5pt}{15pt}\selectfont\textcolor{mutedgray}{(" + tex_esc(pg_tag) + r")}}"
+    if pg_tag_tex:
+        meta_suffix = r" {\fontsize{10pt}{14pt}\selectfont\textcolor{mutedgray}{" + pg_tag_tex + r"}}"
 
     out.append(
-        r"\flushrighthdr{\bfseries\fontsize{14.5pt}{22pt}\selectfont}{inkblack}{"
-        r"\textcolor{burgundy}{المسألة [" + tex_esc(n_ar) + r"]:} "
-        + tex_inline(title) + meta_suffix + r"}"
+        r"\flushrighthdr{\bfseries\fontsize{14.6pt}{22pt}\selectfont}{darkburgundy}{"
+        r"\issuemark\hspace{5pt}" + tex_inline(title) + meta_suffix + r"}"
     )
 
     matn_raw = str(issue.get("matn_text") or "").strip()
-    matn = re.sub(r"[،؛]\s*(»)?$", lambda m: "." + (m.group(1) or ""), matn_raw)
-    if matn:
-        out.append(r"\begin{matnbox}")
-        out.append(tex_inline(matn))
-        out.append(r"\end{matnbox}")
+    if matn_raw:
+        out.extend(render_matn_box_tex(matn_raw))
 
-    if status == "pending_sharh":
-        note_parts = [r"\textcolor{burgundy}{\bfseries بانتظار استكمال الشرح:}"]
-        note_parts.append(tex_esc(" أُفردت هذه المسألة في موضعها التسلسلي بنصها المشكول"))
-        if marg and marg != title:
-            note_parts.append(tex_esc(f" (العنوان الجانبي: «{marg}»)"))
-        note_parts.append(tex_esc(" تمهيداً لاستكمال شرحها المستقل بالمنهجية السداسية."))
-        out.append(r"\begin{pendingbox}" + "".join(note_parts) + r"\end{pendingbox}")
-    else:
-        el = issue.get("elements") or {}
-        cits = (issue.get("documentation") or {}).get("citations") or []
-        out.extend(_render_six_pillars_tex(el, cits, matn_raw))
-        if status == "partial_branches" and issue.get("pending_sub_items"):
-            pend_str = "، ".join(to_ar_num(c) for c in issue["pending_sub_items"])
-            out.append(
-                r"\begin{pendingbox}"
-                r"\textcolor{burgundy}{\bfseries تنبيه استكمال:} "
-                + tex_esc(f"تبقى الفروع الآتية من هذه المسألة بانتظار استكمال شرحها المستقل: ({pend_str}).")
-                + r"\end{pendingbox}"
-            )
+    el = issue.get("elements") or {}
+    cits = (issue.get("documentation") or {}).get("citations") or []
+    out.extend(
+        _render_six_pillars_tex(
+            el,
+            cits,
+            matn_raw,
+            classification=classification,
+            merged_with_title=merged_with_title,
+        )
+    )
 
     if not is_last_in_chapter:
         out.append(r"\subdivider")
@@ -1187,21 +1587,24 @@ def render_issue_810_tex(
 
 def render_special_section_tex(doc: dict, sec_label: str) -> str:
     title = str(doc.get("title") or sec_label).strip()
-    pg_tag = format_pages_tag(doc.get("printed_pages") or [])
+    pg_tag_tex = format_pages_tag_tex(doc.get("printed_pages") or [])
     matn_raw = str((doc.get("elements") or {}).get("fakk_wa_surah", {}).get("matn") or doc.get("text") or "").strip()
     cits = (doc.get("documentation") or {}).get("citations") or []
 
+    parent_hdr = tex_inline(title) + ((" " + pg_tag_tex) if pg_tag_tex else "")
     out = [
         r"\clearpage",
         r"\setbab{" + tex_esc(title) + "}",
         r"\phantomsection",
         r"\addcontentsline{toc}{chapter}{" + tex_esc(title) + "}",
-        r"\begin{parentbox}" + tex_inline(title + (f" ({pg_tag})" if pg_tag else "")) + r"\end{parentbox}",
+        r"\begin{parentbox}" + parent_hdr + r"\end{parentbox}",
     ]
+    if doc.get("section_kind") == "intro" or sec_label == "مقدمة المتن":
+        intro_box = render_section_intro_tex(MATN_INTRO_SECTION_INTRO, "تمهيد مقدمة المتن", allow_term_def=False)
+        if intro_box:
+            out.append(intro_box)
     if matn_raw:
-        out.append(r"\begin{matnbox}")
-        out.append(tex_inline(matn_raw))
-        out.append(r"\end{matnbox}")
+        out.extend(render_matn_box_tex(matn_raw))
     out.extend(_render_six_pillars_tex(doc.get("elements") or {}, cits, matn_raw))
     return "\n".join(out)
 
@@ -1248,7 +1651,7 @@ def build_bab_opener_tex(
     toc_title: str,
     book_chapters: list[dict],
 ) -> list[str]:
-    est_item_lines = sum(max(1, math.ceil((len(ch["chapter_or_fasl"]) + 16) / 42)) for ch in book_chapters)
+    est_item_lines = sum(max(1, math.ceil((len(ch["chapter_or_fasl"]) + 6) / 44)) for ch in book_chapters)
     title_fs, title_lh = ("32pt", "45pt") if len(opener_title) > 26 else ("38pt", "52pt")
     title_extra = 3 if len(opener_title) > 26 else 0
     total_load = est_item_lines + title_extra
@@ -1265,11 +1668,9 @@ def build_bab_opener_tex(
     items_tex = []
     for idx, ch in enumerate(book_chapters, 1):
         num_ar = to_ar_num(idx)
-        rng = f"[{to_ar_num(ch['start_issue'])}]–[{to_ar_num(ch['end_issue'])}]" if ch["start_issue"] != ch["end_issue"] else f"[{to_ar_num(ch['start_issue'])}]"
         items_tex.append(
             rf"\noindent\textcolor{{burgundy}}{{\bfseries {num_ar}-}} "
             + tex_inline(ch["chapter_or_fasl"])
-            + rf" \textcolor{{mutedgray}}{{\fontsize{{10.5pt}}{{14pt}}\selectfont ({tex_esc(rng)})}}"
             + rf"\par\vspace{{{item_gap}}}"
         )
 
@@ -1320,11 +1721,15 @@ def _chapter_intro_label(title: str) -> str:
     return "تمهيد المبحث"
 
 
-def render_section_intro_tex(section_intro: dict | None, heading_label: str) -> str:
+def render_section_intro_tex(
+    section_intro: dict | None,
+    heading_label: str,
+    allow_term_def: bool = False,
+) -> str:
     if not section_intro:
         return ""
     paras = [str(p).strip() for p in (section_intro.get("paragraphs") or []) if str(p).strip()]
-    td = section_intro.get("term_definition")
+    td = section_intro.get("term_definition") if allow_term_def else None
     if not paras and not td:
         return ""
     out: list[str] = []
@@ -1353,24 +1758,17 @@ def build_volume_tex(
     per_vol_cover = COVER_IMAGE_PATH.parent / "covers" / "sharh_muwahhad" / f"vol_{vol_num}_print.jpg"
     cover_abs = str((per_vol_cover if per_vol_cover.exists() else COVER_IMAGE_PATH).resolve())
     vol_voc = vol_spec["vol_label_vocalized"]
-    pdf_title = f"الشرح الموحد — الشرح الكبير على مختصر التحرير ({vol_spec['vol_label_plain']})"
+    pdf_title = get_book_pdf_title(vol_spec["vol_label_plain"])
+    running_book_title = get_running_book_title()
 
     book_names = [
-        b["title"] + (" (تتمة)" if b.get("is_continuation") else "")
+        ("تتمة " + b["title"]) if b.get("is_continuation") else b["title"]
         for b in vol_spec["books"]
     ]
-    if len(book_names) <= 3:
-        scope_tex = " • ".join(tex_esc(x) for x in book_names)
-    else:
-        scope_tex = f"من {tex_esc(book_names[0])}\\\\[3pt] إلى {tex_esc(book_names[-1])}"
-
-    i_range_txt = (
-        f"المسائل [{to_ar_num(vol_spec['issue_start'])}] – [{to_ar_num(vol_spec['issue_end'])}] "
-        f"({to_ar_num(vol_spec['issue_count'])} مسألة)"
-    )
+    scope_tex = r"\\[4pt]".join(tex_esc(x) for x in book_names)
 
     parts = [
-        build_tex_preamble(pdf_title),
+        build_tex_preamble(pdf_title, running_book_title),
         r"\begin{document}",
         r"\normalsize",
         # PAGE 1: FULL-BLEED HERITAGE COVER
@@ -1383,7 +1781,7 @@ def build_volume_tex(
         r"  };",
         r"\end{tikzpicture}",
         r"\mbox{}\clearpage",
-        # PAGE 2: INTERIOR TITLE PAGE
+        # PAGE 2: INTERIOR TITLE PAGE (3-line title without parentheses)
         r"\newgeometry{top=2.3cm,bottom=2.3cm,left=2.1cm,right=2.1cm}",
         r"\thispagestyle{empty}",
         r"\pdfbookmark[0]{صفحة العنوان}{bm-title}",
@@ -1394,19 +1792,18 @@ def build_volume_tex(
         r"\begin{center}",
         r"  {\fontsize{14pt}{20pt}\selectfont\textcolor{burgundy}{بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ}}",
         r"  \vfill",
-        r"  {\ruqaafont\bfseries\fontsize{38pt}{52pt}\selectfont\textcolor{burgundy}{الشَّرْحُ المُوَحَّدُ}}\\[0.5cm]",
-        r"  {\bfseries\fontsize{18pt}{28pt}\selectfont\textcolor{inkblack}{الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ}}\\[0.55cm]",
+        *get_title_page_heading_tex(),
         r"  \begin{tikzpicture}",
         r"    \draw[inkblack,line width=0.8pt] (0,0.06) -- (6.5,0.06);",
         r"    \draw[burgundy,line width=1.2pt] (0,-0.06) -- (6.5,-0.06);",
         r"  \end{tikzpicture}\\[0.65cm]",
         r"  {\ruqaafont\bfseries\fontsize{25pt}{36pt}\selectfont\textcolor{burgundy}{" + tex_esc(vol_voc) + r"}}\\[0.45cm]",
-        r"  {\fontsize{13.5pt}{22pt}\selectfont\textcolor{mutedgray}{" + scope_tex + r"\\[5pt]" + tex_esc(i_range_txt) + r"}}",
+        r"  {\fontsize{13.5pt}{22pt}\selectfont\textcolor{mutedgray}{" + scope_tex + r"}}",
         r"  \vfill",
         r"  \begin{tikzpicture}",
         r"    \draw[gold,line width=0.85pt] (0,0) -- (7.5,0);",
         r"  \end{tikzpicture}\\[0.3cm]",
-        r"  {\bfseries\fontsize{15pt}{20pt}\selectfont\textcolor{inkblack}{إعداد: عبد الله أحمد الحريتي}}",
+        r"  {\bfseries\fontsize{15pt}{20pt}\selectfont\textcolor{inkblack}{إعداد: " + tex_esc(BOOK_AUTHOR) + r"}}",
         r"\end{center}",
         r"\clearpage",
         r"\restoregeometry",
@@ -1441,6 +1838,7 @@ def build_volume_tex(
             book_intro_tex = render_section_intro_tex(
                 ch_list[0].get("book_section_intro"),
                 f"تمهيد القسم: {b_title}",
+                allow_term_def=False,
             )
             if book_intro_tex:
                 parts.append(book_intro_tex)
@@ -1449,15 +1847,15 @@ def build_volume_tex(
             if ch_idx > 0:
                 parts.append(r"\clearpage")
             ch_title = ch["chapter_or_fasl"]
-            rng = f"[{to_ar_num(ch['start_issue'])}]–[{to_ar_num(ch['end_issue'])}]" if ch["start_issue"] != ch["end_issue"] else f"[{to_ar_num(ch['start_issue'])}]"
-            ch_label = f"{ch_title} ({rng})"
+            ch_key = str(ch.get("chapter_key") or "").strip()
             parts.append(r"\phantomsection")
-            parts.append(r"\addcontentsline{toc}{section}{" + tex_esc(ch_label) + "}")
-            parts.append(r"\begin{parentbox}" + tex_inline(ch_label) + r"\end{parentbox}")
+            parts.append(r"\addcontentsline{toc}{section}{" + tex_esc(ch_title) + "}")
+            parts.append(r"\begin{parentbox}" + tex_inline(ch_title) + r"\end{parentbox}")
 
             ch_intro_tex = render_section_intro_tex(
                 ch.get("chapter_section_intro"),
                 _chapter_intro_label(ch_title),
+                allow_term_def=(ch_key in ALLOWED_TERM_DEF_CHAPTER_KEYS),
             )
             if ch_intro_tex:
                 parts.append(ch_intro_tex)
@@ -1500,6 +1898,7 @@ def _measure_chapter_chunk(chunk: list[dict]) -> dict[int, float]:
     parts = [build_tex_preamble("measure"), r"\begin{document}\normalsize"]
     for ch in chunk:
         cs = ch["ch_seq"]
+        ch_key = str(ch.get("chapter_key") or "").strip()
         parts.append(r"\clearpage")
         parts.append(r"\setbab{" + tex_esc(ch["book_or_bab"]) + "}")
         parts.append(rf"\label{{mch-{cs}}}")
@@ -1507,6 +1906,7 @@ def _measure_chapter_chunk(chunk: list[dict]) -> dict[int, float]:
         ch_intro_tex = render_section_intro_tex(
             ch.get("chapter_section_intro"),
             _chapter_intro_label(ch["chapter_or_fasl"]),
+            allow_term_def=(ch_key in ALLOWED_TERM_DEF_CHAPTER_KEYS),
         )
         if ch_intro_tex:
             parts.append(ch_intro_tex)
@@ -1675,11 +2075,16 @@ def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num
         })
 
     return {
-        "schema": "sharh_muwahhad_mutairi_810_volumes_v3",
+        "schema": "sharh_muwahhad_mutairi_810_volumes_v4",
         "engine": "XeLaTeX + polyglossia/bidi + perpage + tikz + hyperref",
-        "book_title": "الشَّرْحُ المُوَحَّدُ",
-        "book_subtitle": "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ",
-        "author": "عبد الله أحمد الحريتي",
+        "book_title_use_main": BOOK_TITLE_USE_MAIN,
+        "book_title": BOOK_TITLE_MAIN_VOC if BOOK_TITLE_USE_MAIN else BOOK_TITLE_SUB_VOC,
+        "book_title_plain": BOOK_TITLE_MAIN_PLAIN if BOOK_TITLE_USE_MAIN else BOOK_TITLE_SUB_PLAIN,
+        "book_conjunction": BOOK_TITLE_CONJUNCTION if BOOK_TITLE_USE_MAIN else "",
+        "book_subtitle": BOOK_TITLE_SUB_VOC if BOOK_TITLE_USE_MAIN else "",
+        "book_subtitle_plain": BOOK_TITLE_SUB_PLAIN if BOOK_TITLE_USE_MAIN else "",
+        "book_full_title": get_running_book_title(),
+        "author": BOOK_AUTHOR,
         "page_size_cm": "17x24",
         "margins_cm": {"top": 2.5, "right": 1.8, "bottom": 2.0, "left": 1.8, "text_width": 13.4},
         "fonts": {
@@ -1704,13 +2109,23 @@ def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num
 # ---------------------------------------------------------------------------
 # Phase 2: Compile One Complete Volume PDF (3 XeLaTeX Passes)
 # ---------------------------------------------------------------------------
-def export_one_volume(vol_spec: dict, vol_chapters: list[dict], intro_doc: dict | None, outro_doc: dict | None) -> dict:
+def export_one_volume(
+    vol_spec: dict,
+    vol_chapters: list[dict],
+    intro_doc: dict | None,
+    outro_doc: dict | None,
+    dump_tex_dir: Path | None = None,
+) -> dict:
     t0 = time.time()
     vi = vol_spec["vol"]
     PDF_OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_pdf = PDF_OUT_DIR / vol_spec["filename"]
 
     tex_src = build_volume_tex(vol_spec, vol_chapters, intro_doc, outro_doc)
+
+    if dump_tex_dir is not None:
+        dump_tex_dir.mkdir(parents=True, exist_ok=True)
+        (dump_tex_dir / f"vol_{vi:02d}.tex").write_text(tex_src, encoding="utf-8")
 
     with tempfile.TemporaryDirectory(prefix=f"xe810_v{vi}_") as tmpdir:
         tex_file = Path(tmpdir) / f"vol_{vi:02d}.tex"
@@ -1726,6 +2141,14 @@ def export_one_volume(vol_spec: dict, vol_chapters: list[dict], intro_doc: dict 
             if p_num == 3 and proc.returncode != 0:
                 err_lines = [ln for ln in last_out.splitlines() if ln.startswith("!") or "Error" in ln][:10]
                 print(f"  [Vol {vi}] WARNING exit={proc.returncode}: {err_lines[:4]}", flush=True)
+
+        if dump_tex_dir is not None:
+            log_file = Path(tmpdir) / f"vol_{vi:02d}.log"
+            if log_file.exists():
+                (dump_tex_dir / f"vol_{vi:02d}.log").write_text(
+                    log_file.read_text(encoding="utf-8", errors="ignore"),
+                    encoding="utf-8",
+                )
 
         built_pdf = Path(tmpdir) / f"vol_{vi:02d}.pdf"
         if not built_pdf.exists():
@@ -1753,33 +2176,45 @@ def _export_vol_worker(args: tuple) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Export الشرح الموحد (810 issues) multi-volume PDFs via XeLaTeX (v3)")
+    parser = argparse.ArgumentParser(description="Export الشرح الموحد (810 issues) multi-volume PDFs via XeLaTeX (v4)")
     parser.add_argument("--measure-only", action="store_true")
     parser.add_argument("--use-existing-plan", action="store_true")
     parser.add_argument("--volumes", type=str, default="")
     parser.add_argument("--num-volumes", type=int, default=7)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--dump-tex-dir", type=str, default="", help="Optional directory to save generated vol_XX.tex and .log files")
     args = parser.parse_args()
+
+    dump_tex_dir = Path(args.dump_tex_dir).resolve() if args.dump_tex_dir.strip() else None
 
     intro_doc, chapters, outro_doc = load_mutairi_810_chapters()
     print(f"Loaded data/mutairi_810/: intro + {len(chapters)} chapters + 810 issues + outro", flush=True)
 
     if args.use_existing_plan and PLAN_PATH_PRIMARY.exists():
         plan = json.loads(PLAN_PATH_PRIMARY.read_text(encoding="utf-8"))
-        print(f"Loaded existing v3 volume plan ({plan['total_volumes']} volumes)", flush=True)
+        # Keep title metadata synced with Single Source of Truth even when reusing existing plan
+        plan["book_title_use_main"] = BOOK_TITLE_USE_MAIN
+        plan["book_title"] = BOOK_TITLE_MAIN_VOC if BOOK_TITLE_USE_MAIN else BOOK_TITLE_SUB_VOC
+        plan["book_title_plain"] = BOOK_TITLE_MAIN_PLAIN if BOOK_TITLE_USE_MAIN else BOOK_TITLE_SUB_PLAIN
+        plan["book_conjunction"] = BOOK_TITLE_CONJUNCTION if BOOK_TITLE_USE_MAIN else ""
+        plan["book_subtitle"] = BOOK_TITLE_SUB_VOC if BOOK_TITLE_USE_MAIN else ""
+        plan["book_subtitle_plain"] = BOOK_TITLE_SUB_PLAIN if BOOK_TITLE_USE_MAIN else ""
+        plan["book_full_title"] = get_running_book_title()
+        print(f"Loaded existing volume plan ({plan['total_volumes']} volumes)", flush=True)
     else:
         weights = measure_all_chapters(chapters, workers=args.workers)
         plan = compute_balanced_volume_plan(chapters, weights, num_volumes=args.num_volumes)
         for pth in (PLAN_PATH_PRIMARY, PLAN_PATH_COMPAT):
             pth.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Saved v3 volume plan to {PLAN_PATH_PRIMARY} & {PLAN_PATH_COMPAT}", flush=True)
+        print(f"Saved v4 volume plan to {PLAN_PATH_PRIMARY} & {PLAN_PATH_COMPAT}", flush=True)
 
-    print("\n=== VOLUME PLAN SUMMARY (v3 — 810 ISSUES) ===", flush=True)
+    print("\n=== VOLUME PLAN SUMMARY (v4 — 810 ISSUES) ===", flush=True)
     for v in plan["volumes"]:
-        b_str = " | ".join(b["title"] + (" (تتمة)" if b.get("is_continuation") else "") for b in v["books"])
+        b_str = " | ".join((("تتمة " + b["title"]) if b.get("is_continuation") else b["title"]) for b in v["books"])
         print(
             f"  Vol {v['vol']:2d}: {v['filename']:38s} | est={v['estimated_pages']:4d}p | "
-            f"issues=[{v['issue_start']:3d}]–[{v['issue_end']:3d}] ({v['issue_count']:3d}) | {b_str}",
+            f"chapters={v['chapter_seq_start']:3d}..{v['chapter_seq_end']:3d} ({v['chapter_count']:2d}) | "
+            f"issues={v['issue_start']:3d}..{v['issue_end']:3d} ({v['issue_count']:3d}) | {b_str}",
             flush=True,
         )
 
@@ -1794,7 +2229,7 @@ def main() -> None:
         if selected_vols and v["vol"] not in selected_vols:
             continue
         v_chs = [ch_by_seq[s] for s in range(v["chapter_seq_start"], v["chapter_seq_end"] + 1)]
-        tasks.append((v, v_chs, intro_doc if v.get("has_matn_intro") else None, outro_doc if v.get("has_outro") else None))
+        tasks.append((v, v_chs, intro_doc if v.get("has_matn_intro") else None, outro_doc if v.get("has_outro") else None, dump_tex_dir))
 
     t_all = time.time()
     results_by_vol: dict[int, dict] = {}

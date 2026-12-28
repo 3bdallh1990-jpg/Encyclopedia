@@ -33,10 +33,24 @@ import weasyprint
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PLAN_PATH = ROOT / "data" / "unified" / "printed_volumes_plan.json"
+PLAN_PATH = ROOT / "data" / "mutairi_810" / "printed_volumes_plan.json"
+PLAN_PATH_FALLBACK = ROOT / "data" / "unified" / "printed_volumes_plan.json"
 ORIG_COVER = ROOT / "assets" / "sharh_muwahhad_cover.jpg"
 OUT_DIR = ROOT / "assets" / "covers" / "sharh_muwahhad"
 CALLIGRAPHY_PNG = OUT_DIR / "title_thuluth_gold.png"
+
+# ---------------------------------------------------------------------------
+# Book Title Configuration (Single Source of Truth)
+# ---------------------------------------------------------------------------
+# Flip BOOK_TITLE_USE_MAIN to False to render covers solely under
+# «الشرح الكبير على مختصر التحرير».
+BOOK_TITLE_USE_MAIN = True
+BOOK_TITLE_MAIN_VOC = "الشَّرْحُ المُوَحَّدُ"
+BOOK_TITLE_MAIN_PLAIN = "الشرح الموحّد"
+BOOK_TITLE_CONJUNCTION = "أو"
+BOOK_TITLE_SUB_VOC = "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ"
+BOOK_TITLE_SUB_PLAIN = "الشرح الكبير على مختصر التحرير"
+BOOK_AUTHOR = "عبد الله أحمد الحريتي"
 
 AMIRI_REG = pathlib.Path("/usr/share/fonts/opentype/fonts-hosny-amiri/Amiri-Regular.ttf")
 AMIRI_BOLD = pathlib.Path("/usr/share/fonts/opentype/fonts-hosny-amiri/Amiri-Bold.ttf")
@@ -100,11 +114,11 @@ def extract_master_thuluth_gold() -> pathlib.Path:
 
 
 def _format_volume_chapters(vol_spec: dict) -> str:
-    """Extract clean, balanced chapter scope directly from printed_volumes_plan.json."""
-    secs = vol_spec.get("sections") or []
+    """Extract clean, balanced book/section scope directly from printed_volumes_plan.json."""
+    items = vol_spec.get("books") or vol_spec.get("sections") or []
     parts: list[str] = []
-    many = len(secs) >= 4
-    for s in secs:
+    many = len(items) >= 4
+    for s in items:
         hdr = str(s.get("header") or s.get("title") or "").strip()
         is_cont = bool(s.get("is_continuation"))
         short = hdr.split(":", 1)[1].strip() if (many and ":" in hdr) else hdr
@@ -281,10 +295,11 @@ def _build_cover_svg_layer() -> str:
     <!-- Left & right side finials -->
     <polygon points="-66.8,0 -62.5,-2.7 -60.0,0 -62.5,2.7" fill="#E4C678"/>
     <polygon points="66.8,0 62.5,-2.7 60.0,0 62.5,2.7" fill="#E4C678"/>
-    <!-- Fine divider line inside medallion separating main Thuluth title & subtitle -->
-    <line x1="-38" y1="12.5" x2="-6" y2="12.5" stroke="url(#goldH)" stroke-width="0.45" opacity="0.82"/>
-    <line x1="6" y1="12.5" x2="38" y2="12.5" stroke="url(#goldH)" stroke-width="0.45" opacity="0.82"/>
-    <polygon points="0,10.6 3.0,12.5 0,14.4 -3.0,12.5" fill="#E4C678"/>
+    {"" if not BOOK_TITLE_USE_MAIN else '''<!-- Flanking fine hairlines cradling the conjunction «أو» inside medallion -->
+    <line x1="-36" y1="8.5" x2="-9.5" y2="8.5" stroke="url(#goldH)" stroke-width="0.45" opacity="0.82"/>
+    <line x1="9.5" y1="8.5" x2="36" y2="8.5" stroke="url(#goldH)" stroke-width="0.45" opacity="0.82"/>
+    <circle cx="-8.0" cy="8.5" r="0.65" fill="#F2DC9B"/>
+    <circle cx="8.0" cy="8.5" r="0.65" fill="#F2DC9B"/>'''}
   </g>
 
   <!-- Serene Chamfered-Corner Volume Cartouche (centered at y = 160) -->
@@ -314,21 +329,32 @@ def _build_cover_svg_layer() -> str:
 
 def build_cover_html(vol_spec: dict, callig_b64: str) -> str:
     vol_plain = html.escape(str(vol_spec.get("vol_label_plain") or ""))
-    chapters = html.escape(_format_volume_chapters(vol_spec))
-    p_start = to_ar(vol_spec.get("seq_parent_start", 1))
-    p_end = to_ar(vol_spec.get("seq_parent_end", 15))
-    sub_cnt = to_ar(vol_spec.get("sub_count", 0))
-    scope_line = f"المسائل ({p_start}–{p_end}) — {sub_cnt} مسألة جزئية"
+    chapters_raw = _format_volume_chapters(vol_spec)
+    chapters = html.escape(chapters_raw)
 
-    chap_len = len(_format_volume_chapters(vol_spec))
-    if chap_len > 86:
-        chap_fs = "9.8pt"
-    elif chap_len > 54:
-        chap_fs = "10.8pt"
+    chap_len = len(chapters_raw)
+    if chap_len > 75:
+        chap_fs = "10.3pt"
+        vol_top = "147.2mm"
+    elif chap_len > 48:
+        chap_fs = "11.2pt"
+        vol_top = "147.8mm"
     else:
-        chap_fs = "12pt"
+        chap_fs = "12.5pt"
+        vol_top = "150.5mm"
 
     svg_bg = _build_cover_svg_layer()
+
+    if BOOK_TITLE_USE_MAIN:
+        medallion_title_html = f"""    <div class="callig-wrap">
+      <img class="callig-img" src="data:image/png;base64,{callig_b64}" alt="{html.escape(BOOK_TITLE_MAIN_PLAIN)}"/>
+    </div>
+    <div class="medallion-conj">{html.escape(BOOK_TITLE_CONJUNCTION)}</div>
+    <div class="medallion-sub">{html.escape(BOOK_TITLE_SUB_PLAIN)}</div>"""
+    else:
+        medallion_title_html = f"""    <div class="medallion-solo-wrap">
+      <div class="medallion-solo-inner">{html.escape(BOOK_TITLE_SUB_VOC)}</div>
+    </div>"""
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -388,7 +414,7 @@ def build_cover_html(vol_spec: dict, callig_b64: str) -> str:
     letter-spacing: 0.2px;
   }}
 
-  /* Master Thuluth Calligraphy inside Arched Medallion */
+  /* Master Thuluth Calligraphy + «أو» + Subtitle inside Arched Medallion */
   .callig-wrap {{
     position: absolute;
     top: 47.0mm;
@@ -397,21 +423,51 @@ def build_cover_html(vol_spec: dict, callig_b64: str) -> str:
     text-align: center;
   }}
   .callig-img {{
-    width: 96mm;
+    width: 90mm;
     height: auto;
     display: inline-block;
     filter: drop-shadow(0 0.7mm 1.1mm rgba(2, 10, 8, 0.72));
   }}
-  .medallion-sub {{
+  .medallion-conj {{
     position: absolute;
-    top: 93.2mm;
+    top: 80.3mm;
     left: 0;
     width: 166.4mm;
     text-align: center;
-    font-size: 14.5pt;
+    font-size: 13.5pt;
+    font-weight: 700;
+    line-height: 8.4mm;
+    color: #EED58B;
+    text-shadow: 0 0.3mm 0.7mm rgba(2, 10, 8, 0.75);
+  }}
+  .medallion-sub {{
+    position: absolute;
+    top: 91.5mm;
+    left: 0;
+    width: 166.4mm;
+    text-align: center;
+    font-size: 14.2pt;
     font-weight: 700;
     color: #FAF0D1;
     text-shadow: 0 0.35mm 0.8mm rgba(2, 10, 8, 0.75);
+  }}
+  .medallion-solo-wrap {{
+    position: absolute;
+    top: 51mm;
+    left: 26mm;
+    width: 114.4mm;
+    height: 50mm;
+    display: table;
+  }}
+  .medallion-solo-inner {{
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 1.65;
+    color: #F6E2A4;
+    text-shadow: 0 0.45mm 0.9mm rgba(2, 10, 8, 0.75);
   }}
 
   /* Quiet descriptive line beneath the medallion */
@@ -427,40 +483,31 @@ def build_cover_html(vol_spec: dict, callig_b64: str) -> str:
     color: #EADBB8;
   }}
 
-  /* Serene Volume Panel Text (centered dead-center inside lower cartouche at y = 160mm) */
+  /* Serene Volume Panel Text (centered dead-center inside lower cartouche at cx = 83.2mm, cy = 160mm) */
   .vol-box {{
     position: absolute;
-    top: 144.2mm;
-    left: 28.0mm;
-    width: 110.4mm;
-    height: 34.0mm;
-    display: table;
+    top: {vol_top};
+    left: 30.0mm;
+    width: 106.4mm;
+    text-align: center;
   }}
   .vol-box-inner {{
-    display: table-cell;
-    vertical-align: middle;
+    width: 100%;
     text-align: center;
-    padding: 0 2.5mm;
+    padding: 0 2.0mm;
   }}
   .vol-num {{
-    font-size: 21pt;
+    font-size: 22pt;
     font-weight: 700;
     line-height: 1.25;
     color: #F6E2A4;
-    margin-bottom: 1.6mm;
+    margin-bottom: 2.4mm;
   }}
   .vol-chapters {{
     font-size: {chap_fs};
     font-weight: 700;
-    line-height: 1.48;
+    line-height: 1.56;
     color: #FAF4E3;
-    margin-bottom: 1.4mm;
-  }}
-  .vol-scope {{
-    font-size: 9.2pt;
-    font-weight: 400;
-    line-height: 1.3;
-    color: #DBC383;
   }}
 
   /* Bottom Author & Date Signature */
@@ -498,21 +545,17 @@ def build_cover_html(vol_spec: dict, callig_b64: str) -> str:
   <div class="page">
     {svg_bg}
     <div class="series-top">موسوعة الأصول الحنبلية</div>
-    <div class="callig-wrap">
-      <img class="callig-img" src="data:image/png;base64,{callig_b64}" alt="الشرح الموحد"/>
-    </div>
-    <div class="medallion-sub">الشرح الكبير على مختصر التحرير</div>
+{medallion_title_html}
     <div class="desc-line">شرح تأصيلي جامع ومحرّر من عشرة شروح ومصادر أصولية حنبلية معتمدة</div>
     <div class="vol-box">
       <div class="vol-box-inner">
         <div class="vol-num">{vol_plain}</div>
         <div class="vol-chapters">{chapters}</div>
-        <div class="vol-scope">{scope_line}</div>
       </div>
     </div>
     <div class="author-block">
       <div class="author-lbl">إعداد</div>
-      <div class="author-name">عبدالله أحمد الحريتي</div>
+      <div class="author-name">{html.escape(BOOK_AUTHOR)}</div>
       <div class="author-date">١٤٤٨ هـ — ٢٠٢٦ م</div>
     </div>
   </div>
@@ -526,7 +569,8 @@ def main() -> None:
     extract_master_thuluth_gold()
     callig_b64 = base64.b64encode(CALLIGRAPHY_PNG.read_bytes()).decode("ascii")
 
-    plan = json.loads(PLAN_PATH.read_text(encoding="utf-8"))
+    plan_file = PLAN_PATH if PLAN_PATH.exists() else PLAN_PATH_FALLBACK
+    plan = json.loads(plan_file.read_text(encoding="utf-8"))
     for vol_spec in plan["volumes"]:
         vol_num = int(vol_spec["vol"])
         html_src = build_cover_html(vol_spec, callig_b64)

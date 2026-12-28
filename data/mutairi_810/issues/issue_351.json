@@ -248,55 +248,19 @@
         "bookKey": "tahbir",
         "book": "التحبير شرح التحرير في أصول الفقه",
         "vol": 5,
-        "pages": "2011–2013"
+        "pages": "2011–2013، 2015–2028"
       },
       {
         "bookKey": "ithaf",
         "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
         "vol": 3,
-        "pages": "23, 28"
+        "pages": "23، 28، 40، 43، 49"
       },
       {
         "bookKey": "kawkab",
         "book": "شرح الكوكب المنير",
         "vol": 2,
-        "pages": "481–482"
-      },
-      {
-        "bookKey": "dhukhr",
-        "book": "الذخر الحرير بشرح مختصر التحرير",
-        "vol": 1,
-        "pages": "397"
-      },
-      {
-        "bookKey": "ibn_muflih",
-        "book": "أصول الفقه لابن مفلح",
-        "vol": 2,
-        "pages": "580–581"
-      },
-      {
-        "bookKey": "tamhid",
-        "book": "التمهيد في أصول الفقه",
-        "vol": 3,
-        "pages": "177"
-      },
-      {
-        "bookKey": "tahbir",
-        "book": "التحبير شرح التحرير في أصول الفقه",
-        "vol": 5,
-        "pages": "2015–2028"
-      },
-      {
-        "bookKey": "ithaf",
-        "book": "إتحاف ذوي البصائر بشرح روضة الناظر",
-        "vol": 3,
-        "pages": "40, 43, 49"
-      },
-      {
-        "bookKey": "kawkab",
-        "book": "شرح الكوكب المنير",
-        "vol": 2,
-        "pages": "483–490"
+        "pages": "481–490"
       },
       {
         "bookKey": "dhukhr",
@@ -308,7 +272,13 @@
         "bookKey": "ibn_muflih",
         "book": "أصول الفقه لابن مفلح",
         "vol": 2,
-        "pages": "581–584"
+        "pages": "580–584"
+      },
+      {
+        "bookKey": "tamhid",
+        "book": "التمهيد في أصول الفقه",
+        "vol": 3,
+        "pages": "177"
       },
       {
         "bookKey": "musawwadah",

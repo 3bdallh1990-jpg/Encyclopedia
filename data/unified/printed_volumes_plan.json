@@ -1,8 +1,13 @@
 {
-  "schema": "sharh_muwahhad_mutairi_810_volumes_v3",
+  "schema": "sharh_muwahhad_mutairi_810_volumes_v4",
   "engine": "XeLaTeX + polyglossia/bidi + perpage + tikz + hyperref",
+  "book_title_use_main": true,
   "book_title": "الشَّرْحُ المُوَحَّدُ",
+  "book_title_plain": "الشرح الموحّد",
+  "book_conjunction": "أو",
   "book_subtitle": "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ",
+  "book_subtitle_plain": "الشرح الكبير على مختصر التحرير",
+  "book_full_title": "الشرح الموحّد أو الشرح الكبير على مختصر التحرير",
   "author": "عبد الله أحمد الحريتي",
   "page_size_cm": "17x24",
   "margins_cm": {
@@ -37,11 +42,11 @@
       "has_matn_intro": true,
       "has_outro": false,
       "chapter_seq_start": 1,
-      "chapter_seq_end": 18,
-      "chapter_count": 18,
+      "chapter_seq_end": 19,
+      "chapter_count": 19,
       "issue_start": 1,
-      "issue_end": 125,
-      "issue_count": 125,
+      "issue_end": 133,
+      "issue_count": 133,
       "books": [
         {
           "book_index": 1,
@@ -54,10 +59,10 @@
           "is_continuation": false
         }
       ],
-      "estimated_pages": 606,
-      "actual_pages": 639,
-      "file_size_mb": 3.39,
-      "bookmarks_count": 150
+      "estimated_pages": 631,
+      "actual_pages": 661,
+      "file_size_mb": 3.48,
+      "bookmarks_count": 159
     },
     {
       "vol": 2,
@@ -67,28 +72,23 @@
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
-      "chapter_seq_start": 19,
+      "chapter_seq_start": 20,
       "chapter_seq_end": 29,
-      "chapter_count": 11,
-      "issue_start": 126,
+      "chapter_count": 10,
+      "issue_start": 134,
       "issue_end": 228,
-      "issue_count": 103,
+      "issue_count": 95,
       "books": [
-        {
-          "book_index": 2,
-          "title": "مباحث اللغة والدلالة",
-          "is_continuation": true
-        },
         {
           "book_index": 3,
           "title": "الأحكام الشرعية",
           "is_continuation": false
         }
       ],
-      "estimated_pages": 621,
-      "actual_pages": 624,
+      "estimated_pages": 631,
+      "actual_pages": 634,
       "file_size_mb": 3.32,
-      "bookmarks_count": 119
+      "bookmarks_count": 109
     },
     {
       "vol": 3,
@@ -99,11 +99,11 @@
       "has_matn_intro": false,
       "has_outro": false,
       "chapter_seq_start": 30,
-      "chapter_seq_end": 46,
-      "chapter_count": 17,
+      "chapter_seq_end": 43,
+      "chapter_count": 14,
       "issue_start": 229,
-      "issue_end": 373,
-      "issue_count": 145,
+      "issue_end": 350,
+      "issue_count": 122,
       "books": [
         {
           "book_index": 4,
@@ -116,10 +116,10 @@
           "is_continuation": false
         }
       ],
-      "estimated_pages": 651,
-      "actual_pages": 656,
-      "file_size_mb": 3.45,
-      "bookmarks_count": 167
+      "estimated_pages": 707,
+      "actual_pages": 710,
+      "file_size_mb": 3.56,
+      "bookmarks_count": 141
     },
     {
       "vol": 4,
@@ -129,28 +129,28 @@
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
-      "chapter_seq_start": 47,
-      "chapter_seq_end": 57,
-      "chapter_count": 11,
-      "issue_start": 374,
-      "issue_end": 468,
-      "issue_count": 95,
+      "chapter_seq_start": 44,
+      "chapter_seq_end": 56,
+      "chapter_count": 13,
+      "issue_start": 351,
+      "issue_end": 450,
+      "issue_count": 100,
       "books": [
+        {
+          "book_index": 5,
+          "title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+          "is_continuation": true
+        },
         {
           "book_index": 6,
           "title": "الأمر والنهي والعموم والخصوص",
           "is_continuation": false
-        },
-        {
-          "book_index": 7,
-          "title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
-          "is_continuation": false
         }
       ],
-      "estimated_pages": 611,
-      "actual_pages": 615,
-      "file_size_mb": 3.36,
-      "bookmarks_count": 111
+      "estimated_pages": 706,
+      "actual_pages": 707,
+      "file_size_mb": 3.61,
+      "bookmarks_count": 118
     },
     {
       "vol": 5,
@@ -160,17 +160,17 @@
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
-      "chapter_seq_start": 58,
+      "chapter_seq_start": 57,
       "chapter_seq_end": 69,
-      "chapter_count": 12,
-      "issue_start": 469,
+      "chapter_count": 13,
+      "issue_start": 451,
       "issue_end": 572,
-      "issue_count": 104,
+      "issue_count": 122,
       "books": [
         {
           "book_index": 7,
           "title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
-          "is_continuation": true
+          "is_continuation": false
         },
         {
           "book_index": 8,
@@ -178,10 +178,10 @@
           "is_continuation": false
         }
       ],
-      "estimated_pages": 591,
-      "actual_pages": 594,
-      "file_size_mb": 3.32,
-      "bookmarks_count": 121
+      "estimated_pages": 679,
+      "actual_pages": 679,
+      "file_size_mb": 3.61,
+      "bookmarks_count": 140
     },
     {
       "vol": 6,
@@ -214,9 +214,9 @@
           "is_continuation": false
         }
       ],
-      "estimated_pages": 612,
-      "actual_pages": 618,
-      "file_size_mb": 3.31,
+      "estimated_pages": 708,
+      "actual_pages": 708,
+      "file_size_mb": 3.56,
       "bookmarks_count": 140
     },
     {
@@ -250,11 +250,11 @@
           "is_continuation": false
         }
       ],
-      "estimated_pages": 579,
-      "actual_pages": 586,
-      "file_size_mb": 3.25,
+      "estimated_pages": 657,
+      "actual_pages": 656,
+      "file_size_mb": 3.45,
       "bookmarks_count": 147
     }
   ],
-  "total_actual_pages": 4332
+  "total_actual_pages": 4755
 }
