@@ -12,14 +12,14 @@
   "title": "عدم تفسيق من لم يكفّر من كفّرناه",
   "matn_text": "وَلَا يَفْسُقُ مَنْ لَمْ يُكَفِّرْ مَنْ كَفَّرْنَاهُ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
       "matn": "وَلَا يَفْسُقُ مَنْ لَمْ يُكَفِّرْ مَنْ كَفَّرْنَاهُ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "تتمة متصلة بمسألة تكفير المبتدع الداعية؛ وحاصلها — كما قرره المجد ابن تيمية وتبعه ابن مفلح وابن النجار — أنه لا يُفسّق من توقف ولم يُكفّر من كفّرناه من المبتدعة، لأن المسألة محل اجتهاد وتباين روايات. وقد أُدرج بيان هذا الضابط في مسألة عدم تكفير المبتدع غير المتلبس بمكفر إجماعي والرواية في تكفير الداعية.",
       "tahrir_mahall_al_niza": "",
       "amthilah": []
     },
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 4,
+        "pages": "488"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "811"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 729,
+  "merged_with_title": "عدم تكفير المبتدع غير المتلبس بمكفر إجماعي والرواية في تكفير الداعية",
+  "merged_direction": "prev"
 }

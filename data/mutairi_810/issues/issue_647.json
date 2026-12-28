@@ -12,14 +12,14 @@
   "title": "معنى «لازم الحكم»",
   "matn_text": "وَلَازِمُهُ: مَا لا يَثْبُتُ الحُكْمُ مَعَ عَدَمِهِ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
       "matn": "وَلَازِمُهُ: مَا لا يَثْبُتُ الحُكْمُ مَعَ عَدَمِهِ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "هذه العبارة هي المصطلح الثاني ضمن فائدة المصنف في تفسير «مدار الحكم ولازمه وملزومه»؛ فـ«لازم الحكم» هو ما لا يثبت الحكم مع عدمه، وهو أعم من الشرط لدخول الشرط والعلة والسبب وجزئه ومحل الحكم فيه. وقد استُوفي بيانه وتمثيله والمقارنة بينه وبين المدار والملزوم ضمن مسألة معنى «مدار الحكم».",
       "tahrir_mahall_al_niza": "",
       "amthilah": []
     },
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 4,
+        "pages": "204–205"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "698"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 646,
+  "merged_with_title": "معنى «مدار الحكم»",
+  "merged_direction": "prev"
 }

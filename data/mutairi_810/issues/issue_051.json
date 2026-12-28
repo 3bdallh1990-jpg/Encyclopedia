@@ -12,16 +12,16 @@
   "title": "تعريف «الحمل» اصطلاحًا",
   "matn_text": "وَالحَمْلُ: اعْتِقَادُ السَّامِعِ مُرَادَ المُتَكَلِّمِ مِنْ لَفْظِهِ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
-      "matn": "وَالحَمْلُ: اعْتِقَادُ السَّامِعِ مُرَادَ المُتَكَلِّمِ مِنْ لَفْظِهِ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "«الحمل» هو المرتبة اللاحقة بعد الوضع والاستعمال، وهو من صفات السامع، ومعناه اعتقاد السامع مراد المتكلم من لفظه — كاعتقاد الحنبلي والحنفي إرادة الحيض من لفظ «القرء»، واعتقاد الشافعي والمالكي إرادة الطهر. وقد دُمج تمام بيانه في سياق تعريف الوضع وإطلاقيه.",
       "tahrir_mahall_al_niza": "",
-      "amthilah": []
+      "amthilah": [],
+      "matn": "وَالحَمْلُ: اعْتِقَادُ السَّامِعِ مُرَادَ المُتَكَلِّمِ مِنْ لَفْظِهِ."
     },
     "aqwal_al_ulama": {
       "muatamad": "",
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 1,
+        "pages": "108"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "87"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 49,
+  "merged_with_title": "تعريف «الوضع» وإطلاقاه (الخاص والعام)",
+  "merged_direction": "prev"
 }

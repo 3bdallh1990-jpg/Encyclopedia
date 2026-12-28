@@ -764,6 +764,47 @@
     html.dark .sharh-matn-box-text {
       color: #F8D0D8;
     }
+    .sharh-matn-para {
+      margin: 0;
+      line-height: 2.12;
+    }
+    .sharh-matn-para + .sharh-matn-para {
+      margin-top: 0.42rem;
+    }
+    .sharh-matn-para.matn-indent-1 {
+      padding-inline-start: 0.85rem;
+    }
+    .sharh-matn-para.matn-indent-2 {
+      padding-inline-start: 1.7rem;
+    }
+    .sharh-matn-para.matn-indent-3 {
+      padding-inline-start: 2.55rem;
+    }
+    .sharh-matn-para.matn-indent-4 {
+      padding-inline-start: 3.4rem;
+    }
+    .sharh-matn-para.matn-para-eq {
+      margin-top: 0.5rem;
+      padding-inline-start: 0.35rem;
+    }
+    @media (max-width: 640px) {
+      .sharh-matn-para.matn-indent-1 { padding-inline-start: 0.65rem; }
+      .sharh-matn-para.matn-indent-2 { padding-inline-start: 1.25rem; }
+      .sharh-matn-para.matn-indent-3 { padding-inline-start: 1.85rem; }
+      .sharh-matn-para.matn-indent-4 { padding-inline-start: 2.45rem; }
+    }
+    .roadmap-book-intro {
+      border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--card-border));
+      border-inline-start: 3px solid var(--primary);
+      border-radius: 0.65rem;
+      background-color: color-mix(in srgb, var(--primary) 4%, var(--card));
+      padding: 0.65rem 0.85rem;
+    }
+    .sharh-merged-link-card {
+      border-color: color-mix(in srgb, var(--brand-gold, #D4A347) 48%, var(--card-border));
+      border-inline-start: 4px solid var(--brand-gold, #D4A347);
+      background-color: color-mix(in srgb, var(--brand-gold, #D4A347) 8%, var(--content));
+    }
     .sharh-branch-card {
       border: 1px solid color-mix(in srgb, var(--brand-gold, #D4A347) 42%, var(--card-border));
       border-inline-start: 4px solid var(--brand-gold, #D4A347);
@@ -5471,11 +5512,9 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
         <!-- Row 1: Status Filter Pills + Direct Search + Pillar Focus -->
         <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
-          <div class="flex items-center gap-1.5 flex-wrap" id="sharhStatusFilters" role="group" aria-label="تصفية حسب حالة الشرح">
+          <div class="flex items-center gap-1.5 flex-wrap" id="sharhStatusFilters" role="group" aria-label="حالة اكتمال الشرح">
             <button type="button" data-sharh-status="all" class="active-tab px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition">الكل (810)</button>
-            <button type="button" data-sharh-status="complete" class="inactive-tab px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition">مشروح بالكامل (619)</button>
-            <button type="button" data-sharh-status="partial_branches" class="inactive-tab px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition">مشروح جزئياً (21)</button>
-            <button type="button" data-sharh-status="pending_sharh" class="inactive-tab px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition">بانتظار استكمال الشرح (170)</button>
+            <button type="button" data-sharh-status="complete" class="inactive-tab px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer transition">✓ مشروح بالكامل (810/810)</button>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
@@ -8295,6 +8334,34 @@ function renderSharhFruitsListHtml(fruitsList, q, fns, matnText) {
   }).join('') + `</div>`;
 }
 
+function detectMatnLineIndentClass(line) {
+  const s = String(line || '').trim();
+  if (/^\(\d+(?:-\d+)?\)(?:\s|$)/.test(s)) return ' matn-indent-1';
+  if (/^(?:\d+\)|[أ-ي]\))(?:\s|$)/.test(s)) return ' matn-indent-2';
+  if (/^\d+-(?:\s|$)/.test(s)) return ' matn-indent-3';
+  if (/^\d+\.(?:\s|$)/.test(s)) return ' matn-indent-4';
+  if (/^=(?:\s|$)/.test(s)) return ' matn-para-eq';
+  return '';
+}
+
+function renderFormattedMatnHtml(rawText, q, fns) {
+  const cleaned = String(rawText || '')
+    .trim()
+    .replace(/\r\n?/g, '\n')
+    .replace(/[،؛]\s*(»)?$/, (_, g) => '.' + (g || ''));
+  if (!cleaned) return '';
+  const lines = cleaned.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  return lines.map(line => {
+    const indentCls = detectMatnLineIndentClass(line);
+    const hi = typeof highlight === 'function' ? highlight(line, q) : escapeHtml(line);
+    const body = (window.EncyclopediaFootnotes && typeof window.EncyclopediaFootnotes.renderInlineTokens === 'function')
+      ? window.EncyclopediaFootnotes.renderInlineTokens(hi, fns, 'unified', 'حاشية متن مختصر التحرير')
+      : hi;
+    return `<p class="sharh-matn-para${indentCls}">${body}</p>`;
+  }).join('');
+}
+window.renderFormattedMatnHtml = renderFormattedMatnHtml;
+
 function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
   const el = unit.elements || {};
   const e1 = el.fakk_wa_surah || {};
@@ -8309,28 +8376,286 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
   const matnText = String(rawMatnText).trim().replace(/[،؛]\s*(»)?$/, (_, g) => '.' + (g || ''));
   const mode = getSharhPillarsMode();
   const isAllMode = mode === 'all';
-  const showControlBar = !state.pillarFocus || state.pillarFocus === 'all';
-  const grouped = groupSubIssueBranches(el);
+  const showControlBarBase = !state.pillarFocus || state.pillarFocus === 'all';
+  const classification = unit.issue_classification || '';
+  const isFakkOnlyOrMerged = classification === 'fakk_only' || classification === 'merged_context';
+
+  const hasFakkText = Boolean(String(e1.fakk_al_ibarah || '').trim());
+  const amthilahList = Array.isArray(e1.amthilah) ? e1.amthilah.filter(Boolean) : [];
+  const hasAmthilah = amthilahList.length > 0;
+  const hasTahrir = !isFakkOnlyOrMerged && Boolean(String(e1.tahrir_mahall_al_niza || '').trim());
+  const aqwalList = isFakkOnlyOrMerged ? [] : (Array.isArray(e2.aqwal) ? e2.aqwal.filter(x => x && typeof x === 'object') : []);
+  const hasAqwal = aqwalList.length > 0;
+  const adillahList = isFakkOnlyOrMerged ? [] : (Array.isArray(e3) ? e3.filter(g => g && Array.isArray(g.proofs) && g.proofs.length > 0) : []);
+  const hasAdillah = adillahList.length > 0;
+  const sababSummary = isFakkOnlyOrMerged ? '' : String(e4.summary || '').trim();
+  const sababReasons = isFakkOnlyOrMerged ? [] : (Array.isArray(e4.reasons) ? e4.reasons.filter(Boolean) : []);
+  const hasSabab = Boolean(sababSummary || sababReasons.length);
+  const thamSummary = isFakkOnlyOrMerged ? '' : String(e5.summary || '').trim();
+  const thamFruits = isFakkOnlyOrMerged ? [] : (Array.isArray(e5.fruits) ? e5.fruits.filter(Boolean) : []);
+  const hasThamarat = Boolean(thamSummary || thamFruits.length);
+  const quyudList = Array.isArray(e6) ? e6.filter(Boolean) : [];
+  const hasQuyud = quyudList.length > 0;
+
+  const grouped = isFakkOnlyOrMerged ? { branches: null, agreedAdillah: [] } : groupSubIssueBranches(el);
   const branches = grouped.branches;
   const agreedAdillah = grouped.agreedAdillah || [];
   const isMultiBranch = Array.isArray(branches) && branches.length >= 2;
   const showBranchesSection = shouldShowPillar('aqwal') || shouldShowPillar('adillah') || shouldShowPillar('sabab') || shouldShowPillar('athar');
 
+  const matnBoxTitle = unit.section_kind === 'intro'
+    ? 'مقدمة متن «مختصر التحرير» (لابن النجار الفتوحي)'
+    : (unit.section_kind === 'outro'
+      ? 'خاتمة متن «مختصر التحرير» (لابن النجار الفتوحي)'
+      : 'متن «مختصر التحرير» (لابن النجار الفتوحي)');
+
+  const mergedCardHtml = (unit.merged_with_issue && unit.merged_with_title)
+    ? `
+    <div class="sharh-merged-link-card p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-merged-target="${escapeHtml(String(unit.merged_with_issue))}">
+      <div class="space-y-1 min-w-0">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[var(--primary)]">سياقٌ علميٌّ متّصل</span>
+        <p class="text-xs sm:text-sm text-[var(--foreground)] prose-ar m-0 leading-relaxed">
+          تندرج هذه المسألة في السياق العلمي لمسألة: <strong>${escapeHtml(unit.merged_with_title)}</strong>
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="window.openMutairi810Issue('${escapeHtml(String(unit.merged_with_issue))}')"
+        class="shrink-0 px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+      >الانتقال إلى المسألة المتكاملة ←</button>
+    </div>`
+    : '';
+
+  const pillarItems = [];
+
+  if (shouldShowPillar('suwar') && (hasFakkText || hasAmthilah || hasTahrir || agreedAdillah.length)) {
+    const fakkTitleBase = hasTahrir
+      ? 'فكُّ العبارة والأمثلة وتحرير محل النزاع'
+      : (hasAmthilah ? 'فكُّ العبارة والتمثيل' : 'فكُّ العبارة وشرح ألفاظ المتن');
+    const suwarBodyHtml = `
+      ${hasFakkText ? `
+      <div class="unified-sharh-reading-surface space-y-2" data-section-part="fakk">
+        <h4 class="unified-sharh-section-heading">فكُّ العبارة وشرح ألفاظ المتن</h4>
+        ${formatUnifiedSharhHtml(e1.fakk_al_ibarah || '', q, { footnotes: fns, fieldKind: 'fakk', matnText })}
+      </div>` : ''}
+
+      ${hasAmthilah ? `
+      <div class="space-y-3 pt-1" data-section-part="amthilah">
+        <h4 class="unified-sharh-section-heading m-0">الأمثلة التوضيحية والتطبيقية (${amthilahList.length})</h4>
+        <div class="grid grid-cols-1 gap-3">
+          ${amthilahList.map(ex => `
+            <div class="unified-sharh-reading-surface space-y-2">
+              <div class="text-sm sm:text-base font-bold text-[var(--primary)] pb-1.5 border-b border-[var(--card-border)]">◆ ${renderUnifiedSharhTitle(ex.title || '', q, fns)}</div>
+              ${formatUnifiedSharhHtml(ex.detail || '', q, { footnotes: fns, fieldKind: 'mithal', matnText })}
+            </div>
+          `).join('')}
+        </div>
+      </div>` : ''}
+
+      ${hasTahrir ? `
+      <div class="unified-sharh-reading-surface space-y-2" data-section-part="tahrir">
+        <h4 class="unified-sharh-section-heading unified-sharh-section-heading--chart1">تحرير محل النزاع</h4>
+        ${formatUnifiedSharhHtml(e1.tahrir_mahall_al_niza || '', q, { footnotes: fns, fieldKind: 'tahrir', matnText })}
+      </div>` : ''}
+
+      ${agreedAdillah.length ? `
+      <div class="space-y-3 pt-1" data-section-part="agreed-adillah">
+        <h4 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">أدلة المسألة المتفق عليها</h4>
+        ${renderSharhAdillahHtml(agreedAdillah, q, fns, matnText)}
+      </div>` : ''}
+    `;
+    pillarItems.push({
+      key: 'suwar',
+      colorVar: '--primary',
+      titleBase: fakkTitleBase,
+      bodyClass: 'pillar-accordion-body space-y-4',
+      bodyHtml: suwarBodyHtml,
+    });
+  }
+
+  if (!shouldShowPillar('suwar') && shouldShowPillar('adillah') && agreedAdillah.length) {
+    pillarItems.push({
+      key: 'agreed_adillah',
+      colorVar: '--chart-1',
+      titleBase: 'أدلة المسألة المتفق عليها',
+      bodyClass: 'pillar-accordion-body space-y-4',
+      bodyHtml: `<div data-section-part="agreed-adillah">${renderSharhAdillahHtml(agreedAdillah, q, fns, matnText)}</div>`,
+      forceOpen: true,
+      badgeSymbol: '★',
+      noOrdinal: true,
+    });
+  }
+
+  if (isMultiBranch) {
+    if (showBranchesSection) {
+      const branchesHtml = branches.map(b => `
+        <section class="sharh-branch-card" data-branch-ord="${b.ord}">
+          <header class="sharh-branch-card-header flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">
+              <span class="text-[var(--primary)]">الفرع ${b.ordName}${b.title ? ':' : ''}</span>
+              ${b.title ? ` ${renderUnifiedSharhTitle(b.title, q, fns)}` : ''}
+            </h4>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${b.aqwal.length} ${b.aqwal.length === 1 ? 'قول' : (b.aqwal.length === 2 ? 'قولان' : 'أقوال')}</span>
+          </header>
+          <div class="p-3.5 sm:p-4 space-y-5">
+            ${(shouldShowPillar('aqwal') && b.aqwal.length) ? `
+            <div class="space-y-3" data-branch-part="aqwal">
+              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--success m-0">أقوال العلماء</h5>
+              ${renderSharhAqwalHtml(b.aqwal, q, fns, matnText)}
+            </div>` : ''}
+
+            ${(shouldShowPillar('adillah') && b.adillah.length) ? `
+            <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="adillah">
+              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">الأدلة والمناقشة</h5>
+              ${renderSharhAdillahHtml(b.adillah, q, fns, matnText)}
+            </div>` : ''}
+
+            ${(shouldShowPillar('sabab') && b.reasons.length) ? `
+            <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="sabab">
+              <h5 class="unified-sharh-section-heading m-0">سبب الخلاف</h5>
+              <div class="p-3.5 sm:p-4 rounded-xl tint-chart2 border">
+                ${renderSharhReasonsListHtml(b.reasons, q, fns, matnText)}
+              </div>
+            </div>` : ''}
+
+            ${(shouldShowPillar('athar') && b.fruits.length) ? `
+            <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="athar">
+              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--warning m-0">ثمرة الخلاف</h5>
+              <div class="p-3.5 sm:p-4 rounded-xl tint-warning border">
+                ${renderSharhFruitsListHtml(b.fruits, q, fns, matnText)}
+              </div>
+            </div>` : ''}
+          </div>
+        </section>
+      `).join('');
+
+      pillarItems.push({
+        key: 'branches',
+        colorVar: '--success',
+        titleBase: `المسائل الفرعية (${branches.length} فروع مستقلة)`,
+        bodyClass: 'pillar-accordion-body space-y-5',
+        bodyHtml: branchesHtml,
+      });
+    }
+  } else {
+    if (shouldShowPillar('aqwal') && hasAqwal) {
+      pillarItems.push({
+        key: 'aqwal',
+        colorVar: '--success',
+        titleBase: 'أقوال العلماء',
+        bodyClass: 'pillar-accordion-body space-y-4',
+        bodyHtml: renderSharhAqwalHtml(aqwalList, q, fns, matnText),
+      });
+    }
+    if (shouldShowPillar('adillah') && hasAdillah) {
+      pillarItems.push({
+        key: 'adillah',
+        colorVar: '--chart-1',
+        titleBase: 'الأدلة والمناقشة',
+        bodyClass: 'pillar-accordion-body',
+        bodyHtml: renderSharhAdillahHtml(adillahList, q, fns, matnText),
+      });
+    }
+    if (shouldShowPillar('sabab') && hasSabab) {
+      pillarItems.push({
+        key: 'sabab',
+        colorVar: '--chart-2',
+        titleBase: 'سبب الخلاف',
+        bodyClass: 'pillar-accordion-body',
+        bodyHtml: `
+          <div class="p-4 sm:p-5 rounded-xl tint-chart2 border space-y-3.5">
+            ${sababSummary ? formatUnifiedSharhHtml(sababSummary, q, { footnotes: fns, fieldKind: 'sabab_sum', matnText }) : ''}
+            ${sababReasons.length ? `<div class="${sababSummary ? 'pt-2' : ''}">${renderSharhReasonsListHtml(sababReasons, q, fns, matnText)}</div>` : ''}
+          </div>`,
+      });
+    }
+    if (shouldShowPillar('athar') && hasThamarat) {
+      pillarItems.push({
+        key: 'athar',
+        colorVar: '--warning',
+        titleBase: 'ثمرة الخلاف',
+        bodyClass: 'pillar-accordion-body',
+        bodyHtml: `
+          <div class="p-4 sm:p-5 rounded-xl tint-warning border space-y-3.5">
+            ${thamSummary ? formatUnifiedSharhHtml(thamSummary, q, { footnotes: fns, fieldKind: 'tham_sum', matnText }) : ''}
+            ${thamFruits.length ? `<div class="${thamSummary ? 'pt-2' : ''}">${renderSharhFruitsListHtml(thamFruits, q, fns, matnText)}</div>` : ''}
+          </div>`,
+      });
+    }
+  }
+
+  if (shouldShowPillar('quyud') && hasQuyud) {
+    pillarItems.push({
+      key: 'quyud',
+      colorVar: '--chart-3',
+      titleBase: 'القيود والشروط والضوابط',
+      bodyClass: 'pillar-accordion-body',
+      bodyHtml: `
+        <ul class="space-y-3 m-0 p-0 list-none">
+          ${quyudList.map(k => `
+            <li class="unified-sharh-reading-surface space-y-2">
+              <div class="flex items-center gap-2 flex-wrap pb-1.5 border-b border-[var(--card-border)]">
+                <span class="px-2.5 py-0.5 rounded bg-[var(--chart-3)]/15 text-[var(--chart-3)] text-xs font-bold">${highlight(k.type || 'قيد', q)}</span>
+                <strong class="text-sm sm:text-base text-[var(--foreground)]">${renderUnifiedSharhTitle(k.title || '', q, fns)}</strong>
+              </div>
+              ${formatUnifiedSharhHtml(k.detail || '', q, { footnotes: fns, fieldKind: 'qayd_det', matnText })}
+            </li>
+          `).join('')}
+        </ul>`,
+    });
+  }
+
+  const ORD_NAMES = ['أولاً', 'ثانياً', 'ثالثاً', 'رابعاً', 'خامساً', 'سادساً', 'سابعاً'];
+  const isSinglePillar = pillarItems.length === 1;
+  const showControlBar = showControlBarBase && pillarItems.length >= 2;
+  const controlBarLabel = isMultiBranch
+    ? `محاور المسألة وتفريعها المستقل (${branches.length} فروع — انقر على أي محور للطيّ أو الفتح):`
+    : (pillarItems.length === 6
+      ? 'عناصر المسألة الستة (انقر على أي عنصر للطيّ أو الفتح):'
+      : `محاور المسألة (${pillarItems.length} محاور — انقر على أي محور للطيّ أو الفتح):`);
+
+  let seqCounter = 0;
+  const pillarsRenderedHtml = pillarItems.map(item => {
+    const seqIdx = item.noOrdinal ? 1 : ++seqCounter;
+    const isOpen = isSinglePillar || item.forceOpen || shouldSharhPillarStartOpen(seqIdx);
+    const badgeContent = item.badgeSymbol || (isSinglePillar ? '❖' : String(seqIdx));
+    const displayTitle = (isSinglePillar && item.key === 'suwar' && !hasTahrir)
+      ? 'فكُّ العبارة والتمثيل'
+      : (item.noOrdinal || isSinglePillar
+        ? item.titleBase
+        : `${ORD_NAMES[seqIdx - 1] || (seqIdx + '-')}: ${item.titleBase}`);
+    return `
+      <details class="sharh-pillar-accordion" data-pillar-idx="${seqIdx}" data-pillar-key="${item.key}" ${isOpen ? 'open' : ''}>
+        <summary>
+          <span class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(${item.colorVar})] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">${badgeContent}</span>
+            <span class="unified-sharh-pillar-title">${displayTitle}</span>
+          </span>
+          <span class="pillar-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="${item.bodyClass}">
+          ${item.bodyHtml}
+        </div>
+      </details>`;
+  }).join('');
+
   return `
     <!-- Matn Box -->
     <div class="p-4 sm:p-5 rounded-xl tint-primary border space-y-2.5">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">${unit.issue_number ? `متن «مختصر التحرير» — المسألة [${unit.issue_number}]` : (unit.section_kind === 'intro' ? 'مقدمة متن «مختصر التحرير» (لابن النجار الفتوحي)' : (unit.section_kind === 'outro' ? 'خاتمة متن «مختصر التحرير» (لابن النجار الفتوحي)' : 'متن «مختصر التحرير» (لابن النجار الفتوحي)'))}</span>
+        <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">${matnBoxTitle}</span>
       </div>
       <blockquote class="matn-text sharh-matn-box-text text-base sm:text-xl font-bold m-0">
-        ${window.EncyclopediaFootnotes ? window.EncyclopediaFootnotes.renderInlineTokens(highlight(matnText, q), fns, 'unified', 'حاشية متن مختصر التحرير') : highlight(matnText, q)}
+        ${renderFormattedMatnHtml(matnText, q, fns)}
       </blockquote>
     </div>
 
-    <div class="sharh-pillars-container space-y-2.5" data-multi-branch="${isMultiBranch ? 'true' : 'false'}">
+    ${mergedCardHtml}
+
+    <div class="sharh-pillars-container space-y-2.5" data-multi-branch="${isMultiBranch ? 'true' : 'false'}" data-classification="${escapeHtml(classification || (isMultiBranch ? 'multi_branch' : 'standard'))}">
       ${showControlBar ? `
       <div class="flex items-center justify-between gap-2 flex-wrap px-1">
-        <span class="text-xs font-bold text-[var(--muted-foreground)]">${isMultiBranch ? `محاور المسألة وتفريعها المستقل (${branches.length} فروع — انقر على أي محور للطيّ أو الفتح):` : 'عناصر المسألة الستة (انقر على أي عنصر للطيّ أو الفتح):'}</span>
+        <span class="text-xs font-bold text-[var(--muted-foreground)]">${controlBarLabel}</span>
         <button
           type="button"
           onclick="toggleAllSharhPillars(this)"
@@ -8341,208 +8666,7 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
         </button>
       </div>` : ''}
 
-      <!-- أولاً: فكُّ العبارة والأمثلة وتحرير محل النزاع (+ أدلة المسألة المتفق عليها قبل الفروع الخلافية) -->
-      ${shouldShowPillar('suwar') ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="1" ${shouldSharhPillarStartOpen(1) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">1</span>
-            <span class="unified-sharh-pillar-title">أولاً: فكُّ العبارة والأمثلة وتحرير محل النزاع</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body space-y-4">
-          <div class="unified-sharh-reading-surface space-y-2" data-section-part="fakk">
-            <h4 class="unified-sharh-section-heading">فكُّ العبارة وشرح ألفاظ المتن</h4>
-            ${formatUnifiedSharhHtml(e1.fakk_al_ibarah || '', q, { footnotes: fns, fieldKind: 'fakk', matnText })}
-          </div>
-
-          ${(e1.amthilah && e1.amthilah.length) ? `
-          <div class="space-y-3 pt-1" data-section-part="amthilah">
-            <h4 class="unified-sharh-section-heading m-0">الأمثلة التوضيحية والتطبيقية (${e1.amthilah.length})</h4>
-            <div class="grid grid-cols-1 gap-3">
-              ${e1.amthilah.map(ex => `
-                <div class="unified-sharh-reading-surface space-y-2">
-                  <div class="text-sm sm:text-base font-bold text-[var(--primary)] pb-1.5 border-b border-[var(--card-border)]">◆ ${renderUnifiedSharhTitle(ex.title || '', q, fns)}</div>
-                  ${formatUnifiedSharhHtml(ex.detail || '', q, { footnotes: fns, fieldKind: 'mithal', matnText })}
-                </div>
-              `).join('')}
-            </div>
-          </div>` : ''}
-
-          <div class="unified-sharh-reading-surface space-y-2" data-section-part="tahrir">
-            <h4 class="unified-sharh-section-heading unified-sharh-section-heading--chart1">تحرير محل النزاع</h4>
-            ${formatUnifiedSharhHtml(e1.tahrir_mahall_al_niza || '', q, { footnotes: fns, fieldKind: 'tahrir', matnText })}
-          </div>
-
-          ${agreedAdillah.length ? `
-          <div class="space-y-3 pt-1" data-section-part="agreed-adillah">
-            <h4 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">أدلة المسألة المتفق عليها</h4>
-            ${renderSharhAdillahHtml(agreedAdillah, q, fns, matnText)}
-          </div>` : ''}
-        </div>
-      </details>` : ''}
-
-      ${(!shouldShowPillar('suwar') && shouldShowPillar('adillah') && agreedAdillah.length) ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="1" open>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--chart-1)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">★</span>
-            <span class="unified-sharh-pillar-title">أدلة المسألة المتفق عليها</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body space-y-4" data-section-part="agreed-adillah">
-          ${renderSharhAdillahHtml(agreedAdillah, q, fns, matnText)}
-        </div>
-      </details>` : ''}
-
-      ${isMultiBranch ? `
-      <!-- ثانياً: المسائل الفرعية (وحدات مستقلة متكاملة لكل فرع دون إقحام أدلة أجنبية) -->
-      ${showBranchesSection ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="2" ${shouldSharhPillarStartOpen(2) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">2</span>
-            <span class="unified-sharh-pillar-title">ثانياً: المسائل الفرعية (${branches.length} فروع مستقلة)</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body space-y-5">
-          ${branches.map(b => `
-            <section class="sharh-branch-card" data-branch-ord="${b.ord}">
-              <header class="sharh-branch-card-header flex items-center justify-between gap-2 flex-wrap">
-                <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">
-                  <span class="text-[var(--primary)]">الفرع ${b.ordName}${b.title ? ':' : ''}</span>
-                  ${b.title ? ` ${renderUnifiedSharhTitle(b.title, q, fns)}` : ''}
-                </h4>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${b.aqwal.length} ${b.aqwal.length === 1 ? 'قول' : (b.aqwal.length === 2 ? 'قولان' : 'أقوال')}</span>
-              </header>
-              <div class="p-3.5 sm:p-4 space-y-5">
-                ${(shouldShowPillar('aqwal') && b.aqwal.length) ? `
-                <div class="space-y-3" data-branch-part="aqwal">
-                  <h5 class="unified-sharh-section-heading unified-sharh-section-heading--success m-0">أقوال العلماء</h5>
-                  ${renderSharhAqwalHtml(b.aqwal, q, fns, matnText)}
-                </div>` : ''}
-
-                ${(shouldShowPillar('adillah') && b.adillah.length) ? `
-                <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="adillah">
-                  <h5 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">الأدلة والمناقشة</h5>
-                  ${renderSharhAdillahHtml(b.adillah, q, fns, matnText)}
-                </div>` : ''}
-
-                ${(shouldShowPillar('sabab') && b.reasons.length) ? `
-                <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="sabab">
-                  <h5 class="unified-sharh-section-heading m-0">سبب الخلاف</h5>
-                  <div class="p-3.5 sm:p-4 rounded-xl tint-chart2 border">
-                    ${renderSharhReasonsListHtml(b.reasons, q, fns, matnText)}
-                  </div>
-                </div>` : ''}
-
-                ${(shouldShowPillar('athar') && b.fruits.length) ? `
-                <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="athar">
-                  <h5 class="unified-sharh-section-heading unified-sharh-section-heading--warning m-0">ثمرة الخلاف</h5>
-                  <div class="p-3.5 sm:p-4 rounded-xl tint-warning border">
-                    ${renderSharhFruitsListHtml(b.fruits, q, fns, matnText)}
-                  </div>
-                </div>` : ''}
-              </div>
-            </section>
-          `).join('')}
-        </div>
-      </details>` : ''}
-      ` : `
-      <!-- ثانياً: أقوال العلماء (بدون صندوق مكرر للمعتمد — عبارة «وهو المعتمد في المذهب.» بالعنابي العريض) -->
-      ${shouldShowPillar('aqwal') ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="2" ${shouldSharhPillarStartOpen(2) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">2</span>
-            <span class="unified-sharh-pillar-title">ثانياً: أقوال العلماء</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body space-y-4">
-          ${renderSharhAqwalHtml(e2.aqwal || [], q, fns, matnText)}
-        </div>
-      </details>` : ''}
-
-      <!-- ثالثاً: الأدلة والمناقشة -->
-      ${shouldShowPillar('adillah') ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="3" ${shouldSharhPillarStartOpen(3) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--chart-1)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">3</span>
-            <span class="unified-sharh-pillar-title">ثالثاً: الأدلة والمناقشة</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body">
-          ${renderSharhAdillahHtml(e3, q, fns, matnText)}
-        </div>
-      </details>` : ''}
-
-      <!-- رابعاً: سبب الخلاف -->
-      ${shouldShowPillar('sabab') ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="4" ${shouldSharhPillarStartOpen(4) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--chart-2)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">4</span>
-            <span class="unified-sharh-pillar-title">رابعاً: سبب الخلاف</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body">
-          <div class="p-4 sm:p-5 rounded-xl tint-chart2 border space-y-3.5">
-            ${formatUnifiedSharhHtml(e4.summary || '', q, { footnotes: fns, fieldKind: 'sabab_sum', matnText })}
-            ${(e4.reasons && e4.reasons.length) ? `<div class="pt-2">${renderSharhReasonsListHtml(e4.reasons, q, fns, matnText)}</div>` : ''}
-          </div>
-        </div>
-      </details>` : ''}
-
-      <!-- خامساً: ثمرة الخلاف -->
-      ${shouldShowPillar('athar') ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="5" ${shouldSharhPillarStartOpen(5) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--warning)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">5</span>
-            <span class="unified-sharh-pillar-title">خامساً: ثمرة الخلاف</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body">
-          <div class="p-4 sm:p-5 rounded-xl tint-warning border space-y-3.5">
-            ${formatUnifiedSharhHtml(e5.summary || '', q, { footnotes: fns, fieldKind: 'tham_sum', matnText })}
-            ${(e5.fruits && e5.fruits.length) ? `<div class="pt-2">${renderSharhFruitsListHtml(e5.fruits, q, fns, matnText)}</div>` : ''}
-          </div>
-        </div>
-      </details>` : ''}
-      `}
-
-      <!-- القيود والشروط والضوابط (ثالثاً للمتفرعة / سادساً للمفردة) -->
-      ${shouldShowPillar('quyud') ? `
-      <details class="sharh-pillar-accordion" data-pillar-idx="${isMultiBranch ? '3' : '6'}" ${shouldSharhPillarStartOpen(isMultiBranch ? 3 : 6) ? 'open' : ''}>
-        <summary>
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--chart-3)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shrink-0">${isMultiBranch ? '3' : '6'}</span>
-            <span class="unified-sharh-pillar-title">${isMultiBranch ? 'ثالثاً: القيود والشروط والضوابط' : 'سادساً: القيود والشروط والضوابط'}</span>
-          </span>
-          <span class="pillar-chevron" aria-hidden="true">▾</span>
-        </summary>
-        <div class="pillar-accordion-body">
-          <ul class="space-y-3 m-0 p-0 list-none">
-            ${e6.map(k => `
-              <li class="unified-sharh-reading-surface space-y-2">
-                <div class="flex items-center gap-2 flex-wrap pb-1.5 border-b border-[var(--card-border)]">
-                  <span class="px-2.5 py-0.5 rounded bg-[var(--chart-3)]/15 text-[var(--chart-3)] text-xs font-bold">${highlight(k.type || 'قيد', q)}</span>
-                  <strong class="text-sm sm:text-base text-[var(--foreground)]">${renderUnifiedSharhTitle(k.title || '', q, fns)}</strong>
-                </div>
-                ${formatUnifiedSharhHtml(k.detail || '', q, { footnotes: fns, fieldKind: 'qayd_det', matnText })}
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-      </details>` : ''}
+      ${pillarsRenderedHtml}
     </div>
 
     <!-- Programmatic Documentation Citations (No Raw Quotes) -->
@@ -9041,7 +9165,7 @@ function openSharhIntroModal() {
         <section class="tw-intro-sec">
           <h2 class="tw-intro-subhead">منهج العمل والمنهجية السداسية التفصيلية</h2>
           <p class="tw-intro-p">سار العمل في هذا الشرح على خطة ثابتة التُزمت في جميع أبواب الكتاب وفصوله، وهي مبنية على الأمور الآتية:</p>
-          <p class="tw-intro-p"><strong>الأول:</strong> متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، وإفراد كل مسألةٍ من مسائله الثمانمئة والعشر ([١] – [٨١٠]) وحدةً مستقلةً بنصها المشكول وعنوانها وفروعها، مع استيعاب ألفاظ المتن كلها من غير إخلالٍ بحرفٍ منها، وإثبات المسائل التي لم يُفرَغ من تحرير شرحها بعد في مواضعها الرقمية بنصها المشكول ووسمها بأنها «بانتظار استكمال الشرح» حفظاً لوحدة المتن وتسلسله. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ بتمهيدٍ موجزٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول.</p>
+          <p class="tw-intro-p"><strong>الأول:</strong> متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، وإفراد كل مسألةٍ من مسائله الثمانمئة والعشر ([١] – [٨١٠]) وحدةً مستقلةً بنصها المشكول المفقَّر على هيئة طبعة المتن وعنوانها وفروعها، مع استيعاب ألفاظ المتن كلها وشرحها بالكامل (٨١٠/٨١٠) على ما يقتضيه طبع كل مسألة — بين المسائل الخلافية المفردة والمتفرعة، والمسائل التعريفية المجرّدة التي يُكتفى فيها بفكّ العبارة والتمثيل، والمسائل المندمجة في سياق ما قبلها أو بعدها مع الربط العلمي المباشر. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ بتمهيدٍ موجزٍ مفتوحٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول.</p>
           <p class="tw-intro-p"><strong>الثاني:</strong> استيفاء الكلام على كل مسألة مشروحة في ستة مباحث متتابعة على نسق واحد:</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4 text-xs" style="font-family: 'Noto Naskh Arabic', serif;">
             <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">

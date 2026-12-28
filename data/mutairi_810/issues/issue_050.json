@@ -12,16 +12,16 @@
   "title": "تعريف «الاستعمال» اصطلاحًا",
   "matn_text": "وَالاسْتِعْمَالُ: إِطْلَاقُ اللَّفْظِ وَإِرَادَةُ المَعْنَى.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
-      "matn": "وَالاسْتِعْمَالُ: إِطْلَاقُ اللَّفْظِ وَإِرَادَةُ المَعْنَى.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "«الاستعمال» هو المرتبة الوسطى بين الوضع والحمل، وهو من صفات المتكلم، ومعناه إطلاق المتكلم للفظ وإرادته المعنى: إما مسمى اللفظ نفسه وهو الحقيقة، أو غير مسماه لعلاقة بينهما وهو المجاز. وقد بُسط تمام الكلام على هذه الثلاثية المترابطة (الوضع والاستعمال والحمل) في سياق تعريف الوضع وإطلاقيه.",
       "tahrir_mahall_al_niza": "",
-      "amthilah": []
+      "amthilah": [],
+      "matn": "وَالاسْتِعْمَالُ: إِطْلَاقُ اللَّفْظِ وَإِرَادَةُ المَعْنَى."
     },
     "aqwal_al_ulama": {
       "muatamad": "",
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 1,
+        "pages": "107"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "87"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 49,
+  "merged_with_title": "تعريف «الوضع» وإطلاقاه (الخاص والعام)",
+  "merged_direction": "prev"
 }

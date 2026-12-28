@@ -12,16 +12,16 @@
   "title": "فائدة اللغة وميزتها على غيرها من وسائل الدلالة",
   "matn_text": "اللُّغَةُ: أَفْيَدُ مِنْ غَيْرِهَا، وَأَيْسَرُ لِخِفَّتِهَا.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
-      "matn": "اللُّغَةُ: أَفْيَدُ مِنْ غَيْرِهَا، وَأَيْسَرُ لِخِفَّتِهَا.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "مقصود المصنف بيان مزية «اللغة» (الألفاظ الموضوعة للمعاني) على سائر وسائل الدلالة والإبانة كالإشارة والكتابة والمثال؛ فهي «أفيد من غيرها» لشمول اللفظ للموجود والمعدوم والحاضر والغائب والحسي والمعنوي، بخلاف الإشارة المختصة بالمحسوس الحاضر؛ وهي «أيسر لخفتها» لأن الحروف كيفياتٌ تعرض للنفس الضروري الخارج بالطبع دون كلفة أو مؤنة أو آلة بخلاف الكتابة ونحوها. ويندرج هذا التمهيد في سياق حقيقة اللغة وتعريفها وبيان سبب وضعها.",
       "tahrir_mahall_al_niza": "",
-      "amthilah": []
+      "amthilah": [],
+      "matn": "اللُّغَةُ: أَفْيَدُ مِنْ غَيْرِهَا، وَأَيْسَرُ لِخِفَّتِهَا."
     },
     "aqwal_al_ulama": {
       "muatamad": "",
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 1,
+        "pages": "100"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "85"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 44,
+  "merged_with_title": "حقيقة اللغة وتعريفها",
+  "merged_direction": "next"
 }

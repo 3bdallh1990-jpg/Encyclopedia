@@ -12,16 +12,16 @@
   "title": "حقيقة «المعصية»",
   "matn_text": "وَ«المَعْصِيَةُ»: مُخَالَفَتُهُ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
-      "matn": "وَ«المَعْصِيَةُ»: مُخَالَفَتُهُ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "«المَعْصِيَةُ» في مقابل الطاعة هي مخالفة الأمر الشرعي بارتكاب ضد ما كُلّف به العبد فعلاً أو تركاً (خلافاً للمعتزلة الذين عرفوها بمخالفة الإرادة). وقد بُسط تمام الكلام في منظومة هذه المصطلحات الأربعة (العبادة والطاعة والمعصية والقربة) ضمن سياق التنبيه في حقيقة العبادة والطاعة.",
       "tahrir_mahall_al_niza": "",
-      "amthilah": []
+      "amthilah": [],
+      "matn": "وَ«المَعْصِيَةُ»: مُخَالَفَتُهُ."
     },
     "aqwal_al_ulama": {
       "muatamad": "",
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 1,
+        "pages": "385"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "205"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 167,
+  "merged_with_title": "تنبيه: حقيقة «العبادة» و«الطاعة»",
+  "merged_direction": "prev"
 }

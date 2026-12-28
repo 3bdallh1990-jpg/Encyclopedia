@@ -12,14 +12,14 @@
   "title": "جواز قبول المفتي للهدية",
   "matn_text": "وَلَهُ: قَبُولُ هَدِيَّةٍ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
       "matn": "وَلَهُ: قَبُولُ هَدِيَّةٍ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "تتمة متصلة بما يجوز للمفتي أخذه؛ ومفادها جواز قبول المفتي للهدية عند الأكثر بشرط ألا تكون ليفتيه بما يريده وإلا حرمت، مع رواية المروذي عن أحمد في عدم قبولها إلا بمكافأة. وقد أُدرج بيانها وخلافها وضوابطها في مسألة جواز أخذ المفتي رزقاً من بيت المال وأجرة خطه عند التعذر.",
       "tahrir_mahall_al_niza": "",
       "amthilah": []
     },
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 4,
+        "pages": "548–550"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "833–834"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 765,
+  "merged_with_title": "جواز أخذ المفتي رزقًا من بيت المال وأجرة خطه عند التعذر",
+  "merged_direction": "prev"
 }

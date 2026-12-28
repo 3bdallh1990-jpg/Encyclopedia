@@ -12,14 +12,14 @@
   "title": "تعريف التعديل اصطلاحًا",
   "matn_text": "وَالتَّعْدِيلُ: ضِدُّهُ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
       "matn": "وَالتَّعْدِيلُ: ضِدُّهُ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "قوله «والتعديلُ ضدُّه» تعريفٌ للتعديل بمقابلة حدّ الجرح السابق؛ فالتعديل اصطلاحاً هو نسبةُ ما يُقبل لأجله القول (روايةً كان أو شهادةً) إلى الشخص، كوصفه بالثقة والعدالة والضبط. وقد أُدمج تمام هذا البيان وأمثلته في مسألة «تعريف الجرح اصطلاحًا».",
       "tahrir_mahall_al_niza": "",
       "amthilah": []
     },
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير",
+        "pages": "2/444",
+        "note": "تعريف التعديل بضد الجرح"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "pages": "ص 384",
+        "note": "تعريف التعديل"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 338,
+  "merged_with_title": "تعريف الجرح اصطلاحًا",
+  "merged_direction": "prev"
 }

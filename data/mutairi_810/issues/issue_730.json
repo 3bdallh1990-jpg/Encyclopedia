@@ -12,14 +12,14 @@
   "title": "تفسيق المقلد دون المجتهد بما كفر به الداعية",
   "matn_text": "وَيَفْسُقُ مُقَلِّدٌ - لا مُجْتَهِدٌ - بِمَا كَفَرَ بِهِ الدَّاعِيَةُ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
       "matn": "وَيَفْسُقُ مُقَلِّدٌ - لا مُجْتَهِدٌ - بِمَا كَفَرَ بِهِ الدَّاعِيَةُ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "حكمٌ متفرع مباشرةً على مسألة تكفير المبتدع الداعية؛ فكل بدعة مغلّظة حُكم فيها بكفر الداعية (كالقول بخلق القرآن ونفي الرؤية) فإن المقلّد فيها يُفسّق دون تكفيره، بخلاف المجتهد المتأول وبخلاف البدع الخفيفة التي لا توجب الكفر فلا يُفسّق المقلد فيها. وقد أُدرج تحرير هذا الفرع وضوابطه في مسألة عدم تكفير المبتدع غير المتلبس بمكفر إجماعي والرواية في تكفير الداعية.",
       "tahrir_mahall_al_niza": "",
       "amthilah": []
     },
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 4,
+        "pages": "487"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "811"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 729,
+  "merged_with_title": "عدم تكفير المبتدع غير المتلبس بمكفر إجماعي والرواية في تكفير الداعية",
+  "merged_direction": "prev"
 }

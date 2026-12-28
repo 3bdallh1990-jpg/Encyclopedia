@@ -12,16 +12,16 @@
   "title": "النسبة بين «القربة» و«الطاعة» (القربة أخص من الطاعة)",
   "matn_text": "وَكُلُّ «قُرْبَةٍ»: «طَاعَةٌ»، وَلَا عَكْسَ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
-      "matn": "وَكُلُّ «قُرْبَةٍ»: «طَاعَةٌ»، وَلَا عَكْسَ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "القربة هي ما قُصد به التقرب إلى الله تعالى على وفق أمره أو نهيه؛ فتكون أخصّ مطلقاً من الطاعة لاشتراط قصد التقرب في القربة دون مطلق الطاعة، فكل قربة طاعة ولا عكس. وقد دُمج تمام بيانها وأمثلتها ضمن سياق التنبيه في حقيقة العبادة والطاعة.",
       "tahrir_mahall_al_niza": "",
-      "amthilah": []
+      "amthilah": [],
+      "matn": "وَكُلُّ «قُرْبَةٍ»: «طَاعَةٌ»، وَلَا عَكْسَ."
     },
     "aqwal_al_ulama": {
       "muatamad": "",
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير (المختبر المبتكر شرح المختصر)",
+        "vol": 1,
+        "pages": "385"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "vol": 1,
+        "pages": "205"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 167,
+  "merged_with_title": "تنبيه: حقيقة «العبادة» و«الطاعة»",
+  "merged_direction": "prev"
 }

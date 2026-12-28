@@ -12,14 +12,14 @@
   "title": "تعريف الشهادة اصطلاحًا والفرق بينها وبين الرواية",
   "matn_text": "وَعَكْسُهُ: الشَّهَادَةُ.",
   "sub_items": [],
-  "sharh_status": "pending_sharh",
-  "sharh_status_label": "بانتظار استكمال الشرح",
+  "sharh_status": "complete",
+  "sharh_status_label": "مشروح بالكامل",
   "covered_sub_items": [],
   "pending_sub_items": [],
   "elements": {
     "fakk_wa_surah": {
       "matn": "وَعَكْسُهُ: الشَّهَادَةُ.",
-      "fakk_al_ibarah": "",
+      "fakk_al_ibarah": "قوله «وعكسُه: الشهادةُ» تعريفٌ للشهادة بمقابلة حدّ الرواية السابق؛ فهي إخبارٌ عن حقٍّ خاصٍّ يختص بمعيّن ويمكن الترافع فيه عند الحكام، وهو الفرق الحقيقي السالم من الدور الذي نقله القرافي عن المازري. وقد بُسط تعريف الشهادة والفرق بينها وبين الرواية وما يترتب على ذلك من أحكام في مسألة «تعريف الرواية اصطلاحًا».",
       "tahrir_mahall_al_niza": "",
       "amthilah": []
     },
@@ -43,6 +43,23 @@
     "pipelineVersion": "3.0.0-mutairi-810",
     "strictSourceScope": true,
     "rawQuotesExcluded": true,
-    "citations": []
-  }
+    "citations": [
+      {
+        "bookKey": "kawkab",
+        "book": "شرح الكوكب المنير",
+        "pages": "2/378–379",
+        "note": "تعريف الشهادة وعكسها الرواية"
+      },
+      {
+        "bookKey": "dhukhr",
+        "book": "الذخر الحرير بشرح مختصر التحرير",
+        "pages": "ص 362",
+        "note": "تعريف الشهادة بمقابلة الرواية"
+      }
+    ]
+  },
+  "issue_classification": "merged_context",
+  "merged_with_issue": 317,
+  "merged_with_title": "تعريف الرواية اصطلاحًا",
+  "merged_direction": "prev"
 }

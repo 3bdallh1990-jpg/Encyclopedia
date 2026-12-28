@@ -89,7 +89,7 @@ def main() -> int:
             ch = chapters[-1]
             ch["end_issue"] = n
             ch["issue_count"] += 1
-            ch["issues"].append({
+            issue_meta = {
                 "issue_number": n,
                 "title": issue_obj["title"],
                 "mutairi_marginal_title": issue_obj["mutairi_marginal_title"],
@@ -97,7 +97,16 @@ def main() -> int:
                 "sharh_status": st,
                 "sharh_status_label": issue_obj["sharh_status_label"],
                 "sub_items_count": len(flatten_sub_items(issue_obj.get("sub_items", []))),
-            })
+            }
+            for opt_key in (
+                "issue_classification",
+                "merged_with_issue",
+                "merged_with_title",
+                "merged_direction",
+            ):
+                if issue_obj.get(opt_key) is not None:
+                    issue_meta[opt_key] = issue_obj[opt_key]
+            ch["issues"].append(issue_meta)
 
         if bi == 12:
             bundle_data["outro"] = outro_obj

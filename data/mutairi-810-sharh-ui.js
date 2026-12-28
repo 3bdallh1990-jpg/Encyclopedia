@@ -139,6 +139,10 @@
             sharh_status: it.sharh_status,
             sharh_status_label: it.sharh_status_label,
             sub_items_count: it.sub_items_count || 0,
+            issue_classification: it.issue_classification || null,
+            merged_with_issue: it.merged_with_issue || null,
+            merged_with_title: it.merged_with_title || null,
+            merged_direction: it.merged_direction || null,
           };
           entry._search = normAr(`[${it.issue_number}] ${it.issue_number} ${it.title} ${it.mutairi_marginal_title || ''} ${ch.chapter_or_fasl} ${book.book_or_bab}`);
           uiState.flatItems.push(entry);
@@ -286,6 +290,20 @@
     });
   }
 
+  const BOOK_ORDINALS_AR = [
+    '', 'القسم الأول', 'القسم الثاني', 'القسم الثالث', 'القسم الرابع',
+    'القسم الخامس', 'القسم السادس', 'القسم السابع', 'القسم الثامن',
+    'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر'
+  ];
+
+  function formatIssueCountAr(n) {
+    const c = Number(n) || 0;
+    if (c === 1) return 'مسألة واحدة';
+    if (c === 2) return 'مسألتان';
+    if (c >= 3 && c <= 10) return `${c} مسائل`;
+    return `${c} مسألة`;
+  }
+
   function renderRoadmapView() {
     const grid = document.getElementById('sharhRoadmapGrid');
     const mf = window.MUTAIRI_810_MANIFEST;
@@ -293,13 +311,16 @@
 
     const introCard = `
       <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 flex flex-col justify-between gap-2.5">
-        <div class="space-y-1">
+        <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">المقدمة</span>
             <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص 20</span>
           </div>
           <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0">مقدمة المتن (الخطبة ومنهج المصنف واصطلاحه)</h4>
-          <p class="text-[11px] text-[var(--muted-foreground)] m-0">البسملة والحمدلة والصلاة، والتعريف بأصل «تحرير المنقول» واصطلاح ابن النجار في الرموز والترجيح.</p>
+          <div class="roadmap-book-intro space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] prose-ar">
+            <div class="text-[11px] font-extrabold text-[var(--primary)]">تمهيد مقدمة المتن</div>
+            <p class="m-0">يستهلّ ابن النجار مختصره بالبسملة والحمدلة والصلاة والسلام على النبي ﷺ وآله وصحبه، ثم يبيّن أصله «تحرير المنقول» للمرداوي، ويضبط اصطلاحه في الترجيح وحكاية الخلاف بين «في وجه» و«في قول» أو «على قول».</p>
+          </div>
         </div>
         <button type="button" onclick="window.openMutairi810Issue('intro')" class="w-full px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">فتح شرح مقدمة المتن ←</button>
       </div>`;
@@ -309,43 +330,48 @@
       const comp = sc.complete || 0;
       const part = sc.partial_branches || 0;
       const pend = sc.pending_sharh || 0;
+      const bookOrdLabel = BOOK_ORDINALS_AR[book.book_index] || `القسم ${book.book_index}`;
+
       const chRows = book.chapters.map(ch => {
-        const rng = ch.start_issue === ch.end_issue ? `[${ch.start_issue}]` : `[${ch.start_issue}]–[${ch.end_issue}]`;
+        const chIntroPara = (ch.section_intro && Array.isArray(ch.section_intro.paragraphs) && ch.section_intro.paragraphs[0])
+          ? ch.section_intro.paragraphs[0]
+          : '';
         return `
-          <button type="button" onclick="window.openMutairi810Issue('${ch.start_issue}')" class="w-full text-right px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition flex items-center justify-between gap-2 text-xs cursor-pointer">
-            <span class="font-semibold text-[var(--foreground)] truncate">${escHtml(ch.chapter_or_fasl)}</span>
-            <span class="text-[10px] font-bold text-[var(--primary)] shrink-0">${escHtml(rng)}</span>
+          <button type="button" onclick="window.openMutairi810Issue('${ch.start_issue}')" class="w-full text-right px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition block cursor-pointer space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[var(--foreground)] leading-snug">${escHtml(ch.chapter_or_fasl)}</span>
+              <span class="text-[10px] font-semibold text-[var(--primary)] shrink-0">${escHtml(formatIssueCountAr(ch.issue_count))}</span>
+            </div>
+            ${chIntroPara ? `<p class="text-[11px] leading-relaxed text-[var(--muted-foreground)] m-0 line-clamp-2 prose-ar">${escHtml(chIntroPara)}</p>` : ''}
           </button>`;
       }).join('');
 
       const bookIntroHtml = (book.section_intro && Array.isArray(book.section_intro.paragraphs) && book.section_intro.paragraphs.length)
-        ? `<details class="roadmap-intro-details rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-2.5 py-1.5">
-             <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none py-0.5">تمهيد القسم</summary>
-             <div class="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] prose-ar">
-               ${book.section_intro.paragraphs.map(p => `<p class="m-0">${escHtml(p)}</p>`).join('')}
-             </div>
-           </details>`
+        ? `<div class="roadmap-book-intro space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] prose-ar">
+             <div class="text-[11px] font-extrabold text-[var(--primary)]">تمهيد القسم</div>
+             ${book.section_intro.paragraphs.map(p => `<p class="m-0">${escHtml(p)}</p>`).join('')}
+           </div>`
         : '';
 
       return `
         <div class="roadmap-book-card rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">[${book.start_issue}]–[${book.end_issue}]</span>
-            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص ${book.printed_pages_range[0]}–${book.printed_pages_range[1]} • ${book.issue_count} مسألة</span>
+            <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[10px] font-extrabold">${escHtml(bookOrdLabel)}</span>
+            <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">ص ${book.printed_pages_range[0]}–${book.printed_pages_range[1]} • ${escHtml(formatIssueCountAr(book.issue_count))}</span>
           </div>
           <h4 class="text-sm font-extrabold text-[var(--foreground)] m-0 leading-snug">${escHtml(book.book_or_bab)}</h4>
           <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-            <span class="px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">مشروح: ${comp}</span>
+            <span class="px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">${(!part && !pend && comp === book.issue_count) ? `✓ مشروح بالكامل (${comp}/${book.issue_count})` : `مشروح: ${comp}`}</span>
             ${part ? `<span class="px-2 py-0.5 rounded-full tint-chart1 border text-[var(--chart-1)]">جزئي: ${part}</span>` : ''}
             ${pend ? `<span class="px-2 py-0.5 rounded-full tint-warning border text-[var(--warning)]">بانتظار الشرح: ${pend}</span>` : ''}
           </div>
           ${bookIntroHtml}
           <details class="roadmap-chapters-details">
-            <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none py-1">الفصول (${book.chapters_count})</summary>
-            <div class="mt-2 space-y-1.5 max-h-64 overflow-y-auto pl-1">${chRows}</div>
+            <summary class="text-xs font-bold text-[var(--primary)] cursor-pointer select-none py-1">الأبواب والفصول وتمهيداتها (${book.chapters_count})</summary>
+            <div class="mt-2 space-y-1.5 max-h-72 overflow-y-auto pl-1">${chRows}</div>
           </details>
           <div class="pt-1 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
-            <button type="button" onclick="window.openMutairi810Book(${book.book_index})" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition cursor-pointer">تصفّح مسائل الباب ←</button>
+            <button type="button" onclick="window.openMutairi810Book(${book.book_index})" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition cursor-pointer">تصفّح مسائل القسم ←</button>
           </div>
         </div>`;
     }).join('');
@@ -379,24 +405,36 @@
   }
 
   function renderSectionIntrosHtml(meta) {
-    if (!meta || meta.kind !== 'issue') return '';
+    if (!meta) return '';
+
+    if (meta.kind === 'intro') {
+      return `
+        <div class="space-y-3">
+          <section class="sharh-book-intro-card space-y-2.5" aria-label="تمهيد مقدمة المتن">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-extrabold">تمهيد المقدمة</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">مقدمة المصنّف ومنهجه واصطلاحه</h4>
+            </div>
+            <div class="space-y-2 prose-ar">
+              <p class="sharh-intro-para">يستهلّ الإمام ابن النجار الفتوحي مختصره بخطبةٍ جامعةٍ تفتتح بالبسملة والحمدلة والصلاة والسلام على النبي ﷺ وآله وصحبه، ثم يعرّف القارئ بأصل هذا المختصر وهو «تحرير المنقول وتهذيب علم الأصول» للعلامة علاء الدين المرداوي الحنبلي، مبيّناً مقصده من تجريده على ما قدّمه المرداوي أو كان عليه أكثر أصحاب الإمام أحمد.</p>
+              <p class="sharh-intro-para">وتضع هذه المقدمة المفتاح المنهجي لقراءة الكتاب كله؛ إذ يضبط المصنّف فيها اصطلاحه الدقيق في حكاية الخلاف والترجيح — بين قوله «في وجه» وقوله «في قول» أو «على قول» — ثم يختم ببيان غايته من الإيجاز والدعاء بالقبول والعصمة من الزلل والتوفيق.</p>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    if (meta.kind !== 'issue') return '';
     const blocks = [];
     const bookIntro = meta.book_intro;
     const chIntro = meta.chapter_intro;
     const chLabel = chapterSectionLabel(meta.chapter_or_fasl);
-    const chRange = meta.chapter_start_issue === meta.chapter_end_issue
-      ? `[${meta.chapter_start_issue}]`
-      : `[${meta.chapter_start_issue}]–[${meta.chapter_end_issue}]`;
 
     if (meta.is_first_in_book && bookIntro && Array.isArray(bookIntro.paragraphs) && bookIntro.paragraphs.length) {
       blocks.push(`
         <section class="sharh-book-intro-card space-y-2.5" aria-label="تمهيد القسم">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-extrabold">تمهيد القسم</span>
-              <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.book_or_bab)}</h4>
-            </div>
-            <span class="text-[11px] font-bold text-[var(--muted-foreground)]">[${meta.book_start_issue}]–[${meta.book_end_issue}]</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-extrabold">تمهيد القسم</span>
+            <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.book_or_bab)}</h4>
           </div>
           <div class="space-y-2 prose-ar">
             ${bookIntro.paragraphs.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
@@ -415,12 +453,9 @@
           : '';
         blocks.push(`
           <section class="sharh-chapter-intro-card space-y-3" aria-label="${escHtml(chLabel)}">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(chLabel)}</span>
-                <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.chapter_or_fasl)}</h4>
-              </div>
-              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">${escHtml(chRange)}</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(chLabel)}</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.chapter_or_fasl)}</h4>
             </div>
             ${termDefHtml}
             <div class="space-y-2 prose-ar">
@@ -429,8 +464,8 @@
           </section>`);
       } else {
         blocks.push(`
-          <details class="sharh-chapter-intro-disclosure">
-            <summary class="text-xs sm:text-sm">${escHtml(chLabel)}: ${escHtml(meta.chapter_or_fasl)} (${escHtml(chRange)})</summary>
+          <details class="sharh-chapter-intro-disclosure" open>
+            <summary class="text-xs sm:text-sm">${escHtml(chLabel)}: ${escHtml(meta.chapter_or_fasl)}</summary>
             <div class="mt-2.5 space-y-2 prose-ar">
               ${chIntro.paragraphs.map(p => `<p class="sharh-intro-para text-sm">${escHtml(p)}</p>`).join('')}
             </div>
@@ -482,11 +517,12 @@
           <button
             type="button"
             onclick="window.openMutairi810Issue('${escHtml(chTarget)}')"
-            class="w-full text-right px-2 pt-2.5 pb-1 text-[10px] font-extrabold text-[var(--primary)] hover:underline border-b border-[var(--card-border)]/70 bg-transparent border-x-0 border-t-0 cursor-pointer"
-          >${escHtml(it.chapter_or_fasl)}</button>`);
+            title="الانتقال إلى تمهيد هذا الموضع وأول مسائله"
+            class="w-full text-right px-2 pt-2.5 pb-1 text-[10px] font-extrabold text-[var(--primary)] hover:underline border-b border-[var(--card-border)]/70 bg-transparent border-x-0 border-t-0 cursor-pointer flex items-center justify-between gap-2"
+          ><span class="truncate">${escHtml(it.chapter_or_fasl)}</span><span class="text-[9px] font-bold opacity-80 shrink-0">التمهيد ←</span></button>`);
       }
       const isSelected = it.key === uiState.selectedKey;
-      const numChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : `[${it.issue_number}]`);
+      const specialChip = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : '');
       const pgChip = formatPagesChip(it.printed_pages);
       htmlParts.push(`
         <button
@@ -496,11 +532,11 @@
           class="w-full text-right p-2.5 rounded-lg border transition cursor-pointer ${isSelected ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] hover:border-[var(--primary)] text-[var(--foreground)] border-[var(--card-border)]'}"
         >
           <div class="flex items-center justify-between gap-1.5 mb-1">
-            <span class="inline-flex items-center gap-1.5">
+            <span class="inline-flex items-center gap-1.5 min-w-0">
               <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-white' : statusDotColor(it.sharh_status)} shrink-0"></span>
-              <span class="text-[11px] font-extrabold">${escHtml(numChip)}</span>
+              ${specialChip ? `<span class="text-[11px] font-extrabold">${escHtml(specialChip)}</span>` : `<span class="text-[10px] ${isSelected ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold truncate">${escHtml(pgChip || it.sharh_status_label)}</span>`}
             </span>
-            ${pgChip ? `<span class="text-[10px] ${isSelected ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold">${escHtml(pgChip)}</span>` : ''}
+            ${(specialChip && pgChip) ? `<span class="text-[10px] ${isSelected ? 'text-white/85' : 'text-[var(--muted-foreground)]'} font-semibold shrink-0">${escHtml(pgChip)}</span>` : ''}
           </div>
           <div class="text-xs font-bold leading-snug line-clamp-2">${escHtml(it.title)}</div>
         </button>`);
@@ -541,21 +577,27 @@
     const nextMeta = nextKey ? uiState.byKey.get(nextKey) : null;
 
     const pgChip = formatPagesChip(loaded.printed_pages || meta.printed_pages);
-    const numBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : `[${meta.issue_number}]`);
-    const headingTitle = meta.kind === 'issue'
-      ? `المسألة [${meta.issue_number}]: ${loaded.title}`
-      : loaded.title;
+    const specialBadge = meta.kind === 'intro' ? 'مقدمة المتن' : (meta.kind === 'outro' ? 'خاتمة الكتاب' : '');
+    const headingTitle = loaded.title;
+    const shortNavTitle = (m) => {
+      if (!m) return '';
+      const t = String(m.title || '').trim();
+      return t.length > 32 ? t.slice(0, 31) + '…' : t;
+    };
 
     let bodyHtml = '';
     if (loaded.sharh_status === 'pending_sharh') {
       const matn = String(loaded.matn_text || '').trim();
+      const formattedPendingMatn = (typeof window.renderFormattedMatnHtml === 'function')
+        ? window.renderFormattedMatnHtml(matn, q, loaded.footnotes)
+        : `<p class="sharh-matn-para">${escHtml(matn)}</p>`;
       bodyHtml = `
         <div class="p-4 sm:p-5 rounded-xl tint-primary border space-y-2.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">متن «مختصر التحرير» — المسألة [${meta.issue_number}]</span>
+            <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">متن «مختصر التحرير» (لابن النجار الفتوحي)</span>
             ${pgChip ? `<span class="text-xs font-semibold text-[var(--muted-foreground)]">${escHtml(pgChip)}</span>` : ''}
           </div>
-          <blockquote class="matn-text sharh-matn-box-text text-base sm:text-xl font-bold m-0">${escHtml(matn)}</blockquote>
+          <blockquote class="matn-text sharh-matn-box-text text-base sm:text-xl font-bold m-0">${formattedPendingMatn}</blockquote>
         </div>
         ${renderSubItemsTree(loaded.sub_items)}
         <div class="p-5 rounded-xl tint-warning border space-y-2">
@@ -564,7 +606,7 @@
             ${loaded.mutairi_marginal_title ? `<span class="text-xs font-bold text-[var(--foreground)]">العنوان الجانبي: «${escHtml(loaded.mutairi_marginal_title)}»</span>` : ''}
           </div>
           <p class="text-xs sm:text-sm text-[var(--foreground)] prose-ar m-0 leading-relaxed">
-            أُفردت هذه المسألة في موضعها التسلسلي الصحيح ضمن المسائل الـ <strong>810</strong> بنصها المشكول وفروعها دون دمجها مع جارتها، وهي <strong>بانتظار استكمال الشرح</strong> بالمنهجية السداسية الموحّدة.
+            أُفردت هذه المسألة في موضعها الصحيح من الكتاب بنصها المشكول وفروعها دون دمجها مع جارتها، وهي <strong>بانتظار استكمال الشرح</strong> بالمنهجية السداسية الموحّدة.
           </p>
         </div>`;
     } else {
@@ -572,6 +614,10 @@
         id: meta.kind === 'issue' ? `[${meta.issue_number}]` : meta.title,
         issue_number: meta.kind === 'issue' ? meta.issue_number : null,
         section_kind: meta.kind,
+        issue_classification: loaded.issue_classification || meta.issue_classification || null,
+        merged_with_issue: loaded.merged_with_issue || meta.merged_with_issue || null,
+        merged_with_title: loaded.merged_with_title || meta.merged_with_title || null,
+        merged_direction: loaded.merged_direction || meta.merged_direction || null,
         matn: loaded.matn_text || loaded.text || (loaded.elements && loaded.elements.fakk_wa_surah && loaded.elements.fakk_wa_surah.matn) || '',
         elements: loaded.elements || {},
         documentation: loaded.documentation || { citations: [] },
@@ -596,10 +642,11 @@
         <button
           type="button"
           ${prevMeta ? `onclick="window.openMutairi810Issue('${escHtml(prevMeta.key)}')"` : 'disabled'}
-          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${prevMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
-        >→ السابق${prevMeta ? `: ${escHtml(prevMeta.kind === 'issue' ? `[${prevMeta.issue_number}]` : prevMeta.title)}` : ''}</button>
+          title="${prevMeta ? escHtml(prevMeta.title) : ''}"
+          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition max-w-[44%] truncate ${prevMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+        >→ السابق${prevMeta ? `: ${escHtml(shortNavTitle(prevMeta))}` : ''}</button>
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="window.showMutairi810Roadmap()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">خريطة الأبواب (810)</button>
+          <button type="button" onclick="window.showMutairi810Roadmap()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">خريطة الأبواب</button>
           <input
             type="number"
             min="1"
@@ -612,8 +659,9 @@
         <button
           type="button"
           ${nextMeta ? `onclick="window.openMutairi810Issue('${escHtml(nextMeta.key)}')"` : 'disabled'}
-          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition ${nextMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
-        >التالي${nextMeta ? `: ${escHtml(nextMeta.kind === 'issue' ? `[${nextMeta.issue_number}]` : nextMeta.title)}` : ''} ←</button>
+          title="${nextMeta ? escHtml(nextMeta.title) : ''}"
+          class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold transition max-w-[44%] truncate ${nextMeta ? 'hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer' : 'opacity-40 cursor-not-allowed'}"
+        >التالي${nextMeta ? `: ${escHtml(shortNavTitle(nextMeta))}` : ''} ←</button>
       </div>`;
 
     const sectionIntrosHtml = renderSectionIntrosHtml(meta);
@@ -621,13 +669,13 @@
     detailEl.innerHTML = `
       ${navButtons(true)}
       ${sectionIntrosHtml}
-      <header class="space-y-2.5">
+      <header class="space-y-2.5" data-issue-key="${escHtml(meta.key)}" data-issue-number="${meta.kind === 'issue' ? meta.issue_number : ''}">
         <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
           <span>${escHtml(meta.book_or_bab)}</span>
           ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${escHtml(meta.chapter_or_fasl)}</span>` : ''}
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${escHtml(numBadge)}</span>
+          ${specialBadge ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${escHtml(specialBadge)}</span>` : ''}
           ${pgChip ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs font-bold text-[var(--foreground)]">${escHtml(pgChip)}</span>` : ''}
           ${statusBadgeHtml(loaded.sharh_status, false)}
           ${(loaded.mutairi_marginal_title && loaded.mutairi_marginal_title !== loaded.title && meta.kind === 'issue')
@@ -845,4 +893,16 @@
   window.showMutairi810Roadmap = function () {
     window.MUTAIRI_810_UI.showRoadmap();
   };
+
+  // If user landed directly on #sharh or #sharh/<key> before this deferred script executed, render immediately
+  if (window.state && window.state.activeTab === 'sharh') {
+    const h = String(window.location.hash || '').replace(/^#\/?/, '');
+    const m = /^sharh\/(intro|outro|\d{1,3})$/i.exec(h);
+    if (m) {
+      initControls();
+      openKey(m[1].toLowerCase(), { skipHash: true, skipScroll: true });
+    } else {
+      window.MUTAIRI_810_UI.renderTab();
+    }
+  }
 })();
