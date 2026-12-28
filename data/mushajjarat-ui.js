@@ -75,6 +75,29 @@
     return Math.max(min, Math.min(max, val));
   }
 
+  function arCount(n, singularGen, singleLabel, dualLabel, pluralLabel, accSingular) {
+    const num = Number(n || 0);
+    const formatted = num.toLocaleString('en-US');
+    if (num === 1) return singleLabel;
+    if (num === 2) return dualLabel;
+    const mod100 = num % 100;
+    if (mod100 >= 3 && mod100 <= 10) return `${formatted} ${pluralLabel}`;
+    if (mod100 >= 11 && mod100 <= 99) return `${formatted} ${accSingular}`;
+    return `${formatted} ${singularGen}`;
+  }
+
+  function fmtChapters(n) {
+    return arCount(n, 'فصل', 'فصل واحد', 'فصلان', 'فصول', 'فصلاً');
+  }
+
+  function fmtIssues(n) {
+    return arCount(n, 'مسألة', 'مسألة واحدة', 'مسألتان', 'مسائل', 'مسألة');
+  }
+
+  function fmtBranches(n) {
+    return arCount(n, 'فرع', 'فرع واحد', 'فرعان', 'فروع', 'فرعاً');
+  }
+
   function getBooksManifest() {
     const m = window.MUTAIRI_810_MANIFEST;
     return (m && Array.isArray(m.books)) ? m.books : [];
@@ -108,7 +131,7 @@
         shortLabel: b.book_or_bab,
         num: `[${b.start_issue}]–[${b.end_issue}]`,
         title: b.book_or_bab,
-        subtitle: `المسائل [${b.start_issue}]–[${b.end_issue}] • ${chCount} فصول • ${b.issue_count} مسألة`,
+        subtitle: `المسائل [${b.start_issue}]–[${b.end_issue}] • ${fmtChapters(chCount)} • ${fmtIssues(b.issue_count)}`,
         accent: SECTION_PALETTE[idx % SECTION_PALETTE.length],
         bookIndex: bi,
         bookObj: b,
@@ -386,9 +409,9 @@
           <div class="mj-root-title">${esc(node.title)}</div>
           ${node.subtitle ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-1 leading-relaxed">${esc(node.subtitle)}</div>` : ''}
           <div class="mj-root-meta">
-            ${node.chapterCount ? `<span class="mj-root-pill">${node.chapterCount} فصلاً</span>` : ''}
-            <span class="mj-root-pill">${node.issueCount} مسألة</span>
-            ${node.branchCount ? `<span class="mj-root-pill">${node.branchCount.toLocaleString('en-US')} فرعاً</span>` : ''}
+            ${node.chapterCount ? `<span class="mj-root-pill">${fmtChapters(node.chapterCount)}</span>` : ''}
+            <span class="mj-root-pill">${fmtIssues(node.issueCount)}</span>
+            ${node.branchCount ? `<span class="mj-root-pill">${fmtBranches(node.branchCount)}</span>` : ''}
           </div>
         </div>
       `;
@@ -397,7 +420,7 @@
         <div class="mj-card mj-card--section${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
           <div class="mj-sec-head">
             <span class="mj-sec-tag">${esc(node.tag)}</span>
-            <span class="mj-sec-count">${node.issueCount} مسألة</span>
+            <span class="mj-sec-count">${fmtIssues(node.issueCount)}</span>
           </div>
           <div class="mj-sec-title">${esc(node.shortLabel || node.title)}</div>
           <div class="mj-node-links">
@@ -410,14 +433,14 @@
         <div class="mj-card mj-card--section${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
           <div class="mj-sec-head">
             <span class="mj-sec-tag">${esc(node.tag)}</span>
-            <span class="mj-sec-count">${node.issueCount} مسألة</span>
+            <span class="mj-sec-count">${fmtIssues(node.issueCount)}</span>
           </div>
           <div class="mj-sec-title">${esc(node.title)}</div>
         </div>
       `;
     } else {
       const brBadge = node.branchCount
-        ? `<span class="mj-sec-count">${node.branchCount} فروع</span>`
+        ? `<span class="mj-sec-count">${fmtBranches(node.branchCount)}</span>`
         : (node.pageBadge ? `<span class="mj-sec-count">${esc(node.pageBadge)}</span>` : '');
       cardHtml = `
         <div class="mj-card mj-card--issue${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
@@ -754,7 +777,7 @@
                 id="mjSearchInput"
                 type="search"
                 value="${esc(mjState.query)}"
-                placeholder="ابحث داخل المشجرة..."
+                placeholder="ابحث برقم المسألة [1]–[810] أو بالعنوان..."
                 aria-label="بحث داخل المشجرة"
                 class="mj-search-input"
               />
