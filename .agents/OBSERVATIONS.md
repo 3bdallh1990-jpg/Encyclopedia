@@ -4,9 +4,9 @@
 
 ---
 
-## الدورة 1 — الدفعة 1 (الكتاب الأول: المقدمة المنطقية، المسائل `[1]`–`[41]` + الواجهات الأساسية)
+## الدورة 1 — الدفعتان 1 و2 (ملفات الواجهة والبحث والتهيئة + الباب الأول: المقدمة المنطقية، المسائل `[1]`–`[41]`)
 - **تاريخ الدورة:** 2026-12-28 (بتوقيت UTC / الكويت)
-- **نطاق الدفعة:** `data/shuruh_810/book_01.js` و`data/tatawwur_810/book_01.js` و`data/mutairi_810/bundles/book_01.js` (`intro` + المسائل `[1]`–`[41]`) مع فحص الواجهات الأساسية (`index.html`، `data/mushajjarat-ui.js`، `sw.js`، `data/intro-video-ui.js`، `README.md`).
+- **نطاق الدفعتين:** الدفعة 1 (`index.html`، `data/mushajjarat-ui.js`، `sw.js`، `README.md`، `sitemap.xml`، `data/intro-video-ui.js`، `data/tatawwur-ui.js`) والدفعة 2 (`data/shuruh_810/book_01.js` و`data/tatawwur_810/book_01.js` و`data/mutairi_810/bundles/book_01.js` — `intro` والمسائل `[1]`–`[41]`).
 
 ### أولاً: الملاحظات التي أُصلحت تلقائياً (ضمن قاعدة الأمان)
 
