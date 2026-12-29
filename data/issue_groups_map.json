@@ -1,6 +1,6 @@
 {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "updated_at": "2026-12-29",
   "policy": {
     "rule_id": "METH-NO-OVERFRAGMENTATION-01",
@@ -5559,6 +5559,459 @@
           ],
           "range_label": "[527]",
           "expected_tatawwur_entries": 10
+        }
+      ]
+    },
+    {
+      "group_id": "grp_531_532",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 531,
+      "primary_key": "531",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 1,
+      "chapter_title": "باب في المنطوق والمفهوم",
+      "issue_numbers": [
+        531,
+        532
+      ],
+      "display_range": "[531–532]",
+      "title": "حد «المفهوم» والنوع الأول منه: مفهوم الموافقة وأسماؤه وشرطاه",
+      "short_title": "حد المفهوم ومفهوم الموافقة",
+      "mutairi_marginal_title": "القسم الثاني من دلالة اللفظ: المفهوم / حد المفهوم • المفهوم نوعان: أ. مفهوم الموافقة / شرطا مفهوم الموافقة",
+      "printed_pages": [
+        180
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "القسم الثاني من دلالة اللفظ: حد «المفهوم»",
+          "issues": [
+            531
+          ],
+          "range_label": "[531]",
+          "expected_tatawwur_entries": 8
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "النوع الأول من المفهوم: مفهوم الموافقة وأسماؤه وشرطاه",
+          "issues": [
+            532
+          ],
+          "range_label": "[532]",
+          "expected_tatawwur_entries": 11
+        }
+      ]
+    },
+    {
+      "group_id": "grp_533_534",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 533,
+      "primary_key": "533",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 1,
+      "chapter_title": "باب في المنطوق والمفهوم",
+      "issue_numbers": [
+        533,
+        534
+      ],
+      "display_range": "[533–534]",
+      "title": "حجية مفهوم الموافقة ونوع دلالته اللفظية من السياق والقرائن",
+      "short_title": "حجية مفهوم الموافقة ونوع دلالته",
+      "mutairi_marginal_title": "حجية مفهوم الموافقة • دلالة مفهوم الموافقة",
+      "printed_pages": [
+        180
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حجية مفهوم الموافقة",
+          "issues": [
+            533
+          ],
+          "range_label": "[533]",
+          "expected_tatawwur_entries": 18
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "نوع دلالة مفهوم الموافقة (دلالة لفظية من السياق والقرائن)",
+          "issues": [
+            534
+          ],
+          "range_label": "[534]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_538_541",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 538,
+      "primary_key": "538",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 1,
+      "chapter_title": "باب في المنطوق والمفهوم",
+      "issue_numbers": [
+        538,
+        539,
+        540,
+        541
+      ],
+      "display_range": "[538–541]",
+      "title": "مفهوم الصفة: حده وحجيته وحسن الاستفهام فيه ودلالته على ما كان من جنس الموصوف",
+      "short_title": "مفهوم الصفة وحجيته ودلالته",
+      "mutairi_marginal_title": "1. مفهوم الصفة، وحده: • حجية مفهوم الصفة • الاستفهام في مفهوم الصفة • دلالة المفهوم بما كان من جنسه",
+      "printed_pages": [
+        182,
+        183
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "القسم الأول من مفهوم المخالفة: حد مفهوم الصفة والتمثيل له",
+          "issues": [
+            538
+          ],
+          "range_label": "[538]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حجية مفهوم الصفة وكون دلالته لغوية",
+          "issues": [
+            539
+          ],
+          "range_label": "[539]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "حسن الاستفهام في مفهوم الصفة",
+          "issues": [
+            540
+          ],
+          "range_label": "[540]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "دلالة مفهوم الصفة على نفي الحكم عما كان من جنس الموصوف",
+          "issues": [
+            541
+          ],
+          "range_label": "[541]",
+          "expected_tatawwur_entries": 10
+        }
+      ]
+    },
+    {
+      "group_id": "grp_543_545",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 543,
+      "primary_key": "543",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 1,
+      "chapter_title": "باب في المنطوق والمفهوم",
+      "issue_numbers": [
+        543,
+        544,
+        545
+      ],
+      "display_range": "[543–545]",
+      "title": "ما يدخل في مفهوم الصفة وحكم الصفة المجردة ومفهوم التقسيم ومرتبته",
+      "short_title": "تتمة مفهوم الصفة ومفهوم التقسيم",
+      "mutairi_marginal_title": "مما يدخل في مفهوم الصفة • الصفة العارضة المجردة كالصفة المقترنة بالعام • 2. مفهوم التقسيم / مرتبة دلالة مفهوم التقسيم",
+      "printed_pages": [
+        183
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "ما يدخل في مفهوم الصفة (العلة والظرف والحال)",
+          "issues": [
+            543
+          ],
+          "range_label": "[543]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حكم الصفة المجردة والتمثيل لها وموازنتها بالصفة المقترنة بالعام في قوة الدلالة",
+          "issues": [
+            544
+          ],
+          "range_label": "[544]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "القسم الثاني من مفهوم المخالفة: مفهوم التقسيم والتمثيل له ومرتبة دلالته",
+          "issues": [
+            545
+          ],
+          "range_label": "[545]",
+          "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_546_548",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 546,
+      "primary_key": "546",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 1,
+      "chapter_title": "باب في المنطوق والمفهوم",
+      "issue_numbers": [
+        546,
+        547,
+        548
+      ],
+      "display_range": "[546–548]",
+      "title": "مفهوم الشرط واستعماله للتعليل ومفهوم الغاية ومرتبة دلالتهما",
+      "short_title": "مفهوم الشرط ومفهوم الغاية",
+      "mutairi_marginal_title": "3. مفهوم الشرط / مرتبة دلالة مفهوم الشرط • استعمال الشرط للتنبيه على الصفة الباعثة • 4. مفهوم الغاية / مرتبة دلالة مفهوم الغاية",
+      "printed_pages": [
+        183,
+        184
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "القسم الثالث من مفهوم المخالفة: مفهوم الشرط والتمثيل له ومرتبة دلالته",
+          "issues": [
+            546
+          ],
+          "range_label": "[546]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "استعمال الشرط للتعليل والتنبيه على الصفة الباعثة",
+          "issues": [
+            547
+          ],
+          "range_label": "[547]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "القسم الرابع من مفهوم المخالفة: مفهوم الغاية والتمثيل له ومرتبة دلالته",
+          "issues": [
+            548
+          ],
+          "range_label": "[548]",
+          "expected_tatawwur_entries": 13
+        }
+      ]
+    },
+    {
+      "group_id": "grp_549_551",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 549,
+      "primary_key": "549",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 1,
+      "chapter_title": "باب في المنطوق والمفهوم",
+      "issue_numbers": [
+        549,
+        550,
+        551
+      ],
+      "display_range": "[549–551]",
+      "title": "مفهوم العدد ومفهوم اللقب: تعريفهما والتمثيل لهما وحجية مفهوم اللقب",
+      "short_title": "مفهوم العدد ومفهوم اللقب وحجيته",
+      "mutairi_marginal_title": "5. مفهوم العدد • 6. مفهوم اللقب • حجية مفهوم اللقب",
+      "printed_pages": [
+        184
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "القسم الخامس من مفهوم المخالفة: مفهوم العدد والتمثيل له",
+          "issues": [
+            549
+          ],
+          "range_label": "[549]",
+          "expected_tatawwur_entries": 21
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "القسم السادس من مفهوم المخالفة: تعريف مفهوم اللقب",
+          "issues": [
+            550
+          ],
+          "range_label": "[550]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "حجية مفهوم اللقب",
+          "issues": [
+            551
+          ],
+          "range_label": "[551]",
+          "expected_tatawwur_entries": 0
+        }
+      ]
+    },
+    {
+      "group_id": "grp_552_553",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 552,
+      "primary_key": "552",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 2,
+      "chapter_title": "فصل في تخصيص أحد النوعين بالذكر",
+      "issue_numbers": [
+        552,
+        553
+      ],
+      "display_range": "[552–553]",
+      "title": "ثبوت المفهوم بتخصيص نوع بالذكر بمدح أو ذم أو باقتضاء حال أو لفظ عموم الحكم",
+      "short_title": "تخصيص أحد النوعين أو الأفراد بالذكر",
+      "mutairi_marginal_title": "تخصيص أحد النوعين بالذكر • ثبوت المفهوم لتخصيص بعض الأفراد بالذكر إذا اقتضى حال أو لفظ عموم الحكم لو عم",
+      "printed_pages": [
+        185
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "ثبوت المفهوم إذا خُصّ نوع بالذكر بمدح أو ذم أو غيرهما مما لا يصلح للمسكوت عنه",
+          "issues": [
+            552
+          ],
+          "range_label": "[552]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "ثبوت المفهوم لتخصيص بعض الأفراد بالذكر إذا اقتضى حال أو لفظ عموم الحكم لو عم",
+          "issues": [
+            553
+          ],
+          "range_label": "[553]",
+          "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_554_555",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 554,
+      "primary_key": "554",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 2,
+      "chapter_title": "فصل في تخصيص أحد النوعين بالذكر",
+      "issue_numbers": [
+        554,
+        555
+      ],
+      "display_range": "[554–555]",
+      "title": "ثبوت مفهوم المخالفة لفعل النبي ﷺ وكون دلالة المفهوم كلها دلالة التزام",
+      "short_title": "مفهوم فعل النبي ﷺ وكون المفهوم التزاماً",
+      "mutairi_marginal_title": "الفعل له مفهوم مخالفة • نوع دلالة المفهوم",
+      "printed_pages": [
+        185
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "ثبوت مفهوم المخالفة لفعل النبي ﷺ كدليل الخطاب",
+          "issues": [
+            554
+          ],
+          "range_label": "[554]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "كون دلالة المفهوم كلها دلالة التزام",
+          "issues": [
+            555
+          ],
+          "range_label": "[555]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_557_558",
+      "status": "active",
+      "batch": "9-a",
+      "primary_issue": 557,
+      "primary_key": "557",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 3,
+      "chapter_title": "فصل فيما يفيد الحصر",
+      "issue_numbers": [
+        557,
+        558
+      ],
+      "display_range": "[557–558]",
+      "title": "ما يحصل به الحصر أيضاً (النفي والاستثناء وضمير الفصل) وإفادة تقديم المعمول للاختصاص",
+      "short_title": "بقية صيغ الحصر وتقديم المعمول",
+      "mutairi_marginal_title": "ما يحصل به الحصر أيضًا • إفادة تقديم المعمول للاختصاص والحصر",
+      "printed_pages": [
+        186
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "ما يحصل به الحصر أيضًا (النفي ونحوه، والاستثناء التام والمفرغ، والفصل بين المبتدأ والخبر بضمير الفصل)",
+          "issues": [
+            557
+          ],
+          "range_label": "[557]",
+          "expected_tatawwur_entries": 11
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "إفادة تقديم المعمول للاختصاص والحصر",
+          "issues": [
+            558
+          ],
+          "range_label": "[558]",
+          "expected_tatawwur_entries": 6
         }
       ]
     }
