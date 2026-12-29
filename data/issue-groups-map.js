@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -1799,6 +1799,425 @@
           ],
           "range_label": "[132]",
           "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_142_143",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 142,
+      "primary_key": "142",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 1,
+      "chapter_title": "فصل فيه نبذة من معاني الأحكام",
+      "issue_numbers": [
+        142,
+        143
+      ],
+      "display_range": "[142–143]",
+      "title": "تعريف «الإلهام» وحجيته وهل هو طريق شرعي",
+      "short_title": "الإلهام وحجيته",
+      "mutairi_marginal_title": "معنى الإلهام • هل الإلهام طريق شرعي؟",
+      "printed_pages": [
+        63
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «الإلهام»",
+          "issues": [
+            142
+          ],
+          "range_label": "[142]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حجية الإلهام وهل هو طريق شرعي",
+          "issues": [
+            143
+          ],
+          "range_label": "[143]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_145_146",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 145,
+      "primary_key": "145",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 2,
+      "chapter_title": "فصل في الأحكام الشرعية",
+      "issue_numbers": [
+        145,
+        146
+      ],
+      "display_range": "[145–146]",
+      "title": "تعريف «الخطاب» اصطلاحاً وهل يسمى الكلام في الأزل خطاباً",
+      "short_title": "الخطاب والكلام في الأزل",
+      "mutairi_marginal_title": "تعريف الخطاب • هل يسمى الكلام في الأزل خطاباً؟",
+      "printed_pages": [
+        64
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «الخطاب» اصطلاحاً",
+          "issues": [
+            145
+          ],
+          "range_label": "[145]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "هل يسمى الكلام في الأزل خطاباً",
+          "issues": [
+            146
+          ],
+          "range_label": "[146]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_151_152",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 151,
+      "primary_key": "151",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 3,
+      "chapter_title": "فصل في الحكم التكليفي الأول: الواجب",
+      "issue_numbers": [
+        151,
+        152
+      ],
+      "display_range": "[151–152]",
+      "title": "معاني «الفرض» ومرادفته للواجب شرعاً وتساويهما في الثواب",
+      "short_title": "الفرض والواجب ومرادفتهما وتساويهما في الثواب",
+      "mutairi_marginal_title": "الفرض لغة وشرعاً • الفرض كالواجب في الثواب",
+      "printed_pages": [
+        65,
+        66
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معاني «الفرض» اللغوية الستة ومرادفته للواجب شرعاً",
+          "issues": [
+            151
+          ],
+          "range_label": "[151]",
+          "expected_tatawwur_entries": 17
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تساوي الفرض والواجب في الثواب",
+          "issues": [
+            152
+          ],
+          "range_label": "[152]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_155_156",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 155,
+      "primary_key": "155",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 3,
+      "chapter_title": "فصل في الحكم التكليفي الأول: الواجب",
+      "issue_numbers": [
+        155,
+        156
+      ],
+      "display_range": "[155–156]",
+      "title": "حكم ما لا يتم الوجوب إلا به وما لا يتم الواجب المطلق إلا به",
+      "short_title": "ما لا يتم الوجوب إلا به وما لا يتم الواجب إلا به",
+      "mutairi_marginal_title": "ما لا يتم الوجوب إلا به • ما لا يتم الواجب المطلق إلا به",
+      "printed_pages": [
+        66
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حكم ما لا يتم الوجوب إلا به",
+          "issues": [
+            155
+          ],
+          "range_label": "[155]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حكم ما لا يتم الواجب المطلق إلا به مما هو مقدور للمكلف",
+          "issues": [
+            156
+          ],
+          "range_label": "[156]",
+          "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_160_162",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 160,
+      "primary_key": "160",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 4,
+      "chapter_title": "فصل في العبادة والوقت",
+      "issue_numbers": [
+        160,
+        161,
+        162
+      ],
+      "display_range": "[160–162]",
+      "title": "أحكام فرض الكفاية: المخاطب به، وأثر قيام البعض، وتعيّنه وحكم فعله من الجميع",
+      "short_title": "أحكام فرض الكفاية",
+      "mutairi_marginal_title": "المخاطب بفرض الكفاية • أثر قيام البعض • من يتعين عليه",
+      "printed_pages": [
+        69
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "المخاطب بفرض الكفاية (كونه على الجميع)",
+          "issues": [
+            160
+          ],
+          "range_label": "[160]",
+          "expected_tatawwur_entries": 32
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "أثر قيام من يكفي بفرض الكفاية في سقوط الطلب الجازم والإثم",
+          "issues": [
+            161
+          ],
+          "range_label": "[161]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "من يتعين عليه فرض الكفاية وحكم فعله من الجميع معاً",
+          "issues": [
+            162
+          ],
+          "range_label": "[162]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_163_165",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 163,
+      "primary_key": "163",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 4,
+      "chapter_title": "فصل في العبادة والوقت",
+      "issue_numbers": [
+        163,
+        164,
+        165
+      ],
+      "display_range": "[163–165]",
+      "title": "المفاضلة بين فرض العين وفرض الكفاية والفرق الحكمي بينهما وتعيّنهما بالشروع",
+      "short_title": "المفاضلة بين فرض العين والكفاية ولزومهما بالشروع",
+      "mutairi_marginal_title": "أهمية فرض العين • الفرق الحكمي • التعيّن بالشروع",
+      "printed_pages": [
+        69
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تفضيل فرض العين على فرض الكفاية",
+          "issues": [
+            163
+          ],
+          "range_label": "[163]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "انتفاء الفرق الحكمي بين فرض العين وفرض الكفاية ابتداءً",
+          "issues": [
+            164
+          ],
+          "range_label": "[164]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "لزوم فرض العين وفرض الكفاية بالشروع مطلقاً",
+          "issues": [
+            165
+          ],
+          "range_label": "[165]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_170_171",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 170,
+      "primary_key": "170",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 5,
+      "chapter_title": "فصل في الحكم التكليفي الثاني: الحرام",
+      "issue_numbers": [
+        170,
+        171
+      ],
+      "display_range": "[170–171]",
+      "title": "حد «الحرام» شرعاً وأسماؤه التسعة المترادفة",
+      "short_title": "حد الحرام وأسماؤه المترادفة",
+      "mutairi_marginal_title": "حد الحرام • أسماء الحرام",
+      "printed_pages": [
+        71
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حد «الحرام» شرعاً",
+          "issues": [
+            170
+          ],
+          "range_label": "[170]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "الأسماء التسعة المترادفة لـ«الحرام»",
+          "issues": [
+            171
+          ],
+          "range_label": "[171]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_178_179",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 178,
+      "primary_key": "178",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 6,
+      "chapter_title": "فصل في الحكم التكليفي الثالث: المندوب",
+      "issue_numbers": [
+        178,
+        179
+      ],
+      "display_range": "[178–179]",
+      "title": "الأسماء الثمانية المترادفة لـ«المندوب» ومراتبه الثلاث (السنة فالفضيلة فالنافلة)",
+      "short_title": "أسماء المندوب ومراتبه الثلاث",
+      "mutairi_marginal_title": "أسماء المندوب • مراتب المندوب",
+      "printed_pages": [
+        73
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الأسماء الثمانية المترادفة لـ«المندوب»",
+          "issues": [
+            178
+          ],
+          "range_label": "[178]",
+          "expected_tatawwur_entries": 15
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "مراتب المندوب الثلاث (السنة فالفضيلة فالنافلة)",
+          "issues": [
+            179
+          ],
+          "range_label": "[179]",
+          "expected_tatawwur_entries": 0
+        }
+      ]
+    },
+    {
+      "group_id": "grp_181_182",
+      "status": "active",
+      "batch": "4-a",
+      "primary_issue": 181,
+      "primary_key": "181",
+      "book_index": 3,
+      "book_title": "الأحكام الشرعية",
+      "chapter_index": 6,
+      "chapter_title": "فصل في الحكم التكليفي الثالث: المندوب",
+      "issue_numbers": [
+        181,
+        182
+      ],
+      "display_range": "[181–182]",
+      "title": "حكم الزائد على قدر الواجب في نحو الركوع وإدراك الركعة بإدراك ركوع الإمام",
+      "short_title": "الزائد على قدر الواجب وإدراك الركعة بالركوع",
+      "mutairi_marginal_title": "الزيادة على الواجب ندب • الاتباع يسقط الواجب",
+      "printed_pages": [
+        74
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "فرع: الزائد على قدر الواجب في نحو الركوع نفل وإن لم يتميز",
+          "issues": [
+            181
+          ],
+          "range_label": "[181]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "إدراك الركعة بإدراك ركوع الإمام",
+          "issues": [
+            182
+          ],
+          "range_label": "[182]",
+          "expected_tatawwur_entries": 6
         }
       ]
     }
