@@ -25,6 +25,7 @@ BATCH_BASELINES = {
     "2-a": "6717d02",
     "2-b": "c8f4d15",
     "3-a": "3ee9ff5",
+    "3-b": "65cfa77",
 }
 
 
@@ -128,13 +129,17 @@ def verify_tatawwur_groups(active_groups: list[dict[str, Any]]) -> None:
     for indep in (12, 29, 30, 31, 32, 35, 36, 39, 40, 41):
         assert not tw_b1[str(indep)].get("merged_into") and not tw_b1[str(indep)].get("group_id")
 
-    # Book 2 Batch 3-a invariants: [42..56] pending & unmerged + [63,64,68,73,77] independent
+    # Book 2 Batch 3-a & 3-b invariants: [42..56] pending & unmerged + independent issues + [102]->[99-100]:ax1
     if "data/tatawwur_810/book_02.js" in cache_cur:
         tw_b2 = cache_cur["data/tatawwur_810/book_02.js"]
         for pend in range(42, 57):
             assert not tw_b2[str(pend)].get("merged_into") and not tw_b2[str(pend)].get("group_id")
-        for indep in (63, 64, 68, 73, 77):
+        for indep in (63, 64, 68, 73, 77, 92, 101, 102, 107, 108, 109, 117, 121, 129, 133):
             assert not tw_b2[str(indep)].get("merged_into") and not tw_b2[str(indep)].get("group_id")
+        refs_102 = tw_b2["102"].get("linked_witness_refs") or []
+        assert any(str(r.get("primary_key")) == "99" and int(r.get("primary_axis_index") or 0) == 1 for r in refs_102), (
+            f"tt[102] external ref not updated to [99-100]:ax1: {refs_102}"
+        )
 
     # Verify tatawwur manifest lists all active groups
     m_win = eval_js_string((ROOT / "data/tatawwur_810/manifest.js").read_text(encoding="utf-8"))
@@ -258,7 +263,30 @@ def verify_shuruh_groups(active_groups: list[dict[str, Any]]) -> None:
         # Verify [69-70].ithaf trimmed p.218 'تنبيه: في معنى الأس'
         t69 = sh_b2["69"]["ithaf"]["text"]
         assert "تنبيه: في معنى «الأس»" not in t69 and "تقسيم اللفظ باعتبار عموم المعنى وخصوصه" in t69
-        b2_msg = f", Book 2 footnotes balanced {b2_fns}/{b2_fns}, [68].ithaf->[65-67]:ax3 & [69].ithaf trim PASS"
+        # Verify Batch 3-b: [102] external refs retargeted cleanly to [99-100] Axes 1 & 2
+        for bk, exp_ax in (("uthaymeen", 1), ("ruhayli", 1), ("ithaf", 1), ("hamad", 2), ("tahbir", 2)):
+            c102 = sh_b2["102"][bk]
+            assert c102.get("isReference") and c102.get("primaryIssueKey") == "99" and c102.get("externalAxisIndex") == exp_ax, (
+                f"sh[102].{bk} external ref not retargeted cleanly: {c102}"
+            )
+        # Verify externalAxisRefs preserved on mixed text+ref groups
+        for bk in ("kawkab", "uthaymeen"):
+            ear = (sh_b2["105"][bk].get("externalAxisRefs") or {}).get("1") or {}
+            assert ear.get("primaryIssueKey") == "101", f"sh[105].{bk} missing externalAxisRefs[1]->101"
+        for bk in ("kawkab", "dhukhr", "ruhayli", "hazimi", "tahbir", "ithaf"):
+            ear = (sh_b2["118"][bk].get("externalAxisRefs") or {}).get("2") or {}
+            assert ear.get("primaryIssueKey") == "117", f"sh[118].{bk} missing externalAxisRefs[2]->117"
+        for bk in ("dhukhr", "ruhayli"):
+            ear = (sh_b2["124"][bk].get("externalAxisRefs") or {}).get("1") or {}
+            assert ear.get("primaryIssueKey") == "121", f"sh[124].{bk} missing externalAxisRefs[1]->121"
+        # Verify [130-132].ithaf trimmed p.295 'نكاح الشغار' and updated citation
+        t130 = sh_b2["130"]["ithaf"]["text"]
+        assert "نكاح الشغار" not in t130 and "[ج1 / ص 296]\nاليقين ومداركه" in t130
+        assert sh_b2["130"]["ithaf"]["pageCitation"] == "ج 1، ص 296–297؛ ج 5، ص 7–8"
+        b2_msg = (
+            f", Book 2 footnotes balanced {b2_fns}/{b2_fns}, "
+            f"[68]/[102] external refs + externalAxisRefs + [69]/[130].ithaf trims PASS"
+        )
 
     # Verify shuruh manifest lists all active groups
     sm_win = eval_js_string((ROOT / "data/shuruh_810/manifest.js").read_text(encoding="utf-8"))
@@ -280,7 +308,7 @@ def verify_mutairi_and_fixes() -> None:
         assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
 
     b2 = eval_js_string((ROOT / "data/mutairi_810/bundles/book_02.js").read_text(encoding="utf-8"))["MUTAIRI_810_DATA"]
-    for n in range(42, 90):
+    for n in range(42, 134):
         rec = b2.get(str(n))
         assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
 
@@ -294,7 +322,7 @@ def verify_mutairi_and_fixes() -> None:
     b1_txt = (ROOT / "data/mutairi_810/bundles/book_01.js").read_text(encoding="utf-8")
     assert "للابتداءً" not in b1_txt and "هذه الجزئية" not in b1_txt
 
-    print("[PASS] mutairi_810: 41/41 Book 1 + 48/48 Batch 3-a issues complete + SUG-20261219-7380 verified.")
+    print("[PASS] mutairi_810: 41/41 Book 1 + 92/92 Book 2 (Batches 3-a & 3-b) complete + SUG-20261219-7380 verified.")
 
 
 def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
@@ -311,7 +339,12 @@ def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
                 assert hit and str(hit["group"]["primary_key"]) == str(g["primary_key"]), f"Bad map for [{n}]"
                 assert int(hit["axisIndex"]) == int(ax["axis_index"]), f"Bad axisIndex for [{n}]"
 
-    for indep in (12, 29, 30, 31, 32, 35, 36, 39, 40, 41, 42, 56, 63, 64, 68, 73, 77, 90, 810):
+    for indep in (
+        12, 29, 30, 31, 32, 35, 36, 39, 40, 41,
+        42, 56, 63, 64, 68, 73, 77,
+        92, 101, 102, 107, 108, 109, 117, 121, 129, 133,
+        134, 810,
+    ):
         assert str(indep) not in gm["byMemberIssue"], f"Independent/pending [{indep}] unexpectedly mapped!"
 
     print(

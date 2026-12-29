@@ -428,6 +428,7 @@ def apply_group_to_shuruh(
         drive_url = ""
         fn_counter = 1
         ext_ref_candidate: dict[str, Any] | None = None
+        external_axis_refs: dict[str, dict[str, Any]] = {}
 
         for ax in group["axes"]:
             ax_idx = int(ax["axis_index"])
@@ -441,6 +442,7 @@ def apply_group_to_shuruh(
             ax_cites: list[str] = []
             ax_origin_issues: list[int] = []
             ax_local_fn_counter = 1
+            ax_ext_ref: dict[str, Any] | None = None
 
             for num in ax_issues:
                 cell = (data_map.get(str(num)) or {}).get(bk) or {}
@@ -473,10 +475,13 @@ def apply_group_to_shuruh(
                     ax_reindexed_parts.append(loc_txt)
                     ax_origin_issues.append(num)
                     post_segment_hashes.append(sha256_short(txt))
-                elif cell.get("available") and cell.get("isReference") and ext_ref_candidate is None:
+                elif cell.get("available") and cell.get("isReference"):
                     raw_pk = str(cell.get("primaryIssueKey") or "").strip()
                     if raw_pk.isdigit() and int(raw_pk) not in member_set:
-                        ext_ref_candidate = cell
+                        if ext_ref_candidate is None:
+                            ext_ref_candidate = cell
+                        if ax_ext_ref is None:
+                            ax_ext_ref = cell
 
             if ax_raw_parts:
                 header_line = f"[المحور {ax_idx} {ax_range} — {ax_title}]"
@@ -491,13 +496,37 @@ def apply_group_to_shuruh(
                     "text": "\n\n".join(ax_reindexed_parts),
                     "footnotes": ax_local_fns,
                 })
+            elif ax_ext_ref is not None:
+                raw_pk_int = int(str(ax_ext_ref.get("primaryIssueKey")))
+                resolved_pk = str(raw_pk_int)
+                ext_grp_id = None
+                ext_disp_rng = None
+                ext_ax_idx = None
+                ext_ax_title = None
+                if raw_pk_int in member_lookup:
+                    tg, tax = member_lookup[raw_pk_int]
+                    resolved_pk = str(tg["primary_key"])
+                    ext_grp_id = tg["group_id"]
+                    ext_disp_rng = tg["display_range"]
+                    ext_ax_idx = int(tax["axis_index"])
+                    ext_ax_title = tax["title"]
+                external_axis_refs[str(ax_idx)] = {
+                    "primaryIssueKey": resolved_pk,
+                    "externalGroupId": ext_grp_id,
+                    "externalDisplayRange": ext_disp_rng,
+                    "externalAxisIndex": ext_ax_idx,
+                    "externalAxisTitle": ext_ax_title,
+                    "coversIssues": ax_ext_ref.get("coversIssues") or ax_issues,
+                    "pageCitation": str(ax_ext_ref.get("pageCitation") or ""),
+                    "driveUrl": str(ax_ext_ref.get("driveUrl") or ""),
+                }
 
         full_text = "\n\n".join(combined_text_parts)
         post_fn_total += len(combined_footnotes)
         post_fn_tokens_total += len(FN_TOKEN_RX.findall(full_text))
 
         if full_text:
-            merged_row[bk] = {
+            merged_cell = {
                 "available": True,
                 "groupId": group["group_id"],
                 "displayRange": group["display_range"],
@@ -509,6 +538,9 @@ def apply_group_to_shuruh(
                 "footnotes": combined_footnotes,
                 "axisSegments": axis_segments,
             }
+            if external_axis_refs:
+                merged_cell["externalAxisRefs"] = external_axis_refs
+            merged_row[bk] = merged_cell
         elif ext_ref_candidate is not None:
             raw_pk_int = int(str(ext_ref_candidate.get("primaryIssueKey")))
             resolved_pk = str(raw_pk_int)

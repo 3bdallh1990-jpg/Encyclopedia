@@ -1,7 +1,7 @@
 {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.2.0",
-  "updated_at": "2026-12-29T09:00:00Z",
+  "version": "1.3.0",
+  "updated_at": "2026-12-29T09:20:00Z",
   "policy": {
     "rule_id": "METH-NO-OVERFRAGMENTATION-01",
     "applies_to": [
@@ -849,6 +849,565 @@
           "issues": [89],
           "range_label": "[89]",
           "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_090_091",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 90,
+      "primary_key": "90",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 7,
+      "chapter_title": "فصل في وقوع المجاز وتعارضه مع الحقيقة",
+      "issue_numbers": [90, 91],
+      "display_range": "[90–91]",
+      "title": "وقوع المجاز في اللغة والحديث والقرآن وعدم كونه أغلب من الحقيقة",
+      "short_title": "وقوع المجاز في اللغة والحديث والقرآن",
+      "mutairi_marginal_title": "وقوع المجاز في اللغة • وقوع المجاز في الحديث والقرآن",
+      "printed_pages": [48],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "وقوع المجاز في اللغة وعدم كونه أغلب من الحقيقة",
+          "issues": [90],
+          "range_label": "[90]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "وقوع المجاز في الحديث والقرآن",
+          "issues": [91],
+          "range_label": "[91]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_093_094",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 93,
+      "primary_key": "93",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 7,
+      "chapter_title": "فصل في وقوع المجاز وتعارضه مع الحقيقة",
+      "issue_numbers": [93, 94],
+      "display_range": "[93–94]",
+      "title": "تعارض المجاز والحقيقة وتقديم مجاز النقص على مجاز الزيادة",
+      "short_title": "تعارض المجاز والحقيقة ومجاز النقص والزيادة",
+      "mutairi_marginal_title": "تعارض الحقيقة والمجاز • تعارض مجاز الزيادة والنقص",
+      "printed_pages": [48],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تقديم المجاز الراجح على الحقيقة المرجوحة عند التعارض",
+          "issues": [93],
+          "range_label": "[93]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تقديم مجاز النقص على مجاز الزيادة عند التعارض",
+          "issues": [94],
+          "range_label": "[94]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_095_096",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 95,
+      "primary_key": "95",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 8,
+      "chapter_title": "فصل في الكناية والتعريض",
+      "issue_numbers": [95, 96],
+      "display_range": "[95–96]",
+      "title": "تعريف «الكناية» وقسماها وتعريف «التعريض» وكونه حقيقةً لا مجازاً",
+      "short_title": "الكناية والتعريض",
+      "mutairi_marginal_title": "الكناية نوعان • التعريض ليس من قبيل المجاز",
+      "printed_pages": [49],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «الكناية» وقسماها (الحقيقة والمجاز)",
+          "issues": [95],
+          "range_label": "[95]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف «التعريض» وكونه حقيقةً لا مجازاً",
+          "issues": [96],
+          "range_label": "[96]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_097_098",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 97,
+      "primary_key": "97",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 9,
+      "chapter_title": "فصل في الاشتقاق",
+      "issue_numbers": [97, 98],
+      "display_range": "[97–98]",
+      "title": "حدّ الاشتقاق الأصغر وحدّ اللفظ المشتق وأنواع الاشتقاق الثلاثة",
+      "short_title": "حدّ الاشتقاق والمشتق وأنواع الاشتقاق الثلاثة",
+      "mutairi_marginal_title": "حد الاشتقاق الأصغر • حد اللفظ المشتق وأنواع الاشتقاق الثلاثة",
+      "printed_pages": [50],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حدّ الاشتقاق الأصغر واشتراط التغيير فيه",
+          "issues": [97],
+          "range_label": "[97]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حدّ اللفظ المشتق وأنواع الاشتقاق الثلاثة (الأصغر والأوسط والأكبر)",
+          "issues": [98],
+          "range_label": "[98]",
+          "expected_tatawwur_entries": 12
+        }
+      ]
+    },
+    {
+      "group_id": "grp_099_100",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 99,
+      "primary_key": "99",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 9,
+      "chapter_title": "فصل في الاشتقاق",
+      "issue_numbers": [99, 100],
+      "display_range": "[99–100]",
+      "title": "اطراد الاشتقاق وحكم إطلاق الوصف المشتق قبل وجود الصفة",
+      "short_title": "اطراد الاشتقاق وإطلاق المشتق قبل وجود الصفة",
+      "mutairi_marginal_title": "اطراد الاشتقاق • إطلاق الوصف المشتق قبل وجود الصفة",
+      "printed_pages": [50, 51],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "اطراد الاشتقاق واختصاصه ببعض المسميات",
+          "issues": [99],
+          "range_label": "[99]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حكم إطلاق الوصف المشتق قبل وجود الصفة المشتقّ منها",
+          "issues": [100],
+          "range_label": "[100]",
+          "expected_tatawwur_entries": 6
+        }
+      ],
+      "external_linked_issues": [102],
+      "external_linked_target_axis": 1
+    },
+    {
+      "group_id": "grp_103_104",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 103,
+      "primary_key": "103",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 9,
+      "chapter_title": "فصل في الاشتقاق",
+      "issue_numbers": [103, 104],
+      "display_range": "[103–104]",
+      "title": "اشتراط صدق المشتقّ منه واشتقاق اسم الفاعل للمحل القائم به المعنى",
+      "short_title": "صدق المشتقّ منه واشتقاق اسم الفاعل للمحل",
+      "mutairi_marginal_title": "شرط المشتق صدق المشتق منه • اشتقاق اسم الفاعل من المحل",
+      "printed_pages": [51],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "اشتراط صدق المشتقّ منه على الموصوف بالمشتق",
+          "issues": [103],
+          "range_label": "[103]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "وجوب اشتقاق اسم الفاعل للمحل القائم به المعنى دون غيره",
+          "issues": [104],
+          "range_label": "[104]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_105_106",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 105,
+      "primary_key": "105",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 9,
+      "chapter_title": "فصل في الاشتقاق",
+      "issue_numbers": [105, 106],
+      "display_range": "[105–106]",
+      "title": "دلالة المشتق على ذات متصفة وحقيقة الخلق ومغايرته للمخلوق وللقدرة",
+      "short_title": "دلالة المشتق على الذات وحقيقة الخلق",
+      "mutairi_marginal_title": "دلالة المشتق على الذات • حقيقة الخلق ومغايرته للمخلوق والقدرة",
+      "printed_pages": [51],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "دلالة المشتق على ذات متصفة بالصفة دون إشعار بخصوصية الذات",
+          "issues": [105],
+          "range_label": "[105]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حقيقة الخلق ومغايرته للمخلوق ولصفة القدرة",
+          "issues": [106],
+          "range_label": "[106]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_110_112",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 110,
+      "primary_key": "110",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 11,
+      "chapter_title": "فصل في بيان معاني الحروف",
+      "issue_numbers": [110, 111, 112],
+      "display_range": "[110–112]",
+      "title": "حروف العطف للترتيب والغاية: «الفاء» و«ثُمَّ» و«حَتَّى العاطفة»",
+      "short_title": "حروف العطف للترتيب والغاية: الفاء وثم وحتى",
+      "mutairi_marginal_title": "الفاء العاطفة • ثُمَّ • حَتَّى العاطفة",
+      "printed_pages": [53, 54],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معاني حرف «الفاء العاطفة»",
+          "issues": [110],
+          "range_label": "[110]",
+          "expected_tatawwur_entries": 11
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معاني حرف «ثُمَّ»",
+          "issues": [111],
+          "range_label": "[111]",
+          "expected_tatawwur_entries": 0
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "معاني حرف «حَتَّى العاطفة» وشرط العطف بها",
+          "issues": [112],
+          "range_label": "[112]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_113_114",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 113,
+      "primary_key": "113",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 11,
+      "chapter_title": "فصل في بيان معاني الحروف",
+      "issue_numbers": [113, 114],
+      "display_range": "[113–114]",
+      "title": "حرفا ابتداء الغاية وانتهائها: «مِنْ» و«إِلَى» وحكم دخول الغاية",
+      "short_title": "معاني «مِنْ» و«إِلَى» وحكم دخول الغاية",
+      "mutairi_marginal_title": "معاني حرف «من» • معاني حرف «إلى» وحكم دخول الغاية",
+      "printed_pages": [54],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معاني حرف «مِنْ»",
+          "issues": [113],
+          "range_label": "[113]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معاني حرف «إِلَى» وحكم دخول الغاية",
+          "issues": [114],
+          "range_label": "[114]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_115_116",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 115,
+      "primary_key": "115",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 11,
+      "chapter_title": "فصل في بيان معاني الحروف",
+      "issue_numbers": [115, 116],
+      "display_range": "[115–116]",
+      "title": "حرفا الاستعلاء والظرفية: «عَلَى» و«فِي»",
+      "short_title": "معاني «عَلَى» و«فِي»",
+      "mutairi_marginal_title": "معاني حرف «على» • معاني حرف «في» العشرة",
+      "printed_pages": [54, 55],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معاني حرف «عَلَى»",
+          "issues": [115],
+          "range_label": "[115]",
+          "expected_tatawwur_entries": 11
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معاني حرف «فِي» العشرة",
+          "issues": [116],
+          "range_label": "[116]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_118_120",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 118,
+      "primary_key": "118",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 11,
+      "chapter_title": "فصل في بيان معاني الحروف",
+      "issue_numbers": [118, 119, 120],
+      "display_range": "[118–120]",
+      "title": "حروف الإضراب والتخيير والاستدراك: «بَلْ» و«أَوْ» و«لَكِنْ»",
+      "short_title": "معاني «بَلْ» و«أَوْ» و«لَكِنْ»",
+      "mutairi_marginal_title": "معاني «بل» • معاني «أو» التسعة • معاني «لكن»",
+      "printed_pages": [56, 57],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معاني حرف «بَلْ» وأحكامها",
+          "issues": [118],
+          "range_label": "[118]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معاني حرف «أَوْ» التسعة",
+          "issues": [119],
+          "range_label": "[119]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "معاني حرف «لَكِنْ» وشروطها",
+          "issues": [120],
+          "range_label": "[120]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_122_123",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 122,
+      "primary_key": "122",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 11,
+      "chapter_title": "فصل في بيان معاني الحروف",
+      "issue_numbers": [122, 123],
+      "display_range": "[122–123]",
+      "title": "معاني «إِذَا» (حرفاً وظرفاً) و«إِذْ» (اسماً وحرفاً)",
+      "short_title": "معاني «إِذَا» و«إِذْ»",
+      "mutairi_marginal_title": "معاني «إذا» • معاني «إذ»",
+      "printed_pages": [57, 58],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معاني «إِذَا» (حرفاً وظرفاً)",
+          "issues": [122],
+          "range_label": "[122]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معاني «إِذْ» (اسماً وحرفاً)",
+          "issues": [123],
+          "range_label": "[123]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_124_125",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 124,
+      "primary_key": "124",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 11,
+      "chapter_title": "فصل في بيان معاني الحروف",
+      "issue_numbers": [124, 125],
+      "display_range": "[124–125]",
+      "title": "حرفا الشرط والامتناع: «لَوْ» و«لَوْلَا»",
+      "short_title": "معاني «لَوْ» و«لَوْلَا»",
+      "mutairi_marginal_title": "معاني «لو» الستة • معاني «لولا» الثلاثة",
+      "printed_pages": [58, 59],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معاني حرف «لَوْ» الستة",
+          "issues": [124],
+          "range_label": "[124]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معاني حرف «لَوْلَا» الثلاثة",
+          "issues": [125],
+          "range_label": "[125]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_126_128",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 126,
+      "primary_key": "126",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 12,
+      "chapter_title": "فصل في الأسماء",
+      "issue_numbers": [126, 127, 128],
+      "display_range": "[126–128]",
+      "title": "مبدأ اللغات وتوقيفيتها والتسمية بغير توقيف وتوقيفية أسماء الله تعالى",
+      "short_title": "مبدأ اللغات والتسمية وتوقيفية أسماء الله",
+      "mutairi_marginal_title": "واضع اللغات • التسمية بغير توقيف • توقيفية أسماء الله تعالى",
+      "printed_pages": [60],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "مبدأ اللغات وكونها توقيفاً من الله تعالى",
+          "issues": [126],
+          "range_label": "[126]",
+          "expected_tatawwur_entries": 13
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جواز تسمية الشيء بغير توقيف ما لم يحرمه الله تعالى",
+          "issues": [127],
+          "range_label": "[127]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "توقيفية أسماء الله تعالى وعدم ثبوتها بالقياس",
+          "issues": [128],
+          "range_label": "[128]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_130_132",
+      "status": "active",
+      "batch": "3-b",
+      "primary_issue": 130,
+      "primary_key": "130",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 12,
+      "chapter_title": "فصل في الأسماء",
+      "issue_numbers": [130, 131, 132],
+      "display_range": "[130–132]",
+      "title": "إفادة الأدلة النقلية لليقين وعدم معارضة القرآن لغيره ونفي المناسبة الذاتية",
+      "short_title": "إفادة النقل لليقين وعدم معارضة القرآن ونفي المناسبة الذاتية",
+      "mutairi_marginal_title": "إفادة الأدلة النقلية • عدم معارضة القرآن • نفي المناسبة الطبيعية",
+      "printed_pages": [60],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "إفادة الأدلة النقلية لليقين",
+          "issues": [130],
+          "range_label": "[130]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم معارضة القرآن لغيره وبطلان دعوى وجود قطعي عقلي يخالفه",
+          "issues": [131],
+          "range_label": "[131]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "نفي المناسبة الذاتية (الطبيعية) بين اللفظ ومدلوله",
+          "issues": [132],
+          "range_label": "[132]",
+          "expected_tatawwur_entries": 5
         }
       ]
     }

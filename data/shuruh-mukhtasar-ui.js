@@ -1549,19 +1549,35 @@
     // slice by cell.externalAxisIndex instead of the current issue's local activeAxisFilter!
     let axisSlice = null;
     let axisMissingInBook = false;
+    let effectiveRef = isRef ? cell : null;
     if (isRef && cell.externalAxisIndex && resolvedCell && Array.isArray(resolvedCell.axisSegments)) {
       axisSlice = resolvedCell.axisSegments.find(seg => Number(seg.axis_index) === Number(cell.externalAxisIndex)) || null;
     } else if (!isRef && activeAxisFilter && activeAxisFilter !== 'all' && resolvedCell && Array.isArray(resolvedCell.axisSegments)) {
       axisSlice = resolvedCell.axisSegments.find(seg => Number(seg.axis_index) === Number(activeAxisFilter)) || null;
-      if (!axisSlice) axisMissingInBook = true;
+      if (!axisSlice) {
+        const axExtRef = resolvedCell.externalAxisRefs && resolvedCell.externalAxisRefs[String(activeAxisFilter)];
+        if (axExtRef && axExtRef.primaryIssueKey) {
+          effectiveRef = axExtRef;
+          const store = window.SHURUH_810_DATA || {};
+          const extRow = store[axExtRef.primaryIssueKey];
+          if (extRow && extRow[book.key] && extRow[book.key].available) {
+            resolvedCell = extRow[book.key];
+            if (axExtRef.externalAxisIndex && Array.isArray(resolvedCell.axisSegments)) {
+              axisSlice = resolvedCell.axisSegments.find(seg => Number(seg.axis_index) === Number(axExtRef.externalAxisIndex)) || null;
+            }
+          }
+        } else {
+          axisMissingInBook = true;
+        }
+      }
     }
 
     const bodyText = axisSlice ? (axisSlice.text || '') : (axisMissingInBook ? '' : ((resolvedCell && resolvedCell.text) || ''));
     const bodyFootnotes = axisSlice ? (axisSlice.footnotes || []) : (axisMissingInBook ? [] : ((resolvedCell && resolvedCell.footnotes) || []));
     const matchCount = (isAvail && rx && bodyText) ? countMatchesWithRegex(bodyText, rx) : 0;
     const fnCount = Array.isArray(bodyFootnotes) ? bodyFootnotes.length : 0;
-    const cite = (axisSlice && axisSlice.pageCitation) || (cell && cell.pageCitation) || (resolvedCell && resolvedCell.pageCitation) || '';
-    const driveUrl = (cell && cell.driveUrl) || (resolvedCell && resolvedCell.driveUrl) || book.driveUrl || '';
+    const cite = (axisSlice && axisSlice.pageCitation) || (effectiveRef && effectiveRef.pageCitation) || (cell && cell.pageCitation) || (resolvedCell && resolvedCell.pageCitation) || '';
+    const driveUrl = (effectiveRef && effectiveRef.driveUrl) || (cell && cell.driveUrl) || (resolvedCell && resolvedCell.driveUrl) || book.driveUrl || '';
 
     const accentBorder = isOpen
       ? (isEnrichment ? 'border-[var(--chart-1)]' : 'border-[var(--primary)]')
@@ -1570,14 +1586,14 @@
     const dispOrder = book.groupOrder || book.order;
 
     let scopeBanner = '';
-    if (isRef && cell.primaryIssueKey) {
-      const covList = Array.isArray(cell.coversIssues) ? cell.coversIssues.map(n => `[${n}]`).join('، ') : `[${cell.primaryIssueKey}]`;
-      const targetLabel = cell.externalDisplayRange
-        ? `${cell.externalDisplayRange}${cell.externalAxisIndex ? ` (المحور ${cell.externalAxisIndex})` : ''}`
-        : `[${cell.primaryIssueKey}]`;
-      const openCall = cell.externalAxisIndex
-        ? `window.openShuruhIssue810('${esc(cell.primaryIssueKey)}', '${esc(book.key)}', { axisIndex: ${Number(cell.externalAxisIndex)} })`
-        : `window.openShuruhIssue810('${esc(cell.primaryIssueKey)}', '${esc(book.key)}')`;
+    if (effectiveRef && effectiveRef.primaryIssueKey) {
+      const covList = Array.isArray(effectiveRef.coversIssues) ? effectiveRef.coversIssues.map(n => `[${n}]`).join('، ') : `[${effectiveRef.primaryIssueKey}]`;
+      const targetLabel = effectiveRef.externalDisplayRange
+        ? `${effectiveRef.externalDisplayRange}${effectiveRef.externalAxisIndex ? ` (المحور ${effectiveRef.externalAxisIndex})` : ''}`
+        : `[${effectiveRef.primaryIssueKey}]`;
+      const openCall = effectiveRef.externalAxisIndex
+        ? `window.openShuruhIssue810('${esc(effectiveRef.primaryIssueKey)}', '${esc(book.key)}', { axisIndex: ${Number(effectiveRef.externalAxisIndex)} })`
+        : `window.openShuruhIssue810('${esc(effectiveRef.primaryIssueKey)}', '${esc(book.key)}')`;
       scopeBanner = `
         <div class="p-3 rounded-lg tint-primary border text-xs flex flex-wrap items-center justify-between gap-2">
           <span><strong>نص تراثي متصل:</strong> أورد المصنّف شرح هذه المسألة متصلاً ضمن المسألة <strong>${esc(targetLabel)}</strong> (يشمل المسائل: ${esc(covList)}) دون بترٍ لكلامه.</span>
