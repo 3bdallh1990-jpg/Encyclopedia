@@ -36,6 +36,7 @@ BATCH_BASELINES = {
     "8-b": "bc7cbe4",
     "9-a": "afe7891",
     "9-b": "4f1aaf4",
+    "10": "517f701",
 }
 
 
@@ -667,6 +668,14 @@ def verify_mutairi_and_fixes() -> None:
         jtxt = json.dumps(rec, ensure_ascii=False)
         assert "هذه الجزئية" not in jtxt and "الجزئية التالية" not in jtxt
 
+    b9_txt = (ROOT / "data/mutairi_810/bundles/book_09.js").read_text(encoding="utf-8")
+    b9 = eval_js_string(b9_txt)["MUTAIRI_810_DATA"]
+    for n in range(586, 659):
+        rec = b9.get(str(n))
+        assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
+        jtxt = json.dumps(rec, ensure_ascii=False)
+        assert "هذه الجزئية" not in jtxt and "الجزئية التالية" not in jtxt
+
     for rel in ["data/mutairi_810/issues/issue_141.json", "data/mutairi_810/bundles/book_03.js"]:
         txt = (ROOT / rel).read_text(encoding="utf-8")
         assert "بعض أهل السنة يمنع تعليل أفعاله" not in txt and "الأشاعرة والظاهرية" in txt
@@ -677,7 +686,7 @@ def verify_mutairi_and_fixes() -> None:
     b1_txt = (ROOT / "data/mutairi_810/bundles/book_01.js").read_text(encoding="utf-8")
     assert "للابتداءً" not in b1_txt and "هذه الجزئية" not in b1_txt
 
-    print("[PASS] mutairi_810: 41/41 B1 + 92/92 B2 + 95/95 B3 + 59/59 B4 + 86/86 B5 + 77/77 B6 + 78/78 B7 + 57/57 B8 complete + SUG-20261219-7380 verified.")
+    print("[PASS] mutairi_810: 41/41 B1 + 92/92 B2 + 95/95 B3 + 59/59 B4 + 86/86 B5 + 77/77 B6 + 78/78 B7 + 57/57 B8 + 73/73 B9 complete + SUG-20261219-7380 verified.")
 
 
 def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
@@ -709,7 +718,9 @@ def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
         454, 462, 463, 464, 465, 466, 467, 468, 477, 482, 483, 484, 485, 486, 489, 490, 491, 492, 493,
         498, 499, 502, 506, 507, 520, 521, 528,
         529, 530, 535, 536, 537, 542, 556, 559,
-        565, 570, 573, 574, 578, 579, 580, 581, 582, 583, 586, 810,
+        565, 570, 573, 574, 578, 579, 580, 581, 582, 583,
+        586, 587, 588, 589, 590, 591, 599, 600, 601, 604, 605, 606, 607, 608, 609, 610, 616,
+        619, 622, 623, 624, 625, 631, 636, 639, 640, 641, 645, 649, 650, 651, 652, 658, 659, 810,
     ):
         assert str(indep) not in gm["byMemberIssue"], f"Independent/pending [{indep}] unexpectedly mapped!"
 

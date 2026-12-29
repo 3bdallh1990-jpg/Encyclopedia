@@ -1,6 +1,6 @@
 {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "updated_at": "2026-12-29",
   "policy": {
     "rule_id": "METH-NO-OVERFRAGMENTATION-01",
@@ -6343,6 +6343,404 @@
           ],
           "range_label": "[585]",
           "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_592_594",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 592,
+      "primary_key": "592",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 2,
+      "chapter_title": "فصل في معنى العلة الشرعية وأقسامها",
+      "issue_numbers": [
+        592,
+        593,
+        594
+      ],
+      "display_range": "[592–594]",
+      "title": "معنى العلة الشرعية، وصحة التعليل باللقب والمشتق، وعدم اشتراط كونها باعثة",
+      "short_title": "معنى العلة الشرعية والتعليل باللقب والمشتق",
+      "mutairi_marginal_title": "تعريف ومعنى العلة الشرعية • صحة التعليل باللقب والمشتق • عدم اشتراط كون العلة باعثة أو مشتملة على حكمة مقصودة للشارع",
+      "printed_pages": [
+        198
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف ومعنى العلة الشرعية",
+          "issues": [
+            592
+          ],
+          "range_label": "[592]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "صحة التعليل باللقب والمشتق",
+          "issues": [
+            593
+          ],
+          "range_label": "[593]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم اشتراط كون العلة باعثة أو مشتملة على حكمة مقصودة للشارع",
+          "issues": [
+            594
+          ],
+          "range_label": "[594]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_595_598",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 595,
+      "primary_key": "595",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 2,
+      "chapter_title": "فصل في معنى العلة الشرعية وأقسامها",
+      "issue_numbers": [
+        595,
+        596,
+        597,
+        598
+      ],
+      "display_range": "[595–598]",
+      "title": "أقسام الوصف المجعول علة، ومنع التعليل بالحكمة المجردة، وجواز تعليل الحكم الثبوتي بالعدم",
+      "short_title": "أقسام الوصف المجعول علة والتعليل بالحكمة والعدم",
+      "mutairi_marginal_title": "أقسام الوصف المجعول علة (رافعة، أو دافعة، أو فاعلتهما) • أقسام العلة باعتبار نوع الوصف (حقيقي ظاهر منضبط، أو عرفي مطرد، أو لغوي) • منع التعليل بالحكمة المجردة عن وصف ضابط لها • جواز تعليل الحكم الثبوتي بالعدم",
+      "printed_pages": [
+        198,
+        199
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقسام الوصف المجعول علة (رافعة، أو دافعة، أو فاعلتهما)",
+          "issues": [
+            595
+          ],
+          "range_label": "[595]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "أقسام العلة باعتبار نوع الوصف (حقيقي ظاهر منضبط، أو عرفي مطرد، أو لغوي)",
+          "issues": [
+            596
+          ],
+          "range_label": "[596]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "منع التعليل بالحكمة المجردة عن وصف ضابط لها",
+          "issues": [
+            597
+          ],
+          "range_label": "[597]",
+          "expected_tatawwur_entries": 7
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "جواز تعليل الحكم الثبوتي بالعدم",
+          "issues": [
+            598
+          ],
+          "range_label": "[598]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_602_603",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 602,
+      "primary_key": "602",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 3,
+      "chapter_title": "فصل في شروط العلة",
+      "issue_numbers": [
+        602,
+        603
+      ],
+      "display_range": "[602–603]",
+      "title": "حد «الكسر» و«النقض المكسور» وعدم إبطالهما للعلة",
+      "short_title": "الكسر والنقض المكسور",
+      "mutairi_marginal_title": "حد «الكسر» اصطلاحًا • حد «النقض المكسور» وعدم إبطاله والكسر للعلة",
+      "printed_pages": [
+        201
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حد «الكسر» اصطلاحًا",
+          "issues": [
+            602
+          ],
+          "range_label": "[602]",
+          "expected_tatawwur_entries": 13
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حد «النقض المكسور» وعدم إبطاله والكسر للعلة",
+          "issues": [
+            603
+          ],
+          "range_label": "[603]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_617_618",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 617,
+      "primary_key": "617",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 5,
+      "chapter_title": "فصل في شروط الفرع",
+      "issue_numbers": [
+        617,
+        618
+      ],
+      "display_range": "[617–618]",
+      "title": "شروط الفرع الأربعة، وعدم اشتراط ثبوت حكمه بنص جملةً",
+      "short_title": "شروط الفرع الأربعة",
+      "mutairi_marginal_title": "شروط الفرع الأربعة، وانقسام القياس باعتبار وجود العلة في الفرع إلى قطعي (الأولى والمساواة) وظني (الأدون) • عدم اشتراط ثبوت حكم الفرع بنص جملةً",
+      "printed_pages": [
+        205
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "شروط الفرع الأربعة، وانقسام القياس باعتبار وجود العلة في الفرع إلى قطعي (الأولى والمساواة) وظني (الأدون)",
+          "issues": [
+            617
+          ],
+          "range_label": "[617]",
+          "expected_tatawwur_entries": 31
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم اشتراط ثبوت حكم الفرع بنص جملةً",
+          "issues": [
+            618
+          ],
+          "range_label": "[618]",
+          "expected_tatawwur_entries": 8
+        }
+      ]
+    },
+    {
+      "group_id": "grp_620_621",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 620,
+      "primary_key": "620",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 7,
+      "chapter_title": "مسالك العلة — المسلك الثاني: النص",
+      "issue_numbers": [
+        620,
+        621
+      ],
+      "display_range": "[620–621]",
+      "title": "المسلك الثاني من مسالك العلة: النص الصريح والنص الظاهر (اللام والباء)",
+      "short_title": "المسلك الثاني: النص الصريح والظاهر",
+      "mutairi_marginal_title": "المسلك الثاني من مسالك العلة: النص — القسم الأول: النص الصريح وألفاظه • القسم الثاني من النص: النص الظاهر (اللام والباء) ومجازه عند عدم قصد التعليل",
+      "printed_pages": [
+        206,
+        207
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "المسلك الثاني من مسالك العلة: النص — القسم الأول: النص الصريح وألفاظه",
+          "issues": [
+            620
+          ],
+          "range_label": "[620]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "القسم الثاني من النص: النص الظاهر (اللام والباء) ومجازه عند عدم قصد التعليل",
+          "issues": [
+            621
+          ],
+          "range_label": "[621]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_643_644",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 643,
+      "primary_key": "643",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 13,
+      "chapter_title": "فوائد في تفسير بعض ألفاظ المصطلحات الأصولية",
+      "issue_numbers": [
+        643,
+        644
+      ],
+      "display_range": "[643–644]",
+      "title": "تعريف «المناط» و«تحقيق المناط» اصطلاحًا",
+      "short_title": "المناط وتحقيق المناط",
+      "mutairi_marginal_title": "تعريف «المناط» اصطلاحًا • تعريف «تحقيق المناط» اصطلاحًا",
+      "printed_pages": [
+        218
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «المناط» اصطلاحًا",
+          "issues": [
+            643
+          ],
+          "range_label": "[643]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف «تحقيق المناط» اصطلاحًا",
+          "issues": [
+            644
+          ],
+          "range_label": "[644]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_653_654",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 653,
+      "primary_key": "653",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 14,
+      "chapter_title": "فصل في بعض مباحث القياس",
+      "issue_numbers": [
+        653,
+        654
+      ],
+      "display_range": "[653–654]",
+      "title": "كفاية النص على علة حكم الأصل في التعدي واستتباع الأصل لفرعه",
+      "short_title": "كفاية النص على العلة واستتباع الأصل لفرعه",
+      "mutairi_marginal_title": "كفاية النص على علة حكم الأصل في التعدي دون اشتراط ورود التعبد بالقياس • استتباع الأصل لفرعه (الحكم المتعدي بعلة منصوصة مراد بالنص، وبمجتهد فيها مراد بالاجتهاد)",
+      "printed_pages": [
+        220
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "كفاية النص على علة حكم الأصل في التعدي دون اشتراط ورود التعبد بالقياس",
+          "issues": [
+            653
+          ],
+          "range_label": "[653]",
+          "expected_tatawwur_entries": 17
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "استتباع الأصل لفرعه (الحكم المتعدي بعلة منصوصة مراد بالنص، وبمجتهد فيها مراد بالاجتهاد)",
+          "issues": [
+            654
+          ],
+          "range_label": "[654]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_655_657",
+      "status": "active",
+      "batch": "10",
+      "primary_issue": 655,
+      "primary_key": "655",
+      "book_index": 9,
+      "book_title": "القياس ومباحثه",
+      "chapter_index": 14,
+      "chapter_title": "فصل في بعض مباحث القياس",
+      "issue_numbers": [
+        655,
+        656,
+        657
+      ],
+      "display_range": "[655–657]",
+      "title": "جواز ثبوت كل الأحكام بنص لا بالقياس، وحكم معرفة القياس، وكونه من الدين",
+      "short_title": "ثبوت الأحكام بالنص وحكم معرفة القياس وكونه من الدين",
+      "mutairi_marginal_title": "جواز ثبوت كل الأحكام بنص من الشارع لا بالقياس • حكم معرفة القياس (فرض كفاية، ويكون فرض عين على بعض المجتهدين) • كون القياس من الدين ومتعبدًا به",
+      "printed_pages": [
+        220
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "جواز ثبوت كل الأحكام بنص من الشارع لا بالقياس",
+          "issues": [
+            655
+          ],
+          "range_label": "[655]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حكم معرفة القياس (فرض كفاية، ويكون فرض عين على بعض المجتهدين)",
+          "issues": [
+            656
+          ],
+          "range_label": "[656]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "كون القياس من الدين ومتعبدًا به",
+          "issues": [
+            657
+          ],
+          "range_label": "[657]",
+          "expected_tatawwur_entries": 3
         }
       ]
     }

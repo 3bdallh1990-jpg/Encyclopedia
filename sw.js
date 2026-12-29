@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v34';
+const CACHE_NAME = 'encyclopedia-v35';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
