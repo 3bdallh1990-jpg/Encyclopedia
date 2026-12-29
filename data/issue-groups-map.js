@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -5050,6 +5050,505 @@
           ],
           "range_label": "[488]",
           "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_494_497",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 494,
+      "primary_key": "494",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 6,
+      "chapter_title": "باب في المطلق والمقيد",
+      "issue_numbers": [
+        494,
+        495,
+        496,
+        497
+      ],
+      "display_range": "[494–497]",
+      "title": "تعريف المطلق والمقيَّد واجتماعهما باعتبارين وجريان أحكام العام والخاص عليهما",
+      "short_title": "تعريف المطلق والمقيَّد وأحكامهما",
+      "mutairi_marginal_title": "حد المطلق • حد المقيد • اجتماع الإطلاق والمقيد في لفظ • ما ذكر في العام والخاص جار على المطلق والمقيد",
+      "printed_pages": [
+        168
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف المطلق اصطلاحًا",
+          "issues": [
+            494
+          ],
+          "range_label": "[494]",
+          "expected_tatawwur_entries": 18
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف المقيَّد اصطلاحًا",
+          "issues": [
+            495
+          ],
+          "range_label": "[495]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "جواز اجتماع الإطلاق والتقييد في لفظ واحد باعتبارين",
+          "issues": [
+            496
+          ],
+          "range_label": "[496]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "جريان أحكام العام والخاص على المطلق والمقيد",
+          "issues": [
+            497
+          ],
+          "range_label": "[497]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_500_501",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 500,
+      "primary_key": "500",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 6,
+      "chapter_title": "باب في المطلق والمقيد",
+      "issue_numbers": [
+        500,
+        501
+      ],
+      "display_range": "[500–501]",
+      "title": "شرط حمل المطلق على المقيد وحمل الأسماء المطلقة في الإثبات على الكامل السليم",
+      "short_title": "شرط حمل المطلق على المقيد وحمله على الكامل",
+      "mutairi_marginal_title": "محل حمل المطلق على المقيد • ما يتناوله المطلق من الأسماء",
+      "printed_pages": [
+        169,
+        170
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "شرط حمل المطلق على المقيد (ألا يستلزم تأخير البيان عن وقت الحاجة)",
+          "issues": [
+            500
+          ],
+          "range_label": "[500]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "ما يتناوله المطلق من الأسماء في الإثبات (الحمل على الكامل السليم)",
+          "issues": [
+            501
+          ],
+          "range_label": "[501]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_503_505",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 503,
+      "primary_key": "503",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 7,
+      "chapter_title": "باب في المجمل",
+      "issue_numbers": [
+        503,
+        504,
+        505
+      ],
+      "display_range": "[503–505]",
+      "title": "تعريف المجمل لغةً واصطلاحاً وحكمه ووقوعه في الكتاب والسنة",
+      "short_title": "تعريف المجمل وحكمه ووقوعه",
+      "mutairi_marginal_title": "المجمل لغة واصطلاحًا • حكم المجمل • ورود المجمل في الوحيين",
+      "printed_pages": [
+        171
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف المجمل لغةً واصطلاحًا",
+          "issues": [
+            503
+          ],
+          "range_label": "[503]",
+          "expected_tatawwur_entries": 15
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حكم المجمل (التوقف على البيان الخارجي)",
+          "issues": [
+            504
+          ],
+          "range_label": "[504]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "وقوع المجمل في الكتاب والسنة",
+          "issues": [
+            505
+          ],
+          "range_label": "[505]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_508_509",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 508,
+      "primary_key": "508",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 7,
+      "chapter_title": "باب في المجمل",
+      "issue_numbers": [
+        508,
+        509
+      ],
+      "display_range": "[508–509]",
+      "title": "إجمال اللفظ المتردد وترتيب مراتب الحمل بتقديم الحقيقة الشرعية فالعرفية فاللغوية",
+      "short_title": "ترتيب مراتب الحمل وتقديم الحقيقة الشرعية",
+      "mutairi_marginal_title": "اللفظ المستعمل تارة فيما يفيد معنى وأخرى لمعنيين • ما له محمل لغوي ومحمل في حكم شرعي ليس بمجمل / لا إجمال فيما له مسمى لغوي ومسمى شرعي / مراتب الحمل عند تعذر الحمل على الشرعي",
+      "printed_pages": [
+        172,
+        173
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "إجمال اللفظ المستعمل تارة لمعنى وأخرى لمعنيين بلا ظهور",
+          "issues": [
+            508
+          ],
+          "range_label": "[508]",
+          "expected_tatawwur_entries": 13
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تقديم المحمل والحقيقة الشرعيين وترتيب مراتب الحمل عند تعذره",
+          "issues": [
+            509
+          ],
+          "range_label": "[509]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_510_514",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 510,
+      "primary_key": "510",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 8,
+      "chapter_title": "باب في المبين",
+      "issue_numbers": [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      "display_range": "[510–514]",
+      "title": "تعريف المبيَّن وأقسامه وإطلاقات البيان الثلاثة وتعريفه وحكمه",
+      "short_title": "تعريف المبيَّن وإطلاقات البيان وحكمه",
+      "mutairi_marginal_title": "المبين اصطلاحًا • أقسام المبين • البيان له ثلاثة إطلاقات • تعريف «البيان» بالنظر إلى كل إطلاق من إطلاقاته الثلاثة • حكم البيان",
+      "printed_pages": [
+        174,
+        175
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف المبيَّن اصطلاحًا",
+          "issues": [
+            510
+          ],
+          "range_label": "[510]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "أقسام المبيَّن (المفرد والمركب والفعل)",
+          "issues": [
+            511
+          ],
+          "range_label": "[511]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "إطلاقات لفظ «البيان» الثلاثة",
+          "issues": [
+            512
+          ],
+          "range_label": "[512]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "تعريف «البيان» بالنظر إلى كل إطلاق من إطلاقاته الثلاثة",
+          "issues": [
+            513
+          ],
+          "range_label": "[513]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 5,
+          "id": "axis_5",
+          "title": "حكم البيان ووجوبه لما أُريد فهمه",
+          "issues": [
+            514
+          ],
+          "range_label": "[514]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_515_516",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 515,
+      "primary_key": "515",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 8,
+      "chapter_title": "باب في المبين",
+      "issue_numbers": [
+        515,
+        516
+      ],
+      "display_range": "[515–516]",
+      "title": "طرق حصول البيان (القول والفعل والإقرار) وتفاوتها والقاعدة العمومية فيه",
+      "short_title": "ما يحصل به البيان وتفاوت طرقه",
+      "mutairi_marginal_title": "ما يحصل به البيان • القاعدة العمومية للبيان",
+      "printed_pages": [
+        175
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "ما يحصل به البيان (القول والفعل والإقرار) وتفاوتها قوةً",
+          "issues": [
+            515
+          ],
+          "range_label": "[515]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "القاعدة العمومية في البيان الشرعي",
+          "issues": [
+            516
+          ],
+          "range_label": "[516]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_517_519",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 517,
+      "primary_key": "517",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 8,
+      "chapter_title": "باب في المبين",
+      "issue_numbers": [
+        517,
+        518,
+        519
+      ],
+      "display_range": "[517–519]",
+      "title": "توارد القول والفعل بعد المجمل وجواز كون البيان أضعف دلالةً ومغايراً في الحكم",
+      "short_title": "توارد القول والفعل في البيان ومرتبته",
+      "mutairi_marginal_title": "إذا ورد بعد المجمل قول وفعل: أ. أن يتفقا في غرض البيان / ب. أن يكون بينهما تناف • ضعف الدلالة وقوتها في البيان • مساواة البيان للمبين في الحكم وعدمه",
+      "printed_pages": [
+        175,
+        176
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "توارد الفعل والقول بعد المجمل حال اتفاقهما وحال تنافيهما",
+          "issues": [
+            517
+          ],
+          "range_label": "[517]",
+          "expected_tatawwur_entries": 18
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جواز كون البيان أضعف دلالةً من المبيَّن",
+          "issues": [
+            518
+          ],
+          "range_label": "[518]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم اشتراط مساواة البيان للمبيَّن في الحكم",
+          "issues": [
+            519
+          ],
+          "range_label": "[519]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_522_523",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 522,
+      "primary_key": "522",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 8,
+      "chapter_title": "باب في المبين",
+      "issue_numbers": [
+        522,
+        523
+      ],
+      "display_range": "[522–523]",
+      "title": "تأخير إسماع المخصِّص ووجوب اعتقاد العموم والعمل بالدليل في الحال قبل البحث عن المعارض",
+      "short_title": "تأخير إسماع المخصِّص والعمل بالعموم قبل البحث",
+      "mutairi_marginal_title": "تأخير إسماع المخصص الموجود • العمل بالعموم قبل البحث عن مخصص / العمل بالدليل قبل البحث عن معارضه",
+      "printed_pages": [
+        176
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "جواز تأخير إسماع المخصِّص الموجود",
+          "issues": [
+            522
+          ],
+          "range_label": "[522]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "وجوب اعتقاد العموم والعمل به وبالدليل في الحال قبل البحث عن المخصِّص والمعارض",
+          "issues": [
+            523
+          ],
+          "range_label": "[523]",
+          "expected_tatawwur_entries": 29
+        }
+      ]
+    },
+    {
+      "group_id": "grp_524_527",
+      "status": "active",
+      "batch": "8-b",
+      "primary_issue": 524,
+      "primary_key": "524",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 9,
+      "chapter_title": "باب في الظاهر والتأويل",
+      "issue_numbers": [
+        524,
+        525,
+        526,
+        527
+      ],
+      "display_range": "[524–527]",
+      "title": "تعريف الظاهر والتأويل المطلق والصحيح وأقسام التأويل الثلاثة",
+      "short_title": "تعريف الظاهر والتأويل الصحيح وأقسامه",
+      "mutairi_marginal_title": "الظاهر لغة واصطلاحًا • التأويل لغة واصطلاحًا • حد التأويل الصحيح • التأويل على ثلاثة أقسام",
+      "printed_pages": [
+        177
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف الظاهر لغةً واصطلاحًا",
+          "issues": [
+            524
+          ],
+          "range_label": "[524]",
+          "expected_tatawwur_entries": 25
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف التأويل لغةً واصطلاحًا",
+          "issues": [
+            525
+          ],
+          "range_label": "[525]",
+          "expected_tatawwur_entries": 8
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "تعريف التأويل الصحيح",
+          "issues": [
+            526
+          ],
+          "range_label": "[526]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "أقسام التأويل الثلاثة (القريب، والبعيد، والمتعذر)",
+          "issues": [
+            527
+          ],
+          "range_label": "[527]",
+          "expected_tatawwur_entries": 10
         }
       ]
     }
