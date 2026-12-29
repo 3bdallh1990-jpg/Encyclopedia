@@ -1,7 +1,7 @@
 {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.6.0",
-  "updated_at": "2026-12-29T11:15:00Z",
+  "version": "1.7.0",
+  "updated_at": "2026-12-29T11:55:00Z",
   "policy": {
     "rule_id": "METH-NO-OVERFRAGMENTATION-01",
     "applies_to": [
@@ -3147,6 +3147,517 @@
           ],
           "range_label": "[281]",
           "expected_tatawwur_entries": 13
+        }
+      ]
+    },
+    {
+      "group_id": "grp_308_309",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 308,
+      "primary_key": "308",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 3,
+      "chapter_title": "فصل في خبر الواحد",
+      "issue_numbers": [
+        308,
+        309
+      ],
+      "display_range": "[308–309]",
+      "title": "تعريف خبر الآحاد والخبر المستفيض المشهور وإفادته العلم النظري",
+      "short_title": "خبر الآحاد والمستفيض المشهور",
+      "mutairi_marginal_title": "تعريف خبر الآحاد • الخبر المستفيض وإفادته العلم النظري",
+      "printed_pages": [
+        113
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف خبر الآحاد",
+          "issues": [
+            308
+          ],
+          "range_label": "[308]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف الخبر المستفيض المشهور وإفادته العلم النظري",
+          "issues": [
+            309
+          ],
+          "range_label": "[309]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_310_312",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 310,
+      "primary_key": "310",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 3,
+      "chapter_title": "فصل في خبر الواحد",
+      "issue_numbers": [
+        310,
+        311,
+        312
+      ],
+      "display_range": "[310–312]",
+      "title": "إفادة غير المستفيض للظن والعمل بخبر الآحاد في أصول الديانات وعدم تكفير منكره",
+      "short_title": "إفادة غير المستفيض والعمل به في الأصول",
+      "mutairi_marginal_title": "إفادة الظن بغير المستفيض • العمل بخبر الآحاد في الديانات • منكر خبر الآحاد",
+      "printed_pages": [
+        113
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "إفادة غير المستفيض للظن وحكم ما نقله الأئمة وتُلُقّي بالقبول",
+          "issues": [
+            310
+          ],
+          "range_label": "[310]",
+          "expected_tatawwur_entries": 21
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "العمل بخبر الآحاد في أصول الديانات",
+          "issues": [
+            311
+          ],
+          "range_label": "[311]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم تكفير منكر خبر الآحاد",
+          "issues": [
+            312
+          ],
+          "range_label": "[312]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_315_316",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 315,
+      "primary_key": "315",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 3,
+      "chapter_title": "فصل في خبر الواحد",
+      "issue_numbers": [
+        315,
+        316
+      ],
+      "display_range": "[315–316]",
+      "title": "مجالات العمل بخبر الواحد في العمليات وحكم التعبد به عقلًا وسمعًا",
+      "short_title": "العمل بخبر الواحد والتعبد به",
+      "mutairi_marginal_title": "العمل بخبر الواحد في العمليات • التعبد بخبر الواحد",
+      "printed_pages": [
+        114,
+        115
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "مجالات العمل بخبر الواحد في العمليات",
+          "issues": [
+            315
+          ],
+          "range_label": "[315]",
+          "expected_tatawwur_entries": 18
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حكم التعبد بخبر الواحد عقلًا وسمعًا",
+          "issues": [
+            316
+          ],
+          "range_label": "[316]",
+          "expected_tatawwur_entries": 10
+        }
+      ]
+    },
+    {
+      "group_id": "grp_323_324",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 323,
+      "primary_key": "323",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 4,
+      "chapter_title": "فصل في الرواية",
+      "issue_numbers": [
+        323,
+        324
+      ],
+      "display_range": "[323–324]",
+      "title": "رد رواية الكاذب في الحديث وقدح الكذبة الواحدة ولو تاب",
+      "short_title": "رد رواية الكاذب وقدح الكذبة الواحدة",
+      "mutairi_marginal_title": "رواية الكاذب • الكذبة في الحديث",
+      "printed_pages": [
+        117
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "رد رواية الكاذب في الحديث ولو تديّن به",
+          "issues": [
+            323
+          ],
+          "range_label": "[323]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "قدح الكذبة الواحدة في الحديث ولو تاب الكاذب",
+          "issues": [
+            324
+          ],
+          "range_label": "[324]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_328_329",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 328,
+      "primary_key": "328",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 4,
+      "chapter_title": "فصل في الرواية",
+      "issue_numbers": [
+        328,
+        329
+      ],
+      "display_range": "[328–329]",
+      "title": "رد رواية المتساهل والمجهول بأقسامه والأوصاف التي لا تقدح في الراوي",
+      "short_title": "رواية المتساهل والمجهول والأوصاف غير القادحة",
+      "mutairi_marginal_title": "رواية المتساهل والمجهول • الأوصاف التي لا تقدح في الرواية",
+      "printed_pages": [
+        118,
+        119
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "رد رواية المتساهل والمجهول بأقسامه",
+          "issues": [
+            328
+          ],
+          "range_label": "[328]",
+          "expected_tatawwur_entries": 36
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "الأوصاف التي لا ترد بها الرواية ولا تقدح في الراوي",
+          "issues": [
+            329
+          ],
+          "range_label": "[329]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_330_331",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 330,
+      "primary_key": "330",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 5,
+      "chapter_title": "فصل في الجرح والتعديل",
+      "issue_numbers": [
+        330,
+        331
+      ],
+      "display_range": "[330–331]",
+      "title": "اشتراط ذكر السبب في الجرح دون التعديل والاكتفاء بقول الواحد فيهما",
+      "short_title": "ذكر سبب الجرح والاكتفاء بقول الواحد",
+      "mutairi_marginal_title": "شرط قبول الجرح والتضعيف • من يكفي قوله في الجرح ونحوه",
+      "printed_pages": [
+        120
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "اشتراط ذكر السبب في الجرح والتضعيف دون التعديل والتصحيح وحكم التوقف قبل التبيين",
+          "issues": [
+            330
+          ],
+          "range_label": "[330]",
+          "expected_tatawwur_entries": 25
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "الاكتفاء بقول الواحد في الجرح والتعديل والتعريف وشرطه",
+          "issues": [
+            331
+          ],
+          "range_label": "[331]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_335_337",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 335,
+      "primary_key": "335",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 5,
+      "chapter_title": "فصل في الجرح والتعديل",
+      "issue_numbers": [
+        335,
+        336,
+        337
+      ],
+      "display_range": "[335–337]",
+      "title": "تقديم الجرح على التعديل عند التعارض ومراتب التعديل وعدم قبول التعديل المبهم",
+      "short_title": "تعارض الجرح والتعديل ومراتبه والتعديل المبهم",
+      "mutairi_marginal_title": "تقديم الجرح على التعديل عند التعارض • مراتب التعديل • التعديل المبهم",
+      "printed_pages": [
+        120,
+        121
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تقديم الجرح على التعديل عند التعارض",
+          "issues": [
+            335
+          ],
+          "range_label": "[335]",
+          "expected_tatawwur_entries": 19
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "مراتب التعديل وحكم ترك العمل بالرواية والشهادة",
+          "issues": [
+            336
+          ],
+          "range_label": "[336]",
+          "expected_tatawwur_entries": 13
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم قبول التعديل على الإبهام",
+          "issues": [
+            337
+          ],
+          "range_label": "[337]",
+          "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_342_343",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 342,
+      "primary_key": "342",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 5,
+      "chapter_title": "فصل في الجرح والتعديل",
+      "issue_numbers": [
+        342,
+        343
+      ],
+      "display_range": "[342–343]",
+      "title": "حكم رواية المدلّس عن الضعفاء ورد عنعنة من كثر منه التدليس",
+      "short_title": "رواية المدلّس ورد عنعنة كثير التدليس",
+      "mutairi_marginal_title": "رواية المدلس • رد عنعنة من كثر تدليسه",
+      "printed_pages": [
+        122
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حكم رواية من عُرف بالتدليس عن الضعفاء",
+          "issues": [
+            342
+          ],
+          "range_label": "[342]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "رد عنعنة من كثر منه التدليس",
+          "issues": [
+            343
+          ],
+          "range_label": "[343]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_353_354",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 353,
+      "primary_key": "353",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 7,
+      "chapter_title": "فصل في مستند الصحابي وغيره",
+      "issue_numbers": [
+        353,
+        354
+      ],
+      "display_range": "[353–354]",
+      "title": "المراتب الثلاث الأولى من مستند غير الصحابي: قراءة الشيخ والقراءة عليه وسماعها",
+      "short_title": "مراتب مستند غير الصحابي (1–3)",
+      "mutairi_marginal_title": "قراءة الشيخ على الراوي • قراءة الراوي على الشيخ وسماعها",
+      "printed_pages": [
+        124,
+        125
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "المرتبة الأولى من مستند غير الصحابي: قراءة الشيخ على الراوي وألفاظ الأداء فيها",
+          "issues": [
+            353
+          ],
+          "range_label": "[353]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "المرتبتان الثانية والثالثة: القراءة على الشيخ بنفسه أو بغيره وألفاظ الأداء وحكم سكوت الشيخ",
+          "issues": [
+            354
+          ],
+          "range_label": "[354]",
+          "expected_tatawwur_entries": 13
+        }
+      ]
+    },
+    {
+      "group_id": "grp_367_368",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 367,
+      "primary_key": "367",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 8,
+      "chapter_title": "فصل في نقل الحديث بالمعنى",
+      "issue_numbers": [
+        367,
+        368
+      ],
+      "display_range": "[367–368]",
+      "title": "حكم حمل الصحابي ما رواه على أحد محمليه أو غير ظاهره وعدم رد خبره بمخالفته",
+      "short_title": "تفسير الصحابي للحديث ومخالفته له",
+      "mutairi_marginal_title": "حمل الصحابي الخبر وتفسيره • مخالفة الصحابي للحديث",
+      "printed_pages": [
+        130,
+        131
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حكم حمل الصحابي ما رواه على أحد محمليه وتفسيره للحديث وحكم حمله على غير ظاهره",
+          "issues": [
+            367
+          ],
+          "range_label": "[367]",
+          "expected_tatawwur_entries": 28
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم رد خبر الصحابي ولا نسخه بمخالفته لما لا يحتمل تأويلًا",
+          "issues": [
+            368
+          ],
+          "range_label": "[368]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_371_372",
+      "status": "active",
+      "batch": "6",
+      "primary_issue": 371,
+      "primary_key": "371",
+      "book_index": 5,
+      "book_title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
+      "chapter_index": 9,
+      "chapter_title": "فصل في المراسيل",
+      "issue_numbers": [
+        371,
+        372
+      ],
+      "display_range": "[371–372]",
+      "title": "تعريف المرسل اصطلاحًا وحجيته ومراسيل الصحابة وصغارهم",
+      "short_title": "تعريف المرسل وحجيته ومراسيل الصحابة",
+      "mutairi_marginal_title": "المرسل اصطلاحًا • حجية المرسل ومراسيل الصحابة",
+      "printed_pages": [
+        132
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف المرسل اصطلاحًا",
+          "issues": [
+            371
+          ],
+          "range_label": "[371]",
+          "expected_tatawwur_entries": 32
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حجية المرسل ومرسل الصحابة ومرسل صغار الصحابة",
+          "issues": [
+            372
+          ],
+          "range_label": "[372]",
+          "expected_tatawwur_entries": 2
         }
       ]
     }
