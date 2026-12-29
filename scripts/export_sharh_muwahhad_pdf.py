@@ -226,10 +226,10 @@ INTRO_BLOCKS: list[tuple[str, str]] = [
     ("p", "سار العمل في هذا الشرح على خطة علمية محكمة التُزمت في جميع أبواب الكتاب وفصوله، وهي مبنية على الأمور الآتية:"),
     ("p", "الأول: متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، واستيعاب جميع مسائله الثمانمئة والعشر كاملةً من غير إخلالٍ بحرفٍ من ألفاظ المتن، مع تفقير عباراته على نحوٍ يبرز تقسيماته وفروعه. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ — وكذا مقدمة المتن — بتمهيدٍ موجزٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول."),
     ("p", "الثاني: مراعاة الطبيعة الأصولية لكل مسألةٍ في عرض أركان شرحها من غير تكلّفٍ ولا حشو؛ وذلك على أربعة أصناف منهجية منضبطة:"),
-    ("li", "١. مسائل التعريفات والتقسيمات والمصطلحات التي لا خلاف أصولياً فيها: يُقتصر فيها على إيراد المتن المشكول وفكِّ عبارته والتمثيل له وبيان قيوده وضوابطه إن وُجدت، دون إقحام عناوين خلافٍ مصطنعة."),
-    ("li", "٢. المسائل التابعة المتصلة بغيرها: يُورد متنها المشكول وفكُّ عبارتها مع صندوقِ ربطٍ علميٍّ واضحٍ يحيل القارئ إلى المسألة المتكاملة التي يندرج تفصيلها في سياقها بعنوانها الأصولي الطبيعي."),
-    ("li", "٣. المسائل الخلافية المفردة: يُستوفى الكلام فيها عبر ستة أركانٍ متتابعة على نسق واحد: فكُّ العبارة والأمثلة وتحرير محل النزاع، ثم أقوال العلماء مع التنصيص الواضح على المعتمد في مذهب الحنابلة، ثم الأدلة والمناقشة بإفراد كل قولٍ بأدلته ووجه الدلالة والاعتراضات والأجوبة، ثم سبب الخلاف، ثم ثمرة الخلاف، ثم القيود والشروط والضوابط."),
-    ("li", "٤. المسائل الخلافية ذات الفروع: يُفكّ فيها المتن ويُحرَّر محل النزاع، ثم يُفرَد كل فرعٍ منها وحدةً علمية مستقلة بأقواله وأدلته ومناقشاته وسبب خلافه وثمرته، ثم تُختم المسألة بجمع قيودها وشروطها وضوابطها."),
+    ("li", "١. المسائل الاتفاقية والاصطلاحية والبيانية (التي لا خلاف فيها): تُعرض مباشرة كبيانٍ وتقريرٍ منهجيٍّ واحدٍ عبر إيراد المتن المشكول وفكِّ عبارته مصهوراً مع أمثلته وتطبيقاته، مع ذكر قيوده وضوابطه إن وُجدت، دون إقحام عناوين خلافٍ مصطنعة."),
+    ("li", "٢. المسائل التابعة المتصلة بغيرها: يُورد متنها المشكول وفكُّ عبارتها مصهوراً مع الأمثلة، مع صندوقِ ربطٍ علميٍّ واضحٍ يحيل القارئ إلى المسألة المتكاملة التي يندرج تفصيلها في سياقها بعنوانها الأصولي الطبيعي."),
+    ("li", "٣. المسائل الخلافية المفردة: يُستوفى الكلام فيها على نسقٍ محكم: فكُّ العبارة مصهوراً مع الأمثلة وتحرير محل النزاع، ثم أقوال العلماء مع التنصيص الواضح على المعتمد في مذهب الحنابلة، ثم الأدلة والمناقشة بإفراد كل قولٍ بأدلته ووجه الدلالة والاعتراضات والأجوبة، ثم سبب الخلاف، ثم ثمرة الخلاف، ثم القيود والشروط والضوابط."),
+    ("li", "٤. المسائل الخلافية ذات الفروع: يُفكّ فيها المتن مصهوراً مع الأمثلة، ثم يُفرَد كل فرعٍ تحت «ثانياً: فروع المسألة» بتسلسلٍ واحدٍ محكم قبل الانتقال إلى الفرع التالي: عنوان الفرع، ثم معناه، ثم تحرير محل النزاع إن احتاج إليه، ثم أقوال العلماء للخلاف الحقيقي فقط، ثم الأدلة ومناقشتها، فسبب الخلاف، فثمرته، ثم تُختم المسألة بجمع قيودها وشروطها وضوابطها."),
     ("p", "الثالث: العناية بضبط النصوص وتوثيقها؛ فكُتبت الآيات القرآنية برسم المصحف الشريف وضبطه التام مع عزوها إلى سورها وأرقام آياتها، وشُكِّل من ألفاظ الشرح والأعلام ما يُخشى فيه اللبس أو التصحيف من غير إثقالٍ للنص، وحُرِّرت العبارة بلغة عربية واضحة تجري على أسلوب أهل العلم في شروحهم، مع توثيق مادة كل مسألة في الحواشي السفلية بعزوها إلى مصادرها بالجزء والصفحة."),
     ("p", "وأسأل الله الكريم ربَّ العرش العظيم أن يتقبل هذا العمل بقبولٍ حسن، وأن يجعله خالصاً لوجهه، نافعاً لمن قرأه أو نظر فيه من طلبة العلم والباحثين، وأن يغفر لي ولوالديَّ ولمشايخي ولعلماء الإسلام الذين حفظ الله بهم هذا الدين؛ فما كان فيه من صوابٍ فمن الله وحده وبفضله وتوفيقه، وما كان فيه من خطأ أو تقصيرٍ فمن نفسي والشيطان، والله ورسوله منه بريئان."),
     ("p", "وصلى الله وسلم وبارك على نبينا محمد، وعلى آله وصحبه أجمعين، والحمد لله رب العالمين."),
@@ -628,8 +628,67 @@ AGREED_TAG_RE = re.compile(
 
 
 def group_sub_issue_branches(elements: dict) -> tuple[list[dict] | None, list[dict]]:
-    aq_list = (elements.get("aqwal_al_ulama") or {}).get("aqwal") or []
     ad_list = elements.get("adillah_wa_munaqashah") or []
+    raw_branches = elements.get("branches")
+    if isinstance(raw_branches, list) and raw_branches:
+        agreed_adillah: list[dict] = []
+        for g in ad_list:
+            if not isinstance(g, dict):
+                continue
+            raw_ol = str(g.get("opinion_label") or "").strip()
+            m_ag = AGREED_TAG_RE.match(raw_ol)
+            if m_ag:
+                g_clean = dict(g)
+                g_clean["clean_opinion_label"] = raw_ol[m_ag.end():].strip()
+                agreed_adillah.append(g_clean)
+        structured: list[dict] = []
+        for idx, b in enumerate(raw_branches, 1):
+            if not isinstance(b, dict):
+                continue
+            b_ord = int(b.get("ord") or idx)
+            is_disp = bool(b.get("is_disputed", True))
+            aq_items = []
+            if is_disp:
+                for q in (b.get("aqwal") or []):
+                    if isinstance(q, dict):
+                        qc = dict(q)
+                        qc.setdefault("clean_label", str(q.get("label") or "").strip())
+                        aq_items.append(qc)
+            ad_items = []
+            if is_disp:
+                for g in (b.get("adillah") or []):
+                    if isinstance(g, dict) and (g.get("proofs") or []):
+                        gc = dict(g)
+                        gc.setdefault("clean_opinion_label", str(g.get("opinion_label") or "").strip())
+                        ad_items.append(gc)
+            r_items = []
+            if is_disp:
+                for r in (b.get("sabab_al_khilaf") or []):
+                    if isinstance(r, dict):
+                        rc = dict(r)
+                        rc.setdefault("clean_title", str(r.get("title") or "").strip())
+                        r_items.append(rc)
+            f_items = []
+            if is_disp:
+                for fr in (b.get("thamarat_al_khilaf") or []):
+                    if isinstance(fr, dict):
+                        fc = dict(fr)
+                        fc.setdefault("clean_title", str(fr.get("title") or "").strip())
+                        f_items.append(fc)
+            structured.append({
+                "ord": b_ord,
+                "title": str(b.get("title") or "").strip(),
+                "is_disputed": is_disp,
+                "meaning": str(b.get("meaning") or "").strip(),
+                "tahrir": str(b.get("tahrir_mahall_al_niza") or "").strip() if is_disp else "",
+                "aqwal": aq_items,
+                "adillah": ad_items,
+                "reasons": r_items,
+                "fruits": f_items,
+            })
+        return (structured if structured else None), agreed_adillah
+
+    aq_list = (elements.get("aqwal_al_ulama") or {}).get("aqwal") or []
     reasons = (elements.get("sabab_al_khilaf") or {}).get("reasons") or []
     fruits = (elements.get("thamarat_al_khilaf") or {}).get("fruits") or []
 
@@ -641,7 +700,8 @@ def group_sub_issue_branches(elements: dict) -> tuple[list[dict] | None, list[di
         if b_ord is None:
             continue
         entry = branches.setdefault(b_ord, {
-            "ord": b_ord, "title": "", "aqwal": [], "adillah": [], "reasons": [], "fruits": [],
+            "ord": b_ord, "title": "", "is_disputed": True, "meaning": "", "tahrir": "",
+            "aqwal": [], "adillah": [], "reasons": [], "fruits": [],
         })
         if b_ttl and len(b_ttl) > len(entry["title"]):
             entry["title"] = b_ttl
@@ -653,7 +713,7 @@ def group_sub_issue_branches(elements: dict) -> tuple[list[dict] | None, list[di
         return None, []
 
     ordered_ords = sorted(branches.keys())
-    agreed_adillah: list[dict] = []
+    agreed_adillah = []
 
     for g in ad_list:
         if not isinstance(g, dict):
@@ -814,10 +874,12 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
 \renewcommand{{\footnotesize}}{{\fontsize{{12pt}}{{17.2pt}}\selectfont}}
 \setlength{{\parindent}}{{0.5cm}}
 \setlength{{\parskip}}{{2.5pt}}
-\widowpenalty=10000
-\clubpenalty=10000
-\interfootnotelinepenalty=10000
-\setlength{{\skip\footins}}{{11pt plus 4pt minus 2pt}}
+\widowpenalty=300
+\clubpenalty=300
+\displaywidowpenalty=300
+\interfootnotelinepenalty=500
+\raggedbottom
+\setlength{{\skip\footins}}{{10pt plus 4pt minus 2pt}}
 \emergencystretch=1.8em
 \tolerance=1200
 
@@ -1026,7 +1088,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
 }}
 
 \newcommand{{\memberhdr}}[1]{{%
-  \safeneedspace{{7\baselineskip}}\par\vspace{{5pt}}%
+  \safeneedspace{{4.2\baselineskip}}\par\vspace{{5pt}}%
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 
@@ -1043,11 +1105,11 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
 }}
 
 \newcommand{{\elemh}}[1]{{%
-  \safeneedspace{{8\baselineskip}}\par\vspace{{6pt}}%
+  \safeneedspace{{4.2\baselineskip}}\par\vspace{{6pt}}%
   \flushrighthdr{{\bfseries\fontsize{{14.2pt}}{{21.5pt}}\selectfont}}{{burgundy}}{{#1}}%
 }}
 \newcommand{{\elemsubhwide}}[1]{{%
-  \safeneedspace{{8.5\baselineskip}}\par\vspace{{5pt}}%
+  \safeneedspace{{4.0\baselineskip}}\par\vspace{{5pt}}%
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{20.5pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\elemsubhfirst}}[1]{{%
@@ -1055,11 +1117,11 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{20.5pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\elemsubh}}[1]{{%
-  \safeneedspace{{6\baselineskip}}\par\vspace{{4.5pt}}%
+  \safeneedspace{{3.5\baselineskip}}\par\vspace{{4.5pt}}%
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{20.5pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\qawlhdr}}[1]{{%
-  \safeneedspace{{5.5\baselineskip}}\par\vspace{{4.5pt}}%
+  \safeneedspace{{3.5\baselineskip}}\par\vspace{{4.5pt}}%
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\qawlhdrfirst}}[1]{{%
@@ -1067,7 +1129,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{inkblack}}{{#1}}%
 }}
 \newcommand{{\proofgrph}}[1]{{%
-  \safeneedspace{{5.5\baselineskip}}\par\vspace{{5pt}}%
+  \safeneedspace{{3.5\baselineskip}}\par\vspace{{5pt}}%
   \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{darkburgundy}}{{#1}}%
 }}
 \newcommand{{\proofgrphfirst}}[1]{{%
@@ -1349,11 +1411,10 @@ def _render_six_pillars_tex(
         )
 
     fakk_paras = split_clean_paragraphs(fws.get("fakk_al_ibarah") or "")
-    amthilah = [ex for ex in (fws.get("amthilah") or []) if ex]
-    tahrir_paras = [] if is_fakk_or_merged else split_clean_paragraphs(fws.get("tahrir_mahall_al_niza") or "")
 
     if is_fakk_or_merged:
         branches, agreed_adillah = None, []
+        tahrir_paras: list[str] = []
         aqwal_list: list[dict] = []
         full_muatamad = ""
         active_adillah: list[dict] = []
@@ -1363,16 +1424,17 @@ def _render_six_pillars_tex(
         fruits: list[dict] = []
     else:
         branches, agreed_adillah = group_sub_issue_branches(elements)
-        aqwal_list = [q for q in (aq.get("aqwal") or []) if isinstance(q, dict)]
-        full_muatamad = str(aq.get("muatamad") or "").strip()
-        active_adillah = [g for g in adillah if isinstance(g, dict) and (g.get("proofs") or [])]
-        sabab_sum = split_clean_paragraphs(sabab.get("summary") or "")
-        reasons = [r for r in (sabab.get("reasons") or []) if isinstance(r, dict)]
-        tham_sum = split_clean_paragraphs(thamarat.get("summary") or "")
-        fruits = [fr for fr in (thamarat.get("fruits") or []) if isinstance(fr, dict)]
+        tahrir_paras = [] if branches else split_clean_paragraphs(fws.get("tahrir_mahall_al_niza") or "")
+        aqwal_list = [] if branches else [q for q in (aq.get("aqwal") or []) if isinstance(q, dict)]
+        full_muatamad = "" if branches else str(aq.get("muatamad") or "").strip()
+        active_adillah = [] if branches else [g for g in adillah if isinstance(g, dict) and (g.get("proofs") or [])]
+        sabab_sum = [] if branches else split_clean_paragraphs(sabab.get("summary") or "")
+        reasons = [] if branches else [r for r in (sabab.get("reasons") or []) if isinstance(r, dict)]
+        tham_sum = [] if branches else split_clean_paragraphs(thamarat.get("summary") or "")
+        fruits = [] if branches else [fr for fr in (thamarat.get("fruits") or []) if isinstance(fr, dict)]
 
     # Determine which pillars will actually be rendered so ordinals never skip
-    has_p1 = bool(fakk_paras or amthilah or tahrir_paras or agreed_adillah)
+    has_p1 = bool(fakk_paras or tahrir_paras or agreed_adillah)
     if branches:
         present_pillars = [
             k for k, cond in (
@@ -1405,21 +1467,14 @@ def _render_six_pillars_tex(
         pillar_idx += 1
         return rf"\elemh{{{base_title}}}"
 
-    # --- Pillar 1: Fakk / Amthilah / Tahrir ---
+    # --- Pillar 1: Fakk (with examples melted inside) + Tahrir (single-dispute only) ---
     if has_p1:
-        if tahrir_paras and amthilah:
-            p1_title = "فكُّ العبارة والأمثلة وتحرير محل النزاع"
-        elif tahrir_paras:
-            p1_title = "فكُّ العبارة وتحرير محل النزاع"
-        elif amthilah:
-            p1_title = "فكُّ العبارة والتمثيل"
-        else:
-            p1_title = "فكُّ العبارة"
+        p1_title = "فكُّ العبارة وتحرير محل النزاع" if tahrir_paras else "فكُّ العبارة"
         out.append(next_elemh(p1_title))
 
-        show_fakk_subh = bool(amthilah or tahrir_paras or agreed_adillah)
+        show_fakk_subh = bool(tahrir_paras or agreed_adillah)
         has_later_text_for_fns = bool(
-            amthilah or tahrir_paras or agreed_adillah or branches
+            tahrir_paras or agreed_adillah or branches
             or aqwal_list or full_muatamad or active_adillah
             or sabab_sum or reasons or tham_sum or fruits or quyud
         )
@@ -1437,22 +1492,8 @@ def _render_six_pillars_tex(
                     suffix = ""
                 out.append(tex_inline(fp, matn_text=matn_raw, highlight_matn_quotes=True) + suffix + "\n")
 
-        if amthilah:
-            out.append(r"\elemsubh{الأمثلة:}" if fakk_paras else r"\elemsubhfirst{الأمثلة:}")
-            for idx, ex in enumerate(amthilah, 1):
-                num_ar = to_ar_num(idx)
-                if isinstance(ex, dict):
-                    t = tex_inline(ex.get("title") or "")
-                    d = tex_inline(ex.get("detail") or "")
-                    if t and d:
-                        out.append(rf"\leadlbl{{{num_ar}- {t}:}} {d}" + "\n")
-                    elif t or d:
-                        out.append(rf"\leadlbl{{{num_ar}-}} {t or d}" + "\n")
-                elif str(ex).strip():
-                    out.append(rf"\leadlbl{{{num_ar}-}} {tex_inline(str(ex))}" + "\n")
-
         if tahrir_paras:
-            out.append(r"\elemsubh{تحرير محل النزاع:}" if (fakk_paras or amthilah) else r"\elemsubhfirst{تحرير محل النزاع:}")
+            out.append(r"\elemsubh{تحرير محل النزاع:}" if fakk_paras else r"\elemsubhfirst{تحرير محل النزاع:}")
             for tp in tahrir_paras:
                 out.append(tex_inline(tp) + "\n")
 
@@ -1462,26 +1503,61 @@ def _render_six_pillars_tex(
 
     # --- Dispute Pillars (Branched or Single) ---
     if branches:
-        out.append(r"\safeneedspace{11.5\baselineskip}")
+        out.append(r"\safeneedspace{4.5\baselineskip}")
         out.append(next_elemh("فروع المسألة"))
+        disputed_indices = [
+            i for i, b in enumerate(branches)
+            if b.get("is_disputed", True) and (b.get("aqwal") or b.get("adillah"))
+        ]
+        first_disp_idx = disputed_indices[0] if disputed_indices else -1
+        last_disp_idx = disputed_indices[-1] if disputed_indices else -1
+
         for b_idx, br in enumerate(branches):
             b_ord = br["ord"]
             ord_lbl = BRANCH_ORD_AR.get(b_ord, to_ar_num(b_ord))
             b_hdr = f"الفرع {ord_lbl}: {br['title']}" if br["title"] else f"الفرع {ord_lbl}"
             if b_idx > 0:
-                out.append(r"\safeneedspace{10\baselineskip}")
+                out.append(r"\safeneedspace{4.5\baselineskip}")
             out.append(r"\begin{branchbox}" + tex_inline(b_hdr) + r"\end{branchbox}")
 
-            if br["aqwal"]:
-                out.append(r"\elemsubhfirst{أقوال العلماء:}")
-                fn2 = pop_fn(2) if b_idx == 0 else ""
-                out.extend(_render_opinions_block_tex(br["aqwal"], fn2))
+            is_disp = bool(br.get("is_disputed", True)) and bool(br.get("aqwal"))
+            meaning_paras = split_clean_paragraphs(br.get("meaning") or "")
+            br_tahrir_paras = split_clean_paragraphs(br.get("tahrir") or "") if is_disp else []
+            had_sub_in_branch = False
 
+            # ب. معنى الفرع (أو التقرير المنهجي المباشر للفروع الاتفاقية والاصطلاحية)
+            if meaning_paras:
+                if is_disp:
+                    out.append(r"\elemsubhfirst{معنى الفرع:}")
+                for mp in meaning_paras:
+                    out.append(tex_inline(mp, matn_text=matn_raw, highlight_matn_quotes=True) + "\n")
+                had_sub_in_branch = True
+
+            if not is_disp:
+                continue
+
+            # ج. تحرير محل النزاع (إن احتاج إليه الفرع)
+            if br_tahrir_paras:
+                out.append(r"\elemsubh{تحرير محل النزاع:}" if had_sub_in_branch else r"\elemsubhfirst{تحرير محل النزاع:}")
+                for tp in br_tahrir_paras:
+                    out.append(tex_inline(tp) + "\n")
+                had_sub_in_branch = True
+
+            # د. أقوال العلماء في هذا الفرع (للخلاف الحقيقي فقط)
+            if br["aqwal"]:
+                out.append(r"\elemsubh{أقوال العلماء:}" if had_sub_in_branch else r"\elemsubhfirst{أقوال العلماء:}")
+                fn2 = pop_fn(2) if b_idx == first_disp_idx else ""
+                out.extend(_render_opinions_block_tex(br["aqwal"], fn2))
+                had_sub_in_branch = True
+
+            # هـ. أدلة العلماء في هذا الفرع مع مناقشتها
             if br["adillah"]:
                 out.append(r"\elemsubhwide{الأدلة والمناقشة:}")
-                fn3 = pop_fn(3) if b_idx == len(branches) - 1 else ""
+                fn3 = pop_fn(3) if b_idx == last_disp_idx else ""
                 out.extend(_render_adillah_block_tex(br["adillah"], fn3))
+                had_sub_in_branch = True
 
+            # و. سبب الخلاف
             if br["reasons"]:
                 out.append(r"\elemsubh{سبب الخلاف:}")
                 multi_r = len(br["reasons"]) > 1
@@ -1493,6 +1569,7 @@ def _render_six_pillars_tex(
                     head = f"{prefix}{ttl}" + (f" ({cat})" if cat else "")
                     out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
+            # ز. ثمرة الخلاف
             if br["fruits"]:
                 out.append(r"\elemsubh{ثمرة الخلاف:}")
                 multi_f = len(br["fruits"]) > 1
@@ -1589,7 +1666,7 @@ def render_issue_810_tex(
     if is_first_in_chapter:
         out.append(r"\par\nobreak\kern 2pt\nobreak")
     else:
-        out.append(r"\safeneedspace{9\baselineskip}\par\vspace{6pt}")
+        out.append(r"\safeneedspace{4.5\baselineskip}\par\vspace{6pt}")
 
     # Natural usuli issue title in TOC & bookmarks (zero mechanical [N] prefix)
     if include_toc:
@@ -1690,7 +1767,7 @@ def render_unified_group_810_tex(
     if is_first_in_chapter:
         out.append(r"\par\nobreak\kern 2pt\nobreak")
     else:
-        out.append(r"\safeneedspace{10\baselineskip}\par\vspace{6pt}")
+        out.append(r"\safeneedspace{4.5\baselineskip}\par\vspace{6pt}")
 
     if include_toc:
         out.append(r"\phantomsection")
@@ -1727,9 +1804,9 @@ def render_unified_group_810_tex(
             continue
 
         if ax_pos > 0:
-            out.append(r"\safeneedspace{10\baselineskip}\par\vspace{4pt}")
+            out.append(r"\safeneedspace{4.5\baselineskip}\par\vspace{4pt}")
         else:
-            out.append(r"\safeneedspace{9\baselineskip}")
+            out.append(r"\safeneedspace{4.2\baselineskip}")
 
         if include_toc:
             out.append(r"\phantomsection")
@@ -1805,16 +1882,13 @@ def render_matn_intro_three_sections_tex(
 ) -> str:
     """Render مقدمة المتن cleanly divided into 3 structured sections:
     (أ) البسملة والحمدلة وما يتعلق بهما
-    (ب) مختصر التحرير واصطلاحه
+    (ب) مختصر التحرير واصطلاحه (تقرير منهجي مباشر دون قالب خلاف مصطنع)
     (ج) مقدمة وتعريف أصول الفقه (issues 1-12)
     """
     parts_list = intro_doc.get("parts") or []
     el = intro_doc.get("elements") or {}
     fws = el.get("fakk_wa_surah") or {}
-    aq = el.get("aqwal_al_ulama") or {}
     adillah = el.get("adillah_wa_munaqashah") or []
-    sabab = el.get("sabab_al_khilaf") or {}
-    thamarat = el.get("thamarat_al_khilaf") or {}
     quyud = el.get("quyud_wa_shurut") or []
     cits = (intro_doc.get("documentation") or {}).get("citations") or []
 
@@ -1830,85 +1904,86 @@ def render_matn_intro_three_sections_tex(
     )
     fakk_1, fakk_2 = fakk_all[:split_fakk_idx], fakk_all[split_fakk_idx:]
 
-    amth_all = [x for x in (fws.get("amthilah") or []) if x]
-    split_amth_idx = next(
-        (i for i, x in enumerate(amth_all) if isinstance(x, dict) and "المتحقّق" in str(x.get("title") or "")),
-        min(9, len(amth_all)),
-    )
-    amth_1, amth_2 = amth_all[:split_amth_idx], amth_all[split_amth_idx:]
-
-    tahrir_all = split_clean_paragraphs(fws.get("tahrir_mahall_al_niza") or "")
-    split_tahrir_idx = next(
-        (i for i, p in enumerate(tahrir_all) if "الفقرة الثالثة" in p or "التعريف بالمختصر" in p),
-        min(2, len(tahrir_all)),
-    )
-    tahrir_1 = "\n\n".join(_strip_tahrir_bracket_hdr(p) for p in tahrir_all[:split_tahrir_idx] if _strip_tahrir_bracket_hdr(p))
-    tahrir_2 = "\n\n".join(_strip_tahrir_bracket_hdr(p) for p in tahrir_all[split_tahrir_idx:] if _strip_tahrir_bracket_hdr(p))
-
-    sec2_branch_ords = {"العاشر", "الحادي عشر"}
-    sec2_retag_map = {"العاشر": "الأول", "الحادي عشر": "الثاني"}
-
-    def _is_sec2_tagged(s: str) -> bool:
-        m = BRANCH_TAG_RE.match(str(s or ""))
-        return bool(m and m.group(1) in sec2_branch_ords)
-
-    aq_list = [q for q in (aq.get("aqwal") or []) if isinstance(q, dict)]
-    aq_1 = [q for q in aq_list if not _is_sec2_tagged(q.get("label") or "")]
-    aq_2 = [
-        {**q, "label": _retag_branch_label(q.get("label") or "", sec2_retag_map)}
-        for q in aq_list if _is_sec2_tagged(q.get("label") or "")
-    ]
-
-    ad_1 = [d for d in adillah if isinstance(d, dict) and not _is_sec2_tagged(d.get("opinion_label") or "")]
-    ad_2 = [
-        {**d, "opinion_label": _retag_branch_label(d.get("opinion_label") or "", sec2_retag_map)}
-        for d in adillah if isinstance(d, dict) and _is_sec2_tagged(d.get("opinion_label") or "")
-    ]
-
-    r_list = [r for r in (sabab.get("reasons") or []) if isinstance(r, dict)]
-    r_1 = [r for r in r_list if not _is_sec2_tagged(r.get("title") or "")]
-    r_2 = [
-        {**r, "title": _retag_branch_label(r.get("title") or "", sec2_retag_map)}
-        for r in r_list if _is_sec2_tagged(r.get("title") or "")
-    ]
-
-    fr_list = [fr for fr in (thamarat.get("fruits") or []) if isinstance(fr, dict)]
-    fr_1 = [fr for fr in fr_list if not _is_sec2_tagged(fr.get("title") or "")]
-    fr_2 = [
-        {**fr, "title": _retag_branch_label(fr.get("title") or "", sec2_retag_map)}
-        for fr in fr_list if _is_sec2_tagged(fr.get("title") or "")
-    ]
-
     sec1_q_idxs = {0, 1, 2, 3, 4, 5, 6, 7, 10}
     quyud_1 = [q for idx, q in enumerate(quyud) if idx in sec1_q_idxs]
     quyud_2 = [q for idx, q in enumerate(quyud) if idx not in sec1_q_idxs]
 
-    el_sec1 = {
-        "fakk_wa_surah": {
-            "matn": matn_sec1,
-            "fakk_al_ibarah": "\n\n".join(fakk_1),
-            "amthilah": amth_1,
-            "tahrir_mahall_al_niza": tahrir_1,
-        },
-        "aqwal_al_ulama": {"muatamad": "", "aqwal": aq_1},
-        "adillah_wa_munaqashah": ad_1,
-        "sabab_al_khilaf": {"found_in_sources": bool(r_1), "summary": "", "reasons": r_1},
-        "thamarat_al_khilaf": {"summary": "", "fruits": fr_1},
-        "quyud_wa_shurut": quyud_1,
-    }
-    el_sec2 = {
-        "fakk_wa_surah": {
-            "matn": matn_sec2,
-            "fakk_al_ibarah": "\n\n".join(fakk_2),
-            "amthilah": amth_2,
-            "tahrir_mahall_al_niza": tahrir_2,
-        },
-        "aqwal_al_ulama": {"muatamad": "", "aqwal": aq_2},
-        "adillah_wa_munaqashah": ad_2,
-        "sabab_al_khilaf": {"found_in_sources": bool(r_2), "summary": "", "reasons": r_2},
-        "thamarat_al_khilaf": {"summary": "", "fruits": fr_2},
-        "quyud_wa_shurut": quyud_2,
-    }
+    structured_branches = el.get("branches")
+    if isinstance(structured_branches, list) and structured_branches:
+        # Restructured intro.json: branches belong to Section 1 (real disputes 1..9);
+        # Section 2 (مختصر التحرير واصطلاحه) is pure methodological exposition (fakk_only + quyud).
+        branches_1 = [b for b in structured_branches if int(b.get("ord") or 0) <= 9]
+        agreed_ad = [
+            g for g in adillah
+            if isinstance(g, dict) and AGREED_TAG_RE.match(str(g.get("opinion_label") or "").strip())
+        ]
+        el_sec1 = {
+            "fakk_wa_surah": {
+                "matn": matn_sec1,
+                "fakk_al_ibarah": "\n\n".join(fakk_1),
+                "amthilah": [],
+                "tahrir_mahall_al_niza": "",
+            },
+            "branches": branches_1,
+            "aqwal_al_ulama": {"muatamad": "", "aqwal": []},
+            "adillah_wa_munaqashah": agreed_ad,
+            "sabab_al_khilaf": {"found_in_sources": False, "summary": "", "reasons": []},
+            "thamarat_al_khilaf": {"summary": "", "fruits": []},
+            "quyud_wa_shurut": quyud_1,
+        }
+        el_sec2 = {
+            "fakk_wa_surah": {
+                "matn": matn_sec2,
+                "fakk_al_ibarah": "\n\n".join(fakk_2),
+                "amthilah": [],
+                "tahrir_mahall_al_niza": "",
+            },
+            "aqwal_al_ulama": {"muatamad": "", "aqwal": []},
+            "adillah_wa_munaqashah": [],
+            "sabab_al_khilaf": {"found_in_sources": False, "summary": "", "reasons": []},
+            "thamarat_al_khilaf": {"summary": "", "fruits": []},
+            "quyud_wa_shurut": quyud_2,
+        }
+        sec2_cls = "fakk_only"
+    else:
+        aq = el.get("aqwal_al_ulama") or {}
+        sabab = el.get("sabab_al_khilaf") or {}
+        thamarat = el.get("thamarat_al_khilaf") or {}
+        tahrir_all = split_clean_paragraphs(fws.get("tahrir_mahall_al_niza") or "")
+        split_tahrir_idx = next(
+            (i for i, p in enumerate(tahrir_all) if "الفقرة الثالثة" in p or "التعريف بالمختصر" in p),
+            min(2, len(tahrir_all)),
+        )
+        tahrir_1 = "\n\n".join(_strip_tahrir_bracket_hdr(p) for p in tahrir_all[:split_tahrir_idx] if _strip_tahrir_bracket_hdr(p))
+        sec2_branch_ords = {"العاشر", "الحادي عشر"}
+
+        def _is_sec2_tagged(s: str) -> bool:
+            m = BRANCH_TAG_RE.match(str(s or ""))
+            return bool(m and m.group(1) in sec2_branch_ords)
+
+        aq_list = [q for q in (aq.get("aqwal") or []) if isinstance(q, dict)]
+        aq_1 = [q for q in aq_list if not _is_sec2_tagged(q.get("label") or "")]
+        ad_1 = [d for d in adillah if isinstance(d, dict) and not _is_sec2_tagged(d.get("opinion_label") or "")]
+        r_1 = [r for r in (sabab.get("reasons") or []) if isinstance(r, dict) and not _is_sec2_tagged(r.get("title") or "")]
+        fr_1 = [fr for fr in (thamarat.get("fruits") or []) if isinstance(fr, dict) and not _is_sec2_tagged(fr.get("title") or "")]
+
+        el_sec1 = {
+            "fakk_wa_surah": {"matn": matn_sec1, "fakk_al_ibarah": "\n\n".join(fakk_1), "amthilah": [], "tahrir_mahall_al_niza": tahrir_1},
+            "aqwal_al_ulama": {"muatamad": "", "aqwal": aq_1},
+            "adillah_wa_munaqashah": ad_1,
+            "sabab_al_khilaf": {"found_in_sources": bool(r_1), "summary": "", "reasons": r_1},
+            "thamarat_al_khilaf": {"summary": "", "fruits": fr_1},
+            "quyud_wa_shurut": quyud_1,
+        }
+        el_sec2 = {
+            "fakk_wa_surah": {"matn": matn_sec2, "fakk_al_ibarah": "\n\n".join(fakk_2), "amthilah": [], "tahrir_mahall_al_niza": ""},
+            "aqwal_al_ulama": {"muatamad": "", "aqwal": []},
+            "adillah_wa_munaqashah": [],
+            "sabab_al_khilaf": {"found_in_sources": False, "summary": "", "reasons": []},
+            "thamarat_al_khilaf": {"summary": "", "fruits": []},
+            "quyud_wa_shurut": quyud_2,
+        }
+        sec2_cls = "fakk_only"
 
     intro_opener_chapters = [
         {"chapter_or_fasl": "القسم الأول: البسملة والحمدلة وما يتعلق بهما"},
@@ -1918,6 +1993,14 @@ def render_matn_intro_three_sections_tex(
 
     out: list[str] = []
     out.extend(build_bab_opener_tex("مقدمة المتن", "مقدمة المتن", "مقدمة المتن", intro_opener_chapters))
+
+    matn_intro_box = render_section_intro_tex(
+        MATN_INTRO_SECTION_INTRO,
+        "تمهيد مقدمة المتن",
+        allow_term_def=False,
+    )
+    if matn_intro_box:
+        out.append(matn_intro_box)
 
     # --- Section 1: البسملة والحمدلة وما يتعلق بهما ---
     out.extend([
@@ -1940,7 +2023,7 @@ def render_matn_intro_three_sections_tex(
     ])
     if matn_sec2:
         out.extend(render_matn_box_tex(matn_sec2))
-    out.extend(_render_six_pillars_tex(el_sec2, cits, matn_sec2))
+    out.extend(_render_six_pillars_tex(el_sec2, cits, matn_sec2, classification=sec2_cls))
 
     # --- Section 3: مقدمة وتعريف أصول الفقه (Chapter 1.01, Issues 1..12) ---
     if usul_intro_chapter:
@@ -1987,6 +2070,7 @@ def render_special_section_tex(doc: dict, sec_label: str) -> str:
     title = str(doc.get("title") or sec_label).strip()
     matn_raw = str((doc.get("elements") or {}).get("fakk_wa_surah", {}).get("matn") or doc.get("text") or "").strip()
     cits = (doc.get("documentation") or {}).get("citations") or []
+    classification = str(doc.get("issue_classification") or "").strip()
 
     parent_hdr = tex_inline(title)
     out = [
@@ -1998,7 +2082,7 @@ def render_special_section_tex(doc: dict, sec_label: str) -> str:
     ]
     if matn_raw:
         out.extend(render_matn_box_tex(matn_raw))
-    out.extend(_render_six_pillars_tex(doc.get("elements") or {}, cits, matn_raw))
+    out.extend(_render_six_pillars_tex(doc.get("elements") or {}, cits, matn_raw, classification=classification))
     return "\n".join(out)
 
 

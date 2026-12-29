@@ -8205,8 +8205,43 @@ function parseSharhBranchPrefix(text) {
 }
 
 function groupSubIssueBranches(el) {
-  const aqList = ((el && el.aqwal_al_ulama) || {}).aqwal || [];
   const adList = (el && el.adillah_wa_munaqashah) || [];
+  if (el && Array.isArray(el.branches) && el.branches.length > 0) {
+    const agreedAdillah = [];
+    for (const g of adList) {
+      if (!g || typeof g !== 'object') continue;
+      const rawOl = String(g.opinion_label || '').trim();
+      const mAg = SHARH_AGREED_TAG_RX.exec(rawOl);
+      if (mAg) {
+        agreedAdillah.push({ ...g, clean_opinion_label: rawOl.slice(mAg[0].length).trim() });
+      }
+    }
+    const structured = el.branches
+      .filter(b => b && typeof b === 'object')
+      .map((b, idx) => {
+        const ord = Number(b.ord) || (idx + 1);
+        const isDisputed = b.is_disputed !== false;
+        const aqwal = isDisputed && Array.isArray(b.aqwal) ? b.aqwal.filter(x => x && typeof x === 'object') : [];
+        const adillah = isDisputed && Array.isArray(b.adillah) ? b.adillah.filter(g => g && Array.isArray(g.proofs) && g.proofs.length > 0) : [];
+        const reasons = isDisputed && Array.isArray(b.sabab_al_khilaf) ? b.sabab_al_khilaf.filter(Boolean) : [];
+        const fruits = isDisputed && Array.isArray(b.thamarat_al_khilaf) ? b.thamarat_al_khilaf.filter(Boolean) : [];
+        return {
+          ord,
+          ordName: SHARH_BRANCH_ORD_AR[ord] || String(ord),
+          title: String(b.title || '').trim(),
+          is_disputed: isDisputed,
+          meaning: String(b.meaning || '').trim(),
+          tahrir: isDisputed ? String(b.tahrir_mahall_al_niza || '').trim() : '',
+          aqwal: aqwal.map(a => ({ ...a, clean_label: a.clean_label !== undefined ? a.clean_label : (a.label || '') })),
+          adillah: adillah.map(g => ({ ...g, clean_opinion_label: g.clean_opinion_label !== undefined ? g.clean_opinion_label : (g.opinion_label || '') })),
+          reasons: reasons.map(r => ({ ...r, clean_title: r.clean_title !== undefined ? r.clean_title : (r.title || '') })),
+          fruits: fruits.map(f => ({ ...f, clean_title: f.clean_title !== undefined ? f.clean_title : (f.title || '') })),
+        };
+      });
+    return { branches: structured.length ? structured : null, agreedAdillah };
+  }
+
+  const aqList = ((el && el.aqwal_al_ulama) || {}).aqwal || [];
   const reasons = ((el && el.sabab_al_khilaf) || {}).reasons || [];
   const fruits = ((el && el.thamarat_al_khilaf) || {}).fruits || [];
 
@@ -8220,6 +8255,9 @@ function groupSubIssueBranches(el) {
         ord: parsed.ord,
         ordName: SHARH_BRANCH_ORD_AR[parsed.ord] || String(parsed.ord),
         title: '',
+        is_disputed: true,
+        meaning: '',
+        tahrir: '',
         aqwal: [],
         adillah: [],
         reasons: [],
@@ -8451,26 +8489,24 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
   const isFakkOnlyOrMerged = classification === 'fakk_only' || classification === 'merged_context';
 
   const hasFakkText = Boolean(String(e1.fakk_al_ibarah || '').trim());
-  const amthilahList = Array.isArray(e1.amthilah) ? e1.amthilah.filter(Boolean) : [];
-  const hasAmthilah = amthilahList.length > 0;
-  const hasTahrir = !isFakkOnlyOrMerged && Boolean(String(e1.tahrir_mahall_al_niza || '').trim());
-  const aqwalList = isFakkOnlyOrMerged ? [] : (Array.isArray(e2.aqwal) ? e2.aqwal.filter(x => x && typeof x === 'object') : []);
+  const grouped = isFakkOnlyOrMerged ? { branches: null, agreedAdillah: [] } : groupSubIssueBranches(el);
+  const branches = grouped.branches;
+  const agreedAdillah = grouped.agreedAdillah || [];
+  const isMultiBranch = Array.isArray(branches) && branches.length >= 1 && (Array.isArray(el.branches) || branches.length >= 2);
+  const hasTahrir = !isFakkOnlyOrMerged && !isMultiBranch && Boolean(String(e1.tahrir_mahall_al_niza || '').trim());
+  const aqwalList = (isFakkOnlyOrMerged || isMultiBranch) ? [] : (Array.isArray(e2.aqwal) ? e2.aqwal.filter(x => x && typeof x === 'object') : []);
   const hasAqwal = aqwalList.length > 0;
-  const adillahList = isFakkOnlyOrMerged ? [] : (Array.isArray(e3) ? e3.filter(g => g && Array.isArray(g.proofs) && g.proofs.length > 0) : []);
+  const adillahList = (isFakkOnlyOrMerged || isMultiBranch) ? [] : (Array.isArray(e3) ? e3.filter(g => g && Array.isArray(g.proofs) && g.proofs.length > 0) : []);
   const hasAdillah = adillahList.length > 0;
-  const sababSummary = isFakkOnlyOrMerged ? '' : String(e4.summary || '').trim();
-  const sababReasons = isFakkOnlyOrMerged ? [] : (Array.isArray(e4.reasons) ? e4.reasons.filter(Boolean) : []);
+  const sababSummary = (isFakkOnlyOrMerged || isMultiBranch) ? '' : String(e4.summary || '').trim();
+  const sababReasons = (isFakkOnlyOrMerged || isMultiBranch) ? [] : (Array.isArray(e4.reasons) ? e4.reasons.filter(Boolean) : []);
   const hasSabab = Boolean(sababSummary || sababReasons.length);
-  const thamSummary = isFakkOnlyOrMerged ? '' : String(e5.summary || '').trim();
-  const thamFruits = isFakkOnlyOrMerged ? [] : (Array.isArray(e5.fruits) ? e5.fruits.filter(Boolean) : []);
+  const thamSummary = (isFakkOnlyOrMerged || isMultiBranch) ? '' : String(e5.summary || '').trim();
+  const thamFruits = (isFakkOnlyOrMerged || isMultiBranch) ? [] : (Array.isArray(e5.fruits) ? e5.fruits.filter(Boolean) : []);
   const hasThamarat = Boolean(thamSummary || thamFruits.length);
   const quyudList = Array.isArray(e6) ? e6.filter(Boolean) : [];
   const hasQuyud = quyudList.length > 0;
 
-  const grouped = isFakkOnlyOrMerged ? { branches: null, agreedAdillah: [] } : groupSubIssueBranches(el);
-  const branches = grouped.branches;
-  const agreedAdillah = grouped.agreedAdillah || [];
-  const isMultiBranch = Array.isArray(branches) && branches.length >= 2;
   const showBranchesSection = shouldShowPillar('aqwal') || shouldShowPillar('adillah') || shouldShowPillar('sabab') || shouldShowPillar('athar');
 
   const matnBoxTitle = unit.section_kind === 'intro'
@@ -8498,28 +8534,15 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
 
   const pillarItems = [];
 
-  if (shouldShowPillar('suwar') && (hasFakkText || hasAmthilah || hasTahrir || agreedAdillah.length)) {
+  if (shouldShowPillar('suwar') && (hasFakkText || hasTahrir || agreedAdillah.length)) {
     const fakkTitleBase = hasTahrir
-      ? 'فكُّ العبارة والأمثلة وتحرير محل النزاع'
-      : (hasAmthilah ? 'فكُّ العبارة والتمثيل' : 'فكُّ العبارة وشرح ألفاظ المتن');
+      ? 'فكُّ العبارة وتحرير محل النزاع'
+      : 'فكُّ العبارة';
     const suwarBodyHtml = `
       ${hasFakkText ? `
       <div class="unified-sharh-reading-surface space-y-2" data-section-part="fakk">
-        <h4 class="unified-sharh-section-heading">فكُّ العبارة وشرح ألفاظ المتن</h4>
+        ${(hasTahrir || agreedAdillah.length) ? '<h4 class="unified-sharh-section-heading">فكُّ العبارة</h4>' : ''}
         ${formatUnifiedSharhHtml(e1.fakk_al_ibarah || '', q, { footnotes: fns, fieldKind: 'fakk', matnText })}
-      </div>` : ''}
-
-      ${hasAmthilah ? `
-      <div class="space-y-3 pt-1" data-section-part="amthilah">
-        <h4 class="unified-sharh-section-heading m-0">الأمثلة التوضيحية والتطبيقية (${amthilahList.length})</h4>
-        <div class="grid grid-cols-1 gap-3">
-          ${amthilahList.map(ex => `
-            <div class="unified-sharh-reading-surface space-y-2">
-              <div class="text-sm sm:text-base font-bold text-[var(--primary)] pb-1.5 border-b border-[var(--card-border)]">◆ ${renderUnifiedSharhTitle(ex.title || '', q, fns)}</div>
-              ${formatUnifiedSharhHtml(ex.detail || '', q, { footnotes: fns, fieldKind: 'mithal', matnText })}
-            </div>
-          `).join('')}
-        </div>
       </div>` : ''}
 
       ${hasTahrir ? `
@@ -8558,51 +8581,76 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
 
   if (isMultiBranch) {
     if (showBranchesSection) {
-      const branchesHtml = branches.map(b => `
-        <section class="sharh-branch-card" data-branch-ord="${b.ord}">
+      const branchesCountLabel = branches.length === 1
+        ? 'فرع واحد'
+        : (branches.length === 2 ? 'فرعان' : (branches.length <= 10 ? `${branches.length} فروع` : `${branches.length} فرعاً`));
+      const branchesHtml = branches.map(b => {
+        const isDisp = b.is_disputed !== false && b.aqwal.length > 0;
+        const badgeText = isDisp
+          ? `${b.aqwal.length === 2 ? 'قولان' : (b.aqwal.length <= 10 ? `${b.aqwal.length} أقوال` : `${b.aqwal.length} قولاً`)}`
+          : 'بيان وتقرير منهجي';
+        let hasPrevPart = false;
+        const partDivider = () => {
+          if (!hasPrevPart) { hasPrevPart = true; return ''; }
+          return ' pt-4 border-t border-[var(--card-border)]';
+        };
+        const meaningHtml = b.meaning ? `
+            <div class="space-y-2${partDivider()}" data-branch-part="meaning">
+              <h5 class="unified-sharh-section-heading m-0">${isDisp ? 'معنى الفرع' : 'بيان وتقرير الفرع'}</h5>
+              <div class="unified-sharh-reading-surface">
+                ${formatUnifiedSharhHtml(b.meaning, q, { footnotes: fns, fieldKind: 'branch_meaning', matnText })}
+              </div>
+            </div>` : '';
+        const tahrirHtml = (isDisp && b.tahrir) ? `
+            <div class="space-y-2${partDivider()}" data-branch-part="tahrir">
+              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">تحرير محل النزاع</h5>
+              <div class="unified-sharh-reading-surface">
+                ${formatUnifiedSharhHtml(b.tahrir, q, { footnotes: fns, fieldKind: 'tahrir', matnText })}
+              </div>
+            </div>` : '';
+        const aqwalHtml = (isDisp && shouldShowPillar('aqwal') && b.aqwal.length) ? `
+            <div class="space-y-3${partDivider()}" data-branch-part="aqwal">
+              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--success m-0">أقوال العلماء</h5>
+              ${renderSharhAqwalHtml(b.aqwal, q, fns, matnText)}
+            </div>` : '';
+        const adillahHtml = (isDisp && shouldShowPillar('adillah') && b.adillah.length) ? `
+            <div class="space-y-3${partDivider()}" data-branch-part="adillah">
+              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">الأدلة والمناقشة</h5>
+              ${renderSharhAdillahHtml(b.adillah, q, fns, matnText)}
+            </div>` : '';
+        const sababHtml = (isDisp && shouldShowPillar('sabab') && b.reasons.length) ? `
+            <div class="space-y-3${partDivider()}" data-branch-part="sabab">
+              <h5 class="unified-sharh-section-heading m-0">سبب الخلاف</h5>
+              <div class="p-3.5 sm:p-4 rounded-xl tint-chart2 border">
+                ${renderSharhReasonsListHtml(b.reasons, q, fns, matnText)}
+              </div>
+            </div>` : '';
+        const fruitsHtml = (isDisp && shouldShowPillar('athar') && b.fruits.length) ? `
+            <div class="space-y-3${partDivider()}" data-branch-part="athar">
+              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--warning m-0">ثمرة الخلاف</h5>
+              <div class="p-3.5 sm:p-4 rounded-xl tint-warning border">
+                ${renderSharhFruitsListHtml(b.fruits, q, fns, matnText)}
+              </div>
+            </div>` : '';
+        return `
+        <section class="sharh-branch-card" data-branch-ord="${b.ord}" data-branch-disputed="${isDisp ? 'true' : 'false'}">
           <header class="sharh-branch-card-header flex items-center justify-between gap-2 flex-wrap">
             <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">
               <span class="text-[var(--primary)]">الفرع ${b.ordName}${b.title ? ':' : ''}</span>
               ${b.title ? ` ${renderUnifiedSharhTitle(b.title, q, fns)}` : ''}
             </h4>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${b.aqwal.length} ${b.aqwal.length === 1 ? 'قول' : (b.aqwal.length === 2 ? 'قولان' : 'أقوال')}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${badgeText}</span>
           </header>
           <div class="p-3.5 sm:p-4 space-y-5">
-            ${(shouldShowPillar('aqwal') && b.aqwal.length) ? `
-            <div class="space-y-3" data-branch-part="aqwal">
-              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--success m-0">أقوال العلماء</h5>
-              ${renderSharhAqwalHtml(b.aqwal, q, fns, matnText)}
-            </div>` : ''}
-
-            ${(shouldShowPillar('adillah') && b.adillah.length) ? `
-            <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="adillah">
-              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--chart1 m-0">الأدلة والمناقشة</h5>
-              ${renderSharhAdillahHtml(b.adillah, q, fns, matnText)}
-            </div>` : ''}
-
-            ${(shouldShowPillar('sabab') && b.reasons.length) ? `
-            <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="sabab">
-              <h5 class="unified-sharh-section-heading m-0">سبب الخلاف</h5>
-              <div class="p-3.5 sm:p-4 rounded-xl tint-chart2 border">
-                ${renderSharhReasonsListHtml(b.reasons, q, fns, matnText)}
-              </div>
-            </div>` : ''}
-
-            ${(shouldShowPillar('athar') && b.fruits.length) ? `
-            <div class="space-y-3 pt-4 border-t border-[var(--card-border)]" data-branch-part="athar">
-              <h5 class="unified-sharh-section-heading unified-sharh-section-heading--warning m-0">ثمرة الخلاف</h5>
-              <div class="p-3.5 sm:p-4 rounded-xl tint-warning border">
-                ${renderSharhFruitsListHtml(b.fruits, q, fns, matnText)}
-              </div>
-            </div>` : ''}
+            ${meaningHtml}${tahrirHtml}${aqwalHtml}${adillahHtml}${sababHtml}${fruitsHtml}
           </div>
-        </section>
-      `).join('');
+        </section>`;
+      }).join('');
 
       pillarItems.push({
         key: 'branches',
         colorVar: '--success',
-        titleBase: `المسائل الفرعية (${branches.length} فروع مستقلة)`,
+        titleBase: `فروع المسألة (${branchesCountLabel})`,
         bodyClass: 'pillar-accordion-body space-y-5',
         bodyHtml: branchesHtml,
       });
@@ -8679,7 +8727,7 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
   const isSinglePillar = pillarItems.length === 1;
   const showControlBar = showControlBarBase && pillarItems.length >= 2;
   const controlBarLabel = isMultiBranch
-    ? `محاور المسألة وتفريعها المستقل (${branches.length} فروع — انقر على أي محور للطيّ أو الفتح):`
+    ? `محاور المسألة وفروعها المستقلة (${branches.length} ${branches.length === 1 ? 'فرع' : (branches.length === 2 ? 'فرعان' : (branches.length <= 10 ? 'فروع' : 'فرعاً'))} — انقر على أي محور للطيّ أو الفتح):`
     : (pillarItems.length === 6
       ? 'عناصر المسألة الستة (انقر على أي عنصر للطيّ أو الفتح):'
       : `محاور المسألة (${pillarItems.length} محاور — انقر على أي محور للطيّ أو الفتح):`);
@@ -8690,7 +8738,7 @@ function renderSixPillarsUnifiedBody(unit, q, isSubIssue) {
     const isOpen = isSinglePillar || item.forceOpen || shouldSharhPillarStartOpen(seqIdx);
     const badgeContent = item.badgeSymbol || (isSinglePillar ? '❖' : String(seqIdx));
     const displayTitle = (isSinglePillar && item.key === 'suwar' && !hasTahrir)
-      ? 'فكُّ العبارة والتمثيل'
+      ? 'فكُّ العبارة'
       : (item.noOrdinal || isSinglePillar
         ? item.titleBase
         : `${ORD_NAMES[seqIdx - 1] || (seqIdx + '-')}: ${item.titleBase}`);
@@ -9235,16 +9283,16 @@ function openSharhIntroModal() {
         <section class="tw-intro-sec">
           <h2 class="tw-intro-subhead">منهج العمل والمنهجية السداسية التفصيلية</h2>
           <p class="tw-intro-p">سار العمل في هذا الشرح على خطة ثابتة التُزمت في جميع أبواب الكتاب وفصوله، وهي مبنية على الأمور الآتية:</p>
-          <p class="tw-intro-p"><strong>الأول:</strong> متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، وإفراد كل مسألةٍ من مسائله الثمانمئة والعشر وحدةً مستقلةً بنصها المشكول المفقَّر وعنوانها وفروعها، مع استيعاب ألفاظ المتن كلها وشرحها بالكامل (٨١٠/٨١٠) على ما يقتضيه طبع كل مسألة — بين المسائل الخلافية المفردة والمتفرعة، والمسائل التعريفية المجرّدة التي يُكتفى فيها بفكّ العبارة والتمثيل، والمسائل المندمجة في سياق ما قبلها أو بعدها مع الربط العلمي المباشر. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ بتمهيدٍ موجزٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول.</p>
-          <p class="tw-intro-p"><strong>الثاني:</strong> استيفاء الكلام على كل مسألة مشروحة في ستة مباحث متتابعة على نسق واحد:</p>
+          <p class="tw-intro-p"><strong>الأول:</strong> متابعة متن «مختصر التحرير» على تبويبه الأصلي وترتيبه الحرفي من مقدمة المتن إلى خاتمته، وإفراد كل مسألةٍ من مسائله الثمانمئة والعشر وحدةً مستقلةً بنصها المشكول المفقَّر وعنوانها وفروعها، مع استيعاب ألفاظ المتن كلها وشرحها بالكامل (٨١٠/٨١٠) على ما يقتضيه طبع كل مسألة — بين المسائل الخلافية المفردة والمتفرعة، والمسائل الاتفاقية والاصطلاحية والبيانية التي تُعرض مباشرة كبيانٍ وتقريرٍ منهجيٍّ واحدٍ دون قالب خلافٍ مصطنع، والمسائل المندمجة في سياق ما قبلها أو بعدها مع الربط العلمي المباشر. وقد صُدِّر كل قسمٍ وبابٍ وفصلٍ بتمهيدٍ موجزٍ يعرّف القارئ بمضمونه ومحاوره ووجه ارتباط مسائله قبل الشروع في تفاصيلها، مع ذكر المعنى اللغوي والاصطلاحي لكلمة «الفصل» مرةً واحدةً عند أول فصلٍ في الكتاب، ومعنى كلمة «الباب» مرةً واحدةً عند أول بابٍ فيه دون تكرارٍ في سائر الأبواب والفصول.</p>
+          <p class="tw-intro-p"><strong>الثاني:</strong> استيفاء الكلام على كل مسألة مشروحة وفق المنهجية الهيكلية الموحدة:</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4 text-xs" style="font-family: 'Noto Naskh Arabic', serif;">
             <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
-              <div class="font-bold text-[var(--primary)] mb-1">١. فكُّ العبارة والأمثلة وتحرير محل النزاع</div>
-              <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">إيراد نص المتن مشكولاً ومميزاً، ثم فكّ عبارته كلمةً كلمةً مع إبراز ألفاظ المصنف، ثم إيراد الأمثلة، ثم تحرير محل النزاع وأدلة المسألة المتفق عليها قبل الشروع في الفروع الخلافية.</p>
+              <div class="font-bold text-[var(--primary)] mb-1">١. فكُّ العبارة (مصهوراً مع الأمثلة)</div>
+              <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">إيراد نص المتن مشكولاً ومميزاً، ثم فكّ عبارته كلمةً كلمةً مع دمج أمثلة المتن وتطبيقاتها صهراً واحداً داخل الشرح بإيجاز ووضوح، وإردافه بتحرير محل النزاع في المسائل الخلافية المفردة.</p>
             </div>
             <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
-              <div class="font-bold text-[var(--success)] mb-1">٢. المسائل الفرعية / أقوال العلماء</div>
-              <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">إفراد كل فرع خلافي كوحدة مستقلة متصلة بأقوالها وأدلتها وسبب خلافها وثمرته، مع التنصيص المختصر في ختام القول الراجح بعبارة <strong class="sharh-muatamad-inline">«وهو المعتمد في المذهب.»</strong></p>
+              <div class="font-bold text-[var(--success)] mb-1">٢. فروع المسألة / أقوال العلماء</div>
+              <p class="text-[var(--muted-foreground)] m-0 leading-relaxed">ترتيب كل فرع مستقل بتسلسلٍ واحدٍ محكم: عنوان الفرع، ثم معناه، ثم تحرير محل النزاع، ثم أقوال العلماء (للخلاف الحقيقي فقط) مع التنصيص في ختام الراجح بعبارة <strong class="sharh-muatamad-inline">«وهو المعتمد في المذهب.»</strong> ثم الأدلة ومناقشتها، فسبب الخلاف، فثمرته.</p>
             </div>
             <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
               <div class="font-bold text-[var(--chart-1)] mb-1">٣. الأدلة والمناقشة</div>
@@ -13267,12 +13315,13 @@ function formatUnitMarkdown(unit) {
         return `- **${heading}:** ${p.proof_statement}\n   - **وجه الدلالة:** ${p.wajh_al_dalalah}\n   - **المناقشة والاعتراضات والردود:** ${p.objections_and_replies}`;
       }).join('\n');
     }).join('\n\n');
+    const isMultiBranch = Boolean(branches && branches.length >= 1 && (Array.isArray(el.branches) || branches.length >= 2));
+    const hasTopTahrir = !isMultiBranch && Boolean(String(e1.tahrir_mahall_al_niza || '').trim());
     const parts = [
       `## ${unit.title}`,
       `\n### متن مختصر التحرير\n> ${e1.matn || unit.matn || ''}`,
-      `\n### أولاً: فكُّ العبارة والأمثلة وتحرير محل النزاع\n- **فكُّ العبارة:** ${e1.fakk_al_ibarah || ''}\n`
-        + ((e1.amthilah && e1.amthilah.length) ? `\n#### الأمثلة\n` + e1.amthilah.map(x => `- **${x.title}:** ${x.detail}`).join('\n') + '\n' : '')
-        + `\n- **تحرير محل النزاع:** ${e1.tahrir_mahall_al_niza || ''}`
+      `\n### أولاً: ${hasTopTahrir ? 'فكُّ العبارة وتحرير محل النزاع' : 'فكُّ العبارة'}\n${e1.fakk_al_ibarah || ''}`
+        + (hasTopTahrir ? `\n\n- **تحرير محل النزاع:** ${e1.tahrir_mahall_al_niza}` : '')
     ];
     if (agreedAdillah.length) {
       parts.push(`\n#### أدلة المسألة المتفق عليها\n` + fmtAd(agreedAdillah));
@@ -13287,24 +13336,27 @@ function formatUnitMarkdown(unit) {
         : (a.is_muatamad ? '**وهو المعتمد في المذهب.**' : '');
       return `- **${lbl} — ${a.title}**${hPart ? ` (${hPart})` : ''}: ${a.position || ''}`;
     };
-    if (branches && branches.length >= 2) {
-      parts.push(`\n### ثانياً: المسائل الفرعية`);
+    if (isMultiBranch) {
+      parts.push(`\n### ثانياً: فروع المسألة`);
       branches.forEach(b => {
+        const isDisp = b.is_disputed !== false && b.aqwal.length > 0;
         parts.push(`\n#### الفرع ${b.ordName}${b.title ? ': ' + b.title : ''}`);
-        const aqLines = b.aqwal.map((a) => fmtAqLine(a, a.clean_label || a.label)).join('\n');
+        if (b.meaning) parts.push(`**${isDisp ? 'معنى الفرع' : 'بيان وتقرير الفرع'}:**\n${b.meaning}`);
+        if (isDisp && b.tahrir) parts.push(`**تحرير محل النزاع:**\n${b.tahrir}`);
+        const aqLines = isDisp ? b.aqwal.map((a) => fmtAqLine(a, a.clean_label || a.label)).join('\n') : '';
         if (aqLines) parts.push(`**أقوال العلماء:**\n${aqLines}`);
-        if (b.adillah.length) parts.push(`**الأدلة والمناقشة:**\n` + fmtAd(b.adillah));
-        if (b.reasons.length) parts.push(`**سبب الخلاف:**\n` + b.reasons.map(r => `- **[${r.category}] ${r.clean_title || r.title}:** ${r.detail}`).join('\n'));
-        if (b.fruits.length) parts.push(`**ثمرة الخلاف:**\n` + b.fruits.map(f => `- **(${f.domain}) ${f.clean_title || f.title}:** ${f.detail}`).join('\n'));
+        if (isDisp && b.adillah.length) parts.push(`**الأدلة والمناقشة:**\n` + fmtAd(b.adillah));
+        if (isDisp && b.reasons.length) parts.push(`**سبب الخلاف:**\n` + b.reasons.map(r => `- **[${r.category}] ${r.clean_title || r.title}:** ${r.detail}`).join('\n'));
+        if (isDisp && b.fruits.length) parts.push(`**ثمرة الخلاف:**\n` + b.fruits.map(f => `- **(${f.domain}) ${f.clean_title || f.title}:** ${f.detail}`).join('\n'));
       });
-      parts.push(`\n### ثالثاً: القيود والشروط والضوابط\n` + e6.map(k => `- **[${k.type}] ${k.title}:** ${k.detail}`).join('\n'));
+      if (e6.length) parts.push(`\n### ثالثاً: القيود والشروط والضوابط\n` + e6.map(k => `- **[${k.type}] ${k.title}:** ${k.detail}`).join('\n'));
     } else {
       const aqList = e2.aqwal || [];
-      parts.push(`\n### ثانياً: أقوال العلماء\n` + aqList.map((a) => fmtAqLine(a, a.label)).join('\n'));
-      parts.push(`\n### ثالثاً: الأدلة والمناقشة\n` + fmtAd(e3));
-      parts.push(`\n### رابعاً: سبب الخلاف\n${e4.summary || ''}\n` + (e4.reasons || []).map(r => `- **[${r.category}] ${r.title}:** ${r.detail}`).join('\n'));
-      parts.push(`\n### خامساً: ثمرة الخلاف\n${e5.summary || ''}\n` + (e5.fruits || []).map(f => `- **(${f.domain}) ${f.title}:** ${f.detail}`).join('\n'));
-      parts.push(`\n### سادساً: القيود والشروط والضوابط\n` + e6.map(k => `- **[${k.type}] ${k.title}:** ${k.detail}`).join('\n'));
+      if (aqList.length) parts.push(`\n### ثانياً: أقوال العلماء\n` + aqList.map((a) => fmtAqLine(a, a.label)).join('\n'));
+      if (e3.length) parts.push(`\n### ثالثاً: الأدلة والمناقشة\n` + fmtAd(e3));
+      if (e4.summary || (e4.reasons && e4.reasons.length)) parts.push(`\n### رابعاً: سبب الخلاف\n${e4.summary || ''}\n` + (e4.reasons || []).map(r => `- **[${r.category}] ${r.title}:** ${r.detail}`).join('\n'));
+      if (e5.summary || (e5.fruits && e5.fruits.length)) parts.push(`\n### خامساً: ثمرة الخلاف\n${e5.summary || ''}\n` + (e5.fruits || []).map(f => `- **(${f.domain}) ${f.title}:** ${f.detail}`).join('\n'));
+      if (e6.length) parts.push(`\n### القيود والشروط والضوابط\n` + e6.map(k => `- **[${k.type}] ${k.title}:** ${k.detail}`).join('\n'));
     }
     if (cits.length) {
       parts.push(`\n### التوثيق والعزو المرجعي\n` + cits.map(c => `- ${c.book} (${c.vol ? 'ج' + c.vol + '، ' : ''}ص ${c.pages})`).join('\n'));

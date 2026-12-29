@@ -488,15 +488,15 @@
 
     if (meta.is_first_in_book && bookIntro && Array.isArray(bookIntro.paragraphs) && bookIntro.paragraphs.length) {
       blocks.push(`
-        <section class="sharh-book-intro-card space-y-2.5" aria-label="تمهيد القسم">
-          <div class="flex items-center gap-2 flex-wrap">
+        <details class="sharh-book-intro-card sharh-chapter-intro-disclosure space-y-2.5" aria-label="تمهيد القسم">
+          <summary class="flex items-center gap-2 flex-wrap cursor-pointer select-none">
             <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-extrabold">تمهيد القسم</span>
-            <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.book_or_bab)}</h4>
-          </div>
-          <div class="space-y-2 prose-ar">
+            <span class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">${escHtml(meta.book_or_bab)}</span>
+          </summary>
+          <div class="mt-2.5 space-y-2 prose-ar">
             ${bookIntro.paragraphs.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
           </div>
-        </section>`);
+        </details>`);
     }
 
     if (chIntro && Array.isArray(chIntro.paragraphs) && chIntro.paragraphs.length) {
@@ -509,19 +509,21 @@
              </div>`
           : '';
         blocks.push(`
-          <section class="sharh-chapter-intro-card space-y-3" aria-label="${escHtml(chLabel)}">
-            <div class="flex items-center gap-2 flex-wrap">
+          <details class="sharh-chapter-intro-card sharh-chapter-intro-disclosure space-y-3" aria-label="${escHtml(chLabel)}" open>
+            <summary class="flex items-center gap-2 flex-wrap cursor-pointer select-none">
               <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(chLabel)}</span>
-              <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">${escHtml(meta.chapter_or_fasl)}</h4>
+              <span class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">${escHtml(meta.chapter_or_fasl)}</span>
+            </summary>
+            <div class="mt-2.5 space-y-3">
+              ${termDefHtml}
+              <div class="space-y-2 prose-ar">
+                ${chIntro.paragraphs.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
+              </div>
             </div>
-            ${termDefHtml}
-            <div class="space-y-2 prose-ar">
-              ${chIntro.paragraphs.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
-            </div>
-          </section>`);
+          </details>`);
       } else {
         blocks.push(`
-          <details class="sharh-chapter-intro-disclosure" open>
+          <details class="sharh-chapter-intro-disclosure">
             <summary class="text-xs sm:text-sm">${escHtml(chLabel)}: ${escHtml(meta.chapter_or_fasl)}</summary>
             <div class="mt-2.5 space-y-2 prose-ar">
               ${chIntro.paragraphs.map(p => `<p class="sharh-intro-para text-sm">${escHtml(p)}</p>`).join('')}
