@@ -465,7 +465,7 @@
       } else if (it.lnk > 0) {
         statusBadge = '<span class="px-1.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[10px] font-semibold shrink-0" title="مُحال إلى شواهد المسألة الرئيسة">إحالة</span>';
       }
-      const pgStr = formatPagesLabel(it.pp);
+      const specialBadge = it.kind === 'intro' ? 'المقدمة' : (it.kind === 'outro' ? 'الخاتمة' : '');
 
       html += `
         <button
@@ -479,8 +479,7 @@
         >
           <div class="flex items-center justify-between gap-1.5 text-[11px]">
             <div class="flex items-center gap-1.5 min-w-0">
-              <span class="px-1.5 py-0.5 rounded ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'} font-bold font-mono shrink-0">${esc(badgeText)}</span>
-              ${pgStr ? `<span class="text-[10px] text-[var(--muted-foreground)] shrink-0">${esc(pgStr)}</span>` : ''}
+              ${specialBadge ? `<span class="px-1.5 py-0.5 rounded ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'} font-bold shrink-0">${esc(specialBadge)}</span>` : ''}
             </div>
             ${statusBadge}
           </div>
@@ -499,7 +498,7 @@
     const optionsHtml = filtered.length
       ? filtered.map(it => {
           const stLbl = it.st === 'pending' ? ' (قيد الاستكمال)' : (it.n ? ` (${it.n} نصاً)` : ' (إحالة)');
-          return `<option value="${esc(it.k)}" ${it.k === st.selKey ? 'selected' : ''}>${esc(formatKeyBadge(it))} — ${esc(it.t)}${stLbl}</option>`;
+          return `<option value="${esc(it.k)}" ${it.k === st.selKey ? 'selected' : ''}>${esc(it.t)}${stLbl}</option>`;
         }).join('')
       : '<option value="">لا توجد مسائل مطابقة</option>';
 
@@ -509,7 +508,7 @@
           <label for="twIssueSelect" class="text-xs font-bold text-[var(--primary)] shrink-0">المسألة (${filtered.length}):</label>
           <select
             id="twIssueSelect"
-            aria-label="اختيار المسألة من التسلسل [1]–[810]"
+            aria-label="اختيار المسألة"
             class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           >${optionsHtml}</select>
         </div>
@@ -555,12 +554,12 @@
 
   function navFooterHtml(prev, next) {
     return `
-      <nav aria-label="التنقل المتسلسل بين المسائل [1]–[810]" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
+      <nav aria-label="التنقل المتسلسل بين المسائل" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 mt-2 border-t border-[var(--card-border)]">
         ${prev ? `
           <button type="button" data-tw-nav-key="${esc(prev.k)}" class="w-full text-right px-4 py-3 rounded-xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition flex items-center gap-2.5 cursor-pointer">
             <span class="text-base text-[var(--primary)] font-bold shrink-0" aria-hidden="true">→</span>
             <span class="min-w-0 flex-1">
-              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">السابقة ${esc(formatKeyBadge(prev))}</span>
+              <span class="block text-[11px] font-semibold text-[var(--muted-foreground)]">السابقة</span>
               <span class="block text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">${esc(prev.t)}</span>
             </span>
           </button>
@@ -568,7 +567,7 @@
         ${next ? `
           <button type="button" data-tw-nav-key="${esc(next.k)}" class="w-full text-left px-4 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 shadow-sm transition flex items-center justify-end gap-2.5 cursor-pointer">
             <span class="min-w-0 flex-1 text-left">
-              <span class="block text-[11px] font-semibold opacity-85">التالية ${esc(formatKeyBadge(next))}</span>
+              <span class="block text-[11px] font-semibold opacity-85">التالية</span>
               <span class="block text-xs sm:text-sm font-bold truncate">${esc(next.t)}</span>
             </span>
             <span class="text-base font-bold shrink-0" aria-hidden="true">←</span>
@@ -580,9 +579,7 @@
 
   function detailHtml(x, filtered) {
     const key = String(x.key);
-    const badgeStr = formatKeyBadge(x);
-    const pgStr = formatPagesLabel(x.printed_pages);
-    const coversStr = formatCoversLabel(x.covers_issues);
+    const specialBadge = x.kind === 'intro' ? 'المقدمة' : (x.kind === 'outro' ? 'خاتمة الكتاب' : '');
     const { prev, next } = prevNextFor(key, filtered);
     const printedVol = getPrintedVolForKey(key);
 
@@ -591,11 +588,9 @@
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
           <div class="space-y-1.5 min-w-0 flex-1">
             <div class="flex items-center gap-1.5 flex-wrap text-xs">
-              <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold font-mono">${esc(badgeStr)}</span>
-              ${pgStr ? `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${esc(pgStr)}</span>` : ''}
+              ${specialBadge ? `<span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">${esc(specialBadge)}</span>` : ''}
               ${x.book_title ? `<span class="px-2 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-semibold">${esc(x.book_title)}</span>` : ''}
               ${x.chapter_title && x.kind === 'issue' ? `<span class="text-[11px] text-[var(--muted-foreground)]">${esc(x.chapter_title)}</span>` : ''}
-              ${coversStr ? `<span class="px-2 py-0.5 rounded-full tint-success border text-[var(--success)] text-[11px] font-bold">${esc(coversStr)}</span>` : ''}
             </div>
             <h3 class="text-base sm:text-lg font-extrabold leading-snug text-[var(--foreground)] m-0">${esc(x.title)}</h3>
             ${x.mutairi_marginal_title && x.mutairi_marginal_title !== x.title ? `<div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">العنوان الجانبي:</strong> ${esc(x.mutairi_marginal_title)}</div>` : ''}
@@ -614,7 +609,7 @@
           </div>
           <div class="card-actions-group flex-wrap">
             ${printedVol !== null && getPrintedLibrary().length ? `<button type="button" id="twSubVolLibBtn" class="tw-lib-sub-btn" data-vol="${printedVol}" title="فتح المكتبة المطبوعة على مجلد هذه المسألة">${SVG_VOL_ICON}<span>تحميل مجلد المسألة</span></button>` : ''}
-            <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('tatawwur/${esc(key)}', 'تطور المسألة ${esc(badgeStr)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
+            <button type="button" onclick="window.copyDeepLink && window.copyDeepLink('tatawwur/${esc(key)}', 'تطور المسألة: ${esc(x.title)}')" class="card-action-icon" title="نسخ رابط الموضع" aria-label="نسخ رابط الموضع">🔗</button>
             <button type="button" id="twCopyBtn" class="card-action-icon" title="نسخ المسألة" aria-label="نسخ المسألة">📋</button>
             <button type="button" id="twSuggestBtn" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
           </div>
@@ -636,13 +631,13 @@
           ${headerHtml}
           ${matnHtml}
           <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5 space-y-3">
-            <div class="text-sm font-bold text-[var(--foreground)]">بانتظار استكمال شواهد التطور والتحليل الرباعي للمسألة ${esc(badgeStr)}</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">بانتظار استكمال شواهد التطور والتحليل الرباعي لهذه المسألة</div>
             <p class="text-xs sm:text-sm prose-ar text-[var(--muted-foreground)] m-0 leading-relaxed">
-              أُدرجت هذه المسألة في موضعها الرقمي الدقيق ضمن التسلسل الصافي <strong class="text-[var(--foreground)]">[1]–[810]</strong> بنصها المشكول وعنوانها الجانبي، تمهيداً لإفراد شواهدها التاريخية من المصادر الحنبلية الـ ٢٤ وتحليلها الرباعي المستقل دون دمجها مع غيرها.
+              أُدرجت هذه المسألة في موضعها الدقيق بنصها المشكول وعنوانها الجانبي، تمهيداً لإفراد شواهدها التاريخية من المصادر الحنبلية الـ ٢٤ وتحليلها الرباعي المستقل دون دمجها مع غيرها.
             </p>
             <div class="flex items-center gap-2 flex-wrap pt-1 text-xs">
-              <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">عرض المسألة ${esc(badgeStr)} في الشرح الموحّد</a>
-              <a href="#shuruh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition">عرض المسألة ${esc(badgeStr)} في الشروح التسعة</a>
+              <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">عرض المسألة في الشرح الموحّد</a>
+              <a href="#shuruh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition">عرض المسألة في الشروح التسعة</a>
             </div>
           </div>
           ${navFooterHtml(prev, next)}
@@ -1788,7 +1783,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-bold flex flex-wrap items-center gap-2 m-0">
             <span>سادساً: تطور المسائل الأصولية عند الحنابلة</span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">مسائل «مختصر التحرير» [1]–[810]</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full tint-success border text-[var(--success)]">مسائل «مختصر التحرير»</span>
           </h2>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="twOpenIntroBtn" class="tw-intro-trigger-btn">
@@ -1805,7 +1800,7 @@
         </div>
 
         <div class="sec-stats-strip">
-          <span><strong>${s.total_issues || 810}</strong> مسألة ([1]–[810])</span>
+          <span><strong>${s.total_issues || 810}</strong> مسألة</span>
           <span class="sec-stats-dot">•</span>
           <span><strong>${s.covered_issues || 640}</strong> مشمولة بالشواهد</span>
           <span class="sec-stats-dot">•</span>
@@ -1834,8 +1829,8 @@
             <input
               id="twQ"
               type="search"
-              aria-label="بحث في مسائل تطور المسائل الأصولية [1]–[810]"
-              placeholder="ابحث برقم المسألة (1–810) أو في عناوين المسائل ومحل النزاع..."
+              aria-label="بحث في مسائل تطور المسائل الأصولية"
+              placeholder="ابحث في عناوين المسائل ومحل النزاع..."
               class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               value="${esc(st.q)}"
             />
@@ -1847,7 +1842,7 @@
                 aria-label="تصفية حسب المجلد المطبوع"
                 class="max-w-full min-w-0 px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
               >
-                <option value="-1" ${st.vol < 0 ? 'selected' : ''}>كل المجلدات ([1]–[810])</option>
+                <option value="-1" ${st.vol < 0 ? 'selected' : ''}>كل المجلدات</option>
                 ${volOptionsHtml}
               </select>
             ` : ''}

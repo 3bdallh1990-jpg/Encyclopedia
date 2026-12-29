@@ -109,12 +109,17 @@
     const totalChapters = books.reduce((s, b) => s + ((b.chapters && b.chapters.length) || 0), 0) || 105;
     const totalBranches = books.reduce((s, b) => s + (b.chapters || []).reduce((cs, ch) => cs + (ch.issues || []).reduce((is, x) => is + Number(x.sub_items_count || 0), 0), 0), 0);
 
+    const BOOK_ORD_AR = [
+      '', 'القسم الأول', 'القسم الثاني', 'القسم الثالث', 'القسم الرابع',
+      'القسم الخامس', 'القسم السادس', 'القسم السابع', 'القسم الثامن',
+      'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر'
+    ];
     const defs = [{
       key: 'all',
       shortLabel: 'المشجرة الجامعة',
       num: 'المتن كاملاً',
       title: 'متن «مختصر التحرير» لابن النجار الفتوحي',
-      subtitle: 'المشجرة الأصولية الجامعة للأبواب الاثني عشر والفصول المئة والخمسة [1]–[810]',
+      subtitle: 'المشجرة الأصولية الجامعة للأبواب الاثني عشر والفصول المئة والخمسة',
       accent: '#347E78',
       bookIndex: null,
       issueCount: totalIssues,
@@ -129,9 +134,9 @@
       defs.push({
         key: `book_${bi}`,
         shortLabel: b.book_or_bab,
-        num: `[${b.start_issue}]–[${b.end_issue}]`,
+        num: BOOK_ORD_AR[bi] || `القسم ${bi}`,
         title: b.book_or_bab,
-        subtitle: `المسائل [${b.start_issue}]–[${b.end_issue}] • ${fmtChapters(chCount)} • ${fmtIssues(b.issue_count)}`,
+        subtitle: fmtChapters(chCount),
         accent: SECTION_PALETTE[idx % SECTION_PALETTE.length],
         bookIndex: bi,
         bookObj: b,
@@ -155,24 +160,21 @@
       const issueNodes = issues.map(iss => {
         const num = Number(iss.issue_number);
         const brCnt = Number(iss.sub_items_count || 0);
-        const pg = Array.isArray(iss.printed_pages) && iss.printed_pages.length
-          ? (iss.printed_pages.length === 1 ? `ص ${iss.printed_pages[0]}` : `ص ${iss.printed_pages[0]}–${iss.printed_pages[iss.printed_pages.length - 1]}`)
-          : '';
         return {
           id: `iss_${num}`,
           type: 'issue',
           level: baseLevel + 1,
           accent,
           issueId: num,
-          badge: `[${num}]`,
-          pageBadge: pg,
-          title: iss.title || iss.mutairi_marginal_title || `المسألة [${num}]`,
-          fullTitle: `[${num}] ${iss.title || ''}`,
+          badge: '',
+          pageBadge: '',
+          title: iss.title || iss.mutairi_marginal_title || `مسألة`,
+          fullTitle: iss.title || '',
           marginal: iss.mutairi_marginal_title || '',
           branchCount: brCnt,
           status: iss.sharh_status || 'complete',
           matn: iss.mutairi_marginal_title ? `العنوان الجانبي: ${iss.mutairi_marginal_title}` : '',
-          breadcrumb: [...secBread, `المسألة [${num}]`],
+          breadcrumb: [...secBread, iss.title || 'مسألة'],
           children: []
         };
       });
@@ -182,7 +184,7 @@
         type: 'section',
         level: baseLevel,
         accent,
-        tag: `[${ch.start_issue}]–[${ch.end_issue}]`,
+        tag: '',
         title: ch.chapter_or_fasl,
         issueCount: issueNodes.length,
         branchCount: brTotal,

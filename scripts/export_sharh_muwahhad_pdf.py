@@ -201,7 +201,7 @@ def to_ar_num(val) -> str:
 # ---------------------------------------------------------------------------
 # Approved Introduction (Volume 1 ONLY — Zero legacy numbers, pure 810 alignment)
 # ---------------------------------------------------------------------------
-INTRO_TITLE = "مقدمة الكتاب"
+INTRO_TITLE = "المقدمة"
 INTRO_BASMALAH = "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ"
 
 INTRO_BLOCKS: list[tuple[str, str]] = [
@@ -800,8 +800,9 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
 \setotherlanguage{{english}}
 
 \newfontfamily\arabicfont[Script=Arabic,Scale=1.0,Mapping=arabicdigits]{{Amiri}}
-\newfontfamily\matnfont[Script=Arabic,Scale=1.0,FakeBold=1.35,Mapping=arabicdigits]{{Amiri Bold}}
-\newfontfamily\quranfont[Script=Arabic,Scale=1.0,Mapping=arabicdigits]{{Amiri Quran}}
+\newfontfamily\matnfont[Script=Arabic,Scale=1.0,FakeBold=1.35,Color=5E1120,Mapping=arabicdigits]{{Amiri Bold}}
+\newfontfamily\quranfont[Script=Arabic,Scale=1.0,Color=14532D,Mapping=arabicdigits]{{Amiri Quran}}
+\newfontfamily\leadfont[Script=Arabic,Scale=1.0,Color=6B1426,Mapping=arabicdigits]{{Amiri Bold}}
 \newfontfamily\ruqaafont[Script=Arabic,Scale=1.0,Mapping=arabicdigits]{{Aref Ruqaa}}
 \newfontfamily\hdrfont[Script=Arabic,Scale=1.0,Mapping=arabicdigits]{{Tajawal}}
 
@@ -922,12 +923,13 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   breakable,
   colback=matnbg,
   colframe=matnbg,
+  colupper=darkburgundy,
   boxrule=0pt,
   borderline east={{2.6pt}}{{0pt}}{{burgundy}},
   left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
   before skip=5pt, after skip=7pt,
   before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt}}\setlength{{\parfillskip}}{{0pt plus 1fil}}\setlength{{\parskip}}{{3pt}}}},
-  fontupper=\matnfont\color{{darkburgundy}}\fontsize{{15pt}}{{25.5pt}}\selectfont
+  fontupper=\matnfont\fontsize{{15pt}}{{25.5pt}}\selectfont
 }}
 
 \newtcolorbox{{parentbox}}{{
@@ -1030,9 +1032,9 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
 \newcommand{{\issuemark}}{{%
   \tikz[x=1cm,y=1cm,baseline=-0.06cm]\fill[burgundy] (0,0.095) -- (0.095,0) -- (0,-0.095) -- (-0.095,0) -- cycle;%
 }}
-\newcommand{{\quran}}[1]{{{{\quranfont\textcolor{{qurangreen}}{{#1}}}}}}
-\newcommand{{\matnquote}}[1]{{{{\matnfont\textcolor{{darkburgundy}}{{#1}}}}}}
-\newcommand{{\leadlbl}}[1]{{{{\bfseries\textcolor{{burgundy}}{{#1}}}}}}
+\newcommand{{\quran}}[1]{{{{\quranfont #1}}}}
+\newcommand{{\matnquote}}[1]{{{{\matnfont #1}}}}
+\newcommand{{\leadlbl}}[1]{{{{\leadfont #1}}}}
 
 \newcommand{{\flushrighthdr}}[3]{{%
   {{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}%
@@ -1336,11 +1338,12 @@ def _render_six_pillars_tex(
 
     # Merged-context callout box right after matnbox (natural usuli title, zero issue numbers)
     if classification == "merged_context" and merged_with_title:
+        clean_merged_title = merged_with_title.replace("«", "").replace("»", "").strip()
         out.append(
             r"\begin{mergedbox}"
             r"\textcolor{burgundy}{\bfseries سياقٌ علميٌّ متّصل:} "
             + tex_esc("تندرج هذه المسألة في سياق مسألة: ")
-            + r"{\bfseries «" + tex_inline(merged_with_title) + r"»}."
+            + r"{\bfseries «" + tex_inline(clean_merged_title) + r"»}."
             + r"\end{mergedbox}"
         )
 
@@ -1493,11 +1496,10 @@ def _render_six_pillars_tex(
                 out.append(r"\elemsubh{ثمرة الخلاف:}")
                 multi_f = len(br["fruits"]) > 1
                 for f_idx, fr in enumerate(br["fruits"], 1):
-                    dom = tex_inline(fr.get("domain") or "")
                     ttl = tex_inline(fr.get("clean_title") or fr.get("title") or "")
                     det = tex_inline(fr.get("detail") or "")
                     prefix = f"{to_ar_num(f_idx)}- " if multi_f else ""
-                    head = f"{prefix}{ttl}" + (f" [{dom}]" if dom else "")
+                    head = f"{prefix}{ttl}"
                     out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
     elif not is_fakk_or_merged:
         if aqwal_list or full_muatamad:
@@ -1530,11 +1532,10 @@ def _render_six_pillars_tex(
                 out.append(tex_inline(tp) + "\n")
             multi_f = len(fruits) > 1
             for f_idx, fr in enumerate(fruits, 1):
-                dom = tex_inline(fr.get("domain") or "")
                 ttl = tex_inline(fr.get("title") or "")
                 det = tex_inline(fr.get("detail") or "")
                 prefix = f"{to_ar_num(f_idx)}- " if multi_f else ""
-                head = f"{prefix}{ttl}" + (f" [{dom}]" if dom else "")
+                head = f"{prefix}{ttl}"
                 out.append(rf"\leadlbl{{{head}:}} {det}" + "\n")
 
     # --- Quyud wa Shurut + Any Remaining Citations (Single Merged Footnote) ---
@@ -1564,21 +1565,12 @@ def _render_six_pillars_tex(
 
 
 def format_pages_tag(pages: list[int]) -> str:
-    if not pages:
-        return ""
-    if len(pages) == 1:
-        return f"ص~{to_ar_num(pages[0])}"
-    return f"ص~{to_ar_num(min(pages))}–{to_ar_num(max(pages))}"
+    return ""
 
 
 def format_pages_tag_tex(pages: list[int]) -> str:
-    if not pages:
-        return ""
-    if len(pages) == 1:
-        num = tex_esc(to_ar_num(pages[0]))
-    else:
-        num = tex_esc(f"{to_ar_num(min(pages))}–{to_ar_num(max(pages))}")
-    return r"\mbox{\RL{(ص~" + num + r")}}"
+    # Mutairi edition matn page tags are excluded from printed output (preserved in JSON data only)
+    return ""
 
 
 def render_issue_810_tex(
@@ -1791,13 +1783,211 @@ def render_unified_group_810_tex(
     return "\n".join(out)
 
 
+def _strip_tahrir_bracket_hdr(p: str) -> str:
+    return re.sub(r"^\s*\[الفقرة\s+[^\]]+\]\s*\n?", "", str(p or "")).strip()
+
+
+def _retag_branch_label(txt: str, mapping: dict[str, str]) -> str:
+    s = str(txt or "")
+    for old_ord, new_ord in mapping.items():
+        s = re.sub(
+            rf"^(\s*\[(?:في\s+)?الفرع\s+){re.escape(old_ord)}(\b)",
+            rf"\1{new_ord}\2",
+            s,
+        )
+    return s
+
+
+def render_matn_intro_three_sections_tex(
+    intro_doc: dict,
+    usul_intro_chapter: dict | None,
+) -> str:
+    """Render مقدمة المتن cleanly divided into 3 structured sections:
+    (أ) البسملة والحمدلة وما يتعلق بهما
+    (ب) مختصر التحرير واصطلاحه
+    (ج) مقدمة وتعريف أصول الفقه (issues 1-12)
+    """
+    parts_list = intro_doc.get("parts") or []
+    el = intro_doc.get("elements") or {}
+    fws = el.get("fakk_wa_surah") or {}
+    aq = el.get("aqwal_al_ulama") or {}
+    adillah = el.get("adillah_wa_munaqashah") or []
+    sabab = el.get("sabab_al_khilaf") or {}
+    thamarat = el.get("thamarat_al_khilaf") or {}
+    quyud = el.get("quyud_wa_shurut") or []
+    cits = (intro_doc.get("documentation") or {}).get("citations") or []
+
+    matn_sec1 = str(parts_list[0].get("text") or "").strip() if len(parts_list) >= 1 else ""
+    matn_sec2 = "\n".join(
+        str(p.get("text") or "").strip() for p in parts_list[1:] if str(p.get("text") or "").strip()
+    )
+
+    fakk_all = split_clean_paragraphs(fws.get("fakk_al_ibarah") or "")
+    split_fakk_idx = next(
+        (i for i, p in enumerate(fakk_all) if "«فَهَذَا»" in p or "«فهذا»" in p),
+        min(15, len(fakk_all)),
+    )
+    fakk_1, fakk_2 = fakk_all[:split_fakk_idx], fakk_all[split_fakk_idx:]
+
+    amth_all = [x for x in (fws.get("amthilah") or []) if x]
+    split_amth_idx = next(
+        (i for i, x in enumerate(amth_all) if isinstance(x, dict) and "المتحقّق" in str(x.get("title") or "")),
+        min(9, len(amth_all)),
+    )
+    amth_1, amth_2 = amth_all[:split_amth_idx], amth_all[split_amth_idx:]
+
+    tahrir_all = split_clean_paragraphs(fws.get("tahrir_mahall_al_niza") or "")
+    split_tahrir_idx = next(
+        (i for i, p in enumerate(tahrir_all) if "الفقرة الثالثة" in p or "التعريف بالمختصر" in p),
+        min(2, len(tahrir_all)),
+    )
+    tahrir_1 = "\n\n".join(_strip_tahrir_bracket_hdr(p) for p in tahrir_all[:split_tahrir_idx] if _strip_tahrir_bracket_hdr(p))
+    tahrir_2 = "\n\n".join(_strip_tahrir_bracket_hdr(p) for p in tahrir_all[split_tahrir_idx:] if _strip_tahrir_bracket_hdr(p))
+
+    sec2_branch_ords = {"العاشر", "الحادي عشر"}
+    sec2_retag_map = {"العاشر": "الأول", "الحادي عشر": "الثاني"}
+
+    def _is_sec2_tagged(s: str) -> bool:
+        m = BRANCH_TAG_RE.match(str(s or ""))
+        return bool(m and m.group(1) in sec2_branch_ords)
+
+    aq_list = [q for q in (aq.get("aqwal") or []) if isinstance(q, dict)]
+    aq_1 = [q for q in aq_list if not _is_sec2_tagged(q.get("label") or "")]
+    aq_2 = [
+        {**q, "label": _retag_branch_label(q.get("label") or "", sec2_retag_map)}
+        for q in aq_list if _is_sec2_tagged(q.get("label") or "")
+    ]
+
+    ad_1 = [d for d in adillah if isinstance(d, dict) and not _is_sec2_tagged(d.get("opinion_label") or "")]
+    ad_2 = [
+        {**d, "opinion_label": _retag_branch_label(d.get("opinion_label") or "", sec2_retag_map)}
+        for d in adillah if isinstance(d, dict) and _is_sec2_tagged(d.get("opinion_label") or "")
+    ]
+
+    r_list = [r for r in (sabab.get("reasons") or []) if isinstance(r, dict)]
+    r_1 = [r for r in r_list if not _is_sec2_tagged(r.get("title") or "")]
+    r_2 = [
+        {**r, "title": _retag_branch_label(r.get("title") or "", sec2_retag_map)}
+        for r in r_list if _is_sec2_tagged(r.get("title") or "")
+    ]
+
+    fr_list = [fr for fr in (thamarat.get("fruits") or []) if isinstance(fr, dict)]
+    fr_1 = [fr for fr in fr_list if not _is_sec2_tagged(fr.get("title") or "")]
+    fr_2 = [
+        {**fr, "title": _retag_branch_label(fr.get("title") or "", sec2_retag_map)}
+        for fr in fr_list if _is_sec2_tagged(fr.get("title") or "")
+    ]
+
+    sec1_q_idxs = {0, 1, 2, 3, 4, 5, 6, 7, 10}
+    quyud_1 = [q for idx, q in enumerate(quyud) if idx in sec1_q_idxs]
+    quyud_2 = [q for idx, q in enumerate(quyud) if idx not in sec1_q_idxs]
+
+    el_sec1 = {
+        "fakk_wa_surah": {
+            "matn": matn_sec1,
+            "fakk_al_ibarah": "\n\n".join(fakk_1),
+            "amthilah": amth_1,
+            "tahrir_mahall_al_niza": tahrir_1,
+        },
+        "aqwal_al_ulama": {"muatamad": "", "aqwal": aq_1},
+        "adillah_wa_munaqashah": ad_1,
+        "sabab_al_khilaf": {"found_in_sources": bool(r_1), "summary": "", "reasons": r_1},
+        "thamarat_al_khilaf": {"summary": "", "fruits": fr_1},
+        "quyud_wa_shurut": quyud_1,
+    }
+    el_sec2 = {
+        "fakk_wa_surah": {
+            "matn": matn_sec2,
+            "fakk_al_ibarah": "\n\n".join(fakk_2),
+            "amthilah": amth_2,
+            "tahrir_mahall_al_niza": tahrir_2,
+        },
+        "aqwal_al_ulama": {"muatamad": "", "aqwal": aq_2},
+        "adillah_wa_munaqashah": ad_2,
+        "sabab_al_khilaf": {"found_in_sources": bool(r_2), "summary": "", "reasons": r_2},
+        "thamarat_al_khilaf": {"summary": "", "fruits": fr_2},
+        "quyud_wa_shurut": quyud_2,
+    }
+
+    intro_opener_chapters = [
+        {"chapter_or_fasl": "القسم الأول: البسملة والحمدلة وما يتعلق بهما"},
+        {"chapter_or_fasl": "القسم الثاني: مختصر التحرير واصطلاحه"},
+        {"chapter_or_fasl": "القسم الثالث: مقدمة وتعريف أصول الفقه"},
+    ]
+
+    out: list[str] = []
+    out.extend(build_bab_opener_tex("مقدمة المتن", "مقدمة المتن", "مقدمة المتن", intro_opener_chapters))
+
+    # --- Section 1: البسملة والحمدلة وما يتعلق بهما ---
+    out.extend([
+        r"\setbab{مقدمة المتن — البسملة والحمدلة}",
+        r"\phantomsection",
+        r"\addcontentsline{toc}{section}{القسم الأول: البسملة والحمدلة وما يتعلق بهما}",
+        r"\begin{parentbox}القسم الأول: البسملة والحمدلة وما يتعلق بهما\end{parentbox}",
+    ])
+    if matn_sec1:
+        out.extend(render_matn_box_tex(matn_sec1))
+    out.extend(_render_six_pillars_tex(el_sec1, cits, matn_sec1))
+
+    # --- Section 2: مختصر التحرير واصطلاحه ---
+    out.extend([
+        r"\clearpage",
+        r"\setbab{مقدمة المتن — مختصر التحرير واصطلاحه}",
+        r"\phantomsection",
+        r"\addcontentsline{toc}{section}{القسم الثاني: مختصر التحرير واصطلاحه}",
+        r"\begin{parentbox}القسم الثاني: مختصر التحرير واصطلاحه\end{parentbox}",
+    ])
+    if matn_sec2:
+        out.extend(render_matn_box_tex(matn_sec2))
+    out.extend(_render_six_pillars_tex(el_sec2, cits, matn_sec2))
+
+    # --- Section 3: مقدمة وتعريف أصول الفقه (Chapter 1.01, Issues 1..12) ---
+    if usul_intro_chapter:
+        out.extend([
+            r"\clearpage",
+            r"\setbab{مقدمة المتن — تعريف أصول الفقه ومبادئه}",
+            r"\phantomsection",
+            r"\addcontentsline{toc}{section}{القسم الثالث: مقدمة وتعريف أصول الفقه}",
+            r"\begin{parentbox}القسم الثالث: مقدمة وتعريف أصول الفقه\end{parentbox}",
+        ])
+        ch_intro_tex = render_section_intro_tex(
+            usul_intro_chapter.get("chapter_section_intro"),
+            "المقدمة",
+            allow_term_def=False,
+        )
+        if ch_intro_tex:
+            out.append(ch_intro_tex)
+        _active_groups, group_by_member = load_active_issue_groups()
+        units = group_chapter_issues(usul_intro_chapter["issues"], group_by_member)
+        for u_idx, unit in enumerate(units):
+            if unit["is_group"]:
+                out.append(
+                    render_unified_group_810_tex(
+                        unit["group"],
+                        unit["members_by_num"],
+                        include_toc=True,
+                        is_first_in_chapter=(u_idx == 0),
+                        is_last_in_chapter=(u_idx == len(units) - 1),
+                    )
+                )
+            else:
+                out.append(
+                    render_issue_810_tex(
+                        unit["issue"],
+                        include_toc=True,
+                        is_first_in_chapter=(u_idx == 0),
+                        is_last_in_chapter=(u_idx == len(units) - 1),
+                    )
+                )
+    return "\n".join(out)
+
+
 def render_special_section_tex(doc: dict, sec_label: str) -> str:
     title = str(doc.get("title") or sec_label).strip()
-    pg_tag_tex = format_pages_tag_tex(doc.get("printed_pages") or [])
     matn_raw = str((doc.get("elements") or {}).get("fakk_wa_surah", {}).get("matn") or doc.get("text") or "").strip()
     cits = (doc.get("documentation") or {}).get("citations") or []
 
-    parent_hdr = tex_inline(title) + ((" " + pg_tag_tex) if pg_tag_tex else "")
+    parent_hdr = tex_inline(title)
     out = [
         r"\clearpage",
         r"\setbab{" + tex_esc(title) + "}",
@@ -1805,10 +1995,6 @@ def render_special_section_tex(doc: dict, sec_label: str) -> str:
         r"\addcontentsline{toc}{chapter}{" + tex_esc(title) + "}",
         r"\begin{parentbox}" + parent_hdr + r"\end{parentbox}",
     ]
-    if doc.get("section_kind") == "intro" or sec_label == "مقدمة المتن":
-        intro_box = render_section_intro_tex(MATN_INTRO_SECTION_INTRO, "تمهيد مقدمة المتن", allow_term_def=False)
-        if intro_box:
-            out.append(intro_box)
     if matn_raw:
         out.extend(render_matn_box_tex(matn_raw))
     out.extend(_render_six_pillars_tex(doc.get("elements") or {}, cits, matn_raw))
@@ -1817,9 +2003,9 @@ def render_special_section_tex(doc: dict, sec_label: str) -> str:
 
 def build_intro_tex() -> str:
     out = [
-        r"\setbab{مقدمة الكتاب}",
+        r"\setbab{" + tex_esc(INTRO_TITLE) + "}",
         r"\phantomsection",
-        r"\addcontentsline{toc}{chapter}{مقدمة الكتاب}",
+        r"\addcontentsline{toc}{chapter}{" + tex_esc(INTRO_TITLE) + "}",
         r"\begin{center}",
         r"  {\ruqaafont\bfseries\fontsize{26pt}{38pt}\selectfont\textcolor{burgundy}{" + tex_esc(INTRO_TITLE) + r"}}\\[0.35cm]",
         r"  {\bfseries\fontsize{15pt}{22pt}\selectfont\textcolor{burgundy}{" + tex_esc(INTRO_BASMALAH) + r"}}",
@@ -1915,7 +2101,7 @@ def _chapter_intro_label(title: str) -> str:
     if t.startswith("باب"):
         return "تمهيد الباب"
     if t.startswith("مقدمة"):
-        return "تمهيد المقدمة"
+        return "المقدمة"
     if t.startswith("خاتمة"):
         return "تمهيد الخاتمة"
     if t.startswith("تنبيه"):
@@ -2017,14 +2203,25 @@ def build_volume_tex(
 
     if vol_spec.get("has_introduction"):
         parts.append(build_intro_tex())
+
+    # Separate Chapter 1.01 (مقدمة: مبادئ علم أصول الفقه, issues 1-12) into Section 3 of مقدمة المتن
+    # so المقدمة المنطقية starts cleanly with its 6 pure logic chapters (zero overlap on Page 52)
+    usul_intro_chapter: dict | None = None
+    remaining_chapters: list[dict] = list(vol_chapters)
     if vol_spec.get("has_matn_intro") and intro_doc:
-        parts.append(render_special_section_tex(intro_doc, "مقدمة المتن"))
+        for ch in vol_chapters:
+            if str(ch.get("chapter_key") or "").strip() == "1.01":
+                usul_intro_chapter = ch
+                break
+        if usul_intro_chapter is not None:
+            remaining_chapters = [ch for ch in vol_chapters if ch is not usul_intro_chapter]
+        parts.append(render_matn_intro_three_sections_tex(intro_doc, usul_intro_chapter))
 
     cont_map = {b["book_index"]: bool(b.get("is_continuation")) for b in vol_spec["books"]}
 
     # Group consecutive chapters by book_index
     book_groups: list[tuple[int, str, list[dict]]] = []
-    for ch in vol_chapters:
+    for ch in remaining_chapters:
         bi = ch["book_index"]
         if not book_groups or book_groups[-1][0] != bi:
             book_groups.append((bi, ch["book_or_bab"], [ch]))
