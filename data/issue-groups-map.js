@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -2674,6 +2674,469 @@
           ],
           "range_label": "[225]",
           "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_230_231",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 230,
+      "primary_key": "230",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        230,
+        231
+      ],
+      "display_range": "[230–231]",
+      "title": "المراد بلفظ «الكتاب» في عرف الأصوليين وتعريف القرآن الكريم اصطلاحاً",
+      "short_title": "المراد بالكتاب وتعريف القرآن الكريم",
+      "mutairi_marginal_title": "الكتاب عرفًا • تعريف القرآن",
+      "printed_pages": [
+        89
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "المراد بلفظ «الكتاب» في عرف الأصوليين وترادفه مع «القرآن»",
+          "issues": [
+            230
+          ],
+          "range_label": "[230]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف القرآن الكريم اصطلاحاً وبيان قيوده",
+          "issues": [
+            231
+          ],
+          "range_label": "[231]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_232_233",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 232,
+      "primary_key": "232",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        232,
+        233
+      ],
+      "display_range": "[232–233]",
+      "title": "موضوع لفظ «الكلام» حقيقةً ومجازاً وكون الكتابة كلاماً حقيقةً",
+      "short_title": "موضوع لفظ الكلام وحقيقة الكتابة",
+      "mutairi_marginal_title": "موضوع لفظ الكلام • حقيقة الكتابة",
+      "printed_pages": [
+        89
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "موضوع لفظ «الكلام» حقيقةً ومجازاً وحكم تسمية المعنى النفسي به",
+          "issues": [
+            232
+          ],
+          "range_label": "[232]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "كون «الكتابة» كلاماً حقيقةً",
+          "issues": [
+            233
+          ],
+          "range_label": "[233]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_235_237",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 235,
+      "primary_key": "235",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        235,
+        236,
+        237
+      ],
+      "display_range": "[235–237]",
+      "title": "إعجاز القرآن الكريم وتفاضله وتفاوت إعجازه",
+      "short_title": "إعجاز القرآن وتفاضله وتفاوت إعجازه",
+      "mutairi_marginal_title": "ما به يقع الإعجاز • تفاضل القرآن وثوابه • تفاوت إعجاز القرآن",
+      "printed_pages": [
+        89
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقل ما يقع به الإعجاز في القرآن الكريم",
+          "issues": [
+            235
+          ],
+          "range_label": "[235]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تفاضل بعض القرآن على بعض وتفاضل ثوابه",
+          "issues": [
+            236
+          ],
+          "range_label": "[236]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "تفاوت إعجاز القرآن الكريم",
+          "issues": [
+            237
+          ],
+          "range_label": "[237]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_239_241",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 239,
+      "primary_key": "239",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        239,
+        240,
+        241
+      ],
+      "display_range": "[239–241]",
+      "title": "القراءات السبع المتواترة ومصحف عثمان وشروط القراءة في الصلاة",
+      "short_title": "القراءات السبع ومصحف عثمان وشروط القراءة",
+      "mutairi_marginal_title": "القراءات السبع • مصحف عثمان حرف واحد • شروط ما تصح القراءة به في الصلاة",
+      "printed_pages": [
+        90
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تواتر القراءات السبع",
+          "issues": [
+            239
+          ],
+          "range_label": "[239]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "كون مصحف عثمان رضي الله عنه أحد الحروف السبعة",
+          "issues": [
+            240
+          ],
+          "range_label": "[240]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "شروط القراءة التي تصح بها الصلاة",
+          "issues": [
+            241
+          ],
+          "range_label": "[241]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_243_244",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 243,
+      "primary_key": "243",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        243,
+        244
+      ],
+      "display_range": "[243–244]",
+      "title": "المحكم والمتشابه في القرآن الكريم وأسباب التشابه",
+      "short_title": "المحكم والمتشابه وأسباب التشابه",
+      "mutairi_marginal_title": "معنى المحكم • معنى المتشابه وأسبابه",
+      "printed_pages": [
+        91
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معنى «المحكم» في القرآن الكريم",
+          "issues": [
+            243
+          ],
+          "range_label": "[243]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معنى «المتشابه» وأسبابه الثلاثة",
+          "issues": [
+            244
+          ],
+          "range_label": "[244]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_246_247",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 246,
+      "primary_key": "246",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        246,
+        247
+      ],
+      "display_range": "[246–247]",
+      "title": "ما لا يعلم تأويله إلا الله وامتناع دوام إجمال ما فيه تكليف",
+      "short_title": "ما استأثر الله بعلمه وامتناع دوام إجمال التكليف",
+      "mutairi_marginal_title": "ما ليس في القرآن وما فيه • حكم دوام الإجمال",
+      "printed_pages": [
+        91
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "إثبات وجود ما لا يعلم معناه إلا الله تعالى في القرآن",
+          "issues": [
+            246
+          ],
+          "range_label": "[246]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "امتناع دوام إجمال ما فيه تكليف",
+          "issues": [
+            247
+          ],
+          "range_label": "[247]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_250_251",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 250,
+      "primary_key": "250",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 3,
+      "chapter_title": "باب في الدليل الثاني السنة",
+      "issue_numbers": [
+        250,
+        251
+      ],
+      "display_range": "[250–251]",
+      "title": "تعريف السنة النبوية وحجيتها وتعليلها بالعصمة",
+      "short_title": "تعريف السنة النبوية وحجيتها والعصمة",
+      "mutairi_marginal_title": "السنة لغة واصطلاحًا • حجية السنة",
+      "printed_pages": [
+        92
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «السنة» لغةً واصطلاحاً وزيادة الهمّ",
+          "issues": [
+            250
+          ],
+          "range_label": "[250]",
+          "expected_tatawwur_entries": 19
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حجية السنة النبوية وتعليلها بالعصمة وتعريف العصمة",
+          "issues": [
+            251
+          ],
+          "range_label": "[251]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_254_255",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 254,
+      "primary_key": "254",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 4,
+      "chapter_title": "فصل في أفعال النبي ﷺ",
+      "issue_numbers": [
+        254,
+        255
+      ],
+      "display_range": "[254–255]",
+      "title": "أقسام أفعال النبي ﷺ الخمسة وعدم فعله المكروه لبيان الجواز",
+      "short_title": "أقسام أفعال النبي ﷺ وعدم فعله المكروه",
+      "mutairi_marginal_title": "أقسام الأفعال النبوية • لا يفعل النبي ﷺ المكروه",
+      "printed_pages": [
+        94,
+        95
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقسام أفعال النبي ﷺ الخمسة وحكم كل قسم منها",
+          "issues": [
+            254
+          ],
+          "range_label": "[254]",
+          "expected_tatawwur_entries": 45
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم فعل النبي ﷺ المكروه لبيان الجواز ودلالة فعله على نفي الكراهة والجواب عن تشبيكه بعد السهو",
+          "issues": [
+            255
+          ],
+          "range_label": "[255]",
+          "expected_tatawwur_entries": 12
+        }
+      ]
+    },
+    {
+      "group_id": "grp_264_265",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 264,
+      "primary_key": "264",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 6,
+      "chapter_title": "باب في الدليل الثالث الإجماع",
+      "issue_numbers": [
+        264,
+        265
+      ],
+      "display_range": "[264–265]",
+      "title": "من لا يُعتبر وفاقهم ولا خلافهم في الإجماع وعدم انعقاده بمخالفة واحد",
+      "short_title": "من لا يُعتبر خلافهم ومخالفة مجتهد واحد",
+      "mutairi_marginal_title": "من لا تعتبر مخالفتهم • مخالفة من يعتد بقوله",
+      "printed_pages": [
+        100
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الأصناف الخمسة الذين لا يُعتبر وفاقهم ولا خلافهم في الإجماع",
+          "issues": [
+            264
+          ],
+          "range_label": "[264]",
+          "expected_tatawwur_entries": 27
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم انعقاد الإجماع مع مخالفة مجتهد واحد",
+          "issues": [
+            265
+          ],
+          "range_label": "[265]",
+          "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_280_281",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 280,
+      "primary_key": "280",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 7,
+      "chapter_title": "فصل في بعض أحكام الإجماع",
+      "issue_numbers": [
+        280,
+        281
+      ],
+      "display_range": "[280–281]",
+      "title": "اتفاق أهل العصر الثاني على أحد قولَي الأول وعدم انعقاده بموت أرباب القول الآخر أو ردتهم",
+      "short_title": "اتفاق العصر الثاني وموت أرباب أحد القولين",
+      "mutairi_marginal_title": "حكم اتفاق العصر الثاني على أحد قولي العلماء • المذاهب لا تموت بموت أربابها",
+      "printed_pages": [
+        104
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حكم اتفاق أهل العصر الثاني على أحد قولَي أهل العصر الأول قبل استقرار الخلاف وبعده",
+          "issues": [
+            280
+          ],
+          "range_label": "[280]",
+          "expected_tatawwur_entries": 33
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم صيرورة قول الباقين إجماعاً بموت أرباب أحد القولين أو ردتهم",
+          "issues": [
+            281
+          ],
+          "range_label": "[281]",
+          "expected_tatawwur_entries": 13
         }
       ]
     }

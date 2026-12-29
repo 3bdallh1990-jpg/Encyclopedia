@@ -1,7 +1,7 @@
 {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.5.0",
-  "updated_at": "2026-12-29T10:45:00Z",
+  "version": "1.6.0",
+  "updated_at": "2026-12-29T11:15:00Z",
   "policy": {
     "rule_id": "METH-NO-OVERFRAGMENTATION-01",
     "applies_to": [
@@ -29,18 +29,35 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 1,
       "chapter_title": "مقدمة (مبادئ علم أصول الفقه)",
-      "issue_numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "issue_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
       "display_range": "[1–9]",
       "title": "مبادئ علم أصول الفقه: موضوع العلم، وتعريف «الأصل» و«الفقه» و«أصول الفقه»",
       "short_title": "مبادئ علم أصول الفقه وتعريفه وموضوعه",
       "mutairi_marginal_title": "موضوع العلم • الأصل • الفقه والفقيه • أصول الفقه والأصولي",
-      "printed_pages": [21, 22],
+      "printed_pages": [
+        21,
+        22
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "موضوع العلم وما يتوقف عليه طلبه",
-          "issues": [1, 2, 3],
+          "issues": [
+            1,
+            2,
+            3
+          ],
           "range_label": "[1–3]",
           "expected_tatawwur_entries": 15
         },
@@ -48,7 +65,10 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "تعريف «الأصل» وإطلاقاته",
-          "issues": [4, 5],
+          "issues": [
+            4,
+            5
+          ],
           "range_label": "[4–5]",
           "expected_tatawwur_entries": 14
         },
@@ -56,7 +76,10 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "تعريف «الفقه» و«الفقيه»",
-          "issues": [6, 7],
+          "issues": [
+            6,
+            7
+          ],
           "range_label": "[6–7]",
           "expected_tatawwur_entries": 21
         },
@@ -64,12 +87,17 @@
           "axis_index": 4,
           "id": "axis_4",
           "title": "تعريف «أصول الفقه» لقباً و«الأصولي»",
-          "issues": [8, 9],
+          "issues": [
+            8,
+            9
+          ],
           "range_label": "[8–9]",
           "expected_tatawwur_entries": 19
         }
       ],
-      "external_linked_issues": [10],
+      "external_linked_issues": [
+        10
+      ],
       "external_linked_target_axis": 4
     },
     {
@@ -82,18 +110,25 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 1,
       "chapter_title": "مقدمة (مبادئ علم أصول الفقه)",
-      "issue_numbers": [10, 11],
+      "issue_numbers": [
+        10,
+        11
+      ],
       "display_range": "[10–11]",
       "title": "غاية علم أصول الفقه وحكم تعلّمه وأولوية تقديمه على الفقه",
       "short_title": "غاية أصول الفقه وحكم تعلّمه",
       "mutairi_marginal_title": "غاية معرفة أصول الفقه • حكم تعلّمه وأولوية تقديمه",
-      "printed_pages": [22],
+      "printed_pages": [
+        22
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "غاية علم أصول الفقه",
-          "issues": [10],
+          "issues": [
+            10
+          ],
           "range_label": "[10]",
           "expected_tatawwur_entries": 5
         },
@@ -101,7 +136,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حكم تعلّم أصول الفقه والفقه وأولوية تقديم الأصول",
-          "issues": [11],
+          "issues": [
+            11
+          ],
           "range_label": "[11]",
           "expected_tatawwur_entries": 4
         }
@@ -117,18 +154,25 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 2,
       "chapter_title": "فصل في الدليل وما يتعلق به",
-      "issue_numbers": [13, 14],
+      "issue_numbers": [
+        13,
+        14
+      ],
       "display_range": "[13–14]",
       "title": "الدالّ والدليل لغةً وشرعاً ووقت حصول المطلوب بالنظر فيه",
       "short_title": "الدالّ والدليل ووقت حصول المطلوب",
       "mutairi_marginal_title": "الدليل لغة وشرعاً • وقت حصول المطلوب",
-      "printed_pages": [23],
+      "printed_pages": [
+        23
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «الدالّ» و«الدليل» لغةً وشرعاً",
-          "issues": [13],
+          "issues": [
+            13
+          ],
           "range_label": "[13]",
           "expected_tatawwur_entries": 8
         },
@@ -136,7 +180,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "وقت حصول المطلوب المكتسب بالنظر في الدليل",
-          "issues": [14],
+          "issues": [
+            14
+          ],
           "range_label": "[14]",
           "expected_tatawwur_entries": 3
         }
@@ -152,18 +198,27 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 2,
       "chapter_title": "فصل في الدليل وما يتعلق به",
-      "issue_numbers": [15, 16, 17],
+      "issue_numbers": [
+        15,
+        16,
+        17
+      ],
       "display_range": "[15–17]",
       "title": "المستدلّ وقواعد الإسلام الأربعة وإطلاقات «المستدَلّ»",
       "short_title": "المستدلّ وقواعد الإسلام وإطلاقاته",
       "mutairi_marginal_title": "تعريف المستدل • قواعد الإسلام • إطلاقات المستدَلّ",
-      "printed_pages": [23, 24],
+      "printed_pages": [
+        23,
+        24
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «المستدلّ»",
-          "issues": [15],
+          "issues": [
+            15
+          ],
           "range_label": "[15]",
           "expected_tatawwur_entries": 4
         },
@@ -171,7 +226,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "قواعد الإسلام الأربعة (الدالّ والدليل والمبيّن والمستدلّ)",
-          "issues": [16],
+          "issues": [
+            16
+          ],
           "range_label": "[16]",
           "expected_tatawwur_entries": 6
         },
@@ -179,7 +236,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "إطلاقات «المستدَلّ» (عليه، وبه، وله)",
-          "issues": [17],
+          "issues": [
+            17
+          ],
           "range_label": "[17]",
           "expected_tatawwur_entries": 2
         }
@@ -195,18 +254,26 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 2,
       "chapter_title": "فصل في الدليل وما يتعلق به",
-      "issue_numbers": [18, 19, 20],
+      "issue_numbers": [
+        18,
+        19,
+        20
+      ],
       "display_range": "[18–20]",
       "title": "النظر والفكر وأقسام الإدراك (التصور والتصديق)",
       "short_title": "النظر والفكر والتصور والتصديق",
       "mutairi_marginal_title": "النظر اصطلاحاً • الفكر اصطلاحاً • التصور والتصديق",
-      "printed_pages": [24],
+      "printed_pages": [
+        24
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «النظر» اصطلاحاً",
-          "issues": [18],
+          "issues": [
+            18
+          ],
           "range_label": "[18]",
           "expected_tatawwur_entries": 8
         },
@@ -214,7 +281,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "تعريف «الفكر» اصطلاحاً",
-          "issues": [19],
+          "issues": [
+            19
+          ],
           "range_label": "[19]",
           "expected_tatawwur_entries": 2
         },
@@ -222,7 +291,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "أقسام الإدراك (التصور والتصديق)",
-          "issues": [20],
+          "issues": [
+            20
+          ],
           "range_label": "[20]",
           "expected_tatawwur_entries": 2
         }
@@ -238,18 +309,26 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 3,
       "chapter_title": "فصل في العلم",
-      "issue_numbers": [21, 22, 23],
+      "issue_numbers": [
+        21,
+        22,
+        23
+      ],
       "display_range": "[21–23]",
       "title": "حدّ العلم وحقيقته وخروج إدراك الحواس عنه وتفاوت العلم والمعلومات والإيمان",
       "short_title": "حدّ العلم وحقيقته وتفاوته",
       "mutairi_marginal_title": "هل يُحدّ العلم • حدّ العلم المختار • تفاوت العلم والإيمان",
-      "printed_pages": [25],
+      "printed_pages": [
+        25
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "هل يُحدّ العلم أم لا؟",
-          "issues": [21],
+          "issues": [
+            21
+          ],
           "range_label": "[21]",
           "expected_tatawwur_entries": 10
         },
@@ -257,7 +336,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حدّ العلم المختار وخروج إدراك الحواس عنه",
-          "issues": [22],
+          "issues": [
+            22
+          ],
           "range_label": "[22]",
           "expected_tatawwur_entries": 6
         },
@@ -265,7 +346,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "تفاوت العلم والمعلومات والإيمان",
-          "issues": [23],
+          "issues": [
+            23
+          ],
           "range_label": "[23]",
           "expected_tatawwur_entries": 0
         }
@@ -281,18 +364,27 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 3,
       "chapter_title": "فصل في العلم",
-      "issue_numbers": [24, 25, 26],
+      "issue_numbers": [
+        24,
+        25,
+        26
+      ],
       "display_range": "[24–26]",
       "title": "إطلاقات لفظ «العلم» و«المعرفة» و«الظن» ونسبة المعرفة إلى العلم",
       "short_title": "إطلاقات العلم والمعرفة والظن",
       "mutairi_marginal_title": "إطلاقات العلم الثلاثة • إطلاق المعرفة والظن • نسبة المعرفة إلى العلم",
-      "printed_pages": [25, 26],
+      "printed_pages": [
+        25,
+        26
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "إطلاقات لفظ «العلم» الثلاثة",
-          "issues": [24],
+          "issues": [
+            24
+          ],
           "range_label": "[24]",
           "expected_tatawwur_entries": 5
         },
@@ -300,7 +392,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "إطلاق لفظَي «المعرفة» و«الظن» لإرادة العلم",
-          "issues": [25],
+          "issues": [
+            25
+          ],
           "range_label": "[25]",
           "expected_tatawwur_entries": 0
         },
@@ -308,7 +402,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "نسبة «المعرفة» إلى «العلم» من ثلاث جهات",
-          "issues": [26],
+          "issues": [
+            26
+          ],
           "range_label": "[26]",
           "expected_tatawwur_entries": 4
         }
@@ -324,18 +420,25 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 3,
       "chapter_title": "فصل في العلم",
-      "issue_numbers": [27, 28],
+      "issue_numbers": [
+        27,
+        28
+      ],
       "display_range": "[27–28]",
       "title": "صفة علم الله تعالى وأقسام علم المخلوق (الضروري والنظري)",
       "short_title": "علم الله تعالى وأقسام علم المخلوق",
       "mutairi_marginal_title": "علم الله جل وعلا أزلي • علم المخلوق (ضروري ونظري)",
-      "printed_pages": [26],
+      "printed_pages": [
+        26
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "صفة علم الله تعالى وعدم وصفه بالضروري أو النظري أو العارف",
-          "issues": [27],
+          "issues": [
+            27
+          ],
           "range_label": "[27]",
           "expected_tatawwur_entries": 13
         },
@@ -343,7 +446,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "أقسام علم المخلوق (الضروري والنظري)",
-          "issues": [28],
+          "issues": [
+            28
+          ],
           "range_label": "[28]",
           "expected_tatawwur_entries": 4
         }
@@ -359,18 +464,25 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 6,
       "chapter_title": "فصل في العقل",
-      "issue_numbers": [33, 34],
+      "issue_numbers": [
+        33,
+        34
+      ],
       "display_range": "[33–34]",
       "title": "تعريف العقل وماهيته وحقيقته",
       "short_title": "تعريف العقل وماهيته",
       "mutairi_marginal_title": "المقصود بالعقل • ماهية العقل وحقيقته",
-      "printed_pages": [30],
+      "printed_pages": [
+        30
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف العقل (المقصود به)",
-          "issues": [33],
+          "issues": [
+            33
+          ],
           "range_label": "[33]",
           "expected_tatawwur_entries": 7
         },
@@ -378,7 +490,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "ماهية العقل وحقيقته",
-          "issues": [34],
+          "issues": [
+            34
+          ],
           "range_label": "[34]",
           "expected_tatawwur_entries": 8
         }
@@ -394,18 +508,25 @@
       "book_title": "المقدمة المنطقية",
       "chapter_index": 7,
       "chapter_title": "فصل في بيان ما يتعلق بالحد",
-      "issue_numbers": [37, 38],
+      "issue_numbers": [
+        37,
+        38
+      ],
       "display_range": "[37–38]",
       "title": "تعريف «الحدّ» لغةً واصطلاحاً وفائدته ومنزلته في العلوم",
       "short_title": "تعريف الحدّ وفائدته",
       "mutairi_marginal_title": "الحد لغة واصطلاحاً • فائدة الحدّ ومنزلته",
-      "printed_pages": [31],
+      "printed_pages": [
+        31
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «الحدّ» لغةً واصطلاحاً",
-          "issues": [37],
+          "issues": [
+            37
+          ],
           "range_label": "[37]",
           "expected_tatawwur_entries": 9
         },
@@ -413,7 +534,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "فائدة الحدّ ومنزلته في العلوم",
-          "issues": [38],
+          "issues": [
+            38
+          ],
           "range_label": "[38]",
           "expected_tatawwur_entries": 0
         }
@@ -429,18 +552,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 2,
       "chapter_title": "فصل في الدلالة",
-      "issue_numbers": [57, 58],
+      "issue_numbers": [
+        57,
+        58
+      ],
       "display_range": "[57–58]",
       "title": "تعريف «الدلالة» لغةً واصطلاحاً وأقسامها المطلقة واللفظية والوضعية",
       "short_title": "تعريف الدلالة وأقسامها",
       "mutairi_marginal_title": "تعريف الدلالة • أقسام الدلالة المطلقة واللفظية والوضعية",
-      "printed_pages": [37, 38],
+      "printed_pages": [
+        37,
+        38
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «الدلالة» لغةً واصطلاحاً",
-          "issues": [57],
+          "issues": [
+            57
+          ],
           "range_label": "[57]",
           "expected_tatawwur_entries": 4
         },
@@ -448,7 +579,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "أقسام الدلالة المطلقة واللفظية واللفظية الوضعية (المطابقة والتضمن والالتزام)",
-          "issues": [58],
+          "issues": [
+            58
+          ],
           "range_label": "[58]",
           "expected_tatawwur_entries": 5
         }
@@ -464,18 +597,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 2,
       "chapter_title": "فصل في الدلالة",
-      "issue_numbers": [59, 60],
+      "issue_numbers": [
+        59,
+        60
+      ],
       "display_range": "[59–60]",
       "title": "قسما الدلالة باللفظ (الحقيقة والمجاز) وأقسام الملازمة بين اللازم والملزوم",
       "short_title": "الدلالة باللفظ وأقسام الملازمة",
       "mutairi_marginal_title": "الدلالة باللفظ (الحقيقة والمجاز) • أقسام الملازمة",
-      "printed_pages": [38, 39],
+      "printed_pages": [
+        38,
+        39
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "قسما الدلالة باللفظ (الحقيقة والمجاز)",
-          "issues": [59],
+          "issues": [
+            59
+          ],
           "range_label": "[59]",
           "expected_tatawwur_entries": 6
         },
@@ -483,7 +624,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "أقسام الملازمة بين اللازم والملزوم (باعتبار جهتها وقوتها وشمولها)",
-          "issues": [60],
+          "issues": [
+            60
+          ],
           "range_label": "[60]",
           "expected_tatawwur_entries": 2
         }
@@ -499,18 +642,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 3,
       "chapter_title": "فصل في أقسام اللفظ المفرد باعتبار نسبته إلى المعنى",
-      "issue_numbers": [61, 62],
+      "issue_numbers": [
+        61,
+        62
+      ],
       "display_range": "[61–62]",
       "title": "أقسام اللفظ المفرد الأربعة باعتبار نسبته إلى المعنى، وانقسامها بالاشتقاق والوصفية",
       "short_title": "أقسام اللفظ المفرد والاشتقاق والوصفية",
       "mutairi_marginal_title": "أقسام اللفظ المفرد الأربعة • الاشتقاق والوصفية",
-      "printed_pages": [40, 41],
+      "printed_pages": [
+        40,
+        41
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "أقسام اللفظ المفرد الأربعة باعتبار نسبته إلى المعنى (الكلي والجزئي، المترادف، المشترك، المتباين)",
-          "issues": [61],
+          "issues": [
+            61
+          ],
           "range_label": "[61]",
           "expected_tatawwur_entries": 25
         },
@@ -518,7 +669,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "انقسام الألفاظ من حيث الاشتقاق ومن حيث الوصفية",
-          "issues": [62],
+          "issues": [
+            62
+          ],
           "range_label": "[62]",
           "expected_tatawwur_entries": 3
         }
@@ -534,18 +687,27 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 3,
       "chapter_title": "فصل في أقسام اللفظ المفرد باعتبار نسبته إلى المعنى",
-      "issue_numbers": [65, 66, 67],
+      "issue_numbers": [
+        65,
+        66,
+        67
+      ],
       "display_range": "[65–67]",
       "title": "وقوع المترادف في اللغة والمواضع التي لا ترادف فيها والفرق بين التابع والمؤكِّد",
       "short_title": "وقوع المترادف وما لا ترادف فيه والتابع والمؤكِّد",
       "mutairi_marginal_title": "وقوع المترادف • ما لا ترادف فيه • الفرق بين التابع والمؤكِّد",
-      "printed_pages": [41, 42],
+      "printed_pages": [
+        41,
+        42
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "وقوع المترادف في اللغة",
-          "issues": [65],
+          "issues": [
+            65
+          ],
           "range_label": "[65]",
           "expected_tatawwur_entries": 12
         },
@@ -553,7 +715,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "المواضع التي لا ترادف فيها",
-          "issues": [66],
+          "issues": [
+            66
+          ],
           "range_label": "[66]",
           "expected_tatawwur_entries": 2
         },
@@ -561,7 +725,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "الفرق بين التابع والمؤكِّد",
-          "issues": [67],
+          "issues": [
+            67
+          ],
           "range_label": "[67]",
           "expected_tatawwur_entries": 2
         }
@@ -577,18 +743,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 4,
       "chapter_title": "فصل في أقسام اللفظ المفرد باعتبار نسبته إلى المعنى — فائدة (في العَلَم واسم الجنس)",
-      "issue_numbers": [69, 70],
+      "issue_numbers": [
+        69,
+        70
+      ],
       "display_range": "[69–70]",
       "title": "تعريف «العَلَم» وقسماه (علم الشخص وعلم الجنس) وحقيقة «اسم الجنس»",
       "short_title": "العَلَم بقسميه وحقيقة اسم الجنس",
       "mutairi_marginal_title": "تعريف العَلَم وقسماه • حقيقة اسم الجنس",
-      "printed_pages": [42],
+      "printed_pages": [
+        42
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «العَلَم» وقسماه (علم الشخص وعلم الجنس)",
-          "issues": [69],
+          "issues": [
+            69
+          ],
           "range_label": "[69]",
           "expected_tatawwur_entries": 5
         },
@@ -596,7 +769,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حقيقة «اسم الجنس»",
-          "issues": [70],
+          "issues": [
+            70
+          ],
           "range_label": "[70]",
           "expected_tatawwur_entries": 1
         }
@@ -612,18 +787,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 5,
       "chapter_title": "فصل في الحقيقة",
-      "issue_numbers": [71, 72],
+      "issue_numbers": [
+        71,
+        72
+      ],
       "display_range": "[71–72]",
       "title": "أقسام الحقيقة الثلاثة وتعريف الصلاة والإيمان لغةً وشرعاً، وجواز الاستثناء في الإيمان",
       "short_title": "أقسام الحقيقة والصلاة والإيمان والاستثناء فيه",
       "mutairi_marginal_title": "أقسام الحقيقة الثلاثة • الصلاة والإيمان • الاستثناء في الإيمان",
-      "printed_pages": [43],
+      "printed_pages": [
+        43
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "أقسام الحقيقة الثلاثة (اللغوية، والعرفية، والشرعية) وتعريف الصلاة والإيمان",
-          "issues": [71],
+          "issues": [
+            71
+          ],
           "range_label": "[71]",
           "expected_tatawwur_entries": 40
         },
@@ -631,7 +813,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "جواز الاستثناء في الإيمان",
-          "issues": [72],
+          "issues": [
+            72
+          ],
           "range_label": "[72]",
           "expected_tatawwur_entries": 2
         }
@@ -647,18 +831,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 6,
       "chapter_title": "فصل في المجاز",
-      "issue_numbers": [74, 75, 76],
+      "issue_numbers": [
+        74,
+        75,
+        76
+      ],
       "display_range": "[74–76]",
       "title": "تعريف «المجاز» اصطلاحاً وعدم اشتراط اللزوم الذهني وأسباب العدول إليه",
       "short_title": "تعريف المجاز وعلاقته وأسباب العدول إليه",
       "mutairi_marginal_title": "تعريف المجاز • عدم اشتراط اللزوم الذهني • أسباب العدول للمجاز",
-      "printed_pages": [44],
+      "printed_pages": [
+        44
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «المجاز» اصطلاحاً",
-          "issues": [74],
+          "issues": [
+            74
+          ],
           "range_label": "[74]",
           "expected_tatawwur_entries": 14
         },
@@ -666,7 +858,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "عدم اشتراط اللزوم الذهني بين المعنيين في علاقة المجاز",
-          "issues": [75],
+          "issues": [
+            75
+          ],
           "range_label": "[75]",
           "expected_tatawwur_entries": 2
         },
@@ -674,7 +868,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "أسباب العدول عن الحقيقة إلى المجاز",
-          "issues": [76],
+          "issues": [
+            76
+          ],
           "range_label": "[76]",
           "expected_tatawwur_entries": 1
         }
@@ -690,18 +886,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 6,
       "chapter_title": "فصل في المجاز",
-      "issue_numbers": [78, 79],
+      "issue_numbers": [
+        78,
+        79
+      ],
       "display_range": "[78–79]",
       "title": "شرط صحة استعمال المجاز (النقل في النوع لا الآحاد) وأقسامه الثلاثة",
       "short_title": "شرط صحة المجاز وأقسامه الثلاثة",
       "mutairi_marginal_title": "شرط صحة المجاز • أقسام المجاز الثلاثة",
-      "printed_pages": [46],
+      "printed_pages": [
+        46
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "شرط صحة استعمال المجاز (النقل في النوع لا الآحاد)",
-          "issues": [78],
+          "issues": [
+            78
+          ],
           "range_label": "[78]",
           "expected_tatawwur_entries": 7
         },
@@ -709,7 +912,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "أقسام المجاز الثلاثة (اللغوي والعرفي العام والخاص والشرعي)",
-          "issues": [79],
+          "issues": [
+            79
+          ],
           "range_label": "[79]",
           "expected_tatawwur_entries": 2
         }
@@ -725,18 +930,27 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 6,
       "chapter_title": "فصل في المجاز",
-      "issue_numbers": [80, 81, 82],
+      "issue_numbers": [
+        80,
+        81,
+        82
+      ],
       "display_range": "[80–82]",
       "title": "علامات المجاز السبع والاشتقاق منه وتثنيته وجمعه",
       "short_title": "علامات المجاز والاشتقاق منه وتثنيته وجمعه",
       "mutairi_marginal_title": "علامات المجاز السبع • الاشتقاق من المجاز • تثنيته وجمعه",
-      "printed_pages": [46, 47],
+      "printed_pages": [
+        46,
+        47
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "علامات المجاز السبع (ما يُعرَف به المجاز)",
-          "issues": [80],
+          "issues": [
+            80
+          ],
           "range_label": "[80]",
           "expected_tatawwur_entries": 11
         },
@@ -744,7 +958,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "هل يُشتقّ من المجاز أم لا؟",
-          "issues": [81],
+          "issues": [
+            81
+          ],
           "range_label": "[81]",
           "expected_tatawwur_entries": 1
         },
@@ -752,7 +968,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "تثنية المجاز وجمعه",
-          "issues": [82],
+          "issues": [
+            82
+          ],
           "range_label": "[82]",
           "expected_tatawwur_entries": 1
         }
@@ -768,18 +986,27 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 6,
       "chapter_title": "فصل في المجاز",
-      "issue_numbers": [83, 84, 85],
+      "issue_numbers": [
+        83,
+        84,
+        85
+      ],
       "display_range": "[83–85]",
       "title": "محالّ المجاز الستة وحجيته وعدم القياس عليه",
       "short_title": "محالّ المجاز وحجيته وعدم القياس عليه",
       "mutairi_marginal_title": "محالّ المجاز الستة • حجية المجاز • عدم القياس عليه",
-      "printed_pages": [47, 48],
+      "printed_pages": [
+        47,
+        48
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "محالّ المجاز وأقسامه الستة",
-          "issues": [83],
+          "issues": [
+            83
+          ],
           "range_label": "[83]",
           "expected_tatawwur_entries": 6
         },
@@ -787,7 +1014,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حجية المجاز والاستدلال به",
-          "issues": [84],
+          "issues": [
+            84
+          ],
           "range_label": "[84]",
           "expected_tatawwur_entries": 2
         },
@@ -795,7 +1024,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "عدم القياس على المجاز",
-          "issues": [85],
+          "issues": [
+            85
+          ],
           "range_label": "[85]",
           "expected_tatawwur_entries": 6
         }
@@ -811,18 +1042,27 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 6,
       "chapter_title": "فصل في المجاز",
-      "issue_numbers": [86, 87, 88, 89],
+      "issue_numbers": [
+        86,
+        87,
+        88,
+        89
+      ],
       "display_range": "[86–89]",
       "title": "استلزام المجاز للحقيقة وحكم لفظيهما وكونهما من عوارض الألفاظ وما ليس منهما",
       "short_title": "أحكام الحقيقة والمجاز وعوارض الألفاظ وما ليس منهما",
       "mutairi_marginal_title": "استلزام المجاز للحقيقة • لفظا الحقيقة والمجاز • عوارض الألفاظ • ما ليس منهما",
-      "printed_pages": [48],
+      "printed_pages": [
+        48
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "استلزام المجاز للحقيقة دون العكس",
-          "issues": [86],
+          "issues": [
+            86
+          ],
           "range_label": "[86]",
           "expected_tatawwur_entries": 5
         },
@@ -830,7 +1070,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "كون لفظَي «الحقيقة» و«المجاز» حقيقتين عرفاً ومجازين لغةً",
-          "issues": [87],
+          "issues": [
+            87
+          ],
           "range_label": "[87]",
           "expected_tatawwur_entries": 1
         },
@@ -838,7 +1080,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "كون الحقيقة والمجاز من عوارض الألفاظ",
-          "issues": [88],
+          "issues": [
+            88
+          ],
           "range_label": "[88]",
           "expected_tatawwur_entries": 2
         },
@@ -846,7 +1090,9 @@
           "axis_index": 4,
           "id": "axis_4",
           "title": "ما ليس بحقيقة ولا مجاز",
-          "issues": [89],
+          "issues": [
+            89
+          ],
           "range_label": "[89]",
           "expected_tatawwur_entries": 7
         }
@@ -862,18 +1108,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 7,
       "chapter_title": "فصل في وقوع المجاز وتعارضه مع الحقيقة",
-      "issue_numbers": [90, 91],
+      "issue_numbers": [
+        90,
+        91
+      ],
       "display_range": "[90–91]",
       "title": "وقوع المجاز في اللغة والحديث والقرآن وعدم كونه أغلب من الحقيقة",
       "short_title": "وقوع المجاز في اللغة والحديث والقرآن",
       "mutairi_marginal_title": "وقوع المجاز في اللغة • وقوع المجاز في الحديث والقرآن",
-      "printed_pages": [48],
+      "printed_pages": [
+        48
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "وقوع المجاز في اللغة وعدم كونه أغلب من الحقيقة",
-          "issues": [90],
+          "issues": [
+            90
+          ],
           "range_label": "[90]",
           "expected_tatawwur_entries": 16
         },
@@ -881,7 +1134,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "وقوع المجاز في الحديث والقرآن",
-          "issues": [91],
+          "issues": [
+            91
+          ],
           "range_label": "[91]",
           "expected_tatawwur_entries": 3
         }
@@ -897,18 +1152,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 7,
       "chapter_title": "فصل في وقوع المجاز وتعارضه مع الحقيقة",
-      "issue_numbers": [93, 94],
+      "issue_numbers": [
+        93,
+        94
+      ],
       "display_range": "[93–94]",
       "title": "تعارض المجاز والحقيقة وتقديم مجاز النقص على مجاز الزيادة",
       "short_title": "تعارض المجاز والحقيقة ومجاز النقص والزيادة",
       "mutairi_marginal_title": "تعارض الحقيقة والمجاز • تعارض مجاز الزيادة والنقص",
-      "printed_pages": [48],
+      "printed_pages": [
+        48
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تقديم المجاز الراجح على الحقيقة المرجوحة عند التعارض",
-          "issues": [93],
+          "issues": [
+            93
+          ],
           "range_label": "[93]",
           "expected_tatawwur_entries": 9
         },
@@ -916,7 +1178,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "تقديم مجاز النقص على مجاز الزيادة عند التعارض",
-          "issues": [94],
+          "issues": [
+            94
+          ],
           "range_label": "[94]",
           "expected_tatawwur_entries": 3
         }
@@ -932,18 +1196,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 8,
       "chapter_title": "فصل في الكناية والتعريض",
-      "issue_numbers": [95, 96],
+      "issue_numbers": [
+        95,
+        96
+      ],
       "display_range": "[95–96]",
       "title": "تعريف «الكناية» وقسماها وتعريف «التعريض» وكونه حقيقةً لا مجازاً",
       "short_title": "الكناية والتعريض",
       "mutairi_marginal_title": "الكناية نوعان • التعريض ليس من قبيل المجاز",
-      "printed_pages": [49],
+      "printed_pages": [
+        49
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «الكناية» وقسماها (الحقيقة والمجاز)",
-          "issues": [95],
+          "issues": [
+            95
+          ],
           "range_label": "[95]",
           "expected_tatawwur_entries": 5
         },
@@ -951,7 +1222,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "تعريف «التعريض» وكونه حقيقةً لا مجازاً",
-          "issues": [96],
+          "issues": [
+            96
+          ],
           "range_label": "[96]",
           "expected_tatawwur_entries": 2
         }
@@ -967,18 +1240,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 9,
       "chapter_title": "فصل في الاشتقاق",
-      "issue_numbers": [97, 98],
+      "issue_numbers": [
+        97,
+        98
+      ],
       "display_range": "[97–98]",
       "title": "حدّ الاشتقاق الأصغر وحدّ اللفظ المشتق وأنواع الاشتقاق الثلاثة",
       "short_title": "حدّ الاشتقاق والمشتق وأنواع الاشتقاق الثلاثة",
       "mutairi_marginal_title": "حد الاشتقاق الأصغر • حد اللفظ المشتق وأنواع الاشتقاق الثلاثة",
-      "printed_pages": [50],
+      "printed_pages": [
+        50
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "حدّ الاشتقاق الأصغر واشتراط التغيير فيه",
-          "issues": [97],
+          "issues": [
+            97
+          ],
           "range_label": "[97]",
           "expected_tatawwur_entries": 4
         },
@@ -986,7 +1266,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حدّ اللفظ المشتق وأنواع الاشتقاق الثلاثة (الأصغر والأوسط والأكبر)",
-          "issues": [98],
+          "issues": [
+            98
+          ],
           "range_label": "[98]",
           "expected_tatawwur_entries": 12
         }
@@ -1002,18 +1284,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 9,
       "chapter_title": "فصل في الاشتقاق",
-      "issue_numbers": [99, 100],
+      "issue_numbers": [
+        99,
+        100
+      ],
       "display_range": "[99–100]",
       "title": "اطراد الاشتقاق وحكم إطلاق الوصف المشتق قبل وجود الصفة",
       "short_title": "اطراد الاشتقاق وإطلاق المشتق قبل وجود الصفة",
       "mutairi_marginal_title": "اطراد الاشتقاق • إطلاق الوصف المشتق قبل وجود الصفة",
-      "printed_pages": [50, 51],
+      "printed_pages": [
+        50,
+        51
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "اطراد الاشتقاق واختصاصه ببعض المسميات",
-          "issues": [99],
+          "issues": [
+            99
+          ],
           "range_label": "[99]",
           "expected_tatawwur_entries": 5
         },
@@ -1021,12 +1311,16 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حكم إطلاق الوصف المشتق قبل وجود الصفة المشتقّ منها",
-          "issues": [100],
+          "issues": [
+            100
+          ],
           "range_label": "[100]",
           "expected_tatawwur_entries": 6
         }
       ],
-      "external_linked_issues": [102],
+      "external_linked_issues": [
+        102
+      ],
       "external_linked_target_axis": 1
     },
     {
@@ -1039,18 +1333,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 9,
       "chapter_title": "فصل في الاشتقاق",
-      "issue_numbers": [103, 104],
+      "issue_numbers": [
+        103,
+        104
+      ],
       "display_range": "[103–104]",
       "title": "اشتراط صدق المشتقّ منه واشتقاق اسم الفاعل للمحل القائم به المعنى",
       "short_title": "صدق المشتقّ منه واشتقاق اسم الفاعل للمحل",
       "mutairi_marginal_title": "شرط المشتق صدق المشتق منه • اشتقاق اسم الفاعل من المحل",
-      "printed_pages": [51],
+      "printed_pages": [
+        51
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "اشتراط صدق المشتقّ منه على الموصوف بالمشتق",
-          "issues": [103],
+          "issues": [
+            103
+          ],
           "range_label": "[103]",
           "expected_tatawwur_entries": 6
         },
@@ -1058,7 +1359,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "وجوب اشتقاق اسم الفاعل للمحل القائم به المعنى دون غيره",
-          "issues": [104],
+          "issues": [
+            104
+          ],
           "range_label": "[104]",
           "expected_tatawwur_entries": 6
         }
@@ -1074,18 +1377,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 9,
       "chapter_title": "فصل في الاشتقاق",
-      "issue_numbers": [105, 106],
+      "issue_numbers": [
+        105,
+        106
+      ],
       "display_range": "[105–106]",
       "title": "دلالة المشتق على ذات متصفة وحقيقة الخلق ومغايرته للمخلوق وللقدرة",
       "short_title": "دلالة المشتق على الذات وحقيقة الخلق",
       "mutairi_marginal_title": "دلالة المشتق على الذات • حقيقة الخلق ومغايرته للمخلوق والقدرة",
-      "printed_pages": [51],
+      "printed_pages": [
+        51
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "دلالة المشتق على ذات متصفة بالصفة دون إشعار بخصوصية الذات",
-          "issues": [105],
+          "issues": [
+            105
+          ],
           "range_label": "[105]",
           "expected_tatawwur_entries": 5
         },
@@ -1093,7 +1403,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حقيقة الخلق ومغايرته للمخلوق ولصفة القدرة",
-          "issues": [106],
+          "issues": [
+            106
+          ],
           "range_label": "[106]",
           "expected_tatawwur_entries": 3
         }
@@ -1109,18 +1421,27 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 11,
       "chapter_title": "فصل في بيان معاني الحروف",
-      "issue_numbers": [110, 111, 112],
+      "issue_numbers": [
+        110,
+        111,
+        112
+      ],
       "display_range": "[110–112]",
       "title": "حروف العطف للترتيب والغاية: «الفاء» و«ثُمَّ» و«حَتَّى العاطفة»",
       "short_title": "حروف العطف للترتيب والغاية: الفاء وثم وحتى",
       "mutairi_marginal_title": "الفاء العاطفة • ثُمَّ • حَتَّى العاطفة",
-      "printed_pages": [53, 54],
+      "printed_pages": [
+        53,
+        54
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "معاني حرف «الفاء العاطفة»",
-          "issues": [110],
+          "issues": [
+            110
+          ],
           "range_label": "[110]",
           "expected_tatawwur_entries": 11
         },
@@ -1128,7 +1449,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "معاني حرف «ثُمَّ»",
-          "issues": [111],
+          "issues": [
+            111
+          ],
           "range_label": "[111]",
           "expected_tatawwur_entries": 0
         },
@@ -1136,7 +1459,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "معاني حرف «حَتَّى العاطفة» وشرط العطف بها",
-          "issues": [112],
+          "issues": [
+            112
+          ],
           "range_label": "[112]",
           "expected_tatawwur_entries": 3
         }
@@ -1152,18 +1477,25 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 11,
       "chapter_title": "فصل في بيان معاني الحروف",
-      "issue_numbers": [113, 114],
+      "issue_numbers": [
+        113,
+        114
+      ],
       "display_range": "[113–114]",
       "title": "حرفا ابتداء الغاية وانتهائها: «مِنْ» و«إِلَى» وحكم دخول الغاية",
       "short_title": "معاني «مِنْ» و«إِلَى» وحكم دخول الغاية",
       "mutairi_marginal_title": "معاني حرف «من» • معاني حرف «إلى» وحكم دخول الغاية",
-      "printed_pages": [54],
+      "printed_pages": [
+        54
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "معاني حرف «مِنْ»",
-          "issues": [113],
+          "issues": [
+            113
+          ],
           "range_label": "[113]",
           "expected_tatawwur_entries": 12
         },
@@ -1171,7 +1503,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "معاني حرف «إِلَى» وحكم دخول الغاية",
-          "issues": [114],
+          "issues": [
+            114
+          ],
           "range_label": "[114]",
           "expected_tatawwur_entries": 1
         }
@@ -1187,18 +1521,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 11,
       "chapter_title": "فصل في بيان معاني الحروف",
-      "issue_numbers": [115, 116],
+      "issue_numbers": [
+        115,
+        116
+      ],
       "display_range": "[115–116]",
       "title": "حرفا الاستعلاء والظرفية: «عَلَى» و«فِي»",
       "short_title": "معاني «عَلَى» و«فِي»",
       "mutairi_marginal_title": "معاني حرف «على» • معاني حرف «في» العشرة",
-      "printed_pages": [54, 55],
+      "printed_pages": [
+        54,
+        55
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "معاني حرف «عَلَى»",
-          "issues": [115],
+          "issues": [
+            115
+          ],
           "range_label": "[115]",
           "expected_tatawwur_entries": 11
         },
@@ -1206,7 +1548,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "معاني حرف «فِي» العشرة",
-          "issues": [116],
+          "issues": [
+            116
+          ],
           "range_label": "[116]",
           "expected_tatawwur_entries": 2
         }
@@ -1222,18 +1566,27 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 11,
       "chapter_title": "فصل في بيان معاني الحروف",
-      "issue_numbers": [118, 119, 120],
+      "issue_numbers": [
+        118,
+        119,
+        120
+      ],
       "display_range": "[118–120]",
       "title": "حروف الإضراب والتخيير والاستدراك: «بَلْ» و«أَوْ» و«لَكِنْ»",
       "short_title": "معاني «بَلْ» و«أَوْ» و«لَكِنْ»",
       "mutairi_marginal_title": "معاني «بل» • معاني «أو» التسعة • معاني «لكن»",
-      "printed_pages": [56, 57],
+      "printed_pages": [
+        56,
+        57
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "معاني حرف «بَلْ» وأحكامها",
-          "issues": [118],
+          "issues": [
+            118
+          ],
           "range_label": "[118]",
           "expected_tatawwur_entries": 4
         },
@@ -1241,7 +1594,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "معاني حرف «أَوْ» التسعة",
-          "issues": [119],
+          "issues": [
+            119
+          ],
           "range_label": "[119]",
           "expected_tatawwur_entries": 1
         },
@@ -1249,7 +1604,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "معاني حرف «لَكِنْ» وشروطها",
-          "issues": [120],
+          "issues": [
+            120
+          ],
           "range_label": "[120]",
           "expected_tatawwur_entries": 2
         }
@@ -1265,18 +1622,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 11,
       "chapter_title": "فصل في بيان معاني الحروف",
-      "issue_numbers": [122, 123],
+      "issue_numbers": [
+        122,
+        123
+      ],
       "display_range": "[122–123]",
       "title": "معاني «إِذَا» (حرفاً وظرفاً) و«إِذْ» (اسماً وحرفاً)",
       "short_title": "معاني «إِذَا» و«إِذْ»",
       "mutairi_marginal_title": "معاني «إذا» • معاني «إذ»",
-      "printed_pages": [57, 58],
+      "printed_pages": [
+        57,
+        58
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "معاني «إِذَا» (حرفاً وظرفاً)",
-          "issues": [122],
+          "issues": [
+            122
+          ],
           "range_label": "[122]",
           "expected_tatawwur_entries": 5
         },
@@ -1284,7 +1649,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "معاني «إِذْ» (اسماً وحرفاً)",
-          "issues": [123],
+          "issues": [
+            123
+          ],
           "range_label": "[123]",
           "expected_tatawwur_entries": 1
         }
@@ -1300,18 +1667,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 11,
       "chapter_title": "فصل في بيان معاني الحروف",
-      "issue_numbers": [124, 125],
+      "issue_numbers": [
+        124,
+        125
+      ],
       "display_range": "[124–125]",
       "title": "حرفا الشرط والامتناع: «لَوْ» و«لَوْلَا»",
       "short_title": "معاني «لَوْ» و«لَوْلَا»",
       "mutairi_marginal_title": "معاني «لو» الستة • معاني «لولا» الثلاثة",
-      "printed_pages": [58, 59],
+      "printed_pages": [
+        58,
+        59
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "معاني حرف «لَوْ» الستة",
-          "issues": [124],
+          "issues": [
+            124
+          ],
           "range_label": "[124]",
           "expected_tatawwur_entries": 3
         },
@@ -1319,7 +1694,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "معاني حرف «لَوْلَا» الثلاثة",
-          "issues": [125],
+          "issues": [
+            125
+          ],
           "range_label": "[125]",
           "expected_tatawwur_entries": 4
         }
@@ -1335,18 +1712,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 12,
       "chapter_title": "فصل في الأسماء",
-      "issue_numbers": [126, 127, 128],
+      "issue_numbers": [
+        126,
+        127,
+        128
+      ],
       "display_range": "[126–128]",
       "title": "مبدأ اللغات وتوقيفيتها والتسمية بغير توقيف وتوقيفية أسماء الله تعالى",
       "short_title": "مبدأ اللغات والتسمية وتوقيفية أسماء الله",
       "mutairi_marginal_title": "واضع اللغات • التسمية بغير توقيف • توقيفية أسماء الله تعالى",
-      "printed_pages": [60],
+      "printed_pages": [
+        60
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "مبدأ اللغات وكونها توقيفاً من الله تعالى",
-          "issues": [126],
+          "issues": [
+            126
+          ],
           "range_label": "[126]",
           "expected_tatawwur_entries": 13
         },
@@ -1354,7 +1739,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "جواز تسمية الشيء بغير توقيف ما لم يحرمه الله تعالى",
-          "issues": [127],
+          "issues": [
+            127
+          ],
           "range_label": "[127]",
           "expected_tatawwur_entries": 3
         },
@@ -1362,7 +1749,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "توقيفية أسماء الله تعالى وعدم ثبوتها بالقياس",
-          "issues": [128],
+          "issues": [
+            128
+          ],
           "range_label": "[128]",
           "expected_tatawwur_entries": 2
         }
@@ -1378,18 +1767,26 @@
       "book_title": "مباحث اللغة والدلالة",
       "chapter_index": 12,
       "chapter_title": "فصل في الأسماء",
-      "issue_numbers": [130, 131, 132],
+      "issue_numbers": [
+        130,
+        131,
+        132
+      ],
       "display_range": "[130–132]",
       "title": "إفادة الأدلة النقلية لليقين وعدم معارضة القرآن لغيره ونفي المناسبة الذاتية",
       "short_title": "إفادة النقل لليقين وعدم معارضة القرآن ونفي المناسبة الذاتية",
       "mutairi_marginal_title": "إفادة الأدلة النقلية • عدم معارضة القرآن • نفي المناسبة الطبيعية",
-      "printed_pages": [60],
+      "printed_pages": [
+        60
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "إفادة الأدلة النقلية لليقين",
-          "issues": [130],
+          "issues": [
+            130
+          ],
           "range_label": "[130]",
           "expected_tatawwur_entries": 2
         },
@@ -1397,7 +1794,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "عدم معارضة القرآن لغيره وبطلان دعوى وجود قطعي عقلي يخالفه",
-          "issues": [131],
+          "issues": [
+            131
+          ],
           "range_label": "[131]",
           "expected_tatawwur_entries": 4
         },
@@ -1405,7 +1804,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "نفي المناسبة الذاتية (الطبيعية) بين اللفظ ومدلوله",
-          "issues": [132],
+          "issues": [
+            132
+          ],
           "range_label": "[132]",
           "expected_tatawwur_entries": 5
         }
@@ -1421,18 +1822,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 1,
       "chapter_title": "فصل فيه نبذة من معاني الأحكام",
-      "issue_numbers": [142, 143],
+      "issue_numbers": [
+        142,
+        143
+      ],
       "display_range": "[142–143]",
       "title": "تعريف «الإلهام» وحجيته وهل هو طريق شرعي",
       "short_title": "الإلهام وحجيته",
       "mutairi_marginal_title": "معنى الإلهام • هل الإلهام طريق شرعي؟",
-      "printed_pages": [63],
+      "printed_pages": [
+        63
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «الإلهام»",
-          "issues": [142],
+          "issues": [
+            142
+          ],
           "range_label": "[142]",
           "expected_tatawwur_entries": 6
         },
@@ -1440,7 +1848,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حجية الإلهام وهل هو طريق شرعي",
-          "issues": [143],
+          "issues": [
+            143
+          ],
           "range_label": "[143]",
           "expected_tatawwur_entries": 7
         }
@@ -1456,18 +1866,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 2,
       "chapter_title": "فصل في الأحكام الشرعية",
-      "issue_numbers": [145, 146],
+      "issue_numbers": [
+        145,
+        146
+      ],
       "display_range": "[145–146]",
       "title": "تعريف «الخطاب» اصطلاحاً وهل يسمى الكلام في الأزل خطاباً",
       "short_title": "الخطاب والكلام في الأزل",
       "mutairi_marginal_title": "تعريف الخطاب • هل يسمى الكلام في الأزل خطاباً؟",
-      "printed_pages": [64],
+      "printed_pages": [
+        64
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «الخطاب» اصطلاحاً",
-          "issues": [145],
+          "issues": [
+            145
+          ],
           "range_label": "[145]",
           "expected_tatawwur_entries": 12
         },
@@ -1475,7 +1892,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "هل يسمى الكلام في الأزل خطاباً",
-          "issues": [146],
+          "issues": [
+            146
+          ],
           "range_label": "[146]",
           "expected_tatawwur_entries": 4
         }
@@ -1491,18 +1910,26 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 3,
       "chapter_title": "فصل في الحكم التكليفي الأول: الواجب",
-      "issue_numbers": [151, 152],
+      "issue_numbers": [
+        151,
+        152
+      ],
       "display_range": "[151–152]",
       "title": "معاني «الفرض» ومرادفته للواجب شرعاً وتساويهما في الثواب",
       "short_title": "الفرض والواجب ومرادفتهما وتساويهما في الثواب",
       "mutairi_marginal_title": "الفرض لغة وشرعاً • الفرض كالواجب في الثواب",
-      "printed_pages": [65, 66],
+      "printed_pages": [
+        65,
+        66
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "معاني «الفرض» اللغوية الستة ومرادفته للواجب شرعاً",
-          "issues": [151],
+          "issues": [
+            151
+          ],
           "range_label": "[151]",
           "expected_tatawwur_entries": 17
         },
@@ -1510,7 +1937,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "تساوي الفرض والواجب في الثواب",
-          "issues": [152],
+          "issues": [
+            152
+          ],
           "range_label": "[152]",
           "expected_tatawwur_entries": 2
         }
@@ -1526,18 +1955,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 3,
       "chapter_title": "فصل في الحكم التكليفي الأول: الواجب",
-      "issue_numbers": [155, 156],
+      "issue_numbers": [
+        155,
+        156
+      ],
       "display_range": "[155–156]",
       "title": "حكم ما لا يتم الوجوب إلا به وما لا يتم الواجب المطلق إلا به",
       "short_title": "ما لا يتم الوجوب إلا به وما لا يتم الواجب إلا به",
       "mutairi_marginal_title": "ما لا يتم الوجوب إلا به • ما لا يتم الواجب المطلق إلا به",
-      "printed_pages": [66],
+      "printed_pages": [
+        66
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "حكم ما لا يتم الوجوب إلا به",
-          "issues": [155],
+          "issues": [
+            155
+          ],
           "range_label": "[155]",
           "expected_tatawwur_entries": 14
         },
@@ -1545,7 +1981,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "حكم ما لا يتم الواجب المطلق إلا به مما هو مقدور للمكلف",
-          "issues": [156],
+          "issues": [
+            156
+          ],
           "range_label": "[156]",
           "expected_tatawwur_entries": 9
         }
@@ -1561,18 +1999,26 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 4,
       "chapter_title": "فصل في العبادة والوقت",
-      "issue_numbers": [160, 161, 162],
+      "issue_numbers": [
+        160,
+        161,
+        162
+      ],
       "display_range": "[160–162]",
       "title": "أحكام فرض الكفاية: المخاطب به، وأثر قيام البعض، وتعيّنه وحكم فعله من الجميع",
       "short_title": "أحكام فرض الكفاية",
       "mutairi_marginal_title": "المخاطب بفرض الكفاية • أثر قيام البعض • من يتعين عليه",
-      "printed_pages": [69],
+      "printed_pages": [
+        69
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "المخاطب بفرض الكفاية (كونه على الجميع)",
-          "issues": [160],
+          "issues": [
+            160
+          ],
           "range_label": "[160]",
           "expected_tatawwur_entries": 32
         },
@@ -1580,7 +2026,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "أثر قيام من يكفي بفرض الكفاية في سقوط الطلب الجازم والإثم",
-          "issues": [161],
+          "issues": [
+            161
+          ],
           "range_label": "[161]",
           "expected_tatawwur_entries": 4
         },
@@ -1588,7 +2036,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "من يتعين عليه فرض الكفاية وحكم فعله من الجميع معاً",
-          "issues": [162],
+          "issues": [
+            162
+          ],
           "range_label": "[162]",
           "expected_tatawwur_entries": 5
         }
@@ -1604,18 +2054,26 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 4,
       "chapter_title": "فصل في العبادة والوقت",
-      "issue_numbers": [163, 164, 165],
+      "issue_numbers": [
+        163,
+        164,
+        165
+      ],
       "display_range": "[163–165]",
       "title": "المفاضلة بين فرض العين وفرض الكفاية والفرق الحكمي بينهما وتعيّنهما بالشروع",
       "short_title": "المفاضلة بين فرض العين والكفاية ولزومهما بالشروع",
       "mutairi_marginal_title": "أهمية فرض العين • الفرق الحكمي • التعيّن بالشروع",
-      "printed_pages": [69],
+      "printed_pages": [
+        69
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تفضيل فرض العين على فرض الكفاية",
-          "issues": [163],
+          "issues": [
+            163
+          ],
           "range_label": "[163]",
           "expected_tatawwur_entries": 10
         },
@@ -1623,7 +2081,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "انتفاء الفرق الحكمي بين فرض العين وفرض الكفاية ابتداءً",
-          "issues": [164],
+          "issues": [
+            164
+          ],
           "range_label": "[164]",
           "expected_tatawwur_entries": 2
         },
@@ -1631,7 +2091,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "لزوم فرض العين وفرض الكفاية بالشروع مطلقاً",
-          "issues": [165],
+          "issues": [
+            165
+          ],
           "range_label": "[165]",
           "expected_tatawwur_entries": 2
         }
@@ -1647,18 +2109,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 5,
       "chapter_title": "فصل في الحكم التكليفي الثاني: الحرام",
-      "issue_numbers": [170, 171],
+      "issue_numbers": [
+        170,
+        171
+      ],
       "display_range": "[170–171]",
       "title": "حد «الحرام» شرعاً وأسماؤه التسعة المترادفة",
       "short_title": "حد الحرام وأسماؤه المترادفة",
       "mutairi_marginal_title": "حد الحرام • أسماء الحرام",
-      "printed_pages": [71],
+      "printed_pages": [
+        71
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "حد «الحرام» شرعاً",
-          "issues": [170],
+          "issues": [
+            170
+          ],
           "range_label": "[170]",
           "expected_tatawwur_entries": 16
         },
@@ -1666,7 +2135,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "الأسماء التسعة المترادفة لـ«الحرام»",
-          "issues": [171],
+          "issues": [
+            171
+          ],
           "range_label": "[171]",
           "expected_tatawwur_entries": 2
         }
@@ -1682,18 +2153,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 6,
       "chapter_title": "فصل في الحكم التكليفي الثالث: المندوب",
-      "issue_numbers": [178, 179],
+      "issue_numbers": [
+        178,
+        179
+      ],
       "display_range": "[178–179]",
       "title": "الأسماء الثمانية المترادفة لـ«المندوب» ومراتبه الثلاث (السنة فالفضيلة فالنافلة)",
       "short_title": "أسماء المندوب ومراتبه الثلاث",
       "mutairi_marginal_title": "أسماء المندوب • مراتب المندوب",
-      "printed_pages": [73],
+      "printed_pages": [
+        73
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "الأسماء الثمانية المترادفة لـ«المندوب»",
-          "issues": [178],
+          "issues": [
+            178
+          ],
           "range_label": "[178]",
           "expected_tatawwur_entries": 15
         },
@@ -1701,7 +2179,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "مراتب المندوب الثلاث (السنة فالفضيلة فالنافلة)",
-          "issues": [179],
+          "issues": [
+            179
+          ],
           "range_label": "[179]",
           "expected_tatawwur_entries": 0
         }
@@ -1717,18 +2197,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 6,
       "chapter_title": "فصل في الحكم التكليفي الثالث: المندوب",
-      "issue_numbers": [181, 182],
+      "issue_numbers": [
+        181,
+        182
+      ],
       "display_range": "[181–182]",
       "title": "حكم الزائد على قدر الواجب في نحو الركوع وإدراك الركعة بإدراك ركوع الإمام",
       "short_title": "الزائد على قدر الواجب وإدراك الركعة بالركوع",
       "mutairi_marginal_title": "الزيادة على الواجب ندب • الاتباع يسقط الواجب",
-      "printed_pages": [74],
+      "printed_pages": [
+        74
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "فرع: الزائد على قدر الواجب في نحو الركوع نفل وإن لم يتميز",
-          "issues": [181],
+          "issues": [
+            181
+          ],
           "range_label": "[181]",
           "expected_tatawwur_entries": 16
         },
@@ -1736,7 +2223,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "إدراك الركعة بإدراك ركوع الإمام",
-          "issues": [182],
+          "issues": [
+            182
+          ],
           "range_label": "[182]",
           "expected_tatawwur_entries": 6
         }
@@ -1752,18 +2241,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 7,
       "chapter_title": "فصل في الحكم التكليفي الرابع: المكروه",
-      "issue_numbers": [183, 184],
+      "issue_numbers": [
+        183,
+        184
+      ],
       "display_range": "[183–184]",
       "title": "تعريف «المكروه» اصطلاحاً ونفي الثواب في فعله",
       "short_title": "تعريف المكروه ونفي الثواب في فعله",
       "mutairi_marginal_title": "حد المكروه • لا ثواب في فعل المكروه",
-      "printed_pages": [75],
+      "printed_pages": [
+        75
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «المكروه» اصطلاحاً",
-          "issues": [183],
+          "issues": [
+            183
+          ],
           "range_label": "[183]",
           "expected_tatawwur_entries": 13
         },
@@ -1771,7 +2267,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "نفي الثواب في فعل المكروه",
-          "issues": [184],
+          "issues": [
+            184
+          ],
           "range_label": "[184]",
           "expected_tatawwur_entries": 1
         }
@@ -1787,18 +2285,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 7,
       "chapter_title": "فصل في الحكم التكليفي الرابع: المكروه",
-      "issue_numbers": [185, 186],
+      "issue_numbers": [
+        185,
+        186
+      ],
       "display_range": "[185–186]",
       "title": "أحكام المكروه (كونه تكليفاً ومنهياً عنه حقيقة) وعدم تناول الأمر المطلق له",
       "short_title": "كون المكروه تكليفاً ومنهياً عنه وعدم تناول الأمر له",
       "mutairi_marginal_title": "المكروه تكليف ومنهي عنه • الأمر المطلق لا يتناول المكروه",
-      "printed_pages": [75],
+      "printed_pages": [
+        75
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "أحكام المكروه (كونه تكليفاً ومنهياً عنه حقيقة)",
-          "issues": [185],
+          "issues": [
+            185
+          ],
           "range_label": "[185]",
           "expected_tatawwur_entries": 12
         },
@@ -1806,7 +2311,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "عدم تناول الأمر المطلق للمكروه",
-          "issues": [186],
+          "issues": [
+            186
+          ],
           "range_label": "[186]",
           "expected_tatawwur_entries": 5
         }
@@ -1822,18 +2329,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 7,
       "chapter_title": "فصل في الحكم التكليفي الرابع: المكروه",
-      "issue_numbers": [187, 188],
+      "issue_numbers": [
+        187,
+        188
+      ],
       "display_range": "[187–188]",
       "title": "حمل المكروه في عرف المتأخرين على التنزيه وإطلاقاته الأخرى (الحرام وترك الأولى)",
       "short_title": "إطلاقات المكروه: التنزيه والحرام وترك الأولى",
       "mutairi_marginal_title": "المكروه في عرف المتأخرين • إطلاقات المكروه",
-      "printed_pages": [75],
+      "printed_pages": [
+        75
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "حمل المكروه في عرف المتأخرين على التنزيه",
-          "issues": [187],
+          "issues": [
+            187
+          ],
           "range_label": "[187]",
           "expected_tatawwur_entries": 10
         },
@@ -1841,7 +2355,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "إطلاقات المكروه الأخرى (الحرام، وترك الأولى وتعريفه)",
-          "issues": [188],
+          "issues": [
+            188
+          ],
           "range_label": "[188]",
           "expected_tatawwur_entries": 5
         }
@@ -1857,18 +2373,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 8,
       "chapter_title": "فصل في الحكم التكليفي الخامس: المباح",
-      "issue_numbers": [190, 191],
+      "issue_numbers": [
+        190,
+        191
+      ],
       "display_range": "[190–191]",
       "title": "تعريف «المباح» لغةً وشرعاً ومباينته للواجب (كونهما نوعين للحكم الشرعي)",
       "short_title": "تعريف المباح ومباينته للواجب",
       "mutairi_marginal_title": "المباح لغة وشرعاً • المباح مباين للواجب",
-      "printed_pages": [76],
+      "printed_pages": [
+        76
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «المباح» لغة وشرعاً",
-          "issues": [190],
+          "issues": [
+            190
+          ],
           "range_label": "[190]",
           "expected_tatawwur_entries": 17
         },
@@ -1876,7 +2399,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "مباينة المباح للواجب (كونهما نوعين للحكم الشرعي)",
-          "issues": [191],
+          "issues": [
+            191
+          ],
           "range_label": "[191]",
           "expected_tatawwur_entries": 3
         }
@@ -1892,18 +2417,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 8,
       "chapter_title": "فصل في الحكم التكليفي الخامس: المباح",
-      "issue_numbers": [192, 193],
+      "issue_numbers": [
+        192,
+        193
+      ],
       "display_range": "[192–193]",
       "title": "المباح ليس مأموراً به وعدم اتصاف فعل غير المكلف بالإباحة الشرعية",
       "short_title": "المباح ليس مأموراً به وفعل غير المكلف",
       "mutairi_marginal_title": "المباح ليس مأموراً به • غير المكلف لا يوصف فعله بالإباحة",
-      "printed_pages": [76],
+      "printed_pages": [
+        76
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "المباح ليس مأموراً به",
-          "issues": [192],
+          "issues": [
+            192
+          ],
           "range_label": "[192]",
           "expected_tatawwur_entries": 15
         },
@@ -1911,7 +2443,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "عدم اتصاف فعل غير المكلف بالإباحة الشرعية",
-          "issues": [193],
+          "issues": [
+            193
+          ],
           "range_label": "[193]",
           "expected_tatawwur_entries": 1
         }
@@ -1927,18 +2461,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 8,
       "chapter_title": "فصل في الحكم التكليفي الخامس: المباح",
-      "issue_numbers": [194, 195],
+      "issue_numbers": [
+        194,
+        195
+      ],
       "display_range": "[194–195]",
       "title": "أسماء المباح (الطلق والحلال) وإطلاقهما على غير الحرام",
       "short_title": "أسماء المباح وإطلاقه والحلال على غير الحرام",
       "mutairi_marginal_title": "أسماء المباح • إطلاقات المباح والحلال",
-      "printed_pages": [76],
+      "printed_pages": [
+        76
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "أسماء المباح (الطلق والحلال)",
-          "issues": [194],
+          "issues": [
+            194
+          ],
           "range_label": "[194]",
           "expected_tatawwur_entries": 9
         },
@@ -1946,7 +2487,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "إطلاق المباح والحلال على غير الحرام",
-          "issues": [195],
+          "issues": [
+            195
+          ],
           "range_label": "[195]",
           "expected_tatawwur_entries": 2
         }
@@ -1962,18 +2505,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 8,
       "chapter_title": "فصل في الحكم التكليفي الخامس: المباح",
-      "issue_numbers": [198, 199],
+      "issue_numbers": [
+        198,
+        199
+      ],
       "display_range": "[198–199]",
       "title": "الحكم الباقي بعد نسخ الوجوب وبعد صرف النهي عن التحريم",
       "short_title": "ما يبقى بعد نسخ الوجوب وصرف النهي عن التحريم",
       "mutairi_marginal_title": "ما يبقى بعد نسخ وجوب وصرف نهي عن تحريم",
-      "printed_pages": [77],
+      "printed_pages": [
+        77
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "الحكم الباقي بعد نسخ الوجوب",
-          "issues": [198],
+          "issues": [
+            198
+          ],
           "range_label": "[198]",
           "expected_tatawwur_entries": 16
         },
@@ -1981,7 +2531,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "الحكم الباقي بعد صرف النهي عن التحريم",
-          "issues": [199],
+          "issues": [
+            199
+          ],
           "range_label": "[199]",
           "expected_tatawwur_entries": 9
         }
@@ -1997,18 +2549,26 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 9,
       "chapter_title": "فصل في أحكام خطاب الوضع وحده وأقسامه",
-      "issue_numbers": [200, 201, 202],
+      "issue_numbers": [
+        200,
+        201,
+        202
+      ],
       "display_range": "[200–202]",
       "title": "تعريف «خطاب الوضع» وما لا يُشترط فيه والمستثنيان منه وأقسامه الأربعة إجمالاً",
       "short_title": "خطاب الوضع وشروطه وأقسامه الأربعة إجمالاً",
       "mutairi_marginal_title": "خطاب الوضع اصطلاحاً • ما لا يشترط فيه • أقسامه الأربعة",
-      "printed_pages": [78],
+      "printed_pages": [
+        78
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «خطاب الوضع» اصطلاحاً",
-          "issues": [200],
+          "issues": [
+            200
+          ],
           "range_label": "[200]",
           "expected_tatawwur_entries": 16
         },
@@ -2016,7 +2576,9 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "ما لا يُشترط في خطاب الوضع والمستثنيان منه",
-          "issues": [201],
+          "issues": [
+            201
+          ],
           "range_label": "[201]",
           "expected_tatawwur_entries": 2
         },
@@ -2024,7 +2586,9 @@
           "axis_index": 3,
           "id": "axis_3",
           "title": "أقسام خطاب الوضع الأربعة إجمالاً (العلة والسبب والشرط والمانع)",
-          "issues": [202],
+          "issues": [
+            202
+          ],
           "range_label": "[202]",
           "expected_tatawwur_entries": 2
         }
@@ -2040,18 +2604,25 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 9,
       "chapter_title": "فصل في أحكام خطاب الوضع وحده وأقسامه",
-      "issue_numbers": [215, 216],
+      "issue_numbers": [
+        215,
+        216
+      ],
       "display_range": "[215–216]",
       "title": "تعريف «الرخصة» لغةً وشرعاً وأنواعها (الواجب والمندوب والمباح)",
       "short_title": "تعريف الرخصة وأنواعها",
       "mutairi_marginal_title": "الرخصة لغة وشرعاً • أنواع الرخص",
-      "printed_pages": [83],
+      "printed_pages": [
+        83
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "تعريف «الرخصة» لغة وشرعاً",
-          "issues": [215],
+          "issues": [
+            215
+          ],
           "range_label": "[215]",
           "expected_tatawwur_entries": 26
         },
@@ -2059,12 +2630,16 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "أنواع الرخص (الواجب والمندوب والمباح)",
-          "issues": [216],
+          "issues": [
+            216
+          ],
           "range_label": "[216]",
           "expected_tatawwur_entries": 2
         }
       ],
-      "external_linked_issues": [217],
+      "external_linked_issues": [
+        217
+      ],
       "external_linked_target_axis": 1
     },
     {
@@ -2077,18 +2652,26 @@
       "book_title": "الأحكام الشرعية",
       "chapter_index": 10,
       "chapter_title": "فصل في المحكوم فيه وهي الأفعال",
-      "issue_numbers": [224, 225],
+      "issue_numbers": [
+        224,
+        225
+      ],
       "display_range": "[224–225]",
       "title": "شروط المحكوم عليه وعدم اشتراط الشرط الشرعي وخطاب الكفار بفروع الشريعة",
       "short_title": "شروط المحكوم عليه وخطاب الكفار بالفروع",
       "mutairi_marginal_title": "شرط التكليف بالمكلف • الكفار مخاطبون بالفروع",
-      "printed_pages": [85, 86],
+      "printed_pages": [
+        85,
+        86
+      ],
       "axes": [
         {
           "axis_index": 1,
           "id": "axis_1",
           "title": "ما يُشترط في المحكوم عليه (العقل وفهم الخطاب) وعدم اشتراط حصول الشرط الشرعي لصحة التكليف",
-          "issues": [224],
+          "issues": [
+            224
+          ],
           "range_label": "[224]",
           "expected_tatawwur_entries": 14
         },
@@ -2096,9 +2679,474 @@
           "axis_index": 2,
           "id": "axis_2",
           "title": "خطاب الكفار بفروع الشريعة كأصولها وفائدة ذلك",
-          "issues": [225],
+          "issues": [
+            225
+          ],
           "range_label": "[225]",
           "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_230_231",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 230,
+      "primary_key": "230",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        230,
+        231
+      ],
+      "display_range": "[230–231]",
+      "title": "المراد بلفظ «الكتاب» في عرف الأصوليين وتعريف القرآن الكريم اصطلاحاً",
+      "short_title": "المراد بالكتاب وتعريف القرآن الكريم",
+      "mutairi_marginal_title": "الكتاب عرفًا • تعريف القرآن",
+      "printed_pages": [
+        89
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "المراد بلفظ «الكتاب» في عرف الأصوليين وترادفه مع «القرآن»",
+          "issues": [
+            230
+          ],
+          "range_label": "[230]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف القرآن الكريم اصطلاحاً وبيان قيوده",
+          "issues": [
+            231
+          ],
+          "range_label": "[231]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_232_233",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 232,
+      "primary_key": "232",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        232,
+        233
+      ],
+      "display_range": "[232–233]",
+      "title": "موضوع لفظ «الكلام» حقيقةً ومجازاً وكون الكتابة كلاماً حقيقةً",
+      "short_title": "موضوع لفظ الكلام وحقيقة الكتابة",
+      "mutairi_marginal_title": "موضوع لفظ الكلام • حقيقة الكتابة",
+      "printed_pages": [
+        89
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "موضوع لفظ «الكلام» حقيقةً ومجازاً وحكم تسمية المعنى النفسي به",
+          "issues": [
+            232
+          ],
+          "range_label": "[232]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "كون «الكتابة» كلاماً حقيقةً",
+          "issues": [
+            233
+          ],
+          "range_label": "[233]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_235_237",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 235,
+      "primary_key": "235",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        235,
+        236,
+        237
+      ],
+      "display_range": "[235–237]",
+      "title": "إعجاز القرآن الكريم وتفاضله وتفاوت إعجازه",
+      "short_title": "إعجاز القرآن وتفاضله وتفاوت إعجازه",
+      "mutairi_marginal_title": "ما به يقع الإعجاز • تفاضل القرآن وثوابه • تفاوت إعجاز القرآن",
+      "printed_pages": [
+        89
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقل ما يقع به الإعجاز في القرآن الكريم",
+          "issues": [
+            235
+          ],
+          "range_label": "[235]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تفاضل بعض القرآن على بعض وتفاضل ثوابه",
+          "issues": [
+            236
+          ],
+          "range_label": "[236]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "تفاوت إعجاز القرآن الكريم",
+          "issues": [
+            237
+          ],
+          "range_label": "[237]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_239_241",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 239,
+      "primary_key": "239",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        239,
+        240,
+        241
+      ],
+      "display_range": "[239–241]",
+      "title": "القراءات السبع المتواترة ومصحف عثمان وشروط القراءة في الصلاة",
+      "short_title": "القراءات السبع ومصحف عثمان وشروط القراءة",
+      "mutairi_marginal_title": "القراءات السبع • مصحف عثمان حرف واحد • شروط ما تصح القراءة به في الصلاة",
+      "printed_pages": [
+        90
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تواتر القراءات السبع",
+          "issues": [
+            239
+          ],
+          "range_label": "[239]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "كون مصحف عثمان رضي الله عنه أحد الحروف السبعة",
+          "issues": [
+            240
+          ],
+          "range_label": "[240]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "شروط القراءة التي تصح بها الصلاة",
+          "issues": [
+            241
+          ],
+          "range_label": "[241]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_243_244",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 243,
+      "primary_key": "243",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        243,
+        244
+      ],
+      "display_range": "[243–244]",
+      "title": "المحكم والمتشابه في القرآن الكريم وأسباب التشابه",
+      "short_title": "المحكم والمتشابه وأسباب التشابه",
+      "mutairi_marginal_title": "معنى المحكم • معنى المتشابه وأسبابه",
+      "printed_pages": [
+        91
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معنى «المحكم» في القرآن الكريم",
+          "issues": [
+            243
+          ],
+          "range_label": "[243]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معنى «المتشابه» وأسبابه الثلاثة",
+          "issues": [
+            244
+          ],
+          "range_label": "[244]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_246_247",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 246,
+      "primary_key": "246",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 2,
+      "chapter_title": "باب في الدليل الأول القرآن",
+      "issue_numbers": [
+        246,
+        247
+      ],
+      "display_range": "[246–247]",
+      "title": "ما لا يعلم تأويله إلا الله وامتناع دوام إجمال ما فيه تكليف",
+      "short_title": "ما استأثر الله بعلمه وامتناع دوام إجمال التكليف",
+      "mutairi_marginal_title": "ما ليس في القرآن وما فيه • حكم دوام الإجمال",
+      "printed_pages": [
+        91
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "إثبات وجود ما لا يعلم معناه إلا الله تعالى في القرآن",
+          "issues": [
+            246
+          ],
+          "range_label": "[246]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "امتناع دوام إجمال ما فيه تكليف",
+          "issues": [
+            247
+          ],
+          "range_label": "[247]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_250_251",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 250,
+      "primary_key": "250",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 3,
+      "chapter_title": "باب في الدليل الثاني السنة",
+      "issue_numbers": [
+        250,
+        251
+      ],
+      "display_range": "[250–251]",
+      "title": "تعريف السنة النبوية وحجيتها وتعليلها بالعصمة",
+      "short_title": "تعريف السنة النبوية وحجيتها والعصمة",
+      "mutairi_marginal_title": "السنة لغة واصطلاحًا • حجية السنة",
+      "printed_pages": [
+        92
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «السنة» لغةً واصطلاحاً وزيادة الهمّ",
+          "issues": [
+            250
+          ],
+          "range_label": "[250]",
+          "expected_tatawwur_entries": 19
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حجية السنة النبوية وتعليلها بالعصمة وتعريف العصمة",
+          "issues": [
+            251
+          ],
+          "range_label": "[251]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_254_255",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 254,
+      "primary_key": "254",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 4,
+      "chapter_title": "فصل في أفعال النبي ﷺ",
+      "issue_numbers": [
+        254,
+        255
+      ],
+      "display_range": "[254–255]",
+      "title": "أقسام أفعال النبي ﷺ الخمسة وعدم فعله المكروه لبيان الجواز",
+      "short_title": "أقسام أفعال النبي ﷺ وعدم فعله المكروه",
+      "mutairi_marginal_title": "أقسام الأفعال النبوية • لا يفعل النبي ﷺ المكروه",
+      "printed_pages": [
+        94,
+        95
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقسام أفعال النبي ﷺ الخمسة وحكم كل قسم منها",
+          "issues": [
+            254
+          ],
+          "range_label": "[254]",
+          "expected_tatawwur_entries": 45
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم فعل النبي ﷺ المكروه لبيان الجواز ودلالة فعله على نفي الكراهة والجواب عن تشبيكه بعد السهو",
+          "issues": [
+            255
+          ],
+          "range_label": "[255]",
+          "expected_tatawwur_entries": 12
+        }
+      ]
+    },
+    {
+      "group_id": "grp_264_265",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 264,
+      "primary_key": "264",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 6,
+      "chapter_title": "باب في الدليل الثالث الإجماع",
+      "issue_numbers": [
+        264,
+        265
+      ],
+      "display_range": "[264–265]",
+      "title": "من لا يُعتبر وفاقهم ولا خلافهم في الإجماع وعدم انعقاده بمخالفة واحد",
+      "short_title": "من لا يُعتبر خلافهم ومخالفة مجتهد واحد",
+      "mutairi_marginal_title": "من لا تعتبر مخالفتهم • مخالفة من يعتد بقوله",
+      "printed_pages": [
+        100
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الأصناف الخمسة الذين لا يُعتبر وفاقهم ولا خلافهم في الإجماع",
+          "issues": [
+            264
+          ],
+          "range_label": "[264]",
+          "expected_tatawwur_entries": 27
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم انعقاد الإجماع مع مخالفة مجتهد واحد",
+          "issues": [
+            265
+          ],
+          "range_label": "[265]",
+          "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_280_281",
+      "status": "active",
+      "batch": "5",
+      "primary_issue": 280,
+      "primary_key": "280",
+      "book_index": 4,
+      "book_title": "الأدلة المتفق عليها",
+      "chapter_index": 7,
+      "chapter_title": "فصل في بعض أحكام الإجماع",
+      "issue_numbers": [
+        280,
+        281
+      ],
+      "display_range": "[280–281]",
+      "title": "اتفاق أهل العصر الثاني على أحد قولَي الأول وعدم انعقاده بموت أرباب القول الآخر أو ردتهم",
+      "short_title": "اتفاق العصر الثاني وموت أرباب أحد القولين",
+      "mutairi_marginal_title": "حكم اتفاق العصر الثاني على أحد قولي العلماء • المذاهب لا تموت بموت أربابها",
+      "printed_pages": [
+        104
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حكم اتفاق أهل العصر الثاني على أحد قولَي أهل العصر الأول قبل استقرار الخلاف وبعده",
+          "issues": [
+            280
+          ],
+          "range_label": "[280]",
+          "expected_tatawwur_entries": 33
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم صيرورة قول الباقين إجماعاً بموت أرباب أحد القولين أو ردتهم",
+          "issues": [
+            281
+          ],
+          "range_label": "[281]",
+          "expected_tatawwur_entries": 13
         }
       ]
     }
