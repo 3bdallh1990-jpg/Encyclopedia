@@ -472,7 +472,7 @@
                 <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">التعريف بأصل المختصر ومنهج الانتقاء، وضبط اصطلاح «في وجه» و«في/على قول»، ومقصد الاختصار والدعاء.</p>
               </div>
               <button type="button" onclick="window.openMutairi810Issue('1')" class="text-right p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
-                <div class="font-extrabold text-[var(--primary)]">ج. مقدمة وتعريف أصول الفقه ←</div>
+                <div class="font-extrabold text-[var(--primary)]">ج. تعريف أصول الفقه ←</div>
                 <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">موضوع العلم، وتعريف «الأصل» و«الفقه» و«أصول الفقه» لقباً و«الأصولي»، وغايته وحكم تعلّمه واستمداده.</p>
               </button>
             </div>
@@ -485,8 +485,10 @@
     const bookIntro = meta.book_intro;
     const chIntro = meta.chapter_intro;
     const chLabel = chapterSectionLabel(meta.chapter_or_fasl);
+    const isChapter102First = meta.chapter_key === '1.02' && meta.is_first_in_chapter;
+    const isChapter101First = meta.chapter_key === '1.01' && meta.is_first_in_chapter;
 
-    if (meta.is_first_in_book && bookIntro && Array.isArray(bookIntro.paragraphs) && bookIntro.paragraphs.length) {
+    if (meta.is_first_in_book && !isChapter102First && !isChapter101First && bookIntro && Array.isArray(bookIntro.paragraphs) && bookIntro.paragraphs.length) {
       blocks.push(`
         <details class="sharh-book-intro-card sharh-chapter-intro-disclosure space-y-2.5" aria-label="تمهيد القسم">
           <summary class="flex items-center gap-2 flex-wrap cursor-pointer select-none">
@@ -508,16 +510,25 @@
                <p class="sharh-intro-para text-sm sm:text-[15px]">${escHtml(td.text)}</p>
              </div>`
           : '';
+        const mergedParas = isChapter102First
+          ? [
+              'بعد الفراغ من مقدمة المتن ومبادئ تعريف علم أصول الفقه، يشرع المصنّف رحمه الله في المقدمة المنطقية التي تضم ستة فصولٍ تأسيسيةٍ مترابطة (الدليل والنظر، والعلم وأقسامه، وأحوال المعلوم والنسب بين الحقائق، ومراتب الإدراك الحكمي وما يقابلها، والعقل، والحدّ) لضبط الآلة المعرفية التي يُبنى عليها سائر أبواب الكتاب.',
+              'ويستهلّها بهذا الفصل في بيان حقيقة «الدليل» وما يتصل به من مصطلحات الاستدلال؛ فيعرّف الدالّ والدليل لغةً وشرعاً، ويحرّر وقت حصول المطلوب بالنظر، ويبيّن معنى المستدلّ وقواعد الإسلام الأربع وإطلاقات المستدَلّ، ثم يختم الفصل بتعريف النظر والفكر وتقسيم الإدراك إلى تصوّر وتصديق تمهيداً للانتقال إلى فصل العلم.'
+            ]
+          : chIntro.paragraphs;
+        const summaryTitleHtml = isChapter101First
+          ? `<span class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">تعريف أصول الفقه</span>`
+          : `<span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(isChapter102First ? 'تمهيد' : chLabel)}</span>
+              <span class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">${escHtml(meta.chapter_or_fasl)}</span>`;
         blocks.push(`
-          <details class="sharh-chapter-intro-card sharh-chapter-intro-disclosure space-y-3" aria-label="${escHtml(chLabel)}" open>
+          <details class="sharh-chapter-intro-card sharh-chapter-intro-disclosure space-y-3" aria-label="${escHtml(isChapter101First ? 'تعريف أصول الفقه' : chLabel)}" open>
             <summary class="flex items-center gap-2 flex-wrap cursor-pointer select-none">
-              <span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(chLabel)}</span>
-              <span class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">${escHtml(meta.chapter_or_fasl)}</span>
+              ${summaryTitleHtml}
             </summary>
             <div class="mt-2.5 space-y-3">
               ${termDefHtml}
               <div class="space-y-2 prose-ar">
-                ${chIntro.paragraphs.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
+                ${mergedParas.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
               </div>
             </div>
           </details>`);
