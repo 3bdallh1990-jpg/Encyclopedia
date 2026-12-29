@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -6731,6 +6731,227 @@
           ],
           "range_label": "[657]",
           "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_659_660",
+      "status": "active",
+      "batch": "11",
+      "primary_issue": 659,
+      "primary_key": "659",
+      "book_index": 10,
+      "book_title": "قوادح العلة والجدل",
+      "chapter_index": 1,
+      "chapter_title": "فصل في قوادح العلة",
+      "issue_numbers": [
+        659,
+        660
+      ],
+      "display_range": "[659–660]",
+      "title": "حقيقة قوادح العلة ومرجعها الإجمالي، والقادح الأول: الاستفسار",
+      "short_title": "قوادح العلة والقادح الأول: الاستفسار",
+      "mutairi_marginal_title": "حقيقة قوادح العلة ومرجعها الإجمالي • القادح الأول: الاستفسار (تعريفه، وما على المعترض بيانه، وأجوبته، وحكم التفسير غير المحتمل لغةً)",
+      "printed_pages": [
+        221,
+        222
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حقيقة قوادح العلة ومرجعها الإجمالي",
+          "issues": [
+            659
+          ],
+          "range_label": "[659]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "القادح الأول: الاستفسار (تعريفه، وما على المعترض بيانه، وأجوبته، وحكم التفسير غير المحتمل لغةً)",
+          "issues": [
+            660
+          ],
+          "range_label": "[660]",
+          "expected_tatawwur_entries": 21
+        }
+      ]
+    },
+    {
+      "group_id": "grp_675_678",
+      "status": "active",
+      "batch": "11",
+      "primary_issue": 675,
+      "primary_key": "675",
+      "book_index": 10,
+      "book_title": "قوادح العلة والجدل",
+      "chapter_index": 2,
+      "chapter_title": "فصل في قوادح العلة — فوائد في معاني ألفاظ متداولة بين الجدليين",
+      "issue_numbers": [
+        675,
+        676,
+        677,
+        678
+      ],
+      "display_range": "[675–678]",
+      "title": "فوائد في تفسير ألفاظ الجدليين: «الفرض» و«التقدير» و«محل النزاع» و«الإلغاء»",
+      "short_title": "ألفاظ الجدليين: الفرض والتقدير ومحل النزاع والإلغاء",
+      "mutairi_marginal_title": "معنى لفظ «الفرض» عند الجدليين • معنى لفظ «التقدير» عند الجدليين • معنى لفظ «محل النزاع» عند الجدليين • معنى لفظ «الإلغاء» عند الجدليين",
+      "printed_pages": [
+        234
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "معنى لفظ «الفرض» عند الجدليين",
+          "issues": [
+            675
+          ],
+          "range_label": "[675]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "معنى لفظ «التقدير» عند الجدليين",
+          "issues": [
+            676
+          ],
+          "range_label": "[676]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "معنى لفظ «محل النزاع» عند الجدليين",
+          "issues": [
+            677
+          ],
+          "range_label": "[677]",
+          "expected_tatawwur_entries": 0
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "معنى لفظ «الإلغاء» عند الجدليين",
+          "issues": [
+            678
+          ],
+          "range_label": "[678]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_690_693",
+      "status": "active",
+      "batch": "11",
+      "primary_issue": 690,
+      "primary_key": "690",
+      "book_index": 10,
+      "book_title": "قوادح العلة والجدل",
+      "chapter_index": 5,
+      "chapter_title": "فصل في الجدل",
+      "issue_numbers": [
+        690,
+        691,
+        692,
+        693
+      ],
+      "display_range": "[690–693]",
+      "title": "تعريف «الجدل» اصطلاحًا، والجدل المأمور به والمنهي عنه، والمراء، وأثر المجالسة للمناصحة",
+      "short_title": "تعريف الجدل والمأمور به والمنهي عنه والمراء",
+      "mutairi_marginal_title": "تعريف «الجدل» اصطلاحًا • الجدل المأمور به شرعًا وفعل الصحابة والسلف له • الجدل المنهي عنه وتعريف المراء ومآله • أثر المجالسة للمناصحة في فتح باب الفائدة",
+      "printed_pages": [
+        244
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «الجدل» اصطلاحًا",
+          "issues": [
+            690
+          ],
+          "range_label": "[690]",
+          "expected_tatawwur_entries": 13
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "الجدل المأمور به شرعًا وفعل الصحابة والسلف له",
+          "issues": [
+            691
+          ],
+          "range_label": "[691]",
+          "expected_tatawwur_entries": 7
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "الجدل المنهي عنه وتعريف المراء ومآله",
+          "issues": [
+            692
+          ],
+          "range_label": "[692]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "أثر المجالسة للمناصحة في فتح باب الفائدة",
+          "issues": [
+            693
+          ],
+          "range_label": "[693]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_697_698",
+      "status": "active",
+      "batch": "11",
+      "primary_issue": 697,
+      "primary_key": "697",
+      "book_index": 10,
+      "book_title": "قوادح العلة والجدل",
+      "chapter_index": 5,
+      "chapter_title": "فصل في الجدل",
+      "issue_numbers": [
+        697,
+        698
+      ],
+      "display_range": "[697–698]",
+      "title": "الغاية من الجدل والمعوَّل عليه فيه، وتحريم مجادلة الخصم إذا بان سوء قصده",
+      "short_title": "الغاية من الجدل وحكم مجادلة سيّئ القصد",
+      "mutairi_marginal_title": "الغاية من الجدل والمعول عليه فيه • تحريم مجادلة الخصم إذا بان سوء قصده",
+      "printed_pages": [
+        245
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الغاية من الجدل والمعول عليه فيه",
+          "issues": [
+            697
+          ],
+          "range_label": "[697]",
+          "expected_tatawwur_entries": 7
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تحريم مجادلة الخصم إذا بان سوء قصده",
+          "issues": [
+            698
+          ],
+          "range_label": "[698]",
+          "expected_tatawwur_entries": 8
         }
       ]
     }
