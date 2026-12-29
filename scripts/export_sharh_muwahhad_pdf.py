@@ -53,8 +53,38 @@ INTRO_JSON_PATH = MUTAIRI_810_DIR / "intro.json"
 OUTRO_JSON_PATH = MUTAIRI_810_DIR / "outro.json"
 PLAN_PATH_PRIMARY = MUTAIRI_810_DIR / "printed_volumes_plan.json"
 PLAN_PATH_COMPAT = REPO_ROOT / "data" / "unified" / "printed_volumes_plan.json"
+ISSUE_GROUPS_MAP_PATH = REPO_ROOT / "data" / "issue_groups_map.json"
 COVER_IMAGE_PATH = REPO_ROOT / "assets" / "sharh_muwahhad_cover.jpg"
 PDF_OUT_DIR = REPO_ROOT / "sharh_muwahhad_pdf"
+
+AXIS_ORDINALS_AR = {
+    1: "الأول", 2: "الثاني", 3: "الثالث", 4: "الرابع",
+    5: "الخامس", 6: "السادس", 7: "السابع", 8: "الثامن",
+    9: "التاسع", 10: "العاشر", 11: "الحادي عشر", 12: "الثاني عشر",
+}
+
+
+def ar_axis_ordinal(n: int) -> str:
+    return AXIS_ORDINALS_AR.get(int(n), to_ar_num(n))
+
+
+def load_active_issue_groups() -> tuple[list[dict], dict[int, dict]]:
+    """Load active unified groups from data/issue_groups_map.json.
+    Returns (active_groups_list, issue_num_to_group_map).
+    """
+    if not ISSUE_GROUPS_MAP_PATH.exists():
+        return [], {}
+    raw = json.loads(ISSUE_GROUPS_MAP_PATH.read_text(encoding="utf-8"))
+    active_groups: list[dict] = []
+    by_member: dict[int, dict] = {}
+    for g in raw.get("groups") or []:
+        if g.get("status") != "active":
+            continue
+        active_groups.append(g)
+        for num in g.get("issue_numbers") or []:
+            by_member[int(num)] = g
+    return active_groups, by_member
+
 
 # ---------------------------------------------------------------------------
 # Book Title Configuration (Single Source of Truth)
@@ -184,7 +214,7 @@ INTRO_BLOCKS: list[tuple[str, str]] = [
     ("p", "ثم جاء موفق الدين أبو محمد عبد الله بن أحمد بن قدامة المقدسي (ت ٦٢٠هـ) فصنَّف كتابه المشهور «روضة الناظر وجُنَّة المناظر»، فأقبل عليه طلبة المذهب وعلماؤه قراءةً وشرحاً واختصاراً، وكان من أجلِّ مَن خدمه نجم الدين سليمان بن عبد القوي الطُّوفِيّ (ت ٧١٦هـ) في مختصره وشرحه «شرح مختصر الروضة». وجمع آل تيمية الثلاثة — مجد الدين عبد السلام (ت ٦٥٢هـ)، وولده شهاب الدين عبد الحليم (ت ٦٨٢هـ)، وحفيده شيخ الإسلام تقي الدين أحمد بن تيمية (ت ٧٢٨هـ) — كتابهم الحافل «المسوَّدة في أصول الفقه»، مع ما بسطه شيخ الإسلام وتلميذه شمس الدين ابن قيم الجوزية (ت ٧٥١هـ) في مصنفاتهما من تحرير الموافقة بين صريح المعقول وصحيح المنقول، وتصفية مسائل الأصول من التكلفات الدخيلة عليها. ثم جمع شمس الدين محمد بن مفلح المقدسي (ت ٧٦٣هـ) خلاصة ما سبقه من كتب الأصحاب وغيرهم في كتابه الجامع «أصول الفقه»، وتلاه ابن قاضي الجبل (ت ٧٧١هـ) وابن اللَّحَّام (ت ٨٠٣هـ)، إلى أن انتهى تحرير المذهب في الفقه والأصول إلى القاضي علاء الدين أبي الحسن علي بن سليمان المَرْدَاوِيّ (ت ٨٨٥هـ)، فلخَّص مادة كتاب ابن مفلح وأصول الأصحاب في متنه «تحرير المنقول وتهذيب علم الأصول»، ثم شرحه شرحاً واسعاً في كتابه «التحبير شرح التحرير» حرَّر فيه النقول وصحَّح المعتمد في المذهب."),
     ("p", "ولما كان متن «تحرير المنقول» قد اشتمل على ذكر جملةٍ من الأقوال والخلافات، قصد العلامة تقي الدين محمد بن أحمد الفتوحي المصري المعروف بابن النَّجَّار (ت ٩٧٢هـ) — صاحب «منتهى الإرادات» في الفقه — إلى اختصاره في متنه المشهور «مختصر التحرير» المسمى «الكوكب المنير»، فاقتصر فيه على ما قدَّمه المرداوي أو كان عليه أكثر الأصحاب، وحذف منه القول الثاني وعزو الأقوال إلى قائليها إلا لفائدة تزيد على مجرد معرفة الخلاف، وجعل لنفسه اصطلاحاً دقيقاً التزمه في الكتاب كله؛ فمتى أطلق الحكم فهو المعتمد المقدم، ومتى قال «في وجه» فالمقدم غيره، ومتى قال «في قول» أو «على قول» فلقوة الخلاف أو اختلاف الترجيح أو إطلاق القولين بلا تصحيح وقف عليه. فجاء المتن على صغر حجمه حاوياً لأصول الفن وقواعده ومسائله في مقدمةٍ وأبوابٍ وفصولٍ متتابعةٍ تضمُّ ثمانمئةٍ وعشرَ مسائلَ أصوليةٍ وخاتمةً، وصار عمدة الدرس الأصولي عند متأخري الحنابلة كما صار كتابه «المنتهى» عمدتهم في الفقه."),
     ("p", "وبقدر ما حازه «مختصر التحرير» من الإيجاز وحُسن السبك، عظمت حاجة قارئه إلى شرحه وفكِّ عبارته؛ لأن مصنفه رحمه الله ضمَّن ألفاظه الموجزة قيوداً دقيقة ومحترزاتٍ مقصودة، وربما أشار بحرف عطفٍ أو ضميرٍ أو مثالٍ وجيز إلى مسألة كاملة أو فرعٍ فقهي ينبني عليها، فلا يتبين مراد المتن على وجهه إلا بشرحٍ يحلُّ ألفاظه، ويكشف عن محترزات حدوده، ويذكر أدلة مسائله، وينسب الأقوال المجردة إلى أصحابها. وقد تولى ابن النجار نفسه شرح متنه في كتابه الجليل «شرح الكوكب المنير» فبيَّن مقاصده وبسط مسائله، ثم شرحه بعده الشيخ شهاب الدين أحمد بن عبد الله البَعْلِيّ الدمشقي (ت ١١٨٩هـ) في شرحٍ لطيفٍ سمَّاه «الذُّخْر الحرير بشرح مختصر التحرير» اختصر فيه فوائد شرح المصنف بعبارة واضحة قريبة."),
-    ("p", "غير أن المشتغل بهذا المتن يحتاج مع هذين الشرحين إلى الرجوع الدائم إلى أصل الكتاب وهو «التحبير» للمرداوي، وإلى كتاب ابن مفلح وأمهات كتب الأصحاب المتقدمة؛ لاستتمام الروايات والأوجه في المذهب، ومعرفة من قال بكل قول، والوقوف على تمام الحجج والاعتراضات والأجوبة عنها، وتحصيل الأمثلة الفقهية الموافقة لأصول الحنابلة. ومن هنا نشأت الرغبة في جمع هذا الكتاب الموسوم بـ«الشرح الموحَّد» أو «الشرح الكبير على مختصر التحرير»؛ ليجتمع فيه لطالب العلم والباحث فكُّ عبارة المتن، وتحرير المذهب، وحكاية الأقوال بعزوها، وبسط الأدلة ومناقشتها، على ترتيبٍ واحدٍ مطَّردٍ من أول الكتاب إلى خاتمته، بإفراد كل مسألةٍ من مسائل المتن الثمانمئة والعشر وحدةً مستقلةً قائمةً بذاتها."),
+    ("p", "غير أن المشتغل بهذا المتن يحتاج مع هذين الشرحين إلى الرجوع الدائم إلى أصل الكتاب وهو «التحبير» للمرداوي، وإلى كتاب ابن مفلح وأمهات كتب الأصحاب المتقدمة؛ لاستتمام الروايات والأوجه في المذهب، ومعرفة من قال بكل قول، والوقوف على تمام الحجج والاعتراضات والأجوبة عنها، وتحصيل الأمثلة الفقهية الموافقة لأصول الحنابلة. ومن هنا نشأت الرغبة في جمع هذا الكتاب الموسوم بـ«الشرح الموحَّد» أو «الشرح الكبير على مختصر التحرير»؛ ليجتمع فيه لطالب العلم والباحث فكُّ عبارة المتن، وتحرير المذهب، وحكاية الأقوال بعزوها، وبسط الأدلة ومناقشتها، على ترتيبٍ واحدٍ مطَّردٍ من أول الكتاب إلى خاتمته، باستيعاب مسائل المتن الثمانمئة والعشر كاملةً، مع جمع المباحث المترابطة في سياقٍ واحدٍ مقسَّمٍ إلى محاورَ متصلةٍ تصون وحدة المسألة وتُبقي نصوصها وشروحها حرفياً من غير اختصار."),
     ("h", "المصادر المعتمدة في الشرح"),
     ("p", "اعتمد هذا الشرح في مادته العلمية وتحرير مسائله وعزو أقواله وأدلته على عشرة مصادر من كتب أصول الحنابلة المعتمدة:"),
     ("p", "أولها وأخصُّها بالمتن شرحُ مؤلفه نفسه: «شرح الكوكب المنير» لابن النجار الفتوحي، ومعه شرح الشيخ أحمد بن عبد الله البعلي «الذخر الحرير بشرح مختصر التحرير»؛ وعليهما كان الاعتماد الأول في حلِّ ألفاظ المتن، وبيان قيوده وضمائره، ومعرفة مراد المصنف من تراكيبه وأمثلته."),
@@ -979,6 +1009,24 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   fontupper=\color{{inkblack}}\fontsize{{13.5pt}}{{21.5pt}}\selectfont
 }}
 
+\newtcolorbox{{groupaxisbox}}{{
+  enhanced,
+  colback=branchbg,
+  colframe=gold!70!rulegray,
+  boxrule=0.5pt,
+  borderline east={{3.0pt}}{{0pt}}{{burgundy}},
+  left=3.5mm, right=3.5mm, top=4.5pt, bottom=4.5pt,
+  before skip=7pt, after skip=4pt,
+  after=\par\nobreak\kern 2pt\nobreak,
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  fontupper=\color{{darkburgundy}}\bfseries\fontsize{{14.2pt}}{{21.5pt}}\selectfont
+}}
+
+\newcommand{{\memberhdr}}[1]{{%
+  \safeneedspace{{7\baselineskip}}\par\vspace{{5pt}}%
+  \flushrighthdr{{\bfseries\fontsize{{13.8pt}}{{21pt}}\selectfont}}{{inkblack}}{{#1}}%
+}}
+
 \newcommand{{\issuemark}}{{%
   \tikz[x=1cm,y=1cm,baseline=-0.06cm]\fill[burgundy] (0,0.095) -- (0.095,0) -- (0,-0.095) -- (-0.095,0) -- cycle;%
 }}
@@ -1585,6 +1633,164 @@ def render_issue_810_tex(
     return "\n".join(out)
 
 
+def _bookmark_esc(s: str) -> str:
+    txt = to_ar_num(str(s or "")).replace("\r", "").replace("\n", " ").replace("\t", " ")
+    txt = txt.replace("←", " - ").replace("→", " - ").replace("↔", " - ")
+    return TEX_ESCAPE_RE.sub(lambda m: TEX_ESCAPE_MAP[m.group(1)], txt).strip()
+
+
+def group_chapter_issues(ch_issues: list[dict], group_by_member: dict[int, dict]) -> list[dict]:
+    """Partition a chapter's sequential issues into unified group units and independent issue units
+    with guaranteed 100% member preservation.
+    """
+    units: list[dict] = []
+    seen_groups: set[str] = set()
+    by_num = {int(iss["issue_number"]): iss for iss in ch_issues}
+
+    for iss in ch_issues:
+        num = int(iss["issue_number"])
+        grp = group_by_member.get(num)
+        if grp is not None:
+            gid = str(grp["group_id"])
+            if gid in seen_groups:
+                continue
+            seen_groups.add(gid)
+            members_by_num = {int(m): by_num[int(m)] for m in grp["issue_numbers"] if int(m) in by_num}
+            units.append({
+                "is_group": True,
+                "group": grp,
+                "members_by_num": members_by_num,
+            })
+        else:
+            units.append({
+                "is_group": False,
+                "issue": iss,
+            })
+
+    total_out = sum(len(u["members_by_num"]) if u["is_group"] else 1 for u in units)
+    if total_out != len(ch_issues):
+        raise RuntimeError(f"Zero-loss violation in group_chapter_issues: {total_out} != {len(ch_issues)}")
+    return units
+
+
+def render_unified_group_810_tex(
+    grp: dict,
+    members_by_num: dict[int, dict],
+    include_toc: bool = True,
+    is_first_in_chapter: bool = False,
+    is_last_in_chapter: bool = False,
+) -> str:
+    """Render one unified issue group (e.g. [1–9] across 4 axes) preserving 100% of every member's
+    matn_text, commentary pillars, and per-page resetting footnotes verbatim.
+    """
+    title = str(grp.get("title") or "").strip()
+    axes = grp.get("axes") or []
+    gid_slug = re.sub(r"[^a-zA-Z0-9_-]", "", str(grp.get("group_id") or "grp"))
+    pages_all = sorted({
+        int(p)
+        for m in members_by_num.values()
+        for p in (m.get("printed_pages") or [])
+    }) or list(grp.get("printed_pages") or [])
+    pg_tag_tex = format_pages_tag_tex(pages_all)
+
+    out: list[str] = []
+    if is_first_in_chapter:
+        out.append(r"\par\nobreak\kern 2pt\nobreak")
+    else:
+        out.append(r"\safeneedspace{10\baselineskip}\par\vspace{6pt}")
+
+    if include_toc:
+        out.append(r"\phantomsection")
+        out.append(r"\addcontentsline{toc}{subsection}{" + _bookmark_esc(title) + "}")
+
+    n_ax = len(axes)
+    if n_ax == 1:
+        ax_phrase = "في محورٍ واحد"
+    elif n_ax == 2:
+        ax_phrase = "في محورَين"
+    elif 3 <= n_ax <= 10:
+        ax_phrase = f"في {to_ar_num(n_ax)}~محاور"
+    else:
+        ax_phrase = f"في {to_ar_num(n_ax)}~محوراً"
+    grp_tag = rf"\mbox{{\RL{{(مسألة موحّدة {ax_phrase})}}}}"
+    meta_parts = []
+    if pg_tag_tex:
+        meta_parts.append(pg_tag_tex)
+    meta_parts.append(grp_tag)
+    meta_suffix = r" {\fontsize{10pt}{14pt}\selectfont\textcolor{mutedgray}{" + " ".join(meta_parts) + r"}}"
+
+    out.append(
+        r"\flushrighthdr{\bfseries\fontsize{14.8pt}{22.5pt}\selectfont}{darkburgundy}{"
+        r"\issuemark\hspace{5pt}" + tex_inline(title) + meta_suffix + r"}"
+    )
+
+    rendered_nums: set[int] = set()
+    for ax_pos, ax in enumerate(axes):
+        ax_idx = int(ax.get("axis_index") or (ax_pos + 1))
+        ax_title = str(ax.get("title") or "").strip()
+        ax_hdr = f"المحور {ar_axis_ordinal(ax_idx)}: {ax_title}" if ax_title else f"المحور {ar_axis_ordinal(ax_idx)}"
+        ax_issues = [int(n) for n in (ax.get("issues") or []) if int(n) in members_by_num]
+        if not ax_issues:
+            continue
+
+        if ax_pos > 0:
+            out.append(r"\safeneedspace{10\baselineskip}\par\vspace{4pt}")
+        else:
+            out.append(r"\safeneedspace{9\baselineskip}")
+
+        if include_toc:
+            out.append(r"\phantomsection")
+            out.append(rf"\pdfbookmark[3]{{{_bookmark_esc(ax_hdr)}}}{{bm-{gid_slug}-ax-{ax_idx}}}")
+
+        out.append(r"\begin{groupaxisbox}" + tex_inline(ax_hdr) + r"\end{groupaxisbox}")
+
+        norm_ax_title = normalize_for_matn_match(ax_title)
+        for m_pos, m_num in enumerate(ax_issues):
+            rendered_nums.add(m_num)
+            iss = members_by_num[m_num]
+            m_title = str(iss.get("title") or "").strip()
+            m_pg_tex = format_pages_tag_tex(iss.get("printed_pages") or [])
+            classification = str(iss.get("issue_classification") or "").strip()
+            merged_with_title = str(iss.get("merged_with_title") or "").strip()
+
+            norm_m_title = normalize_for_matn_match(m_title)
+            show_member_hdr = (len(ax_issues) > 1) or (norm_m_title and norm_m_title != norm_ax_title)
+            if show_member_hdr and m_title:
+                m_meta = (
+                    r" {\fontsize{9.8pt}{14pt}\selectfont\textcolor{mutedgray}{" + m_pg_tex + r"}}"
+                    if m_pg_tex
+                    else ""
+                )
+                out.append(r"\memberhdr{" + tex_inline(m_title) + m_meta + "}")
+
+            matn_raw = str(iss.get("matn_text") or "").strip()
+            if matn_raw:
+                out.extend(render_matn_box_tex(matn_raw))
+
+            el = iss.get("elements") or {}
+            cits = (iss.get("documentation") or {}).get("citations") or []
+            out.extend(
+                _render_six_pillars_tex(
+                    el,
+                    cits,
+                    matn_raw,
+                    classification=classification,
+                    merged_with_title=merged_with_title,
+                )
+            )
+
+    # Zero-loss safety fallback for any member issue not listed under an axis
+    for m_num in sorted(members_by_num.keys()):
+        if m_num in rendered_nums:
+            continue
+        iss = members_by_num[m_num]
+        out.append(render_issue_810_tex(iss, include_toc=False, is_first_in_chapter=False, is_last_in_chapter=True))
+
+    if not is_last_in_chapter:
+        out.append(r"\subdivider")
+    return "\n".join(out)
+
+
 def render_special_section_tex(doc: dict, sec_label: str) -> str:
     title = str(doc.get("title") or sec_label).strip()
     pg_tag_tex = format_pages_tag_tex(doc.get("printed_pages") or [])
@@ -1860,16 +2066,28 @@ def build_volume_tex(
             if ch_intro_tex:
                 parts.append(ch_intro_tex)
 
-            iss_list = ch["issues"]
-            for i_idx, iss in enumerate(iss_list):
-                parts.append(
-                    render_issue_810_tex(
-                        iss,
-                        include_toc=True,
-                        is_first_in_chapter=(i_idx == 0),
-                        is_last_in_chapter=(i_idx == len(iss_list) - 1),
+            _active_groups, group_by_member = load_active_issue_groups()
+            units = group_chapter_issues(ch["issues"], group_by_member)
+            for u_idx, unit in enumerate(units):
+                if unit["is_group"]:
+                    parts.append(
+                        render_unified_group_810_tex(
+                            unit["group"],
+                            unit["members_by_num"],
+                            include_toc=True,
+                            is_first_in_chapter=(u_idx == 0),
+                            is_last_in_chapter=(u_idx == len(units) - 1),
+                        )
                     )
-                )
+                else:
+                    parts.append(
+                        render_issue_810_tex(
+                            unit["issue"],
+                            include_toc=True,
+                            is_first_in_chapter=(u_idx == 0),
+                            is_last_in_chapter=(u_idx == len(units) - 1),
+                        )
+                    )
 
     if vol_spec.get("has_outro") and outro_doc:
         parts.append(render_special_section_tex(outro_doc, "خاتمة الكتاب"))
@@ -1895,6 +2113,7 @@ def build_volume_tex(
 # Phase 1: Fast Parallel XeLaTeX Chapter Measurement + DP 7-Volume Balancer
 # ---------------------------------------------------------------------------
 def _measure_chapter_chunk(chunk: list[dict]) -> dict[int, float]:
+    _active_groups, group_by_member = load_active_issue_groups()
     parts = [build_tex_preamble("measure"), r"\begin{document}\normalsize"]
     for ch in chunk:
         cs = ch["ch_seq"]
@@ -1910,8 +2129,27 @@ def _measure_chapter_chunk(chunk: list[dict]) -> dict[int, float]:
         )
         if ch_intro_tex:
             parts.append(ch_intro_tex)
-        for idx, iss in enumerate(ch["issues"]):
-            parts.append(render_issue_810_tex(iss, include_toc=False, is_first_in_chapter=(idx == 0), is_last_in_chapter=(idx == len(ch["issues"]) - 1)))
+        units = group_chapter_issues(ch["issues"], group_by_member)
+        for u_idx, unit in enumerate(units):
+            if unit["is_group"]:
+                parts.append(
+                    render_unified_group_810_tex(
+                        unit["group"],
+                        unit["members_by_num"],
+                        include_toc=False,
+                        is_first_in_chapter=(u_idx == 0),
+                        is_last_in_chapter=(u_idx == len(units) - 1),
+                    )
+                )
+            else:
+                parts.append(
+                    render_issue_810_tex(
+                        unit["issue"],
+                        include_toc=False,
+                        is_first_in_chapter=(u_idx == 0),
+                        is_last_in_chapter=(u_idx == len(units) - 1),
+                    )
+                )
     parts.append(r"\end{document}")
 
     with tempfile.TemporaryDirectory(prefix="xe_m810_") as tmpdir:
@@ -1966,12 +2204,13 @@ def measure_all_chapters(chapters: list[dict], workers: int = 4) -> list[float]:
 
 
 def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num_volumes: int = 7) -> dict:
+    active_groups, group_by_member = load_active_issue_groups()
     n = len(chapters)
     pref_w = [0.0] * (n + 1)
     pref_i = [0] * (n + 1)
     for i in range(n):
         pref_w[i + 1] = pref_w[i] + weights[i]
-        pref_i[i + 1] = pref_i[i] + len(chapters[i]["issues"])
+        pref_i[i + 1] = pref_i[i] + len(group_chapter_issues(chapters[i]["issues"], group_by_member))
 
     intro_overhead = 22.0  # مقدمة الكتاب (7p) + مقدمة المتن (~15p)
     outro_overhead = 5.0   # خاتمة الكتاب
@@ -2048,6 +2287,12 @@ def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num
         i_start = v_chs[0]["start_issue"]
         i_end = v_chs[-1]["end_issue"]
         i_cnt = sum(len(ch["issues"]) for ch in v_chs)
+        v_grp_cnt = sum(
+            1
+            for ch in v_chs
+            for u in group_chapter_issues(ch["issues"], group_by_member)
+            if u["is_group"]
+        )
         est_pg = round(est_vol_pages(l, r, is_first=(vi == 1), is_last=(vi == K)))
 
         ord_plain = VOL_ORDINALS_PLAIN.get(vi, to_ar_num(vi))
@@ -2067,6 +2312,7 @@ def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num
             "issue_start": i_start,
             "issue_end": i_end,
             "issue_count": i_cnt,
+            "unified_groups_count": v_grp_cnt,
             "books": books_in_vol,
             "estimated_pages": est_pg,
             "actual_pages": None,
@@ -2075,7 +2321,7 @@ def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num
         })
 
     return {
-        "schema": "sharh_muwahhad_mutairi_810_volumes_v4",
+        "schema": "sharh_muwahhad_mutairi_810_volumes_v5_unified_groups",
         "engine": "XeLaTeX + polyglossia/bidi + perpage + tikz + hyperref",
         "book_title_use_main": BOOK_TITLE_USE_MAIN,
         "book_title": BOOK_TITLE_MAIN_VOC if BOOK_TITLE_USE_MAIN else BOOK_TITLE_SUB_VOC,
@@ -2099,6 +2345,7 @@ def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num
         "total_books": 12,
         "total_chapters": len(chapters),
         "total_issues": 810,
+        "unified_groups_total": len(active_groups),
         "has_intro": True,
         "has_outro": True,
         "total_volumes": K,
@@ -2176,7 +2423,7 @@ def _export_vol_worker(args: tuple) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Export الشرح الموحد (810 issues) multi-volume PDFs via XeLaTeX (v4)")
+    parser = argparse.ArgumentParser(description="Export الشرح الموحد (810 issues + 159 unified groups) multi-volume PDFs via XeLaTeX (v5)")
     parser.add_argument("--measure-only", action="store_true")
     parser.add_argument("--use-existing-plan", action="store_true")
     parser.add_argument("--volumes", type=str, default="")
@@ -2188,11 +2435,19 @@ def main() -> None:
     dump_tex_dir = Path(args.dump_tex_dir).resolve() if args.dump_tex_dir.strip() else None
 
     intro_doc, chapters, outro_doc = load_mutairi_810_chapters()
-    print(f"Loaded data/mutairi_810/: intro + {len(chapters)} chapters + 810 issues + outro", flush=True)
+    active_groups, group_by_member = load_active_issue_groups()
+    print(
+        f"Loaded data/mutairi_810/: intro + {len(chapters)} chapters + 810 issues "
+        f"({len(active_groups)} active unified groups) + outro",
+        flush=True,
+    )
+
+    ch_by_seq = {ch["ch_seq"]: ch for ch in chapters}
 
     if args.use_existing_plan and PLAN_PATH_PRIMARY.exists():
         plan = json.loads(PLAN_PATH_PRIMARY.read_text(encoding="utf-8"))
-        # Keep title metadata synced with Single Source of Truth even when reusing existing plan
+        # Keep title & unified-groups metadata synced with Single Source of Truth
+        plan["schema"] = "sharh_muwahhad_mutairi_810_volumes_v5_unified_groups"
         plan["book_title_use_main"] = BOOK_TITLE_USE_MAIN
         plan["book_title"] = BOOK_TITLE_MAIN_VOC if BOOK_TITLE_USE_MAIN else BOOK_TITLE_SUB_VOC
         plan["book_title_plain"] = BOOK_TITLE_MAIN_PLAIN if BOOK_TITLE_USE_MAIN else BOOK_TITLE_SUB_PLAIN
@@ -2200,28 +2455,36 @@ def main() -> None:
         plan["book_subtitle"] = BOOK_TITLE_SUB_VOC if BOOK_TITLE_USE_MAIN else ""
         plan["book_subtitle_plain"] = BOOK_TITLE_SUB_PLAIN if BOOK_TITLE_USE_MAIN else ""
         plan["book_full_title"] = get_running_book_title()
-        print(f"Loaded existing volume plan ({plan['total_volumes']} volumes)", flush=True)
+        plan["unified_groups_total"] = len(active_groups)
+        for v in plan["volumes"]:
+            v_chs = [ch_by_seq[s] for s in range(v["chapter_seq_start"], v["chapter_seq_end"] + 1)]
+            v["unified_groups_count"] = sum(
+                1
+                for ch in v_chs
+                for u in group_chapter_issues(ch["issues"], group_by_member)
+                if u["is_group"]
+            )
+        print(f"Loaded existing volume plan ({plan['total_volumes']} volumes, {len(active_groups)} unified groups)", flush=True)
     else:
         weights = measure_all_chapters(chapters, workers=args.workers)
         plan = compute_balanced_volume_plan(chapters, weights, num_volumes=args.num_volumes)
         for pth in (PLAN_PATH_PRIMARY, PLAN_PATH_COMPAT):
             pth.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Saved v4 volume plan to {PLAN_PATH_PRIMARY} & {PLAN_PATH_COMPAT}", flush=True)
+        print(f"Saved v5 volume plan to {PLAN_PATH_PRIMARY} & {PLAN_PATH_COMPAT}", flush=True)
 
-    print("\n=== VOLUME PLAN SUMMARY (v4 — 810 ISSUES) ===", flush=True)
+    print("\n=== VOLUME PLAN SUMMARY (v5 — 810 ISSUES / 159 UNIFIED GROUPS) ===", flush=True)
     for v in plan["volumes"]:
         b_str = " | ".join((("تتمة " + b["title"]) if b.get("is_continuation") else b["title"]) for b in v["books"])
         print(
             f"  Vol {v['vol']:2d}: {v['filename']:38s} | est={v['estimated_pages']:4d}p | "
             f"chapters={v['chapter_seq_start']:3d}..{v['chapter_seq_end']:3d} ({v['chapter_count']:2d}) | "
-            f"issues={v['issue_start']:3d}..{v['issue_end']:3d} ({v['issue_count']:3d}) | {b_str}",
+            f"issues={v['issue_start']:3d}..{v['issue_end']:3d} ({v['issue_count']:3d}, {v.get('unified_groups_count', 0):2d} groups) | {b_str}",
             flush=True,
         )
 
     if args.measure_only:
         return
 
-    ch_by_seq = {ch["ch_seq"]: ch for ch in chapters}
     selected_vols = {int(x.strip()) for x in args.volumes.split(",") if x.strip()} if args.volumes.strip() else None
 
     tasks = []

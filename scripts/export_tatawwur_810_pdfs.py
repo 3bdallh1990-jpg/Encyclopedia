@@ -49,10 +49,65 @@ from tatawwur_print_common import (
 )
 
 DATA_810_DIR = os.path.join(REPO_DIR, "data", "tatawwur_810")
+ISSUE_GROUPS_MAP_PATH = os.path.join(REPO_DIR, "data", "issue_groups_map.json")
 WORK_DIR = os.path.join(REPO_DIR, "scripts", "migration_audit", "tatawwur_print_work")
 PLAN_810_PATH = os.path.join(DATA_810_DIR, "printed_volumes_plan.json")
 PLAN_LEGACY_PATH = os.path.join(REPO_DIR, "data", "tatawwur", "printed_volumes_plan.json")
 DEFAULT_PAGE_MAP_PATH = os.path.join(WORK_DIR, "page_map_810.json")
+
+AXIS_ORDINALS_AR = {
+    1: "الأول",
+    2: "الثاني",
+    3: "الثالث",
+    4: "الرابع",
+    5: "الخامس",
+    6: "السادس",
+    7: "السابع",
+    8: "الثامن",
+    9: "التاسع",
+    10: "العاشر",
+    11: "الحادي عشر",
+    12: "الثاني عشر",
+}
+
+
+def ar_axis_ordinal(n: int) -> str:
+    return AXIS_ORDINALS_AR.get(int(n), to_ar_num(n))
+
+
+def ar_axes_count_label(n: int, genitive: bool = False) -> str:
+    n = int(n)
+    if n == 1:
+        return "محور واحد"
+    if n == 2:
+        return "محورين" if genitive else "محوران"
+    if 3 <= n <= 10:
+        return f"{to_ar_num(n)} محاور"
+    return f"{to_ar_num(n)} محوراً"
+
+
+def load_active_issue_groups() -> tuple[dict[str, dict], dict[str, tuple[dict, dict | None]]]:
+    """Load active unified issue groups from data/issue_groups_map.json.
+    Returns (groups_by_primary_key, member_to_group_axis).
+    """
+    if not os.path.exists(ISSUE_GROUPS_MAP_PATH):
+        return {}, {}
+    raw = json.load(open(ISSUE_GROUPS_MAP_PATH, encoding="utf-8"))
+    by_primary: dict[str, dict] = {}
+    member_lookup: dict[str, tuple[dict, dict | None]] = {}
+    for g in raw.get("groups") or []:
+        if g.get("status") != "active":
+            continue
+        pk = str(g["primary_key"])
+        by_primary[pk] = g
+        axis_by_issue: dict[int, dict] = {}
+        for ax in g.get("axes") or []:
+            for num in ax.get("issues") or []:
+                axis_by_issue[int(num)] = ax
+        for num in g.get("issue_numbers") or []:
+            member_lookup[str(num)] = (g, axis_by_issue.get(int(num)))
+    return by_primary, member_lookup
+
 
 ANALYSIS_AXES = [
     ("tahrir_evolution", "أولاً: تطور تحرير المسألة وصياغتها"),
@@ -120,6 +175,16 @@ EXTRA_810_CSS = """
   background: #F8ECEE;
   border: 0.6pt solid #C99AA4;
 }
+.group-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #5E1120;
+  background: #FBF3E4;
+  border: 0.7pt solid #C59B27;
+}
 .page-pill {
   display: inline-block;
   padding: 1px 6px;
@@ -128,6 +193,57 @@ EXTRA_810_CSS = """
   color: #4A4A4A;
   background: #F4EFE6;
   border: 0.5pt solid #D5C8B3;
+}
+.group-axis-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  background: #FAF3E8;
+  border: 0.7pt solid #D4B886;
+  border-right: 3.5pt solid #800020;
+  border-radius: 4px;
+  padding: 5px 10px;
+  margin: 10px 0 4px 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.group-axis-title {
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #5E1120;
+  line-height: 1.5;
+}
+.group-axis-count {
+  font-size: 9pt;
+  font-weight: 700;
+  color: #6B5335;
+  white-space: nowrap;
+}
+.matn-axis-hdr {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #800020;
+  margin: 6px 0 2px 0;
+  padding-top: 3px;
+  border-top: 0.4pt dashed #D8C7AE;
+  text-indent: 0 !important;
+}
+.matn-axis-hdr:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.analysis-axis-subhdr {
+  font-size: 11.2pt;
+  font-weight: 700;
+  color: #5E1120;
+  margin: 7px 0 2px 0;
+  padding: 2px 7px;
+  border-right: 2.5pt solid #C59B27;
+  background: #FBF7EF;
+  text-indent: 0 !important;
+  page-break-after: avoid;
+  break-after: avoid;
 }
 .linked-ref-box {
   border: 0.8pt solid #C9A66B;
@@ -187,11 +303,17 @@ def format_pages_ar(pages: list[int]) -> str:
     return f"ص {to_ar_num(pages[0])}–{to_ar_num(pages[-1])}"
 
 
+def is_primary_group_item(it: dict) -> bool:
+    return bool(it.get("group_id") and it.get("axes") and not it.get("merged_into"))
+
+
 def format_key_badge_ar(it: dict) -> str:
     if it["kind"] == "intro":
         return "مقدمة المتن"
     if it["kind"] == "outro":
         return "خاتمة الكتاب"
+    if is_primary_group_item(it) and it.get("display_range"):
+        return f"المسائل {to_ar_num(it['display_range'])}"
     return f"المسألة [{to_ar_num(it['issue_number'])}]"
 
 
@@ -200,6 +322,8 @@ def format_key_short_ar(it: dict) -> str:
         return "مقدمة المتن"
     if it["kind"] == "outro":
         return "خاتمة الكتاب"
+    if is_primary_group_item(it) and it.get("display_range"):
+        return to_ar_num(it["display_range"])
     return f"[{to_ar_num(it['issue_number'])}]"
 
 
@@ -212,20 +336,122 @@ def format_covers_ar(nums: list[int]) -> str:
     return "يشمل المسائل " + "، ".join(f"[{to_ar_num(n)}]" for n in s)
 
 
-def _render_issue_html(it: dict) -> str:
-    """Render one record (intro / [1]..[810] / outro) to clean publication-grade HTML."""
+def _format_witness_table_html(key: str, indexed_entries: list[tuple[int, dict]]) -> str:
+    """Render chronological 4-column RTL witness table for a list of (global_idx_1based, entry) pairs."""
+    if not indexed_entries:
+        return ""
+    rows = [
+        '<table class="witness-table">'
+        '<colgroup>'
+        '<col style="width:5%;">'
+        '<col style="width:17%;">'
+        '<col style="width:18%;">'
+        '<col style="width:60%;">'
+        '</colgroup>'
+        '<thead><tr>'
+        '<th>م</th>'
+        '<th>الإمام وسنة الوفاة</th>'
+        '<th>المصدر والتوثيق</th>'
+        '<th class="th-text">النص الحنبلي المقابل (كاملاً في محل المسألة)</th>'
+        '</tr></thead>'
+        '<tbody>'
+    ]
+    for idx_e, e in indexed_entries:
+        sk = str(e.get("source_key") or f"src{idx_e}")
+        ent_anchor = f"ent-{key}-{idx_e}-{sk}"
+        book = to_ar_num(str(e.get("book") or ""))
+        author_name, author_death = split_author_death(str(e.get("author") or ""))
+        cit_pill = format_citation_pill_html(str(e.get("citation") or ""))
+        raw_vt = str(e.get("verbatim_text") or "")
+        vt_paras = "".join(f"<p>{esc_with_quran(vp)}</p>" for vp in split_paragraphs(raw_vt))
+        row_cls = ' class="wt-row-short"' if len(raw_vt) < 700 else ''
+
+        rows.append(
+            f'<tr{row_cls}>'
+            f'<td id="{ent_anchor}" class="wt-num">{to_ar_num(idx_e)}</td>'
+            f'<td class="wt-author">'
+            f'<span class="wt-author-name">{esc(author_name)}</span>'
+            + (f'<span class="wt-author-death">{esc(author_death)}</span>' if author_death else '')
+            + '</td>'
+            f'<td class="wt-source">'
+            f'<span class="wt-book-name">{esc(book)}</span>'
+            f'{cit_pill}'
+            '</td>'
+            f'<td class="wt-text">{vt_paras}</td>'
+            '</tr>'
+        )
+    rows.append('</tbody></table>')
+    return "".join(rows)
+
+
+def _format_ref_target_label(
+    ref_obj: dict,
+    member_lookup: dict[str, tuple[dict, dict | None]] | None = None,
+) -> str:
+    """Resolve linked_witness_refs / shared_analysis_ref target cleanly against active unified groups."""
+    pkey = str(ref_obj.get("primary_key") or ref_obj.get("primary_issue_number") or "").strip()
+    if member_lookup and pkey in member_lookup:
+        grp, ax = member_lookup[pkey]
+        dr = to_ar_num(grp["display_range"])
+        gt = to_ar_num(str(grp.get("title") or ""))
+        # If reference already specified primary_axis_index, honor it; else use member's axis
+        ax_idx = ref_obj.get("primary_axis_index")
+        ax_title = str(ref_obj.get("primary_axis_title") or "").strip()
+        if ax_idx and not ax_title:
+            for a in grp.get("axes") or []:
+                if int(a["axis_index"]) == int(ax_idx):
+                    ax_title = str(a.get("title") or "")
+                    break
+        elif not ax_idx and ax is not None:
+            ax_idx = ax.get("axis_index")
+            ax_title = str(ax.get("title") or "")
+        if ax_idx and ax_title:
+            return f"المسائل {dr}: {gt} — المحور {ar_axis_ordinal(int(ax_idx))}: {to_ar_num(ax_title)}"
+        return f"المسائل {dr}: {gt}"
+
+    raw_num = str(ref_obj.get("primary_issue_number") or pkey).strip()
+    pk_ar = to_ar_num(raw_num)
+    pt = to_ar_num(str(ref_obj.get("primary_title") or ""))
+    noun = "المسائل" if ("–" in pk_ar or "-" in pk_ar) else "المسألة"
+    bracketed = pk_ar if pk_ar.startswith("[") else f"[{pk_ar}]"
+    return f"{noun} {bracketed}: {pt}" if pt else f"{noun} {bracketed}"
+
+
+def _render_matn_body_html(matn_text: str, is_group: bool) -> str:
+    """Render futuhi_matn cleanly; for unified groups, format 【المحور ...】 headings elegantly."""
+    raw = str(matn_text or "").strip()
+    if not raw:
+        return ""
+    if is_group and "【" in raw:
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        out: list[str] = []
+        for ln in lines:
+            m = re.match(r"^【(.+)】$", ln)
+            if m:
+                out.append(f'<p class="matn-axis-hdr">{esc(to_ar_num(m.group(1).strip()))}</p>')
+            else:
+                out.append(f'<p class="sub-card-matn-txt">{esc_with_quran(to_ar_num(ln))}</p>')
+        return "".join(out)
+    matn_flat = " ".join(split_paragraphs(raw)).strip()
+    if matn_flat and not (matn_flat.startswith("«") and matn_flat.endswith("»")):
+        matn_flat = f"«{matn_flat}»"
+    return f'<p class="sub-card-matn-txt">{esc_with_quran(matn_flat)}</p>'
+
+
+def _render_issue_html(
+    it: dict,
+    member_lookup: dict[str, tuple[dict, dict | None]] | None = None,
+) -> str:
+    """Render one canonical record (intro / unified group / independent issue / outro) to publication-grade HTML."""
     key = str(it["key"])
+    is_group = is_primary_group_item(it)
     badge_ar = format_key_badge_ar(it)
     short_ar = format_key_short_ar(it)
     title_ar = to_ar_num(str(it.get("title") or badge_ar))
     bm_title = f"{short_ar} {title_ar}" if it["kind"] == "issue" else title_ar
     chap_ar = to_ar_num(str(it.get("chapter_title") or ""))
     pages_ar = format_pages_ar(it.get("printed_pages") or [])
-    matn_raw = " ".join(split_paragraphs(it.get("futuhi_matn") or "")).strip()
-    if matn_raw and not (matn_raw.startswith("«") and matn_raw.endswith("»")):
-        matn_display = f"«{matn_raw}»"
-    else:
-        matn_display = matn_raw
+    matn_html = _render_matn_body_html(it.get("futuhi_matn") or "", is_group=is_group)
 
     # Pending issue (170 issues without historical witnesses yet)
     if it.get("status") == "pending":
@@ -244,16 +470,23 @@ def _render_issue_html(it: dict) -> str:
             (f'<div style="font-size:10pt;color:#5A4B3C;margin-bottom:4px;"><strong>العنوان الجانبي:</strong> {esc(marginal)}</div>' if marginal and marginal != title_ar else ''),
             '<div class="sub-card-matn" style="margin-top:5px;">'
             '<p class="sub-card-matn-lbl">نص عبارة ابن النجار الفتوحي (ت ٩٧٢ هـ) في «مختصر التحرير»:</p>'
-            f'<p class="sub-card-matn-txt">{esc_with_quran(matn_display)}</p>'
+            f'{matn_html}'
             '</div>',
             '</div>',
             '</section>',
         ]
         return "\n".join(p for p in parts if p)
 
-    # Covered issue (intro, outro, or 640 covered issues)
+    # Covered issue (intro, outro, unified group, or independent covered issue)
     parts = [f'<section id="iss-{key}" class="sub-section">']
-    covers_lbl = format_covers_ar(it.get("covers_issues") or [])
+    entries = it.get("entries") or []
+    axes = it.get("axes") or []
+    covers_lbl = "" if is_group else format_covers_ar(it.get("covers_issues") or [])
+    group_pill = (
+        f"مسألة موحّدة • {ar_axes_count_label(len(axes))} • {to_ar_num(len(entries))} شاهداً"
+        if is_group
+        else ""
+    )
     loc = to_ar_num(str(it.get("mukhtasar_location") or ""))
 
     parts.append('<div class="sub-card">')
@@ -262,6 +495,7 @@ def _render_issue_html(it: dict) -> str:
         '<div class="sub-card-meta">'
         f'<span class="sub-card-badge">{esc(badge_ar)}</span>'
         + (f'<span class="page-pill">{esc(pages_ar)}</span>' if pages_ar else '')
+        + (f'<span class="group-pill">{esc(group_pill)}</span>' if group_pill else '')
         + (f'<span class="covers-pill">{esc(covers_lbl)}</span>' if covers_lbl else '')
         + (f'<span class="sub-card-cat">{esc(chap_ar)}</span>' if chap_ar else '')
         + '</div>'
@@ -270,11 +504,11 @@ def _render_issue_html(it: dict) -> str:
     )
     if loc:
         parts.append(f'<div class="sub-card-loc"><strong>الموضع من المتن:</strong> {esc(loc)}</div>')
-    if matn_display:
+    if matn_html:
         parts.append(
             '<div class="sub-card-matn">'
             '<p class="sub-card-matn-lbl">نص عبارة ابن النجار الفتوحي (ت ٩٧٢ هـ) في «مختصر التحرير»:</p>'
-            f'<p class="sub-card-matn-txt">{esc_with_quran(matn_display)}</p>'
+            f'{matn_html}'
             '</div>'
         )
 
@@ -283,65 +517,55 @@ def _render_issue_html(it: dict) -> str:
         niza_html = []
         for mp_i, mp in enumerate(mahall_paras):
             mp_ar = to_ar_num(mp)
-            if mp_i == 0:
+            m_ax = re.match(r"^[•\-]\s*(المحور\s+[^:]+:)\s*(.*)$", mp_ar)
+            if mp_i == 0 and not m_ax:
                 niza_html.append(f'<p><strong>مراد المصنف وتحرير محل النزاع:</strong> {esc_with_quran(mp_ar)}</p>')
+            elif m_ax:
+                if mp_i == 0:
+                    niza_html.append('<p style="page-break-after:avoid;break-after:avoid;"><strong>مراد المصنف وتحرير محل النزاع:</strong></p>')
+                niza_html.append(f'<p>• <strong>{esc(m_ax.group(1))}</strong> {esc_with_quran(m_ax.group(2))}</p>')
             else:
                 niza_html.append(f'<p>{esc_with_quran(mp_ar)}</p>')
         parts.append(f'<div class="sub-card-niza">{"".join(niza_html)}</div>')
     parts.append('</div>')
 
-    # Chronological 4-Column RTL Witness Table
-    entries = it.get("entries") or []
+    # Chronological 4-Column RTL Witness Table (divided by axes for unified groups)
     if entries:
-        parts.append(
-            '<table class="witness-table">'
-            '<colgroup>'
-            '<col style="width:5%;">'
-            '<col style="width:17%;">'
-            '<col style="width:18%;">'
-            '<col style="width:60%;">'
-            '</colgroup>'
-            '<thead><tr>'
-            '<th>م</th>'
-            '<th>الإمام وسنة الوفاة</th>'
-            '<th>المصدر والتوثيق</th>'
-            '<th class="th-text">النص الحنبلي المقابل (كاملاً في محل المسألة)</th>'
-            '</tr></thead>'
-            '<tbody>'
-        )
-        for idx_e, e in enumerate(entries, 1):
-            sk = str(e.get("source_key") or f"src{idx_e}")
-            ent_anchor = f"ent-{key}-{idx_e}-{sk}"
-            book = to_ar_num(str(e.get("book") or ""))
-            author_name, author_death = split_author_death(str(e.get("author") or ""))
-            cit_pill = format_citation_pill_html(str(e.get("citation") or ""))
-            raw_vt = str(e.get("verbatim_text") or "")
-            vt_paras = "".join(f"<p>{esc_with_quran(vp)}</p>" for vp in split_paragraphs(raw_vt))
-            row_cls = ' class="wt-row-short"' if len(raw_vt) < 700 else ''
-
-            parts.append(
-                f'<tr{row_cls}>'
-                f'<td id="{ent_anchor}" class="wt-num">{to_ar_num(idx_e)}</td>'
-                f'<td class="wt-author">'
-                f'<span class="wt-author-name">{esc(author_name)}</span>'
-                + (f'<span class="wt-author-death">{esc(author_death)}</span>' if author_death else '')
-                + '</td>'
-                f'<td class="wt-source">'
-                f'<span class="wt-book-name">{esc(book)}</span>'
-                f'{cit_pill}'
-                '</td>'
-                f'<td class="wt-text">{vt_paras}</td>'
-                '</tr>'
-            )
-        parts.append('</tbody></table>')
+        if is_group and axes:
+            by_axis: dict[int, list[tuple[int, dict]]] = {}
+            unassigned: list[tuple[int, dict]] = []
+            valid_axis_ids = {int(ax["axis_index"]) for ax in axes}
+            for idx_e, e in enumerate(entries, 1):
+                ax_i = e.get("axis_index")
+                if ax_i is not None and int(ax_i) in valid_axis_ids:
+                    by_axis.setdefault(int(ax_i), []).append((idx_e, e))
+                else:
+                    unassigned.append((idx_e, e))
+            for ax in axes:
+                ax_idx = int(ax["axis_index"])
+                ax_entries = by_axis.get(ax_idx, [])
+                ax_range = to_ar_num(str(ax.get("range_label") or ""))
+                ax_title = to_ar_num(str(ax.get("title") or ""))
+                ax_hdr = f"المحور {ar_axis_ordinal(ax_idx)}" + (f" ({ax_range})" if ax_range else "") + (f": {ax_title}" if ax_title else "")
+                parts.append(
+                    f'<div id="iss-{key}-ax-{ax_idx}" class="group-axis-banner">'
+                    f'<span class="group-axis-title">{esc(ax_hdr)}</span>'
+                    f'<span class="group-axis-count">{to_ar_num(len(ax_entries))} شاهداً</span>'
+                    '</div>'
+                )
+                if ax_entries:
+                    parts.append(_format_witness_table_html(key, ax_entries))
+            if unassigned:
+                parts.append(_format_witness_table_html(key, unassigned))
+        else:
+            parts.append(_format_witness_table_html(key, list(enumerate(entries, 1))))
 
     # Lightweight scholarly cross-reference box for indivisible shared passages
     linked_refs = it.get("linked_witness_refs") or []
     if linked_refs:
         ref_lines = []
         for lr in linked_refs:
-            pk_ar = to_ar_num(lr["primary_issue_number"])
-            pt = to_ar_num(str(lr.get("primary_title") or ""))
+            target_lbl = _format_ref_target_label(lr, member_lookup)
             cnt = to_ar_num(lr.get("count") or 0)
             books_sample = "، ".join(to_ar_num(b) for b in (lr.get("books") or [])[:6])
             more_cnt = max(0, len(lr.get("books") or []) - 6)
@@ -349,7 +573,7 @@ def _render_issue_html(it: dict) -> str:
             ref_lines.append(
                 f'<div><strong>إحالة إلى الشواهد التراثية المتصلة:</strong> '
                 f'تُراجع الشواهد النصية المتصلة بهذه المسألة ({esc(cnt)} شاهداً) بتمامها بلا بتر في '
-                f'<strong>المسألة [{esc(pk_ar)}]: {esc(pt)}</strong>'
+                f'<strong>{esc(target_lbl)}</strong>'
                 + (f' — ومن مصادرها: {esc(books_sample)}{esc(more_str)}.' if books_sample else '.')
                 + '</div>'
             )
@@ -364,11 +588,21 @@ def _render_issue_html(it: dict) -> str:
         if not ax_val.strip():
             continue
         cls = "axis-block axis-stability" if ax_key == "madhhab_stability" else "axis-block"
-        ax_ps = "".join(f"<p>{esc_with_quran(to_ar_num(ap))}</p>" for ap in split_paragraphs(ax_val))
+        ax_ps_list = []
+        for ap in split_paragraphs(ax_val):
+            sub_lines = [ln.strip() for ln in ap.splitlines() if ln.strip()] if "【" in ap else [ap.strip()]
+            for sl in sub_lines:
+                m_hdr = re.match(r"^【(.+?)】\s*(.*)$", sl)
+                if m_hdr:
+                    ax_ps_list.append(f'<p class="analysis-axis-subhdr">{esc(to_ar_num(m_hdr.group(1).strip()))}</p>')
+                    if m_hdr.group(2).strip():
+                        ax_ps_list.append(f'<p>{esc_with_quran(to_ar_num(m_hdr.group(2).strip()))}</p>')
+                else:
+                    ax_ps_list.append(f'<p>{esc_with_quran(to_ar_num(sl))}</p>')
         axis_blocks.append(
             f'<div class="{cls}">'
             f'<p class="axis-title">{esc(ax_label)}</p>'
-            f'<div class="axis-body">{ax_ps}</div>'
+            f'<div class="axis-body">{"".join(ax_ps_list)}</div>'
             '</div>'
         )
     if axis_blocks:
@@ -380,13 +614,12 @@ def _render_issue_html(it: dict) -> str:
         )
     elif it.get("shared_analysis_ref"):
         sar = it["shared_analysis_ref"]
-        pk_ar = to_ar_num(sar["primary_issue_number"])
-        pt = to_ar_num(str(sar.get("primary_title") or ""))
+        target_lbl = _format_ref_target_label(sar, member_lookup)
         parts.append(
             f'<div id="{ana_anchor}" class="linked-ref-box">'
             f'<strong>دراسة التطور (المحاور الأربعة):</strong> '
             f'حُرِّرَت دراسة التطور المقارنة وتحرير محل النزاع لهذا المبحث بتمامها في '
-            f'<strong>المسألة [{esc(pk_ar)}]: {esc(pt)}</strong>؛ صوناً لوحدة السياق ومنعاً للتكرار.'
+            f'<strong>{esc(target_lbl)}</strong>؛ صوناً لوحدة السياق ومنعاً للتكرار.'
             '</div>'
         )
 
@@ -400,6 +633,7 @@ def _render_issue_html(it: dict) -> str:
 def build_chapter_units(items: list[dict]) -> list[dict]:
     """Group all 812 records strictly by (book_index, chapter_index) preserving literal Ibn al-Najjar order.
     intro attaches to the first chapter unit; outro attaches to the last chapter unit.
+    `render_items` excludes secondary `merged_into` stubs so unified groups render once without duplication.
     """
     units: list[dict] = []
     by_pair: dict[tuple[int, int], dict] = {}
@@ -421,6 +655,7 @@ def build_chapter_units(items: list[dict]) -> list[dict]:
                 "chapter_index": pair[1],
                 "chapter_title": it["chapter_title"] if it["kind"] == "issue" else "",
                 "items": [],
+                "render_items": [],
             }
             by_pair[pair] = unit
             units.append(unit)
@@ -428,10 +663,13 @@ def build_chapter_units(items: list[dict]) -> list[dict]:
         if it["kind"] == "issue" and not u["chapter_title"]:
             u["chapter_title"] = it["chapter_title"]
         u["items"].append(it)
+        if not it.get("merged_into"):
+            u["render_items"].append(it)
     return units
 
 
 def _measure_unit_chunk(chunk_units: list[dict]) -> dict[str, float]:
+    _by_primary, member_lookup = load_active_issue_groups()
     parts = [
         '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">',
         f"<style>{get_810_css()}</style>",
@@ -442,8 +680,8 @@ def _measure_unit_chunk(chunk_units: list[dict]) -> dict[str, float]:
         uid = u["unit_id"]
         uids.append(uid)
         parts.append(f'<div id="mu-{uid}" class="parent-heading" style="page-break-before:always;"><h2>{esc(to_ar_num(u["chapter_title"]))}</h2></div>')
-        for it in u["items"]:
-            parts.append(_render_issue_html(it))
+        for it in u["render_items"]:
+            parts.append(_render_issue_html(it, member_lookup=member_lookup))
     parts.append("</body></html>")
 
     doc = weasyprint.HTML(string="\n".join(parts)).render()
@@ -492,7 +730,7 @@ def dp_balance_units(
     fixed_k: int | None = None,
 ) -> tuple[int, list[tuple[int, int]]]:
     n = len(units)
-    u_items = [len(u["items"]) for u in units]
+    u_items = [len(u["render_items"]) for u in units]
     u_books = [u["book_index"] for u in units]
 
     pref_w = [0.0] * (n + 1)
@@ -577,15 +815,19 @@ def build_balanced_plan(units: list[dict], ranges: list[tuple[int, int]]) -> dic
 
     volumes = []
     total_all_entries = 0
+    total_groups = 0
     for vi, ((l, r), bnames) in enumerate(zip(ranges, vol_books_list), 1):
         v_items = [it for idx in range(l, r) for it in units[idx]["items"]]
+        v_render_items = [it for idx in range(l, r) for it in units[idx]["render_items"]]
         num_issues = [int(it["issue_number"]) for it in v_items if it["kind"] == "issue"]
         iss_start, iss_end = num_issues[0], num_issues[-1]
         cov_cnt = sum(1 for it in v_items if it["kind"] == "issue" and it["status"] == "covered")
         pend_cnt = sum(1 for it in v_items if it["kind"] == "issue" and it["status"] == "pending")
-        entries_cnt = sum(len(it.get("entries") or []) for it in v_items)
+        grp_cnt = sum(1 for it in v_render_items if is_primary_group_item(it))
+        total_groups += grp_cnt
+        entries_cnt = sum(len(it.get("entries") or []) for it in v_render_items)
         total_all_entries += entries_cnt
-        sources_set = sorted({e.get("source_key") for it in v_items for e in (it.get("entries") or []) if e.get("source_key")})
+        sources_set = sorted({e.get("source_key") for it in v_render_items for e in (it.get("entries") or []) if e.get("source_key")})
 
         vol_ord = ar_vol_ordinal(vi)
         vol_label = f"المجلد {vol_ord}"
@@ -612,11 +854,12 @@ def build_balanced_plan(units: list[dict], ranges: list[tuple[int, int]]) -> dic
         slug = _sanitize_slug(subject)
         base_name = f"تطور_المسائل_الأصولية_عند_الحنابلة_المجلد_{vol_ord.replace(' ', '_')}_{slug}"
 
+        grp_clause = f" — ومنها {to_ar_num(grp_cnt)} مسألة موحّدة المحاور" if grp_cnt > 0 else ""
         back_blurb = (
             f"يرصد هذا {vol_label} من سلسلة «تطور المسائل الأصولية عند الحنابلة» المسار التاريخي والتحريري "
             f"لمسائل «مختصر التحرير» [{to_ar_num(iss_start)}]–[{to_ar_num(iss_end)}] "
             f"({to_ar_num(len(num_issues))} مسألة: {to_ar_num(cov_cnt)} مشمولة بالشواهد والتحليل، "
-            f"و{to_ar_num(pend_cnt)} بانتظار استكمال الشواهد)، "
+            f"و{to_ar_num(pend_cnt)} بانتظار استكمال الشواهد{grp_clause})، "
             f"عبر استقراء {to_ar_num(entries_cnt)} شاهداً نصياً موثقاً من {to_ar_num(len(sources_set))} مصدراً حنبلياً أصيلاً "
             f"مرتبةً زمنياً عبر الأطوار الثلاثة للمذهب، متبوعةً بدراسة تحليلية رباعية المحاور."
         )
@@ -636,11 +879,13 @@ def build_balanced_plan(units: list[dict], ranges: list[tuple[int, int]]) -> dic
             "unit_ids": [units[idx]["unit_id"] for idx in range(l, r)],
             "issue_start": iss_start,
             "issue_end": iss_end,
-            "first_key": v_items[0]["key"],
+            "first_key": v_render_items[0]["key"],
             "last_key": v_items[-1]["key"],
             "issue_count": len(num_issues),
             "covered_count": cov_cnt,
             "pending_count": pend_cnt,
+            "unified_groups_count": grp_cnt,
+            "rendered_units_count": len(v_render_items),
             "entries_count": entries_cnt,
             "sources_count": len(sources_set),
             "source_keys": sources_set,
@@ -672,6 +917,7 @@ def build_balanced_plan(units: list[dict], ranges: list[tuple[int, int]]) -> dic
         "issue_count": 810,
         "covered_count": 640,
         "pending_count": 170,
+        "unified_groups_count": total_groups,
         "entries_count": 0,
         "sources_count": 24,
         "source_keys": [],
@@ -679,7 +925,7 @@ def build_balanced_plan(units: list[dict], ranges: list[tuple[int, int]]) -> dic
         "back_blurb": (
             f"يمثل هذا {idx_label} المفتاح العلمي الجامع لمجلدات المتن الـ {to_ar_num(K)} من سلسلة "
             f"«تطور المسائل الأصولية عند الحنابلة» (مسائل «مختصر التحرير» [١]–[٨١٠] ومقدمة المتن وخاتمته، "
-            f"و{to_ar_num(total_all_entries)} شاهداً نصياً موثقاً)؛ "
+            f"بما فيها {to_ar_num(total_groups)} مسألة موحّدة المحاور و{to_ar_num(total_all_entries)} شاهداً نصياً موثقاً)؛ "
             f"ويشتمل على ستة كشافات محققة مطابقة لترقيم الصفحات الفعلي: الآيات القرآنية، والأحاديث والآثار، "
             f"والأعلام والفرق، والكتب والمصنفات، والقواعد والضوابط الأصولية والفقهية، والفهرس الهجائي والموضوعي "
             f"الشامل للمسائل الـ ٨١٠، مذيلةً بالثبت العام للمصادر الـ ٢٤ على نمط شيكاغو."
@@ -687,10 +933,11 @@ def build_balanced_plan(units: list[dict], ranges: list[tuple[int, int]]) -> dic
     })
 
     return {
-        "schema": "tatawwur_mutairi_810_volumes_v3",
+        "schema": "tatawwur_mutairi_810_volumes_v4_unified_groups",
         "content_volumes_count": K,
         "total_volumes_count": idx_vol,
         "index_vol_num": idx_vol,
+        "unified_groups_total": total_groups,
         "volumes": volumes,
     }
 
@@ -728,10 +975,10 @@ def build_volume_intro_paragraphs_810(spec: dict, total_content_vols: int) -> li
             f"التأسيس، والتوسط والتنقيح، والاستقرار والتحرير."
         ),
         (
-            "وقد التزمنا في عرض كل مسألة استقلالها برقمها وعبارتها المشكولة من «مختصر التحرير»، "
-            "متبوعةً بتحرير محل النزاع، ثم جدول زمني رباعي الأعمدة للشواهد الحنبلية الحرفية، "
-            "فدراسة تطورية رباعية المحاور ترصد الصياغة والأقوال والمؤثرات واستقرار المذهب؛ "
-            "مع إحالة المقاطع التراثية المتصلة غير القابلة للبتر إلى مسألتها الرئيسة صوناً لوحدة كلام المصنف ومنعاً للتكرار."
+            "وقد التزمنا في عرض المباحث قاعدة منع التقطيع الزائد؛ فجُمعت المسائل الفرعية المتصلة في مسألة موحّدة "
+            "مقسَّمةٍ داخلياً إلى محاورَ مترابطة تحفظ النصوص والنقولات حرفياً وترتّب أقوال الأئمة زمنياً داخل كل محور، "
+            "متبوعةً بدراسة تطورية رباعية المحاور ترصد الصياغة والأقوال والمؤثرات واستقرار المذهب، مع الحفاظ الكامل "
+            "على الترقيم التراكمي لمسائل «مختصر التحرير» [١]–[٨١٠] وإحالاته."
         ),
         (
             "نسأل الله تعالى أن يبارك في هذا العمل وأن ينفع به طلبة العلم والباحثين، "
@@ -743,13 +990,20 @@ def build_volume_intro_paragraphs_810(spec: dict, total_content_vols: int) -> li
 # ---------------------------------------------------------------------------
 # Phase 2: Render Each Balanced Volume to PDF (PDF-ONLY)
 # ---------------------------------------------------------------------------
-def build_volume_html_810(spec: dict, items: list[dict], total_content_vols: int) -> tuple[str, list]:
+def build_volume_html_810(
+    spec: dict,
+    items: list[dict],
+    total_content_vols: int,
+    member_lookup: dict[str, tuple[dict, dict | None]] | None = None,
+) -> tuple[str, list]:
     vol_num = spec["vol"]
     used_sources = set(spec["source_keys"])
+    grp_cnt = int(spec.get("unified_groups_count") or 0)
+    grp_part = f" ({to_ar_num(grp_cnt)} موحّدة)" if grp_cnt > 0 else ""
 
     stats_line = (
         f"المسائل [{to_ar_num(spec['issue_start'])}]–[{to_ar_num(spec['issue_end'])}] • "
-        f"{to_ar_num(spec['issue_count'])} مسألة • "
+        f"{to_ar_num(spec['issue_count'])} مسألة{grp_part} • "
         f"{to_ar_num(spec['entries_count'])} شاهداً نصياً موثقاً من {to_ar_num(len(used_sources))} مصدراً حنبلياً"
     )
 
@@ -780,6 +1034,8 @@ def build_volume_html_810(spec: dict, items: list[dict], total_content_vols: int
     chap_counter = 0
 
     for it in items:
+        if it.get("merged_into"):
+            continue
         key = str(it["key"])
         bt = to_ar_num(str(it.get("book_title") or ""))
         ct = to_ar_num(str(it.get("chapter_title") or ""))
@@ -802,12 +1058,12 @@ def build_volume_html_810(spec: dict, items: list[dict], total_content_vols: int
                 )
                 toc_meta.append((1, bk_id, bt))
             toc_meta.append((2, f"iss-{key}", toc_label))
-            parts.append(_render_issue_html(it))
+            parts.append(_render_issue_html(it, member_lookup=member_lookup))
             continue
 
         if it["kind"] == "outro":
             toc_meta.append((2, f"iss-{key}", toc_label))
-            parts.append(_render_issue_html(it))
+            parts.append(_render_issue_html(it, member_lookup=member_lookup))
             continue
 
         if bt != current_book:
@@ -836,7 +1092,7 @@ def build_volume_html_810(spec: dict, items: list[dict], total_content_vols: int
             toc_meta.append((2, ch_id, ct))
 
         toc_meta.append((3, f"iss-{key}", toc_label))
-        parts.append(_render_issue_html(it))
+        parts.append(_render_issue_html(it, member_lookup=member_lookup))
 
     # Per-volume Chicago Style Bibliography
     parts.append(build_chicago_bib_html("sec-bib", used_source_keys=used_sources))
@@ -871,8 +1127,9 @@ def build_volume_html_810(spec: dict, items: list[dict], total_content_vols: int
 def export_single_volume_pdf(spec: dict, items: list[dict], total_content_vols: int) -> dict:
     t0 = time.time()
     vol_num = spec["vol"]
+    _by_primary, member_lookup = load_active_issue_groups()
 
-    html_str, _toc_meta = build_volume_html_810(spec, items, total_content_vols)
+    html_str, _toc_meta = build_volume_html_810(spec, items, total_content_vols, member_lookup=member_lookup)
     os.makedirs(PDF_DIR, exist_ok=True)
     pdf_path = os.path.join(PDF_DIR, spec["base_name"] + ".pdf")
 
@@ -888,20 +1145,28 @@ def export_single_volume_pdf(spec: dict, items: list[dict], total_content_vols: 
     pdf_mb = os.path.getsize(pdf_path) / (1024 * 1024)
 
     bib_page = anchor_pages.get("sec-bib", total_pages)
-    ordered_keys = [str(it["key"]) for it in items]
+    render_items = [it for it in items if not it.get("merged_into")]
+    ordered_render_keys = [str(it["key"]) for it in render_items]
 
     issue_map = {}
     witness_map = {}
 
-    for idx_i, it in enumerate(items):
+    for idx_i, it in enumerate(render_items):
         key = str(it["key"])
         start_pg = anchor_pages.get(f"iss-{key}", 1)
-        if idx_i + 1 < len(ordered_keys):
-            next_start = anchor_pages.get(f"iss-{ordered_keys[idx_i + 1]}", bib_page)
+        if idx_i + 1 < len(ordered_render_keys):
+            next_start = anchor_pages.get(f"iss-{ordered_render_keys[idx_i + 1]}", bib_page)
             end_pg = max(start_pg, next_start)
         else:
             end_pg = max(start_pg, bib_page - 1)
         ana_pg = anchor_pages.get(f"ana-{key}", start_pg)
+
+        is_grp = is_primary_group_item(it)
+        axes_pages: dict[str, int] = {}
+        if is_grp:
+            for ax in it.get("axes") or []:
+                ax_idx = int(ax["axis_index"])
+                axes_pages[str(ax_idx)] = anchor_pages.get(f"iss-{key}-ax-{ax_idx}", start_pg)
 
         issue_map[key] = {
             "vol": vol_num,
@@ -916,6 +1181,11 @@ def export_single_volume_pdf(spec: dict, items: list[dict], total_content_vols: 
             "chapter_title": it["chapter_title"],
             "title": it["title"],
             "status": it["status"],
+            "is_group": is_grp,
+            "group_id": it.get("group_id"),
+            "display_range": it.get("display_range"),
+            "merged_issues": it.get("merged_issues"),
+            "axes_pages": axes_pages if is_grp else None,
         }
 
         for idx_e, e in enumerate(it.get("entries") or [], 1):
@@ -927,6 +1197,37 @@ def export_single_volume_pdf(spec: dict, items: list[dict], total_content_vols: 
                 "key": key,
                 "source_key": sk,
             }
+
+    # Map every secondary stub key (229 stubs) to its exact printed axis page inside its host unified group
+    for it in items:
+        pkey = it.get("merged_into")
+        if not pkey:
+            continue
+        key = str(it["key"])
+        pinfo = issue_map.get(str(pkey)) or {"start_page": 1, "end_page": 1, "analysis_page": 1}
+        ax_idx = it.get("axis_index")
+        p_axes_pages = pinfo.get("axes_pages") or {}
+        ax_pg = p_axes_pages.get(str(ax_idx), pinfo["start_page"]) if ax_idx is not None else pinfo["start_page"]
+        issue_map[key] = {
+            "vol": vol_num,
+            "start_page": ax_pg,
+            "end_page": pinfo["end_page"],
+            "analysis_page": pinfo["analysis_page"],
+            "kind": it["kind"],
+            "issue_number": it["issue_number"],
+            "book_index": it["book_index"],
+            "book_title": it["book_title"],
+            "chapter_index": it["chapter_index"],
+            "chapter_title": it["chapter_title"],
+            "title": it["title"],
+            "status": it["status"],
+            "is_group": False,
+            "merged_into": str(pkey),
+            "group_id": it.get("group_id"),
+            "display_range": pinfo.get("display_range"),
+            "axis_index": ax_idx,
+            "axis_title": it.get("axis_title"),
+        }
 
     elapsed = round(time.time() - t0, 1)
     print(
@@ -965,7 +1266,13 @@ def main() -> int:
     _manifest, all_items = load_tatawwur_810_all()
     units = build_chapter_units(all_items)
     units_by_id = {u["unit_id"]: u for u in units}
-    print(f"Loaded {len(all_items)} records grouped into {len(units)} chapter units across 12 books.", flush=True)
+    render_cnt = sum(len(u["render_items"]) for u in units)
+    grp_cnt = sum(1 for u in units for it in u["render_items"] if is_primary_group_item(it))
+    print(
+        f"Loaded {len(all_items)} records ({render_cnt} rendered units incl. {grp_cnt} unified groups) "
+        f"grouped into {len(units)} chapter units across 12 books.",
+        flush=True,
+    )
 
     if args.vols and os.path.exists(PLAN_810_PATH):
         plan = json.load(open(PLAN_810_PATH, encoding="utf-8"))

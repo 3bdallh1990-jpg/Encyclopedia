@@ -35,8 +35,11 @@ from export_tatawwur_810_pdfs import (
     PLAN_810_PATH,
     PLAN_LEGACY_PATH,
     WORK_DIR,
+    ar_axes_count_label,
+    ar_axis_ordinal,
     format_key_short_ar,
     get_810_css,
+    is_primary_group_item,
     load_tatawwur_810_all,
 )
 from export_tatawwur_vol8_indexes import (
@@ -184,12 +187,15 @@ def build_all_indexes_810(page_map: dict, all_items: list[dict]) -> dict:
     )
 
     for it in all_items:
+        if it.get("merged_into"):
+            continue
         key = str(it["key"])
         iinfo = issue_map.get(key) or {"vol": 1, "start_page": 1, "analysis_page": 1}
         vn = int(iinfo["vol"])
         all_vols_data[vn].append(it)
         start_pg = int(iinfo["start_page"])
         ana_pg = int(iinfo.get("analysis_page", start_pg))
+        short_lbl_ar = format_key_short_ar(it)
 
         segments = [
             (str(it.get("futuhi_matn") or ""), start_pg, None),
@@ -234,7 +240,7 @@ def build_all_indexes_810(page_map: dict, all_items: list[dict]) -> dict:
                         quran_index[qkey] = qrec
                     qrec["refs"][vn].add(pg)
                     if it["kind"] == "issue":
-                        qrec["keys"].add(int(it["issue_number"]))
+                        qrec["keys"].add((int(it["issue_number"]), short_lbl_ar))
 
             for canon, npats in hadith_canon_norm:
                 for np in npats:
@@ -316,14 +322,16 @@ def build_all_indexes_810(page_map: dict, all_items: list[dict]) -> dict:
     }
 
 
-def build_index_volume_preface_810(content_specs: list[dict]) -> list[str]:
+def build_index_volume_preface_810(content_specs: list[dict], unified_groups_total: int = 159) -> list[str]:
     k_ar = to_ar_num(len(content_specs))
+    g_ar = to_ar_num(unified_groups_total)
     return [
         (
             "الحمد لله رب العالمين، والصلاة والسلام على أشرف الأنبياء والمرسلين، نبينا محمد وعلى آله وصحبه أجمعين. "
             "أما بعد: فهذا هو المجلد الختامي من سلسلة «تطور المسائل الأصولية عند الحنابلة»، أُفرد ليكون المفتاح العلمي "
             f"الجامع لمجلدات المتن الـ {k_ar} المرتبة على التسلسل الصافي لمسائل «مختصر التحرير» من المسألة [١] إلى المسألة [٨١٠] "
-            "ومقدمة المتن وخاتمته، تحت أبواب الإمام ابن النجار الفتوحي الاثني عشر وفصوله المئة والخمسة."
+            f"ومقدمة المتن وخاتمته، تحت أبواب الإمام ابن النجار الفتوحي الاثني عشر وفصوله المئة والخمسة، "
+            f"وفق قاعدة منع التقطيع الزائد وتوحيد المباحث المترابطة ({g_ar} مسألة موحّدة مقسَّمة إلى محاور داخلية تحفظ النصوص حرفياً)."
         ),
         (
             "وقد اشتمل هذا المجلد على ستة كشافات علمية محققة، مطابقة لترقيم الصفحات الفعلي في المجلدات المطبوعة: "
@@ -332,7 +340,7 @@ def build_index_volume_preface_810(content_specs: list[dict]) -> list[str]:
             "وثالثها كشاف الأعلام والفرق والمذاهب؛ "
             "ورابعها كشاف الكتب والمصنفات؛ "
             "وخامسها كشاف القواعد والضوابط الأصولية والفقهية؛ "
-            "وسادسها الكشاف الجامع لمسائل «مختصر التحرير» [١]–[٨١٠] (هجائياً وموضوعياً على الأبواب والفصول)."
+            "وسادسها الكشاف الجامع لمسائل «مختصر التحرير» [١]–[٨١٠] ومحاورها الموحّدة (هجائياً وموضوعياً على الأبواب والفصول)."
         ),
         (
             "وخُتم المجلد بالثبت العام للمصادر الحنبلية الأربعة والعشرين المعتمدة في استقراء نصوص السلسلة، "
@@ -358,6 +366,7 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
     idx_label = idx_spec["vol_label"]
     idx_title = idx_spec["title"]
     idx_sub = idx_spec["subtitle"]
+    unified_groups_total = int(plan.get("unified_groups_total") or idx_spec.get("unified_groups_count") or 0)
 
     total_pages_content = sum(v["total_pages"] for v in pmap["volumes"].values())
     stats_line = (
@@ -366,7 +375,7 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
         f"{to_ar_num(len(hadiths_idx) + len(athar_idx))} حديثاً وأثراً • "
         f"{to_ar_num(len(scholars_idx))} علماً • "
         f"{to_ar_num(len(books_idx))} مصنفاً • "
-        f"{to_ar_num(len(maxims_idx))} قاعدة وضابطاً • ٨١٠ مسائل"
+        f"{to_ar_num(len(maxims_idx))} قاعدة وضابطاً • ٨١٠ مسائل ({to_ar_num(unified_groups_total)} موحّدة)"
     )
 
     parts = [
@@ -381,7 +390,7 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
     toc_meta = []
 
     intro_heading = f"مقدمة {idx_label}"
-    intro_paras = build_index_volume_preface_810(content_specs)
+    intro_paras = build_index_volume_preface_810(content_specs, unified_groups_total)
     parts.append(build_volume_intro_html("idx-intro", intro_heading, intro_heading, intro_paras))
     toc_meta.append((1, "idx-intro", intro_heading))
 
@@ -408,8 +417,9 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
             refs_html = format_refs_html(rec["refs"])
             iss_note = ""
             if rec["keys"] and len(rec["keys"]) <= 4:
-                klist = sorted(rec["keys"])
-                iss_note = f" ({'، '.join(f'[{to_ar_num(n)}]' for n in klist)})"
+                klist = sorted(rec["keys"], key=lambda x: x[0] if isinstance(x, tuple) else int(x))
+                labels = [x[1] if isinstance(x, tuple) else f"[{to_ar_num(x)}]" for x in klist]
+                iss_note = f" ({'، '.join(labels)})"
             parts.append(
                 f'<p class="idx-entry">'
                 f'<span class="idx-quran-ayah">﴿{esc(atxt)}﴾</span> '
@@ -524,18 +534,18 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
             f'<span class="idx-refs">{format_refs_html(vmap)}</span></p>'
         )
 
-    # 6. Master Issues Index ([١]–[٨١٠] + مقدمة المتن + خاتمة الكتاب)
+    # 6. Master Issues Index ([١]–[٨١٠] + 159 unified groups + مقدمة المتن + خاتمة الكتاب)
     parts.append(
         '<div id="idx-b6" class="chapter-banner" data-chap="الباب السادس: الفهرس التفصيلي لمسائل مختصر التحرير [١]–[٨١٠]">'
         '<h1>الباب السادس: الفهرس التفصيلي لمسائل «مختصر التحرير»</h1>'
-        f'<div class="chapter-sub">مقدمة المتن • المسائل [١]–[٨١٠] • خاتمة الكتاب عبر مجلدات المتن الـ {to_ar_num(K)} (هجائياً وموضوعياً)</div>'
+        f'<div class="chapter-sub">مقدمة المتن • المسائل [١]–[٨١٠] ({to_ar_num(unified_groups_total)} مسألة موحّدة المحاور) • خاتمة الكتاب عبر مجلدات المتن الـ {to_ar_num(K)}</div>'
         '</div>'
     )
     toc_meta.append((1, "idx-b6", "الباب السادس: الفهرس التفصيلي لمسائل «مختصر التحرير» [١]–[٨١٠]"))
 
-    # 6.1 Alphabetical index of all 810 issues
-    parts.append('<div id="idx-b6-1" class="idx-subchap">الفصل الأول: الفهرس الهجائي لمسائل «مختصر التحرير» [١]–[٨١٠]</div>')
-    toc_meta.append((2, "idx-b6-1", "الفصل الأول: الفهرس الهجائي للمسائل [١]–[٨١٠]"))
+    # 6.1 Alphabetical index of all unified groups, their internal axes, and all independent issues
+    parts.append('<div id="idx-b6-1" class="idx-subchap">الفصل الأول: الفهرس الهجائي لمسائل «مختصر التحرير» ومحاورها [١]–[٨١٠]</div>')
+    toc_meta.append((2, "idx-b6-1", "الفصل الأول: الفهرس الهجائي للمسائل والمحاور [١]–[٨١٠]"))
 
     alpha_issues = []
     for spec in content_specs:
@@ -544,9 +554,21 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
         for it in all_vols.get(vn, []):
             key = str(it["key"])
             iinfo = pmap["issues"].get(key, {})
+            start_pg = int(iinfo.get("start_page", 1))
             clean_t = to_ar_num(str(it.get("title") or ""))
             short_lbl = format_key_short_ar(it)
-            alpha_issues.append((clean_t, short_lbl, vn, sym, int(iinfo.get("start_page", 1))))
+            alpha_issues.append((clean_t, short_lbl, vn, sym, start_pg))
+            if is_primary_group_item(it):
+                axes_pgs = iinfo.get("axes_pages") or {}
+                for ax in it.get("axes") or []:
+                    ax_idx = int(ax["axis_index"])
+                    ax_t = to_ar_num(str(ax.get("title") or "")).strip()
+                    if not ax_t or ax_t == clean_t:
+                        continue
+                    ax_rng = to_ar_num(str(ax.get("range_label") or ""))
+                    ax_pg = int(axes_pgs.get(str(ax_idx), start_pg))
+                    ax_meta = f"{ax_rng} — ضمن {short_lbl}" if ax_rng else f"ضمن {short_lbl}"
+                    alpha_issues.append((ax_t, ax_meta, vn, sym, ax_pg))
 
     alpha_issues.sort(key=lambda t: (ar_sort_key(t[0]), t[2], t[4]))
     cur_letter = None
@@ -562,7 +584,7 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
             f'<span class="idx-refs">{ref_html}</span></p>'
         )
 
-    # 6.2 Thematic outline following Ibn al-Najjar's literal 12 books / 105 chapters
+    # 6.2 Thematic outline following Ibn al-Najjar's literal 12 books / 105 chapters (unified groups + axes)
     parts.append('<div id="idx-b6-2" class="idx-subchap">الفصل الثاني: الثبت الموضوعي الشامل على أبواب «مختصر التحرير» (مقدمة المتن ← [١]–[٨١٠] ← خاتمة الكتاب)</div>')
     toc_meta.append((2, "idx-b6-2", "الفصل الثاني: الثبت الموضوعي الشامل [١]–[٨١٠]"))
 
@@ -592,10 +614,31 @@ def build_indexes_html_810(data: dict, plan: dict) -> tuple[str, list]:
             stitle = to_ar_num(str(it.get("title") or ""))
             pend_tag = " (بانتظار الشواهد)" if it.get("status") == "pending" else ""
             spg = f"{sym}/{NBSP}ص{NBSP}{to_ar_num(pg)}"
-            parts.append(
-                f'<p class="outline-sub">• {esc(short_lbl)} {esc(stitle)}{esc(pend_tag)} — '
-                f'<span class="idx-ref-unit" style="color:#800020;font-weight:700;">{esc(spg)}</span></p>'
-            )
+            if is_primary_group_item(it):
+                axes = it.get("axes") or []
+                axes_pgs = iinfo.get("axes_pages") or {}
+                parts.append(
+                    f'<p class="outline-sub"><strong>• {esc(short_lbl)} {esc(stitle)}</strong> '
+                    f'<span style="color:#6B5335;font-size:9.5pt;">(موحّدة: {esc(ar_axes_count_label(len(axes)))})</span> — '
+                    f'<span class="idx-ref-unit" style="color:#800020;font-weight:700;">{esc(spg)}</span></p>'
+                )
+                for ax in axes:
+                    ax_idx = int(ax["axis_index"])
+                    ax_rng = to_ar_num(str(ax.get("range_label") or ""))
+                    ax_t = to_ar_num(str(ax.get("title") or ""))
+                    ax_pg = int(axes_pgs.get(str(ax_idx), pg))
+                    ax_spg = f"{sym}/{NBSP}ص{NBSP}{to_ar_num(ax_pg)}"
+                    parts.append(
+                        f'<p class="outline-sub" style="padding-right:16px;font-size:10.2pt;color:#44392F;">'
+                        f'– المحور {esc(ar_axis_ordinal(ax_idx))} {esc(ax_rng)}: {esc(ax_t)} — '
+                        f'<span class="idx-ref-unit" style="color:#800020;">{esc(ax_spg)}</span></p>'
+                    )
+            else:
+                disp_lbl = stitle if short_lbl == stitle else f"{short_lbl} {stitle}"
+                parts.append(
+                    f'<p class="outline-sub">• {esc(disp_lbl)}{esc(pend_tag)} — '
+                    f'<span class="idx-ref-unit" style="color:#800020;font-weight:700;">{esc(spg)}</span></p>'
+                )
 
     # 7. Master Chicago Bibliography + TOC
     parts.append(build_chicago_bib_html("idx-bib"))
@@ -663,6 +706,10 @@ def main() -> int:
     doc.write_pdf(pdf_path)
     pdf_mb = round(os.path.getsize(pdf_path) / (1024 * 1024), 2)
 
+    unified_groups_cnt = sum(1 for it in all_items if is_primary_group_item(it))
+    grouped_issues_cnt = sum(len(it.get("merged_issues") or []) for it in all_items if is_primary_group_item(it))
+    independent_issues_cnt = 810 - grouped_issues_cnt
+
     idx_spec["interior_pages"] = total_pages
     idx_spec["pdf_mb"] = pdf_mb
     idx_spec["index_counts"] = {
@@ -676,6 +723,9 @@ def main() -> int:
         "issues_total": 810,
         "issues_covered": 640,
         "issues_pending": 170,
+        "unified_groups": unified_groups_cnt,
+        "grouped_issues": grouped_issues_cnt,
+        "independent_issues": independent_issues_cnt,
         "bibliography_sources": 24,
     }
 
