@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -3648,6 +3648,414 @@
           ],
           "range_label": "[372]",
           "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_374_375",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 374,
+      "primary_key": "374",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 1,
+      "chapter_title": "باب في الأمر",
+      "issue_numbers": [
+        374,
+        375
+      ],
+      "display_range": "[374–375]",
+      "title": "إطلاقات لفظ «الأمر» وتعريفه اصطلاحًا",
+      "short_title": "إطلاقات «الأمر» وتعريفه",
+      "mutairi_marginal_title": "لفظ: «الأمر»: حقيقة ونوع ومجاز • حد الأمر اصطلاحًا",
+      "printed_pages": [
+        133
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "إطلاقات لفظ «الأمر» حقيقةً ونوعًا ومجازًا",
+          "issues": [
+            374
+          ],
+          "range_label": "[374]",
+          "expected_tatawwur_entries": 20
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف «الأمر» اصطلاحًا",
+          "issues": [
+            375
+          ],
+          "range_label": "[375]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_376_378",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 376,
+      "primary_key": "376",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 1,
+      "chapter_title": "باب في الأمر",
+      "issue_numbers": [
+        376,
+        377,
+        378
+      ],
+      "display_range": "[376–378]",
+      "title": "إرادة النطق بصيغة الأمر ودلالتها لغةً وعدم اشتراط إرادة الفعل",
+      "short_title": "إرادة الصيغة ودلالتها وإرادة الفعل",
+      "mutairi_marginal_title": "إرادة النطق معتبرة • دلالة الصيغة على الأمر • الأمر لا تشترط له إرادة",
+      "printed_pages": [
+        133
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "اعتبار إرادة النطق بصيغة الأمر",
+          "issues": [
+            376
+          ],
+          "range_label": "[376]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "دلالة الصيغة بمجردها على الأمر لغةً",
+          "issues": [
+            377
+          ],
+          "range_label": "[377]",
+          "expected_tatawwur_entries": 7
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم اشتراط إرادة الفعل في الأمر",
+          "issues": [
+            378
+          ],
+          "range_label": "[378]",
+          "expected_tatawwur_entries": 9
+        }
+      ]
+    },
+    {
+      "group_id": "grp_379_380",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 379,
+      "primary_key": "379",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 1,
+      "chapter_title": "باب في الأمر",
+      "issue_numbers": [
+        379,
+        380
+      ],
+      "display_range": "[379–380]",
+      "title": "تعريف «الاستعلاء» و«العلو» في الأمر",
+      "short_title": "الاستعلاء والعلو في الأمر",
+      "mutairi_marginal_title": "المراد بالاستعلاء والعلو",
+      "printed_pages": [
+        133
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «الاستعلاء» في الأمر",
+          "issues": [
+            379
+          ],
+          "range_label": "[379]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف «العلو» في الأمر",
+          "issues": [
+            380
+          ],
+          "range_label": "[380]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_385_386",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 385,
+      "primary_key": "385",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 2,
+      "chapter_title": "باب في الأمر — فصل",
+      "issue_numbers": [
+        385,
+        386
+      ],
+      "display_range": "[385–386]",
+      "title": "الأمر بمعيَّن نهيٌ عن ضده معنًى وإلحاق الندب بالإيجاب",
+      "short_title": "الأمر بالشيء نهي عن ضده والندب",
+      "mutairi_marginal_title": "الأمر بمعين وعكسه • إلحاق الندب بالإيجاب في كونه نهيًا عن ضده معنًى",
+      "printed_pages": [
+        137
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الأمر بمعيَّن نهيٌ عن ضده معنًى والعكس ولو تعدد الضد",
+          "issues": [
+            385
+          ],
+          "range_label": "[385]",
+          "expected_tatawwur_entries": 29
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "إلحاق الندب بالإيجاب في كونه نهيًا عن ضده معنًى",
+          "issues": [
+            386
+          ],
+          "range_label": "[386]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_387_388",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 387,
+      "primary_key": "387",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 2,
+      "chapter_title": "باب في الأمر — فصل",
+      "issue_numbers": [
+        387,
+        388
+      ],
+      "display_range": "[387–388]",
+      "title": "دلالة الأمر بعد الحظر والاستئذان ودلالة النهي بعد الأمر",
+      "short_title": "الأمر بعد الحظر والنهي بعد الأمر",
+      "mutairi_marginal_title": "الأوامر المقترنة بغيرها • النهي بعد الأمر",
+      "printed_pages": [
+        137
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الأمر بعد حظر أو استئذان أو بماهية مخصوصة بعد سؤال تعليم يفيد الإباحة",
+          "issues": [
+            387
+          ],
+          "range_label": "[387]",
+          "expected_tatawwur_entries": 18
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "دلالة النهي بعد الأمر على التحريم",
+          "issues": [
+            388
+          ],
+          "range_label": "[388]",
+          "expected_tatawwur_entries": 15
+        }
+      ]
+    },
+    {
+      "group_id": "grp_389_390",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 389,
+      "primary_key": "389",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 2,
+      "chapter_title": "باب في الأمر — فصل",
+      "issue_numbers": [
+        389,
+        390
+      ],
+      "display_range": "[389–390]",
+      "title": "الخبر بمعنى الأمر وحكم الأمر بالأمر بالشيء",
+      "short_title": "الخبر بمعنى الأمر والأمر بالأمر",
+      "mutairi_marginal_title": "الأمر الذي بلفظ الخبر كالأمر الصريح • الأمر بالأمر بالشيء",
+      "printed_pages": [
+        137
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الخبر الذي بمعنى الأمر كالأمر الصريح",
+          "issues": [
+            389
+          ],
+          "range_label": "[389]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "الأمر بالأمر بالشيء ليس أمرًا به وتطبيقه في آية أخذ الصدقة",
+          "issues": [
+            390
+          ],
+          "range_label": "[390]",
+          "expected_tatawwur_entries": 17
+        }
+      ]
+    },
+    {
+      "group_id": "grp_394_395",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 394,
+      "primary_key": "394",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 3,
+      "chapter_title": "باب في النهي",
+      "issue_numbers": [
+        394,
+        395
+      ],
+      "display_range": "[394–395]",
+      "title": "مقابلة النهي للأمر في كل حاله وصيغة النهي الموضوعة له",
+      "short_title": "مقابلة النهي للأمر وصيغته",
+      "mutairi_marginal_title": "النهي مقابل للأمر • صيغة النهي",
+      "printed_pages": [
+        140
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "مقابلة النهي للأمر في كل حاله",
+          "issues": [
+            394
+          ],
+          "range_label": "[394]",
+          "expected_tatawwur_entries": 20
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "صيغة النهي الموضوعة له",
+          "issues": [
+            395
+          ],
+          "range_label": "[395]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_396_397",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 396,
+      "primary_key": "396",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 3,
+      "chapter_title": "باب في النهي",
+      "issue_numbers": [
+        396,
+        397
+      ],
+      "display_range": "[396–397]",
+      "title": "المعاني التي ترد لها صيغة النهي ودلالتها المجردة على التحريم",
+      "short_title": "معاني صيغة النهي ودلالتها المجردة",
+      "mutairi_marginal_title": "معاني النهي • صيغة النهي المجرد",
+      "printed_pages": [
+        140,
+        141
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "المعاني التي ترد لها صيغة النهي (خمسة عشر معنًى)",
+          "issues": [
+            396
+          ],
+          "range_label": "[396]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "دلالة صيغة النهي المجردة عن القرينة على التحريم",
+          "issues": [
+            397
+          ],
+          "range_label": "[397]",
+          "expected_tatawwur_entries": 16
+        }
+      ]
+    },
+    {
+      "group_id": "grp_399_400",
+      "status": "active",
+      "batch": "7-a",
+      "primary_issue": 399,
+      "primary_key": "399",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 3,
+      "chapter_title": "باب في النهي",
+      "issue_numbers": [
+        399,
+        400
+      ],
+      "display_range": "[399–400]",
+      "title": "اقتضاء النهي الفور والدوام ومقتضى صيغة «لا تفعله مرةً»",
+      "short_title": "فورية النهي ودوامه وصيغة «مرة»",
+      "mutairi_marginal_title": "النهي يقتضي الفور والدوام • صيغة: «لا تفعله مرة»",
+      "printed_pages": [
+        142
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "اقتضاء النهي الفور والدوام",
+          "issues": [
+            399
+          ],
+          "range_label": "[399]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "مقتضى صيغة «لا تفعله مرةً» في تكرار الترك",
+          "issues": [
+            400
+          ],
+          "range_label": "[400]",
+          "expected_tatawwur_entries": 10
         }
       ]
     }
