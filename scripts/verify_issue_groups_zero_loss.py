@@ -20,10 +20,11 @@ FN_TOKEN_RX = re.compile(r"\{\{FN:([0-9٠-٩]+)\}\}")
 AR_TO_ASCII = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 BOOK_KEYS = ["kawkab", "dhukhr", "saadi", "uthaymeen", "ruhayli", "hamad", "hazimi", "tahbir", "ithaf"]
 
-# Clean pre-merge git commits for exact SHA-256 baseline verification
+# Clean pre-merge git commits for exact SHA-256 baseline verification per batch
 BATCH_BASELINES = {
     "2-a": "6717d02",
     "2-b": "c8f4d15",
+    "3-a": "3ee9ff5",
 }
 
 
@@ -119,21 +120,21 @@ def verify_tatawwur_groups(active_groups: list[dict[str, Any]]) -> None:
 
         total_verified_entries += len(post_hashes)
 
-    # Verify [10–11] keeps external linked_witness_ref to [1–9] Axis 4 (and dropped internal [11]->[10])
+    # Book 1 invariants: [10-11] -> [1-9] Axis 4 + 10 independent issues
     tw_b1 = cache_cur["data/tatawwur_810/book_01.js"]
     refs_10 = tw_b1["10"].get("linked_witness_refs") or []
-    assert any(str(r.get("primary_key")) == "1" and int(r.get("primary_axis_index") or 0) == 4 for r in refs_10), (
-        "[10-11] missing external linked_witness_ref to [1-9] Axis 4!"
-    )
-    assert not any(str(r.get("primary_key")) in ("10", "11") for r in refs_10), (
-        "[10-11] still contains internal self-reference!"
-    )
-
-    # Verify the 10 independent Book 1 issues remain untouched & unmerged
+    assert any(str(r.get("primary_key")) == "1" and int(r.get("primary_axis_index") or 0) == 4 for r in refs_10)
+    assert not any(str(r.get("primary_key")) in ("10", "11") for r in refs_10)
     for indep in (12, 29, 30, 31, 32, 35, 36, 39, 40, 41):
-        rec = tw_b1[str(indep)]
-        assert not rec.get("merged_into"), f"Independent issue [{indep}] was unexpectedly merged!"
-        assert not rec.get("group_id"), f"Independent issue [{indep}] unexpectedly has group_id!"
+        assert not tw_b1[str(indep)].get("merged_into") and not tw_b1[str(indep)].get("group_id")
+
+    # Book 2 Batch 3-a invariants: [42..56] pending & unmerged + [63,64,68,73,77] independent
+    if "data/tatawwur_810/book_02.js" in cache_cur:
+        tw_b2 = cache_cur["data/tatawwur_810/book_02.js"]
+        for pend in range(42, 57):
+            assert not tw_b2[str(pend)].get("merged_into") and not tw_b2[str(pend)].get("group_id")
+        for indep in (63, 64, 68, 73, 77):
+            assert not tw_b2[str(indep)].get("merged_into") and not tw_b2[str(indep)].get("group_id")
 
     # Verify tatawwur manifest lists all active groups
     m_win = eval_js_string((ROOT / "data/tatawwur_810/manifest.js").read_text(encoding="utf-8"))
@@ -144,7 +145,7 @@ def verify_tatawwur_groups(active_groups: list[dict[str, Any]]) -> None:
     print(
         f"[PASS] tatawwur_810: {len(active_groups)} active groups verified, "
         f"{total_verified_entries}/{total_verified_entries} SHA-256 zero-loss texts, "
-        f"chronological per axis, [10-11]->[1-9]:ax4 ref intact, 10 independent Book 1 issues intact."
+        f"chronological per axis, all independent & pending issues untouched."
     )
 
 
@@ -170,25 +171,31 @@ def verify_shuruh_groups(active_groups: list[dict[str, Any]]) -> None:
 
         pre_seg_count = 0
         pre_fn_count = 0
+        pre_avail_books: set[str] = set()
         for n in member_nums:
             row = base_data[str(n)]
             for bk in BOOK_KEYS:
                 c = row.get(bk) or {}
+                if c.get("available"):
+                    pre_avail_books.add(bk)
                 if c.get("available") and str(c.get("text") or "").strip():
                     pre_seg_count += 1
                     pre_fn_count += len(c.get("footnotes") or [])
 
         merged_row = cur_data[str(group["primary_key"])]
-        avail_books = [bk for bk in BOOK_KEYS if merged_row[bk].get("available")]
-        assert len(avail_books) == 9, f"{group['group_id']}: expected 9/9 available commentaries, got {len(avail_books)}"
+        avail_books = {bk for bk in BOOK_KEYS if merged_row[bk].get("available")}
+        assert avail_books == pre_avail_books, (
+            f"{group['group_id']}: available books {avail_books} != pre {pre_avail_books}"
+        )
 
         post_seg_count = 0
         post_fn_defs = 0
         post_fn_tokens = 0
         for bk in BOOK_KEYS:
             c = merged_row[bk]
+            if not c.get("available"):
+                continue
             if c.get("isReference"):
-                # External reference cell (e.g., [10-11] pointing to [1-9] Axis 4)
                 assert c.get("primaryIssueKey"), f"{group['group_id']}.{bk}: isReference missing primaryIssueKey"
                 continue
             txt = str(c.get("text") or "")
@@ -214,32 +221,44 @@ def verify_shuruh_groups(active_groups: list[dict[str, Any]]) -> None:
         total_segs += post_seg_count
         total_fns += post_fn_defs
 
-    # Verify full Book 1 ([1]..[41]) footnote balance (including all independent issues)
-    sh_b1 = cache_cur["data/shuruh_810/book_01.js"]
-    all_b1_fns = 0
-    for i in range(1, 42):
-        row = sh_b1[str(i)]
-        for bk in BOOK_KEYS:
-            c = row.get(bk) or {}
-            if not c.get("available") or c.get("isReference") or not str(c.get("text") or "").strip():
-                continue
-            toks = FN_TOKEN_RX.findall(c["text"])
-            fns = c.get("footnotes") or []
-            assert len(toks) == len(fns), f"Book 1 [{i}].{bk}: fn mismatch {len(toks)} vs {len(fns)}"
-            all_b1_fns += len(fns)
+    # Full footnote balance across Book 1 ([1..41]) and Book 2 ([42..133])
+    def check_book_footnotes(book_map: dict[str, Any], start_i: int, end_i: int) -> int:
+        cnt = 0
+        for i in range(start_i, end_i + 1):
+            row = book_map[str(i)]
+            for bk in BOOK_KEYS:
+                c = row.get(bk) or {}
+                if not c.get("available") or c.get("isReference") or not str(c.get("text") or "").strip():
+                    continue
+                toks = FN_TOKEN_RX.findall(c["text"])
+                fns = c.get("footnotes") or []
+                assert len(toks) == len(fns), f"[{i}].{bk}: fn mismatch {len(toks)} vs {len(fns)}"
+                cnt += len(fns)
+        return cnt
 
-    # Verify [10-11] external references point to [1-9] Axis 4
+    sh_b1 = cache_cur["data/shuruh_810/book_01.js"]
+    b1_fns = check_book_footnotes(sh_b1, 1, 41)
     for bk in ("kawkab", "dhukhr", "saadi", "ithaf"):
         c10 = sh_b1["10"][bk]
-        assert c10.get("isReference") and c10.get("primaryIssueKey") == "1" and c10.get("externalAxisIndex") == 4, (
-            f"sh[10].{bk} external ref invalid: {c10}"
-        )
-
-    # Verify Ithaf Vol. 1 alignment fixes in [18-20], [21-23], [29], [31]
+        assert c10.get("isReference") and c10.get("primaryIssueKey") == "1" and c10.get("externalAxisIndex") == 4
     assert "سبب انحصار مدارك العقول" in sh_b1["18"]["ithaf"]["text"] and "معنى الفقه اصطلاحاً" not in sh_b1["18"]["ithaf"]["text"]
     assert "قوله: «العلم»." in sh_b1["21"]["ithaf"]["text"] and "معنى الفقه اصطلاحاً" not in sh_b1["21"]["ithaf"]["text"]
     assert sh_b1["29"]["ithaf"]["text"].startswith("[ج1 / ص 237]\n«المسألة السادسة»:")
     assert sh_b1["31"]["ithaf"]["text"].startswith("[ج1 / ص 296]\nاليقين ومداركه") and "نكاح الشغار" not in sh_b1["31"]["ithaf"]["text"]
+
+    b2_msg = ""
+    if "data/shuruh_810/book_02.js" in cache_cur:
+        sh_b2 = cache_cur["data/shuruh_810/book_02.js"]
+        b2_fns = check_book_footnotes(sh_b2, 42, 133)
+        # Verify [68].ithaf retargeted cleanly to [65-67] Axis 3
+        c68 = sh_b2["68"]["ithaf"]
+        assert c68.get("isReference") and c68.get("primaryIssueKey") == "65" and c68.get("externalAxisIndex") == 3, (
+            f"sh[68].ithaf external ref not retargeted cleanly: {c68}"
+        )
+        # Verify [69-70].ithaf trimmed p.218 'تنبيه: في معنى الأس'
+        t69 = sh_b2["69"]["ithaf"]["text"]
+        assert "تنبيه: في معنى «الأس»" not in t69 and "تقسيم اللفظ باعتبار عموم المعنى وخصوصه" in t69
+        b2_msg = f", Book 2 footnotes balanced {b2_fns}/{b2_fns}, [68].ithaf->[65-67]:ax3 & [69].ithaf trim PASS"
 
     # Verify shuruh manifest lists all active groups
     sm_win = eval_js_string((ROOT / "data/shuruh_810/manifest.js").read_text(encoding="utf-8"))
@@ -248,9 +267,9 @@ def verify_shuruh_groups(active_groups: list[dict[str, Any]]) -> None:
     assert sg_ids == expected_gids, f"Shuruh manifest groups mismatch: {sg_ids} vs {expected_gids}"
 
     print(
-        f"[PASS] shuruh_810: {len(active_groups)} active groups verified (9/9 books each), "
+        f"[PASS] shuruh_810: {len(active_groups)} active groups verified, "
         f"{total_segs}/{total_segs} commentary segments, {total_fns}/{total_fns} grouped footnotes "
-        f"({all_b1_fns}/{all_b1_fns} total Book 1 footnotes balanced), Ithaf Vol. 1 alignment PASS."
+        f"(Book 1 footnotes {b1_fns}/{b1_fns}{b2_msg})."
     )
 
 
@@ -258,24 +277,24 @@ def verify_mutairi_and_fixes() -> None:
     b1 = eval_js_string((ROOT / "data/mutairi_810/bundles/book_01.js").read_text(encoding="utf-8"))["MUTAIRI_810_DATA"]
     for n in range(1, 42):
         rec = b1.get(str(n))
-        assert rec and rec.get("sharh_status") == "complete", f"Missing/incomplete mutairi issue [{n}] in book_01.js"
-        assert str(rec.get("matn_text") or "").strip(), f"Empty matn_text in issue [{n}]"
+        assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
 
-    # Verify SUG-20261219-7380 creedal fix
+    b2 = eval_js_string((ROOT / "data/mutairi_810/bundles/book_02.js").read_text(encoding="utf-8"))["MUTAIRI_810_DATA"]
+    for n in range(42, 90):
+        rec = b2.get(str(n))
+        assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
+
     for rel in ["data/mutairi_810/issues/issue_141.json", "data/mutairi_810/bundles/book_03.js"]:
         txt = (ROOT / rel).read_text(encoding="utf-8")
-        assert "بعض أهل السنة يمنع تعليل أفعاله" not in txt
-        assert "الأشاعرة والظاهرية" in txt
+        assert "بعض أهل السنة يمنع تعليل أفعاله" not in txt and "الأشاعرة والظاهرية" in txt
     for rel in ["data/mutairi_810/issues/issue_594.json", "data/mutairi_810/bundles/book_09.js"]:
         txt = (ROOT / rel).read_text(encoding="utf-8")
         assert "الأصل في تعليل أفعال الله بالحكمة بين أهل السنة والأشاعرة والمعتزلة" in txt
 
-    # Verify Batch 2-b fixes in book_01.js
     b1_txt = (ROOT / "data/mutairi_810/bundles/book_01.js").read_text(encoding="utf-8")
-    assert "للابتداءً" not in b1_txt
-    assert "هذه الجزئية" not in b1_txt
+    assert "للابتداءً" not in b1_txt and "هذه الجزئية" not in b1_txt
 
-    print("[PASS] mutairi_810: 41/41 Book 1 issues complete + SUG-20261219-7380 + Batch 2-b fixes verified.")
+    print("[PASS] mutairi_810: 41/41 Book 1 + 48/48 Batch 3-a issues complete + SUG-20261219-7380 verified.")
 
 
 def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
@@ -292,12 +311,12 @@ def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
                 assert hit and str(hit["group"]["primary_key"]) == str(g["primary_key"]), f"Bad map for [{n}]"
                 assert int(hit["axisIndex"]) == int(ax["axis_index"]), f"Bad axisIndex for [{n}]"
 
-    for indep in (12, 29, 30, 31, 32, 35, 36, 39, 40, 41, 42, 810):
-        assert str(indep) not in gm["byMemberIssue"], f"Independent [{indep}] unexpectedly mapped!"
+    for indep in (12, 29, 30, 31, 32, 35, 36, 39, 40, 41, 42, 56, 63, 64, 68, 73, 77, 90, 810):
+        assert str(indep) not in gm["byMemberIssue"], f"Independent/pending [{indep}] unexpectedly mapped!"
 
     print(
         f"[PASS] issue-groups-map.js: exact parity with issue_groups_map.json "
-        f"({len(active_groups)} active groups, {len(grouped_members)} mapped issues, 10 independent Book 1 issues unmapped)."
+        f"({len(active_groups)} active groups, {len(grouped_members)} mapped issues, all independent & pending unmapped)."
     )
 
 

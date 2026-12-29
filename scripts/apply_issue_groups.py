@@ -578,6 +578,23 @@ def apply_group_to_shuruh(
                 }
             data_map[str(num)] = stub_row
 
+    # Retarget any external (non-member) issue in this book whose isReference pointed to a secondary member of this group
+    for ext_k, ext_row in data_map.items():
+        if not ext_k.isdigit() or int(ext_k) in member_set or not isinstance(ext_row, dict):
+            continue
+        for bk in book_keys:
+            ec = ext_row.get(bk)
+            if not isinstance(ec, dict) or not ec.get("isReference") or ec.get("isGroupMemberRef"):
+                continue
+            raw_pk = str(ec.get("primaryIssueKey") or "").strip()
+            if raw_pk.isdigit() and int(raw_pk) in member_set:
+                target_ax = next(a for a in group["axes"] if int(raw_pk) in a["issues"])
+                ec["primaryIssueKey"] = primary_key
+                ec["externalGroupId"] = group["group_id"]
+                ec["externalDisplayRange"] = group["display_range"]
+                ec["externalAxisIndex"] = int(target_ax["axis_index"])
+                ec["externalAxisTitle"] = target_ax["title"]
+
     write_shuruh_book(book_idx, data_map)
 
     # Update shuruh manifest (upsert group into sm["groups"])

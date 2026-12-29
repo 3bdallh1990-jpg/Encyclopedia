@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -529,6 +529,562 @@
           ],
           "range_label": "[38]",
           "expected_tatawwur_entries": 0
+        }
+      ]
+    },
+    {
+      "group_id": "grp_057_058",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 57,
+      "primary_key": "57",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 2,
+      "chapter_title": "فصل في الدلالة",
+      "issue_numbers": [
+        57,
+        58
+      ],
+      "display_range": "[57–58]",
+      "title": "تعريف «الدلالة» لغةً واصطلاحاً وأقسامها المطلقة واللفظية والوضعية",
+      "short_title": "تعريف الدلالة وأقسامها",
+      "mutairi_marginal_title": "تعريف الدلالة • أقسام الدلالة المطلقة واللفظية والوضعية",
+      "printed_pages": [
+        37,
+        38
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «الدلالة» لغةً واصطلاحاً",
+          "issues": [
+            57
+          ],
+          "range_label": "[57]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "أقسام الدلالة المطلقة واللفظية واللفظية الوضعية (المطابقة والتضمن والالتزام)",
+          "issues": [
+            58
+          ],
+          "range_label": "[58]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_059_060",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 59,
+      "primary_key": "59",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 2,
+      "chapter_title": "فصل في الدلالة",
+      "issue_numbers": [
+        59,
+        60
+      ],
+      "display_range": "[59–60]",
+      "title": "قسما الدلالة باللفظ (الحقيقة والمجاز) وأقسام الملازمة بين اللازم والملزوم",
+      "short_title": "الدلالة باللفظ وأقسام الملازمة",
+      "mutairi_marginal_title": "الدلالة باللفظ (الحقيقة والمجاز) • أقسام الملازمة",
+      "printed_pages": [
+        38,
+        39
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "قسما الدلالة باللفظ (الحقيقة والمجاز)",
+          "issues": [
+            59
+          ],
+          "range_label": "[59]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "أقسام الملازمة بين اللازم والملزوم (باعتبار جهتها وقوتها وشمولها)",
+          "issues": [
+            60
+          ],
+          "range_label": "[60]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_061_062",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 61,
+      "primary_key": "61",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 3,
+      "chapter_title": "فصل في أقسام اللفظ المفرد باعتبار نسبته إلى المعنى",
+      "issue_numbers": [
+        61,
+        62
+      ],
+      "display_range": "[61–62]",
+      "title": "أقسام اللفظ المفرد الأربعة باعتبار نسبته إلى المعنى، وانقسامها بالاشتقاق والوصفية",
+      "short_title": "أقسام اللفظ المفرد والاشتقاق والوصفية",
+      "mutairi_marginal_title": "أقسام اللفظ المفرد الأربعة • الاشتقاق والوصفية",
+      "printed_pages": [
+        40,
+        41
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقسام اللفظ المفرد الأربعة باعتبار نسبته إلى المعنى (الكلي والجزئي، المترادف، المشترك، المتباين)",
+          "issues": [
+            61
+          ],
+          "range_label": "[61]",
+          "expected_tatawwur_entries": 25
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "انقسام الألفاظ من حيث الاشتقاق ومن حيث الوصفية",
+          "issues": [
+            62
+          ],
+          "range_label": "[62]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_065_067",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 65,
+      "primary_key": "65",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 3,
+      "chapter_title": "فصل في أقسام اللفظ المفرد باعتبار نسبته إلى المعنى",
+      "issue_numbers": [
+        65,
+        66,
+        67
+      ],
+      "display_range": "[65–67]",
+      "title": "وقوع المترادف في اللغة والمواضع التي لا ترادف فيها والفرق بين التابع والمؤكِّد",
+      "short_title": "وقوع المترادف وما لا ترادف فيه والتابع والمؤكِّد",
+      "mutairi_marginal_title": "وقوع المترادف • ما لا ترادف فيه • الفرق بين التابع والمؤكِّد",
+      "printed_pages": [
+        41,
+        42
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "وقوع المترادف في اللغة",
+          "issues": [
+            65
+          ],
+          "range_label": "[65]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "المواضع التي لا ترادف فيها",
+          "issues": [
+            66
+          ],
+          "range_label": "[66]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "الفرق بين التابع والمؤكِّد",
+          "issues": [
+            67
+          ],
+          "range_label": "[67]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_069_070",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 69,
+      "primary_key": "69",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 4,
+      "chapter_title": "فصل في أقسام اللفظ المفرد باعتبار نسبته إلى المعنى — فائدة (في العَلَم واسم الجنس)",
+      "issue_numbers": [
+        69,
+        70
+      ],
+      "display_range": "[69–70]",
+      "title": "تعريف «العَلَم» وقسماه (علم الشخص وعلم الجنس) وحقيقة «اسم الجنس»",
+      "short_title": "العَلَم بقسميه وحقيقة اسم الجنس",
+      "mutairi_marginal_title": "تعريف العَلَم وقسماه • حقيقة اسم الجنس",
+      "printed_pages": [
+        42
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «العَلَم» وقسماه (علم الشخص وعلم الجنس)",
+          "issues": [
+            69
+          ],
+          "range_label": "[69]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حقيقة «اسم الجنس»",
+          "issues": [
+            70
+          ],
+          "range_label": "[70]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_071_072",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 71,
+      "primary_key": "71",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 5,
+      "chapter_title": "فصل في الحقيقة",
+      "issue_numbers": [
+        71,
+        72
+      ],
+      "display_range": "[71–72]",
+      "title": "أقسام الحقيقة الثلاثة وتعريف الصلاة والإيمان لغةً وشرعاً، وجواز الاستثناء في الإيمان",
+      "short_title": "أقسام الحقيقة والصلاة والإيمان والاستثناء فيه",
+      "mutairi_marginal_title": "أقسام الحقيقة الثلاثة • الصلاة والإيمان • الاستثناء في الإيمان",
+      "printed_pages": [
+        43
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقسام الحقيقة الثلاثة (اللغوية، والعرفية، والشرعية) وتعريف الصلاة والإيمان",
+          "issues": [
+            71
+          ],
+          "range_label": "[71]",
+          "expected_tatawwur_entries": 40
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جواز الاستثناء في الإيمان",
+          "issues": [
+            72
+          ],
+          "range_label": "[72]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_074_076",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 74,
+      "primary_key": "74",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 6,
+      "chapter_title": "فصل في المجاز",
+      "issue_numbers": [
+        74,
+        75,
+        76
+      ],
+      "display_range": "[74–76]",
+      "title": "تعريف «المجاز» اصطلاحاً وعدم اشتراط اللزوم الذهني وأسباب العدول إليه",
+      "short_title": "تعريف المجاز وعلاقته وأسباب العدول إليه",
+      "mutairi_marginal_title": "تعريف المجاز • عدم اشتراط اللزوم الذهني • أسباب العدول للمجاز",
+      "printed_pages": [
+        44
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «المجاز» اصطلاحاً",
+          "issues": [
+            74
+          ],
+          "range_label": "[74]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم اشتراط اللزوم الذهني بين المعنيين في علاقة المجاز",
+          "issues": [
+            75
+          ],
+          "range_label": "[75]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "أسباب العدول عن الحقيقة إلى المجاز",
+          "issues": [
+            76
+          ],
+          "range_label": "[76]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_078_079",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 78,
+      "primary_key": "78",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 6,
+      "chapter_title": "فصل في المجاز",
+      "issue_numbers": [
+        78,
+        79
+      ],
+      "display_range": "[78–79]",
+      "title": "شرط صحة استعمال المجاز (النقل في النوع لا الآحاد) وأقسامه الثلاثة",
+      "short_title": "شرط صحة المجاز وأقسامه الثلاثة",
+      "mutairi_marginal_title": "شرط صحة المجاز • أقسام المجاز الثلاثة",
+      "printed_pages": [
+        46
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "شرط صحة استعمال المجاز (النقل في النوع لا الآحاد)",
+          "issues": [
+            78
+          ],
+          "range_label": "[78]",
+          "expected_tatawwur_entries": 7
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "أقسام المجاز الثلاثة (اللغوي والعرفي العام والخاص والشرعي)",
+          "issues": [
+            79
+          ],
+          "range_label": "[79]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_080_082",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 80,
+      "primary_key": "80",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 6,
+      "chapter_title": "فصل في المجاز",
+      "issue_numbers": [
+        80,
+        81,
+        82
+      ],
+      "display_range": "[80–82]",
+      "title": "علامات المجاز السبع والاشتقاق منه وتثنيته وجمعه",
+      "short_title": "علامات المجاز والاشتقاق منه وتثنيته وجمعه",
+      "mutairi_marginal_title": "علامات المجاز السبع • الاشتقاق من المجاز • تثنيته وجمعه",
+      "printed_pages": [
+        46,
+        47
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "علامات المجاز السبع (ما يُعرَف به المجاز)",
+          "issues": [
+            80
+          ],
+          "range_label": "[80]",
+          "expected_tatawwur_entries": 11
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "هل يُشتقّ من المجاز أم لا؟",
+          "issues": [
+            81
+          ],
+          "range_label": "[81]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "تثنية المجاز وجمعه",
+          "issues": [
+            82
+          ],
+          "range_label": "[82]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_083_085",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 83,
+      "primary_key": "83",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 6,
+      "chapter_title": "فصل في المجاز",
+      "issue_numbers": [
+        83,
+        84,
+        85
+      ],
+      "display_range": "[83–85]",
+      "title": "محالّ المجاز الستة وحجيته وعدم القياس عليه",
+      "short_title": "محالّ المجاز وحجيته وعدم القياس عليه",
+      "mutairi_marginal_title": "محالّ المجاز الستة • حجية المجاز • عدم القياس عليه",
+      "printed_pages": [
+        47,
+        48
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "محالّ المجاز وأقسامه الستة",
+          "issues": [
+            83
+          ],
+          "range_label": "[83]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حجية المجاز والاستدلال به",
+          "issues": [
+            84
+          ],
+          "range_label": "[84]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم القياس على المجاز",
+          "issues": [
+            85
+          ],
+          "range_label": "[85]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_086_089",
+      "status": "active",
+      "batch": "3-a",
+      "primary_issue": 86,
+      "primary_key": "86",
+      "book_index": 2,
+      "book_title": "مباحث اللغة والدلالة",
+      "chapter_index": 6,
+      "chapter_title": "فصل في المجاز",
+      "issue_numbers": [
+        86,
+        87,
+        88,
+        89
+      ],
+      "display_range": "[86–89]",
+      "title": "استلزام المجاز للحقيقة وحكم لفظيهما وكونهما من عوارض الألفاظ وما ليس منهما",
+      "short_title": "أحكام الحقيقة والمجاز وعوارض الألفاظ وما ليس منهما",
+      "mutairi_marginal_title": "استلزام المجاز للحقيقة • لفظا الحقيقة والمجاز • عوارض الألفاظ • ما ليس منهما",
+      "printed_pages": [
+        48
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "استلزام المجاز للحقيقة دون العكس",
+          "issues": [
+            86
+          ],
+          "range_label": "[86]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "كون لفظَي «الحقيقة» و«المجاز» حقيقتين عرفاً ومجازين لغةً",
+          "issues": [
+            87
+          ],
+          "range_label": "[87]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "كون الحقيقة والمجاز من عوارض الألفاظ",
+          "issues": [
+            88
+          ],
+          "range_label": "[88]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "ما ليس بحقيقة ولا مجاز",
+          "issues": [
+            89
+          ],
+          "range_label": "[89]",
+          "expected_tatawwur_entries": 7
         }
       ]
     }
