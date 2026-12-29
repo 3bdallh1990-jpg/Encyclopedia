@@ -452,7 +452,7 @@
           </div>
           <div class="mj-issue-title">${esc(node.title)}</div>
           <div class="mj-node-links">
-            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" title="فتح في الشرح الموحّد">الموحّد ←</button>
+            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" title="فتح في الشرح الكبير على مختصر التحرير (الشرح الموحّد)">الشرح الكبير ←</button>
             <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${node.issueId}" title="فتح في الشروح التسعة">التسعة ←</button>
             <button type="button" class="mj-mini-link" data-mj-jump-tatawwur="${node.issueId}" title="فتح في تطور المسائل">التطور ←</button>
           </div>
@@ -682,7 +682,7 @@
             type="button"
             data-mj-jump-sharh="${esc(node.issueId)}"
             class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-          >فتح في الشرح الموحّد ←</button>
+          >فتح في الشرح الكبير (الشرح الموحّد) ←</button>
           <button
             type="button"
             data-mj-jump-shuruh="${esc(node.issueId)}"
@@ -705,7 +705,7 @@
       `;
     } else if (node.type === 'section' && node.chapterKey) {
       actionsHtml = `
-        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">انقر على أي مسألة متفرعة للانتقال إلى الشرح الموحّد أو الشروح التسعة أو تطور المسائل</span>
+        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">انقر على أي مسألة متفرعة للانتقال إلى الشرح الكبير (الشرح الموحّد) أو الشروح التسعة أو تطور المسائل</span>
       `;
     } else {
       actionsHtml = `

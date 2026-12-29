@@ -2,12 +2,12 @@
   "schema": "sharh_muwahhad_mutairi_810_volumes_v5_unified_groups",
   "engine": "XeLaTeX + polyglossia/bidi + perpage + tikz + hyperref",
   "book_title_use_main": true,
-  "book_title": "الشَّرْحُ المُوَحَّدُ",
-  "book_title_plain": "الشرح الموحّد",
-  "book_conjunction": "أو",
-  "book_subtitle": "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ",
-  "book_subtitle_plain": "الشرح الكبير على مختصر التحرير",
-  "book_full_title": "الشرح الموحّد أو الشرح الكبير على مختصر التحرير",
+  "book_title": "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ",
+  "book_title_plain": "الشرح الكبير على مختصر التحرير",
+  "book_conjunction": "",
+  "book_subtitle": "الشَّرْحُ المُوَحَّدُ",
+  "book_subtitle_plain": "الشرح الموحّد",
+  "book_full_title": "الشرح الكبير على مختصر التحرير (الشرح الموحّد)",
   "author": "عبد الله أحمد الحريتي",
   "page_size_cm": "17x24",
   "margins_cm": {
@@ -61,7 +61,7 @@
       ],
       "estimated_pages": 631,
       "actual_pages": 662,
-      "file_size_mb": 3.63,
+      "file_size_mb": 3.58,
       "bookmarks_count": 192,
       "unified_groups_count": 36
     },
@@ -88,7 +88,7 @@
       ],
       "estimated_pages": 631,
       "actual_pages": 632,
-      "file_size_mb": 3.46,
+      "file_size_mb": 3.41,
       "bookmarks_count": 128,
       "unified_groups_count": 19
     },
@@ -120,7 +120,7 @@
       ],
       "estimated_pages": 707,
       "actual_pages": 711,
-      "file_size_mb": 3.7,
+      "file_size_mb": 3.65,
       "bookmarks_count": 159,
       "unified_groups_count": 18
     },
@@ -152,7 +152,7 @@
       ],
       "estimated_pages": 706,
       "actual_pages": 709,
-      "file_size_mb": 3.76,
+      "file_size_mb": 3.71,
       "bookmarks_count": 141,
       "unified_groups_count": 23
     },
@@ -184,7 +184,7 @@
       ],
       "estimated_pages": 679,
       "actual_pages": 678,
-      "file_size_mb": 3.77,
+      "file_size_mb": 3.72,
       "bookmarks_count": 171,
       "unified_groups_count": 31
     },
@@ -221,7 +221,7 @@
       ],
       "estimated_pages": 708,
       "actual_pages": 710,
-      "file_size_mb": 3.7,
+      "file_size_mb": 3.65,
       "bookmarks_count": 152,
       "unified_groups_count": 12
     },
@@ -258,7 +258,7 @@
       ],
       "estimated_pages": 657,
       "actual_pages": 657,
-      "file_size_mb": 3.59,
+      "file_size_mb": 3.54,
       "bookmarks_count": 167,
       "unified_groups_count": 20
     }

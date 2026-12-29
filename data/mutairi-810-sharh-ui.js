@@ -651,7 +651,7 @@
             <span class="text-xs font-extrabold text-[var(--primary)]">مسألة موحّدة مقسّمة إلى ${grp.axes.length} محاور مترابطة</span>
             <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">جميع نصوص المسائل محفوظة حرفياً دون اختصار</span>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية محاور الشرح الموحّد">
+          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية محاور الشرح الكبير على مختصر التحرير (الشرح الموحّد)">
             <button type="button" data-sharh-axis-filter="all" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer ${curAx === 'all' ? 'active-tab' : 'inactive-tab'}">جميع المحاور (${grp.axes.length})</button>
             ${grp.axes.map(ax => `
               <button type="button" data-sharh-axis-filter="${ax.axis_index}" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition cursor-pointer ${curAx === Number(ax.axis_index) ? 'active-tab' : 'inactive-tab'}">
