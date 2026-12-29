@@ -992,7 +992,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   borderline east={{2.6pt}}{{0pt}}{{burgundy}},
   left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
   before skip=5pt, after skip=7pt,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt}}\setlength{{\parfillskip}}{{0pt plus 1fil}}\setlength{{\parskip}}{{3pt}}}},
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}\setlength{{\parskip}}{{3pt}}}},
   fontupper=\matnfont\fontsize{{15pt}}{{25.5pt}}\selectfont
 }}
 
@@ -1006,7 +1006,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   borderline east={{2.6pt}}{{0pt}}{{burgundy}},
   left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
   before skip=4pt, after skip=7pt,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt}}\setlength{{\parfillskip}}{{0pt plus 1fil}}\setlength{{\parskip}}{{3pt}}}},
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}\setlength{{\parskip}}{{3pt}}}},
   fontupper=\matnfont\fontsize{{15pt}}{{25.5pt}}\selectfont
 }}
 
@@ -1025,6 +1025,20 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   fontupper=\color{{burgundy}}\bfseries\fontsize{{15.2pt}}{{23pt}}\selectfont
 }}
 
+\newtcolorbox{{sectionbox}}{{
+  enhanced,
+  colback=matnbg,
+  colframe=matnbg,
+  boxrule=0pt,
+  borderline east={{3.2pt}}{{0pt}}{{burgundy}},
+  borderline south={{0.7pt}}{{0pt}}{{rulegray}},
+  left=3.5mm, right=3.5mm, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=7pt,
+  after=\par\nobreak\kern 2pt\nobreak,
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  fontupper=\color{{burgundy}}\bfseries\fontsize{{15.2pt}}{{23pt}}\selectfont
+}}
+
 \newtcolorbox{{branchbox}}{{
   enhanced,
   colback=branchbg,
@@ -1035,7 +1049,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   left=3.5mm, right=3.5mm, top=4.5pt, bottom=4.5pt,
   before skip=8pt, after skip=5pt,
   after=\par\nobreak\kern 2pt\nobreak,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\color{{burgundy}}\bfseries\fontsize{{14.5pt}}{{22pt}}\selectfont
 }}
 
@@ -1099,7 +1113,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   left=3.5mm, right=3.5mm, top=4.5pt, bottom=4.5pt,
   before skip=7pt, after skip=4pt,
   after=\par\nobreak\kern 2pt\nobreak,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\color{{darkburgundy}}\bfseries\fontsize{{14.2pt}}{{21.5pt}}\selectfont
 }}
 
@@ -2086,7 +2100,7 @@ def render_matn_intro_three_sections_tex(
         r"\setbab{مقدمة المتن — البسملة والحمدلة}",
         r"\phantomsection",
         r"\addcontentsline{toc}{section}{القسم الأول: البسملة والحمدلة وما يتعلق بهما}",
-        r"\begin{parentbox}القسم الأول: البسملة والحمدلة وما يتعلق بهما\end{parentbox}",
+        r"\begin{sectionbox}القسم الأول: البسملة والحمدلة وما يتعلق بهما\end{sectionbox}",
     ])
     if matn_sec1:
         out.extend(render_matn_box_tex(matn_sec1))
@@ -2098,7 +2112,7 @@ def render_matn_intro_three_sections_tex(
         r"\setbab{مقدمة المتن — مختصر التحرير واصطلاحه}",
         r"\phantomsection",
         r"\addcontentsline{toc}{section}{القسم الثاني: مختصر التحرير واصطلاحه}",
-        r"\begin{parentbox}القسم الثاني: مختصر التحرير واصطلاحه\end{parentbox}",
+        r"\begin{sectionbox}القسم الثاني: مختصر التحرير واصطلاحه\end{sectionbox}",
     ])
     if matn_sec2:
         out.extend(render_matn_box_tex(matn_sec2))
@@ -2111,7 +2125,7 @@ def render_matn_intro_three_sections_tex(
             r"\setbab{مقدمة المتن — تعريف أصول الفقه ومبادئه}",
             r"\phantomsection",
             r"\addcontentsline{toc}{section}{القسم الثالث: تعريف أصول الفقه}",
-            r"\begin{parentbox}القسم الثالث: تعريف أصول الفقه\end{parentbox}",
+            r"\begin{sectionbox}القسم الثالث: تعريف أصول الفقه\end{sectionbox}",
         ])
         ch_intro_tex = render_section_intro_tex(
             usul_intro_chapter.get("chapter_section_intro"),
@@ -2157,7 +2171,7 @@ def render_special_section_tex(doc: dict, sec_label: str) -> str:
         r"\setbab{" + tex_esc(title) + "}",
         r"\phantomsection",
         r"\addcontentsline{toc}{chapter}{" + tex_esc(title) + "}",
-        r"\begin{parentbox}" + parent_hdr + r"\end{parentbox}",
+        r"\begin{sectionbox}" + parent_hdr + r"\end{sectionbox}",
     ]
     if matn_raw:
         out.extend(render_matn_box_tex(matn_raw))
@@ -2275,6 +2289,14 @@ def _chapter_intro_label(title: str) -> str:
     if t.startswith("فائدة") or t.startswith("فوائد"):
         return "تمهيد الفائدة"
     return "تمهيد المبحث"
+
+
+def _is_matn_bab_or_fasl(title: str) -> bool:
+    """Return True strictly for literal كتاب/باب/فصل headings from Mukhtasar al-Tahrir."""
+    t = str(title or "").strip()
+    if re.search(r"—\s*(?:فائدة|فوائد|خاتمة)\b", t):
+        return False
+    return bool(re.match(r"^(?:كتاب|باب|فصل)\b", t))
 
 
 def render_section_intro_tex(
@@ -2419,9 +2441,10 @@ def build_volume_tex(
                 parts.append(r"\clearpage")
             ch_title = ch["chapter_or_fasl"]
             ch_key = str(ch.get("chapter_key") or "").strip()
+            ch_box_env = "parentbox" if _is_matn_bab_or_fasl(ch_title) else "sectionbox"
             parts.append(r"\phantomsection")
             parts.append(r"\addcontentsline{toc}{section}{" + tex_esc(ch_title) + "}")
-            parts.append(r"\begin{parentbox}" + tex_inline(ch_title) + r"\end{parentbox}")
+            parts.append(rf"\begin{{{ch_box_env}}}" + tex_inline(ch_title) + rf"\end{{{ch_box_env}}}")
 
             if merge_book1_ch102 and ch_key == "1.02":
                 base_ch_intro = dict(ch.get("chapter_section_intro") or {})
@@ -2495,10 +2518,11 @@ def _measure_chapter_chunk(chunk: list[dict]) -> dict[int, float]:
     for ch in chunk:
         cs = ch["ch_seq"]
         ch_key = str(ch.get("chapter_key") or "").strip()
+        ch_box_env = "parentbox" if _is_matn_bab_or_fasl(ch["chapter_or_fasl"]) else "sectionbox"
         parts.append(r"\clearpage")
         parts.append(r"\setbab{" + tex_esc(ch["book_or_bab"]) + "}")
         parts.append(rf"\label{{mch-{cs}}}")
-        parts.append(r"\begin{parentbox}" + tex_inline(ch["chapter_or_fasl"]) + r"\end{parentbox}")
+        parts.append(rf"\begin{{{ch_box_env}}}" + tex_inline(ch["chapter_or_fasl"]) + rf"\end{{{ch_box_env}}}")
         ch_intro_tex = render_section_intro_tex(
             ch.get("chapter_section_intro"),
             _chapter_intro_label(ch["chapter_or_fasl"]),
