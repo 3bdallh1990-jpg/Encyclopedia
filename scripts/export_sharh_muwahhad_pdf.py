@@ -655,12 +655,11 @@ def group_sub_issue_branches(elements: dict) -> tuple[list[dict] | None, list[di
                         qc.setdefault("clean_label", str(q.get("label") or "").strip())
                         aq_items.append(qc)
             ad_items = []
-            if is_disp:
-                for g in (b.get("adillah") or []):
-                    if isinstance(g, dict) and (g.get("proofs") or []):
-                        gc = dict(g)
-                        gc.setdefault("clean_opinion_label", str(g.get("opinion_label") or "").strip())
-                        ad_items.append(gc)
+            for g in (b.get("adillah") or []):
+                if isinstance(g, dict) and (g.get("proofs") or []):
+                    gc = dict(g)
+                    gc.setdefault("clean_opinion_label", str(g.get("opinion_label") or "").strip())
+                    ad_items.append(gc)
             r_items = []
             if is_disp:
                 for r in (b.get("sabab_al_khilaf") or []):
@@ -823,6 +822,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
 \usepackage{{tikz}}
 \usepackage{{fancyhdr}}
 \usepackage{{perpage}}
+\usepackage[bottom,hang,flushmargin]{{footmisc}}
 \usepackage{{needspace}}
 \usepackage[many]{{tcolorbox}}
 \usepackage{{tocloft}}
@@ -879,16 +879,17 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
 \displaywidowpenalty=300
 \interfootnotelinepenalty=500
 \raggedbottom
-\setlength{{\skip\footins}}{{10pt plus 4pt minus 2pt}}
+\setlength{{\skip\footins}}{{9pt plus 3pt minus 2pt}}
+\setlength{{\footnotesep}}{{3.5pt}}
 \emergencystretch=1.8em
 \tolerance=1200
 
 % Footnote rule: 3.35 cm (exact quarter of 13.4 cm text width) aligned on the RIGHT
 \makeatletter
 \renewcommand{{\rightfootnoterule}}{{%
-  \kern-3\p@
+  \kern-2\p@
   \hbox to \textwidth{{\hfil\color{{inkblack}}\vrule width 3.35cm height 0.55\p@}}%
-  \kern 3.5\p@
+  \kern 2.5\p@
 }}
 \let\footnoterule\rightfootnoterule
 
@@ -991,7 +992,21 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   borderline east={{2.6pt}}{{0pt}}{{burgundy}},
   left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
   before skip=5pt, after skip=7pt,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt}}\setlength{{\parfillskip}}{{0pt plus 1fil}}\setlength{{\parskip}}{{3pt}}}},
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}\setlength{{\parskip}}{{3pt}}}},
+  fontupper=\matnfont\fontsize{{15pt}}{{25.5pt}}\selectfont
+}}
+
+\newtcolorbox{{matnboxsolid}}{{
+  enhanced,
+  breakable=false,
+  colback=matnbg,
+  colframe=matnbg,
+  colupper=darkburgundy,
+  boxrule=0pt,
+  borderline east={{2.6pt}}{{0pt}}{{burgundy}},
+  left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
+  before skip=4pt, after skip=7pt,
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}\setlength{{\parskip}}{{3pt}}}},
   fontupper=\matnfont\fontsize{{15pt}}{{25.5pt}}\selectfont
 }}
 
@@ -1001,11 +1016,26 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   colframe=matnbg,
   boxrule=0pt,
   borderline east={{3.2pt}}{{0pt}}{{burgundy}},
+  borderline west={{3.2pt}}{{0pt}}{{burgundy}},
   borderline south={{0.7pt}}{{0pt}}{{rulegray}},
-  left=3.5mm, right=3.5mm, top=5.5pt, bottom=5.5pt,
+  left=3.5mm, right=3.5mm, top=6pt, bottom=6pt,
   before skip=0pt, after skip=7pt,
   after=\par\nobreak\kern 2pt\nobreak,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  before upper={{\setRTL\centering\setlength{{\parindent}}{{0pt}}}},
+  fontupper=\color{{burgundy}}\bfseries\fontsize{{15.2pt}}{{23pt}}\selectfont
+}}
+
+\newtcolorbox{{sectionbox}}{{
+  enhanced,
+  colback=matnbg,
+  colframe=matnbg,
+  boxrule=0pt,
+  borderline east={{3.2pt}}{{0pt}}{{burgundy}},
+  borderline south={{0.7pt}}{{0pt}}{{rulegray}},
+  left=3.5mm, right=3.5mm, top=6pt, bottom=6pt,
+  before skip=0pt, after skip=7pt,
+  after=\par\nobreak\kern 2pt\nobreak,
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\color{{burgundy}}\bfseries\fontsize{{15.2pt}}{{23pt}}\selectfont
 }}
 
@@ -1019,7 +1049,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   left=3.5mm, right=3.5mm, top=4.5pt, bottom=4.5pt,
   before skip=8pt, after skip=5pt,
   after=\par\nobreak\kern 2pt\nobreak,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\color{{burgundy}}\bfseries\fontsize{{14.5pt}}{{22pt}}\selectfont
 }}
 
@@ -1083,7 +1113,7 @@ def build_tex_preamble(pdf_title: str, running_book_title: str | None = None) ->
   left=3.5mm, right=3.5mm, top=4.5pt, bottom=4.5pt,
   before skip=7pt, after skip=4pt,
   after=\par\nobreak\kern 2pt\nobreak,
-  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
+  before upper={{\setRTL\raggedleft\setlength{{\parindent}}{{0pt}}\setlength{{\rightskip}}{{0pt}}\setlength{{\leftskip}}{{0pt plus 1fill}}\setlength{{\parfillskip}}{{0pt}}}},
   fontupper=\color{{darkburgundy}}\bfseries\fontsize{{14.2pt}}{{21.5pt}}\selectfont
 }}
 
@@ -1304,6 +1334,19 @@ def _detect_matn_line_indent(line: str) -> tuple[str, bool]:
     return "0pt", False
 
 
+def _estimate_matn_lines(matn_raw: str) -> int:
+    cleaned = str(matn_raw or "").strip().replace("\r\n", "\n").replace("\r", "\n")
+    if not cleaned:
+        return 0
+    lines = [ln.strip() for ln in re.split(r"\n+", cleaned) if ln.strip()]
+    total = 0
+    for ln in lines:
+        # Strip diacritics when estimating visual width (~44 base chars per line at 15pt in 12.7cm)
+        base_len = len(DIAC_RE.sub("", ln))
+        total += max(1, math.ceil(base_len / 42))
+    return total
+
+
 def render_matn_box_tex(matn_raw: str) -> list[str]:
     cleaned = str(matn_raw or "").strip().replace("\r\n", "\n").replace("\r", "\n")
     cleaned = re.sub(r"[،؛]\s*(»)?$", lambda m: "." + (m.group(1) or ""), cleaned)
@@ -1313,7 +1356,9 @@ def render_matn_box_tex(matn_raw: str) -> list[str]:
     if not lines:
         return []
 
-    out = [r"\begin{matnbox}"]
+    est_lines = _estimate_matn_lines(cleaned)
+    box_env = "matnboxsolid" if est_lines <= 10 else "matnbox"
+    out = [rf"\begin{{{box_env}}}"]
     for idx, ln in enumerate(lines):
         indent_dim, is_eq = _detect_matn_line_indent(ln)
         body = tex_inline(ln)
@@ -1323,7 +1368,7 @@ def render_matn_box_tex(matn_raw: str) -> list[str]:
             out.append(rf"{{\setlength{{\rightskip}}{{{indent_dim}}}\noindent {body}\par}}")
         else:
             out.append(rf"{{\noindent {body}\par}}")
-    out.append(r"\end{matnbox}")
+    out.append(rf"\end{{{box_env}}}")
     return out
 
 
@@ -1525,15 +1570,16 @@ def _render_six_pillars_tex(
             br_tahrir_paras = split_clean_paragraphs(br.get("tahrir") or "") if is_disp else []
             had_sub_in_branch = False
 
-            # ب. معنى الفرع (أو التقرير المنهجي المباشر للفروع الاتفاقية والاصطلاحية)
+            # شرح الفرع مباشرةً تحت عنوان الفرع دون ترويسة «معنى الفرع:»
             if meaning_paras:
-                if is_disp:
-                    out.append(r"\elemsubhfirst{معنى الفرع:}")
                 for mp in meaning_paras:
                     out.append(tex_inline(mp, matn_text=matn_raw, highlight_matn_quotes=True) + "\n")
                 had_sub_in_branch = True
 
             if not is_disp:
+                if br["adillah"]:
+                    out.append(r"\elemsubhwide{الأدلة والمناقشة:}" if had_sub_in_branch else r"\elemsubhfirst{الأدلة والمناقشة:}")
+                    out.extend(_render_adillah_block_tex(br["adillah"], ""))
                 continue
 
             # ج. تحرير محل النزاع (إن احتاج إليه الفرع)
@@ -1651,6 +1697,15 @@ def format_pages_tag_tex(pages: list[int]) -> str:
     return ""
 
 
+def _issue_title_matn_need_lines(title: str, matn_raw: str) -> float:
+    title_lines = max(1, math.ceil(len(title) / 42))
+    matn_lines = _estimate_matn_lines(matn_raw)
+    if matn_lines <= 10:
+        # Keep title + full unbreakable matn box together on one page
+        return min(13.5, title_lines + matn_lines * 1.18 + 2.2)
+    return min(8.0, title_lines + 4.5)
+
+
 def render_issue_810_tex(
     issue: dict,
     include_toc: bool = True,
@@ -1661,12 +1716,14 @@ def render_issue_810_tex(
     pg_tag_tex = format_pages_tag_tex(issue.get("printed_pages") or [])
     classification = str(issue.get("issue_classification") or "").strip()
     merged_with_title = str(issue.get("merged_with_title") or "").strip()
+    matn_raw = str(issue.get("matn_text") or "").strip()
 
     out: list[str] = []
+    need_bl = _issue_title_matn_need_lines(title, matn_raw)
     if is_first_in_chapter:
-        out.append(r"\par\nobreak\kern 2pt\nobreak")
+        out.append(rf"\safeneedspace{{{need_bl:.1f}\baselineskip}}\par\vspace{{2pt}}")
     else:
-        out.append(r"\safeneedspace{4.5\baselineskip}\par\vspace{6pt}")
+        out.append(rf"\safeneedspace{{{need_bl:.1f}\baselineskip}}\par\vspace{{6pt}}")
 
     # Natural usuli issue title in TOC & bookmarks (zero mechanical [N] prefix)
     if include_toc:
@@ -1682,8 +1739,8 @@ def render_issue_810_tex(
         r"\issuemark\hspace{5pt}" + tex_inline(title) + meta_suffix + r"}"
     )
 
-    matn_raw = str(issue.get("matn_text") or "").strip()
     if matn_raw:
+        out.append(r"\nopagebreak[4]")
         out.extend(render_matn_box_tex(matn_raw))
 
     el = issue.get("elements") or {}
@@ -1763,11 +1820,29 @@ def render_unified_group_810_tex(
     }) or list(grp.get("printed_pages") or [])
     pg_tag_tex = format_pages_tag_tex(pages_all)
 
+    def _axis_first_member_need(ax_obj: dict) -> float:
+        ax_iss_nums = [int(n) for n in (ax_obj.get("issues") or []) if int(n) in members_by_num]
+        if not ax_iss_nums:
+            return 3.0
+        first_iss = members_by_num[ax_iss_nums[0]]
+        f_title = str(first_iss.get("title") or "").strip()
+        f_matn = str(first_iss.get("matn_text") or "").strip()
+        ax_t = str(ax_obj.get("title") or "").strip()
+        show_hdr = (len(ax_iss_nums) > 1) or (normalize_for_matn_match(f_title) and normalize_for_matn_match(f_title) != normalize_for_matn_match(ax_t))
+        if show_hdr and f_title:
+            return _issue_title_matn_need_lines(f_title, f_matn)
+        m_lines = _estimate_matn_lines(f_matn)
+        return min(10.5, m_lines * 1.18 + 1.5) if m_lines <= 10 else 4.5
+
+    first_ax_need = _axis_first_member_need(axes[0]) if axes else 4.0
+    grp_title_lines = max(1, math.ceil((len(title) + 22) / 40))
+    grp_need = min(14.8, grp_title_lines + 2.6 + first_ax_need)
+
     out: list[str] = []
     if is_first_in_chapter:
-        out.append(r"\par\nobreak\kern 2pt\nobreak")
+        out.append(rf"\safeneedspace{{{grp_need:.1f}\baselineskip}}\par\vspace{{2pt}}")
     else:
-        out.append(r"\safeneedspace{4.5\baselineskip}\par\vspace{6pt}")
+        out.append(rf"\safeneedspace{{{grp_need:.1f}\baselineskip}}\par\vspace{{6pt}}")
 
     if include_toc:
         out.append(r"\phantomsection")
@@ -1804,9 +1879,10 @@ def render_unified_group_810_tex(
             continue
 
         if ax_pos > 0:
-            out.append(r"\safeneedspace{4.5\baselineskip}\par\vspace{4pt}")
+            ax_need = min(13.5, 2.6 + _axis_first_member_need(ax))
+            out.append(rf"\safeneedspace{{{ax_need:.1f}\baselineskip}}\par\vspace{{4pt}}")
         else:
-            out.append(r"\safeneedspace{4.2\baselineskip}")
+            out.append(r"\nopagebreak[4]")
 
         if include_toc:
             out.append(r"\phantomsection")
@@ -1822,6 +1898,7 @@ def render_unified_group_810_tex(
             m_pg_tex = format_pages_tag_tex(iss.get("printed_pages") or [])
             classification = str(iss.get("issue_classification") or "").strip()
             merged_with_title = str(iss.get("merged_with_title") or "").strip()
+            matn_raw = str(iss.get("matn_text") or "").strip()
 
             norm_m_title = normalize_for_matn_match(m_title)
             show_member_hdr = (len(ax_issues) > 1) or (norm_m_title and norm_m_title != norm_ax_title)
@@ -1831,10 +1908,26 @@ def render_unified_group_810_tex(
                     if m_pg_tex
                     else ""
                 )
-                out.append(r"\memberhdr{" + tex_inline(m_title) + m_meta + "}")
+                if m_pos == 0:
+                    out.append(
+                        r"\nopagebreak[4]\par\vspace{3pt}"
+                        r"\flushrighthdr{\bfseries\fontsize{13.8pt}{21pt}\selectfont}{inkblack}{"
+                        + tex_inline(m_title) + m_meta + "}"
+                    )
+                else:
+                    need_bl = _issue_title_matn_need_lines(m_title, matn_raw)
+                    out.append(
+                        rf"\safeneedspace{{{need_bl:.1f}\baselineskip}}\par\vspace{{5pt}}"
+                        r"\flushrighthdr{\bfseries\fontsize{13.8pt}{21pt}\selectfont}{inkblack}{"
+                        + tex_inline(m_title) + m_meta + "}"
+                    )
+            elif matn_raw:
+                matn_need = min(11.5, _estimate_matn_lines(matn_raw) * 1.18 + 1.5)
+                if m_pos > 0:
+                    out.append(rf"\safeneedspace{{{matn_need:.1f}\baselineskip}}")
 
-            matn_raw = str(iss.get("matn_text") or "").strip()
             if matn_raw:
+                out.append(r"\nopagebreak[4]")
                 out.extend(render_matn_box_tex(matn_raw))
 
             el = iss.get("elements") or {}
@@ -1910,9 +2003,9 @@ def render_matn_intro_three_sections_tex(
 
     structured_branches = el.get("branches")
     if isinstance(structured_branches, list) and structured_branches:
-        # Restructured intro.json: branches belong to Section 1 (real disputes 1..9);
-        # Section 2 (مختصر التحرير واصطلاحه) is pure methodological exposition (fakk_only + quyud).
-        branches_1 = [b for b in structured_branches if int(b.get("ord") or 0) <= 9]
+        # Restructured intro.json: all branches (including agreed-proof branches moved out of fakk)
+        # belong to Section 1; Section 2 (مختصر التحرير واصطلاحه) is pure methodological exposition.
+        branches_1 = list(structured_branches)
         agreed_ad = [
             g for g in adillah
             if isinstance(g, dict) and AGREED_TAG_RE.match(str(g.get("opinion_label") or "").strip())
@@ -1988,7 +2081,7 @@ def render_matn_intro_three_sections_tex(
     intro_opener_chapters = [
         {"chapter_or_fasl": "القسم الأول: البسملة والحمدلة وما يتعلق بهما"},
         {"chapter_or_fasl": "القسم الثاني: مختصر التحرير واصطلاحه"},
-        {"chapter_or_fasl": "القسم الثالث: مقدمة وتعريف أصول الفقه"},
+        {"chapter_or_fasl": "القسم الثالث: تعريف أصول الفقه"},
     ]
 
     out: list[str] = []
@@ -2007,7 +2100,7 @@ def render_matn_intro_three_sections_tex(
         r"\setbab{مقدمة المتن — البسملة والحمدلة}",
         r"\phantomsection",
         r"\addcontentsline{toc}{section}{القسم الأول: البسملة والحمدلة وما يتعلق بهما}",
-        r"\begin{parentbox}القسم الأول: البسملة والحمدلة وما يتعلق بهما\end{parentbox}",
+        r"\begin{sectionbox}القسم الأول: البسملة والحمدلة وما يتعلق بهما\end{sectionbox}",
     ])
     if matn_sec1:
         out.extend(render_matn_box_tex(matn_sec1))
@@ -2019,24 +2112,24 @@ def render_matn_intro_three_sections_tex(
         r"\setbab{مقدمة المتن — مختصر التحرير واصطلاحه}",
         r"\phantomsection",
         r"\addcontentsline{toc}{section}{القسم الثاني: مختصر التحرير واصطلاحه}",
-        r"\begin{parentbox}القسم الثاني: مختصر التحرير واصطلاحه\end{parentbox}",
+        r"\begin{sectionbox}القسم الثاني: مختصر التحرير واصطلاحه\end{sectionbox}",
     ])
     if matn_sec2:
         out.extend(render_matn_box_tex(matn_sec2))
     out.extend(_render_six_pillars_tex(el_sec2, cits, matn_sec2, classification=sec2_cls))
 
-    # --- Section 3: مقدمة وتعريف أصول الفقه (Chapter 1.01, Issues 1..12) ---
+    # --- Section 3: تعريف أصول الفقه (Chapter 1.01, Issues 1..12) ---
     if usul_intro_chapter:
         out.extend([
             r"\clearpage",
             r"\setbab{مقدمة المتن — تعريف أصول الفقه ومبادئه}",
             r"\phantomsection",
-            r"\addcontentsline{toc}{section}{القسم الثالث: مقدمة وتعريف أصول الفقه}",
-            r"\begin{parentbox}القسم الثالث: مقدمة وتعريف أصول الفقه\end{parentbox}",
+            r"\addcontentsline{toc}{section}{القسم الثالث: تعريف أصول الفقه}",
+            r"\begin{sectionbox}القسم الثالث: تعريف أصول الفقه\end{sectionbox}",
         ])
         ch_intro_tex = render_section_intro_tex(
             usul_intro_chapter.get("chapter_section_intro"),
-            "المقدمة",
+            "",
             allow_term_def=False,
         )
         if ch_intro_tex:
@@ -2078,7 +2171,7 @@ def render_special_section_tex(doc: dict, sec_label: str) -> str:
         r"\setbab{" + tex_esc(title) + "}",
         r"\phantomsection",
         r"\addcontentsline{toc}{chapter}{" + tex_esc(title) + "}",
-        r"\begin{parentbox}" + parent_hdr + r"\end{parentbox}",
+        r"\begin{sectionbox}" + parent_hdr + r"\end{sectionbox}",
     ]
     if matn_raw:
         out.extend(render_matn_box_tex(matn_raw))
@@ -2198,6 +2291,14 @@ def _chapter_intro_label(title: str) -> str:
     return "تمهيد المبحث"
 
 
+def _is_matn_bab_or_fasl(title: str) -> bool:
+    """Return True strictly for literal كتاب/باب/فصل headings from Mukhtasar al-Tahrir."""
+    t = str(title or "").strip()
+    if re.search(r"—\s*(?:فائدة|فوائد|خاتمة)\b", t):
+        return False
+    return bool(re.match(r"^(?:كتاب|باب|فصل)\b", t))
+
+
 def render_section_intro_tex(
     section_intro: dict | None,
     heading_label: str,
@@ -2218,7 +2319,8 @@ def render_section_intro_tex(
         out.append(r"\end{termdefbox}")
     if paras:
         out.append(r"\begin{sectionintrobox}")
-        out.append(r"\noindent\textcolor{burgundy}{\bfseries " + tex_inline(heading_label) + r"}\par\vspace{3pt}")
+        if str(heading_label or "").strip():
+            out.append(r"\noindent\textcolor{burgundy}{\bfseries " + tex_inline(heading_label) + r"}\par\vspace{3pt}")
         for p in paras:
             out.append(tex_inline(p) + "\n")
         out.append(r"\end{sectionintrobox}")
@@ -2322,7 +2424,10 @@ def build_volume_tex(
         toc_title = b_title + (" (تتمة)" if is_cont else "")
         parts.extend(build_bab_opener_tex(opener_title, hdr_title, toc_title, ch_list))
 
-        if not is_cont and ch_list:
+        first_ch_key = str(ch_list[0].get("chapter_key") or "").strip() if ch_list else ""
+        merge_book1_ch102 = (bi == 1 and not is_cont and first_ch_key == "1.02")
+
+        if not is_cont and ch_list and not merge_book1_ch102:
             book_intro_tex = render_section_intro_tex(
                 ch_list[0].get("book_section_intro"),
                 f"تمهيد القسم: {b_title}",
@@ -2336,15 +2441,28 @@ def build_volume_tex(
                 parts.append(r"\clearpage")
             ch_title = ch["chapter_or_fasl"]
             ch_key = str(ch.get("chapter_key") or "").strip()
+            ch_box_env = "parentbox" if _is_matn_bab_or_fasl(ch_title) else "sectionbox"
             parts.append(r"\phantomsection")
             parts.append(r"\addcontentsline{toc}{section}{" + tex_esc(ch_title) + "}")
-            parts.append(r"\begin{parentbox}" + tex_inline(ch_title) + r"\end{parentbox}")
+            parts.append(rf"\begin{{{ch_box_env}}}" + tex_inline(ch_title) + rf"\end{{{ch_box_env}}}")
 
-            ch_intro_tex = render_section_intro_tex(
-                ch.get("chapter_section_intro"),
-                _chapter_intro_label(ch_title),
-                allow_term_def=(ch_key in ALLOWED_TERM_DEF_CHAPTER_KEYS),
-            )
+            if merge_book1_ch102 and ch_key == "1.02":
+                base_ch_intro = dict(ch.get("chapter_section_intro") or {})
+                base_ch_intro["paragraphs"] = [
+                    "بعد الفراغ من مقدمة المتن ومبادئ تعريف علم أصول الفقه، يشرع المصنّف رحمه الله في المقدمة المنطقية التي تضم ستة فصولٍ تأسيسيةٍ مترابطة (الدليل والنظر، والعلم وأقسامه، وأحوال المعلوم والنسب بين الحقائق، ومراتب الإدراك الحكمي وما يقابلها، والعقل، والحدّ) لضبط الآلة المعرفية التي يُبنى عليها سائر أبواب الكتاب.",
+                    "ويستهلّها بهذا الفصل في بيان حقيقة «الدليل» وما يتصل به من مصطلحات الاستدلال؛ فيعرّف الدالّ والدليل لغةً وشرعاً، ويحرّر وقت حصول المطلوب بالنظر، ويبيّن معنى المستدلّ وقواعد الإسلام الأربع وإطلاقات المستدَلّ، ثم يختم الفصل بتعريف النظر والفكر وتقسيم الإدراك إلى تصوّر وتصديق تمهيداً للانتقال إلى فصل العلم.",
+                ]
+                ch_intro_tex = render_section_intro_tex(
+                    base_ch_intro,
+                    "تمهيد",
+                    allow_term_def=True,
+                )
+            else:
+                ch_intro_tex = render_section_intro_tex(
+                    ch.get("chapter_section_intro"),
+                    _chapter_intro_label(ch_title),
+                    allow_term_def=(ch_key in ALLOWED_TERM_DEF_CHAPTER_KEYS),
+                )
             if ch_intro_tex:
                 parts.append(ch_intro_tex)
 
@@ -2400,10 +2518,11 @@ def _measure_chapter_chunk(chunk: list[dict]) -> dict[int, float]:
     for ch in chunk:
         cs = ch["ch_seq"]
         ch_key = str(ch.get("chapter_key") or "").strip()
+        ch_box_env = "parentbox" if _is_matn_bab_or_fasl(ch["chapter_or_fasl"]) else "sectionbox"
         parts.append(r"\clearpage")
         parts.append(r"\setbab{" + tex_esc(ch["book_or_bab"]) + "}")
         parts.append(rf"\label{{mch-{cs}}}")
-        parts.append(r"\begin{parentbox}" + tex_inline(ch["chapter_or_fasl"]) + r"\end{parentbox}")
+        parts.append(rf"\begin{{{ch_box_env}}}" + tex_inline(ch["chapter_or_fasl"]) + rf"\end{{{ch_box_env}}}")
         ch_intro_tex = render_section_intro_tex(
             ch.get("chapter_section_intro"),
             _chapter_intro_label(ch["chapter_or_fasl"]),

@@ -169,6 +169,8 @@ def audit_doc(label: str, doc: dict, rel_path: str, baseline_ref: str | None = "
                 errors.append(f"{label}: branched issue must move tahrir_mahall_al_niza into branches (top-level must be empty)")
             if aq_top:
                 errors.append(f"{label}: branched issue must store aqwal inside elements.branches (top-level aqwal must be empty)")
+            if ad_top:
+                errors.append(f"{label}: branched issue must move agreed adillah out of fakk into elements.branches (top-level adillah must be empty)")
             for idx, br in enumerate(branches, 1):
                 blbl = f"{label}.branches[{idx}]"
                 if int(br.get("ord") or 0) != idx:
@@ -197,11 +199,20 @@ def audit_doc(label: str, doc: dict, rel_path: str, baseline_ref: str | None = "
                     if not b_fr:
                         errors.append(f"{blbl}: disputed branch missing thamarat_al_khilaf")
                     for a in b_aq:
-                        if BRANCH_PREFIX_RE.match(str(a.get("label") or "")):
+                        albl = str(a.get("label") or "")
+                        atit = str(a.get("title") or "")
+                        if BRANCH_PREFIX_RE.match(albl):
                             errors.append(f"{blbl}: leftover [في الفرع ...] prefix in aqwal.label")
+                        if "المعتمد" in albl:
+                            errors.append(f"{blbl}: forbidden 'المعتمد' in aqwal.label '{albl}'")
+                        if "المعتمد" in atit:
+                            errors.append(f"{blbl}: forbidden 'المعتمد' in aqwal.title '{atit}'")
                     for g in b_ad:
-                        if BRANCH_PREFIX_RE.match(str(g.get("opinion_label") or "")):
+                        olbl = str(g.get("opinion_label") or "")
+                        if BRANCH_PREFIX_RE.match(olbl):
                             errors.append(f"{blbl}: leftover [في الفرع ...] prefix in adillah.opinion_label")
+                        if "المعتمد" in olbl:
+                            errors.append(f"{blbl}: forbidden 'المعتمد' in adillah.opinion_label '{olbl}'")
                     for r in b_sab:
                         if BRANCH_PREFIX_RE.match(str(r.get("title") or "")):
                             errors.append(f"{blbl}: leftover [في الفرع ...] prefix in sabab.title")
@@ -209,8 +220,12 @@ def audit_doc(label: str, doc: dict, rel_path: str, baseline_ref: str | None = "
                         if BRANCH_PREFIX_RE.match(str(fr.get("title") or "")):
                             errors.append(f"{blbl}: leftover [في الفرع ...] prefix in thamarat.title")
                 else:
-                    if b_tah or b_aq or b_ad or b_sab or b_fr:
-                        errors.append(f"{blbl}: non-disputed branch must have empty tahrir/aqwal/adillah/sabab/thamarat")
+                    if b_tah or b_aq or b_sab or b_fr:
+                        errors.append(f"{blbl}: non-disputed branch must have empty tahrir/aqwal/sabab/thamarat")
+                    for g in b_ad:
+                        olbl = str(g.get("opinion_label") or "")
+                        if "المعتمد" in olbl:
+                            errors.append(f"{blbl}: forbidden 'المعتمد' in agreed branch adillah.opinion_label '{olbl}'")
     elif cls == "dispute_single":
         if branches:
             errors.append(f"{label}: dispute_single should not have branches (use dispute_branched if branched)")
@@ -218,6 +233,14 @@ def audit_doc(label: str, doc: dict, rel_path: str, baseline_ref: str | None = "
             errors.append(f"{label}: dispute_single has <2 aqwal ({len(aq_top)}); convert to fakk_only if agreed")
         if aq_top and not any(bool(a.get("is_muatamad")) for a in aq_top):
             errors.append(f"{label}: dispute_single missing is_muatamad opinion")
+        for a in aq_top:
+            if "المعتمد" in str(a.get("label") or ""):
+                errors.append(f"{label}: forbidden 'المعتمد' in aqwal.label '{a.get('label')}'")
+            if "المعتمد" in str(a.get("title") or ""):
+                errors.append(f"{label}: forbidden 'المعتمد' in aqwal.title '{a.get('title')}'")
+        for g in ad_top:
+            if "المعتمد" in str(g.get("opinion_label") or ""):
+                errors.append(f"{label}: forbidden 'المعتمد' in adillah.opinion_label '{g.get('opinion_label')}'")
         if not ad_top:
             errors.append(f"{label}: dispute_single missing adillah")
         sab_txt = str(sab_top.get("summary") or "")
