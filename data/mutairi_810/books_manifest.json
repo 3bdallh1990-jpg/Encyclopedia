@@ -1,6 +1,6 @@
 {
   "schema": "mutairi_810_manifest_v1",
-  "generated_at": "2026-12-29T18:56:38.208212+00:00",
+  "generated_at": "2026-12-29T21:04:17.161018+00:00",
   "book_title": "مختصر التحرير في أصول الفقه على مذهب الإمام المبجل أحمد بن حنبل",
   "author": "الإمام تقي الدين محمد بن أحمد بن عبد العزيز الفتوحي الحنبلي الشهير بابن النجار (ت 972هـ)",
   "edition": "تحقيق د. عبد الرحمن بن حمود المطيري (نسخة محققة مع تفقير مسائلها وعنونتها)",
@@ -6012,7 +6012,7 @@
               "sharh_status": "complete",
               "sharh_status_label": "مشروح بالكامل",
               "sub_items_count": 3,
-              "issue_classification": "dispute_single"
+              "issue_classification": "fakk_only"
             },
             {
               "issue_number": 410,
@@ -9988,7 +9988,7 @@
               "sharh_status": "complete",
               "sharh_status_label": "مشروح بالكامل",
               "sub_items_count": 2,
-              "issue_classification": "dispute_single"
+              "issue_classification": "fakk_only"
             },
             {
               "issue_number": 676,
@@ -11904,7 +11904,7 @@
               "sharh_status": "complete",
               "sharh_status_label": "مشروح بالكامل",
               "sub_items_count": 8,
-              "issue_classification": "dispute_single"
+              "issue_classification": "fakk_only"
             },
             {
               "issue_number": 806,
