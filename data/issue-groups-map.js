@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.15.0",
+  "version": "1.17.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -7480,6 +7480,269 @@
       "short_title": "حكم رد الفتيا وهدي السلف في هيبتها وتحريم التساهل فيها",
       "mutairi_marginal_title": "حكم رد الفتيا ووجوب الجواب عند تعين المفتي والأحوال الثلاثة التي لا يجب الجواب عنها",
       "printed_pages": "ص 268"
+    },
+    {
+      "group_id": "grp_787_788",
+      "status": "active",
+      "batch": "13",
+      "book_index": 12,
+      "book_title": "الباب الثاني عشر: ترتيب الأدلة والتعادل والتعارض والترجيح",
+      "chapter_index": 1,
+      "chapter_title": "",
+      "primary_issue": 787,
+      "primary_key": "787",
+      "issue_numbers": [
+        787,
+        788
+      ],
+      "display_range": "[787–788]",
+      "title": "تعريف الترتيب لغةً وترتيب الأدلة الشرعية ومراتب الإجماع",
+      "short_title": "تعريف الترتيب لغةً وترتيب الأدلة الشرعية ومراتب الإجماع",
+      "mutairi_marginal_title": "تعريف الترتيب لغةً وترتيب الأدلة الشرعية ومراتب الإجماع",
+      "printed_pages": "ص 270–271",
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «الترتيب» لغةً",
+          "issues": [
+            787
+          ],
+          "range_label": "[787]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "ترتيب الأدلة الشرعية ومراتبها وتفاوت مراتب الإجماع",
+          "issues": [
+            788
+          ],
+          "range_label": "[788]",
+          "expected_tatawwur_entries": 10
+        }
+      ]
+    },
+    {
+      "group_id": "grp_789_791",
+      "status": "active",
+      "batch": "13",
+      "book_index": 12,
+      "book_title": "الباب الثاني عشر: ترتيب الأدلة والتعادل والتعارض والترجيح",
+      "chapter_index": 1,
+      "chapter_title": "",
+      "primary_issue": 789,
+      "primary_key": "789",
+      "issue_numbers": [
+        789,
+        790,
+        791
+      ],
+      "display_range": "[789–791]",
+      "title": "تعريف التعارض والتعادل وحكم تعادل الأدلة الشرعية",
+      "short_title": "تعريف التعارض والتعادل وحكم تعادل الأدلة الشرعية",
+      "mutairi_marginal_title": "تعريف التعارض والتعادل وحكم تعادل الأدلة الشرعية",
+      "printed_pages": "ص 271–272",
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «التعارض» اصطلاحًا",
+          "issues": [
+            789
+          ],
+          "range_label": "[789]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تعريف «التعادل» لغةً",
+          "issues": [
+            790
+          ],
+          "range_label": "[790]",
+          "expected_tatawwur_entries": 0
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "حكم تعادل الدليلين القطعيين والقطعي والظني والظنيين",
+          "issues": [
+            791
+          ],
+          "range_label": "[791]",
+          "expected_tatawwur_entries": 16
+        }
+      ]
+    },
+    {
+      "group_id": "grp_794_795",
+      "status": "active",
+      "batch": "13",
+      "book_index": 12,
+      "book_title": "الباب الثاني عشر: ترتيب الأدلة والتعادل والتعارض والترجيح",
+      "chapter_index": 1,
+      "chapter_title": "",
+      "primary_issue": 794,
+      "primary_key": "794",
+      "issue_numbers": [
+        794,
+        795
+      ],
+      "display_range": "[794–795]",
+      "title": "تعريف رجحان الدليل ووجوب تقديم الراجح والعمل به",
+      "short_title": "تعريف رجحان الدليل ووجوب تقديم الراجح والعمل به",
+      "mutairi_marginal_title": "تعريف رجحان الدليل ووجوب تقديم الراجح والعمل به",
+      "printed_pages": "ص 272",
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «رجحان الدليل»",
+          "issues": [
+            794
+          ],
+          "range_label": "[794]",
+          "expected_tatawwur_entries": 8
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "وجوب تقديم الدليل الراجح والعمل به",
+          "issues": [
+            795
+          ],
+          "range_label": "[795]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_796_797",
+      "status": "active",
+      "batch": "13",
+      "book_index": 12,
+      "book_title": "الباب الثاني عشر: ترتيب الأدلة والتعادل والتعارض والترجيح",
+      "chapter_index": 1,
+      "chapter_title": "",
+      "primary_issue": 796,
+      "primary_key": "796",
+      "issue_numbers": [
+        796,
+        797
+      ],
+      "display_range": "[796–797]",
+      "title": "أقسام الترجيح بين الظنيين وأنواع الترجيح بين المنقولين إجمالًا",
+      "short_title": "أقسام الترجيح بين الظنيين وأنواع الترجيح بين المنقولين إجمالًا",
+      "mutairi_marginal_title": "أقسام الترجيح بين الظنيين وأنواع الترجيح بين المنقولين إجمالًا",
+      "printed_pages": "ص 272–273",
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقسام الترجيح بين الدليلين الظنيين إجمالًا",
+          "issues": [
+            796
+          ],
+          "range_label": "[796]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "القسم الأول: أنواع الترجيح بين المنقولين إجمالًا",
+          "issues": [
+            797
+          ],
+          "range_label": "[797]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_802_803",
+      "status": "active",
+      "batch": "13",
+      "book_index": 12,
+      "book_title": "الباب الثاني عشر: ترتيب الأدلة والتعادل والتعارض والترجيح",
+      "chapter_index": 1,
+      "chapter_title": "",
+      "primary_issue": 802,
+      "primary_key": "802",
+      "issue_numbers": [
+        802,
+        803
+      ],
+      "display_range": "[802–803]",
+      "title": "القسم الثاني: نوعا الترجيح بين المعقولين وجهات الترجيح بين القياسين إجمالًا",
+      "short_title": "القسم الثاني: نوعا الترجيح بين المعقولين وجهات الترجيح بين القياسين إجمالًا",
+      "mutairi_marginal_title": "القسم الثاني: نوعا الترجيح بين المعقولين وجهات الترجيح بين القياسين إجمالًا",
+      "printed_pages": "ص 284",
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "القسم الثاني: نوعا الترجيح بين المعقولين",
+          "issues": [
+            802
+          ],
+          "range_label": "[802]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جهات الترجيح بين القياسين إجمالًا",
+          "issues": [
+            803
+          ],
+          "range_label": "[803]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_806_807",
+      "status": "active",
+      "batch": "13",
+      "book_index": 12,
+      "book_title": "الباب الثاني عشر: ترتيب الأدلة والتعادل والتعارض والترجيح",
+      "chapter_index": 1,
+      "chapter_title": "",
+      "primary_issue": 806,
+      "primary_key": "806",
+      "issue_numbers": [
+        806,
+        807
+      ],
+      "display_range": "[806–807]",
+      "title": "الترجيحات العائدة إلى مدلول القياس وأمر خارج عنه وبموافقة ما ليس بحجة مستقلة",
+      "short_title": "الترجيحات العائدة إلى مدلول القياس وأمر خارج عنه وبموافقة ما ليس بحجة مستقلة",
+      "mutairi_marginal_title": "الترجيحات العائدة إلى مدلول القياس وأمر خارج عنه وبموافقة ما ليس بحجة مستقلة",
+      "printed_pages": "ص 288",
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "الترجيحات العائدة إلى مدلول القياس وأمر خارج عنه",
+          "issues": [
+            806
+          ],
+          "range_label": "[806]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "الترجيح بين القياسين بموافقة ما ليس بحجة مستقلة",
+          "issues": [
+            807
+          ],
+          "range_label": "[807]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
     }
   ]
 };
