@@ -991,7 +991,7 @@
           793
         ],
         "drive_verified_page_alignments_applied": 35,
-        "pdf_rebuild_note": "Completed on branch feat/sync-pdfs-159-groups (pending review before merge to main): regenerated all 12 tatawwur_pdf/ volumes (6,855p, 70.89 MB) + 7 sharh_muwahhad_pdf/ volumes (4,766p, 24.74 MB) reflecting all 159 active unified groups.",
+        "pdf_rebuild_note": "Merged into main (--no-ff, commit c651fae) and deployed to GitHub Pages (run 52572459488): all 12 tatawwur_pdf/ volumes (6,855p, 70.89 MB) + 7 sharh_muwahhad_pdf/ volumes (4,766p, 24.74 MB) reflecting all 159 active unified groups.",
         "playwright_verified_scenes": "68/68 (Desktop 1280x900 + Mobile 375x812, 0 errors, 0px overflow)"
       },
       "branch": "feat/cycle2-batch-13-book12",
@@ -1001,9 +1001,12 @@
   ],
   "cycle_2_status": "completed",
   "post_cycle2_pdf_sync": {
-    "status": "pending_review_before_merge",
+    "status": "merged_and_deployed",
     "branch": "feat/sync-pdfs-159-groups",
     "base_commit": "6032105",
+    "branch_commit": "607ba33",
+    "merged_commit": "c651fae",
+    "pages_run_id": "52572459488",
     "date": "2026-12-29",
     "unified_groups_synced": 159,
     "grouped_issues": 388,
@@ -1031,7 +1034,7 @@
     },
     "cache_version": "encyclopedia-v39",
     "app_build_version": "20261229.1700",
-    "outro_ruhayli_status": "No printed/audio source available in repo or Google Drive; remains documented in .agents/OBSERVATIONS.md without guessing.",
+    "outro_ruhayli_status": "RESOLVED visually from Google Drive PDF (مختصر_التحرير_سليمان_الرحيلي.pdf, p. 600, ID 1UFXAwh-ce7iyykXYfx9bVePBHU8-LtK-) via pdftoppm 400 DPI render on branch fix/outro-ruhayli-closing-line (pending push).",
     "verification": {
       "programmatic_pdf_audit": "PASS (0 legacy numbers, 0 docx refs, 0 raw brackets, 159/159 groups, 383/383 nested axis bookmarks)",
       "visual_pdf_audit": "PASS (pdftoppm verified Vol 1 & Vol 12 Tatawwur + Vol 1 & Vol 7 Sharh Muwahhad)",
@@ -1039,5 +1042,19 @@
       "site_audit_gate": "6/6 PASS (52/52 JS node --check)",
       "playwright_gate": "PASS (Desktop 1280x900 + Mobile 375x812, 0 JS errors, 0px overflow)"
     }
+  },
+  "outro_ruhayli_fix": {
+    "status": "verified_locally_pending_push",
+    "branch": "fix/outro-ruhayli-closing-line",
+    "date": "2026-12-29",
+    "drive_source_id": "1UFXAwh-ce7iyykXYfx9bVePBHU8-LtK-",
+    "drive_source_name": "مختصر_التحرير_سليمان_الرحيلي.pdf",
+    "source_page": 600,
+    "restored_lines": [
+      "وَالحَمْدُ للهِ عَلَى التَّمَامِ",
+      "وَأسْأَل الله عَزَّ وَجَلَّ أن يكتب لي ولكم الأجرَ."
+    ],
+    "cache_version": "encyclopedia-v40",
+    "app_build_version": "20261229.1730"
   }
 }
