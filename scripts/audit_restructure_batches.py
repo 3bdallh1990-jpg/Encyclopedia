@@ -81,7 +81,7 @@ def check_text_cleanliness(label: str, obj, errors: list[str]) -> None:
         if text.count("﴿") != text.count("﴾"):
             errors.append(f"{label} ({fpath}): unbalanced ﴿﴾ ({text.count('﴿')} vs {text.count('﴾')})")
         if text.count("(") != text.count(")"):
-            cleaned = re.sub(r"(?:^|\s)[٠-٩0-9]+\)", "", text)
+            cleaned = re.sub(r"(?:^|\s)(?:[٠-٩0-9]+|[أ-ي])\)", "", text)
             if cleaned.count("(") != cleaned.count(")"):
                 errors.append(f"{label} ({fpath}): unbalanced () ({cleaned.count('(')} vs {cleaned.count(')')})")
         if RAW_LATEX_RE.search(text) or RAW_HTML_RE.search(text):
