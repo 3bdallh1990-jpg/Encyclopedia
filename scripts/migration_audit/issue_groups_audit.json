@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:32:52.147964+00:00",
+  "generated_at": "2026-12-29T13:47:47.680902+00:00",
   "source_map": "data/issue_groups_map.json",
   "groups_processed": [
     {
@@ -2256,23 +2256,15 @@
         532
       ],
       "tatawwur": {
-        "pre_entries_count": 19,
-        "post_entries_count": 19,
+        "already_applied": true,
+        "entries_count": 19,
         "axes_counts": [
           8,
           11
-        ],
-        "zero_loss_sha256_match": true,
-        "external_linked_updated": []
+        ]
       },
       "shuruh": {
-        "pre_segments": 9,
-        "post_segments": 9,
-        "available_books_count": 7,
-        "footnotes_pre": 33,
-        "footnotes_post": 33,
-        "footnote_tokens_post": 33,
-        "zero_loss_and_fn_balance_pass": true
+        "already_applied": true
       }
     },
     {
@@ -2283,23 +2275,15 @@
         534
       ],
       "tatawwur": {
-        "pre_entries_count": 22,
-        "post_entries_count": 22,
+        "already_applied": true,
+        "entries_count": 22,
         "axes_counts": [
           18,
           4
-        ],
-        "zero_loss_sha256_match": true,
-        "external_linked_updated": []
+        ]
       },
       "shuruh": {
-        "pre_segments": 10,
-        "post_segments": 10,
-        "available_books_count": 7,
-        "footnotes_pre": 46,
-        "footnotes_post": 46,
-        "footnote_tokens_post": 46,
-        "zero_loss_and_fn_balance_pass": true
+        "already_applied": true
       }
     },
     {
@@ -2312,25 +2296,17 @@
         541
       ],
       "tatawwur": {
-        "pre_entries_count": 27,
-        "post_entries_count": 27,
+        "already_applied": true,
+        "entries_count": 27,
         "axes_counts": [
           14,
           2,
           1,
           10
-        ],
-        "zero_loss_sha256_match": true,
-        "external_linked_updated": []
+        ]
       },
       "shuruh": {
-        "pre_segments": 15,
-        "post_segments": 15,
-        "available_books_count": 7,
-        "footnotes_pre": 113,
-        "footnotes_post": 113,
-        "footnote_tokens_post": 113,
-        "zero_loss_and_fn_balance_pass": true
+        "already_applied": true
       }
     },
     {
@@ -2342,24 +2318,16 @@
         545
       ],
       "tatawwur": {
-        "pre_entries_count": 12,
-        "post_entries_count": 12,
+        "already_applied": true,
+        "entries_count": 12,
         "axes_counts": [
           1,
           2,
           9
-        ],
-        "zero_loss_sha256_match": true,
-        "external_linked_updated": []
+        ]
       },
       "shuruh": {
-        "pre_segments": 2,
-        "post_segments": 2,
-        "available_books_count": 7,
-        "footnotes_pre": 0,
-        "footnotes_post": 0,
-        "footnote_tokens_post": 0,
-        "zero_loss_and_fn_balance_pass": true
+        "already_applied": true
       }
     },
     {
@@ -2371,24 +2339,16 @@
         548
       ],
       "tatawwur": {
-        "pre_entries_count": 31,
-        "post_entries_count": 31,
+        "already_applied": true,
+        "entries_count": 31,
         "axes_counts": [
           16,
           2,
           13
-        ],
-        "zero_loss_sha256_match": true,
-        "external_linked_updated": []
+        ]
       },
       "shuruh": {
-        "pre_segments": 8,
-        "post_segments": 8,
-        "available_books_count": 7,
-        "footnotes_pre": 65,
-        "footnotes_post": 65,
-        "footnote_tokens_post": 65,
-        "zero_loss_and_fn_balance_pass": true
+        "already_applied": true
       }
     },
     {
@@ -2400,24 +2360,16 @@
         551
       ],
       "tatawwur": {
-        "pre_entries_count": 27,
-        "post_entries_count": 27,
+        "already_applied": true,
+        "entries_count": 27,
         "axes_counts": [
           21,
           6,
           0
-        ],
-        "zero_loss_sha256_match": true,
-        "external_linked_updated": []
+        ]
       },
       "shuruh": {
-        "pre_segments": 11,
-        "post_segments": 11,
-        "available_books_count": 7,
-        "footnotes_pre": 42,
-        "footnotes_post": 42,
-        "footnote_tokens_post": 42,
-        "zero_loss_and_fn_balance_pass": true
+        "already_applied": true
       }
     },
     {
@@ -2428,23 +2380,15 @@
         553
       ],
       "tatawwur": {
-        "pre_entries_count": 18,
-        "post_entries_count": 18,
+        "already_applied": true,
+        "entries_count": 18,
         "axes_counts": [
           9,
           9
-        ],
-        "zero_loss_sha256_match": true,
-        "external_linked_updated": []
+        ]
       },
       "shuruh": {
-        "pre_segments": 12,
-        "post_segments": 12,
-        "available_books_count": 6,
-        "footnotes_pre": 25,
-        "footnotes_post": 25,
-        "footnote_tokens_post": 25,
-        "zero_loss_and_fn_balance_pass": true
+        "already_applied": true
       }
     },
     {
@@ -2453,6 +2397,127 @@
       "issue_numbers": [
         554,
         555
+      ],
+      "tatawwur": {
+        "already_applied": true,
+        "entries_count": 15,
+        "axes_counts": [
+          12,
+          3
+        ]
+      },
+      "shuruh": {
+        "already_applied": true
+      }
+    },
+    {
+      "group_id": "grp_557_558",
+      "display_range": "[557–558]",
+      "issue_numbers": [
+        557,
+        558
+      ],
+      "tatawwur": {
+        "already_applied": true,
+        "entries_count": 17,
+        "axes_counts": [
+          11,
+          6
+        ]
+      },
+      "shuruh": {
+        "already_applied": true
+      }
+    },
+    {
+      "group_id": "grp_560_562",
+      "display_range": "[560–562]",
+      "issue_numbers": [
+        560,
+        561,
+        562
+      ],
+      "tatawwur": {
+        "pre_entries_count": 21,
+        "post_entries_count": 21,
+        "axes_counts": [
+          16,
+          4,
+          1
+        ],
+        "zero_loss_sha256_match": true,
+        "external_linked_updated": []
+      },
+      "shuruh": {
+        "pre_segments": 16,
+        "post_segments": 16,
+        "available_books_count": 7,
+        "footnotes_pre": 70,
+        "footnotes_post": 70,
+        "footnote_tokens_post": 70,
+        "zero_loss_and_fn_balance_pass": true
+      }
+    },
+    {
+      "group_id": "grp_563_564",
+      "display_range": "[563–564]",
+      "issue_numbers": [
+        563,
+        564
+      ],
+      "tatawwur": {
+        "pre_entries_count": 19,
+        "post_entries_count": 19,
+        "axes_counts": [
+          8,
+          11
+        ],
+        "zero_loss_sha256_match": true,
+        "external_linked_updated": []
+      },
+      "shuruh": {
+        "pre_segments": 13,
+        "post_segments": 13,
+        "available_books_count": 7,
+        "footnotes_pre": 11,
+        "footnotes_post": 11,
+        "footnote_tokens_post": 11,
+        "zero_loss_and_fn_balance_pass": true
+      }
+    },
+    {
+      "group_id": "grp_566_567",
+      "display_range": "[566–567]",
+      "issue_numbers": [
+        566,
+        567
+      ],
+      "tatawwur": {
+        "pre_entries_count": 17,
+        "post_entries_count": 17,
+        "axes_counts": [
+          2,
+          15
+        ],
+        "zero_loss_sha256_match": true,
+        "external_linked_updated": []
+      },
+      "shuruh": {
+        "pre_segments": 11,
+        "post_segments": 11,
+        "available_books_count": 7,
+        "footnotes_pre": 22,
+        "footnotes_post": 22,
+        "footnote_tokens_post": 22,
+        "zero_loss_and_fn_balance_pass": true
+      }
+    },
+    {
+      "group_id": "grp_568_569",
+      "display_range": "[568–569]",
+      "issue_numbers": [
+        568,
+        569
       ],
       "tatawwur": {
         "pre_entries_count": 15,
@@ -2467,37 +2532,93 @@
       "shuruh": {
         "pre_segments": 11,
         "post_segments": 11,
-        "available_books_count": 6,
-        "footnotes_pre": 8,
-        "footnotes_post": 8,
-        "footnote_tokens_post": 8,
+        "available_books_count": 7,
+        "footnotes_pre": 35,
+        "footnotes_post": 35,
+        "footnote_tokens_post": 35,
         "zero_loss_and_fn_balance_pass": true
       }
     },
     {
-      "group_id": "grp_557_558",
-      "display_range": "[557–558]",
+      "group_id": "grp_571_572",
+      "display_range": "[571–572]",
       "issue_numbers": [
-        557,
-        558
+        571,
+        572
       ],
       "tatawwur": {
-        "pre_entries_count": 17,
-        "post_entries_count": 17,
+        "pre_entries_count": 19,
+        "post_entries_count": 19,
         "axes_counts": [
-          11,
-          6
+          14,
+          5
         ],
         "zero_loss_sha256_match": true,
         "external_linked_updated": []
       },
       "shuruh": {
-        "pre_segments": 13,
-        "post_segments": 13,
+        "pre_segments": 10,
+        "post_segments": 10,
         "available_books_count": 7,
-        "footnotes_pre": 42,
-        "footnotes_post": 42,
-        "footnote_tokens_post": 42,
+        "footnotes_pre": 67,
+        "footnotes_post": 67,
+        "footnote_tokens_post": 67,
+        "zero_loss_and_fn_balance_pass": true
+      }
+    },
+    {
+      "group_id": "grp_575_577",
+      "display_range": "[575–577]",
+      "issue_numbers": [
+        575,
+        576,
+        577
+      ],
+      "tatawwur": {
+        "pre_entries_count": 43,
+        "post_entries_count": 43,
+        "axes_counts": [
+          26,
+          12,
+          5
+        ],
+        "zero_loss_sha256_match": true,
+        "external_linked_updated": []
+      },
+      "shuruh": {
+        "pre_segments": 16,
+        "post_segments": 16,
+        "available_books_count": 7,
+        "footnotes_pre": 63,
+        "footnotes_post": 63,
+        "footnote_tokens_post": 63,
+        "zero_loss_and_fn_balance_pass": true
+      }
+    },
+    {
+      "group_id": "grp_584_585",
+      "display_range": "[584–585]",
+      "issue_numbers": [
+        584,
+        585
+      ],
+      "tatawwur": {
+        "pre_entries_count": 14,
+        "post_entries_count": 14,
+        "axes_counts": [
+          10,
+          4
+        ],
+        "zero_loss_sha256_match": true,
+        "external_linked_updated": []
+      },
+      "shuruh": {
+        "pre_segments": 10,
+        "post_segments": 10,
+        "available_books_count": 7,
+        "footnotes_pre": 27,
+        "footnotes_post": 27,
+        "footnote_tokens_post": 27,
         "zero_loss_and_fn_balance_pass": true
       }
     }

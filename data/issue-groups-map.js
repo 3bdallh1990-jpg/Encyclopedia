@@ -5,7 +5,7 @@
 
   const RAW = {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "groups": [
     {
       "group_id": "grp_001_009",
@@ -6002,6 +6002,337 @@
           ],
           "range_label": "[558]",
           "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_560_562",
+      "status": "active",
+      "batch": "9-b",
+      "primary_issue": 560,
+      "primary_key": "560",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 4,
+      "chapter_title": "باب في النسخ",
+      "issue_numbers": [
+        560,
+        561,
+        562
+      ],
+      "display_range": "[560–562]",
+      "title": "حقيقة النسخ لغةً وشرعًا وشروطه الأساسية",
+      "short_title": "حقيقة النسخ وشروطه",
+      "mutairi_marginal_title": "النسخ لغة وشرعًا • الناسخ حقيقة • حقيقة المنسوخ",
+      "printed_pages": [
+        188
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «النسخ» لغةً (حقيقةً ومجازًا) وشرعًا",
+          "issues": [
+            560
+          ],
+          "range_label": "[560]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حقيقة «الناسخ» (أنه الله تعالى حقيقةً)",
+          "issues": [
+            561
+          ],
+          "range_label": "[561]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "حقيقة «المنسوخ» وتعريفه",
+          "issues": [
+            562
+          ],
+          "range_label": "[562]",
+          "expected_tatawwur_entries": 1
+        }
+      ]
+    },
+    {
+      "group_id": "grp_563_564",
+      "status": "active",
+      "batch": "9-b",
+      "primary_issue": 563,
+      "primary_key": "563",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 4,
+      "chapter_title": "باب في النسخ",
+      "issue_numbers": [
+        563,
+        564
+      ],
+      "display_range": "[563–564]",
+      "title": "شروط الناسخ والمنسوخ: القوة وتعارض الدليلين والعلم بالمأمور به",
+      "short_title": "قوة الناسخ والتعارض والعلم",
+      "mutairi_marginal_title": "اشتراط كون الناسخ أقوى من المنسوخ أو مثله • لا يتحقق النسخ إلا مع التعارض / النسخ قبل علم المكلف بالمأمور",
+      "printed_pages": [
+        188
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "اشتراط عدم كون الناسخ أضعف من المنسوخ",
+          "issues": [
+            563
+          ],
+          "range_label": "[563]",
+          "expected_tatawwur_entries": 8
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "امتناع النسخ مع إمكان الجمع، وقبل علم المكلف بالمأمور به",
+          "issues": [
+            564
+          ],
+          "range_label": "[564]",
+          "expected_tatawwur_entries": 11
+        }
+      ]
+    },
+    {
+      "group_id": "grp_566_567",
+      "status": "active",
+      "batch": "9-b",
+      "primary_issue": 566,
+      "primary_key": "566",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 4,
+      "chapter_title": "باب في النسخ",
+      "issue_numbers": [
+        566,
+        567
+      ],
+      "display_range": "[566–567]",
+      "title": "وقوع النسخ شرعًا واستحالة البداء على الله تعالى",
+      "short_title": "وقوع النسخ واستحالة البداء",
+      "mutairi_marginal_title": "وقوع النسخ • البداء",
+      "printed_pages": [
+        189
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "وقوع النسخ شرعًا",
+          "issues": [
+            566
+          ],
+          "range_label": "[566]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "استحالة البداء على الله تعالى وتعريفه وحكم القول به",
+          "issues": [
+            567
+          ],
+          "range_label": "[567]",
+          "expected_tatawwur_entries": 15
+        }
+      ]
+    },
+    {
+      "group_id": "grp_568_569",
+      "status": "active",
+      "batch": "9-b",
+      "primary_issue": 568,
+      "primary_key": "568",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 4,
+      "chapter_title": "باب في النسخ",
+      "issue_numbers": [
+        568,
+        569
+      ],
+      "display_range": "[568–569]",
+      "title": "بيان الغاية المجهولة وجواز نسخ الإنشاء بصوره",
+      "short_title": "الغاية المجهولة ونسخ الإنشاء",
+      "mutairi_marginal_title": "يشترط للنسخ أن لا يكون المنسوخ مقيدًا بوقت • جواز نسخ الإنشاء",
+      "printed_pages": [
+        189
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "كون بيان الغاية المجهولة ليس بنسخ",
+          "issues": [
+            568
+          ],
+          "range_label": "[568]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جواز نسخ الإنشاء ولو ورد بلفظ قضاء أو خبرًا أو قُيّد بتأبيد أو حتم",
+          "issues": [
+            569
+          ],
+          "range_label": "[569]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_571_572",
+      "status": "active",
+      "batch": "9-b",
+      "primary_issue": 571,
+      "primary_key": "571",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 4,
+      "chapter_title": "باب في النسخ",
+      "issue_numbers": [
+        571,
+        572
+      ],
+      "display_range": "[571–572]",
+      "title": "النسخ بلا بدل وبالأثقل وتأبيد التكليف وتنبيه نسخ الإباحة",
+      "short_title": "النسخ بلا بدل وبالأثقل والإباحة",
+      "mutairi_marginal_title": "جواز النسخ بلا بدل / جواز النسخ بأثقل من المنسوخ / جواز ورود الأمر والنهي دائمًا إلى غير غاية • المباح لم ينسخ إلا إلى حظر",
+      "printed_pages": [
+        190
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "جواز النسخ بلا بدل ووقوعه، والنسخ بأثقل من المنسوخ، وتأبيد التكليف بلا غاية",
+          "issues": [
+            571
+          ],
+          "range_label": "[571]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تنبيه: الإباحة لم تُنسخ إلى إيجاب ولا إلى كراهة",
+          "issues": [
+            572
+          ],
+          "range_label": "[572]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_575_577",
+      "status": "active",
+      "batch": "9-b",
+      "primary_issue": 575,
+      "primary_key": "575",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 5,
+      "chapter_title": "باب في النسخ — فصل في كيفية وقوع النسخ وطرق معرفة الناسخ وأحكامه",
+      "issue_numbers": [
+        575,
+        576,
+        577
+      ],
+      "display_range": "[575–577]",
+      "title": "اشتراط تأخر الناسخ وطرق معرفته وما لا يثبت به النسخ",
+      "short_title": "تأخر الناسخ وطرق معرفته",
+      "mutairi_marginal_title": "يشترط لصحة نسخ تأخر ناسخ عن منسوخ • معرفة تأخر الناسخ من طرق أربعة • ما ليس طريقًا لمعرفة المتقدم من المتأخر",
+      "printed_pages": [
+        191,
+        192
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "اشتراط تأخر الناسخ عن المنسوخ لصحة النسخ",
+          "issues": [
+            575
+          ],
+          "range_label": "[575]",
+          "expected_tatawwur_entries": 26
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "طرق معرفة تأخر الناسخ الأربعة وقيد قول الراوي في إثبات النسخ",
+          "issues": [
+            576
+          ],
+          "range_label": "[576]",
+          "expected_tatawwur_entries": 12
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "ما ليس طريقًا لمعرفة المتقدم من المتأخر ولا يثبت به النسخ",
+          "issues": [
+            577
+          ],
+          "range_label": "[577]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_584_585",
+      "status": "active",
+      "batch": "9-b",
+      "primary_issue": 584,
+      "primary_key": "584",
+      "book_index": 8,
+      "book_title": "المنطوق والمفهوم والنسخ",
+      "chapter_index": 6,
+      "chapter_title": "باب في النسخ — فصل في نسخ معرفة الله وما حسن أو قبح لذاته وجميع التكاليف",
+      "issue_numbers": [
+        584,
+        585
+      ],
+      "display_range": "[584–585]",
+      "title": "استحالة تحريم معرفة الله تعالى وحكم نسخ ما حَسُن أو قَبُح لذاته وجميع التكاليف",
+      "short_title": "نسخ معرفة الله والحسن لذاته",
+      "mutairi_marginal_title": "معرفة الله تعالى • نسخ وجوب ما حسن لذاته وتحريم قبح لذاته / يجوز نسخ جميع التكاليف",
+      "printed_pages": [
+        194
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "استحالة تحريم معرفة الله تعالى",
+          "issues": [
+            584
+          ],
+          "range_label": "[584]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جواز نسخ وجوب ما حَسُن لذاته وتحريم ما قَبُح لذاته، وجواز نسخ جميع التكاليف سوى معرفة الله تعالى، وعدم وقوعهما إجماعًا",
+          "issues": [
+            585
+          ],
+          "range_label": "[585]",
+          "expected_tatawwur_entries": 4
         }
       ]
     }
