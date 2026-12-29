@@ -6954,6 +6954,532 @@
           "expected_tatawwur_entries": 8
         }
       ]
+    },
+    {
+      "group_id": "grp_709_710",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 709,
+      "primary_key": "709",
+      "issue_numbers": [
+        709,
+        710
+      ],
+      "display_range": "[709–710]",
+      "title": "تعريف الاستدلال لغةً واصطلاحاً وما يدخل فيه من الأقيسة",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "تعريف الاستدلال لغةً",
+          "issues": [
+            709
+          ],
+          "expected_tatawwur_entries": 5,
+          "range_label": "[709]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "تعريف الاستدلال اصطلاحاً وما يدخل فيه من الأقيسة",
+          "issues": [
+            710
+          ],
+          "expected_tatawwur_entries": 4,
+          "range_label": "[710]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "تعريف الاستدلال لغةً واصطلاحاً وما يدخل فيه من الأقيسة",
+      "mutairi_marginal_title": "تعريف الاستدلال لغةً",
+      "printed_pages": "ص 250"
+    },
+    {
+      "group_id": "grp_732_733",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 732,
+      "primary_key": "732",
+      "issue_numbers": [
+        732,
+        733
+      ],
+      "display_range": "[732–733]",
+      "title": "وحدة المصيب في المسائل العقلية والظنية الاجتهادية وجهة ثواب المخطئ",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "وحدة المصيب في المسائل العقلية وحكم نافي الإسلام",
+          "issues": [
+            732
+          ],
+          "expected_tatawwur_entries": 11,
+          "range_label": "[732]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "المصيب في المسألة الظنية الاجتهادية وجهة ثواب المخطئ",
+          "issues": [
+            733
+          ],
+          "expected_tatawwur_entries": 9,
+          "range_label": "[733]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "وحدة المصيب في المسائل العقلية والظنية الاجتهادية وجهة ثواب المخطئ",
+      "mutairi_marginal_title": "وحدة المصيب في المسائل العقلية وحكم نافي الإسلام",
+      "printed_pages": "ص 257–258"
+    },
+    {
+      "group_id": "grp_737_738",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 737,
+      "primary_key": "737",
+      "issue_numbers": [
+        737,
+        738
+      ],
+      "display_range": "[737–738]",
+      "title": "طرق معرفة مذهب الإمام ومنع النقل والتخريج بين المسألتين المتشابهتين",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "طرق معرفة مذهب الإمام أحمد ونحوه من الأئمة",
+          "issues": [
+            737
+          ],
+          "expected_tatawwur_entries": 8,
+          "range_label": "[737]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "منع النقل والتخريج بين مسألتين متشابهتين أفتى فيهما الإمام بحكمين مختلفين",
+          "issues": [
+            738
+          ],
+          "expected_tatawwur_entries": 6,
+          "range_label": "[738]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "طرق معرفة مذهب الإمام ومنع النقل والتخريج بين المسألتين المتشابهتين",
+      "mutairi_marginal_title": "طرق معرفة مذهب الإمام أحمد ونحوه من الأئمة (القول والتنبيه والفعل والمفهوم والعلة والقياس)",
+      "printed_pages": "ص 259"
+    },
+    {
+      "group_id": "grp_739_740",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 739,
+      "primary_key": "739",
+      "issue_numbers": [
+        739,
+        740
+      ],
+      "display_range": "[739–740]",
+      "title": "حكاية الإمام لاحتمالٍ بعد نصه وحكم كون التوقف مذهباً له",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "عدم كون حكاية الإمام لاحتمالٍ بعد نصه مذهباً له",
+          "issues": [
+            739
+          ],
+          "expected_tatawwur_entries": 6,
+          "range_label": "[739]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "كون التوقف مذهباً للإمام",
+          "issues": [
+            740
+          ],
+          "expected_tatawwur_entries": 2,
+          "range_label": "[740]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "حكاية الإمام لاحتمالٍ بعد نصه وحكم كون التوقف مذهباً له",
+      "mutairi_marginal_title": "عدم كون حكاية الإمام لاحتمالٍ بعد نصه مذهبًا له",
+      "printed_pages": "ص 259"
+    },
+    {
+      "group_id": "grp_741_742",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 741,
+      "primary_key": "741",
+      "issue_numbers": [
+        741,
+        742
+      ],
+      "display_range": "[741–742]",
+      "title": "عدم نقض الحكم في المسائل الاجتهادية وما يجب نقضه من الأحكام القضائية",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "عدم نقض الحكم في المسائل الاجتهادية والمستثنى منه",
+          "issues": [
+            741
+          ],
+          "expected_tatawwur_entries": 10,
+          "range_label": "[741]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "ما يجب نقضه من الأحكام القضائية وما لا ينقض به",
+          "issues": [
+            742
+          ],
+          "expected_tatawwur_entries": 1,
+          "range_label": "[742]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "عدم نقض الحكم في المسائل الاجتهادية وما يجب نقضه من الأحكام القضائية",
+      "mutairi_marginal_title": "عدم نقض الحكم في المسائل الاجتهادية والمستثنى منه",
+      "printed_pages": "ص 260"
+    },
+    {
+      "group_id": "grp_755_756",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 755,
+      "primary_key": "755",
+      "issue_numbers": [
+        755,
+        756
+      ],
+      "display_range": "[755–756]",
+      "title": "تعريف التقليد لغةً وعرفاً وبيان ما ليس بتقليد حقيقةً",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "تعريف التقليد لغةً وعرفاً",
+          "issues": [
+            755
+          ],
+          "expected_tatawwur_entries": 12,
+          "range_label": "[755]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "بيان ما ليس بتقليد حقيقةً (الرجوع إلى قول النبي ﷺ والمفتي والإجماع)",
+          "issues": [
+            756
+          ],
+          "expected_tatawwur_entries": 7,
+          "range_label": "[756]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "تعريف التقليد لغةً وعرفاً وبيان ما ليس بتقليد حقيقةً",
+      "mutairi_marginal_title": "تعريف التقليد لغةً وعرفًا",
+      "printed_pages": "ص 263"
+    },
+    {
+      "group_id": "grp_757_758",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 757,
+      "primary_key": "757",
+      "issue_numbers": [
+        757,
+        758
+      ],
+      "display_range": "[757–758]",
+      "title": "المسائل التي يحرم فيها التقليد ووجوبه على غير المجتهد في الفروع",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "المسائل التي يحرم فيها التقليد (أصول الدين وأركان الإسلام)",
+          "issues": [
+            757
+          ],
+          "expected_tatawwur_entries": 15,
+          "range_label": "[757]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "وجوب التقليد على غير المجتهد في الفروع الشرعية",
+          "issues": [
+            758
+          ],
+          "expected_tatawwur_entries": 0,
+          "range_label": "[758]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "المسائل التي يحرم فيها التقليد ووجوبه على غير المجتهد في الفروع",
+      "mutairi_marginal_title": "المسائل التي يحرم فيها التقليد (أصول الدين وأركان الإسلام المتواترة)",
+      "printed_pages": "ص 263"
+    },
+    {
+      "group_id": "grp_759_760",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 759,
+      "primary_key": "759",
+      "issue_numbers": [
+        759,
+        760
+      ],
+      "display_range": "[759–760]",
+      "title": "طرق معرفة العامي لمن يستفتيه ومنع ولي الأمر لمن جُهل حاله من الفتيا",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "طرق معرفة العامي لمن يستفتيه ومن يصح استفتاؤه",
+          "issues": [
+            759
+          ],
+          "expected_tatawwur_entries": 4,
+          "range_label": "[759]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "وجوب منع ولي الأمر لمن لم يُعرف بعلم أو جُهل حاله من الفتيا",
+          "issues": [
+            760
+          ],
+          "expected_tatawwur_entries": 9,
+          "range_label": "[760]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "طرق معرفة العامي لمن يستفتيه ومنع ولي الأمر لمن جُهل حاله من الفتيا",
+      "mutairi_marginal_title": "طرق معرفة العامي لمن يستفتيه ومن يصح استفتاؤه (العبد والأنثى والأخرس والمنتصب وقول عدل خبير)",
+      "printed_pages": "ص 263–264"
+    },
+    {
+      "group_id": "grp_772_774",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 772,
+      "primary_key": "772",
+      "issue_numbers": [
+        772,
+        773,
+        774
+      ],
+      "display_range": "[772–774]",
+      "title": "اشتراط الاجتهاد للإفتاء وعدم خلو العصر من مجتهد وحكم جواب المقلد",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "اشتراط الاجتهاد للإفتاء (لا يفتي إلا مجتهد)",
+          "issues": [
+            772
+          ],
+          "expected_tatawwur_entries": 25,
+          "range_label": "[772]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "عدم جواز خلو العصر من مجتهد",
+          "issues": [
+            773
+          ],
+          "expected_tatawwur_entries": 2,
+          "range_label": "[773]",
+          "id": "axis_2"
+        },
+        {
+          "axis_index": 3,
+          "title": "كون جواب المقلد إخباراً عن مذهب إمامه لا فتيا",
+          "issues": [
+            774
+          ],
+          "expected_tatawwur_entries": 1,
+          "range_label": "[774]",
+          "id": "axis_3"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "اشتراط الاجتهاد للإفتاء وعدم خلو العصر من مجتهد وحكم جواب المقلد",
+      "mutairi_marginal_title": "اشتراط الاجتهاد للإفتاء (لا يفتي إلا مجتهد)",
+      "printed_pages": "ص 266"
+    },
+    {
+      "group_id": "grp_776_777",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 776,
+      "primary_key": "776",
+      "issue_numbers": [
+        776,
+        777
+      ],
+      "display_range": "[776–777]",
+      "title": "عدم لزوم التمذهب بمذهب معين وتحريم تتبع الرخص",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "عدم لزوم التمذهب بمذهب معين ولا عدم الانتقال عنه",
+          "issues": [
+            776
+          ],
+          "expected_tatawwur_entries": 8,
+          "range_label": "[776]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "تحريم تتبع الرخص والتفسيق به",
+          "issues": [
+            777
+          ],
+          "expected_tatawwur_entries": 7,
+          "range_label": "[777]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "عدم لزوم التمذهب بمذهب معين وتحريم تتبع الرخص",
+      "mutairi_marginal_title": "عدم لزوم التمذهب بمذهب معين ولا عدم الانتقال عن مذهب عمل به، وثبوت التخيير له",
+      "printed_pages": "ص 266"
+    },
+    {
+      "group_id": "grp_779_780",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 779,
+      "primary_key": "779",
+      "issue_numbers": [
+        779,
+        780
+      ],
+      "display_range": "[779–780]",
+      "title": "لزوم الفتوى للعامي بالعمل بها وتخييره إذا اختلف عليه مجتهدان",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "لزوم الفتوى للعامي إذا عمل بها وعدم لزومها إن لم يعمل",
+          "issues": [
+            779
+          ],
+          "expected_tatawwur_entries": 9,
+          "range_label": "[779]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "تخيير العامي إذا اختلف عليه مجتهدان",
+          "issues": [
+            780
+          ],
+          "expected_tatawwur_entries": 4,
+          "range_label": "[780]",
+          "id": "axis_2"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "لزوم الفتوى للعامي بالعمل بها وتخييره إذا اختلف عليه مجتهدان",
+      "mutairi_marginal_title": "لزوم الفتوى للعامي إذا عمل بها، وعدم لزومها إن لم يعمل إلا بالتزامه",
+      "printed_pages": "ص 267"
+    },
+    {
+      "group_id": "grp_781_783",
+      "book_index": 11,
+      "book_title": "الباب الحادي عشر: الاستدلال والاجتهاد والتقليد",
+      "primary_issue": 781,
+      "primary_key": "781",
+      "issue_numbers": [
+        781,
+        782,
+        783
+      ],
+      "display_range": "[781–783]",
+      "title": "حكم رد الفتيا وهدي السلف في هيبتها وتحريم التساهل فيها",
+      "status": "active",
+      "batch": "12",
+      "axes": [
+        {
+          "axis_index": 1,
+          "title": "حكم رد الفتيا ووجوب الجواب عند تعين المفتي",
+          "issues": [
+            781
+          ],
+          "expected_tatawwur_entries": 9,
+          "range_label": "[781]",
+          "id": "axis_1"
+        },
+        {
+          "axis_index": 2,
+          "title": "هدي السلف في هيبة الفتيا والتشديد فيها وتدافعها",
+          "issues": [
+            782
+          ],
+          "expected_tatawwur_entries": 1,
+          "range_label": "[782]",
+          "id": "axis_2"
+        },
+        {
+          "axis_index": 3,
+          "title": "تحريم التساهل في الفتيا وتحريم تقليد المعروف به",
+          "issues": [
+            783
+          ],
+          "expected_tatawwur_entries": 3,
+          "range_label": "[783]",
+          "id": "axis_3"
+        }
+      ],
+      "chapter_index": 1,
+      "chapter_title": "",
+      "short_title": "حكم رد الفتيا وهدي السلف في هيبتها وتحريم التساهل فيها",
+      "mutairi_marginal_title": "حكم رد الفتيا ووجوب الجواب عند تعين المفتي والأحوال الثلاثة التي لا يجب الجواب عنها",
+      "printed_pages": "ص 268"
     }
   ]
 };

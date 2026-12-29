@@ -38,6 +38,7 @@ BATCH_BASELINES = {
     "9-b": "4f1aaf4",
     "10": "517f701",
     "11": "5bf23d5",
+    "12": "6b4fbed",
 }
 
 
@@ -243,6 +244,20 @@ def verify_tatawwur_groups(active_groups: list[dict[str, Any]]) -> None:
             679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 705, 708,
         ):
             assert not tw_b10[str(indep)].get("merged_into") and not tw_b10[str(indep)].get("group_id")
+
+    # Book 11 Batch 12 invariants: 25 pending & 27 independent issues untouched
+    if "data/tatawwur_810/book_11.js" in cache_cur:
+        tw_b11 = cache_cur["data/tatawwur_810/book_11.js"]
+        for pend in (
+            711, 728, 729, 730, 731, 734, 743, 744, 745, 747, 748, 750, 751, 754,
+            761, 762, 763, 764, 765, 766, 767, 768, 769, 771, 786,
+        ):
+            assert not tw_b11[str(pend)].get("merged_into") and not tw_b11[str(pend)].get("group_id")
+        for indep in (
+            712, 713, 714, 715, 716, 717, 718, 719, 720, 721, 722, 723, 724, 725,
+            726, 727, 735, 736, 746, 749, 752, 753, 770, 775, 778, 784, 785,
+        ):
+            assert not tw_b11[str(indep)].get("merged_into") and not tw_b11[str(indep)].get("group_id")
 
     # Verify tatawwur manifest lists all active groups
     m_win = eval_js_string((ROOT / "data/tatawwur_810/manifest.js").read_text(encoding="utf-8"))
@@ -643,6 +658,39 @@ def verify_shuruh_groups(active_groups: list[dict[str, Any]]) -> None:
         assert sh_b10["705"]["tahbir"]["pageCitation"] == "ج 7، ص 3714–3718"
         b10_msg = f", Book 10 footnotes balanced {b10_fns}/{b10_fns}, 16 Batch 11 Drive alignments PASS"
 
+    # Full Book 11 footnote balance + Batch 12 Drive alignments & verbatim restorations
+    b11_msg = ""
+    if any(int(g["book_index"]) == 11 for g in active_groups):
+        sh_b11 = eval_js_string((ROOT / "data/shuruh_810/book_11.js").read_text(encoding="utf-8"))["SHURUH_810_DATA"]
+        b11_fns = 0
+        for n in range(709, 787):
+            rec = sh_b11.get(str(n)) or {}
+            if rec.get("mergedInto"):
+                continue
+            for bk in BOOK_KEYS:
+                cell = rec.get(bk) or {}
+                if not cell.get("available") or cell.get("isReference"):
+                    continue
+                toks = FN_TOKEN_RX.findall(cell.get("text") or "")
+                fns = cell.get("footnotes") or []
+                assert len(toks) == len(fns), f"Book 11 [{n}].{bk} FN imbalance: {len(toks)} vs {len(fns)}"
+                b11_fns += len(fns)
+        assert b11_fns == 1344, f"Expected 1344 Book 11 footnotes, got {b11_fns}"
+        assert sh_b11["709"]["tahbir"]["pageCitation"] == "ج 8، ص 3739–3752" and sh_b11["709"]["ithaf"].get("available") is False
+        assert sh_b11["712"]["tahbir"]["pageCitation"] == "ج 8، ص 3753–3766" and "الاستصحاب: التمسك بدليل عقلي" in sh_b11["712"]["tahbir"]["text"]
+        assert sh_b11["713"]["tahbir"]["pageCitation"] == "ج 8، ص 3767–3787" and sh_b11["713"]["ithaf"]["pageCitation"] == "ج 4، ص 229–257"
+        assert sh_b11["718"]["tahbir"]["pageCitation"] == "ج 8، ص 3818–3831" and "[ج8 / ص 3823]" in sh_b11["718"]["tahbir"]["text"]
+        assert sh_b11["721"]["tahbir"]["pageCitation"] == "ج 2، ص 780–786؛ ج 8، ص 3835–3861" and "حرام بن محيصة الأنصاري" in sh_b11["721"]["tahbir"]["text"]
+        assert sh_b11["727"]["ithaf"]["pageCitation"] == "ج 8، ص 36–52، 64–65"
+        assert sh_b11["735"]["tahbir"]["pageCitation"] == "ج 8، ص 3953–3954" and "[ج8 / ص 3953]" in sh_b11["735"]["tahbir"]["text"]
+        assert "ج 8، ص 3963–3967" in sh_b11["737"]["tahbir"]["pageCitation"] and "مذهب أحمد ونحوه" in sh_b11["737"]["tahbir"]["text"]
+        assert sh_b11["741"]["tahbir"]["pageCitation"] == "ج 8، ص 3971–3973" and "[ج8 / ص 3972]" in sh_b11["741"]["tahbir"]["text"]
+        assert sh_b11["757"]["tahbir"]["pageCitation"] == "ج 8، ص 4017–4025" and "وذهب المعتزلة إلى وجوب النظر" in sh_b11["757"]["tahbir"]["text"]
+        assert sh_b11["770"]["tahbir"]["pageCitation"] == "ج 8، ص 4055" and "ومن عدم مفتياً فله حكم ما قبل الشرع" in sh_b11["770"]["tahbir"]["text"]
+        assert "ج 8، ص 4059–4079" in sh_b11["772"]["tahbir"]["pageCitation"] and "ج 8، ص 143–144، 183–184" in sh_b11["772"]["ithaf"]["pageCitation"]
+        assert "ج 8، ص 4100–4106" in sh_b11["781"]["tahbir"]["pageCitation"] and sh_b11["781"]["ithaf"].get("available") is False
+        b11_msg = f", Book 11 footnotes balanced {b11_fns}/{b11_fns}, 57 Batch 12 Drive alignments/restorations PASS"
+
     # Verify shuruh manifest lists all active groups
     sm_win = eval_js_string((ROOT / "data/shuruh_810/manifest.js").read_text(encoding="utf-8"))
     sg_ids = {g["group_id"] for g in sm_win["SHURUH_810_MANIFEST"].get("groups") or []}
@@ -652,7 +700,7 @@ def verify_shuruh_groups(active_groups: list[dict[str, Any]]) -> None:
     print(
         f"[PASS] shuruh_810: {len(active_groups)} active groups verified, "
         f"{total_segs}/{total_segs} commentary segments, {total_fns}/{total_fns} grouped footnotes "
-        f"(Book 1 footnotes {b1_fns}/{b1_fns}{b2_msg}{b3_msg}{b4_msg}{b5_msg}{b6_msg}{b7_msg}{b8_msg}{b10_msg})."
+        f"(Book 1 footnotes {b1_fns}/{b1_fns}{b2_msg}{b3_msg}{b4_msg}{b5_msg}{b6_msg}{b7_msg}{b8_msg}{b10_msg}{b11_msg})."
     )
 
 
@@ -727,6 +775,14 @@ def verify_mutairi_and_fixes() -> None:
         jtxt = json.dumps(rec, ensure_ascii=False)
         assert "هذه الجزئية" not in jtxt and "الجزئية التالية" not in jtxt
 
+    b11_txt = (ROOT / "data/mutairi_810/bundles/book_11.js").read_text(encoding="utf-8")
+    b11 = eval_js_string(b11_txt)["MUTAIRI_810_DATA"]
+    for n in range(709, 787):
+        rec = b11.get(str(n))
+        assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
+        jtxt = json.dumps(rec, ensure_ascii=False)
+        assert "هذه الجزئية" not in jtxt and "الجزئية التالية" not in jtxt
+
     for rel in ["data/mutairi_810/issues/issue_141.json", "data/mutairi_810/bundles/book_03.js"]:
         txt = (ROOT / rel).read_text(encoding="utf-8")
         assert "بعض أهل السنة يمنع تعليل أفعاله" not in txt and "الأشاعرة والظاهرية" in txt
@@ -737,7 +793,7 @@ def verify_mutairi_and_fixes() -> None:
     b1_txt = (ROOT / "data/mutairi_810/bundles/book_01.js").read_text(encoding="utf-8")
     assert "للابتداءً" not in b1_txt and "هذه الجزئية" not in b1_txt
 
-    print("[PASS] mutairi_810: 41/41 B1 + 92/92 B2 + 95/95 B3 + 59/59 B4 + 86/86 B5 + 77/77 B6 + 78/78 B7 + 57/57 B8 + 73/73 B9 + 50/50 B10 complete + SUG-20261219-7380 verified.")
+    print("[PASS] mutairi_810: 41/41 B1 + 92/92 B2 + 95/95 B3 + 59/59 B4 + 86/86 B5 + 77/77 B6 + 78/78 B7 + 57/57 B8 + 73/73 B9 + 50/50 B10 + 78/78 B11 complete + SUG-20261219-7380 verified.")
 
 
 def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
@@ -774,7 +830,9 @@ def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
         619, 622, 623, 624, 625, 631, 636, 639, 640, 641, 645, 649, 650, 651, 652, 658,
         661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674,
         679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689,
-        694, 695, 696, 699, 705, 708, 709, 810,
+        694, 695, 696, 699, 705, 708,
+        711, 712, 713, 714, 715, 716, 717, 718, 719, 720, 721, 722, 723, 724, 725, 726, 727,
+        728, 734, 735, 736, 743, 746, 749, 752, 753, 754, 761, 770, 771, 775, 778, 784, 785, 786, 787, 810,
     ):
         assert str(indep) not in gm["byMemberIssue"], f"Independent/pending [{indep}] unexpectedly mapped!"
 
