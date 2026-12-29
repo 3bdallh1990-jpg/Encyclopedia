@@ -1789,7 +1789,7 @@
         >→ السابق${prevMeta ? `: ${esc(shortShuruhTitle(prevMeta))}` : ''}</button>
         <div class="flex items-center gap-1.5 flex-wrap">
           <button type="button" onclick="window.showShuruhRoadmapView()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">خريطة الأبواب</button>
-          <button type="button" onclick="window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true })" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 cursor-pointer">فتح في الشرح الموحّد ↗</button>
+          <button type="button" onclick="window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true })" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 cursor-pointer">فتح في الشرح الكبير (الشرح الموحّد) ↗</button>
           <input
             type="number"
             min="1"
@@ -1828,7 +1828,7 @@
       const axisFilterBar = isGrouped ? `
         <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/65 p-3 space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-xs font-extrabold text-[var(--primary)]">محاور المسألة الموحّدة (متسقة مع تطور المسائل والشرح الموحّد):</span>
+            <span class="text-xs font-extrabold text-[var(--primary)]">محاور المسألة الموحّدة (متسقة مع تطور المسائل والشرح الكبير / الموحّد):</span>
             <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">جميع المقاطع والحواشي محفوظة حرفياً</span>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية الشروح التسعة حسب المحور">
