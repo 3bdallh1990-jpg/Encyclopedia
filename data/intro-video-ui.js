@@ -1535,14 +1535,8 @@
 
     mount.innerHTML = `
       <div class="iv-header">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full tint-primary border text-[var(--primary)] text-[11px] font-bold">الفيديو التعريفي المحدّث</span>
-            <span class="px-2 py-0.5 rounded-full tint-warning border text-[var(--warning)] text-[11px] font-bold">٦ فصول • تعليق فصيح • بدون موسيقى</span>
-          </div>
-          <h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">جولة سريعة في موسوعة الأصول الحنبلية</h2>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap text-[11px] text-[var(--muted-foreground)] font-semibold">
+        <h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">جولة سريعة في موسوعة الأصول الحنبلية</h2>
+        <div class="flex items-center justify-center gap-2 flex-wrap text-[11px] text-[var(--muted-foreground)] font-semibold">
           <span>نص مصاحب متزامن</span>
           <a href="${DRIVE_HD_URL}" target="_blank" rel="noopener" class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary)] font-bold transition whitespace-nowrap">نسخة 1080p (Google Drive) ↗</a>
         </div>
