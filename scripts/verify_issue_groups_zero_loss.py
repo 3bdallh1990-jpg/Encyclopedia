@@ -27,6 +27,7 @@ BATCH_BASELINES = {
     "3-a": "3ee9ff5",
     "3-b": "65cfa77",
     "4-a": "1bb60a0",
+    "4-b": "7519b7b",
 }
 
 
@@ -142,13 +143,23 @@ def verify_tatawwur_groups(active_groups: list[dict[str, Any]]) -> None:
             f"tt[102] external ref not updated to [99-100]:ax1: {refs_102}"
         )
 
-    # Book 3 Batch 4-a invariants: 14 pending & 15 independent issues untouched
+    # Book 3 Batch 4-a & 4-b invariants: 25 pending & 29 independent issues untouched + [217]->[215-216]:ax1
     if "data/tatawwur_810/book_03.js" in cache_cur:
         tw_b3 = cache_cur["data/tatawwur_810/book_03.js"]
-        for pend in (135, 136, 137, 139, 140, 154, 159, 167, 168, 169, 172, 173, 174, 176):
+        for pend in (
+            135, 136, 137, 139, 140, 154, 159, 167, 168, 169, 172, 173, 174, 176,
+            197, 203, 207, 210, 211, 212, 220, 221, 223, 226, 228,
+        ):
             assert not tw_b3[str(pend)].get("merged_into") and not tw_b3[str(pend)].get("group_id")
-        for indep in (134, 138, 141, 144, 147, 148, 149, 150, 153, 157, 158, 166, 175, 177, 180):
+        for indep in (
+            134, 138, 141, 144, 147, 148, 149, 150, 153, 157, 158, 166, 175, 177, 180,
+            189, 196, 204, 205, 206, 208, 209, 213, 214, 217, 218, 219, 222, 227,
+        ):
             assert not tw_b3[str(indep)].get("merged_into") and not tw_b3[str(indep)].get("group_id")
+        refs_217 = tw_b3["217"].get("linked_witness_refs") or []
+        assert any(str(r.get("primary_key")) == "215" and int(r.get("primary_axis_index") or 0) == 1 for r in refs_217), (
+            f"tt[217] external ref not updated to [215-216]:ax1: {refs_217}"
+        )
 
     # Verify tatawwur manifest lists all active groups
     m_win = eval_js_string((ROOT / "data/tatawwur_810/manifest.js").read_text(encoding="utf-8"))
@@ -301,10 +312,21 @@ def verify_shuruh_groups(active_groups: list[dict[str, Any]]) -> None:
     if "data/shuruh_810/book_03.js" in cache_cur:
         sh_b3 = cache_cur["data/shuruh_810/book_03.js"]
         b3_fns = check_book_footnotes(sh_b3, 134, 228)
+        assert b3_fns == 2762, f"Expected 2762 Book 3 footnotes, got {b3_fns}"
         t170 = sh_b3["170"]["tahbir"]["text"]
         assert "لو كنى الشارع" not in t170 and "[ج2 / ص 946]\nقوله: (فصل) (الحرام: ضد الواجب)." in t170
         assert sh_b3["170"]["tahbir"]["pageCitation"].startswith("ج 2، ص 946–948")
-        b3_msg = f", Book 3 footnotes balanced {b3_fns}/{b3_fns}, [170].tahbir trim PASS"
+        t218 = sh_b3["218"]["tahbir"]["text"]
+        assert "الجائز لغة العابر" not in t218 and t218.startswith("[ج3 / ص 1129]\nقوله: (فصل{{FN:1}})")
+        assert sh_b3["218"]["tahbir"]["pageCitation"] == "ج 3، ص 1129–1130"
+        assert len(sh_b3["218"]["tahbir"].get("footnotes") or []) == 8
+        for k_az in ("213", "217"):
+            t_az = sh_b3[k_az]["ithaf"]["text"]
+            assert "الإعادة فعل الشيء" not in t_az and t_az.startswith("[ج2 / ص 264]\nالعزيمة والرخصة")
+        t209 = sh_b3["209"]["ithaf"]["text"]
+        assert "المحكم والمتشابه" not in t209 and "حقو قالطيع" not in t209
+        assert sh_b3["209"]["ithaf"]["pageCitation"] == "ج 2، ص 234–243؛ ج 5، ص 332–336"
+        b3_msg = f", Book 3 footnotes balanced {b3_fns}/{b3_fns}, [170]/[218].tahbir + [209]/[213]/[217].ithaf trims PASS"
 
     # Verify shuruh manifest lists all active groups
     sm_win = eval_js_string((ROOT / "data/shuruh_810/manifest.js").read_text(encoding="utf-8"))
@@ -330,10 +352,12 @@ def verify_mutairi_and_fixes() -> None:
         rec = b2.get(str(n))
         assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
 
-    b3 = eval_js_string((ROOT / "data/mutairi_810/bundles/book_03.js").read_text(encoding="utf-8"))["MUTAIRI_810_DATA"]
-    for n in range(134, 183):
+    b3_txt = (ROOT / "data/mutairi_810/bundles/book_03.js").read_text(encoding="utf-8")
+    b3 = eval_js_string(b3_txt)["MUTAIRI_810_DATA"]
+    for n in range(134, 229):
         rec = b3.get(str(n))
         assert rec and rec.get("sharh_status") == "complete" and str(rec.get("matn_text") or "").strip()
+    assert "هذه الجزئية" not in b3_txt
 
     for rel in ["data/mutairi_810/issues/issue_141.json", "data/mutairi_810/bundles/book_03.js"]:
         txt = (ROOT / rel).read_text(encoding="utf-8")
@@ -345,7 +369,7 @@ def verify_mutairi_and_fixes() -> None:
     b1_txt = (ROOT / "data/mutairi_810/bundles/book_01.js").read_text(encoding="utf-8")
     assert "للابتداءً" not in b1_txt and "هذه الجزئية" not in b1_txt
 
-    print("[PASS] mutairi_810: 41/41 Book 1 + 92/92 Book 2 + 49/49 Book 3 (Batch 4-a) complete + SUG-20261219-7380 verified.")
+    print("[PASS] mutairi_810: 41/41 Book 1 + 92/92 Book 2 + 95/95 Book 3 complete + SUG-20261219-7380 verified.")
 
 
 def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
@@ -366,7 +390,9 @@ def verify_groups_map_js(active_groups: list[dict[str, Any]]) -> None:
         12, 29, 30, 31, 32, 35, 36, 39, 40, 41,
         42, 56, 63, 64, 68, 73, 77,
         92, 101, 102, 107, 108, 109, 117, 121, 129, 133,
-        134, 135, 138, 141, 144, 147, 148, 149, 150, 153, 154, 157, 158, 166, 175, 177, 180, 183, 810,
+        134, 135, 138, 141, 144, 147, 148, 149, 150, 153, 154, 157, 158, 166, 175, 177, 180,
+        189, 196, 197, 203, 204, 205, 206, 207, 208, 209, 210, 213, 214, 217, 218, 219, 222, 227, 228,
+        229, 810,
     ):
         assert str(indep) not in gm["byMemberIssue"], f"Independent/pending [{indep}] unexpectedly mapped!"
 
