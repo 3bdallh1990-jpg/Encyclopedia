@@ -1,6 +1,6 @@
 {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "updated_at": "2026-12-29",
   "policy": {
     "rule_id": "METH-NO-OVERFRAGMENTATION-01",
@@ -4066,6 +4066,557 @@
           ],
           "range_label": "[400]",
           "expected_tatawwur_entries": 10
+        }
+      ]
+    },
+    {
+      "group_id": "grp_402_404",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 402,
+      "primary_key": "402",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 4,
+      "chapter_title": "باب في العموم والخصوص",
+      "issue_numbers": [
+        402,
+        403,
+        404
+      ],
+      "display_range": "[402–404]",
+      "title": "تعريف «العام» وجريان العموم في المجاز وتعريف «الخاص»",
+      "short_title": "تعريف العام والمجاز والخاص",
+      "mutairi_marginal_title": "تعريف «العام» اصطلاحًا • كون العام مجازًا (جريان العموم في المجاز) • تعريف «الخاص» اصطلاحًا",
+      "printed_pages": [
+        143
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف «العام» اصطلاحاً",
+          "issues": [
+            402
+          ],
+          "range_label": "[402]",
+          "expected_tatawwur_entries": 16
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جريان العموم في المجاز",
+          "issues": [
+            403
+          ],
+          "range_label": "[403]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "تعريف «الخاص» اصطلاحاً",
+          "issues": [
+            404
+          ],
+          "range_label": "[404]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_407_408",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 407,
+      "primary_key": "407",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 4,
+      "chapter_title": "باب في العموم والخصوص",
+      "issue_numbers": [
+        407,
+        408
+      ],
+      "display_range": "[407–408]",
+      "title": "كون العموم من عوارض الألفاظ وثبوت صيغة تخصه حقيقةً",
+      "short_title": "العموم في الألفاظ وصيغته",
+      "mutairi_marginal_title": "كون العموم من عوارض الألفاظ حقيقةً ومن عوارض المعاني في قولٍ • ثبوت صيغة تخص العموم حقيقةً فيه ومجازًا في الخصوص",
+      "printed_pages": [
+        144
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "كون العموم من عوارض الألفاظ حقيقةً ومن عوارض المعاني مجازاً",
+          "issues": [
+            407
+          ],
+          "range_label": "[407]",
+          "expected_tatawwur_entries": 20
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "ثبوت صيغة تخص العموم حقيقةً فيه ومجازاً في الخصوص",
+          "issues": [
+            408
+          ],
+          "range_label": "[408]",
+          "expected_tatawwur_entries": 8
+        }
+      ]
+    },
+    {
+      "group_id": "grp_413_414",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 413,
+      "primary_key": "413",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 4,
+      "chapter_title": "باب في العموم والخصوص",
+      "issue_numbers": [
+        413,
+        414
+      ],
+      "display_range": "[413–414]",
+      "title": "حكم الجمع المنكّر غير المضاف وحمله على أقل الجمع (ثلاثة)",
+      "short_title": "الجمع المنكر وأقل الجمع",
+      "mutairi_marginal_title": "عدم عموم الجمع المنكَّر غير المضاف • حمل الجمع المنكر على أقل الجمع وأنه ثلاثةٌ حقيقةً",
+      "printed_pages": [
+        148
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "عدم عموم الجمع المنكّر غير المضاف",
+          "issues": [
+            413
+          ],
+          "range_label": "[413]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "حمل الجمع المنكّر على أقل الجمع وأنه ثلاثةٌ حقيقةً",
+          "issues": [
+            414
+          ],
+          "range_label": "[414]",
+          "expected_tatawwur_entries": 15
+        }
+      ]
+    },
+    {
+      "group_id": "grp_415_416",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 415,
+      "primary_key": "415",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 4,
+      "chapter_title": "باب في العموم والخصوص",
+      "issue_numbers": [
+        415,
+        416
+      ],
+      "display_range": "[415–416]",
+      "title": "المستثنيات مما يُحمل على أقل الجمع وأقل الجماعة في غير الصلاة",
+      "short_title": "مستثنيات أقل الجمع وأقل الجماعة",
+      "mutairi_marginal_title": "المستثنيات مما يُحمل على أقل الجمع • أقل الجماعة في غير الصلاة ثلاثةٌ",
+      "printed_pages": [
+        148
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "المستثنيات مما يُحمل على أقل الجمع",
+          "issues": [
+            415
+          ],
+          "range_label": "[415]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "أقل الجماعة في غير الصلاة ثلاثةٌ",
+          "issues": [
+            416
+          ],
+          "range_label": "[416]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_421_422",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 421,
+      "primary_key": "421",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 5,
+      "chapter_title": "فصل في العام المخصوص والعام الذي أريد به الخصوص",
+      "issue_numbers": [
+        421,
+        422
+      ],
+      "display_range": "[421–422]",
+      "title": "ورود العام على سبب خاص وأقسام الجواب وقطعية دخول صورة السبب",
+      "short_title": "العام الوارد على سبب خاص وصورة السبب",
+      "mutairi_marginal_title": "أقسام جواب الشارع عن السؤال وحكم ورود العام على سبب خاص بلا سؤال • قطعية دخول صورة السبب وعدم تخصيصها بالاجتهاد",
+      "printed_pages": [
+        149,
+        150
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "أقسام جواب الشارع عن السؤال وحكم ورود العام على سبب خاص",
+          "issues": [
+            421
+          ],
+          "range_label": "[421]",
+          "expected_tatawwur_entries": 37
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "قطعية دخول صورة السبب وعدم تخصيصها بالاجتهاد",
+          "issues": [
+            422
+          ],
+          "range_label": "[422]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_426_427",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 426,
+      "primary_key": "426",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 6,
+      "chapter_title": "باب في العموم والخصوص — فصل",
+      "issue_numbers": [
+        426,
+        427
+      ],
+      "display_range": "[426–427]",
+      "title": "عموم الفعل المتعدي المحذوف مفعوله وتخصيص العموم بالنية",
+      "short_title": "الفعل المتعدي وتخصيص العموم بالنية",
+      "mutairi_marginal_title": "عموم الفعل المتعدي المحذوف مفعوله في مفعولاته ومكانه وزمانه وقبول التخصيص فيه باطنًا • قبول تخصيص العموم بالنية مطلقًا إذا ذُكر المفعول العام (مثل: لا آكل لحمًا)",
+      "printed_pages": [
+        151
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "عموم الفعل المتعدي المحذوف مفعوله في مفعولاته",
+          "issues": [
+            426
+          ],
+          "range_label": "[426]",
+          "expected_tatawwur_entries": 11
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "قبول تخصيص العموم بالنية مطلقاً إذا ذُكر المفعول",
+          "issues": [
+            427
+          ],
+          "range_label": "[427]",
+          "expected_tatawwur_entries": 4
+        }
+      ]
+    },
+    {
+      "group_id": "grp_431_433",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 431,
+      "primary_key": "431",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 7,
+      "chapter_title": "فصل في عموم أفعال النبي ﷺ",
+      "issue_numbers": [
+        431,
+        432,
+        433
+      ],
+      "display_range": "[431–433]",
+      "title": "عموم أفعال النبي ﷺ وإفادة «كان» للتكرار ودخول الأمة في فعله ﷺ",
+      "short_title": "عموم فعل النبي ﷺ ودلالة «كان»",
+      "mutairi_marginal_title": "عدم عموم فعل النبي ﷺ لأقسامه وجهاته وتطبيقه في حديث الجمع في السفر • إفادة لفظة «كَانَ» لدوام الفعل وتكراره • عدم دخول الأمة في فعله ﷺ إلا بدليل قول أو قرينة تأسٍّ أو قياس",
+      "printed_pages": [
+        153
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "عدم عموم فعل النبي ﷺ لأقسامه وجهاته",
+          "issues": [
+            431
+          ],
+          "range_label": "[431]",
+          "expected_tatawwur_entries": 25
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "إفادة لفظة «كان» لدوام الفعل وتكراره",
+          "issues": [
+            432
+          ],
+          "range_label": "[432]",
+          "expected_tatawwur_entries": 7
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم دخول الأمة في فعله ﷺ إلا بدليل",
+          "issues": [
+            433
+          ],
+          "range_label": "[433]",
+          "expected_tatawwur_entries": 7
+        }
+      ]
+    },
+    {
+      "group_id": "grp_436_440",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 436,
+      "primary_key": "436",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 9,
+      "chapter_title": "فصل في ألفاظ العام",
+      "issue_numbers": [
+        436,
+        437,
+        438,
+        439,
+        440
+      ],
+      "display_range": "[436–440]",
+      "title": "دخول النساء في ألفاظ الرجال وجمع المذكر السالم و«إخوة» و«مَنْ» الشرطية",
+      "short_title": "دخول النساء في صيغ الذكور",
+      "mutairi_marginal_title": "عدم شمول الألفاظ الخاصة بالرجال للنساء وبالعكس • شمول نحو «النَّاسِ» و«القَوْمِ» للرجال والنساء جميعًا • دخول النساء تبعًا في جمع المذكر السالم وضمير الذكور • شمول لفظَي «إخوة» و«عمومة» للذكر والأنثى • شمول «مَنْ» الشرطية للمؤنث",
+      "printed_pages": [
+        155
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "عدم شمول الألفاظ الخاصة بالرجال للنساء وبالعكس",
+          "issues": [
+            436
+          ],
+          "range_label": "[436]",
+          "expected_tatawwur_entries": 20
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "شمول نحو «الناس» و«القوم» للرجال والنساء",
+          "issues": [
+            437
+          ],
+          "range_label": "[437]",
+          "expected_tatawwur_entries": 9
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "دخول النساء تبعاً في جمع المذكر السالم وضميره",
+          "issues": [
+            438
+          ],
+          "range_label": "[438]",
+          "expected_tatawwur_entries": 22
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "شمول لفظَي «إخوة» و«عمومة» للذكر والأنثى",
+          "issues": [
+            439
+          ],
+          "range_label": "[439]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 5,
+          "id": "axis_5",
+          "title": "شمول «مَنْ» الشرطية للمؤنث",
+          "issues": [
+            440
+          ],
+          "range_label": "[440]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_441_443",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 441,
+      "primary_key": "441",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 9,
+      "chapter_title": "فصل في ألفاظ العام",
+      "issue_numbers": [
+        441,
+        442,
+        443
+      ],
+      "display_range": "[441–443]",
+      "title": "دخول العبد والمبعّض والكفار في خطاب العام وحكم خطاب ﴿يا أهل الكتاب﴾",
+      "short_title": "دخول العبيد والكفار في العام",
+      "mutairi_marginal_title": "دخول العبد والمبعَّض في «الناس» و«المؤمنون» ونحوهما • دخول الكفار في «الناس» ونحوه إلا مع قرينة • عدم شمول خطاب ﴿يا أهل الكتاب﴾ لأمة محمد ﷺ",
+      "printed_pages": [
+        155
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "دخول العبد والمبعّض في «الناس» و«المؤمنون» ونحوهما",
+          "issues": [
+            441
+          ],
+          "range_label": "[441]",
+          "expected_tatawwur_entries": 15
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "دخول الكفار في «الناس» ونحوه إلا مع قرينة",
+          "issues": [
+            442
+          ],
+          "range_label": "[442]",
+          "expected_tatawwur_entries": 3
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "عدم شمول خطاب ﴿يا أهل الكتاب﴾ لأمة محمد ﷺ",
+          "issues": [
+            443
+          ],
+          "range_label": "[443]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_444_445",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 444,
+      "primary_key": "444",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 9,
+      "chapter_title": "فصل في ألفاظ العام",
+      "issue_numbers": [
+        444,
+        445
+      ],
+      "display_range": "[444–445]",
+      "title": "دخول النبي ﷺ في عموم الخطاب وعموم الخطاب الشفاهي للغائب والمعدوم",
+      "short_title": "دخول النبي ﷺ والغائب في الخطاب العام",
+      "mutairi_marginal_title": "دخول النبي ﷺ في عموم ﴿يا أيها الناس﴾ و﴿يا عبادي﴾ حيث لا قرينة • عموم الخطاب الشفاهي للغائب والمعدوم إذا وُجد وكُلِّف لغةً",
+      "printed_pages": [
+        155
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "دخول النبي ﷺ في عموم ﴿يا أيها الناس﴾ و﴿يا عبادي﴾",
+          "issues": [
+            444
+          ],
+          "range_label": "[444]",
+          "expected_tatawwur_entries": 14
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عموم الخطاب الشفاهي للغائب والمعدوم إذا وُجد وكُلّف",
+          "issues": [
+            445
+          ],
+          "range_label": "[445]",
+          "expected_tatawwur_entries": 8
+        }
+      ]
+    },
+    {
+      "group_id": "grp_449_450",
+      "status": "active",
+      "batch": "7-b",
+      "primary_issue": 449,
+      "primary_key": "449",
+      "book_index": 6,
+      "book_title": "الأمر والنهي والعموم والخصوص",
+      "chapter_index": 10,
+      "chapter_title": "فصل في دلالة الاقتران",
+      "issue_numbers": [
+        449,
+        450
+      ],
+      "display_range": "[449–450]",
+      "title": "حكم دلالة الاقتران وعدم لزوم الإضمار في المعطوف عليه تبعاً للمعطوف",
+      "short_title": "دلالة الاقتران والإضمار في المعطوف",
+      "mutairi_marginal_title": "حكم دلالة الاقتران في اللفظ على التسوية في الحكم • عدم لزوم إضمار الشيء في المعطوف عليه تبعًا لإضماره في المعطوف",
+      "printed_pages": [
+        156
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "حكم دلالة الاقتران في اللفظ على التسوية في الحكم",
+          "issues": [
+            449
+          ],
+          "range_label": "[449]",
+          "expected_tatawwur_entries": 11
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم لزوم إضمار الشيء في المعطوف عليه تبعاً للمعطوف",
+          "issues": [
+            450
+          ],
+          "range_label": "[450]",
+          "expected_tatawwur_entries": 2
         }
       ]
     }
