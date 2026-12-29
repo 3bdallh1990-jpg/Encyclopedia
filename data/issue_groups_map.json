@@ -1,6 +1,6 @@
 {
   "schema": "encyclopedia_issue_groups_v1",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "updated_at": "2026-12-29",
   "policy": {
     "rule_id": "METH-NO-OVERFRAGMENTATION-01",
@@ -4617,6 +4617,449 @@
           ],
           "range_label": "[450]",
           "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_451_453",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 451,
+      "primary_key": "451",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 1,
+      "chapter_title": "باب في بيان التخصيص والمخصص",
+      "issue_numbers": [
+        451,
+        452,
+        453
+      ],
+      "display_range": "[451–453]",
+      "title": "تعريف التخصيص وإطلاقاته وحكم جوازه مطلقاً إلى بقاء واحد",
+      "short_title": "تعريف التخصيص وإطلاقاته وجوازه",
+      "mutairi_marginal_title": "حد التخصيص • من إطلاقات التخصيص والعام • ما يجوز في التخصيص",
+      "printed_pages": [
+        157
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "تعريف التخصيص اصطلاحًا",
+          "issues": [
+            451
+          ],
+          "range_label": "[451]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "من إطلاقات التخصيص والعام على غير حقيقتهما الاصطلاحية",
+          "issues": [
+            452
+          ],
+          "range_label": "[452]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "جواز التخصيص مطلقًا ولو لمؤكَّد وإلى بقاء واحد",
+          "issues": [
+            453
+          ],
+          "range_label": "[453]",
+          "expected_tatawwur_entries": 16
+        }
+      ]
+    },
+    {
+      "group_id": "grp_455_457",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 455,
+      "primary_key": "455",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 1,
+      "chapter_title": "باب في بيان التخصيص والمخصص",
+      "issue_numbers": [
+        455,
+        456,
+        457
+      ],
+      "display_range": "[455–457]",
+      "title": "إطلاقات المخصِّص وأقسامه المتصلة والمنفصلة وتعريف الاستثناء المتصل",
+      "short_title": "إطلاقات المخصِّص وأقسامه وتعريف الاستثناء",
+      "mutairi_marginal_title": "إطلاقات المخصص • المخصص نوعان: أ. المخصصات المنفصلة / ب. المخصصات المتصلة: وهي أقسام: القسم الأول: استثناء متصل • تعريف الاستثناء المتصل",
+      "printed_pages": [
+        157,
+        158
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "إطلاقات المخصِّص حقيقةً ومجازًا",
+          "issues": [
+            455
+          ],
+          "range_label": "[455]",
+          "expected_tatawwur_entries": 13
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "انقسام المخصِّص إلى منفصل ومتصل وبيان أول أقسامهما",
+          "issues": [
+            456
+          ],
+          "range_label": "[456]",
+          "expected_tatawwur_entries": 19
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "تعريف الاستثناء المتصل اصطلاحًا",
+          "issues": [
+            457
+          ],
+          "range_label": "[457]",
+          "expected_tatawwur_entries": 6
+        }
+      ]
+    },
+    {
+      "group_id": "grp_458_459",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 458,
+      "primary_key": "458",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 1,
+      "chapter_title": "باب في بيان التخصيص والمخصص",
+      "issue_numbers": [
+        458,
+        459
+      ],
+      "display_range": "[458–459]",
+      "title": "ما لا يصح الاستثناء المتصل منه وتقدير الدلالة في الاستثناء من العدد ووظيفة «إلا»",
+      "short_title": "المستثنى منه وتقدير دلالة «إلا»",
+      "mutairi_marginal_title": "ما لا يصح الاستثناء منه • تقدير الدلالة في الاستثناء",
+      "printed_pages": [
+        158
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "ما لا يصح الاستثناء المتصل منه (النكرة وغير الجنس)",
+          "issues": [
+            458
+          ],
+          "range_label": "[458]",
+          "expected_tatawwur_entries": 20
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "تقدير الدلالة في الاستثناء من العدد ووظيفة «إلا»",
+          "issues": [
+            459
+          ],
+          "range_label": "[459]",
+          "expected_tatawwur_entries": 8
+        }
+      ]
+    },
+    {
+      "group_id": "grp_460_461",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 460,
+      "primary_key": "460",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 1,
+      "chapter_title": "باب في بيان التخصيص والمخصص",
+      "issue_numbers": [
+        460,
+        461
+      ],
+      "display_range": "[460–461]",
+      "title": "شروط صحة الاستثناء المتصل وعدم اشتراط تأخره عن المستثنى منه",
+      "short_title": "شروط الاستثناء وتقديمه على المستثنى منه",
+      "mutairi_marginal_title": "شروط الاستثناء • عدم اشتراط تأخر الاستثناء عن المستثنى منه",
+      "printed_pages": [
+        158,
+        159
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "شروط صحة الاستثناء (الاتصال المعتاد، والنية، والنطق)",
+          "issues": [
+            460
+          ],
+          "range_label": "[460]",
+          "expected_tatawwur_entries": 38
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "عدم اشتراط تأخر الاستثناء عن المستثنى منه",
+          "issues": [
+            461
+          ],
+          "range_label": "[461]",
+          "expected_tatawwur_entries": 2
+        }
+      ]
+    },
+    {
+      "group_id": "grp_469_473",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 469,
+      "primary_key": "469",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 2,
+      "chapter_title": "فصل في التخصيص بالشرط",
+      "issue_numbers": [
+        469,
+        470,
+        471,
+        472,
+        473
+      ],
+      "display_range": "[469–473]",
+      "title": "التخصيص بالشرط اللغوي وحقيقته وأقسامه التسعة وحكم تقدمه على الجزاء",
+      "short_title": "التخصيص بالشرط اللغوي وأقسامه وتقدمه",
+      "mutairi_marginal_title": "القسم الثاني من المخصص المتصل: الشرط • المراد بالشرط المخصص هنا هو الشرط اللغوي • حقيقة التخصيص بالشرط اللغوي • تقسيم الشرط والمشروط باعتبار الاتحاد والتعدد • الشرط متقدم في الطبع فيقدم في الوضع",
+      "printed_pages": [
+        161
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "القسم الثاني من المخصِّص المتصل: الشرط",
+          "issues": [
+            469
+          ],
+          "range_label": "[469]",
+          "expected_tatawwur_entries": 8
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "اختصاص الشرط اللغوي بالتخصيص",
+          "issues": [
+            470
+          ],
+          "range_label": "[470]",
+          "expected_tatawwur_entries": 1
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "حقيقة التخصيص بالشرط اللغوي",
+          "issues": [
+            471
+          ],
+          "range_label": "[471]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "أقسام الشرط والمشروط باعتبار الاتحاد والتعدد (الأقسام التسعة)",
+          "issues": [
+            472
+          ],
+          "range_label": "[472]",
+          "expected_tatawwur_entries": 4
+        },
+        {
+          "axis_index": 5,
+          "id": "axis_5",
+          "title": "تقدم الشرط على الجزاء لفظًا وتوجيه ما ظاهره تأخر الشرط",
+          "issues": [
+            473
+          ],
+          "range_label": "[473]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_474_476",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 474,
+      "primary_key": "474",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 2,
+      "chapter_title": "فصل في التخصيص بالشرط",
+      "issue_numbers": [
+        474,
+        475,
+        476
+      ],
+      "display_range": "[474–476]",
+      "title": "أحكام الشرط في إخراج الأكثر والاتصال وتعقب الجمل ووقت حصول المعلَّق",
+      "short_title": "أحكام إخراج الأكثر بالشرط وتعقبه ووقته",
+      "mutairi_marginal_title": "مقدار المخصص بالشرط • الشرط كالاستثناء في مسألتي الاتصال والتعقب • يحصل المُعلَّق على شرط والعقد عقبهما لا معهما",
+      "printed_pages": [
+        161,
+        162
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "صحة إخراج الأكثر بالشرط",
+          "issues": [
+            474
+          ],
+          "range_label": "[474]",
+          "expected_tatawwur_entries": 11
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "الشرط كالاستثناء في الاتصال بالمشروط وتعقب الجمل المتعاطفة",
+          "issues": [
+            475
+          ],
+          "range_label": "[475]",
+          "expected_tatawwur_entries": 5
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "وقت حصول المعلَّق على الشرط والعقد",
+          "issues": [
+            476
+          ],
+          "range_label": "[476]",
+          "expected_tatawwur_entries": 5
+        }
+      ]
+    },
+    {
+      "group_id": "grp_478_481",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 478,
+      "primary_key": "478",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 3,
+      "chapter_title": "فصل في التخصيص بالصفة",
+      "issue_numbers": [
+        478,
+        479,
+        480,
+        481
+      ],
+      "display_range": "[478–481]",
+      "title": "التخصيص بالغاية وحكم إخراج الأكثر ومخالفة ما بعدها وأقسامها التسعة",
+      "short_title": "التخصيص بالغاية وأحكامها وأقسامها",
+      "mutairi_marginal_title": "القسم الرابع من المخصص المتصل: الغاية / الغاية كالاستثناء في الاتصال والعود • مقدار المخصص بالغاية • التخصيص بالغاية إذا تقدمها عموم يشملها • الغاية والمغيا تسعة أقسام",
+      "printed_pages": [
+        163
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "القسم الرابع من المخصِّص المتصل: الغاية وحكمها في الاتصال والعود",
+          "issues": [
+            478
+          ],
+          "range_label": "[478]",
+          "expected_tatawwur_entries": 6
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "جواز إخراج الأكثر بالغاية",
+          "issues": [
+            479
+          ],
+          "range_label": "[479]",
+          "expected_tatawwur_entries": 2
+        },
+        {
+          "axis_index": 3,
+          "id": "axis_3",
+          "title": "مخالفة ما بعد الغاية لما قبلها واستثناء ما تقدمه عموم يشملها",
+          "issues": [
+            480
+          ],
+          "range_label": "[480]",
+          "expected_tatawwur_entries": 10
+        },
+        {
+          "axis_index": 4,
+          "id": "axis_4",
+          "title": "أقسام الغاية والمقيَّد بها باعتبار الاتحاد والتعدد",
+          "issues": [
+            481
+          ],
+          "range_label": "[481]",
+          "expected_tatawwur_entries": 3
+        }
+      ]
+    },
+    {
+      "group_id": "grp_487_488",
+      "status": "active",
+      "batch": "8-a",
+      "primary_issue": 487,
+      "primary_key": "487",
+      "book_index": 7,
+      "book_title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
+      "chapter_index": 4,
+      "chapter_title": "فصل في بعض المخصصات المنفصلة",
+      "issue_numbers": [
+        487,
+        488
+      ],
+      "display_range": "[487–488]",
+      "title": "تخصيص العموم وصرف الظاهر بالقياس وتطبيقه في حديث صلاة العصر ببني قريظة",
+      "short_title": "التخصيص بالقياس ومثاله في بني قريظة",
+      "mutairi_marginal_title": "صرف الظاهر إلى المحتمل المرجوح بالقياس • من أمثلة ما يرجع إلى تخصيص العموم بالقياس",
+      "printed_pages": [
+        166
+      ],
+      "axes": [
+        {
+          "axis_index": 1,
+          "id": "axis_1",
+          "title": "صرف الظاهر غير العام إلى المحتمل المرجوح بالقياس وكون المسألة ظنية",
+          "issues": [
+            487
+          ],
+          "range_label": "[487]",
+          "expected_tatawwur_entries": 15
+        },
+        {
+          "axis_index": 2,
+          "id": "axis_2",
+          "title": "مثال تخصيص العموم بالقياس من حديث صلاة العصر في بني قريظة",
+          "issues": [
+            488
+          ],
+          "range_label": "[488]",
+          "expected_tatawwur_entries": 9
         }
       ]
     }
