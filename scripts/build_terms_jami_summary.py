@@ -32,6 +32,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_JS = REPO_ROOT / "data" / "terms_sources.js"
 BATCH_DIR = Path("/tmp/jami_batches")
 PHASE6_DIR = Path("/tmp/jami_phase6")
+PHASE7_DIR = Path("/tmp/phase7")
+INDEX_HTML = REPO_ROOT / "index.html"
 PERSISTENT_JSON = REPO_ROOT / "reports" / "terms_audit" / "terms_jami_summary_source.json"
 OUT_JS = REPO_ROOT / "data" / "terms_jami_summary.js"
 
@@ -72,14 +74,24 @@ def clean_prose(text: str) -> str:
     return s.strip()
 
 
-def load_expected_ids() -> dict[str, list[str]]:
+def load_sources_map() -> dict[str, list[str]]:
     raw = SOURCES_JS.read_text(encoding="utf-8")
     data = json.loads(raw.split("window.TERMS_SOURCES_DATA = ", 1)[1].rstrip(";\n"))
-    return {tid: list(books.keys()) for tid, books in data["terms"].items()}
+    return {str(tid): list(books.keys()) for tid, books in data["terms"].items()}
+
+
+def load_site_term_ids() -> dict[str, str]:
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    m = re.search(r"const USUL_TERMS\s*=\s*(\[.*?\]);", html, re.S)
+    if not m:
+        raise RuntimeError("Could not locate USUL_TERMS in index.html")
+    terms = json.loads(m.group(1))
+    return {str(t["id"]): str(t["term"]) for t in terms}
 
 
 def main() -> int:
-    expected = load_expected_ids()
+    site_terms = load_site_term_ids()
+    sources_map = load_sources_map()
     merged: dict[str, dict[str, Any]] = {}
 
     if PERSISTENT_JSON.is_file():
@@ -97,47 +109,66 @@ def main() -> int:
             print("ERROR: No batch output files or persistent source JSON found.", file=sys.stderr)
             return 1
 
-    # Overlay Phase 6 recovered / expanded summaries if present
-    p6_files = sorted(PHASE6_DIR.glob("output_p6_*.json"))
-    if p6_files:
-        p6_count = 0
-        for pf in p6_files:
-            chunk = json.loads(pf.read_text(encoding="utf-8"))
-            if isinstance(chunk, list):
-                for item in chunk:
-                    tid = str(item["id"])
-                    merged[tid] = item
-                    p6_count += 1
-            elif isinstance(chunk, dict):
-                for k, v in chunk.items():
-                    merged[str(k)] = v
-                    p6_count += 1
-        print(f"Overlaid {p6_count} Phase 6 entries from {len(p6_files)} file(s) in {PHASE6_DIR}")
+    # Overlay Phase 6 & Phase 7 batches if present
+    for label, pattern_dir, glob_pat in [
+        ("Phase 6", PHASE6_DIR, "output_p6_*.json"),
+        ("Phase 7 (84 Shuruh)", PHASE7_DIR, "output_84_b*.json"),
+        ("Phase 7 (63 Appendix)", PHASE7_DIR, "output_63_b*.json"),
+    ]:
+        files = sorted(pattern_dir.glob(glob_pat)) if pattern_dir.is_dir() else []
+        if files:
+            cnt = 0
+            for pf in files:
+                chunk = json.loads(pf.read_text(encoding="utf-8"))
+                if isinstance(chunk, list):
+                    for item in chunk:
+                        merged[str(item["id"])] = item
+                        cnt += 1
+                elif isinstance(chunk, dict):
+                    for k, v in chunk.items():
+                        merged[str(k)] = v
+                        cnt += 1
+            print(f"Overlaid {cnt} {label} entries from {len(files)} file(s)")
 
-    missing = sorted(set(expected.keys()) - set(merged.keys()), key=int)
-    extra = sorted(set(merged.keys()) - set(expected.keys()), key=int)
+    expected_ids = set(site_terms.keys())
+    missing = sorted(expected_ids - set(merged.keys()), key=int)
+    extra = sorted(set(merged.keys()) - expected_ids, key=int)
     if missing:
         print(f"ERROR: Missing {len(missing)} term IDs: {missing[:20]}", file=sys.stderr)
         return 1
     if extra:
-        print(f"WARNING: Ignoring {len(extra)} extra IDs not in data/terms_sources.js: {extra[:10]}")
+        print(f"WARNING: Ignoring {len(extra)} extra IDs not in USUL_TERMS: {extra[:10]}")
 
     final_terms: dict[str, dict[str, Any]] = {}
     warnings: list[str] = []
     usage_single = 0
     usage_multi = 0
+    basis_shuruh = 0
+    basis_books = 0
 
-    for tid in sorted(expected.keys(), key=int):
+    for tid in sorted(expected_ids, key=int):
         rec = merged[tid]
-        title = str(rec.get("title", "")).strip()
+        title = str(rec.get("title") or site_terms[tid]).strip()
         p1 = clean_prose(rec.get("linguistic_and_terminological", ""))
         p2 = clean_prose(rec.get("general_meaning_and_examples", ""))
         p3 = clean_prose(rec.get("usages", ""))
+        book_keys = sources_map.get(tid, [])
+        basis = str(rec.get("basis") or "").strip()
+        if not basis:
+            basis = "الشروح التسعة والتحبير" if not book_keys else "كتب المصطلحات الثلاثة"
+        if not book_keys:
+            basis = "الشروح التسعة والتحبير"
+            basis_shuruh += 1
+        else:
+            basis = "كتب المصطلحات الثلاثة"
+            basis_books += 1
 
         if not title or len(p1) < 25 or len(p2) < 25 or len(p3) < 20:
             warnings.append(f"Term #{tid} ({title}) has short field: lens=({len(p1)}, {len(p2)}, {len(p3)})")
         if "|---" in p1 or "|---" in p2 or "|---" in p3:
             warnings.append(f"Term #{tid} ({title}) contains markdown table syntax!")
+        if re.search(r"[A-Za-z]", p1 + p2 + p3):
+            warnings.append(f"Term #{tid} ({title}) contains stray Latin chars!")
         if "إطلاق" not in p3 and "يطلق" not in p3 and "يُطلق" not in p3:
             warnings.append(f"Term #{tid} ({title}) usages field lacks explicit إطلاق wording")
 
@@ -148,7 +179,8 @@ def main() -> int:
 
         final_terms[tid] = {
             "title": title,
-            "sources": expected[tid],
+            "sources": book_keys,
+            "basis": basis,
             "def": p1,
             "meaning": p2,
             "usages": p3,
@@ -166,6 +198,7 @@ def main() -> int:
             {
                 tid: {
                     "title": v["title"],
+                    "basis": v["basis"],
                     "linguistic_and_terminological": v["def"],
                     "general_meaning_and_examples": v["meaning"],
                     "usages": v["usages"],
@@ -184,6 +217,8 @@ def main() -> int:
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "title": "الجامع للمصطلحات الأصولية",
             "totalEntries": len(final_terms),
+            "fromThreeBooksCount": basis_books,
+            "fromShuruhTahbirCount": basis_shuruh,
             "singleUsageCount": usage_single,
             "multiUsageCount": usage_multi,
         },
@@ -202,10 +237,12 @@ def main() -> int:
     print(
         f"\nSUCCESS: Built {OUT_JS} ({OUT_JS.stat().st_size:,} bytes, "
         f"{OUT_JS.stat().st_size / 1024:.1f} KB) with {len(final_terms)} verified Jami summaries "
-        f"(single-usage={usage_single}, multi-usage={usage_multi}, warnings={len(warnings)})."
+        f"(3-books={basis_books}, shuruh+tahbir={basis_shuruh}, "
+        f"single-usage={usage_single}, multi-usage={usage_multi}, warnings={len(warnings)})."
     )
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
