@@ -31,6 +31,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_JS = REPO_ROOT / "data" / "terms_sources.js"
 BATCH_DIR = Path("/tmp/jami_batches")
+PHASE6_DIR = Path("/tmp/jami_phase6")
 PERSISTENT_JSON = REPO_ROOT / "reports" / "terms_audit" / "terms_jami_summary_source.json"
 OUT_JS = REPO_ROOT / "data" / "terms_jami_summary.js"
 
@@ -81,19 +82,37 @@ def main() -> int:
     expected = load_expected_ids()
     merged: dict[str, dict[str, Any]] = {}
 
-    batch_files = sorted(BATCH_DIR.glob("output_batch_*.json"))
-    if batch_files:
-        for bf in batch_files:
-            chunk = json.loads(bf.read_text(encoding="utf-8"))
-            for k, v in chunk.items():
-                merged[str(k)] = v
-        print(f"Loaded {len(merged)} entries from {len(batch_files)} batch files in {BATCH_DIR}")
-    elif PERSISTENT_JSON.is_file():
-        merged = json.loads(PERSISTENT_JSON.read_text(encoding="utf-8"))
-        print(f"Loaded {len(merged)} entries from {PERSISTENT_JSON}")
+    if PERSISTENT_JSON.is_file():
+        merged = {str(k): v for k, v in json.loads(PERSISTENT_JSON.read_text(encoding="utf-8")).items()}
+        print(f"Loaded {len(merged)} base entries from {PERSISTENT_JSON}")
     else:
-        print("ERROR: No batch output files or persistent source JSON found.", file=sys.stderr)
-        return 1
+        batch_files = sorted(BATCH_DIR.glob("output_batch_*.json"))
+        if batch_files:
+            for bf in batch_files:
+                chunk = json.loads(bf.read_text(encoding="utf-8"))
+                for k, v in chunk.items():
+                    merged[str(k)] = v
+            print(f"Loaded {len(merged)} entries from {len(batch_files)} batch files in {BATCH_DIR}")
+        else:
+            print("ERROR: No batch output files or persistent source JSON found.", file=sys.stderr)
+            return 1
+
+    # Overlay Phase 6 recovered / expanded summaries if present
+    p6_files = sorted(PHASE6_DIR.glob("output_p6_*.json"))
+    if p6_files:
+        p6_count = 0
+        for pf in p6_files:
+            chunk = json.loads(pf.read_text(encoding="utf-8"))
+            if isinstance(chunk, list):
+                for item in chunk:
+                    tid = str(item["id"])
+                    merged[tid] = item
+                    p6_count += 1
+            elif isinstance(chunk, dict):
+                for k, v in chunk.items():
+                    merged[str(k)] = v
+                    p6_count += 1
+        print(f"Overlaid {p6_count} Phase 6 entries from {len(p6_files)} file(s) in {PHASE6_DIR}")
 
     missing = sorted(set(expected.keys()) - set(merged.keys()), key=int)
     extra = sorted(set(merged.keys()) - set(expected.keys()), key=int)

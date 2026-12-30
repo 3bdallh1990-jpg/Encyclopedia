@@ -5715,18 +5715,18 @@
     }
   ],
   "totalGlossaryTerms": 435,
-  "termsWithSources": 314,
-  "termsWithoutSources": 121,
+  "termsWithSources": 351,
+  "termsWithoutSources": 84,
   "countsByBook": {
-    "shamil": 197,
-    "sano": 247,
+    "shamil": 214,
+    "sano": 275,
     "nashaa": 126
   },
   "distribution": {
     "3_sources": 75,
-    "2_sources": 106,
-    "1_source": 133,
-    "0_sources": 121
+    "2_sources": 114,
+    "1_source": 162,
+    "0_sources": 84
   },
   "cleanedFalsePositives": [
     "74",
@@ -5738,5 +5738,44 @@
   "expandedShamilBlankPageCutoffs": [
     "49",
     "372"
+  ],
+  "phase6RecoveredTermIds": [
+    "21",
+    "24",
+    "40",
+    "53",
+    "54",
+    "74",
+    "76",
+    "83",
+    "86",
+    "94",
+    "100",
+    "102",
+    "107",
+    "109",
+    "110",
+    "112",
+    "114",
+    "152",
+    "194",
+    "212",
+    "231",
+    "243",
+    "248",
+    "251",
+    "253",
+    "260",
+    "269",
+    "272",
+    "294",
+    "330",
+    "360",
+    "361",
+    "374",
+    "398",
+    "403",
+    "406",
+    "407"
   ]
 }

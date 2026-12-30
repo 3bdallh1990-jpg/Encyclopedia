@@ -1,0 +1,568 @@
+{
+  "generatedAt": "2026-12-30T15:05:51.356385+00:00",
+  "before": {
+    "termsWithSources": 314,
+    "shamil": 197,
+    "sano": 247,
+    "nashaa": 126
+  },
+  "recoveredNewTerms": [
+    {
+      "id": 100,
+      "term": "إِلَى",
+      "book": "sano",
+      "heading": "إلى",
+      "pages": "ص 79–80",
+      "chars": 132,
+      "tag": "particle"
+    },
+    {
+      "id": 102,
+      "term": "فِي",
+      "book": "sano",
+      "heading": "في",
+      "pages": "ص 323–324",
+      "chars": 928,
+      "tag": "particle"
+    },
+    {
+      "id": 107,
+      "term": "بَلْ",
+      "book": "sano",
+      "heading": "بل",
+      "pages": "ص 105–106",
+      "chars": 682,
+      "tag": "particle"
+    },
+    {
+      "id": 109,
+      "term": "إِذَا",
+      "book": "sano",
+      "heading": "إذا",
+      "pages": "ص 47",
+      "chars": 90,
+      "tag": "particle"
+    },
+    {
+      "id": 110,
+      "term": "إِذْ",
+      "book": "sano",
+      "heading": "إذ",
+      "pages": "ص 47",
+      "chars": 114,
+      "tag": "particle"
+    },
+    {
+      "id": 21,
+      "term": "الدَّالُّ",
+      "book": "shamil",
+      "heading": "الدال (اشتقاقات الدليل)",
+      "pages": "ص 127",
+      "chars": 934,
+      "tag": "subentry"
+    },
+    {
+      "id": 24,
+      "term": "المُسْتَدَلُّ عَلَيْهِ وَبِهِ وَلَهُ",
+      "book": "sano",
+      "heading": "المستدل عليه",
+      "pages": "ص 405",
+      "chars": 240,
+      "tag": "subentry"
+    },
+    {
+      "id": 40,
+      "term": "الأَعَمُّ وَالأَخَصُّ مِنْ وَجْهٍ",
+      "book": "sano",
+      "heading": "العموم والخصوص من وجه",
+      "pages": "ص 301",
+      "chars": 689,
+      "tag": "synonym"
+    },
+    {
+      "id": 53,
+      "term": "الحَدُّ الحَقِيقِيُّ التَّامُّ",
+      "book": "shamil",
+      "heading": "الحد الحقيقي التام",
+      "pages": "ص 44",
+      "chars": 253,
+      "tag": "subentry"
+    },
+    {
+      "id": 53,
+      "term": "الحَدُّ الحَقِيقِيُّ التَّامُّ",
+      "book": "sano",
+      "heading": "الحد التام",
+      "pages": "ص 167",
+      "chars": 582,
+      "tag": "synonym"
+    },
+    {
+      "id": 54,
+      "term": "الحَدُّ الحَقِيقِيُّ النَّاقِصُ",
+      "book": "shamil",
+      "heading": "الحد الحقيقي الناقص",
+      "pages": "ص 44–45",
+      "chars": 220,
+      "tag": "subentry"
+    },
+    {
+      "id": 54,
+      "term": "الحَدُّ الحَقِيقِيُّ النَّاقِصُ",
+      "book": "sano",
+      "heading": "الحد الناقص",
+      "pages": "ص 168",
+      "chars": 397,
+      "tag": "synonym"
+    },
+    {
+      "id": 74,
+      "term": "العَلَمُ",
+      "book": "sano",
+      "heading": "العلم الشخصي",
+      "pages": "ص 293",
+      "chars": 104,
+      "tag": "exact"
+    },
+    {
+      "id": 76,
+      "term": "عَلَمُ الجِنْسِ",
+      "book": "sano",
+      "heading": "علم الجنس",
+      "pages": "ص 293",
+      "chars": 342,
+      "tag": "exact"
+    },
+    {
+      "id": 83,
+      "term": "الإِيمَانُ",
+      "book": "sano",
+      "heading": "الإيمان",
+      "pages": "ص 98",
+      "chars": 241,
+      "tag": "exact"
+    },
+    {
+      "id": 86,
+      "term": "مَجَازُ الإِسْنَادِ",
+      "book": "shamil",
+      "heading": "المجاز العقلي (مجاز الإسناد)",
+      "pages": "ص 585–586",
+      "chars": 635,
+      "tag": "synonym"
+    },
+    {
+      "id": 94,
+      "term": "المُشْتَقُّ",
+      "book": "shamil",
+      "heading": "الاسم المشتق",
+      "pages": "ص 555",
+      "chars": 227,
+      "tag": "subentry"
+    },
+    {
+      "id": 112,
+      "term": "الحُسْن والقُبْح",
+      "book": "sano",
+      "heading": "الحسن والقبح",
+      "pages": "ص 175–176، 326–327",
+      "chars": 2513,
+      "tag": "exact"
+    },
+    {
+      "id": 114,
+      "term": "الإلهام",
+      "book": "shamil",
+      "heading": "دلالة الإلهام",
+      "pages": "ص 805",
+      "chars": 1034,
+      "tag": "exact"
+    },
+    {
+      "id": 152,
+      "term": "السكران",
+      "book": "sano",
+      "heading": "السكر",
+      "pages": "ص 231",
+      "chars": 249,
+      "tag": "synonym"
+    },
+    {
+      "id": 194,
+      "term": "المعنعن",
+      "book": "sano",
+      "heading": "المعنعن",
+      "pages": "ص 421",
+      "chars": 514,
+      "tag": "exact"
+    },
+    {
+      "id": 212,
+      "term": "الالتماس",
+      "book": "sano",
+      "heading": "الالتماس",
+      "pages": "ص 80",
+      "chars": 291,
+      "tag": "exact"
+    },
+    {
+      "id": 231,
+      "term": "النهي عن متعدد",
+      "book": "shamil",
+      "heading": "النهي عن متعدد",
+      "pages": "ص 618–619",
+      "chars": 604,
+      "tag": "subentry"
+    },
+    {
+      "id": 243,
+      "term": "الجمع المنكّر",
+      "book": "sano",
+      "heading": "الجمع المنكر",
+      "pages": "ص 156",
+      "chars": 834,
+      "tag": "exact"
+    },
+    {
+      "id": 248,
+      "term": "المخصِّص المتصل",
+      "book": "shamil",
+      "heading": "المخصصات المتصلة",
+      "pages": "ص 634",
+      "chars": 660,
+      "tag": "subentry"
+    },
+    {
+      "id": 251,
+      "term": "الاستثناء المتصل",
+      "book": "sano",
+      "heading": "الاستثناء المتصل",
+      "pages": "ص 49",
+      "chars": 318,
+      "tag": "exact"
+    },
+    {
+      "id": 253,
+      "term": "الاستثناء المستغرق",
+      "book": "sano",
+      "heading": "الاستثناء المستغرق",
+      "pages": "ص 49",
+      "chars": 101,
+      "tag": "exact"
+    },
+    {
+      "id": 260,
+      "term": "العموم والخصوص من وجه",
+      "book": "sano",
+      "heading": "العموم والخصوص من وجه",
+      "pages": "ص 301",
+      "chars": 689,
+      "tag": "exact"
+    },
+    {
+      "id": 269,
+      "term": "التَّأْوِيلُ الصَّحِيح",
+      "book": "shamil",
+      "heading": "التأويل القريب (الصحيح)",
+      "pages": "ص 597",
+      "chars": 370,
+      "tag": "synonym"
+    },
+    {
+      "id": 269,
+      "term": "التَّأْوِيلُ الصَّحِيح",
+      "book": "sano",
+      "heading": "التأويل القريب",
+      "pages": "ص 115",
+      "chars": 996,
+      "tag": "synonym"
+    },
+    {
+      "id": 272,
+      "term": "التَّأْوِيلُ المُتَعَذَّر",
+      "book": "shamil",
+      "heading": "التأويل البعيد",
+      "pages": "ص 597",
+      "chars": 655,
+      "tag": "synonym"
+    },
+    {
+      "id": 272,
+      "term": "التَّأْوِيلُ المُتَعَذَّر",
+      "book": "sano",
+      "heading": "التأويل البعيد",
+      "pages": "ص 114",
+      "chars": 161,
+      "tag": "synonym"
+    },
+    {
+      "id": 294,
+      "term": "حَصْرُ المُبْتَدَأِ فِي الخَبَر",
+      "book": "shamil",
+      "heading": "حصر المبتدأ في الخبر",
+      "pages": "ص 654",
+      "chars": 606,
+      "tag": "exact"
+    },
+    {
+      "id": 330,
+      "term": "النص الظاهر",
+      "book": "shamil",
+      "heading": "النص الظاهر على العلة",
+      "pages": "ص 703–704",
+      "chars": 1280,
+      "tag": "exact"
+    },
+    {
+      "id": 360,
+      "term": "الكسر",
+      "book": "shamil",
+      "heading": "الكسر",
+      "pages": "ص 737",
+      "chars": 948,
+      "tag": "exact"
+    },
+    {
+      "id": 360,
+      "term": "الكسر",
+      "book": "sano",
+      "heading": "الكسر",
+      "pages": "ص 360–361",
+      "chars": 2013,
+      "tag": "exact"
+    },
+    {
+      "id": 361,
+      "term": "النقض المكسور",
+      "book": "shamil",
+      "heading": "الكسر (النقض المكسور)",
+      "pages": "ص 737",
+      "chars": 948,
+      "tag": "synonym"
+    },
+    {
+      "id": 361,
+      "term": "النقض المكسور",
+      "book": "sano",
+      "heading": "الكسر (النقض المكسور)",
+      "pages": "ص 360–361",
+      "chars": 2013,
+      "tag": "synonym"
+    },
+    {
+      "id": 374,
+      "term": "الفرض (في الجدل)",
+      "book": "sano",
+      "heading": "فرض في الدليل / الفرض والبناء",
+      "pages": "ص 313–314",
+      "chars": 1712,
+      "tag": "exact"
+    },
+    {
+      "id": 398,
+      "term": "المجتهد في مذهب إمامه",
+      "book": "shamil",
+      "heading": "المجتهد في المذهب",
+      "pages": "ص 663–664",
+      "chars": 264,
+      "tag": "exact"
+    },
+    {
+      "id": 403,
+      "term": "الوقف",
+      "book": "sano",
+      "heading": "التوقف",
+      "pages": "ص 150",
+      "chars": 279,
+      "tag": "synonym"
+    },
+    {
+      "id": 406,
+      "term": "المفتي",
+      "book": "sano",
+      "heading": "المفتي",
+      "pages": "ص 422",
+      "chars": 256,
+      "tag": "exact"
+    },
+    {
+      "id": 407,
+      "term": "المستفتي",
+      "book": "sano",
+      "heading": "المستفتي",
+      "pages": "ص 405",
+      "chars": 128,
+      "tag": "exact"
+    }
+  ],
+  "recoveredBookLinksOnExistingTerms": [
+    {
+      "id": 367,
+      "term": "الفرق",
+      "book": "sano",
+      "heading": "الفرق",
+      "pages": "ص 314–315",
+      "chars": 1577,
+      "tag": "exact"
+    },
+    {
+      "id": 205,
+      "term": "الأخذ بأقل ما قيل",
+      "book": "shamil",
+      "heading": "الأخذ بأقل ما قيل",
+      "pages": "ص 802–804",
+      "chars": 2805,
+      "tag": "missing_book_link"
+    },
+    {
+      "id": 329,
+      "term": "النص الصريح",
+      "book": "shamil",
+      "heading": "النص الصريح على العلة",
+      "pages": "ص 703",
+      "chars": 427,
+      "tag": "missing_book_link"
+    }
+  ],
+  "expandedShamilCutoffs": [
+    {
+      "id": 22,
+      "term": "الدَّلِيلُ",
+      "pages": "ص 121–135",
+      "oldChars": 135,
+      "newChars": 11148,
+      "note": "Expanded «الدليل» across blank separator p.122 (pp. 121–135)"
+    },
+    {
+      "id": 25,
+      "term": "النَّظَرُ",
+      "pages": "ص 163–167",
+      "oldChars": 132,
+      "newChars": 2626,
+      "note": "Expanded «النظر» across blank separator p.164 (pp. 163–167)"
+    },
+    {
+      "id": 38,
+      "term": "المُتَبَايِنَتَانِ",
+      "pages": "ص 559–560",
+      "oldChars": 137,
+      "newChars": 759,
+      "note": "Expanded «الألفاظ المتباينة» across page break p.559–560"
+    },
+    {
+      "id": 79,
+      "term": "المُتَبَايِنَةُ",
+      "pages": "ص 559–560",
+      "oldChars": 137,
+      "newChars": 759,
+      "note": "Expanded «المتباين» across page break p.559–560"
+    },
+    {
+      "id": 389,
+      "term": "المصالح المرسلة",
+      "pages": "ص 771–780",
+      "oldChars": 244,
+      "newChars": 8782,
+      "note": "Expanded «المصلحة المرسلة» across blank separator p.772 (pp. 771–780)"
+    },
+    {
+      "id": 391,
+      "term": "الاستقراء",
+      "pages": "ص 797–801",
+      "oldChars": 160,
+      "newChars": 3075,
+      "note": "Expanded «الاستقراء» across blank separator p.798 (pp. 797–801)"
+    },
+    {
+      "id": 396,
+      "term": "الاجتهاد",
+      "pages": "ص 811–815",
+      "oldChars": 286,
+      "newChars": 4807,
+      "note": "Expanded «الاجتهاد» across blank separator p.810 (pp. 811–815)"
+    }
+  ],
+  "trimmedBleeds": [
+    {
+      "id": 144,
+      "term": "البطلان والفساد",
+      "book": "sano",
+      "oldChars": 3027,
+      "newChars": 1409,
+      "reason": "Trimmed bleed into «بعد/بل/بلى» on pp. 105-106"
+    },
+    {
+      "id": 205,
+      "term": "الأخذ بأقل ما قيل",
+      "book": "sano",
+      "oldChars": 1178,
+      "newChars": 1100,
+      "reason": "Trimmed bleed into «الأداء / أداء الحديث» on p. 45"
+    },
+    {
+      "id": 425,
+      "term": "حَمْلُ المُطْلَقِ عَلَى المُقَيَّدِ",
+      "book": "sano",
+      "oldChars": 4960,
+      "newChars": 3609,
+      "reason": "Trimmed bleed into «الحنفية / حيث» on pp. 186-187"
+    }
+  ],
+  "cleanedArtifactCounts": {
+    "shamil": 89,
+    "sano": 177,
+    "nashaa": 79
+  },
+  "after": {
+    "termsWithSources": 351,
+    "termsWithoutSources": 84,
+    "shamil": 214,
+    "sano": 275,
+    "nashaa": 126,
+    "distribution": {
+      "3_sources": 75,
+      "2_sources": 114,
+      "1_source": 162,
+      "0_sources": 84
+    },
+    "newlyRecoveredTermIds": [
+      "21",
+      "24",
+      "40",
+      "53",
+      "54",
+      "74",
+      "76",
+      "83",
+      "86",
+      "94",
+      "100",
+      "102",
+      "107",
+      "109",
+      "110",
+      "112",
+      "114",
+      "152",
+      "194",
+      "212",
+      "231",
+      "243",
+      "248",
+      "251",
+      "253",
+      "260",
+      "269",
+      "272",
+      "294",
+      "330",
+      "360",
+      "361",
+      "374",
+      "398",
+      "403",
+      "406",
+      "407"
+    ]
+  }
+}
