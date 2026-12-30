@@ -5713,5 +5713,30 @@
         }
       }
     }
+  ],
+  "totalGlossaryTerms": 435,
+  "termsWithSources": 314,
+  "termsWithoutSources": 121,
+  "countsByBook": {
+    "shamil": 197,
+    "sano": 247,
+    "nashaa": 126
+  },
+  "distribution": {
+    "3_sources": 75,
+    "2_sources": 106,
+    "1_source": 133,
+    "0_sources": 121
+  },
+  "cleanedFalsePositives": [
+    "74",
+    "112",
+    "152",
+    "184",
+    "374"
+  ],
+  "expandedShamilBlankPageCutoffs": [
+    "49",
+    "372"
   ]
 }
