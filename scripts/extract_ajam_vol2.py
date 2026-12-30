@@ -144,9 +144,11 @@ def detect_header_bottom(dark: np.ndarray, margin_l: int, margin_r: int) -> int 
 
 
 def classify_page_mode(page_num: int) -> str:
-    if page_num <= 1106 or page_num in (1769, 1770):
+    if 31 <= page_num <= 37:
+        return "table_ara"
+    if page_num <= 40 or page_num in (1101, 1102, 1103, 1104, 1105, 1106, 1769, 1770):
         return "full_ara"
-    if 1107 <= page_num <= 1768:
+    if 41 <= page_num <= 1100 or 1107 <= page_num <= 1768:
         return "glossary_2col"
     if 1771 <= page_num <= 1832:
         return "index_2col_banner" if page_num == 1771 else "index_2col"
@@ -172,10 +174,11 @@ def process_page(task: tuple[str, int, int, str]) -> dict[str, Any]:
     if inner_dark_ratio < 0.0015:
         text = ""
         mode = "blank"
-    elif mode == "full_ara":
-        enh = enhance_gray(raw_arr, gamma=2.2)
+    elif mode in ("full_ara", "table_ara"):
+        enh = enhance_gray(raw_arr, gamma=2.0 if mode == "table_ara" else 2.2)
         img = Image.fromarray(enh, mode="L")
-        text = run_tesseract(img.crop((margin_l, int(h * 0.02), margin_r, int(h * 0.96))), tessdata_dir, "ara", "3")
+        psm = "6" if mode == "table_ara" else "3"
+        text = run_tesseract(img.crop((margin_l, int(h * 0.02), margin_r, int(h * 0.96))), tessdata_dir, "ara", psm)
     elif mode == "trilingual_full":
         enh = enhance_gray(raw_arr, gamma=2.0)
         img = Image.fromarray(enh, mode="L")
