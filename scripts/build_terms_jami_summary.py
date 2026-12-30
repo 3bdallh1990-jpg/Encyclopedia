@@ -33,6 +33,7 @@ SOURCES_JS = REPO_ROOT / "data" / "terms_sources.js"
 BATCH_DIR = Path("/tmp/jami_batches")
 PHASE6_DIR = Path("/tmp/jami_phase6")
 PHASE7_DIR = Path("/tmp/phase7")
+PHASE8_DIR = Path("/tmp/phase8")
 INDEX_HTML = REPO_ROOT / "index.html"
 PERSISTENT_JSON = REPO_ROOT / "reports" / "terms_audit" / "terms_jami_summary_source.json"
 OUT_JS = REPO_ROOT / "data" / "terms_jami_summary.js"
@@ -50,26 +51,6 @@ def clean_prose(text: str) -> str:
         s,
     ).strip()
     s = re.sub(r"\*\*(.+?)\*\*", r"\1", s)
-    # Polish internal authoring phrases into natural reader-facing scholarly Arabic
-    phrase_map = [
-        ("المصدرين المرفقين", "المصدرين المعتمدين"),
-        ("المصادر المعتمدة المرفقة", "المصادر المعتمدة"),
-        ("المصادر المرفقة", "المصادر المعتمدة"),
-        ("المصدر المرفق", "المصدر المعتمد"),
-        ("المصادر المقدّمة", "المصادر المعتمدة"),
-        ("المصادر المقدمة", "المصادر المعتمدة"),
-        ("المصدر المقدّم", "المصدر المعتمد"),
-        ("المصدر المقدم", "المصدر المعتمد"),
-        ("المصادر المفرّغة", "المصادر المعتمدة"),
-        ("المصادر المفرغة", "المصادر المعتمدة"),
-        ("المصادر الموردة", "المصادر المعتمدة"),
-        ("المادة المقدمة", "المصادر المعتمدة"),
-        ("المادة المقدّمة", "المصادر المعتمدة"),
-        ("النص المقدم", "المصدر المعتمد"),
-        ("النص المقدّم", "المصدر المعتمد"),
-    ]
-    for old, new in phrase_map:
-        s = s.replace(old, new)
     s = re.sub(r"\n{3,}", "\n\n", s)
     return s.strip()
 
@@ -109,11 +90,12 @@ def main() -> int:
             print("ERROR: No batch output files or persistent source JSON found.", file=sys.stderr)
             return 1
 
-    # Overlay Phase 6 & Phase 7 batches if present
+    # Overlay Phase 6, 7, and 8 purified batches if present
     for label, pattern_dir, glob_pat in [
         ("Phase 6", PHASE6_DIR, "output_p6_*.json"),
         ("Phase 7 (84 Shuruh)", PHASE7_DIR, "output_84_b*.json"),
         ("Phase 7 (63 Appendix)", PHASE7_DIR, "output_63_b*.json"),
+        ("Phase 8 (Purified 498)", PHASE8_DIR, "out_*.json"),
     ]:
         files = sorted(pattern_dir.glob(glob_pat)) if pattern_dir.is_dir() else []
         if files:
@@ -148,14 +130,11 @@ def main() -> int:
 
     for tid in sorted(expected_ids, key=int):
         rec = merged[tid]
-        title = str(rec.get("title") or site_terms[tid]).strip()
+        title = site_terms[tid]
         p1 = clean_prose(rec.get("linguistic_and_terminological", ""))
         p2 = clean_prose(rec.get("general_meaning_and_examples", ""))
         p3 = clean_prose(rec.get("usages", ""))
         book_keys = sources_map.get(tid, [])
-        basis = str(rec.get("basis") or "").strip()
-        if not basis:
-            basis = "الشروح التسعة والتحبير" if not book_keys else "كتب المصطلحات الثلاثة"
         if not book_keys:
             basis = "الشروح التسعة والتحبير"
             basis_shuruh += 1
@@ -169,10 +148,13 @@ def main() -> int:
             warnings.append(f"Term #{tid} ({title}) contains markdown table syntax!")
         if re.search(r"[A-Za-z]", p1 + p2 + p3):
             warnings.append(f"Term #{tid} ({title}) contains stray Latin chars!")
-        if "إطلاق" not in p3 and "يطلق" not in p3 and "يُطلق" not in p3:
-            warnings.append(f"Term #{tid} ({title}) usages field lacks explicit إطلاق wording")
+        if not (
+            p3.startswith("لهذا المصطلح إطلاق واحد، وهو:")
+            or (p3.startswith("لهذا المصطلح أكثر من إطلاق:") and "الإطلاق الأول:" in p3 and "الإطلاق الثاني:" in p3)
+        ):
+            warnings.append(f"Term #{tid} ({title}) usages does not match strict template")
 
-        if "أكثر من إطلاق" in p3 or "إطلاقان" in p3 or "إطلاقين" in p3 or "إطلاقات" in p3:
+        if p3.startswith("لهذا المصطلح أكثر من إطلاق:"):
             usage_multi += 1
         else:
             usage_single += 1

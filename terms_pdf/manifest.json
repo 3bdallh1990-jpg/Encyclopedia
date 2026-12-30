@@ -1,17 +1,17 @@
 {
   "title": "الجامع للمصطلحات الأصولية",
-  "titleVocalized": "الجَامِعُ لِلمُصْطَلَحَاتِ الأُصُولِيَّةِ",
+  "titleVocalized": "الْجَامِعُ لِلْمُصْطَلَحَاتِ الأُصُولِيَّةِ",
   "series": "موسوعة الأصول الحنبلية",
-  "subtitle": "معجمٌ أصوليٌّ محرّرٌ لمصطلحات «مختصر التحرير» وشروحه وكتب المصطلحات",
+  "subtitle": "معجمٌ أصوليٌّ محرّرٌ يجمع مصطلحات «مختصر التحرير» وشروحه وكتب المصطلحات",
   "author": "عبد الله أحمد الحريتي",
   "date": "١٤٤٨ هـ — ٢٠٢٦ م",
   "pdf": "terms_pdf/الجامع_للمصطلحات_الأصولية.pdf",
   "coverWebp": "assets/covers/jami_terms/cover.webp",
   "coverPng": "assets/covers/jami_terms/cover.png",
   "coverPrintJpg": "assets/covers/jami_terms/cover_print.jpg",
-  "pages": 778,
-  "pdfSizeBytes": 4090383,
-  "pdfSizeMB": 3.9,
+  "pages": 746,
+  "pdfSizeBytes": 3500498,
+  "pdfSizeMB": 3.34,
   "termsCount": 498,
   "jamiSummarizedCount": 498,
   "categoriesCount": 11,
@@ -20,5 +20,5 @@
     481.89,
     680.31
   ],
-  "engine": "XeLaTeX + polyglossia/bidi + tikz + tcolorbox + hyperref"
+  "engine": "XeLaTeX + polyglossia/bidi + tikz + perpage footnotes + hyperref"
 }
