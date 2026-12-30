@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v56';
+const CACHE_NAME = 'encyclopedia-v57';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
@@ -50,6 +50,7 @@ self.addEventListener('fetch', (e) => {
     url.includes('/data/tahbir-aalam-masadir-data.js') ||
     url.includes('/data/tahbir-aalam-masadir-ui.js') ||
     url.includes('/data/intro-video-ui.js') ||
+    url.includes('/data/pdfjs-modal-viewer.js') ||
     url.includes('/data/terms_sources.js') ||
     url.includes('/data/terms_jami_summary.js');
   if (e.request.mode === 'navigate' || e.request.destination === 'document' || isDynamicData) {

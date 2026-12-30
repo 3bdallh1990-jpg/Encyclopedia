@@ -41,7 +41,7 @@ JAMI_SUMMARY_JS = REPO_ROOT / "data" / "terms_jami_summary.js"
 TERMS_SOURCES_JS = REPO_ROOT / "data" / "terms_sources.js"
 COVER_DIR = REPO_ROOT / "assets" / "covers" / "jami_terms"
 PDF_OUT_DIR = REPO_ROOT / "terms_pdf"
-PDF_FILENAME = "الجامع_للمصطلحات_الأصولية.pdf"
+PDF_FILENAME = "al-jami-mustalahat.pdf"
 PDF_OUT_PATH = PDF_OUT_DIR / PDF_FILENAME
 MANIFEST_OUT_PATH = PDF_OUT_DIR / "manifest.json"
 
@@ -1252,6 +1252,7 @@ def main() -> int:
         "author": BOOK_AUTHOR,
         "date": BOOK_DATE,
         "pdf": f"terms_pdf/{PDF_FILENAME}",
+        "downloadName": f"{BOOK_TITLE_PLAIN}.pdf",
         "coverWebp": "assets/covers/jami_terms/cover.webp",
         "coverPng": "assets/covers/jami_terms/cover.png",
         "coverPrintJpg": "assets/covers/jami_terms/cover_print.jpg",
