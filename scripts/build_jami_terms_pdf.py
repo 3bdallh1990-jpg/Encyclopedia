@@ -47,10 +47,11 @@ MANIFEST_OUT_PATH = PDF_OUT_DIR / "manifest.json"
 
 BOOK_TITLE_MAIN_VOC = "الْجَامِعُ لِلْمُصْطَلَحَاتِ الأُصُولِيَّةِ"
 BOOK_TITLE_MAIN_LINE1_VOC = "الْجَامِعُ"
-BOOK_TITLE_MAIN_LINE2_VOC = "لِلْمُصْطَلَحَاتِ الأُصُولِيَّةِ"
+BOOK_TITLE_MAIN_LINE2_VOC = "لِلْمُصْطَلَحَاتِ"
+BOOK_TITLE_MAIN_LINE3_VOC = "الأُصُولِيَّةِ"
 BOOK_TITLE_PLAIN = "الجامع للمصطلحات الأصولية"
 BOOK_SERIES = "موسوعة الأصول الحنبلية"
-BOOK_SUBTITLE = "معجمٌ أصوليٌّ محرّرٌ يجمع مصطلحات «مختصر التحرير» وشروحه وكتب المصطلحات"
+BOOK_SUBTITLE = "معجم محرّر لمصطلحات أصول الفقه"
 BOOK_AUTHOR = "عبد الله أحمد الحريتي"
 BOOK_DATE = "١٤٤٨ هـ — ٢٠٢٦ م"
 
@@ -219,7 +220,7 @@ def load_data() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[s
 def _corner_arabesque_paths() -> str:
     return """
       <g fill="none" stroke="#D9B65C" stroke-width="0.62" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M 0,0 L 14,0 L 14,3.0 C 8.5,3.0 3.0,8.5 3.0,14 L 0,14 Z" fill="#102C27" stroke="#DFC070" stroke-width="0.72"/>
+        <path d="M 0,0 L 14,0 L 14,3.0 C 8.5,3.0 3.0,8.5 3.0,14 L 0,14 Z" fill="#0B1C35" stroke="#DFC070" stroke-width="0.72"/>
         <path d="M 2.3,2.3 C 7.2,2.3 10.6,5.8 11.4,11.4 C 5.8,10.6 2.3,7.2 2.3,2.3 Z" fill="#C9A34E" fill-opacity="0.22" stroke="#E4C678" stroke-width="0.5"/>
         <path d="M 0.8,14 C 0.8,7.2 7.2,0.8 14,0.8" stroke="#EED488" stroke-width="0.45"/>
         <circle cx="5.2" cy="5.2" r="1.25" fill="#E4C678" stroke="none"/>
@@ -228,13 +229,13 @@ def _corner_arabesque_paths() -> str:
 
 
 def _build_cover_svg_layer() -> str:
-    """Balanced, symmetric full-bleed 170x240mm Royal Emerald + Antique Gold heritage cover."""
+    """Contemporary deep royal-navy depth gradient full-bleed 170x240mm cover with refined gold geometry."""
     vw, vh = 170.0, 240.0
     cx = 85.0
     m = 9.0
     iw1 = vw - 2 * m
     ih1 = vh - 2 * m
-    m2_off = 2.8
+    m2_off = 2.6
     iw2 = iw1 - 2 * m2_off
     ih2 = ih1 - 2 * m2_off
 
@@ -246,87 +247,104 @@ def _build_cover_svg_layer() -> str:
       <g transform="translate({vw - m},{vh - m}) scale(-1,-1)">{c_paths}</g>
     """
 
-    def divider(y: float, half_w: float = 42.0) -> str:
+    def modern_divider(y: float, half_w: float = 46.0) -> str:
         return f"""
           <g transform="translate({cx}, {y})">
-            <line x1="-{half_w}" y1="0" x2="-11.5" y2="0" stroke="#D6B562" stroke-width="0.55" opacity="0.88"/>
-            <line x1="11.5" y1="0" x2="{half_w}" y2="0" stroke="#D6B562" stroke-width="0.55" opacity="0.88"/>
-            <polygon points="0,-2.3 4.8,0 0,2.3 -4.8,0" fill="#E6CA7A"/>
-            <circle cx="0" cy="0" r="0.85" fill="#102C27"/>
-            <circle cx="-8.8" cy="0" r="0.75" fill="#F2DC9B"/>
-            <circle cx="8.8" cy="0" r="0.75" fill="#F2DC9B"/>
+            <!-- Sleek outer gold hairlines -->
+            <line x1="-{half_w}" y1="0" x2="-13.5" y2="0" stroke="#D8BC72" stroke-width="0.5" opacity="0.88"/>
+            <line x1="13.5" y1="0" x2="{half_w}" y2="0" stroke="#D8BC72" stroke-width="0.5" opacity="0.88"/>
+            <!-- Delicate flanking micro-bars -->
+            <line x1="-22.0" y1="-0.85" x2="-14.5" y2="-0.85" stroke="#EAD28B" stroke-width="0.28" opacity="0.72"/>
+            <line x1="-22.0" y1="0.85" x2="-14.5" y2="0.85" stroke="#EAD28B" stroke-width="0.28" opacity="0.72"/>
+            <line x1="14.5" y1="-0.85" x2="22.0" y2="-0.85" stroke="#EAD28B" stroke-width="0.28" opacity="0.72"/>
+            <line x1="14.5" y1="0.85" x2="22.0" y2="0.85" stroke="#EAD28B" stroke-width="0.28" opacity="0.72"/>
+            <!-- Accent diamond dots -->
+            <polygon points="-10.5,-1.05 -9.3,0 -10.5,1.05 -11.7,0" fill="#F2DC9B"/>
+            <polygon points="10.5,-1.05 11.7,0 10.5,1.05 9.3,0" fill="#F2DC9B"/>
+            <!-- Central 4-diamond filigree lattice -->
+            <polygon points="0,-3.4 2.4,-1.4 0,0.6 -2.4,-1.4" fill="#E8CA78"/>
+            <polygon points="0,-0.6 2.4,1.4 0,3.4 -2.4,1.4" fill="#E8CA78"/>
+            <polygon points="-3.6,-1.4 -1.4,0 -3.6,1.4 -5.8,0" fill="#D5B259"/>
+            <polygon points="3.6,-1.4 5.8,0 3.6,1.4 1.4,0" fill="#D5B259"/>
+            <polygon points="0,-1.3 1.4,0 0,1.3 -1.4,0" fill="#0F233E"/>
+            <circle cx="0" cy="0" r="0.55" fill="#F8E8B8"/>
           </g>
         """
 
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vw} {vh}" width="170mm" height="240mm" class="cover-bg-svg">
   <defs>
-    <radialGradient id="leatherBg" cx="50%" cy="42%" r="76%" fx="50%" fy="38%">
-      <stop offset="0%" stop-color="#215048"/>
-      <stop offset="48%" stop-color="#163832"/>
-      <stop offset="84%" stop-color="#0E2722"/>
-      <stop offset="100%" stop-color="#0A1D19"/>
+    <!-- Contemporary Royal Navy Depth Gradient -->
+    <radialGradient id="navyDepthBg" cx="50%" cy="40%" r="76%" fx="50%" fy="36%">
+      <stop offset="0%" stop-color="#19365E"/>
+      <stop offset="42%" stop-color="#112645"/>
+      <stop offset="78%" stop-color="#0B1A31"/>
+      <stop offset="100%" stop-color="#071122"/>
     </radialGradient>
-    <radialGradient id="bookVignette" cx="50%" cy="48%" r="72%">
+    <!-- Soft studio ambient halo behind title -->
+    <radialGradient id="centerGlow" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#285085" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#132B4C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#071122" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Subtle outer charcoal vignette for modern depth -->
+    <radialGradient id="edgeVignette" cx="50%" cy="48%" r="72%">
       <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="76%" stop-color="#061411" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#030D0B" stop-opacity="0.38"/>
+      <stop offset="74%" stop-color="#040B16" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#02060E" stop-opacity="0.46"/>
     </radialGradient>
+    <!-- Champagne metallic gold frame gradient -->
     <linearGradient id="goldDiag" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F5E3A6"/>
-      <stop offset="36%" stop-color="#D4AF37"/>
-      <stop offset="70%" stop-color="#B08932"/>
-      <stop offset="100%" stop-color="#EAD28B"/>
+      <stop offset="0%" stop-color="#F7E7B4"/>
+      <stop offset="32%" stop-color="#D7B458"/>
+      <stop offset="68%" stop-color="#B68F37"/>
+      <stop offset="100%" stop-color="#EED68F"/>
     </linearGradient>
-    <linearGradient id="goldH" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#9E7928"/>
-      <stop offset="25%" stop-color="#E3C46D"/>
-      <stop offset="50%" stop-color="#F8ECC0"/>
-      <stop offset="75%" stop-color="#C9A24B"/>
-      <stop offset="100%" stop-color="#9E7928"/>
-    </linearGradient>
-    <pattern id="islamicBlindTool" width="24" height="24" patternUnits="userSpaceOnUse">
-      <g fill="none" stroke="#DFC070" stroke-width="0.26" opacity="0.085">
-        <polygon points="12,2.5 14.8,9.2 21.5,12 14.8,14.8 12,21.5 9.2,14.8 2.5,12 9.2,9.2"/>
-        <polygon points="5.3,5.3 12,7.8 18.7,5.3 16.2,12 18.7,18.7 12,16.2 5.3,18.7 7.8,12"/>
-        <path d="M0,12 L2.5,12 M21.5,12 L24,12 M12,0 L12,2.5 M12,21.5 L12,24"/>
+    <!-- Delicate low-contrast geometric 8-point star pattern -->
+    <pattern id="navyGeometric" width="24" height="24" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#89AEDD" stroke-width="0.26" opacity="0.082">
+        <polygon points="12,2.4 14.8,9.2 21.6,12 14.8,14.8 12,21.6 9.2,14.8 2.4,12 9.2,9.2"/>
+        <polygon points="5.2,5.2 12,7.8 18.8,5.2 16.2,12 18.8,18.8 12,16.2 5.2,18.8 7.8,12"/>
+        <path d="M0,12 L2.4,12 M21.6,12 L24,12 M12,0 L12,2.4 M12,21.6 L12,24"/>
         <circle cx="12" cy="12" r="2.0"/>
       </g>
     </pattern>
-    <pattern id="leatherGrain" width="6" height="6" patternUnits="userSpaceOnUse">
-      <circle cx="1.2" cy="1.4" r="0.42" fill="#071613" opacity="0.18"/>
-      <circle cx="4.3" cy="2.1" r="0.35" fill="#2A5E54" opacity="0.11"/>
-      <circle cx="2.8" cy="4.6" r="0.40" fill="#071613" opacity="0.15"/>
-      <circle cx="5.2" cy="5.1" r="0.32" fill="#2A5E54" opacity="0.10"/>
+    <!-- Tactile fine-art matte grain -->
+    <pattern id="matteGrain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.4" r="0.38" fill="#040B16" opacity="0.16"/>
+      <circle cx="4.3" cy="2.1" r="0.32" fill="#2E5485" opacity="0.09"/>
+      <circle cx="2.8" cy="4.6" r="0.36" fill="#040B16" opacity="0.14"/>
+      <circle cx="5.2" cy="5.1" r="0.30" fill="#2E5485" opacity="0.08"/>
     </pattern>
   </defs>
 
-  <!-- Full-bleed leather surface (zero asymmetric margin/spine band) -->
-  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#leatherBg)"/>
-  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#islamicBlindTool)"/>
-  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#leatherGrain)"/>
-  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#bookVignette)"/>
+  <!-- Full-bleed royal navy depth canvas -->
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#navyDepthBg)"/>
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#centerGlow)"/>
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#navyGeometric)"/>
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#matteGrain)"/>
+  <rect x="0" y="0" width="{vw}" height="{vh}" fill="url(#edgeVignette)"/>
 
-  <!-- Double classical perimeter frame -->
-  <rect x="{m}" y="{m}" width="{iw1}" height="{ih1}" fill="none" stroke="url(#goldDiag)" stroke-width="1.25"/>
-  <rect x="{m + m2_off}" y="{m + m2_off}" width="{iw2}" height="{ih2}" fill="none" stroke="#C9A452" stroke-width="0.46" opacity="0.88"/>
+  <!-- Sleek double champagne-gold perimeter frame -->
+  <rect x="{m}" y="{m}" width="{iw1}" height="{ih1}" fill="none" stroke="url(#goldDiag)" stroke-width="1.2"/>
+  <rect x="{m + m2_off}" y="{m + m2_off}" width="{iw2}" height="{ih2}" fill="none" stroke="#C8A759" stroke-width="0.44" opacity="0.86"/>
   {corners}
 
-  <!-- Subtle mid-border diamonds -->
-  <polygon points="{cx},{m - 1.3} {cx + 3.8},{m} {cx},{m + 1.3} {cx - 3.8},{m}" fill="#E4C678"/>
-  <polygon points="{cx},{vh - m - 1.3} {cx + 3.8},{vh - m} {cx},{vh - m + 1.3} {cx - 3.8},{vh - m}" fill="#E4C678"/>
-  <polygon points="{m - 1.2},{vh/2} {m},{vh/2 - 3.2} {m + 1.2},{vh/2} {m},{vh/2 + 3.2}" fill="#E4C678"/>
-  <polygon points="{vw - m - 1.2},{vh/2} {vw - m},{vh/2 - 3.2} {vw - m + 1.2},{vh/2} {vw - m},{vh/2 + 3.2}" fill="#E4C678"/>
+  <!-- Subtle mid-border metallic gold diamonds -->
+  <polygon points="{cx},{m - 1.25} {cx + 3.8},{m} {cx},{m + 1.25} {cx - 3.8},{m}" fill="#E8CA7A"/>
+  <polygon points="{cx},{vh - m - 1.25} {cx + 3.8},{vh - m} {cx},{vh - m + 1.25} {cx - 3.8},{vh - m}" fill="#E8CA7A"/>
+  <polygon points="{m - 1.15},{vh/2} {m},{vh/2 - 3.2} {m + 1.15},{vh/2} {m},{vh/2 + 3.2}" fill="#E8CA7A"/>
+  <polygon points="{vw - m - 1.15},{vh/2} {vw - m},{vh/2 - 3.2} {vw - m + 1.15},{vh/2} {vw - m},{vh/2 + 3.2}" fill="#E8CA7A"/>
 
-  <!-- Top series hairline flanks -->
-  <line x1="25.0" y1="29.0" x2="51.0" y2="29.0" stroke="#C9A452" stroke-width="0.45" opacity="0.85"/>
-  <line x1="119.0" y1="29.0" x2="145.0" y2="29.0" stroke="#C9A452" stroke-width="0.45" opacity="0.85"/>
-  <circle cx="52.6" cy="29.0" r="0.8" fill="#F2DC9B"/>
-  <circle cx="117.4" cy="29.0" r="0.8" fill="#F2DC9B"/>
+  <!-- Top series hairline flanks with refined diamonds -->
+  <line x1="23.5" y1="29.0" x2="51.0" y2="29.0" stroke="#C9A85B" stroke-width="0.44" opacity="0.85"/>
+  <line x1="119.0" y1="29.0" x2="146.5" y2="29.0" stroke="#C9A85B" stroke-width="0.44" opacity="0.85"/>
+  <polygon points="53.6,27.9 54.8,29.0 53.6,30.1 52.4,29.0" fill="#F2DC9B"/>
+  <polygon points="116.4,27.9 117.6,29.0 116.4,30.1 115.2,29.0" fill="#F2DC9B"/>
 
-  <!-- Balanced classical ornamental dividers framing the centerpiece title & author -->
-  {divider(62.0, 48.0)}
-  {divider(152.0, 48.0)}
+  <!-- Upper & lower contemporary filigree dividers framing the title stack & subtitle -->
+  {modern_divider(56.5, 46.5)}
+  {modern_divider(168.0, 46.5)}
 </svg>
 """
 
@@ -356,12 +374,20 @@ def find_amiri_fonts() -> tuple[Path, Path]:
 
 
 def generate_cover_assets(terms_count: int) -> Path:
-    """Render full-bleed 170x240mm balanced classical cover via Playwright -> 300 DPI JPG + WebP + PNG."""
+    """Render full-bleed 170x240mm contemporary royal-navy cover via Playwright -> 300 DPI JPG + WebP + PNG."""
     from playwright.sync_api import sync_playwright
 
     COVER_DIR.mkdir(parents=True, exist_ok=True)
     amiri_reg, amiri_bold = find_amiri_fonts()
     svg_bg = _build_cover_svg_layer()
+
+    rosette_svg = (
+        '<svg class="sub-rosette" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
+        '<g fill="none" stroke="#DFC072" stroke-width="1.25">'
+        '<polygon points="12,2.5 14.8,9.2 21.5,12 14.8,14.8 12,21.5 9.2,14.8 2.5,12 9.2,9.2" fill="rgba(223,192,114,0.16)"/>'
+        '<circle cx="12" cy="12" r="2.2" fill="#F2DC9B" stroke="none"/>'
+        '</g></svg>'
+    )
 
     cover_html = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -387,7 +413,7 @@ def generate_cover_assets(terms_count: int) -> Path:
     overflow: hidden;
     font-family: 'AmiriCover', 'Amiri', serif;
     direction: rtl;
-    background: #163832;
+    background: #0D1E35;
   }}
   .page {{
     position: relative;
@@ -403,53 +429,77 @@ def generate_cover_assets(terms_count: int) -> Path:
   }}
   .series-top {{
     position: absolute;
-    top: 23.2mm; left: 0; width: 170mm;
+    top: 24.3mm; left: 0; width: 170mm;
     text-align: center;
-    font-size: 13pt; font-weight: 700;
-    color: #F4DFA2;
-    letter-spacing: 0.2px;
+    font-size: 13.4pt; font-weight: 700;
+    color: #F0DA9A;
+    letter-spacing: 0.25px;
+    text-shadow: 0 0.3mm 0.8mm rgba(3, 9, 20, 0.55);
   }}
   .center-hero {{
     position: absolute;
-    top: 69mm; left: 19mm; width: 132mm;
+    top: 61.5mm; left: 16mm; width: 138mm;
     text-align: center;
   }}
+  .gold-title {{
+    display: block;
+    font-weight: 700;
+    background: linear-gradient(180deg, #FCF3CE 0%, #E8C76E 48%, #C49A3B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0.75mm 1.45mm rgba(2, 7, 16, 0.76));
+    padding: 1.8mm 2mm;
+  }}
   .title-l1 {{
-    font-size: 40pt; font-weight: 700; line-height: 1.25;
-    color: #F9E9B6;
-    text-shadow: 0 0.6mm 1.3mm rgba(2, 10, 8, 0.72);
+    font-size: 46pt;
+    line-height: 1.28;
   }}
   .title-l2 {{
-    font-size: 27pt; font-weight: 700; line-height: 1.35;
-    margin-top: 6.5mm;
-    color: #F2DA96;
-    text-shadow: 0 0.5mm 1.1mm rgba(2, 10, 8, 0.70);
+    font-size: 40pt;
+    line-height: 1.34;
+    margin-top: 1.6mm;
+  }}
+  .title-l3 {{
+    font-size: 42pt;
+    line-height: 1.34;
+    margin-top: 1.0mm;
+  }}
+  .subtitle-row {{
+    margin-top: 6.2mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.4mm;
+  }}
+  .sub-rosette {{
+    flex: 0 0 auto;
+    width: 4.8mm;
+    height: 4.8mm;
+    opacity: 0.92;
   }}
   .subtitle {{
-    margin-top: 9.5mm;
-    font-size: 13pt; font-weight: 400; line-height: 1.7;
-    color: #F5ECD4;
-  }}
-  .scope-line {{
-    margin-top: 4.5mm;
-    font-size: 11.2pt; font-weight: 700; line-height: 1.6;
-    color: #DFC47B;
+    font-size: 14.5pt;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #F4EFE2;
+    text-shadow: 0 0.35mm 0.9mm rgba(2, 7, 16, 0.6);
   }}
   .author-block {{
     position: absolute;
-    top: 173mm; left: 18mm; width: 134mm;
+    top: 181.5mm; left: 18mm; width: 134mm;
     text-align: center;
   }}
   .author-line {{
-    font-size: 17.5pt; font-weight: 700; color: #FAF4E3; line-height: 1.5;
-    text-shadow: 0 0.35mm 0.8mm rgba(2, 10, 8, 0.62);
+    font-size: 17.5pt; font-weight: 700; color: #F7F2E6; line-height: 1.5;
+    text-shadow: 0 0.4mm 0.9mm rgba(2, 7, 16, 0.65);
   }}
   .author-prefix {{
-    font-size: 14pt; font-weight: 400; color: #E2C984;
+    font-size: 14.5pt; font-weight: 400; color: #DFC37A;
   }}
   .author-date {{
-    margin-top: 4.5mm;
-    font-size: 12pt; font-weight: 400; color: #D9BF7A; line-height: 1.4;
+    margin-top: 7.0mm;
+    font-size: 12pt; font-weight: 400; color: #C5A864; line-height: 1.4;
+    letter-spacing: 0.4px;
   }}
 </style>
 </head>
@@ -458,10 +508,14 @@ def generate_cover_assets(terms_count: int) -> Path:
     {svg_bg}
     <div class="series-top">{html_lib.escape(BOOK_SERIES)}</div>
     <div class="center-hero">
-      <div class="title-l1">{html_lib.escape(BOOK_TITLE_MAIN_LINE1_VOC)}</div>
-      <div class="title-l2">{html_lib.escape(BOOK_TITLE_MAIN_LINE2_VOC)}</div>
-      <div class="subtitle">معجمٌ أصوليٌّ محرّرٌ يجمع مصطلحات «مختصر التحرير» وشروحه<br/>وكتب المصطلحات الأصولية</div>
-      <div class="scope-line">{to_ar_num(terms_count)} مصطلحاً أصولياً • ١٠ أبواب وملحق ختامي</div>
+      <div class="gold-title title-l1">{html_lib.escape(BOOK_TITLE_MAIN_LINE1_VOC)}</div>
+      <div class="gold-title title-l2">{html_lib.escape(BOOK_TITLE_MAIN_LINE2_VOC)}</div>
+      <div class="gold-title title-l3">{html_lib.escape(BOOK_TITLE_MAIN_LINE3_VOC)}</div>
+      <div class="subtitle-row">
+        {rosette_svg}
+        <div class="subtitle">{html_lib.escape(BOOK_SUBTITLE)}</div>
+        {rosette_svg}
+      </div>
     </div>
     <div class="author-block">
       <div class="author-line"><span class="author-prefix">إعداد: </span>{html_lib.escape(BOOK_AUTHOR)}</div>
@@ -766,15 +820,11 @@ def build_intro_tex(terms_count: int) -> list[str]:
         r"\phantomsection",
         r"\label{sec-intro}",
         r"\pdfbookmark[0]{المقدمة}{bm-intro}",
+        r"\vspace*{0.15cm}",
         r"\begin{center}",
-        r"  {\fontsize{15pt}{22pt}\selectfont\textcolor{burgundy}{بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ}}\\[0.45cm]",
-        r"  {\titlefont\fontsize{25pt}{36pt}\selectfont\textcolor{burgundy}{المُقَدِّمَةُ}}\\[0.22cm]",
-        r"  \begin{tikzpicture}",
-        r"    \draw[inkblack,line width=0.8pt] (0,0.055) -- (5.2,0.055);",
-        r"    \draw[burgundy,line width=1.15pt] (0,-0.055) -- (5.2,-0.055);",
-        r"  \end{tikzpicture}",
+        r"  {\titlefont\fontsize{17.5pt}{26pt}\selectfont\textcolor{burgundy}{بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ}}",
         r"\end{center}",
-        r"\vspace{0.3cm}",
+        r"\vspace{0.55cm}",
     ]
     for p in opening_paras:
         out.append(tex_inline(p) + "\n")
