@@ -2,3 +2,4 @@ __pycache__/
 tatawwur_covers/
 tatawwur_print_parts/
 .agents/logs/*.log
+sources/terms_pdfs/
