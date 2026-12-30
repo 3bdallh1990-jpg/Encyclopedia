@@ -252,8 +252,11 @@
     return uiState.flatItems.filter(it => {
       // Status filter applies cleanly to the 810 numbered issues; keep intro/outro when status=all or complete
       if (uiState.statusFilter !== 'all') {
-        if (it.kind !== 'issue') return false;
-        if (it.sharh_status !== uiState.statusFilter) return false;
+        if (it.kind !== 'issue') {
+          if (uiState.statusFilter !== 'complete') return false;
+        } else if (it.sharh_status !== uiState.statusFilter) {
+          return false;
+        }
       }
       if (uiState.bookFilter !== 'all') {
         if (it.kind === 'intro' || it.kind === 'outro') {
@@ -807,21 +810,36 @@
     detailEl.innerHTML = `
       ${navButtons(true)}
       ${sectionIntrosHtml}
-      <header class="space-y-2.5" data-issue-key="${escHtml(meta.key)}" data-issue-number="${meta.kind === 'issue' ? meta.issue_number : ''}">
-        <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
-          <span>${escHtml(meta.book_or_bab)}</span>
-          ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${escHtml(meta.chapter_or_fasl)}</span>` : ''}
+      <header class="border-b border-[var(--card-border)] pb-4 space-y-2.5" data-issue-key="${escHtml(meta.key)}" data-issue-number="${meta.kind === 'issue' ? meta.issue_number : ''}">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          <div class="space-y-1.5 min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
+              <span>${escHtml(meta.book_or_bab)}</span>
+              ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${escHtml(meta.chapter_or_fasl)}</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${specialBadge ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${escHtml(specialBadge)}</span>` : ''}
+              ${statusBadgeHtml(loaded.sharh_status, false)}
+              ${(meta.is_group && meta.mutairi_marginal_title)
+                ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(meta.mutairi_marginal_title)}</span>`
+                : ((loaded.mutairi_marginal_title && loaded.mutairi_marginal_title !== loaded.title && meta.kind === 'issue')
+                  ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(loaded.mutairi_marginal_title)}</span>`
+                  : '')}
+            </div>
+            <h3 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0 leading-snug">${escHtml(headingTitle)}</h3>
+          </div>
+          <div class="flex flex-col items-end gap-2 shrink-0 self-end sm:self-start">
+            <div class="flex items-center gap-1.5 flex-wrap text-xs">
+              <a href="#shuruh/${escHtml(meta.key)}" onclick="if(typeof window.openShuruhIssue810==='function'){window.openShuruhIssue810('${escHtml(meta.key)}', null, { resetFilters: true });return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشروح التسعة ←</a>
+              <a href="#tatawwur/${escHtml(meta.key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('tatawwur/${escHtml(meta.key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition whitespace-nowrap">تطور المسألة ←</a>
+            </div>
+            <div class="card-actions-group" aria-label="إجراءات المسألة">
+              <button type="button" onclick="window.copyMutairi810Link('${escHtml(meta.key)}')" class="card-action-icon" title="رابط المسألة" aria-label="نسخ رابط المسألة">🔗</button>
+              <button type="button" onclick="window.copyMutairi810Issue('${escHtml(meta.key)}')" class="card-action-icon" title="نسخ المسألة" aria-label="نسخ المسألة">📋</button>
+              <button type="button" onclick="window.openSuggestionForIssue && window.openSuggestionForIssue('${escHtml(meta.key)}')" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
+            </div>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          ${specialBadge ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${escHtml(specialBadge)}</span>` : ''}
-          ${statusBadgeHtml(loaded.sharh_status, false)}
-          ${(meta.is_group && meta.mutairi_marginal_title)
-            ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(meta.mutairi_marginal_title)}</span>`
-            : ((loaded.mutairi_marginal_title && loaded.mutairi_marginal_title !== loaded.title && meta.kind === 'issue')
-              ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${escHtml(loaded.mutairi_marginal_title)}</span>`
-              : '')}
-        </div>
-        <h3 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0 leading-snug">${escHtml(headingTitle)}</h3>
       </header>
       <div class="space-y-4">${bodyHtml}</div>
       ${navButtons(false)}
@@ -900,6 +918,10 @@
       uiState.searchQuery = '';
       const inp = document.getElementById('sharhLocalSearch');
       if (inp) inp.value = '';
+    } else if (meta.kind === 'intro' || meta.kind === 'outro') {
+      if (uiState.bookFilter !== 'all' && uiState.bookFilter !== meta.kind) {
+        uiState.bookFilter = 'all';
+      }
     } else if (uiState.bookFilter !== 'all' && Number(uiState.bookFilter) !== Number(meta.book_index)) {
       uiState.bookFilter = 'all';
     }
@@ -1060,6 +1082,67 @@
   };
   window.showMutairi810Roadmap = function () {
     window.MUTAIRI_810_UI.showRoadmap();
+  };
+
+  window.copyMutairi810Link = function (key) {
+    ensureIndexBuilt();
+    const resolved = resolveSharhKey(key || uiState.selectedKey || '1');
+    const meta = uiState.byKey.get(resolved.primaryKey) || uiState.byKey.get(String(key || '1'));
+    const k = meta ? meta.key : String(key || '1');
+    const label = meta ? meta.title : `المسألة ${k}`;
+    if (typeof window.copyDeepLink === 'function') {
+      window.copyDeepLink(`sharh/${k}`, label);
+    }
+  };
+
+  window.copyMutairi810Issue = function (key) {
+    ensureIndexBuilt();
+    const resolved = resolveSharhKey(key || uiState.selectedKey || '1');
+    const meta = uiState.byKey.get(resolved.primaryKey) || uiState.byKey.get(String(key || '1'));
+    if (!meta) return;
+    const store = window.MUTAIRI_810_DATA || {};
+    const fmtUnit = typeof window.formatUnitMarkdown === 'function' ? window.formatUnitMarkdown : null;
+
+    const formatRec = (rec, fallbackTitle) => {
+      if (!rec) return '';
+      const matn = rec.matn_text || rec.text || (rec.elements && rec.elements.fakk_wa_surah && rec.elements.fakk_wa_surah.matn) || '';
+      if (fmtUnit && rec.elements) {
+        return fmtUnit({
+          title: rec.title || fallbackTitle || meta.title,
+          matn,
+          elements: rec.elements,
+          documentation: rec.documentation || { citations: [] },
+        });
+      }
+      return `## ${rec.title || fallbackTitle || meta.title}\n\n${matn ? `### متن مختصر التحرير\n> ${matn}` : ''}`.trim();
+    };
+
+    let md = '';
+    if (meta.is_group && meta.group && Array.isArray(meta.group.axes)) {
+      const grp = meta.group;
+      const curAx = uiState.axisFilter === 'all' ? 'all' : Number(uiState.axisFilter);
+      const visibleAxes = curAx === 'all' ? grp.axes : grp.axes.filter(ax => Number(ax.axis_index) === curAx);
+      const parts = [`# ${meta.title}`];
+      visibleAxes.forEach(ax => {
+        parts.push(`\n## المحور ${ax.axis_index}: ${ax.title}`);
+        (ax.issues || []).forEach(num => {
+          const rec = store[String(num)];
+          if (rec) parts.push(formatRec(rec, rec.title));
+        });
+      });
+      md = parts.filter(Boolean).join('\n\n');
+    } else {
+      const loaded = store[meta.key];
+      if (!loaded) {
+        if (typeof window.showToast === 'function') window.showToast('يرجى الانتظار حتى يكتمل تحميل نص المسألة');
+        return;
+      }
+      md = formatRec(loaded, meta.title);
+    }
+
+    if (md && typeof window.copyTextReliable === 'function') {
+      window.copyTextReliable(md, 'تم نسخ المسألة بنجاح');
+    }
   };
 
   // If user landed directly on #sharh or #sharh/<key> before this deferred script executed, render immediately

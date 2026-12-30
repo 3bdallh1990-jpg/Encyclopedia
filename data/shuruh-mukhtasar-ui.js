@@ -398,8 +398,11 @@
 
     return idx.flatItems.filter(it => {
       if (shuruhState.coverageFilter !== 'all') {
-        if (it.kind !== 'issue') return false;
-        if (it.status !== shuruhState.coverageFilter) return false;
+        if (it.kind !== 'issue') {
+          if (shuruhState.coverageFilter !== 'available') return false;
+        } else if (it.status !== shuruhState.coverageFilter) {
+          return false;
+        }
       }
       if (shuruhState.bookFilter !== 'all') {
         if (it.kind === 'intro' || it.kind === 'outro') {
@@ -1657,8 +1660,11 @@
               </div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${driveUrl ? `<a href="${esc(driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--link)] font-bold hover:border-[var(--primary)] transition">المصورة ↗</a>` : ''}
-                <button type="button" onclick="window.copyShuruhBookText810('${esc(key)}','${esc(book.key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ النص</button>
-                <button type="button" onclick="copyDeepLink('shuruh/${esc(key)}/${esc(book.key)}', '${esc(book.title)} — ${esc(key)}')" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition cursor-pointer">نسخ الرابط</button>
+                <div class="card-actions-group">
+                  <button type="button" onclick="window.copyShuruhBookLink810('${esc(key)}','${esc(book.key)}')" class="card-action-icon" title="نسخ رابط هذا الشرح" aria-label="نسخ رابط الشرح">🔗</button>
+                  <button type="button" onclick="window.copyShuruhBookText810('${esc(key)}','${esc(book.key)}')" class="card-action-icon" title="نسخ نص الشرح" aria-label="نسخ نص الشرح">📋</button>
+                  <button type="button" onclick="window.openSuggestionForShuruh('${esc(key)}','${esc(book.key)}')" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذا الشرح" aria-label="إرسال ملاحظة">💬</button>
+                </div>
               </div>
             </div>
             <div class="${surfaceCls}" style="font-size:${FONT_SIZES_REM[shuruhState.fontStep] || 1.0}rem">${formatted}</div>
@@ -1673,10 +1679,11 @@
     }
 
     return `
-      <div id="shuruh-book-card-${esc(book.key)}" class="rounded-xl border ${accentBorder} overflow-hidden transition ${isOpen ? 'shuruh-card-open shadow-sm' : 'bg-[var(--content)]'}">
+      <div id="shuruh-book-card-${esc(book.key)}" class="rounded-xl border ${accentBorder} ${isOpen ? 'overflow-visible shuruh-card-open shadow-sm' : 'overflow-hidden bg-[var(--content)]'} transition">
         <div
           class="${isOpen ? 'shuruh-open-sticky-header' : ''} px-3.5 py-3 bg-[var(--content)] flex items-center justify-between gap-2.5 flex-wrap cursor-pointer select-none"
-          onclick="if(!event.target.closest('button,a')){toggleShuruhBook('${esc(book.key)}', ${isAvail});}"
+          data-shuruh-card-toggle="${esc(book.key)}"
+          data-shuruh-card-avail="${isAvail ? '1' : '0'}"
         >
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
             <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg ${isAvail ? badgeBg : 'bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]'} text-xs font-extrabold shrink-0">${dispOrder}</span>
@@ -1692,7 +1699,9 @@
             ${!isAvail ? `<span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] text-[10px] font-semibold">غير متاح هنا</span>` : ''}
             <button
               type="button"
-              onclick="toggleShuruhBook('${esc(book.key)}', ${isAvail})"
+              data-shuruh-toggle-btn="${esc(book.key)}"
+              data-shuruh-card-avail="${isAvail ? '1' : '0'}"
+              aria-expanded="${isOpen ? 'true' : 'false'}"
               class="px-2.5 py-1 rounded-lg border text-xs font-bold transition cursor-pointer ${isOpen ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}"
             >${isOpen ? 'إغلاق ▴' : (isAvail ? 'قراءة الشرح ▾' : 'التوضيح ▾')}</button>
           </div>
@@ -1701,9 +1710,140 @@
       </div>`;
   }
 
+  function extractMatnFromRec(rec) {
+    if (!rec) return '';
+    return String(
+      rec.matn_text ||
+      rec.text ||
+      (rec.elements && rec.elements.fakk_wa_surah && rec.elements.fakk_wa_surah.matn) ||
+      ''
+    ).trim();
+  }
+
+  function formatMatnBlockHtml(rawMatn, q, rx, footnotes) {
+    const clean = String(rawMatn || '').trim();
+    if (!clean) return '';
+    if (typeof window.renderFormattedMatnHtml === 'function') {
+      return window.renderFormattedMatnHtml(clean, q || '', footnotes);
+    }
+    return clean.split(/\n+/).map(l => l.trim()).filter(Boolean)
+      .map(line => `<p class="sharh-matn-para">${hiWithRegex(line, rx)}</p>`)
+      .join('');
+  }
+
+  function getMatnPlainTextForMeta(meta, mStore, curAxisFilter) {
+    if (!meta || !mStore) return '';
+    const isGrouped = Boolean(meta.is_group && meta.group && Array.isArray(meta.group.axes));
+    if (isGrouped) {
+      const targetAxes = curAxisFilter === 'all'
+        ? meta.group.axes
+        : meta.group.axes.filter(a => Number(a.axis_index) === Number(curAxisFilter));
+      const parts = targetAxes.map(ax => {
+        const texts = (ax.issues || []).map(num => extractMatnFromRec(mStore[String(num)])).filter(Boolean);
+        if (!texts.length) return '';
+        return targetAxes.length > 1
+          ? `المحور ${ax.axis_index}: ${ax.title}\n${texts.join('\n')}`
+          : texts.join('\n');
+      }).filter(Boolean);
+      if (parts.length) return parts.join('\n\n');
+    }
+    return extractMatnFromRec(mStore[meta.key]);
+  }
+
+  function renderShuruhMatnBoxHtml(meta, mStore, curAxisFilter, q, rx) {
+    if (!meta || !mStore) return '';
+    const isGrouped = Boolean(meta.is_group && meta.group && Array.isArray(meta.group.axes));
+    const matnBoxTitle = meta.kind === 'intro'
+      ? 'مقدمة متن «مختصر التحرير» (لابن النجار الفتوحي)'
+      : (meta.kind === 'outro'
+        ? 'خاتمة متن «مختصر التحرير» (لابن النجار الفتوحي)'
+        : 'متن «مختصر التحرير» (لابن النجار الفتوحي)');
+
+    let contentHtml = '';
+    if (isGrouped) {
+      const targetAxes = curAxisFilter === 'all'
+        ? meta.group.axes
+        : meta.group.axes.filter(a => Number(a.axis_index) === Number(curAxisFilter));
+      const axisBlocks = targetAxes.map(ax => {
+        const itemsHtml = (ax.issues || []).map(num => {
+          const r = mStore[String(num)];
+          const txt = extractMatnFromRec(r);
+          return txt ? formatMatnBlockHtml(txt, q, rx, r && r.footnotes) : '';
+        }).filter(Boolean).join('');
+        if (!itemsHtml) return '';
+        if (targetAxes.length > 1) {
+          return `
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold text-[var(--primary)]">المحور ${ax.axis_index}: ${esc(ax.title)}</div>
+              <div class="space-y-1">${itemsHtml}</div>
+            </div>`;
+        }
+        return itemsHtml;
+      }).filter(Boolean);
+      if (axisBlocks.length) {
+        contentHtml = axisBlocks.join('<hr class="border-[var(--card-border)] my-2.5" />');
+      }
+    }
+
+    if (!contentHtml) {
+      const matnRec = mStore[meta.key] || null;
+      const singleText = extractMatnFromRec(matnRec);
+      if (singleText) {
+        contentHtml = formatMatnBlockHtml(singleText, q, rx, matnRec && matnRec.footnotes);
+      }
+    }
+
+    if (!contentHtml) return '';
+
+    return `
+      <div id="shuruhMatnBox" class="p-4 sm:p-5 rounded-xl tint-primary border space-y-2.5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs sm:text-sm font-bold text-[var(--primary)]">${esc(matnBoxTitle)}</span>
+          <button type="button" onclick="window.copyShuruhMatnOnly('${esc(meta.key)}')" class="text-[11px] font-bold text-[var(--primary)] hover:underline cursor-pointer">نسخ المتن</button>
+        </div>
+        <blockquote class="matn-text sharh-matn-box-text text-base sm:text-xl font-bold m-0">${contentHtml}</blockquote>
+      </div>`;
+  }
+
+  function ensureShuruhDetailDelegation() {
+    const detailEl = document.getElementById('shuruhDetail');
+    if (!detailEl || detailEl.dataset.shuruhDelegated === '1') return;
+    detailEl.dataset.shuruhDelegated = '1';
+    detailEl.addEventListener('click', (ev) => {
+      const expandBtn = ev.target.closest('[data-shuruh-expand-all]');
+      if (expandBtn) {
+        ev.preventDefault();
+        window.expandAllAvailableShuruh(expandBtn.getAttribute('data-shuruh-expand-all') || shuruhState.selectedKey);
+        return;
+      }
+      const collapseBtn = ev.target.closest('[data-shuruh-collapse-all]');
+      if (collapseBtn) {
+        ev.preventDefault();
+        window.collapseAllShuruh();
+        return;
+      }
+      const toggleBtn = ev.target.closest('[data-shuruh-toggle-btn]');
+      if (toggleBtn) {
+        ev.preventDefault();
+        const bk = toggleBtn.getAttribute('data-shuruh-toggle-btn');
+        const avail = toggleBtn.getAttribute('data-shuruh-card-avail') === '1';
+        window.toggleShuruhBook(bk, avail);
+        return;
+      }
+      const cardHead = ev.target.closest('[data-shuruh-card-toggle]');
+      if (cardHead && !ev.target.closest('button,a,input,select')) {
+        ev.preventDefault();
+        const bk = cardHead.getAttribute('data-shuruh-card-toggle');
+        const avail = cardHead.getAttribute('data-shuruh-card-avail') === '1';
+        window.toggleShuruhBook(bk, avail);
+      }
+    });
+  }
+
   function renderDetailView(idx, opts) {
     const detailEl = document.getElementById('shuruhDetail');
     if (!detailEl) return;
+    ensureShuruhDetailDelegation();
 
     const meta = idx.byKey.get(shuruhState.selectedKey) || idx.flatItems[0];
     if (!meta) return;
@@ -1712,7 +1852,8 @@
     const store = window.SHURUH_810_DATA || {};
     const mStore = window.MUTAIRI_810_DATA || {};
     const needShuruh = !store[meta.key];
-    const needMatn = !mStore[meta.key];
+    const memberKeys = Array.isArray(meta.member_keys) && meta.member_keys.length ? meta.member_keys : [meta.key];
+    const needMatn = !mStore[meta.key] || memberKeys.some(mk => !mStore[mk]);
 
     if (needShuruh || needMatn) {
       shuruhState.loadingBookFile = meta.bundle_file;
@@ -1743,27 +1884,12 @@
     if (window.EncyclopediaFootnotes) window.EncyclopediaFootnotes.clearScope('shuruh');
 
     const row = store[meta.key] || {};
-    const matnRec = mStore[meta.key] || null;
     const isGrouped = Boolean(meta.is_group && meta.group && Array.isArray(meta.group.axes));
     const curAxisFilter = isGrouped ? shuruhState.axisFilter : 'all';
 
-    let matnText = (matnRec && (matnRec.matn_text || matnRec.text)) || '';
-    if (isGrouped) {
-      const targetAxes = curAxisFilter === 'all'
-        ? meta.group.axes
-        : meta.group.axes.filter(a => Number(a.axis_index) === Number(curAxisFilter));
-      const groupedMatnParts = targetAxes.map(ax => {
-        const lines = (ax.issues || []).map(num => {
-          const r = mStore[String(num)];
-          const t = r && (r.matn_text || r.text);
-          return t ? `[${num}] ${t}` : '';
-        }).filter(Boolean);
-        return lines.length ? `【المحور ${ax.axis_index} ${ax.range_label}: ${ax.title}】\n${lines.join('\n')}` : '';
-      }).filter(Boolean);
-      if (groupedMatnParts.length) matnText = groupedMatnParts.join('\n\n');
-    }
-
-    const rx = buildHighlightRegex(shuruhState.query);
+    const qTrim = shuruhState.query.trim();
+    const rx = buildHighlightRegex(qTrim);
+    const matnBoxHtml = renderShuruhMatnBoxHtml(meta, mStore, curAxisFilter, qTrim, rx);
 
     const navIdx = idx.navOrder.indexOf(meta.key);
     const prevKey = navIdx > 0 ? idx.navOrder[navIdx - 1] : null;
@@ -1789,7 +1915,6 @@
         >→ السابق${prevMeta ? `: ${esc(shortShuruhTitle(prevMeta))}` : ''}</button>
         <div class="flex items-center gap-1.5 flex-wrap">
           <button type="button" onclick="window.showShuruhRoadmapView()" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">خريطة الأبواب</button>
-          <button type="button" onclick="window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true })" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] text-xs font-bold hover:opacity-90 cursor-pointer">فتح في الشرح الكبير (الشرح الموحّد) ↗</button>
           <input
             type="number"
             min="1"
@@ -1822,6 +1947,7 @@
     } else {
       const availPrimary = idx.primaryBooks.filter(b => row[b.key] && row[b.key].available).length;
       const availEnrich = idx.enrichmentBooks.filter(b => row[b.key] && row[b.key].available).length;
+      const openAvailCount = idx.books.filter(b => row[b.key] && row[b.key].available && shuruhState.openBooks[b.key]).length;
       const primaryCards = idx.primaryBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, false, curAxisFilter)).join('');
       const enrichCards = idx.enrichmentBooks.map(b => renderCommentaryCardHtml(b, row[b.key], meta.key, idx, rx, true, curAxisFilter)).join('');
 
@@ -1846,11 +1972,11 @@
         ${axisFilterBar}
         <div class="flex items-center justify-between flex-wrap gap-2 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
           <div class="text-xs font-bold text-[var(--foreground)]">
-            الشروح المتاحة في هذه المسألة: <span class="text-[var(--primary)]">${availPrimary}</span> أصيلة + <span class="text-[var(--chart-1)]">${availEnrich}</span> للاستزادة
+            الشروح المتاحة في هذه المسألة: <span class="text-[var(--primary)]">${availPrimary}</span> أصيلة + <span class="text-[var(--chart-1)]">${availEnrich}</span> للاستزادة${openAvailCount > 0 ? ` <span class="text-[var(--muted-foreground)] font-semibold">• ${openAvailCount} مفتوح</span>` : ''}
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="expandAllAvailableShuruh('${esc(meta.key)}')" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">فتح جميع الشروح المتاحة</button>
-            <button type="button" onclick="collapseAllShuruh()" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">طيّ الكل</button>
+            <button type="button" data-shuruh-expand-all="${esc(meta.key)}" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold cursor-pointer">فتح جميع الشروح المتاحة</button>
+            <button type="button" data-shuruh-collapse-all="1" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">طيّ الكل</button>
           </div>
         </div>
         <div class="space-y-3">
@@ -1867,26 +1993,33 @@
 
     detailEl.innerHTML = `
       ${navBar(true)}
-      <header class="space-y-2.5">
-        <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
-          <span>${esc(meta.book_or_bab)}</span>
-          ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${esc(meta.chapter_or_fasl)}</span>` : ''}
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          ${specialBadge ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${esc(specialBadge)}</span>` : ''}
-          ${meta.marginal && meta.marginal !== meta.title && meta.kind === 'issue' ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${esc(meta.marginal)}</span>` : ''}
-        </div>
-        <h3 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0 leading-snug">${esc(headingTitle)}</h3>
-        ${matnText ? `
-          <div class="p-3.5 sm:p-4 rounded-xl tint-primary border space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-[var(--primary)]">متن «مختصر التحرير»</span>
-              <button type="button" onclick="copyShuruhMatnOnly('${esc(meta.key)}')" class="text-[11px] font-semibold text-[var(--primary)] hover:underline cursor-pointer">نسخ المتن</button>
+      <header class="border-b border-[var(--card-border)] pb-4 space-y-2.5" data-shuruh-key="${esc(meta.key)}" data-issue-number="${meta.kind === 'issue' ? meta.issue_number : ''}">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          <div class="space-y-1.5 min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--muted-foreground)]">
+              <span>${esc(meta.book_or_bab)}</span>
+              ${meta.chapter_or_fasl && meta.chapter_or_fasl !== meta.book_or_bab ? `<span>←</span><span>${esc(meta.chapter_or_fasl)}</span>` : ''}
             </div>
-            <blockquote class="matn-text sharh-matn-box-text text-base sm:text-lg font-bold m-0" style="white-space:pre-wrap">${hiWithRegex(matnText, rx)}</blockquote>
+            <div class="flex flex-wrap items-center gap-2">
+              ${specialBadge ? `<span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${esc(specialBadge)}</span>` : ''}
+              ${meta.marginal && meta.marginal !== meta.title && meta.kind === 'issue' ? `<span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">${esc(meta.marginal)}</span>` : ''}
+            </div>
+            <h3 class="text-base sm:text-xl font-extrabold text-[var(--foreground)] m-0 leading-snug">${esc(headingTitle)}</h3>
           </div>
-        ` : ''}
+          <div class="flex flex-col items-end gap-2 shrink-0 self-end sm:self-start">
+            <div class="flex items-center gap-1.5 flex-wrap text-xs">
+              <a href="#sharh/${esc(meta.key)}" onclick="if(typeof window.openMutairi810Issue==='function'){window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true });return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الكبير (الموحّد) ←</a>
+              <a href="#tatawwur/${esc(meta.key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('tatawwur/${esc(meta.key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition whitespace-nowrap">تطور المسألة ←</a>
+            </div>
+            <div class="card-actions-group" aria-label="إجراءات المسألة">
+              <button type="button" onclick="window.copyShuruhIssueLink810('${esc(meta.key)}')" class="card-action-icon" title="رابط المسألة" aria-label="نسخ رابط المسألة">🔗</button>
+              <button type="button" onclick="window.copyShuruhIssueText810('${esc(meta.key)}')" class="card-action-icon" title="نسخ المسألة" aria-label="نسخ المسألة">📋</button>
+              <button type="button" onclick="window.openSuggestionForShuruh('${esc(meta.key)}')" class="card-action-icon card-action-icon--note" title="إرسال ملاحظة على هذه المسألة" aria-label="إرسال ملاحظة">💬</button>
+            </div>
+          </div>
+        </div>
       </header>
+      ${matnBoxHtml}
       <div class="space-y-4">${bodyHtml}</div>
       ${navBar(false)}
     `;
@@ -2130,9 +2263,20 @@
 
   /* -------------------- Public Window Actions & Exports -------------------- */
 
+  function refreshShuruhDetailOnly(opts) {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
+    shuruhState.showRoadmap = false;
+    const roadmapPanel = document.getElementById('shuruhRoadmapPanel');
+    const masterGrid = document.getElementById('shuruhMasterDetailGrid');
+    if (roadmapPanel) roadmapPanel.classList.add('hidden');
+    if (masterGrid) masterGrid.classList.remove('hidden');
+    renderDetailView(idx, opts);
+  }
+
   window.setShuruhAxisFilter = function (axisVal) {
     shuruhState.axisFilter = (axisVal === 'all' || axisVal == null) ? 'all' : Number(axisVal);
-    renderShuruhTab();
+    refreshShuruhDetailOnly();
   };
 
   window.openShuruhIssue810 = function (key, autoOpenBookKey, opts) {
@@ -2161,6 +2305,13 @@
       shuruhState.query = '';
       const inp = document.getElementById('shuruhSearchInput');
       if (inp) inp.value = '';
+    } else if (meta.kind === 'intro' || meta.kind === 'outro') {
+      if (shuruhState.bookFilter !== 'all' && shuruhState.bookFilter !== meta.kind) {
+        shuruhState.bookFilter = 'all';
+      }
+      if (shuruhState.coverageFilter === 'pending') {
+        shuruhState.coverageFilter = 'all';
+      }
     } else if (shuruhState.bookFilter !== 'all' && Number(shuruhState.bookFilter) !== Number(meta.book_index)) {
       shuruhState.bookFilter = 'all';
     }
@@ -2221,31 +2372,42 @@
   };
 
   window.toggleShuruhBook = function (bookKey, isAvail) {
-    if (isAvail) {
-      const wasOpen = Boolean(shuruhState.openBooks[bookKey]);
-      if (!shuruhState.multiOpen) shuruhState.openBooks = {};
-      shuruhState.openBooks[bookKey] = !wasOpen;
-    } else {
-      shuruhState.openUnavailableInfo[bookKey] = !shuruhState.openUnavailableInfo[bookKey];
+    const bk = String(bookKey || '');
+    if (!bk) return;
+    let avail = isAvail;
+    if (typeof avail !== 'boolean') {
+      const store = window.SHURUH_810_DATA || {};
+      const row = store[String(shuruhState.selectedKey)] || {};
+      avail = Boolean(row[bk] && row[bk].available);
     }
-    renderShuruhTab();
+    if (avail) {
+      const wasOpen = Boolean(shuruhState.openBooks[bk]);
+      if (!shuruhState.multiOpen) shuruhState.openBooks = {};
+      shuruhState.openBooks[bk] = !wasOpen;
+    } else {
+      shuruhState.openUnavailableInfo[bk] = !shuruhState.openUnavailableInfo[bk];
+    }
+    refreshShuruhDetailOnly();
   };
 
   window.expandAllAvailableShuruh = function (key) {
+    const targetKey = String(key || shuruhState.selectedKey || '1');
     const store = window.SHURUH_810_DATA || {};
-    const row = store[String(key)] || {};
+    const row = store[targetKey] || {};
     shuruhState.multiOpen = true;
     savePrefs();
+    if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
+    shuruhState.openBooks = {};
     Object.keys(row).forEach(bk => {
       if (row[bk] && row[bk].available) shuruhState.openBooks[bk] = true;
     });
-    renderShuruhTab();
+    refreshShuruhDetailOnly();
   };
 
   window.collapseAllShuruh = function () {
     shuruhState.openBooks = {};
     shuruhState.openUnavailableInfo = {};
-    renderShuruhTab();
+    refreshShuruhDetailOnly();
   };
 
   window.getShuruhReadingPrefs = function () {
@@ -2268,7 +2430,7 @@
     shuruhState.fontStep = Math.max(0, Math.min(FONT_SIZES_REM.length - 1, shuruhState.fontStep + Number(delta || 0)));
     savePrefs();
     applyGlobalReadingPrefAttrs();
-    renderShuruhTab();
+    refreshShuruhDetailOnly();
   };
 
   window.syncShuruhFontStepFromGlobal = function (stepIdx) {
@@ -2283,30 +2445,92 @@
     shuruhState.showInlinePages = !shuruhState.showInlinePages;
     savePrefs();
     if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
-    renderShuruhTab();
+    refreshShuruhDetailOnly();
   };
 
   window.toggleShuruhLineSpacing = function () {
     shuruhState.wideLineSpacing = !shuruhState.wideLineSpacing;
     savePrefs();
     if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
-    renderShuruhTab();
+    refreshShuruhDetailOnly();
   };
 
   window.retryLoadCurrentShuruhChunk = function () {
     shuruhState.chunkError = null;
-    renderShuruhTab();
+    refreshShuruhDetailOnly();
   };
 
   window.resetShuruhFilters = function () {
     window.showShuruhRoadmapView();
   };
 
+  window.copyShuruhIssueLink810 = function (key) {
+    const idx = getShuruhIndex();
+    const resolved = resolveShuruhKey(key || shuruhState.selectedKey || '1', idx);
+    const meta = (idx.ready && idx.byKey.get(resolved.primaryKey)) || null;
+    const k = meta ? meta.key : String(key || shuruhState.selectedKey || '1');
+    const label = meta ? `الشروح التسعة: ${meta.title}` : `الشروح التسعة — ${k}`;
+    if (typeof window.copyDeepLink === 'function') {
+      window.copyDeepLink(`shuruh/${k}`, label);
+    }
+  };
+
+  window.copyShuruhBookLink810 = function (key, bookKey) {
+    const idx = getShuruhIndex();
+    const k = String(key || shuruhState.selectedKey || '1');
+    const bk = idx.ready ? idx.bookByKey.get(bookKey) : null;
+    const label = bk ? `${bk.title} — ${k}` : `${bookKey} — ${k}`;
+    if (typeof window.copyDeepLink === 'function') {
+      window.copyDeepLink(`shuruh/${k}/${bookKey}`, label);
+    }
+  };
+
   window.copyShuruhMatnOnly = function (key) {
-    const rec = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[String(key)];
-    const txt = rec && (rec.matn_text || rec.text);
+    const idx = getShuruhIndex();
+    const resolved = resolveShuruhKey(key || shuruhState.selectedKey || '1', idx);
+    const meta = (idx.ready && idx.byKey.get(resolved.primaryKey)) || null;
+    const mStore = window.MUTAIRI_810_DATA || {};
+    const curAxisFilter = (meta && meta.is_group) ? shuruhState.axisFilter : 'all';
+    const txt = meta
+      ? getMatnPlainTextForMeta(meta, mStore, curAxisFilter)
+      : extractMatnFromRec(mStore[String(key || shuruhState.selectedKey || '1')]);
     if (txt && typeof window.copyTextReliable === 'function') {
       window.copyTextReliable(txt, 'تم نسخ نص المتن بنجاح');
+    }
+  };
+
+  window.copyShuruhIssueText810 = function (key) {
+    const idx = getShuruhIndex();
+    if (!idx.ready) return;
+    const resolved = resolveShuruhKey(key || shuruhState.selectedKey || '1', idx);
+    const meta = idx.byKey.get(resolved.primaryKey) || idx.byKey.get(String(key || '1'));
+    if (!meta) return;
+    const mStore = window.MUTAIRI_810_DATA || {};
+    const store = window.SHURUH_810_DATA || {};
+    const curAxisFilter = meta.is_group ? shuruhState.axisFilter : 'all';
+    const matnTxt = getMatnPlainTextForMeta(meta, mStore, curAxisFilter);
+    const row = store[meta.key] || {};
+    const parts = [`# ${meta.title}`];
+    if (matnTxt) {
+      parts.push(`## متن «مختصر التحرير» (لابن النجار الفتوحي)\n${matnTxt}`);
+    }
+    const openedBooks = idx.books.filter(b => shuruhState.openBooks[b.key] && row[b.key] && row[b.key].available);
+    openedBooks.forEach(b => {
+      let c = row[b.key];
+      if (c && c.isReference && c.primaryIssueKey && store[c.primaryIssueKey]) {
+        c = store[c.primaryIssueKey][b.key];
+      }
+      if (c && c.text) {
+        const clean = String(c.text).replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '').trim();
+        parts.push(`## ${b.title} — ${b.author}${c.pageCitation ? ` (${c.pageCitation})` : ''}\n${clean}`);
+      }
+    });
+    const payload = parts.filter(Boolean).join('\n\n---\n\n');
+    if (payload && typeof window.copyTextReliable === 'function') {
+      const msg = openedBooks.length
+        ? `تم نسخ نص المسألة مع الشروح المفتوحة (${openedBooks.length}) بنجاح`
+        : 'تم نسخ عنوان المسألة ونص المتن بنجاح';
+      window.copyTextReliable(payload, msg);
     }
   };
 
@@ -2319,6 +2543,39 @@
     if (c && c.text && typeof window.copyTextReliable === 'function') {
       const clean = String(c.text).replace(/\{\{FN:[0-9٠-٩]+\}\}/g, '');
       window.copyTextReliable(clean, 'تم نسخ نص الشرح بنجاح');
+    }
+  };
+
+  window.openSuggestionForShuruh = function (key, bookKey) {
+    const idx = getShuruhIndex();
+    const resolved = resolveShuruhKey(key || shuruhState.selectedKey || '1', idx);
+    const k = resolved.primaryKey || String(key || shuruhState.selectedKey || '1');
+    const meta = (idx.ready && idx.byKey.get(k)) || null;
+    const book = (idx.ready && bookKey) ? idx.bookByKey.get(bookKey) : null;
+    const store = window.SHURUH_810_DATA || {};
+    const cell = (bookKey && store[k]) ? store[k][bookKey] : null;
+    const targets = typeof window.getMutairi810SuggestionTargets === 'function'
+      ? window.getMutairi810SuggestionTargets()
+      : [];
+    const found = targets.find(t => t.key === k) || null;
+    const targetVal = found ? found.value : (meta ? meta.title : k);
+    const banner = book
+      ? `الشروح التسعة — [${book.title} — ${book.author}] على: ${meta ? meta.title : k}${cell && cell.pageCitation ? ` (${cell.pageCitation})` : ''}`
+      : `الشروح التسعة — ${found ? found.label : (meta ? meta.title : k)}`;
+
+    if (typeof window.switchTab === 'function' && typeof window.setSuggestionContext === 'function') {
+      window.switchTab('suggestions');
+      window.setSuggestionContext('شروح مختصر التحرير (9 شروح)', targetVal, banner);
+      if (book && cell && cell.pageCitation) {
+        const refInput = document.getElementById('sugReference');
+        if (refInput && !refInput.value.trim()) {
+          refInput.value = `${book.title} — ${book.author.split('(')[0].trim()} (${cell.pageCitation})`;
+        }
+      }
+      setTimeout(() => {
+        const msgEl = document.getElementById('sugMessage');
+        if (msgEl) msgEl.focus();
+      }, 120);
     }
   };
 
@@ -2379,6 +2636,7 @@
   window.initShuruhTab = function () {
     loadPrefs();
     applyGlobalReadingPrefAttrs();
+    ensureShuruhDetailDelegation();
     if (typeof window.syncUnifiedSettingsUI === 'function') window.syncUnifiedSettingsUI();
     syncStickyHeaderOffset();
 
