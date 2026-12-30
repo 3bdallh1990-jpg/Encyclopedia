@@ -322,12 +322,87 @@
           renderTab();
           return;
         }
-        uiState.bookFilter = Number(val);
+        const nextBook = Number(val);
+        const switchingBook = Number(uiState.bookFilter) !== nextBook;
+        uiState.bookFilter = nextBook;
         uiState.showRoadmap = false;
         const list = getFilteredItems();
-        if (list.length) uiState.selectedKey = list[0].key;
+        if (list.length && (switchingBook || !list.some(x => x.key === uiState.selectedKey))) {
+          uiState.selectedKey = list[0].key;
+        }
         renderTab();
       });
+    });
+  }
+
+  function renderSectionSubNav() {
+    const container = document.getElementById('sharhSubNav');
+    const subNavApi = window.EncyclopediaSectionSubNav;
+    const mf = window.MUTAIRI_810_MANIFEST;
+    if (!container || !subNavApi) return;
+
+    const bookNum = Number(uiState.bookFilter);
+    if (!mf || uiState.showRoadmap || !Number.isFinite(bookNum) || bookNum < 1) {
+      subNavApi.hide(container);
+      return;
+    }
+
+    const book = (mf.books || []).find(b => Number(b.book_index) === bookNum);
+    if (!book) {
+      subNavApi.hide(container);
+      return;
+    }
+
+    const chapters = (book.chapters || []).map((ch, idx) => {
+      const issues = [];
+      (ch.issues || []).forEach(rawIt => {
+        const entry = uiState.byKey.get(String(rawIt.issue_number));
+        if (!entry) return;
+        issues.push({
+          key: entry.key,
+          num: entry.issue_number,
+          displayRange: entry.display_range || `[${entry.issue_number}]`,
+          title: entry.title,
+          badgeTone: entry.sharh_status === 'pending_sharh'
+            ? 'warning'
+            : (entry.sharh_status === 'partial_branches' ? 'primary' : 'success'),
+          badgeText: (entry.is_group && entry.group && Array.isArray(entry.group.axes))
+            ? `${entry.group.axes.length} محاور`
+            : ''
+        });
+      });
+      return {
+        chapterIndex: idx + 1,
+        title: ch.chapter_or_fasl,
+        startIssue: ch.start_issue,
+        endIssue: ch.end_issue,
+        rawIssueCount: Array.isArray(ch.issues) ? ch.issues.length : issues.length,
+        issues
+      };
+    }).filter(ch => ch.issues.length > 0);
+
+    subNavApi.render(container, {
+      tabId: 'sharh',
+      bookIndex: book.book_index,
+      bookTitle: book.book_or_bab,
+      bookStartIssue: book.start_issue,
+      bookEndIssue: book.end_issue,
+      bookTotalIssues: book.issue_count,
+      selectedKey: uiState.selectedKey,
+      chapters,
+      onSelectIssue: (key, evInfo) => {
+        if (uiState.searchQuery.trim()) {
+          uiState.searchQuery = '';
+          const inp = document.getElementById('sharhLocalSearch');
+          const clr = document.getElementById('sharhLocalSearchClear');
+          if (inp) inp.value = '';
+          if (clr) clr.classList.add('hidden');
+        }
+        openKey(key, { skipScroll: true });
+        if (evInfo && evInfo.source !== 'chapter') {
+          subNavApi.smartScrollToDetail(document.getElementById('issueDetail'));
+        }
+      }
     });
   }
 
@@ -879,6 +954,7 @@
     if (uiState.showRoadmap && uiState.bookFilter === 'all' && uiState.statusFilter === 'all' && !uiState.searchQuery.trim()) {
       if (roadmapPanel) roadmapPanel.classList.remove('hidden');
       if (masterGrid) masterGrid.classList.add('hidden');
+      renderSectionSubNav();
       renderRoadmapView();
       if (typeof window.updateFloatingMobileIndexBtn === 'function') window.updateFloatingMobileIndexBtn();
       return;
@@ -891,6 +967,7 @@
     if (filtered.length && !filtered.some(x => x.key === uiState.selectedKey)) {
       uiState.selectedKey = filtered[0].key;
     }
+    renderSectionSubNav();
     renderSidebarList(filtered);
     renderDetailView(filtered);
   }

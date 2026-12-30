@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v48';
+const CACHE_NAME = 'encyclopedia-v49';
 const ASSETS = [
   '/Encyclopedia/',
   '/Encyclopedia/index.html',
@@ -36,6 +36,7 @@ self.addEventListener('fetch', (e) => {
   const isDynamicData =
     url.includes('/data/issue-groups-map.js') ||
     url.includes('/data/issue_groups_map.json') ||
+    url.includes('/data/section-subnav-ui.js') ||
     url.includes('/data/mutairi_810/') ||
     url.includes('/data/mutairi-810-sharh-ui.js') ||
     url.includes('/data/shuruh_810/') ||

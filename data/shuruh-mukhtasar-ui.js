@@ -1376,13 +1376,81 @@
           if (shuruhState.showRoadmap && typeof window.updateUrlHash === 'function') window.updateUrlHash('shuruh');
           return;
         }
-        shuruhState.bookFilter = Number(val);
+        const nextBook = Number(val);
+        const switchingBook = Number(shuruhState.bookFilter) !== nextBook;
+        shuruhState.bookFilter = nextBook;
         shuruhState.showRoadmap = false;
         const list = getFilteredItems();
-        if (list.length) shuruhState.selectedKey = list[0].key;
+        if (list.length && (switchingBook || !list.some(x => x.key === shuruhState.selectedKey))) {
+          shuruhState.selectedKey = list[0].key;
+        }
         renderShuruhTab();
         if (typeof window.updateUrlHash === 'function') window.updateUrlHash(`shuruh/${shuruhState.selectedKey}`);
       });
+    });
+  }
+
+  function renderSectionSubNav(idx) {
+    const container = document.getElementById('shuruhSubNav');
+    const subNavApi = window.EncyclopediaSectionSubNav;
+    if (!container || !subNavApi) return;
+
+    const bookNum = Number(shuruhState.bookFilter);
+    if (!idx || !idx.ready || isShuruhRoadmapVisible() || !Number.isFinite(bookNum) || bookNum < 1) {
+      subNavApi.hide(container);
+      return;
+    }
+
+    const book = (idx.manifest.books || []).find(b => Number(b.book_index) === bookNum);
+    if (!book) {
+      subNavApi.hide(container);
+      return;
+    }
+
+    const chapters = (book.chapters || []).map((ch, cIdx) => {
+      const issues = [];
+      (ch.issues || []).forEach(rawIt => {
+        const entry = idx.byKey.get(String(rawIt.issue_number));
+        if (!entry) return;
+        issues.push({
+          key: entry.key,
+          num: entry.issue_number,
+          displayRange: entry.display_range || `[${entry.issue_number}]`,
+          title: entry.title,
+          badgeTone: entry.status === 'available' ? 'success' : 'warning',
+          badgeText: entry.available_books && entry.available_books.length ? `${entry.available_books.length}/9` : ''
+        });
+      });
+      return {
+        chapterIndex: cIdx + 1,
+        title: ch.chapter_or_fasl,
+        startIssue: ch.start_issue,
+        endIssue: ch.end_issue,
+        rawIssueCount: Array.isArray(ch.issues) ? ch.issues.length : issues.length,
+        issues
+      };
+    }).filter(ch => ch.issues.length > 0);
+
+    subNavApi.render(container, {
+      tabId: 'shuruh',
+      bookIndex: book.book_index,
+      bookTitle: book.book_or_bab,
+      bookStartIssue: book.start_issue,
+      bookEndIssue: book.end_issue,
+      bookTotalIssues: book.issue_count,
+      selectedKey: shuruhState.selectedKey,
+      chapters,
+      onSelectIssue: (key, evInfo) => {
+        if (shuruhState.query.trim()) {
+          shuruhState.query = '';
+          const inp = document.getElementById('shuruhSearchInput');
+          if (inp) inp.value = '';
+        }
+        window.openShuruhIssue810(key, null, { skipScroll: true });
+        if (evInfo && evInfo.source !== 'chapter') {
+          subNavApi.smartScrollToDetail(document.getElementById('shuruhDetail'));
+        }
+      }
     });
   }
 
@@ -2184,6 +2252,7 @@
     if (deepBtn) deepBtn.classList.toggle('tint-primary', shuruhState.query.trim().length >= 2);
 
     if (showRoadmap) {
+      renderSectionSubNav(idx);
       renderShuruhRoadmapGrid(idx);
       const countEl = document.getElementById('shuruhFilteredCount');
       if (countEl) countEl.textContent = String(idx.manifest.total_issues);
@@ -2196,6 +2265,7 @@
     if (filtered.length && !filtered.some(x => x.key === shuruhState.selectedKey)) {
       shuruhState.selectedKey = filtered[0].key;
     }
+    renderSectionSubNav(idx);
     renderSidebarList(filtered);
     renderDetailView(idx, opts);
   }

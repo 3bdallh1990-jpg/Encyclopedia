@@ -434,6 +434,82 @@
         return `<button type="button" data-tw-cov="${p.k}" class="${active ? 'active-tab' : 'inactive-tab'} px-2.5 py-1 rounded-lg border text-xs font-semibold transition cursor-pointer">${p.lbl}</button>`;
       }).join('');
     }
+    renderSectionSubNav();
+  }
+
+  function renderSectionSubNav() {
+    const container = document.getElementById('twSubNav');
+    const subNavApi = window.EncyclopediaSectionSubNav;
+    const idx = getMasterIndex();
+    if (!container || !subNavApi) return;
+
+    const bookNum = Number(st.bookFilter);
+    if (!idx.ready || st.indexVolView || !Number.isFinite(bookNum) || bookNum < 1) {
+      subNavApi.hide(container);
+      return;
+    }
+
+    const book = idx.bookByIdx.get(bookNum);
+    if (!book) {
+      subNavApi.hide(container);
+      return;
+    }
+
+    const itemsByChapter = new Map();
+    idx.visibleItems.forEach(it => {
+      if (it.kind !== 'issue' || Number(it.b) !== bookNum) return;
+      const chNum = Number(it.ch);
+      if (!itemsByChapter.has(chNum)) itemsByChapter.set(chNum, []);
+      itemsByChapter.get(chNum).push({
+        key: it.k,
+        num: it.num,
+        displayRange: it.rng || `[${it.num}]`,
+        title: it.t,
+        badgeTone: it.st === 'pending' ? 'warning' : (it.n > 0 ? 'success' : 'primary'),
+        badgeText: it.st === 'pending' ? '' : (it.n > 0 ? String(it.n) : (it.lnk > 0 ? 'إحالة' : ''))
+      });
+    });
+
+    const chapters = (book.chapters || []).map((ch, cIdx) => {
+      const chNum = Number(ch.chapter_index || (cIdx + 1));
+      const issues = itemsByChapter.get(chNum) || [];
+      const rawCount = (ch.issue_start != null && ch.issue_end != null)
+        ? Math.max(1, Number(ch.issue_end) - Number(ch.issue_start) + 1)
+        : issues.length;
+      return {
+        chapterIndex: chNum,
+        title: ch.chapter_title,
+        startIssue: ch.issue_start,
+        endIssue: ch.issue_end,
+        rawIssueCount: rawCount,
+        issues
+      };
+    }).filter(ch => ch.issues.length > 0);
+
+    subNavApi.render(container, {
+      tabId: 'tatawwur',
+      bookIndex: Number(book.book_index),
+      bookTitle: book.title,
+      bookStartIssue: book.issue_start,
+      bookEndIssue: book.issue_end,
+      bookTotalIssues: book.total_issues,
+      selectedKey: st.selKey,
+      chapters,
+      onSelectIssue: (key, evInfo) => {
+        const meta = idx.byKey.get(String(key));
+        if (st.q.trim()) st.q = '';
+        if (st.vol >= 0 && meta && !itemMatchesPrintedVol(meta, st.vol)) st.vol = -1;
+        if (st.coverageFilter !== 'all' && meta && meta.kind === 'issue' && meta.st !== st.coverageFilter) {
+          st.coverageFilter = 'all';
+        }
+        st.indexVolView = false;
+        syncFilterInputs();
+        selectIssueKey(key, false, false);
+        if (evInfo && evInfo.source !== 'chapter') {
+          subNavApi.smartScrollToDetail(document.getElementById('twDetail'));
+        }
+      }
+    });
   }
 
   function renderSidebarTree(filtered) {
@@ -1820,6 +1896,7 @@
       <!-- 3. Ibn al-Najjar's 12 Books + Coverage Filter + Search & Direct Jump -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 whitespace-nowrap lg:flex-wrap lg:whitespace-normal" id="twBookFilters"></div>
+        <nav id="twSubNav" class="enc-subnav hidden" aria-label="الأبواب والمسائل الفرعية للقسم المختار في تطور المسائل"></nav>
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 flex-wrap" id="twCoverageFilters"></div>
         </div>
