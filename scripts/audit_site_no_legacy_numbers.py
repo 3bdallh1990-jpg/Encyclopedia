@@ -52,8 +52,11 @@ LEGACY_STRUCTURAL_PATTERNS = [
     ("legacy_count_135", re.compile(r"(?:(?<!\d)135(?!\d)|١٣٥)\s*(?:مسألة|مسائل|باب)")),
     ("legacy_18_babs", re.compile(r"(?:(?<!\d)18(?!\d)|١٨)\s*باب")),
     ("legacy_glossary_498", re.compile(r"(?:(?<!\d)498(?!\d)|٤٩٨)\s*(?:مصطلح|ملخص)")),
+    ("legacy_glossary_485", re.compile(r"(?:(?<!\d)485(?!\d)|٤٨٥)\s*(?:مصطلح|ملخص)")),
     ("legacy_glossary_746", re.compile(r"(?:(?<!\d)746(?!\d)|٧٤٦)\s*(?:صفحة|ص\b)")),
+    ("legacy_glossary_843", re.compile(r"(?:(?<!\d)843(?!\d)|٨٤٣)\s*(?:صفحة|ص\b)")),
     ("legacy_pdf_total_11955", re.compile(r"(?:11,955|11955|١١[٬،,]?٩٥٥)\s*صفحة")),
+    ("legacy_pdf_total_12052", re.compile(r"(?:12,052|12052|١٢[٬،,]?٠٥٢)\s*صفحة")),
     ("legacy_hash_xy", re.compile(r"#(?:sharh|shuruh|tatawwur)/\d+\.\d+")),
     ("legacy_sub_chip", re.compile(r"(?:جزئية|الجزئية|المسألة\s+الجزئية)\s*\(?\s*\d+\.\d+")),
     ("legacy_subissues_loader", re.compile(r"data/subissues/(?:manifest|wave\d)")),
@@ -145,14 +148,14 @@ def audit_seo_and_indices() -> dict:
         try:
             ld = json.loads(ld_match.group(1))
             desc = str(ld.get("description", ""))
-            if "[1]–[810]" in desc and "2,227" in desc and "485" in desc:
+            if "[1]–[810]" in desc and "2,227" in desc and "500" in desc:
                 jsonld_ok = True
             else:
-                issues.append("JSON-LD description missing [1]–[810], 2,227, or 485")
+                issues.append("JSON-LD description missing [1]–[810], 2,227, or 500")
         except Exception as exc:
             issues.append(f"Invalid JSON-LD: {exc}")
 
-    # 2. Check USUL_TERMS count (485) & relatedIssues are all in 1..810 (loaded from data/usul-terms-data.js)
+    # 2. Check USUL_TERMS count (500) & relatedIssues are all in 1..810 (loaded from data/usul-terms-data.js)
     usul_js = (ROOT / "data/usul-terms-data.js").read_text(encoding="utf-8")
     term_match = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", usul_js)
     terms_checked = 0
@@ -162,8 +165,8 @@ def audit_seo_and_indices() -> dict:
     else:
         terms, _ = json.JSONDecoder().raw_decode(usul_js, term_match.end())
         terms_checked = len(terms)
-        if terms_checked != 485:
-            issues.append(f"Expected 485 USUL_TERMS, found {terms_checked}")
+        if terms_checked != 500:
+            issues.append(f"Expected 500 USUL_TERMS, found {terms_checked}")
         for t in terms:
             for rid in t.get("relatedIssues") or []:
                 if not (isinstance(rid, int) and 1 <= rid <= 810):

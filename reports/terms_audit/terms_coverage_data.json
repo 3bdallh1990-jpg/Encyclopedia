@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:30:01.968106+00:00",
+  "generated_at": "2026-12-31T18:32:58.936549+00:00",
   "site_source": "index.html#USUL_TERMS",
   "books_meta": {
     "shamil": {
@@ -16,45 +16,45 @@
     }
   },
   "summary": {
-    "total_site_terms": 485,
-    "covered_as_entry_any": 413,
-    "covered_including_contextual_any": 444,
+    "total_site_terms": 500,
+    "covered_as_entry_any": 422,
+    "covered_including_contextual_any": 458,
     "entry_in_3_books": 170,
-    "entry_in_2_books": 147,
-    "entry_in_1_book": 96,
-    "contextual_only_all_books": 31,
-    "missing_all_books": 41,
+    "entry_in_2_books": 152,
+    "entry_in_1_book": 100,
+    "contextual_only_all_books": 36,
+    "missing_all_books": 42,
     "exact_in_3_books": 113,
-    "exact_in_2_books": 149,
-    "exact_in_1_book": 125,
-    "exact_in_any_book": 387,
-    "extra_terms_total": 1296,
+    "exact_in_2_books": 152,
+    "exact_in_1_book": 131,
+    "exact_in_any_book": 396,
+    "extra_terms_total": 1289,
     "extra_terms_in_3_books": 0,
     "extra_terms_in_2_books": 3,
-    "extra_terms_in_1_book": 1293
+    "extra_terms_in_1_book": 1286
   },
   "per_book_stats": {
     "shamil": {
-      "exact_entry": 265,
-      "variant_or_subentry": 54,
-      "contextual_mention": 87,
-      "missing": 79,
+      "exact_entry": 268,
+      "variant_or_subentry": 55,
+      "contextual_mention": 95,
+      "missing": 82,
       "indexed_entries_count": 1367,
       "indexed_primary_count": 1052
     },
     "mujam": {
-      "exact_entry": 333,
-      "variant_or_subentry": 35,
-      "contextual_mention": 53,
-      "missing": 64,
+      "exact_entry": 340,
+      "variant_or_subentry": 36,
+      "contextual_mention": 59,
+      "missing": 65,
       "indexed_entries_count": 1522,
       "indexed_primary_count": 1506
     },
     "mustalahat": {
-      "exact_entry": 164,
+      "exact_entry": 166,
       "variant_or_subentry": 49,
-      "contextual_mention": 162,
-      "missing": 110,
+      "contextual_mention": 171,
+      "missing": 114,
       "indexed_entries_count": 187,
       "indexed_primary_count": 187
     }
@@ -183,14 +183,14 @@
     {
       "category": "appendix_shared",
       "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
-      "total": 58,
-      "covered_as_entry_any": 58,
-      "exact_any": 58,
-      "contextual_only": 0,
-      "missing_all": 0,
-      "shamil_entry": 47,
-      "mujam_entry": 55,
-      "mustalahat_entry": 19
+      "total": 73,
+      "covered_as_entry_any": 67,
+      "exact_any": 67,
+      "contextual_only": 5,
+      "missing_all": 1,
+      "shamil_entry": 51,
+      "mujam_entry": 63,
+      "mustalahat_entry": 21
     }
   ],
   "site_terms": [
@@ -31095,255 +31095,6 @@
       }
     },
     {
-      "id": 436,
-      "term": "الإِجْمَاعُ الظَّنِّيُّ",
-      "category": "appendix_shared",
-      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
-      "definition": "هو الإجماع الذي لم يُقطع بثبوته أو بدلالته على اتفاق جميع المجتهدين تصريحاً ونقلاً متواتراً، كالإجماع الفعلي والسكوتي والقولي المنقول آحاداً، وما يُعلم وقوعه بالتتبع والاستقراء وعدم العلم بالمخالف.",
-      "bookText": "",
-      "note": "يرتبط في المذهب الحنبلي بقبول «الإجماع المنقول بخبر الواحد» (#202) وبحجية «الإجماع السكوتي» (#203) الذي يصححه «مختصر التحرير» بوصفه إجماعاً ظنياً واجب الاتباع.",
-      "sources": {
-        "tahbir": "",
-        "kawkab": "",
-        "dhukhr": ""
-      },
-      "relatedIssues": [
-        273,
-        263
-      ],
-      "entry_books_count": 3,
-      "exact_books_count": 3,
-      "any_mention_books_count": 3,
-      "overall_status": "covered_as_entry",
-      "books": {
-        "shamil": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "الإجماع الظني",
-              "page": 524,
-              "tier": "primary",
-              "source_kind": "toc+body",
-              "score": 1.0
-            }
-          ],
-          "pages": [
-            524
-          ],
-          "note": ""
-        },
-        "mujam": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "الإجماع الظني",
-              "page": 37,
-              "tier": "primary",
-              "source_kind": "dict_entry",
-              "score": 1.0
-            }
-          ],
-          "pages": [
-            37
-          ],
-          "note": ""
-        },
-        "mustalahat": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "الإجماع الظني",
-              "page": 635,
-              "tier": "primary",
-              "source_kind": "chapter_opener+body",
-              "score": 1.0
-            }
-          ],
-          "pages": [
-            635
-          ],
-          "note": ""
-        }
-      }
-    },
-    {
-      "id": 437,
-      "term": "مَفْهُومُ العِلَّةِ",
-      "category": "appendix_shared",
-      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
-      "definition": "هو نوع من أنواع مفهوم المخالفة يدل فيه اللفظ الذي قُيِّد حكمه بعلة على ثبوت نقيض حكم المنطوق للمسكوت عنه الذي انتفت عنه تلك العلة.",
-      "bookText": "",
-      "note": "",
-      "sources": {
-        "tahbir": "",
-        "kawkab": "",
-        "dhukhr": ""
-      },
-      "relatedIssues": [],
-      "entry_books_count": 3,
-      "exact_books_count": 3,
-      "any_mention_books_count": 3,
-      "overall_status": "covered_as_entry",
-      "books": {
-        "shamil": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "مفهوم العلة",
-              "page": 652,
-              "tier": "primary",
-              "source_kind": "toc+body",
-              "score": 1.0
-            },
-            {
-              "title": "العلة",
-              "page": 615,
-              "tier": "primary",
-              "source_kind": "toc+body",
-              "score": 0.95
-            }
-          ],
-          "pages": [
-            615,
-            652
-          ],
-          "note": ""
-        },
-        "mujam": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "مفهوم العلّة",
-              "page": 426,
-              "tier": "primary",
-              "source_kind": "dict_entry",
-              "score": 1.0
-            },
-            {
-              "title": "العلة",
-              "page": 286,
-              "tier": "primary",
-              "source_kind": "dict_entry",
-              "score": 0.95
-            }
-          ],
-          "pages": [
-            286,
-            426
-          ],
-          "note": ""
-        },
-        "mustalahat": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "مفهوم العلة",
-              "page": 1027,
-              "tier": "primary",
-              "source_kind": "chapter_opener+body",
-              "score": 1.0
-            },
-            {
-              "title": "العلة",
-              "page": 676,
-              "tier": "primary",
-              "source_kind": "chapter_opener+body",
-              "score": 0.95
-            }
-          ],
-          "pages": [
-            676,
-            1027
-          ],
-          "note": ""
-        }
-      }
-    },
-    {
-      "id": 438,
-      "term": "مَفْهُومُ المَكَانِ",
-      "category": "appendix_shared",
-      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
-      "definition": "هو نوع من أنواع مفهوم المخالفة يدل فيه اللفظ الذي عُلِّق أو قُيِّد حكمه بمكان معين أو ظرف مكاني على ثبوت نقيض ذلك الحكم للمسكوت عنه الذي انتفى عنه ذلك المكان.",
-      "bookText": "",
-      "note": "",
-      "sources": {
-        "tahbir": "",
-        "kawkab": "",
-        "dhukhr": ""
-      },
-      "relatedIssues": [],
-      "entry_books_count": 3,
-      "exact_books_count": 3,
-      "any_mention_books_count": 3,
-      "overall_status": "covered_as_entry",
-      "books": {
-        "shamil": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "مفهوم المكان",
-              "page": 652,
-              "tier": "primary",
-              "source_kind": "toc+body",
-              "score": 1.0
-            },
-            {
-              "title": "مفهوم الزمان",
-              "page": 653,
-              "tier": "primary",
-              "source_kind": "toc+body",
-              "score": 0.85
-            }
-          ],
-          "pages": [
-            652,
-            653
-          ],
-          "note": ""
-        },
-        "mujam": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "مفهوم المكان",
-              "page": 427,
-              "tier": "primary",
-              "source_kind": "dict_particle",
-              "score": 1.0
-            }
-          ],
-          "pages": [
-            427
-          ],
-          "note": ""
-        },
-        "mustalahat": {
-          "status": "exact_entry",
-          "matched_entries": [
-            {
-              "title": "مفهوم المكان",
-              "page": 1033,
-              "tier": "primary",
-              "source_kind": "chapter_opener+body",
-              "score": 1.0
-            },
-            {
-              "title": "مفهوم الزمان",
-              "page": 1033,
-              "tier": "primary",
-              "source_kind": "chapter_opener+body",
-              "score": 0.85
-            }
-          ],
-          "pages": [
-            1033
-          ],
-          "note": ""
-        }
-      }
-    },
-    {
       "id": 439,
       "term": "الِاتِّبَاعُ",
       "category": "appendix_shared",
@@ -31608,6 +31359,78 @@
       }
     },
     {
+      "id": 436,
+      "term": "الإِجْمَاعُ الظَّنِّيُّ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "هو الإجماع الذي لم يُقطع بثبوته أو بدلالته على اتفاق جميع المجتهدين تصريحاً ونقلاً متواتراً، كالإجماع الفعلي والسكوتي والقولي المنقول آحاداً، وما يُعلم وقوعه بالتتبع والاستقراء وعدم العلم بالمخالف.",
+      "bookText": "",
+      "note": "يرتبط في المذهب الحنبلي بقبول «الإجماع المنقول بخبر الواحد» (#202) وبحجية «الإجماع السكوتي» (#203) الذي يصححه «مختصر التحرير» بوصفه إجماعاً ظنياً واجب الاتباع.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [
+        273,
+        263
+      ],
+      "entry_books_count": 3,
+      "exact_books_count": 3,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الإجماع الظني",
+              "page": 524,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            524
+          ],
+          "note": ""
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الإجماع الظني",
+              "page": 37,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            37
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الإجماع الظني",
+              "page": 635,
+              "tier": "primary",
+              "source_kind": "chapter_opener+body",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            635
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
       "id": 443,
       "term": "الإِجْمَاعُ القَطْعِيُّ",
       "category": "appendix_shared",
@@ -31860,6 +31683,71 @@
       }
     },
     {
+      "id": 510,
+      "term": "الِاسْتِنْبَاطُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "استخراج المعاني والأحكام الشرعية والعلل الخفية من النصوص والأدلة الشرعية بفرط الذهن وقوة الملكة الأصولية وبذل وسع الاجتهاد.",
+      "bookText": "",
+      "note": "مأخوذ من قوله تعالى: ﴿لَعَلِمَهُ الَّذِينَ يَسْتَنبِطُونَهُ مِنْهُمْ﴾ [النساء: 83]، وهو ثمرة علم أصول الفقه وميدان عمل المجتهد.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 1,
+      "exact_books_count": 1,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            91,
+            92,
+            93,
+            100,
+            101,
+            102,
+            104,
+            107
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الاستتباط",
+              "page": 59,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 0.95
+            }
+          ],
+          "pages": [
+            59
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            624,
+            651,
+            768,
+            777,
+            812,
+            1097
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
       "id": 447,
       "term": "الِاسْمُ",
       "category": "appendix_shared",
@@ -31950,6 +31838,47 @@
             69
           ],
           "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
+      "id": 507,
+      "term": "اعْتِبَارُ المَآلِ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "النظر في عواقب الأفعال ومآلات التصرفات التي تؤول إليها عند تطبيق الأحكام، لإقرار ما يفضي إلى مصلحة مشروعة ومنع ما يؤول إلى مفسدة أو هدم لمقصود الشارع.",
+      "bookText": "",
+      "note": "أصل راسخ في أصول الحنابلة في إبطال الحيل وسد الذرائع وبيع العينة عند ابن قدامة وابن تيمية وابن القيم، وحرّره الشاطبي باسم «النظر في مآلات الأفعال».",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [
+        612
+      ],
+      "entry_books_count": 0,
+      "exact_books_count": 0,
+      "any_mention_books_count": 0,
+      "overall_status": "missing_all",
+      "books": {
+        "shamil": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
+          "note": ""
+        },
+        "mujam": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
+          "note": ""
         }
       }
     },
@@ -32097,6 +32026,77 @@
       }
     },
     {
+      "id": 499,
+      "term": "الأَهْلِيَّةُ (وَأَهْلِيَّةُ الأَدَاءِ)",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "صلاحية الإنسان لثبوت الحقوق الشرعية له وعليه (أهلية الوجوب)، ولصدور الأفعال والتصرفات عنه على وجهٍ مُعتدٍّ به شرعاً (أهلية الأداء)؛ ومناط أهلية الأداء العقلُ والتمييزُ، وتنقسم إلى ناقصةٍ وكاملة.",
+      "bookText": "",
+      "note": "تُكمّل هذه البطاقة بطاقة «أهلية الوجوب» (#450) ببيان أصل الأهلية وقسمها الثاني وهو «أهلية الأداء» القاصرة والكاملة.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 2,
+      "exact_books_count": 2,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الأهلية",
+              "page": 201,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            201
+          ],
+          "note": ""
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الأهلية",
+              "page": 91,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 1.0
+            },
+            {
+              "title": "أهلية الأداء",
+              "page": 92,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 0.9
+            }
+          ],
+          "pages": [
+            91,
+            92
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            64,
+            321,
+            329
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
       "id": 450,
       "term": "أَهْلِيَّةُ الوُجُوبِ",
       "category": "appendix_shared",
@@ -32218,6 +32218,68 @@
             258,
             318,
             336
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
+      "id": 501,
+      "term": "التَّأْسِيسُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "إفادة الكلام أو اللفظ معنىً شرعياً أو لغوياً جديداً لم يكن مستفاداً مما قبله، والقاعدة المقررة عند الحنابلة والجمهور أن «حمل الكلام على التأسيس أولى من حمله على التأكيد».",
+      "bookText": "",
+      "note": "قرّر ابن النجار هذه القاعدة في «مختصر التحرير» (في مبحث الترجيح بين المعاني وتعارض مقتضيات الألفاظ): «وتأسيسه دون تأكيده».",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [
+        757
+      ],
+      "entry_books_count": 1,
+      "exact_books_count": 1,
+      "any_mention_books_count": 2,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
+          "note": ""
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "التأسيس",
+              "page": 113,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 1.0
+            },
+            {
+              "title": "التأسي",
+              "page": 113,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 0.83
+            }
+          ],
+          "pages": [
+            113
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            180,
+            800,
+            1136
           ],
           "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
         }
@@ -32356,6 +32418,60 @@
             414,
             541,
             691
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
+      "id": 511,
+      "term": "الحُجِّيَّةُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "صلاحية الدليل شرعاً لأن يكون مصدراً لإثبات الأحكام الشرعية، ولزوم العمل بمقتضاه والاحتجاج به وإلزام المكلفين والمناظرين بموجبه.",
+      "bookText": "",
+      "note": "يُفرّق الأصوليون بين «ثبوت الدليل» (كصحة السند) وبين «حجيته» (ككونه ملزِماً بالعمل)، فقد يثبت الأمر ولا يكون حجة كشرع من قبلنا على قول، أو خبر فعل جبلي.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 0,
+      "exact_books_count": 0,
+      "any_mention_books_count": 3,
+      "overall_status": "contextual_only",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            397,
+            400,
+            654,
+            758,
+            783,
+            785,
+            796
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            115,
+            166,
+            252
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            511,
+            628
           ],
           "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
         }
@@ -32623,6 +32739,171 @@
             378,
             381,
             950
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
+      "id": 502,
+      "term": "الخَفِيُّ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "أولى مراتب خفاء الدلالة عند الحنفية، وهو: ما خفي المراد منه بعارضٍ غير الصيغة في انطباقه على بعض أفراده، لا يُنال إلا بالطلب والتأمل، كشمول لفظ «السارق» للطرّار والنبّاش.",
+      "bookText": "",
+      "note": "يُفارق «الخفي» في دلالات الألفاظ مصطلح «الخفاء» (#357) الذي هو من قوادح العلة في باب القياس.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 2,
+      "exact_books_count": 2,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            402,
+            456,
+            605,
+            674,
+            677,
+            707,
+            718,
+            762
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الخفي",
+              "page": 196,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            196
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "الخفي",
+              "page": 1077,
+              "tier": "primary",
+              "source_kind": "chapter_opener+body",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            1077
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": 513,
+      "term": "دَلَالَةُ السِّيَاقِ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "دلالة انتظام الكلام وتتابعه — من سوابقه ولواحقه ومقصود المتكلم ومقام الخطاب — على تعيين المعنى المراد وتبيين المجمل وتخصيص العام وتقييد المطلق وترجيح أحد المحتملات.",
+      "bookText": "",
+      "note": "لأئمة الحنابلة عناية فائقة بتحقيق دلالة السياق، لا سيما ابن قدامة وابن تيمية وابن القيم في «بدائع الفوائد» و«إعلام الموقعين»، والمرداوي وابن النجار.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 1,
+      "exact_books_count": 1,
+      "any_mention_books_count": 1,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
+          "note": ""
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "السياق",
+              "page": 237,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 0.95
+            }
+          ],
+          "pages": [
+            237
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": 509,
+      "term": "رَفْعُ الحَرَجِ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "أصل ومقصد تشريعي قطعي يقضي بنفي الضيق والعنت غير المعتاد في تكاليف الشريعة، وإزالة ما يُرهق المكلفين بتشريع الرخص والتخفيفات والبدائل عند طروء الأعذار.",
+      "bookText": "",
+      "note": "دلّت عليه النصوص القطعية كقوله تعالى: ﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾ [الحج: 78].",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 0,
+      "exact_books_count": 0,
+      "any_mention_books_count": 3,
+      "overall_status": "contextual_only",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            211
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            51,
+            196,
+            197,
+            412
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            190
           ],
           "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
         }
@@ -33796,6 +34077,65 @@
       }
     },
     {
+      "id": 500,
+      "term": "العَوَارِضُ المُكْتَسَبَةُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "الأحوال الطارئة على الإنسان بعد كمال أهليته مما له فيه كسبٌ أو اختيارٌ أو تقصير، كالجهل والسكر والهزل والخطأ والسفه والسفر والإكراه على تفصيل الأصوليين في أثر كل منها في التكليف.",
+      "bookText": "",
+      "note": "تقابلها «العوارض السماوية» (#479) التي لا كسب للمكلف فيها كالجنون والنوم والإغماء والحيض.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 2,
+      "exact_books_count": 1,
+      "any_mention_books_count": 2,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "العوارض المكتسبة",
+              "page": 217,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            217
+          ],
+          "note": ""
+        },
+        "mujam": {
+          "status": "variant_or_subentry",
+          "matched_entries": [
+            {
+              "title": "العوارض المكتسبة بأتعمق",
+              "page": 303,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 0.88
+            }
+          ],
+          "pages": [
+            303
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
+          "note": ""
+        }
+      }
+    },
+    {
       "id": 480,
       "term": "القُدْرَةُ",
       "category": "appendix_shared",
@@ -33868,6 +34208,72 @@
             402
           ],
           "note": ""
+        }
+      }
+    },
+    {
+      "id": 512,
+      "term": "القَرِينَةُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "الأمارة اللفظية أو الحالية أو العقلية أو العرفية المقترنة بالكلام، الدالة على تعيين المراد منه أو صرفه عن ظاهره وحقيقته إلى المجاز أو التأويل أو التخصيص.",
+      "bookText": "",
+      "note": "تنقسم القرينة باعتبار نوعها إلى لفظية وحالية وعقلية وعرفية وشرعية، وباعتبار قوتها إلى قاطعة وظنية.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 0,
+      "exact_books_count": 0,
+      "any_mention_books_count": 3,
+      "overall_status": "contextual_only",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            31,
+            38,
+            40,
+            68,
+            226,
+            446,
+            461,
+            560
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            56,
+            83,
+            114,
+            115,
+            131,
+            138,
+            155,
+            185
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            46,
+            149,
+            231,
+            232,
+            269,
+            316,
+            503,
+            504
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
         }
       }
     },
@@ -34255,6 +34661,212 @@
       }
     },
     {
+      "id": 508,
+      "term": "المَشَقَّةُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "العنت والكلفة والجهد الذي ينال المكلف عند امتثال الأمر أو اجتناب النهي؛ وتنقسم إلى مشقةٍ معتادةٍ محتملةٍ لا تُسقط التكليف، ومشقةٍ زائدةٍ فادحةٍ تقتضي التخفيف والرخصة.",
+      "bookText": "",
+      "note": "ليست المشقة مقصودة لذاتها في التشريع، وإنما المقصود المصالح المترتبة على التكليف، فإذا جاوزت المعتاد جَلبت التيسير.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 1,
+      "exact_books_count": 1,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            113,
+            203,
+            205,
+            206,
+            325,
+            331,
+            664,
+            690
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "المشقة",
+              "page": 407,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            407
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            209,
+            210,
+            288,
+            340,
+            341,
+            556,
+            560,
+            695
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
+      "id": 503,
+      "term": "المُشْكِلُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "اللفظ الذي خفي المراد منه لنفس صيغته لاندراجه بين أشكاله وأمثاله، فلا يُدرك معناه إلا بالطلب والتأمل والقرائن؛ وهو المرتبة الثانية من مراتب الخفاء عند الحنفية، ويُطلقه الحنابلة والجمهور على ما اشتبه معناه حتى يُزال إشكاله بالدليل.",
+      "bookText": "",
+      "note": "يقع المشكل وسطاً بين الخفي (#502) والمجمل (#265)، وهو قابل للاجتهاد والترجيح بالقرائن بخلاف المجمل.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 2,
+      "exact_books_count": 1,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "variant_or_subentry",
+          "matched_entries": [
+            {
+              "title": "المشكل",
+              "page": 605,
+              "tier": "sub",
+              "source_kind": "toc+body",
+              "score": 1.0
+            },
+            {
+              "title": "المشكل",
+              "page": 606,
+              "tier": "sub",
+              "source_kind": "body_heading",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            605,
+            606
+          ],
+          "note": ""
+        },
+        "mujam": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            381
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mustalahat": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "المشكل",
+              "page": 1081,
+              "tier": "primary",
+              "source_kind": "chapter_opener+body",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            1081
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": 505,
+      "term": "المَصْلَحَةُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "جلب المنفعة أو دفع المضرة على وفق مقصود الشارع في حفظ الدين والنفس والعقل والنسل والمال؛ وتنقسم باعتبار شهادة الشرع إلى ثلاثة أقسام: مصلحة معتبرة، ومصلحة ملغاة، ومصلحة مرسلة.",
+      "bookText": "",
+      "note": "مطلق «المصلحة» أعمّ من «المصالح المرسلة» (#389) التي هي أحد أقسامها الثلاثة فقط.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [
+        610
+      ],
+      "entry_books_count": 2,
+      "exact_books_count": 2,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "المصلحة",
+              "page": 710,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            710
+          ],
+          "note": ""
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "المصلحة",
+              "page": 413,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            413
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            193,
+            232,
+            261,
+            268,
+            269,
+            376,
+            380,
+            699
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
       "id": 488,
       "term": "المُعَلَّقُ",
       "category": "appendix_shared",
@@ -34312,6 +34924,72 @@
             23,
             282,
             1024
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        }
+      }
+    },
+    {
+      "id": 506,
+      "term": "المَفْسَدَةُ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "المضرّة والأمر المخلّ بمقاصد الشريعة الضرورية أو الحاجية أو التحسينية، أو المؤدي إلى تفويت أحد الكليات الخمس في الدنيا أو الآخرة؛ وتُبنى عليها قاعدة «درء المفاسد مقدّم على جلب المصالح».",
+      "bookText": "",
+      "note": "لم يُفرد لها مدخل مستقل في كتب المصطلحات الثلاثة، وحُرّرت من التحبير والشروح المعتمدة ومصادر أصول الحنابلة مع إثراء موسوعة رفيق العجم.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 0,
+      "exact_books_count": 0,
+      "any_mention_books_count": 3,
+      "overall_status": "contextual_only",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            233,
+            291,
+            379,
+            380,
+            698,
+            707,
+            762,
+            781
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            26,
+            42,
+            88,
+            170,
+            182,
+            210,
+            211,
+            212
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mustalahat": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            28,
+            261,
+            262,
+            268,
+            269,
+            715,
+            797,
+            798
           ],
           "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
         }
@@ -34529,6 +35207,234 @@
           "pages": [
             1033
           ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": 437,
+      "term": "مَفْهُومُ العِلَّةِ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "هو نوع من أنواع مفهوم المخالفة يدل فيه اللفظ الذي قُيِّد حكمه بعلة على ثبوت نقيض حكم المنطوق للمسكوت عنه الذي انتفت عنه تلك العلة.",
+      "bookText": "",
+      "note": "",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 3,
+      "exact_books_count": 3,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "مفهوم العلة",
+              "page": 652,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 1.0
+            },
+            {
+              "title": "العلة",
+              "page": 615,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 0.95
+            }
+          ],
+          "pages": [
+            615,
+            652
+          ],
+          "note": ""
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "مفهوم العلّة",
+              "page": 426,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 1.0
+            },
+            {
+              "title": "العلة",
+              "page": 286,
+              "tier": "primary",
+              "source_kind": "dict_entry",
+              "score": 0.95
+            }
+          ],
+          "pages": [
+            286,
+            426
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "مفهوم العلة",
+              "page": 1027,
+              "tier": "primary",
+              "source_kind": "chapter_opener+body",
+              "score": 1.0
+            },
+            {
+              "title": "العلة",
+              "page": 676,
+              "tier": "primary",
+              "source_kind": "chapter_opener+body",
+              "score": 0.95
+            }
+          ],
+          "pages": [
+            676,
+            1027
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": 438,
+      "term": "مَفْهُومُ المَكَانِ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "هو نوع من أنواع مفهوم المخالفة يدل فيه اللفظ الذي عُلِّق أو قُيِّد حكمه بمكان معين أو ظرف مكاني على ثبوت نقيض ذلك الحكم للمسكوت عنه الذي انتفى عنه ذلك المكان.",
+      "bookText": "",
+      "note": "",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [],
+      "entry_books_count": 3,
+      "exact_books_count": 3,
+      "any_mention_books_count": 3,
+      "overall_status": "covered_as_entry",
+      "books": {
+        "shamil": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "مفهوم المكان",
+              "page": 652,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 1.0
+            },
+            {
+              "title": "مفهوم الزمان",
+              "page": 653,
+              "tier": "primary",
+              "source_kind": "toc+body",
+              "score": 0.85
+            }
+          ],
+          "pages": [
+            652,
+            653
+          ],
+          "note": ""
+        },
+        "mujam": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "مفهوم المكان",
+              "page": 427,
+              "tier": "primary",
+              "source_kind": "dict_particle",
+              "score": 1.0
+            }
+          ],
+          "pages": [
+            427
+          ],
+          "note": ""
+        },
+        "mustalahat": {
+          "status": "exact_entry",
+          "matched_entries": [
+            {
+              "title": "مفهوم المكان",
+              "page": 1033,
+              "tier": "primary",
+              "source_kind": "chapter_opener+body",
+              "score": 1.0
+            },
+            {
+              "title": "مفهوم الزمان",
+              "page": 1033,
+              "tier": "primary",
+              "source_kind": "chapter_opener+body",
+              "score": 0.85
+            }
+          ],
+          "pages": [
+            1033
+          ],
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": 504,
+      "term": "مَقَاصِدُ الشَّرِيعَةِ",
+      "category": "appendix_shared",
+      "categoryLabel": "ملحق المصطلحات الأصولية المشتركة",
+      "definition": "المعاني والحِكَم والغايات التي راعاها الشارع في تشريع الأحكام عموماً وخصوصاً، تحقيقاً لعبودية الله ومصالح العباد في العاجل والآجل؛ وتنتظم في مقاصد أصلية ومقاصد تبعية، ومراتب ضرورية وحاجية وتحسينية.",
+      "bookText": "",
+      "note": "تندرج في هذه البطاقة «المقاصد الأصلية والمقاصد التبعية» و«مقاصد الأحكام»؛ وقد أولى أئمة الحنابلة المقاصد عنايةً بالغة كابن عقيل وابن قدامة والطوفي وابن تيمية وابن القيم والمرداوي وابن النجار.",
+      "sources": {
+        "tahbir": "",
+        "kawkab": "",
+        "dhukhr": ""
+      },
+      "relatedIssues": [
+        610
+      ],
+      "entry_books_count": 0,
+      "exact_books_count": 0,
+      "any_mention_books_count": 2,
+      "overall_status": "contextual_only",
+      "books": {
+        "shamil": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            120,
+            777
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mujam": {
+          "status": "contextual_mention",
+          "matched_entries": [],
+          "pages": [
+            30,
+            162,
+            196,
+            237,
+            265,
+            430
+          ],
+          "note": "ورد المصطلح في ثنايا الشرح دون مدخل مستقل مرصود"
+        },
+        "mustalahat": {
+          "status": "missing",
+          "matched_entries": [],
+          "pages": [],
           "note": ""
         }
       }
@@ -35763,17 +36669,6 @@
         "mujam": {
           "title": "الإستاد المنقطع",
           "page": 63
-        }
-      },
-      "books_count": 1
-    },
-    {
-      "canonical_term": "الاستتباط",
-      "norm_al": "استتباط",
-      "books": {
-        "mujam": {
-          "title": "الاستتباط",
-          "page": 59
         }
       },
       "books_count": 1
@@ -37027,17 +37922,6 @@
       "books": {
         "mujam": {
           "title": "أهلية الإجماع",
-          "page": 92
-        }
-      },
-      "books_count": 1
-    },
-    {
-      "canonical_term": "أهلية الأداء",
-      "norm_al": "اهليه اداء",
-      "books": {
-        "mujam": {
-          "title": "أهلية الأداء",
           "page": 92
         }
       },
@@ -42071,17 +42955,6 @@
       "books_count": 1
     },
     {
-      "canonical_term": "السياق",
-      "norm_al": "سياق",
-      "books": {
-        "mujam": {
-          "title": "السياق",
-          "page": 237
-        }
-      },
-      "books_count": 1
-    },
-    {
       "canonical_term": "سياق الكلام",
       "norm_al": "سياق كلام",
       "books": {
@@ -44375,28 +45248,6 @@
       "books": {
         "mujam": {
           "title": "العوارض الغريبة",
-          "page": 303
-        }
-      },
-      "books_count": 1
-    },
-    {
-      "canonical_term": "العوارض المكتسبة",
-      "norm_al": "عوارض مكتسبه",
-      "books": {
-        "shamil": {
-          "title": "العوارض المكتسبة",
-          "page": 217
-        }
-      },
-      "books_count": 1
-    },
-    {
-      "canonical_term": "العوارض المكتسبة بأتعمق",
-      "norm_al": "عوارض مكتسبه باتعمق",
-      "books": {
-        "mujam": {
-          "title": "العوارض المكتسبة بأتعمق",
           "page": 303
         }
       },
@@ -47384,17 +48235,6 @@
       "books_count": 1
     },
     {
-      "canonical_term": "المشقة",
-      "norm_al": "مشقه",
-      "books": {
-        "mujam": {
-          "title": "المشقة",
-          "page": 407
-        }
-      },
-      "books_count": 1
-    },
-    {
       "canonical_term": "المشقة الزائدة",
       "norm_al": "مشقه زايده",
       "books": {
@@ -47412,17 +48252,6 @@
         "mujam": {
           "title": "المشقة المححملة",
           "page": 408
-        }
-      },
-      "books_count": 1
-    },
-    {
-      "canonical_term": "المشكل",
-      "norm_al": "مشكل",
-      "books": {
-        "mustalahat": {
-          "title": "المشكل",
-          "page": 1081
         }
       },
       "books_count": 1

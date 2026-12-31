@@ -4,24 +4,24 @@
     "author": "د. رفيق العجم",
     "publisher": "مكتبة لبنان ناشرون — بيروت (1998م، مجلدان)",
     "fieldRole": "لمن أراد الاستزادة (حقل إثرائي مستقل خارج الحقول الأربعة)",
-    "totalSiteTerms": 485,
-    "coveredTerms": 390,
+    "totalSiteTerms": 500,
+    "coveredTerms": 405,
     "uncoveredTerms": 95,
-    "tierACount": 316,
+    "tierACount": 331,
     "tierBCount": 68,
-    "tierCSubRecoveredCount": 6,
-    "totalPrimaryEntries": 454,
-    "totalSubEntries": 922,
-    "totalAttachedEntries": 1376,
-    "totalQuotes": 9502,
-    "totalWords": 543646,
-    "trilingualCoveredTerms": 186,
+    "tierCSubRecoveredCount": 0,
+    "totalPrimaryEntries": 473,
+    "totalSubEntries": 936,
+    "totalAttachedEntries": 1409,
+    "totalQuotes": 9721,
+    "totalWords": 556614,
+    "trilingualCoveredTerms": 201,
     "siglaAuthorsCount": 51,
     "siglaBooksCount": 57,
     "chunksCount": 13,
-    "totalChunksSizeBytes": 5325134,
-    "totalChunksSizeMB": 5.08,
-    "generatedAt": "2026-12-31T17:03:56.467439+00:00"
+    "totalChunksSizeBytes": 5465643,
+    "totalChunksSizeMB": 5.21,
+    "generatedAt": "2026-12-31T18:28:33.762755+00:00"
   },
   "chunks": [
     {
@@ -497,9 +497,9 @@
       "file": "cat_appendix_shared.js",
       "category": "appendix_shared",
       "part": null,
-      "termsCount": 41,
-      "sizeBytes": 103187,
-      "sizeKB": 100.8,
+      "termsCount": 56,
+      "sizeBytes": 243696,
+      "sizeKB": 238.0,
       "termIds": [
         436,
         437,
@@ -8490,60 +8490,6 @@
       "totalWords": 260,
       "trilingual": null
     },
-    "436": {
-      "chunk": "cat_appendix_shared.js",
-      "category": "appendix_shared",
-      "matchTier": "B",
-      "primaryTitles": [],
-      "volume": 1,
-      "printedPages": "ج1، ص 55–56",
-      "pdfPages": "70–97",
-      "primaryQuotesCount": 0,
-      "primaryWordsCount": 0,
-      "subEntriesCount": 1,
-      "subEntryTitles": [
-        "إجماع آحادي"
-      ],
-      "totalQuotes": 12,
-      "totalWords": 482,
-      "trilingual": null
-    },
-    "437": {
-      "chunk": "cat_appendix_shared.js",
-      "category": "appendix_shared",
-      "matchTier": "A",
-      "primaryTitles": [
-        "مفهوم العلة"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1510",
-      "pdfPages": "1556–1556",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 113,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 2,
-      "totalWords": 113,
-      "trilingual": null
-    },
-    "438": {
-      "chunk": "cat_appendix_shared.js",
-      "category": "appendix_shared",
-      "matchTier": "A",
-      "primaryTitles": [
-        "مفهوم المكان"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1517",
-      "pdfPages": "1563–1563",
-      "primaryQuotesCount": 3,
-      "primaryWordsCount": 92,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 3,
-      "totalWords": 92,
-      "trilingual": null
-    },
     "439": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8585,6 +8531,24 @@
     },
     "441": null,
     "442": null,
+    "436": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "B",
+      "primaryTitles": [],
+      "volume": 1,
+      "printedPages": "ج1، ص 55–56",
+      "pdfPages": "70–97",
+      "primaryQuotesCount": 0,
+      "primaryWordsCount": 0,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "إجماع آحادي"
+      ],
+      "totalQuotes": 12,
+      "totalWords": 482,
+      "trilingual": null
+    },
     "443": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8649,6 +8613,29 @@
       }
     },
     "446": null,
+    "510": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "استنباط"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 161–163",
+      "pdfPages": "201–203",
+      "primaryQuotesCount": 17,
+      "primaryWordsCount": 710,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "استنباط الأحكام"
+      ],
+      "totalQuotes": 19,
+      "totalWords": 808,
+      "trilingual": {
+        "en": "Legal deduction, inference, extraction (istinbāṭ)",
+        "fr": "Déduction, inférence juridique, extraction (istinbāṭ)"
+      }
+    },
     "447": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8668,6 +8655,30 @@
       "trilingual": {
         "en": "Name, noun",
         "fr": "Nom"
+      }
+    },
+    "507": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مآل",
+        "مآلات الأعمال"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1303–1304",
+      "pdfPages": "1349–1350",
+      "primaryQuotesCount": 4,
+      "primaryWordsCount": 182,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "مآل التطبيق"
+      ],
+      "totalQuotes": 5,
+      "totalWords": 255,
+      "trilingual": {
+        "en": "Consideration of consequences / outcomes (iʿtibār al-maʾāl)",
+        "fr": "Considération des conséquences / aboutissements (iʿtibār al-maʾāl)"
       }
     },
     "448": null,
@@ -8690,6 +8701,33 @@
       "trilingual": {
         "en": "Performative or non-assertoric utterance (inshāʾ)",
         "fr": "Énoncé performatif ou non assertorique (inshāʾ)"
+      }
+    },
+    "499": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "أهلية",
+        "أهلية الأداء"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 299–300",
+      "pdfPages": "339–340",
+      "primaryQuotesCount": 9,
+      "primaryWordsCount": 830,
+      "subEntriesCount": 4,
+      "subEntryTitles": [
+        "أهلية الأداء القاصرة",
+        "أهلية الأداء الكاملة",
+        "أهلية قاصرة",
+        "أهلية كاملة"
+      ],
+      "totalQuotes": 14,
+      "totalWords": 1151,
+      "trilingual": {
+        "en": "Legal capacity, competence, fitness (ahliyya / ahliyyat al-adāʾ)",
+        "fr": "Capacité juridique, compétence, aptitude (ahliyya / ahliyyat al-adāʾ)"
       }
     },
     "450": {
@@ -8733,6 +8771,27 @@
         "fr": "Verset coranique, signe (āyah)"
       }
     },
+    "501": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "تأسيس"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 363",
+      "pdfPages": "403–403",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 37,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 37,
+      "trilingual": {
+        "en": "Origination, establishing a new legal meaning (taʾsīs)",
+        "fr": "Fondation, établissement d'un sens nouveau (taʾsīs)"
+      }
+    },
     "453": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8770,6 +8829,27 @@
       "trilingual": {
         "en": "Ignorance",
         "fr": "Ignorance"
+      }
+    },
+    "511": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "حجية"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 544–545",
+      "pdfPages": "584–585",
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 257,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 2,
+      "totalWords": 257,
+      "trilingual": {
+        "en": "Authoritativeness, probative force, bindingness (ḥujjiyya)",
+        "fr": "Autorité probante, force justificative (ḥujjiyya)"
       }
     },
     "455": {
@@ -8851,6 +8931,70 @@
       "totalQuotes": 9,
       "totalWords": 625,
       "trilingual": null
+    },
+    "502": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "خفي"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 680–681",
+      "pdfPages": "720–721",
+      "primaryQuotesCount": 13,
+      "primaryWordsCount": 847,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 13,
+      "totalWords": 847,
+      "trilingual": {
+        "en": "Obscure, hidden term by an external factor (khafī)",
+        "fr": "Terme obscur ou caché par un facteur externe (khafī)"
+      }
+    },
+    "513": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "دلالة السياق"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 699",
+      "pdfPages": "739–739",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 50,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 50,
+      "trilingual": {
+        "en": "Contextual indication / textual context (dalālat al-siyāq)",
+        "fr": "Indication contextuelle / portée du contexte (dalālat al-siyāq)"
+      }
+    },
+    "509": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "رفع الحرج",
+        "حرج"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 740",
+      "pdfPages": "780–780",
+      "primaryQuotesCount": 12,
+      "primaryWordsCount": 644,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 12,
+      "totalWords": 644,
+      "trilingual": {
+        "en": "Removal of undue hardship (rafʿ al-ḥaraj)",
+        "fr": "Levée de la gêne / suppression de la difficulté (rafʿ al-ḥaraj)"
+      }
     },
     "459": null,
     "460": {
@@ -9043,13 +9187,32 @@
       "pdfPages": "1099–1099",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 73,
-      "subEntriesCount": 1,
-      "subEntryTitles": [
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 73,
+      "trilingual": null
+    },
+    "500": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
         "عوارض مكتسبة"
       ],
-      "totalQuotes": 2,
-      "totalWords": 107,
-      "trilingual": null
+      "volume": 1,
+      "printedPages": "ج1، ص 1059",
+      "pdfPages": "1099–1099",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 32,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 32,
+      "trilingual": {
+        "en": "Acquired impediments to legal capacity (ʿawāriḍ muktasaba)",
+        "fr": "Empêchements acquis à la capacité juridique (ʿawāriḍ muktasaba)"
+      }
     },
     "480": {
       "chunk": "cat_appendix_shared.js",
@@ -9070,6 +9233,30 @@
       "trilingual": {
         "en": "Power, free will, capacity",
         "fr": "Pouvoir, libre arbitre, capacité"
+      }
+    },
+    "512": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "قرينة"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1135–1137",
+      "pdfPages": "1181–1183",
+      "primaryQuotesCount": 11,
+      "primaryWordsCount": 1097,
+      "subEntriesCount": 2,
+      "subEntryTitles": [
+        "قرينة سمعية",
+        "قرينة عقلية"
+      ],
+      "totalQuotes": 17,
+      "totalWords": 1261,
+      "trilingual": {
+        "en": "Presumption, contextual indicator, circumstantial evidence (qarīna)",
+        "fr": "Présomption, indice contextuel, preuve circonstancielle (qarīna)"
       }
     },
     "482": null,
@@ -9136,7 +9323,99 @@
         "fr": "Signifié"
       }
     },
+    "508": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مشقّة"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1427–1428",
+      "pdfPages": "1473–1474",
+      "primaryQuotesCount": 9,
+      "primaryWordsCount": 396,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "مشقة تجلب التيسير"
+      ],
+      "totalQuotes": 14,
+      "totalWords": 728,
+      "trilingual": {
+        "en": "Hardship, difficulty (mashaqqah)",
+        "fr": "Difficulté, peine, contrainte (mashaqqah)"
+      }
+    },
+    "503": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مشكل"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1428–1431",
+      "pdfPages": "1474–1477",
+      "primaryQuotesCount": 17,
+      "primaryWordsCount": 1125,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 17,
+      "totalWords": 1125,
+      "trilingual": {
+        "en": "Ambiguous, intricate, equivocal term (mushkil)",
+        "fr": "Terme ambigu, équivoque, complexe (mushkil)"
+      }
+    },
+    "505": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مصلحة"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1443–1448",
+      "pdfPages": "1489–1494",
+      "primaryQuotesCount": 46,
+      "primaryWordsCount": 2580,
+      "subEntriesCount": 3,
+      "subEntryTitles": [
+        "مصالح",
+        "مصلحة عامة",
+        "مصالح عامة"
+      ],
+      "totalQuotes": 59,
+      "totalWords": 3357,
+      "trilingual": {
+        "en": "Public interest, legal benefit (maṣlaḥa)",
+        "fr": "Intérêt, utilité légitime (maṣlaḥa)"
+      }
+    },
     "488": null,
+    "506": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مفسدة"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1496–1498",
+      "pdfPages": "1542–1544",
+      "primaryQuotesCount": 6,
+      "primaryWordsCount": 499,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "مفاسد"
+      ],
+      "totalQuotes": 10,
+      "totalWords": 797,
+      "trilingual": {
+        "en": "Harm, detriment, corruption (mafsada)",
+        "fr": "Préjudice, nuisance, corruption (mafsada)"
+      }
+    },
     "489": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -9193,6 +9472,67 @@
       "totalQuotes": 3,
       "totalWords": 138,
       "trilingual": null
+    },
+    "437": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مفهوم العلة"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1510",
+      "pdfPages": "1556–1556",
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 113,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 2,
+      "totalWords": 113,
+      "trilingual": null
+    },
+    "438": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مفهوم المكان"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1517",
+      "pdfPages": "1563–1563",
+      "primaryQuotesCount": 3,
+      "primaryWordsCount": 92,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 3,
+      "totalWords": 92,
+      "trilingual": null
+    },
+    "504": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "A",
+      "primaryTitles": [
+        "مقاصد الشريعة",
+        "مقاصد"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1525",
+      "pdfPages": "1571–1571",
+      "primaryQuotesCount": 18,
+      "primaryWordsCount": 837,
+      "subEntriesCount": 2,
+      "subEntryTitles": [
+        "مقاصد الأحكام",
+        "مقاصد الشارع"
+      ],
+      "totalQuotes": 35,
+      "totalWords": 1653,
+      "trilingual": {
+        "en": "Higher objectives / purposes of Islamic Law (maqāṣid al-sharīʿa)",
+        "fr": "Finalités / desseins supérieurs de la Loi islamique (maqāṣid al-sharīʿa)"
+      }
     },
     "492": {
       "chunk": "cat_appendix_shared.js",

@@ -8,7 +8,7 @@
   1. robots.txt
   2. صفحات HTML ثابتة وقابلة للفهرسة للأقسام الثمانية (sections/<slug>/index.html)
   3. نقاط دخول خفيفة ومفهرسة لمسائل «مختصر التحرير» الـ 810 موزعة على الأبواب الـ 12 (masail/book-01..12/index.html)
-  4. نقاط دخول خفيفة ومفهرسة لمصطلحات «الجامع للمصطلحات الأصولية» الـ 485 موزعة على الأبواب الـ 11 (terms/<cat>/index.html)
+  4. نقاط دخول خفيفة ومفهرسة لمصطلحات «الجامع للمصطلحات الأصولية» الـ 500 موزعة على الأبواب الـ 11 (terms/<cat>/index.html)
   5. sitemap.xml محدثاً بجميع الصفحات المولّدة
   6. مزامنة روابط BASE_URL في index.html (canonical / og:url / og:image / JSON-LD) عند تغييره
 """
@@ -536,7 +536,7 @@ def main() -> None:
     # 1.7 Glossary (معجم المصطلحات — dynamic from USUL_TERMS & terms_pdf/manifest.json)
     pdf_manifest_path = REPO_ROOT / "terms_pdf" / "manifest.json"
     pdf_manifest = json.loads(pdf_manifest_path.read_text(encoding="utf-8")) if pdf_manifest_path.exists() else {}
-    terms_pdf_pages = int(pdf_manifest.get("pages") or 843)
+    terms_pdf_pages = int(pdf_manifest.get("pages") or 878)
     total_terms = len(terms)
     core_terms_count = sum(1 for t in terms if t.get("category") != "appendix_shared")
     appendix_terms_count = sum(1 for t in terms if t.get("category") == "appendix_shared")
@@ -690,7 +690,7 @@ def main() -> None:
         )
         add_url(f"masail/book-{bi:02d}", "0.8", "monthly")
 
-    # ==================== 3. LIGHTWEIGHT GLOSSARY ENTRY POINTS (11 CATEGORIES COVERING ALL 485 TERMS) ====================
+    # ==================== 3. LIGHTWEIGHT GLOSSARY ENTRY POINTS (11 CATEGORIES COVERING ALL 500 TERMS) ====================
     for cat_key, (slug, label) in GLOSSARY_CAT_SLUGS.items():
         lst = terms_by_cat.get(cat_key, [])
         term_articles = []
