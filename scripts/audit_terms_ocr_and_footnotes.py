@@ -175,6 +175,7 @@ def main() -> int:
             blocks = [("body", text)] + [(f"fn{f.get('num')}", str(f.get("text", ""))) for f in fns]
             for loc, blk in blocks:
                 chk = SANO_EN_RE.sub(" ", blk) if bk == "sano" else blk
+                chk = re.sub(r"﴿[^﴾]+﴾", " ", chk)
                 chk = re.sub(r"\{\{FN:\d+\}\}", "", chk)
                 for w in re.findall(r"[\u0621-\u064A]{2,}", strip_diac(chk)):
                     all_words[w] += 1

@@ -72,8 +72,9 @@ SCHOLAR_WHITELIST: set[str] = {
 ORNAMENT_PARA_RE = re.compile(
     r"(?:"
     r"ويتزار|سسسس|مببب|سمسس|دبلبيب|ممسس|متاارق|لتتاري|رتتار|"
-    r"ثانانا|ثاثانا|ثالثانا|ثانالا|نانانا|قالانا|ناقانا|قانثانا|اانا|نالانا|"
-    r"ار\s+مسا|ا\s+سس[ااً]+|رنا\s+سسا|كيزا\s*\d*\s*سسا|زا،?\s*سسا|لاتم\s+سسا|بار\s+يسا|ركعبار،?\s*يسا|ربق\s+لي|بيط\s*-|ل\s+د\s+از|ب\s+لس\s+ذا|"
+    r"ثانانا|ثاثانا|ثالثانا|ثانالا|نانانا|قالانا|ناقانا|قانثانا|اانا|نالانا|اناا|"
+    r"ار\s+مسا|نه\s+مسا|ا\s+سس[ااً]+|رنا\s+سسا|كيزا\s*\d*\s*سسا|زا،?\s*سسا|ثااة،?\s*سسا|يجري\s+سسا|انمع\s+سيس[ااً]+|"
+    r"لاتم\s+سسا|بار\s+يسا|ركعبار،?\s*يسا|ربق\s+لي|رمث\s+لي|ار\s+عر\s+لي|بيط\s*-|ل\s+د\s+از|ب\s+لس\s+ذا|"
     r"بثفات\s+مصطلحات|مصطلحات\s+الأدلة\.\s*يب|"
     r"ءءء|اااي\s+انها|المسحث\s+الخا|المحث\s+التا"
     r")"
@@ -84,11 +85,12 @@ _D = r"[\u064B-\u065F\u0670]*"
 # High-precision curated Round-2 OCR word/phrase repairs
 ROUND2_FIXES: list[tuple[re.Pattern[str], str]] = [
     # Calligraphy ligatures (رحمه الله / ﷺ / تعالى) — diacritic-tolerant!
-    (re.compile(r"\bك[َُِّ]*ل[َُِّ]*ن[َُِّْ]*ه[َُِ]?\b"), "رحمه الله"),
+    (re.compile(r"\bك[َُِّ]*ل[َُِّ]*[نث][َُِّْ]*ه[َُِ]?\b"), "رحمه الله"),
     (re.compile(r"\bك[َُِ]*ثن[َُِ]*ه[َُِ]?\b"), "رحمه الله"),
     (re.compile(r"\bكَلله\b"), "رحمه الله"),
+    (re.compile(r"\bاللقوض\b"), "النقوض"),
     (re.compile(
-        r"\b(النبي|رسول\s+الله|بقوله|لقوله|قوله|مبعثه|سنته|هديه|فعله|بأمره|المصطفى)"
+        r"\b(النبي|الرسول|محمد|رسول\s+الله|بقوله|لقوله|قوله|مبعثه|سنته|هديه|فعله|بأمره|المصطفى)"
         + _D + r"\s+(?:ك" + _D + r"ة|ك" + _D + r"ل" + _D + r"ل" + _D + r"ة|ك" + _D + r"ي" + _D + r"ة|ك" + _D + r"ي|ك" + _D + r"ل" + _D + r"ى|ك" + _D + r"ل)"
         + _D + r"(?=\s|[،؛\.\:\-\»]|$)"
     ), r"\1 ﷺ"),
@@ -383,8 +385,10 @@ class LexicalRestorer:
             tiny_ar = sum(1 for t in toks if 1 <= len(strip_diac(t)) <= 2 and re.search(r"[\u0621-\u064A]", t))
             if tiny_ar >= 3 and tiny_ar / len(toks) >= 0.55:
                 return True
-        # Trailing chapter-divider plate debris (only at the very end of an entry!)
+        # Trailing chapter-divider plate / page-bottom ornament debris (only at the very end of an entry!)
         if is_tail and len(s) <= 55:
+            if re.fullmatch(r"(?:في|ربط|رمق|اناا|سا|رز|\d+\s+سا|ار\s+سسا|ل\s+سا|ال\s+ل|اا\s+صا|بق\s+قب|رمق\s+لي(?:\s+ال)?|ريتزار.*|بي\s*-\s*الأب|يق\s*-\s*الأب|بي\s*--?\s*في)", strip_diac(s)):
+                return True
             ar_words = [strip_diac(w) for w in re.findall(r"[\u0621-\u064A]{2,}", s)]
             if not ar_words:
                 return True
@@ -512,18 +516,21 @@ class LexicalRestorer:
                 self.stats[f"{book_key}_dropped_ornament_para"] += 1
                 continue
 
-            # 1. Protect {{FN:n}} tokens and Sano clean English equivalents `(Defining, ...)`
+            # 1. Protect {{FN:n}} tokens, verified Qur'anic verses `﴿...﴾`, and Sano clean English equivalents
             saved_tokens: list[str] = []
 
             def _save(m: re.Match[str]) -> str:
                 saved_tokens.append(m.group(0))
                 return f"\uE100{len(saved_tokens)-1}\uE101"
 
+            p = re.sub(r"﴿[^﴾]+﴾(?:\s*\[[^\[\]]+:\s*\d+(?:–\d+)?\])?", _save, p)
             p = re.sub(r"\{\{FN:\d+\}\}", _save, p)
             if book_key == "sano" and not is_footnote:
                 p = SANO_EN_RE.sub(_save, p)
 
-            # 2. Remove inline ornamental garbage bursts (e.g. `ويتزار`, `ثانانا`, `نانانا`, `ار مسا`, `ا سسا`)
+            # 2. Remove inline ornamental garbage bursts & parasitic post-FN fragments (`\uE100..\uE101 إ:`)
+            p = re.sub(r"(\uE100\d+\uE101)\s*(?:إ\s*:|ل\s*:|زرك\s+إ\s*:)", r"\1", p)
+            p = re.sub(r"\s+زرك\s+إ\s*:?", "", p)
             p = re.sub(r"[^\n\.\،\؛]{0,20}(?:ويتزار|سسسس|مببب|سمسس|دبلبيب|ممسس)[^\n\.\،\؛]{0,20}", " ", p)
             p = re.sub(r"(?:^|\s)(?:ثانانا|ثاثانا|ثالثانا|نانانا|قانثانا|نالانا)(?=\s|[\.\،\؛]|$)", "", p)
             p = re.sub(r"(?:^|[\(\.\:\s])(?:ار\s+مسا|رنا\s+سسا|كيزا\s*\d*\s*سسا|زا،?\s*سسا|ا\s+سس[ااً]+|بار\s+يسا|ركعبار،?\s*يسا|ربق\s+لي)[\.\،\؛»\s]*", " ", p)
@@ -532,6 +539,15 @@ class LexicalRestorer:
             p = re.sub(r"\bالمطلب(\uE100\d+\uE101)?\s+لأول\b", r"المطلب الأول\1", p)
             # Fix diacritic-tolerant `بدليلٍ ظي` -> `بدليلٍ ظني`
             p = re.sub(r"\b(بدليل|أو|الشافعي)[\u064B-\u065F]*\s+ظ[\u064B-\u065F]*ي(?=\s|[،؛\.]|$)", r"\1 ظني", p)
+            # Fix calligraphic `رحمه الله` misread as `كله` after scholar names (`ابن تيمية كله`, `الشافعي كله`, `أحمد كله`, etc.)
+            p = re.sub(
+                r"\b(ابن\s+تيمية|ابن\s+قدامة|ابن\s+مفلح|ابن\s+النجار|ابن\s+الحاجب|ابن\s+السبكي|ابن\s+جني|ابن\s+حزم|ابن\s+القيم|"
+                r"الشافعي|أحمد|مالك|أبو\s+حنيفة|الجويني|الغزالي|الرازي|الآمدي|القرافي|الطوفي|الشاطبي|المرداوي|الزركشي|"
+                r"الباقلاني|الشيرازي|السرخسي|البزدوي|الدبوسي|السبكي|التفتازاني|الإيجي|الجرجاني|الشنقيطي|الإمام|الشيخ|المصنف|المؤلف)"
+                r"[\u064B-\u065F]*\s+ك[\u064B-\u065F]*ل[\u064B-\u065F]*ه[\u064B-\u065F]*(?=\s|[،؛\.\:\(]|$)",
+                r"\1 رحمه الله",
+                p,
+            )
 
             # 3. Balance guillemets BEFORE stripping stray ASCII quotes (`"..."` -> `«...»`)
             p = self._balance_paragraph_guillemets(p)
@@ -546,6 +562,16 @@ class LexicalRestorer:
             # 5. Apply curated Round-2 OCR word/phrase fixes
             for pat, repl in ROUND2_FIXES:
                 p = pat.sub(repl, p)
+
+            # Fix calligraphic `رحمه الله` misread as `كله` / `فل` after scholar names (runs AFTER الشافعى -> الشافعي!)
+            p = re.sub(
+                r"\b(ابن\s+تيمية|ابن\s+قدامة|ابن\s+مفلح|ابن\s+النجار|ابن\s+الحاجب|ابن\s+السبكي|ابن\s+جني|ابن\s+حزم|ابن\s+القيم|"
+                r"الشافعي|أحمد|مالك|أبو\s+حنيفة|الجويني|الغزالي|الرازي|الآمدي|القرافي|الطوفي|الشاطبي|المرداوي|الزركشي|"
+                r"الباقلاني|الشيرازي|السرخسي|البزدوي|الدبوسي|السبكي|التفتازاني|الإيجي|الجرجاني|الشنقيطي|اللامش[يى]|الإمام|الشيخ|المصنف|المؤلف)"
+                r"[\u064B-\u065F]*\s+(?:ك[\u064B-\u065F]*ل[\u064B-\u065F]*ه|ف[\u064B-\u065F]*ل)[\u064B-\u065F]*(?=\s|[،؛\.\:\(]|$)",
+                r"\1 رحمه الله",
+                p,
+            )
 
             # 6. Strip ALL remaining stray ASCII symbols (`* < > + ' " ~ ^ | \ @ $ % & © ® ™`)
             p = re.sub(r"[*<>+'\"~^|\\@$%&`©®™]", "", p)
