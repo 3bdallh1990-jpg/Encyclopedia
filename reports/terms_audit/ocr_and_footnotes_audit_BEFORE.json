@@ -1,0 +1,657 @@
+{
+  "totalSiteTerms": 500,
+  "totalSourcedTerms": 417,
+  "entriesChecked": {
+    "shamil": 268,
+    "sano": 351,
+    "nashaa": 147
+  },
+  "footnotesByBook": {
+    "shamil": 0,
+    "sano": 0,
+    "nashaa": 0
+  },
+  "totalFootnotes": 0,
+  "parityFailures": 0,
+  "inlineMergedFootnoteLeaks": 619,
+  "issueCountsByType": {
+    "inline_merged_footnote": 619,
+    "copyright_or_tm_symbol": 1208,
+    "garbled_question_paren": 243,
+    "garbled_bang_star": 615,
+    "split_al_prefix": 322,
+    "double_quotes_noise": 509,
+    "stray_pipe_or_hash": 784,
+    "m_matlab_prefix": 217,
+    "long_digit_run": 182,
+    "split_qal_or_qiyas": 7
+  },
+  "totalIssues": 4706,
+  "sampleIssues": [
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) نقل ذلك القرطبي في تفسيره (141/11) عن ابن عباس رضي الله عنهما."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) راجع (ص١471) من هذا الكتاب."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) في الاستيعاب (1/ 177)."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": ")» لسان العرب (018/1).  (©) انظر المرجعين السابقين."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "7954) مطبوع على الآلة.  (©) في المستصفى (٠٠9/١).  ("
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "(ص٠*47) من هذا الكتاب.  (© راجع (ص 47٠١ و١47) من هذ"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "لعراقي في فتح المقيت (7/4©) نفي هذه النسبة.  (4) في"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "garbled_question_paren",
+      "match": "(؟)",
+      "snippet": "©) في المستصفى (٠٠9/١).  (؟) في القوراطع (ص 878).  (ه"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "garbled_question_paren",
+      "match": "(؟)",
+      "snippet": "ص ١٠ 47) من هذا الكتاب.  (؟) راجع (ص٠*47) من هذا الكت"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "garbled_question_paren",
+      "match": "(؟)",
+      "snippet": "ا بعدها) من هذا الكتاب.  (؟) راجع (ص*47) من هذا الكتا"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "garbled_bang_star",
+      "match": "»!",
+      "snippet": " وظهرت فيهم بركاته وآثاره»!\".  تنبيه: من عرّفه بذلك "
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "split_al_prefix",
+      "match": "ا لأول",
+      "snippet": "وي الشريف» (ص 17).  نات  ا لأول : الشخص الذي لقى النبي ك"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "split_al_prefix",
+      "match": "وا لاختصاص",
+      "snippet": "إذ يُشترط فيه الملازمة » وا لاختصاص.  الثاني : الشخص الذي رأ"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "split_al_prefix",
+      "match": "وا لرواي",
+      "snippet": "يشترط للصحبة 1 خذ لعلم 1 وا لروايٍ يه عنه كل فيكون ا لشخص "
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "shamil",
+      "type": "split_al_prefix",
+      "match": "ا لشخص",
+      "snippet": "ا لروايٍ يه عنه كل فيكون ا لشخص صحا با ولو لم يرو عنه حد"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(7) يشير إلى حديث «أبغض المباح إلى الله الطلاق» المتقدم (ص404)."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) انظر: كتاب اختلاف الحديث ملحقاً بكتاب الأم (101/8)."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) انظر: الفصول، للجصاص (747/7)."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(7) انظر: المقدمة (ص177). () انظر: الإحكام» للآمدي (177/١). مصطلح المباح.7 براكا )ا : تعريف المباح بنفي المدح والذمٌ -'١"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) انظر: الإحكام، للآمدي (١77/١). (ه) انظر: المستصفىء للغزالي (ص؟9)."
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) انظر: ميزان الأصول، للسمرقندي (ص17). (ه) انظر: ميزان الأصول، للسمرقندي (ص17). لازودياً. وسائر الأمور كذلك، وهو الحلا"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "(41/7) من الكتاب نفسه.  (©) انظر: المباح في الشريعة"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "رير، للمرداوي (٠١٠4/7). (©) انظر: نهاية السول، للإس"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": ") انظر: المحصول (٠١/١). (©) انظر: المستصفى (ص507). "
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "ر: الإحكام، لللآمدي (١) (©) انظر: المحصول، للرازي ("
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "لرزاق الصنعاني (907/4). (©) انظر: مصنف ابن أبي شيبة"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": " والبحر المحيط، للزركشي (©) انظر: التحبير شرح التحر"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "»*",
+      "snippet": " بمستوى الطرفين المتأخرون»*\".  ومما يحسن التنبيه علي"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "!*",
+      "snippet": "صرَّح بذلك ابن حزم (ت497)!*\"، وكذا الرازي (ت1076) حي"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "»!",
+      "snippet": "ية حلال» فمن أرادها أكلها»!\".  \"- «وسُئل رافع بن خدي"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "»!",
+      "snippet": "ى ما استوى طرفاه هو الأصل»!.  ويظهر من خلال ما سبق أ"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": " بخير ولا بِزّ من المباح»\"\"\"» إلا أن الشافعي لم يعرف"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": " وليست متصفة بكونها مباحة\"\".  (747/7). انظر: الفصول،"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "عزم» وليست مباحة بل واجبة\"\".؛ - تعريف المباح بالآذن:"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": " فعله؛ ولا عقاب في تركها!\"\"» وشرح تعريفه بقوله: «وفي"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "ي (ت741)، والزركشي (ت744)\"\".  وبناءً عليه فكل ما قيل"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "stray_pipe_or_hash",
+      "match": "#",
+      "snippet": "ي الجليل عبد الله بن عمر #ا (ت77) حيث سُثل عن العبد"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "stray_pipe_or_hash",
+      "match": "#",
+      "snippet": " السعة والإذن والإطلاق.  # المطلب الثاني: نشأة المص"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "stray_pipe_or_hash",
+      "match": "#",
+      "snippet": " *- وعَنْ أبي غُرَيْرَةٌ #5؛ عَنٍ النَبِيّ كل قَالَ"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "stray_pipe_or_hash",
+      "match": "#",
+      "snippet": "1 ٠ مصطلح الحلال و 7 يرا # المطلب الثالث: التسلسل ا"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "stray_pipe_or_hash",
+      "match": "#",
+      "snippet": "لك:  -١ ما رواه ابن عباس #8 قال: أشهد على أبي بكر و"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "split_al_prefix",
+      "match": "ا لاعترا",
+      "snippet": " ما سبق ليُسلم تعريفه من ا لاعترا ضات التي وُجهت لغيره، وف"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "m_matlab_prefix",
+      "match": "\n\nم المطلب ",
+      "snippet": "بداية لنشوء مصطلح المباح.  م المطلب الثالث: التسلسل التاريخي "
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "m_matlab_prefix",
+      "match": "\n\nم المطلب ",
+      "snippet": "سع والعشرون  مصطلح الحلال  م المطلب ١ لأول: المعنى اللغوي للم"
+    },
+    {
+      "termId": "13",
+      "term": "الصَّحْبُ",
+      "book": "nashaa",
+      "type": "m_matlab_prefix",
+      "match": "\n\n# المطلب ",
+      "snippet": "نى السعة والإذن والإطلاق.  # المطلب الثاني: نشأة المصطلح:  لف"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "shamil",
+      "type": "inline_merged_footnote",
+      "snippet": "(١) في المبحث الثالث (ص84). () انظر: الإبهاج (1١/١). (©) انظر: مقدمة الأشباه والنظائر له."
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "shamil",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": ") انظر: الإبهاج (1١/١). (©) انظر: مقدمة الأشباه وال"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(8) يُنظر: الإحكام للآمدي (174/1)، والمصباح المنير للفيومي، مادة (صَلّ) (ص1). اله يقاس عليه كالخمر أصل النبيذ في التحريم"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(١) كذا في المطبوع (إجراء) ولعل الصواب: (إيجاب) أو (استحقاق)."
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(4) انظر: شرح اللمع (874/7)."
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(١١) انظر: كشف الأسرار (901/7). (١) انظر: قواعد الأصول (ص81)."
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "inline_merged_footnote",
+      "snippet": "(١) كذا وردت في المطبوع؛ ولعل الصواب: منها."
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "محيط، (الأضل)؛ (ص411).  (©©) مفردات ألفاظ القرآن لل"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "حيط، (الأضل)؛ (ص411).  (©©) مفردات ألفاظ القرآن للر"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "ض - رحمه الله تعالى -.  (©) الرسالة (اص480).  (؛) ا"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "9/4( انظر مثلاً: الفصول )©( 5 باحج الاصل ولا ©  ١ -"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "صول )©( 5 باحج الاصل ولا ©  ١ - أبو الطَّبّب الطَّر"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "محيط (١)  () أي: بالنص. (©) العدة (175/1). (؛) انظر"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "حان أثابه الله ونفع به. (©) الوصول (778/7).  () الإ"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "ل، لابن العربي (ص؛١٠١). )© الضروري (ص4\"١ -.)١١٠9 ()"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "دي (ت0) لأكثر الحنابلة!\" ©.  الرابع : العلة.  وهو ق"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": "حد () انظر: المغنى (77/17©). (7) انظر: المعتمد (700"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "copyright_or_tm_symbol",
+      "match": "©",
+      "snippet": " انظر: المعتمد (700/7).  © ونقله كذلك عن المتكلمين "
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "garbled_question_paren",
+      "match": "(؟)",
+      "snippet": "نظر: الفقيه والمتفقه (١) (؟) ويدخل فيه: القياس في معن"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "garbled_question_paren",
+      "match": "(؟)",
+      "snippet": ": (إيجاب) أو (استحقاق).  (؟) في المطبوع (السفينة) وهو"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "»!",
+      "snippet": " واتفاق» أو بدلالة غيرهما»!\".  ويظهر لنا من كلام الج"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "!*",
+      "snippet": " أصل وإن لم بن عليه غيرهه!*'.  - ابن العربي (ت547). "
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "»!",
+      "snippet": "عرّفه بأنه: «المُتفق عليه»!”'. ولعله يقصد: أن المقيس"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "»!*",
+      "snippet": "لمتفق عليه بين المتناظرين»!*\"» وهذا لا يشمل ما إذا كا"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "garbled_bang_star",
+      "match": "!*",
+      "snippet": " والعجلي الأصفهاني (ت107)!*؟  والهندي (ت715)!\"\"، وال"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": " : ما يُنى علمٌ غيره عليه\"\".  أو يعرّفه بمعناه الأخص"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "(ت370)\". والجويني (ت478)!\"\". وغيرهما من الأصوليين.  "
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "  وتابع أبو الخطاب (ت010)\"\"' والشيرازي (ت4716)\"\"\"، و"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "010)\"\"' والشيرازي (ت4716)\"\"\"، والخطيب البغدادي (ت467"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "ما تعدّى حكمّه إلى غيرها!\"\".  ١ - ابن زهان (ت18ه).  "
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": " لقم إن إجراء'؟ الشٌّفعة!\"\" ثبت أصلاً بنفسه” والمقصو"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "  وهو قول الجصاص (ت٠/37)!\"\"، ونسبه الصفي الهندي (ت71"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "ين من الفقهاء والمتكلمين!\"\".  (١) كذا في المطبوع (إج"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "بي الحسين البصري (ات437)!\"\"، ونقلًاه عن شيوخهما المت"
+    },
+    {
+      "termId": "16",
+      "term": "الأَصْلُ",
+      "book": "nashaa",
+      "type": "double_quotes_noise",
+      "match": "\"\"",
+      "snippet": "1)، وابن الساعاتى (ت1344)\"\"\"، والطوفى (ت716)\"''؟ وال"
+    }
+  ]
+}

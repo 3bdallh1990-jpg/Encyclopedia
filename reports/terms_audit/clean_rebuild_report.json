@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-31T20:08:34.957951+00:00",
+  "totalSourcedTerms": 417,
+  "books": {
+    "shamil": {
+      "totalFootnotes": 1082,
+      "entriesWithFootnotes": 209,
+      "totalEntries": 268
+    },
+    "sano": {
+      "totalFootnotes": 0,
+      "entriesWithFootnotes": 0,
+      "totalEntries": 351
+    },
+    "nashaa": {
+      "totalFootnotes": 3859,
+      "entriesWithFootnotes": 147,
+      "totalEntries": 147
+    }
+  },
+  "totalFootnotes": 4941
+}

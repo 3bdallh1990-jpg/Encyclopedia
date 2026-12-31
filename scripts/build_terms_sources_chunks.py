@@ -56,10 +56,14 @@ def main() -> None:
         for bk in ("shamil", "sano", "nashaa"):
             entry = row.get(bk)
             if isinstance(entry, dict) and (entry.get("text") or "").strip():
-                books_summary[bk] = {
+                bmeta = {
                     "pages": (entry.get("pages") or "").strip(),
                     "heading": (entry.get("heading") or "").strip(),
                 }
+                fns = entry.get("footnotes")
+                if isinstance(fns, list) and len(fns) > 0:
+                    bmeta["footnotesCount"] = len(fns)
+                books_summary[bk] = bmeta
         if not books_summary:
             continue
         chunk_file = f"cat_{cat}.js"

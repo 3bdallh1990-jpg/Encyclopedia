@@ -1,0 +1,20 @@
+{
+  "totalSiteTerms": 500,
+  "totalSourcedTerms": 417,
+  "entriesChecked": {
+    "shamil": 268,
+    "sano": 351,
+    "nashaa": 147
+  },
+  "footnotesByBook": {
+    "shamil": 1082,
+    "sano": 0,
+    "nashaa": 3859
+  },
+  "totalFootnotes": 4941,
+  "parityFailures": 0,
+  "inlineMergedFootnoteLeaks": 0,
+  "issueCountsByType": {},
+  "totalIssues": 0,
+  "sampleIssues": []
+}
