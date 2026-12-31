@@ -5,23 +5,23 @@
     "publisher": "مكتبة لبنان ناشرون — بيروت (1998م، مجلدان)",
     "fieldRole": "لمن أراد الاستزادة (حقل إثرائي مستقل خارج الحقول الأربعة)",
     "totalSiteTerms": 485,
-    "coveredTerms": 386,
-    "uncoveredTerms": 99,
-    "tierACount": 317,
-    "tierBCount": 63,
+    "coveredTerms": 390,
+    "uncoveredTerms": 95,
+    "tierACount": 316,
+    "tierBCount": 68,
     "tierCSubRecoveredCount": 6,
-    "totalPrimaryEntries": 438,
-    "totalSubEntries": 914,
-    "totalAttachedEntries": 1352,
-    "totalQuotes": 9384,
-    "totalWords": 537725,
+    "totalPrimaryEntries": 454,
+    "totalSubEntries": 922,
+    "totalAttachedEntries": 1376,
+    "totalQuotes": 9502,
+    "totalWords": 543646,
     "trilingualCoveredTerms": 186,
     "siglaAuthorsCount": 51,
     "siglaBooksCount": 57,
     "chunksCount": 13,
-    "totalChunksSizeBytes": 5257780,
-    "totalChunksSizeMB": 5.01,
-    "generatedAt": "2026-12-31T16:57:02.607573+00:00"
+    "totalChunksSizeBytes": 5325134,
+    "totalChunksSizeMB": 5.08,
+    "generatedAt": "2026-12-31T17:03:56.467439+00:00"
   },
   "chunks": [
     {
@@ -373,9 +373,9 @@
       "file": "cat_qiyas_jadal_part1.js",
       "category": "qiyas_jadal",
       "part": 1,
-      "termsCount": 7,
-      "sizeBytes": 417848,
-      "sizeKB": 408.1,
+      "termsCount": 8,
+      "sizeBytes": 428502,
+      "sizeKB": 418.5,
       "termIds": [
         305,
         306,
@@ -383,16 +383,17 @@
         308,
         309,
         310,
-        311
+        311,
+        353
       ]
     },
     {
       "file": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
       "part": 2,
-      "termsCount": 57,
-      "sizeBytes": 368965,
-      "sizeKB": 360.3,
+      "termsCount": 56,
+      "sizeBytes": 385942,
+      "sizeKB": 376.9,
       "termIds": [
         312,
         313,
@@ -401,7 +402,6 @@
         316,
         317,
         318,
-        319,
         320,
         321,
         322,
@@ -457,9 +457,9 @@
       "file": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "part": null,
-      "termsCount": 29,
-      "sizeBytes": 556029,
-      "sizeKB": 543.0,
+      "termsCount": 30,
+      "sizeBytes": 584650,
+      "sizeKB": 570.9,
       "termIds": [
         383,
         384,
@@ -487,6 +487,7 @@
         412,
         413,
         414,
+        415,
         429,
         434,
         435
@@ -496,14 +497,16 @@
       "file": "cat_appendix_shared.js",
       "category": "appendix_shared",
       "part": null,
-      "termsCount": 38,
-      "sizeBytes": 92085,
-      "sizeKB": 89.9,
+      "termsCount": 41,
+      "sizeBytes": 103187,
+      "sizeKB": 100.8,
       "termIds": [
+        436,
         437,
         438,
         439,
         440,
+        443,
         444,
         445,
         447,
@@ -523,6 +526,7 @@
         470,
         473,
         475,
+        477,
         478,
         479,
         480,
@@ -6166,7 +6170,7 @@
       "pdfPages": "1200–1237",
       "primaryQuotesCount": 297,
       "primaryWordsCount": 17524,
-      "subEntriesCount": 57,
+      "subEntriesCount": 59,
       "subEntryTitles": [
         "أجزاء القياس",
         "أركان القياس",
@@ -6224,10 +6228,12 @@
         "قياس واجب",
         "قياس واضح",
         "مقيس بلول",
-        "نفاة القياس"
+        "نفاة القياس",
+        "قياس في اللغات",
+        "احتمال (في القياس)"
       ],
-      "totalQuotes": 413,
-      "totalWords": 25740,
+      "totalQuotes": 422,
+      "totalWords": 26729,
       "trilingual": {
         "en": "Measurement, syllogism, analogy",
         "fr": "Mesure, syllogisme, analogie"
@@ -6500,17 +6506,18 @@
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "قياس الطرد"
+        "قياس الطرد",
+        "قياس الاطراد"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1206",
       "pdfPages": "1252–1252",
-      "primaryQuotesCount": 5,
-      "primaryWordsCount": 198,
+      "primaryQuotesCount": 14,
+      "primaryWordsCount": 665,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 5,
-      "totalWords": 198,
+      "totalQuotes": 14,
+      "totalWords": 665,
       "trilingual": {
         "en": "Categorical syllogism",
         "fr": "Syllogisme catégorique"
@@ -6552,24 +6559,7 @@
       "totalWords": 174,
       "trilingual": null
     },
-    "319": {
-      "chunk": "cat_qiyas_jadal_part2.js",
-      "category": "qiyas_jadal",
-      "matchTier": "A",
-      "primaryTitles": [
-        "قياس جلي"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1197",
-      "pdfPages": "1243–1243",
-      "primaryQuotesCount": 3,
-      "primaryWordsCount": 174,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 3,
-      "totalWords": 174,
-      "trilingual": null
-    },
+    "319": null,
     "320": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -6582,10 +6572,13 @@
       "pdfPages": "1252–1252",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 36,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 36,
+      "subEntriesCount": 2,
+      "subEntryTitles": [
+        "قياس الأولى",
+        "قياس الأولوية"
+      ],
+      "totalQuotes": 11,
+      "totalWords": 533,
       "trilingual": null
     },
     "321": {
@@ -6747,15 +6740,16 @@
       "pdfPages": "806–809",
       "primaryQuotesCount": 20,
       "primaryWordsCount": 1603,
-      "subEntriesCount": 1,
+      "subEntriesCount": 2,
       "subEntryTitles": [
-        "سبر"
+        "سبر",
+        "قياس السبر"
       ],
-      "totalQuotes": 29,
-      "totalWords": 2332,
+      "totalQuotes": 30,
+      "totalWords": 2384,
       "trilingual": {
-        "en": "Sondage and division, dilema",
-        "fr": "Sondage et division, dilemme"
+        "en": "Probing and division, elimination (sabr wa-taqsīm)",
+        "fr": "Sondage et division, élimination (sabr wa-taqsīm)"
       }
     },
     "333": {
@@ -6763,21 +6757,22 @@
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "مناسبة"
+        "مناسبة",
+        "إخالة"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1563–1565",
       "pdfPages": "1609–1611",
-      "primaryQuotesCount": 17,
-      "primaryWordsCount": 938,
+      "primaryQuotesCount": 20,
+      "primaryWordsCount": 1076,
       "subEntriesCount": 3,
       "subEntryTitles": [
         "إخالة",
         "مناسب",
         "مناسب موجب"
       ],
-      "totalQuotes": 55,
-      "totalWords": 3125,
+      "totalQuotes": 58,
+      "totalWords": 3263,
       "trilingual": {
         "en": "Convenience, harmony",
         "fr": "Convenance, harmonie"
@@ -6788,17 +6783,18 @@
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "مناسب مؤثّر"
+        "مناسب مؤثّر",
+        "علة مؤثرة"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1560",
       "pdfPages": "1606–1606",
-      "primaryQuotesCount": 4,
-      "primaryWordsCount": 256,
+      "primaryQuotesCount": 21,
+      "primaryWordsCount": 712,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 4,
-      "totalWords": 256,
+      "totalQuotes": 21,
+      "totalWords": 712,
       "trilingual": null
     },
     "335": {
@@ -6904,8 +6900,8 @@
       "totalQuotes": 24,
       "totalWords": 1445,
       "trilingual": {
-        "en": "Necessary",
-        "fr": "Nécessaire"
+        "en": "Necessities, needs, and embellishments (ḍarūrī, ḥājī, taḥsīnī)",
+        "fr": "Nécessités, besoins et embellissements"
       }
     },
     "341": {
@@ -6974,8 +6970,8 @@
       "totalQuotes": 17,
       "totalWords": 1220,
       "trilingual": {
-        "en": "Convenience",
-        "fr": "Convenance"
+        "en": "Extraction of the effective cause (takhrīj al-manāṭ)",
+        "fr": "Extraction de la cause effective (takhrīj al-manāṭ)"
       }
     },
     "344": {
@@ -7110,7 +7106,24 @@
       }
     },
     "352": null,
-    "353": null,
+    "353": {
+      "chunk": "cat_qiyas_jadal_part1.js",
+      "category": "qiyas_jadal",
+      "matchTier": "B",
+      "primaryTitles": [
+        "مطالبة"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1454",
+      "pdfPages": "1498–1501",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 22,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 22,
+      "trilingual": null
+    },
     "354": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7376,8 +7389,8 @@
       "totalQuotes": 7,
       "totalWords": 288,
       "trilingual": {
-        "en": "Speech concerning the cause",
-        "fr": "Discours concernant la cause"
+        "en": "Conceding the premise while denying the disputed conclusion (al-qawl bi-l-mūjab)",
+        "fr": "Admission de la conséquence sans la conclusion litigieuse"
       }
     },
     "372": {
@@ -7501,8 +7514,8 @@
       "totalQuotes": 3,
       "totalWords": 45,
       "trilingual": {
-        "en": "Take forcibly, constraint",
-        "fr": "Par la force, conirainte"
+        "en": "Usurpation of the opponent's argumentative role (dialectical ghaṣb)",
+        "fr": "Usurpation du rôle argumentatif (objection dialectique)"
       }
     },
     "380": {
@@ -7663,19 +7676,20 @@
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "شرع من قبلنا"
+        "شرع من قبلنا",
+        "شرائع من قبلنا"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 819",
       "pdfPages": "859–859",
-      "primaryQuotesCount": 3,
-      "primaryWordsCount": 192,
+      "primaryQuotesCount": 6,
+      "primaryWordsCount": 535,
       "subEntriesCount": 1,
       "subEntryTitles": [
         "شرائع من قبلنا"
       ],
-      "totalQuotes": 5,
-      "totalWords": 578,
+      "totalQuotes": 8,
+      "totalWords": 921,
       "trilingual": null
     },
     "387": {
@@ -7683,19 +7697,20 @@
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "قول الصحابي"
+        "قول الصحابي",
+        "مذهب الصحابي"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1154",
       "pdfPages": "1200–1200",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 70,
+      "primaryQuotesCount": 6,
+      "primaryWordsCount": 430,
       "subEntriesCount": 1,
       "subEntryTitles": [
         "مذهب الصحابى"
       ],
-      "totalQuotes": 3,
-      "totalWords": 122,
+      "totalQuotes": 7,
+      "totalWords": 482,
       "trilingual": null
     },
     "388": {
@@ -7766,21 +7781,22 @@
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "سد الذرائع"
+        "سد الذرائع",
+        "قاعدة الذرائع"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 770–772",
       "pdfPages": "810–812",
-      "primaryQuotesCount": 10,
-      "primaryWordsCount": 848,
+      "primaryQuotesCount": 11,
+      "primaryWordsCount": 953,
       "subEntriesCount": 3,
       "subEntryTitles": [
         "ذرائع",
         "ذريعة",
         "قاعدة الذرائع"
       ],
-      "totalQuotes": 23,
-      "totalWords": 1843,
+      "totalQuotes": 24,
+      "totalWords": 1948,
       "trilingual": null
     },
     "391": {
@@ -7899,7 +7915,7 @@
       "pdfPages": "49–63",
       "primaryQuotesCount": 129,
       "primaryWordsCount": 6350,
-      "subEntriesCount": 14,
+      "subEntriesCount": 16,
       "subEntryTitles": [
         "اجتهاد استصلاحي",
         "اجتهاد بالرأي",
@@ -7914,10 +7930,12 @@
         "اجتهاد لا ينقض بمثله",
         "اجتهاد واقع في الشريعة",
         "أهل الاجتهاد",
-        "مطلوب بالاجتهاد"
+        "مطلوب بالاجتهاد",
+        "اختلاف (في الاجتهاد)",
+        "الاجتهاد لا يُنقض بالاجتهاد"
       ],
-      "totalQuotes": 153,
-      "totalWords": 8177,
+      "totalQuotes": 168,
+      "totalWords": 8801,
       "trilingual": {
         "en": "Ijtihad (independent judgment)",
         "fr": "Ijtihad (jugement indépendant)"
@@ -7929,13 +7947,14 @@
       "matchTier": "A",
       "primaryTitles": [
         "مجتهد مطلق",
-        "مجتهد"
+        "مجتهد",
+        "مجتهد مستقل"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1364",
       "pdfPages": "1410–1410",
-      "primaryQuotesCount": 37,
-      "primaryWordsCount": 2076,
+      "primaryQuotesCount": 39,
+      "primaryWordsCount": 2193,
       "subEntriesCount": 11,
       "subEntryTitles": [
         "شرائط المجتهد",
@@ -7950,11 +7969,11 @@
         "مجتهدون في الشرع",
         "مجتهدون ومرجحون"
       ],
-      "totalQuotes": 51,
-      "totalWords": 2781,
+      "totalQuotes": 53,
+      "totalWords": 2898,
       "trilingual": {
-        "en": "Diligent",
-        "fr": "Diligent"
+        "en": "Absolute or independent jurist (mujtahid muṭlaq)",
+        "fr": "Juriste indépendant absolu (mujtahid muṭlaq)"
       }
     },
     "398": {
@@ -7962,19 +7981,21 @@
       "category": "istidlal_ijtihad",
       "matchTier": "B",
       "primaryTitles": [
-        "مجتهدون في المذهب"
+        "مجتهدون في المذهب",
+        "مجتهدون منتسبون",
+        "مجتهد مقيّد"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1364",
       "pdfPages": "1410–1410",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 30,
+      "primaryQuotesCount": 25,
+      "primaryWordsCount": 955,
       "subEntriesCount": 1,
       "subEntryTitles": [
         "مجتهدون منتسبون"
       ],
-      "totalQuotes": 2,
-      "totalWords": 92,
+      "totalQuotes": 26,
+      "totalWords": 1017,
       "trilingual": null
     },
     "399": null,
@@ -8063,8 +8084,8 @@
       "totalQuotes": 1,
       "totalWords": 24,
       "trilingual": {
-        "en": "Deliverer of formal legal opinions",
-        "fr": "Celui qui émet des opinions légales"
+        "en": "Questioner, petitioner seeking a legal opinion (mustaftī)",
+        "fr": "Demandeur de fatwa, consultant (mustaftī)"
       }
     },
     "408": null,
@@ -8126,8 +8147,8 @@
       "totalQuotes": 6,
       "totalWords": 181,
       "trilingual": {
-        "en": "Equilibration, counterbalance",
-        "fr": "Equilibre, balancement"
+        "en": "Equivalence, equipoise of conflicting proofs (taʿādul)",
+        "fr": "Équilibre, équivalence des preuves (taʿādul)"
       }
     },
     "411": {
@@ -8231,7 +8252,24 @@
         "fr": "Préférence, donner un surplus, probabilité"
       }
     },
-    "415": null,
+    "415": {
+      "chunk": "cat_istidlal_ijtihad.js",
+      "category": "istidlal_ijtihad",
+      "matchTier": "B",
+      "primaryTitles": [
+        "راجح"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 726",
+      "pdfPages": "765–767",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 28,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 28,
+      "trilingual": null
+    },
     "416": null,
     "417": null,
     "418": {
@@ -8390,13 +8428,15 @@
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "استصحاب العدم الأصلي"
+        "استصحاب العدم الأصلي",
+        "أصالة البراءة",
+        "براءة الذمة"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 151",
       "pdfPages": "191–191",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 43,
+      "primaryQuotesCount": 3,
+      "primaryWordsCount": 112,
       "subEntriesCount": 5,
       "subEntryTitles": [
         "إباحة أصلية",
@@ -8405,8 +8445,8 @@
         "أصالة البراءة",
         "براءة الذمة"
       ],
-      "totalQuotes": 6,
-      "totalWords": 416,
+      "totalQuotes": 8,
+      "totalWords": 485,
       "trilingual": null
     },
     "430": null,
@@ -8450,7 +8490,24 @@
       "totalWords": 260,
       "trilingual": null
     },
-    "436": null,
+    "436": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "B",
+      "primaryTitles": [],
+      "volume": 1,
+      "printedPages": "ج1، ص 55–56",
+      "pdfPages": "70–97",
+      "primaryQuotesCount": 0,
+      "primaryWordsCount": 0,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "إجماع آحادي"
+      ],
+      "totalQuotes": 12,
+      "totalWords": 482,
+      "trilingual": null
+    },
     "437": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8504,8 +8561,8 @@
       "totalQuotes": 6,
       "totalWords": 205,
       "trilingual": {
-        "en": "Assertion",
-        "fr": "Assertion"
+        "en": "Following based on legal proof (ittibāʿ)",
+        "fr": "Suivi fondé sur une preuve juridique (ittibāʿ)"
       }
     },
     "440": {
@@ -8528,25 +8585,43 @@
     },
     "441": null,
     "442": null,
-    "443": null,
+    "443": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "B",
+      "primaryTitles": [
+        "إجماع صريح"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 58",
+      "pdfPages": "97–99",
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 164,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 2,
+      "totalWords": 164,
+      "trilingual": null
+    },
     "444": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
       "matchTier": "A",
       "primaryTitles": [
-        "احتياط"
+        "احتياط",
+        "أصالة الاحتياط"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 66",
       "pdfPages": "106–106",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 77,
+      "primaryQuotesCount": 4,
+      "primaryWordsCount": 164,
       "subEntriesCount": 1,
       "subEntryTitles": [
         "أصالة الاحتياط"
       ],
-      "totalQuotes": 3,
-      "totalWords": 166,
+      "totalQuotes": 5,
+      "totalWords": 253,
       "trilingual": {
         "en": "Preservation",
         "fr": "Préservation"
@@ -8613,8 +8688,8 @@
       "totalQuotes": 8,
       "totalWords": 608,
       "trilingual": {
-        "en": "Assertoric sentence, foundation",
-        "fr": "Proposition assertorique, fondation"
+        "en": "Performative or non-assertoric utterance (inshāʾ)",
+        "fr": "Énoncé performatif ou non assertorique (inshāʾ)"
       }
     },
     "450": {
@@ -8654,8 +8729,8 @@
       "totalQuotes": 3,
       "totalWords": 153,
       "trilingual": {
-        "en": "Sign",
-        "fr": "Signe"
+        "en": "Qur'anic verse, sign (āyah)",
+        "fr": "Verset coranique, signe (āyah)"
       }
     },
     "453": {
@@ -8716,8 +8791,8 @@
       "totalQuotes": 11,
       "totalWords": 658,
       "trilingual": {
-        "en": "Prophetic tradition",
-        "fr": "Tradition du Prophéte"
+        "en": "Prophetic tradition (hadith)",
+        "fr": "Tradition du Prophète (hadith)"
       }
     },
     "456": {
@@ -8743,19 +8818,20 @@
       "category": "appendix_shared",
       "matchTier": "A",
       "primaryTitles": [
-        "حكم تكليفي"
+        "حكم تكليفي",
+        "أحكام تكليفية"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 609–610",
       "pdfPages": "649–650",
-      "primaryQuotesCount": 3,
-      "primaryWordsCount": 188,
+      "primaryQuotesCount": 5,
+      "primaryWordsCount": 296,
       "subEntriesCount": 1,
       "subEntryTitles": [
         "أحكام تكليفية"
       ],
-      "totalQuotes": 5,
-      "totalWords": 308,
+      "totalQuotes": 7,
+      "totalWords": 416,
       "trilingual": null
     },
     "458": {
@@ -8915,11 +8991,28 @@
       "totalQuotes": 1,
       "totalWords": 27,
       "trilingual": {
-        "en": "Excess",
-        "fr": "Excédent"
+        "en": "Pardon, exemption, unlegislated domain (ʿafw)",
+        "fr": "Pardon, grâce, domaine exempté (ʿafw)"
       }
     },
-    "477": null,
+    "477": {
+      "chunk": "cat_appendix_shared.js",
+      "category": "appendix_shared",
+      "matchTier": "B",
+      "primaryTitles": [
+        "تعليل بالعدم"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 471",
+      "pdfPages": "510–512",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 62,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 62,
+      "trilingual": null
+    },
     "478": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -9018,8 +9111,8 @@
       "totalQuotes": 6,
       "totalWords": 335,
       "trilingual": {
-        "en": "Taboo, incest",
-        "fr": "Tabou, inceste"
+        "en": "Intrinsically prohibited act (muḥarram li-dhātihi)",
+        "fr": "Acte interdit en soi (muḥarram li-dhātihi)"
       }
     },
     "487": {
@@ -9118,8 +9211,8 @@
       "totalQuotes": 1,
       "totalWords": 54,
       "trilingual": {
-        "en": "Forbidden but originaly legal",
-        "fr": "Interdit bien que légal 4 Porigine"
+        "en": "Prohibitively disliked (makrūh taḥrīman)",
+        "fr": "Déconseillé proche de l'interdit (makrūh taḥrīman)"
       }
     },
     "494": {
@@ -9160,8 +9253,8 @@
       "totalQuotes": 1,
       "totalWords": 118,
       "trilingual": {
-        "en": "Pacconchement Postpartum period",
-        "fr": "Période suivant"
+        "en": "Postpartum bleeding, puerperium (nifās)",
+        "fr": "Période suivant l'accouchement, lochies (nifās)"
       }
     },
     "496": {
