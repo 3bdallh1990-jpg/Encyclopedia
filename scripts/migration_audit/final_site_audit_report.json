@@ -108,7 +108,7 @@
     ]
   },
   "js_syntax_audit": {
-    "checked": 52,
+    "checked": 82,
     "failures": [],
     "pass": true
   }

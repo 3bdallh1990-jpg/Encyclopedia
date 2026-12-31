@@ -51,18 +51,14 @@ const payload = {
   shuruh: window.SHURUH_810_MANIFEST || null,
   tatawwur: window.TATAWWUR_810_MANIFEST || null,
   terms: window.USUL_TERMS || [],
+  termAliases: window.USUL_TERM_ALIASES || {},
   nizam: window.NIZAM_USUL_DATA || null,
   haqiba: window.HAQIBA_NAZM_DATA || null,
   aalam: window.TAHBIR_AALAM_MASADIR_DATA || null,
 };
 process.stdout.write(JSON.stringify(payload));
 """
-    raw = subprocess.check_output(
-        ["node", "-e", node_code],
-        cwd=str(REPO_ROOT),
-        text=True,
-        max_buffer=64 * 1024 * 1024 if hasattr(subprocess, "max_buffer") else None,
-    ) if False else subprocess.run(
+    raw = subprocess.run(
         ["node", "-e", node_code],
         cwd=str(REPO_ROOT),
         capture_output=True,
@@ -184,7 +180,24 @@ def build_index() -> dict:
             tw_n,
         ])
 
-    # 2. Glossary Terms (498 terms: id, term, catIdx, short keyword snippet)
+    # 2. Glossary Terms (485 terms: [id, term, catIdx, short keyword snippet, synonyms[]])
+    raw_aliases = src.get("termAliases") or {}
+    retired_by_target = {}
+    compact_aliases = {}
+    for old_id, info in raw_aliases.items():
+        if not isinstance(info, dict):
+            continue
+        target_id = info.get("redirectTo")
+        retired_title = clean_ws(info.get("retiredTitle") or "")
+        compact_aliases[str(old_id)] = {
+            "redirectTo": int(target_id) if target_id is not None else None,
+            "archived": bool(info.get("archived")),
+            "retiredTitle": retired_title,
+            "targetTitle": clean_ws(info.get("targetTitle") or ""),
+        }
+        if target_id is not None and retired_title:
+            retired_by_target.setdefault(int(target_id), []).append(retired_title)
+
     term_cats = []
     term_cat_map = {}
     terms_list = []
@@ -194,7 +207,21 @@ def build_index() -> dict:
             term_cat_map[cat_label] = len(term_cats)
             term_cats.append(cat_label)
         kw = trunc(t.get("definition") or t.get("bookText") or "", 70, plain=True)
-        terms_list.append([int(t["id"]), clean_ws(t.get("term") or ""), term_cat_map[cat_label], kw])
+        tid = int(t["id"])
+        syns = []
+        seen_syn = set()
+        for s in (t.get("synonyms") or []):
+            lbl = clean_ws(s.get("label") if isinstance(s, dict) else s)
+            k_norm = strip_diacritics(lbl)
+            if lbl and k_norm not in seen_syn:
+                seen_syn.add(k_norm)
+                syns.append(lbl)
+        for r_lbl in retired_by_target.get(tid, []):
+            k_norm = strip_diacritics(r_lbl)
+            if r_lbl and k_norm not in seen_syn:
+                seen_syn.add(k_norm)
+                syns.append(r_lbl)
+        terms_list.append([tid, clean_ws(t.get("term") or ""), term_cat_map[cat_label], kw, syns])
 
     # 3. Nizam Articles (784 articles: id, short text snippet)
     nizam_list = []
@@ -269,12 +296,13 @@ def build_index() -> dict:
         ])
 
     return {
-        "v": 1,
+        "v": 2,
         "books": books_lookup,
         "chapters": chapters_lookup,
         "issues": issues,
         "termCats": term_cats,
         "terms": terms_list,
+        "termAliases": compact_aliases,
         "nizam": nizam_list,
         "hqAxes": hq_axes,
         "hqVerses": hq_verses,

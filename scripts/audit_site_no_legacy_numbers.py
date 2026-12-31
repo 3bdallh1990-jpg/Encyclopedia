@@ -51,6 +51,9 @@ LEGACY_STRUCTURAL_PATTERNS = [
     ("legacy_count_491", re.compile(r"(?:(?<!\d)491(?!\d)|٤٩١)\s*(?:جزئية|جزئيات|مسألة|مسائل)")),
     ("legacy_count_135", re.compile(r"(?:(?<!\d)135(?!\d)|١٣٥)\s*(?:مسألة|مسائل|باب)")),
     ("legacy_18_babs", re.compile(r"(?:(?<!\d)18(?!\d)|١٨)\s*باب")),
+    ("legacy_glossary_498", re.compile(r"(?:(?<!\d)498(?!\d)|٤٩٨)\s*(?:مصطلح|ملخص)")),
+    ("legacy_glossary_746", re.compile(r"(?:(?<!\d)746(?!\d)|٧٤٦)\s*(?:صفحة|ص\b)")),
+    ("legacy_pdf_total_11955", re.compile(r"(?:11,955|11955|١١[٬،,]?٩٥٥)\s*صفحة")),
     ("legacy_hash_xy", re.compile(r"#(?:sharh|shuruh|tatawwur)/\d+\.\d+")),
     ("legacy_sub_chip", re.compile(r"(?:جزئية|الجزئية|المسألة\s+الجزئية)\s*\(?\s*\d+\.\d+")),
     ("legacy_subissues_loader", re.compile(r"data/subissues/(?:manifest|wave\d)")),
@@ -130,6 +133,7 @@ def audit_active_bundles() -> dict:
 
 def audit_seo_and_indices() -> dict:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
     issues = []
 
     # 1. Check JSON-LD valid & clean
@@ -141,14 +145,14 @@ def audit_seo_and_indices() -> dict:
         try:
             ld = json.loads(ld_match.group(1))
             desc = str(ld.get("description", ""))
-            if "[1]–[810]" in desc and "2,227" in desc:
+            if "[1]–[810]" in desc and "2,227" in desc and "485" in desc:
                 jsonld_ok = True
             else:
-                issues.append("JSON-LD description missing [1]–[810] or 2,227")
+                issues.append("JSON-LD description missing [1]–[810], 2,227, or 485")
         except Exception as exc:
             issues.append(f"Invalid JSON-LD: {exc}")
 
-    # 2. Check USUL_TERMS relatedIssues are all in 1..810 (loaded from data/usul-terms-data.js)
+    # 2. Check USUL_TERMS count (485) & relatedIssues are all in 1..810 (loaded from data/usul-terms-data.js)
     usul_js = (ROOT / "data/usul-terms-data.js").read_text(encoding="utf-8")
     term_match = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", usul_js)
     terms_checked = 0
@@ -158,12 +162,30 @@ def audit_seo_and_indices() -> dict:
     else:
         terms, _ = json.JSONDecoder().raw_decode(usul_js, term_match.end())
         terms_checked = len(terms)
+        if terms_checked != 485:
+            issues.append(f"Expected 485 USUL_TERMS, found {terms_checked}")
         for t in terms:
             for rid in t.get("relatedIssues") or []:
                 if not (isinstance(rid, int) and 1 <= rid <= 810):
                     bad_related.append((t.get("id"), rid))
         if bad_related:
             issues.append(f"Invalid USUL_TERMS relatedIssues: {bad_related[:5]}")
+
+    # 2b. Check terms_pdf/manifest.json & unified 20-volume PDF total pages
+    tm_path = ROOT / "terms_pdf/manifest.json"
+    if not tm_path.exists():
+        issues.append("Missing terms_pdf/manifest.json")
+    else:
+        tm = json.loads(tm_path.read_text(encoding="utf-8"))
+        pdf_pages = int(tm.get("pages", 0))
+        expected_total_20 = 4354 + 6855 + pdf_pages
+        expected_total_str = f"{expected_total_20:,}"
+        if int(tm.get("termsCount", 0)) != terms_checked:
+            issues.append(f"terms_pdf/manifest.json termsCount={tm.get('termsCount')} != {terms_checked}")
+        if str(pdf_pages) not in html or expected_total_str not in html:
+            issues.append(f"index.html missing synchronized PDF page counts ({pdf_pages} / {expected_total_str})")
+        if str(pdf_pages) not in readme or expected_total_str not in readme:
+            issues.append(f"README.md missing synchronized PDF page counts ({pdf_pages} / {expected_total_str})")
 
     # 3. Check tahbir-aalam-masadir-data.js sampleSubissues contain ZERO X.Y keys
     aalam_txt = (ROOT / "data/tahbir-aalam-masadir-data.js").read_text(encoding="utf-8")
@@ -222,6 +244,13 @@ def audit_js_syntax() -> dict:
         ROOT / "sw.js",
         ROOT / "suggestions-config.js",
         ROOT / "analytics-config.js",
+        ROOT / "data/global-search-index.js",
+        ROOT / "data/usul-terms-data.js",
+        ROOT / "data/terms_jami_summary.js",
+        ROOT / "data/terms_sources/manifest.js",
+        ROOT / "data/terms_ajam/manifest.js",
+        ROOT / "data/terms_ajam/sigla.js",
+        ROOT / "data/terms_ajam/ajam-ui.js",
         ROOT / "data/mutairi-810-sharh-ui.js",
         ROOT / "data/shuruh-mukhtasar-ui.js",
         ROOT / "data/tatawwur-ui.js",
@@ -236,6 +265,8 @@ def audit_js_syntax() -> dict:
         ROOT / "data/shuruh_810/manifest.js",
         ROOT / "data/tatawwur_810/manifest.js",
     ]
+    js_files += sorted((ROOT / "data/terms_sources").glob("cat_*.js"))
+    js_files += sorted((ROOT / "data/terms_ajam").glob("cat_*.js"))
     js_files += sorted((ROOT / "data/mutairi_810/bundles").glob("book_*.js"))
     js_files += sorted((ROOT / "data/shuruh_810").glob("book_*.js"))
     js_files += sorted((ROOT / "data/tatawwur_810").glob("book_*.js"))

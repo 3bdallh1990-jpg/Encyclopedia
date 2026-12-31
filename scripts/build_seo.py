@@ -8,7 +8,7 @@
   1. robots.txt
   2. صفحات HTML ثابتة وقابلة للفهرسة للأقسام الثمانية (sections/<slug>/index.html)
   3. نقاط دخول خفيفة ومفهرسة لمسائل «مختصر التحرير» الـ 810 موزعة على الأبواب الـ 12 (masail/book-01..12/index.html)
-  4. نقاط دخول خفيفة ومفهرسة لمصطلحات «الجامع للمصطلحات الأصولية» الـ 498 موزعة على الأبواب الـ 11 (terms/<cat>/index.html)
+  4. نقاط دخول خفيفة ومفهرسة لمصطلحات «الجامع للمصطلحات الأصولية» الـ 485 موزعة على الأبواب الـ 11 (terms/<cat>/index.html)
   5. sitemap.xml محدثاً بجميع الصفحات المولّدة
   6. مزامنة روابط BASE_URL في index.html (canonical / og:url / og:image / JSON-LD) عند تغييره
 """
@@ -533,7 +533,15 @@ def main() -> None:
     )
     add_url("sections/tatawwur", "0.9", "monthly")
 
-    # 1.7 Glossary (معجم المصطلحات — 498 مصطلحاً)
+    # 1.7 Glossary (معجم المصطلحات — dynamic from USUL_TERMS & terms_pdf/manifest.json)
+    pdf_manifest_path = REPO_ROOT / "terms_pdf" / "manifest.json"
+    pdf_manifest = json.loads(pdf_manifest_path.read_text(encoding="utf-8")) if pdf_manifest_path.exists() else {}
+    terms_pdf_pages = int(pdf_manifest.get("pages") or 844)
+    total_terms = len(terms)
+    core_terms_count = sum(1 for t in terms if t.get("category") != "appendix_shared")
+    appendix_terms_count = sum(1 for t in terms if t.get("category") == "appendix_shared")
+    terms_by_id = {int(t["id"]): t for t in terms}
+
     terms_by_cat = {}
     for t in terms:
         c = t.get("category") or "editorial"
@@ -556,11 +564,11 @@ def main() -> None:
         render_page_shell(
             base_url=base_url,
             rel_path="sections/glossary/index.html",
-            title=f"الجامع للمصطلحات الأصولية — معجم المصطلحات الأصولية (498 مصطلحاً • 746 صفحة PDF) — {site_name}",
-            description="معجم المصطلحات الأصولية في موسوعة الأصول الحنبلية: 498 مصطلحاً أصولياً (435 من مختصر التحرير وشروحه + 63 في الملحق) مقترنة بـ 498 ملخصاً موحّداً وكتاب PDF فاخر في 746 صفحة.",
-            h1="7. المصطلحات — الجامع للمصطلحات الأصولية (498 مصطلحاً)",
-            subtitle="استقصاء محقّق لـ 435 مصطلحاً من متن «مختصر التحرير» وشروحه في عشرة أبواب + ملحق المصطلحات الأصولية المشتركة (63 مصطلحاً)، مقترناً بـ 498 ملخصاً علمياً موحّداً وطبعة PDF في مجلد واحد (746 صفحة).",
-            badge="القسم السابع • 498 مصطلحاً • كتاب PDF (746 ص)",
+            title=f"الجامع للمصطلحات الأصولية — معجم المصطلحات الأصولية ({total_terms} مصطلحاً • {terms_pdf_pages} صفحة PDF) — {site_name}",
+            description=f"معجم المصطلحات الأصولية في موسوعة الأصول الحنبلية: {total_terms} مصطلحاً أصولياً خالصاً ({core_terms_count} من مختصر التحرير وشروحه + {appendix_terms_count} في الملحق) مقترنة بـ {total_terms} ملخصاً موحّداً والمرادفات والفروق وكتاب PDF فاخر في {terms_pdf_pages} صفحة.",
+            h1=f"7. المصطلحات — الجامع للمصطلحات الأصولية ({total_terms} مصطلحاً)",
+            subtitle=f"استقصاء محقّق لـ {core_terms_count} مصطلحاً من متن «مختصر التحرير» وشروحه في عشرة أبواب + ملحق المصطلحات الأصولية المشتركة ({appendix_terms_count} مصطلحاً)، مقترناً بـ {total_terms} ملخصاً علمياً موحّداً وسجل المرادفات والألقاب وتحرير الفروق الدقيقة وطبعة PDF في مجلد واحد ({terms_pdf_pages} صفحة مع كشّاف المرادفات).",
+            badge=f"القسم السابع • {total_terms} مصطلحاً • كتاب PDF ({terms_pdf_pages} ص)",
             interactive_hash="glossary",
             interactive_cta="افتح معجم المصطلحات التفاعلي ←",
             body_html=f"""<section class="space-y-3">
@@ -682,19 +690,53 @@ def main() -> None:
         )
         add_url(f"masail/book-{bi:02d}", "0.8", "monthly")
 
-    # ==================== 3. LIGHTWEIGHT GLOSSARY ENTRY POINTS (11 CATEGORIES COVERING ALL 498 TERMS) ====================
+    # ==================== 3. LIGHTWEIGHT GLOSSARY ENTRY POINTS (11 CATEGORIES COVERING ALL 485 TERMS) ====================
     for cat_key, (slug, label) in GLOSSARY_CAT_SLUGS.items():
         lst = terms_by_cat.get(cat_key, [])
-        items_html = "\n".join(
-            f"""<article class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+        term_articles = []
+        for t in lst:
+            tid = int(t["id"])
+            syns = []
+            for s in (t.get("synonyms") or []):
+                lbl = clean_ws(s.get("label") if isinstance(s, dict) else s)
+                sch = clean_ws(s.get("school") or "") if isinstance(s, dict) else ""
+                if lbl:
+                    syns.append(f"{lbl} ({sch})" if sch else lbl)
+            syn_block = (
+                f'<div class="text-[11px] text-[var(--primary)] font-semibold">يُطلق عليه أيضاً: {esc(" • ".join(syns))}</div>'
+                if syns else ""
+            )
+            dist = clean_ws(t.get("distinctionNote") or "")
+            dist_block = (
+                f'<p class="text-[11px] text-[var(--foreground)] bg-[var(--content)] rounded-lg px-2.5 py-1.5 prose-ar m-0"><strong>تحرير الفرق:</strong> {esc(trunc(dist, 220))}</p>'
+                if dist else ""
+            )
+            see_refs = [
+                int(x) for x in (t.get("seeAlso") or [])
+                if str(x).isdigit() and int(x) in terms_by_id and int(x) != tid
+            ]
+            see_block = (
+                '<div class="flex items-center gap-1.5 flex-wrap text-[11px] pt-1"><span class="text-[var(--muted-foreground)] font-semibold">انظر أيضاً:</span> '
+                + " ".join(
+                    f'<a href="../../index.html#glossary/{rid}" class="text-[var(--link)] font-bold hover:underline">#{rid} {esc(clean_ws(terms_by_id[rid].get("term")))}</a>'
+                    for rid in see_refs
+                )
+                + "</div>"
+                if see_refs else ""
+            )
+            term_articles.append(
+                f"""<article id="term-{tid}" class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">#{t['id']} — {esc(t.get('term'))}</h2>
-                <a href="../../index.html#glossary/{t['id']}" class="text-xs text-[var(--link)] font-bold shrink-0 hover:underline">افتح البطاقة ←</a>
+                <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">#{tid} — {esc(t.get('term'))}</h2>
+                <a href="../../index.html#glossary/{tid}" class="text-xs text-[var(--link)] font-bold shrink-0 hover:underline">افتح البطاقة ←</a>
               </div>
+              {syn_block}
               <p class="text-xs text-[var(--muted-foreground)] prose-ar m-0">{esc(trunc(t.get('definition') or t.get('bookText') or '', 220))}</p>
+              {dist_block}
+              {see_block}
             </article>"""
-            for t in lst
-        )
+            )
+        items_html = "\n".join(term_articles)
         rel_p = f"terms/{slug}/index.html"
         write_page(
             rel_p,
@@ -702,9 +744,9 @@ def main() -> None:
                 base_url=base_url,
                 rel_path=rel_p,
                 title=f"مصطلحات {label} ({len(lst)} مصطلحاً) — الجامع للمصطلحات الأصولية — {site_name}",
-                description=f"فهرس وتعريفات {len(lst)} مصطلحاً أصولياً في باب «{label}» ضمن الجامع للمصطلحات الأصولية في موسوعة الأصول الحنبلية.",
+                description=f"فهرس وتعريفات ومرادفات {len(lst)} مصطلحاً أصولياً في باب «{label}» ضمن الجامع للمصطلحات الأصولية في موسوعة الأصول الحنبلية.",
                 h1=f"مصطلحات {label}",
-                subtitle=f"يضم هذا الباب {len(lst)} مصطلحاً أصولياً محرّراً من متن «مختصر التحرير» وشروحه والكتب المصطلحية، مع ربط مباشر ببطاقة كل مصطلح وملخصه الموحّد ومصادره في النسخة التفاعلية.",
+                subtitle=f"يضم هذا الباب {len(lst)} مصطلحاً أصولياً محرّراً من متن «مختصر التحرير» وشروحه والكتب المصطلحية، مع المرادفات والألقاب وتحرير الفروق وربط مباشر ببطاقة كل مصطلح وملخصه الموحّد ومصادره في النسخة التفاعلية.",
                 badge=f"الجامع للمصطلحات الأصولية • {len(lst)} مصطلحاً",
                 interactive_hash="glossary",
                 interactive_cta="افتح معجم المصطلحات التفاعلي ←",

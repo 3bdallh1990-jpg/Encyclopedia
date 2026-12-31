@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v59';
+const CACHE_NAME = 'encyclopedia-v20261231.1724';
 const ASSETS = [
   './',
   './index.html',
@@ -66,6 +66,7 @@ self.addEventListener('fetch', (e) => {
     url.includes('/data/intro-video-ui.js') ||
     url.includes('/data/pdfjs-modal-viewer.js') ||
     url.includes('/data/terms_sources.js') ||
+    url.includes('/data/terms_sources/') ||
     url.includes('/data/terms_jami_summary.js') ||
     url.includes('/data/terms_ajam/');
 
@@ -79,14 +80,14 @@ self.addEventListener('fetch', (e) => {
           }
           return res;
         })
-        .catch(() => caches.match(e.request))
+        .catch(() => caches.match(e.request, { ignoreSearch: true }))
     );
     return;
   }
 
   // Static versioned assets (CSS, icons, logos): Cache-First with network populate
   e.respondWith(
-    caches.match(e.request).then((cached) => {
+    caches.match(e.request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(e.request).then((res) => {
         if (res && res.ok && res.type === 'basic') {

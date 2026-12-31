@@ -16,8 +16,8 @@ Design & Editorial Architecture (Publication Edition):
        - Structured Preface starting with Basmala -> «المقدمة» -> «أولاً: مصادر الكتاب» -> «ثانياً: منهج الكتاب»
        - Flowing classical scholarly book typography (no heavy nested web cards)
        - Real per-page RTL bottom-of-page footnotes (\footnote) citing exact sources & pages
-       - All 498 terms (10 core Babs = 435 terms + Concluding Shared Appendix = 63 terms)
-       - PDF Bookmarks + Thematic Index + Alphabetical Index
+       - All 485 pure Usul terms (10 core Babs = 427 terms + Concluding Shared Appendix = 58 terms)
+       - PDF Bookmarks + Synonyms Index + Thematic Index + Alphabetical Index
 """
 
 from __future__ import annotations
@@ -196,12 +196,17 @@ def alpha_bucket_letter(term: str) -> str:
     return ch
 
 
-def load_data() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+def load_data() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     usul_src = USUL_TERMS_JS.read_text(encoding="utf-8")
     m = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", usul_src)
     if not m:
         raise RuntimeError(f"Could not locate USUL_TERMS in {USUL_TERMS_JS}")
     terms, _ = json.JSONDecoder().raw_decode(usul_src, m.end())
+
+    aliases: dict[str, dict[str, Any]] = {}
+    ma = re.search(r"(?:window\.|const\s+)USUL_TERM_ALIASES\s*=\s*", usul_src)
+    if ma:
+        aliases, _ = json.JSONDecoder().raw_decode(usul_src, ma.end())
 
     j_raw = JAMI_SUMMARY_JS.read_text(encoding="utf-8")
     j_data = json.loads(j_raw.split("window.TERMS_JAMI_SUMMARY_DATA = ", 1)[1].rstrip(";\n"))
@@ -211,7 +216,7 @@ def load_data() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[s
     s_data = json.loads(s_raw.split("window.TERMS_SOURCES_DATA = ", 1)[1].rstrip(";\n"))
     src_terms: dict[str, dict[str, Any]] = s_data["terms"]
 
-    return terms, jami_terms, src_terms
+    return terms, jami_terms, src_terms, aliases
 
 
 # ---------------------------------------------------------------------------
@@ -571,6 +576,7 @@ def generate_cover_assets(terms_count: int) -> Path:
 # ---------------------------------------------------------------------------
 def build_tex_preamble(pdf_title: str, running_title: str) -> str:
     return rf"""\documentclass[12pt,twoside]{{book}}
+\XeTeXgenerateactualtext=1
 
 \usepackage[
   paperwidth=17cm,
@@ -610,6 +616,7 @@ def build_tex_preamble(pdf_title: str, running_title: str) -> str:
 \definecolor{{burgundy}}{{HTML}}{{6B1426}}
 \definecolor{{darkburgundy}}{{HTML}}{{5E1120}}
 \definecolor{{emerald}}{{HTML}}{{163832}}
+\definecolor{{distbg}}{{HTML}}{{F3F7F6}}
 \definecolor{{gold}}{{HTML}}{{B88A2E}}
 \definecolor{{darkgold}}{{HTML}}{{8A6620}}
 \definecolor{{matnbg}}{{HTML}}{{FAF6F0}}
@@ -710,9 +717,8 @@ def build_tex_preamble(pdf_title: str, running_title: str) -> str:
 
 \newcommand{{\quran}}[1]{{{{\quranfont #1}}}}
 
-% Classical Term Heading Strip (clean, understated, never orphaned)
+% Classical Term Heading Strip (\safeneedspace is invoked BEFORE \phantomsection\label\pdfbookmark)
 \newcommand{{\termheading}}[2]{{%
-  \safeneedspace{{7.8\baselineskip}}%
   \par\vspace{{6pt}}%
   \noindent\colorbox{{termhdrbg}}{{\makebox[\dimexpr\linewidth-2\fboxsep\relax][r]{{%
     \hspace{{3pt}}\textcolor{{darkgold}}{{\bfseries\fontsize{{12.2pt}}{{18pt}}\selectfont [#1]}}\hspace{{5pt}}%
@@ -736,9 +742,24 @@ def build_tex_preamble(pdf_title: str, running_title: str) -> str:
   fontupper=\fontsize{{13pt}}{{20.5pt}}\selectfont
 }}
 
-% Clean inline section subheadings for classical book body
+% Refined Distinction Callout Box (تحرير الفرق الدقيق)
+\newtcolorbox{{distinctionbox}}{{
+  enhanced,
+  breakable,
+  colback=distbg,
+  colframe=rulegray!70,
+  colupper=inkblack,
+  boxrule=0.35pt,
+  borderline east={{2.4pt}}{{0pt}}{{emerald}},
+  left=3mm, right=3.2mm, top=4pt, bottom=4pt,
+  before skip=3pt, after skip=4.5pt,
+  before upper={{\setRTL\setlength{{\parindent}}{{0pt}}\setlength{{\parskip}}{{2pt}}}},
+  fontupper=\fontsize{{12.2pt}}{{19.2pt}}\selectfont
+}}
+
+% Clean inline section subheadings for classical book body (4.2 baselineskip prevents near-orphans)
 \newcommand{{\jamisechdr}}[2]{{%
-  \safeneedspace{{3.2\baselineskip}}%
+  \safeneedspace{{4.2\baselineskip}}%
   \par\vspace{{3.5pt}}%
   \noindent\textcolor{{burgundy}}{{\bfseries\fontsize{{12.8pt}}{{19.5pt}}\selectfont\mbox{{#1}}\mbox{{.}}\hspace{{4pt}}#2}}\par\nobreak\vspace{{1.5pt}}%
 }}
@@ -782,35 +803,56 @@ def build_tex_preamble(pdf_title: str, running_title: str) -> str:
   \noindent\hyperref[#1]{{\color{{inkblack}}#2}}\nobreak\hspace{{4pt}}\textcolor{{rulegray}}{{\dotfill}}\hspace{{4pt}}\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries\pageref{{#1}}}}}}\par\vspace{{#3}}%
 }}
 
+\newcommand{{\synentry}}[4]{{%
+  \noindent\textbf{{\color{{inkblack}}#2}}\;\textcolor{{darkgold}}{{\LR{{$\leftarrow$}}}}\;\hyperref[#1]{{\textcolor{{burgundy}}{{انظر: #3}}\;\textcolor{{mutedgray}}{{[#4]}}}}\nobreak\hspace{{3pt}}\textcolor{{rulegray}}{{\dotfill}}\hspace{{3pt}}\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries ص\;\pageref{{#1}}}}}}\par\vspace{{1.5pt}}%
+}}
+
 \newcommand{{\idxbabentry}}[2]{{%
   \safeneedspace{{3.2\baselineskip}}\par\vspace{{6pt}}%
   \noindent\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries\fontsize{{13pt}}{{19pt}}\selectfont #2}}}}\nobreak\hspace{{4pt}}\textcolor{{gold}}{{\dotfill}}\hspace{{4pt}}\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries\pageref{{#1}}}}}}\par\nobreak\vspace{{3pt}}%
 }}
 
 \newcommand{{\alphaletterhdr}}[1]{{%
-  \safeneedspace{{3.5\baselineskip}}\par\vspace{{7pt}}%
+  \safeneedspace{{4.5\baselineskip}}\par\vspace{{7pt}}%
   \noindent\colorbox{{termhdrbg}}{{\makebox[\dimexpr\linewidth-2\fboxsep\relax][r]{{\textcolor{{burgundy}}{{\bfseries\fontsize{{12.4pt}}{{18pt}}\selectfont #1}}}}}}\par\nobreak\vspace{{3pt}}%
 }}
 """
 
 
-def build_intro_tex(terms_count: int) -> list[str]:
-    """Structured Preface: Basmala first -> standalone «المقدمة» -> «أولاً: مصادر الكتاب» -> «ثانياً: منهج الكتاب»."""
+def build_intro_tex(
+    terms: list[dict[str, Any]],
+    jami_terms: dict[str, dict[str, Any]],
+    src_terms: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Structured Preface with 100% dynamically computed counts matching index.html."""
+    total_count = len(terms)
+    core_count = sum(1 for t in terms if str(t.get("category")) != "appendix_shared")
+    appendix_count = sum(1 for t in terms if str(t.get("category")) == "appendix_shared")
+    sourced_count = sum(
+        1
+        for t in terms
+        if str(t["id"]) in src_terms
+        and any((src_terms[str(t["id"])].get(k) or {}).get("text") for k in ("shamil", "sano", "nashaa"))
+    )
+    unsourced_count = total_count - sourced_count
+    syn_terms_count = sum(1 for t in terms if t.get("synonyms"))
+    distinction_count = sum(1 for t in terms if (t.get("distinctionNote") or "").strip())
+
     opening_paras = [
         "الحمد لله الذي علّم بالقلم، وهدى أهل العلم إلى ضبط الحدود وتحرير المصطلحات وفهم مقاصد الشرع، والصلاة والسلام على نبينا محمد المبعوث بجوامع الكلم، وعلى آله وصحبه ومن تبعهم بإحسان إلى يوم الدين.",
         "أما بعد؛ فإن تحرير المصطلحات العلمية وضبط حدودها هو المفتاح الأول لإتقان كل فنّ، ولا سيما علم أصول الفقه الذي تنبني مسائله وأحكامه على دقة الدلالات وتمييز القيود والمحترزات. ومن هذا المنطلق يأتي هذا الكتاب الموسوم بـ«الجامع للمصطلحات الأصولية» ضمن إصدارات «موسوعة الأصول الحنبلية»، ليكون مرجعاً مصطلحياً محرّراً ومطبوعاً يجمع مصطلحات متن «مختصر التحرير» وشروحه وكتب المصطلحات الأصولية في صياغة علمية موجزة ومنضبطة.",
     ]
     sources_paras = [
         "قام هذا الكتاب في مادته العلمية على ثلاثة روافد أصولية متكاملة:",
-        "الأول: متن «مختصر التحرير في أصول الفقه» للإمام تقي الدين ابن النجار الفتوحي الحنبلي (ت ٩٧٢ هـ)، حيث جُردت مصطلحاته الأصولية واصطلاحات التصنيف والترجيح الواردة في خطبته وأبوابه جرداً استقرائياً بلغ أربعمئة وخمسة وثلاثين مصطلحاً، مع إثبات نص المتن حيثما ورد تعريف المصطلح فيه.",
-        "الثاني: ثلاثة كتب متخصصة في المصطلحات الأصولية جُمعت مداخلها وقُورنت وحُرّر منها الملخص الموحّد، وهي: «الشامل في حدود وتعريفات مصطلحات علم أصول الفقه» للأستاذ الدكتور عبد الكريم بن علي النملة، و«معجم مصطلحات أصول الفقه» للأستاذ الدكتور قطب مصطفى سانو، وكتاب «المصطلحات الأصولية: نشأتها وتسلسلها التاريخي»؛ كما استُخلص منها ثلاثة وستون مصطلحاً أصولياً مشتركاً أُفردت في الملحق الختامي للكتاب.",
-        "الثالث: «التحبير شرح التحرير» للقاضي علاء الدين المرداوي (ت ٨٨٥ هـ) وشروح «مختصر التحرير» التسعة المعتمدة في الموسوعة (شرح الكوكب المنير، والذخر الحرير، وشرح السعدي، وشرح العثيمين، وشرح الرحيلي، وشرح حمد الحمد، وشرح الحازمي، بالإضافة إلى التحبير وإتحاف ذوي البصائر)، وقد اعتُمدت هذه الشروح في تحرير المصطلحات الخمسة والثمانين التي انفرد بها متن «مختصر التحرير» وخطبته ولم يُفرد لها مدخل مستقل في كتب المصطلحات الثلاثة.",
+        f"الأول: متن «مختصر التحرير في أصول الفقه» للإمام تقي الدين ابن النجار الفتوحي الحنبلي (ت ٩٧٢ هـ)، حيث جُردت مصطلحاته الأصولية واصطلاحات التصنيف والترجيح الواردة في خطبته وأبوابه جرداً استقرائياً محقّقاً بلغ ({to_ar_num(core_count)}) مصطلحاً بعد دمج المترادفات التامة وتنقيح التداخلات، مع إثبات نص المتن حيثما ورد تعريف المصطلح فيه.",
+        f"الثاني: ثلاثة كتب متخصصة في المصطلحات الأصولية جُمعت مداخلها وقُورنت وحُرّر منها الملخص الموحّد لـ ({to_ar_num(sourced_count)}) مصطلحاً، وهي: «الشامل في حدود وتعريفات مصطلحات علم أصول الفقه» للأستاذ الدكتور عبد الكريم بن علي النملة، و«معجم مصطلحات أصول الفقه» للأستاذ الدكتور قطب مصطفى سانو، وكتاب «المصطلحات الأصولية: نشأتها وتسلسلها التاريخي»؛ كما استُخلص منها ({to_ar_num(appendix_count)}) مصطلحاً أصولياً مشتركاً أُفردت في الملحق الختامي للكتاب.",
+        f"الثالث: «التحبير شرح التحرير» للقاضي علاء الدين المرداوي (ت ٨٨٥ هـ) وشروح «مختصر التحرير» التسعة المعتمدة في الموسوعة (شرح الكوكب المنير، والذخر الحرير، وشرح السعدي، وشرح العثيمين، وشرح الرحيلي، وشرح حمد الحمد، وشرح الحازمي، بالإضافة إلى التحبير وإتحاف ذوي البصائر)، وقد اعتُمدت هذه الشروح في تحرير المصطلحات الـ ({to_ar_num(unsourced_count)}) التي انفرد بها متن «مختصر التحرير» وخطبته ولم يُفرد لها مدخل مستقل في كتب المصطلحات الثلاثة.",
     ]
     method_paras = [
-        f"انتظم الكتاب في {to_ar_num(terms_count)} مصطلحاً أصولياً موزّعةً على عشرة أبواب موضوعية تستوعب مصطلحات «مختصر التحرير» وشروحه (٤٣٥ مصطلحاً)، يبدأ أولها باصطلاحات التصنيف والترجيح، ثم المقدمات والمنطق الأصولي، والمباحث اللغوية، والأحكام التكليفية والوضعية، والأدلة المتفق عليها، والأمر والنهي، والعام والخاص، والمطلق والمجمل والظاهر والمفهوم والنسخ، والقياس والجدل، والاستدلال والاجتهاد والتقليد والتعارض والترجيح؛ ثم يُختم بملحق مستقل يضم «ملحق المصطلحات الأصولية المشتركة» (٦٣ مصطلحاً).",
-        "وسار التحرير في كل مصطلح على هيكل علمي ثابت ومطّرد: عنوان المصطلح الخالص المجرّد ورقمه، ثم «نصّ المصطلح في الكتاب» بلفظ متن «مختصر التحرير» متى وُجد، ثم «التوضيح» الموجز، ثم التحرير الموحّد في ثلاثة عناصر تقريرية مباشرة: أولاً: تعريف المصطلح لغةً واصطلاحاً، وثانياً: المعنى الإجمالي للمصطلح مع الأمثلة، وثالثاً: إطلاقات المصطلح ببيان كونه ذا إطلاق واحد أو متعدد الإطلاقات على نسق واحد منضبط.",
+        f"انتظم الكتاب في ({to_ar_num(total_count)}) مصطلحاً أصولياً خالصاً موزّعةً على عشرة أبواب موضوعية تستوعب مصطلحات «مختصر التحرير» وشروحه ({to_ar_num(core_count)} مصطلحاً)، يبدأ أولها باصطلاحات التصنيف والترجيح، ثم المقدمات والمنطق الأصولي، والمباحث اللغوية، والأحكام التكليفية والوضعية، والأدلة المتفق عليها، والأمر والنهي، والعام والخاص، والمطلق والمجمل والظاهر والمفهوم والنسخ، والقياس والجدل، والاستدلال والاجتهاد والتقليد والتعارض والترجيح؛ ثم يُختم بملحق مستقل يضم «ملحق المصطلحات الأصولية المشتركة» ({to_ar_num(appendix_count)} مصطلحاً).",
+        f"وسار التحرير في كل مصطلح على هيكل علمي ثابت ومطّرد: عنوان المصطلح المضبوط بالشكل التام ورقمه، ثم «المرادفات والألقاب الأصولية» في ({to_ar_num(syn_terms_count)}) مصطلحاً بنسبتها إلى مدارسها الأصولية، ثم «نصّ المصطلح في الكتاب» بلفظ متن «مختصر التحرير» متى وُجد، ثم «التوضيح» الموجز، ثم التحرير الموحّد في ثلاثة عناصر تقريرية مباشرة: أولاً: تعريف المصطلح لغةً واصطلاحاً مع وجه المناسبة، وثانياً: المعنى الإجمالي للمصطلح مع الأمثلة، وثالثاً: إطلاقات المصطلح على نسق واحد منضبط، مردَفاً بصندوق «تحرير الفرق الدقيق» عند التقارب المصطلحي ({to_ar_num(distinction_count)} موضعاً) والإحالات التبادلية «انظر أيضاً» بأرقام صفحاتها.",
         "وقد جُرّد صلب المتن من الإحالات الوصفية إلى الكتب ونُقل توثيق المصادر جميعاً إلى الحاشية السفلية أسفل كل صفحة بأرقام متتابعة، مع ذكر أرقام الصفحات في كتب المصطلحات الثلاثة، أو الإحالة إلى التحبير والشروح المعتمدة مع التنبيه على عدم إفراد مدخل له في الكتب الثلاثة؛ ثم يُختم المصطلح بإحالة داخلية موجزة إلى موضع مسألته في «الشرح الكبير على مختصر التحرير (الشرح الموحّد)» حيثما وافقت مسألةً في المتن.",
-        "وذُيّل الكتاب في آخره بفهرس موضوعي مفصّل بحسب الأبواب العشرة والملحق الختامي، وبكشّاف هجائي شامل لجميع المصطلحات مرتّبةً على حروف المعجم بعد تجريد «ال» التعريف، مع فهارس إلكترونية جانبية تفاعلية لتيسير البحث والمراجعة.",
+        "وذُيّل الكتاب في آخره بـ«كشّاف المرادفات والألقاب والإحالات الأصولية»، ثم بفهرس موضوعي مفصّل بحسب الأبواب العشرة والملحق الختامي، وبكشّاف هجائي شامل لجميع المصطلحات مرتّبةً على حروف المعجم بعد تجريد «ال» التعريف، مع فهارس إلكترونية جانبية تفاعلية لتيسير البحث والمراجعة.",
         "ونسأل الله تعالى أن يجعل هذا العمل خالصاً لوجهه الكريم، نافعاً لطلبة العلم والباحثين في أصول الفقه، وصلى الله وسلم على نبينا محمد وعلى آله وصحبه أجمعين.",
     ]
 
@@ -950,6 +992,7 @@ def render_term_tex(
     t: dict,
     jami_entry: dict | None,
     src_row: dict[str, Any] | None,
+    terms_by_id: dict[int, dict[str, Any]],
     is_last_in_bab: bool,
 ) -> str:
     tid = int(t["id"])
@@ -957,15 +1000,40 @@ def render_term_tex(
     book_text = strip_fn_tokens(t.get("bookText") or "")
     definition = strip_fn_tokens(t.get("definition") or "")
     note = strip_fn_tokens(t.get("note") or "")
+    distinction = strip_fn_tokens(t.get("distinctionNote") or "")
+    synonyms = t.get("synonyms") or []
+    see_also = [int(x) for x in (t.get("seeAlso") or []) if str(x).isdigit() and int(x) in terms_by_id and int(x) != tid]
     related_issues = [int(x) for x in (t.get("relatedIssues") or []) if str(x).isdigit()]
     footnote_text = build_term_footnote(t, src_row)
 
+    # PDF-CRIT-1 FIX: \safeneedspace MUST run BEFORE \phantomsection\label\pdfbookmark
+    # so the label and PDF bookmark land on the exact page where the term heading prints!
     out = [
+        r"\safeneedspace{7.8\baselineskip}",
         r"\phantomsection",
         rf"\label{{term-{tid}}}",
         rf"\pdfbookmark[1]{{{bookmark_esc(f'{tid}. {term_title}')}}}{{bm-term-{tid}}}",
         rf"\termheading{{{to_ar_num(tid)}}}{{{tex_inline(term_title)}}}",
     ]
+
+    if synonyms:
+        syn_parts = []
+        for s in synonyms:
+            if isinstance(s, dict):
+                lbl = strip_fn_tokens(s.get("label") or "")
+                sch = strip_fn_tokens(s.get("school") or "")
+                if lbl:
+                    syn_parts.append(f"{lbl} ({sch})" if sch else lbl)
+            else:
+                lbl = strip_fn_tokens(str(s))
+                if lbl:
+                    syn_parts.append(lbl)
+        if syn_parts:
+            syn_line = " • ".join(syn_parts)
+            out.append(
+                r"\noindent{\fontsize{11.4pt}{17.5pt}\selectfont\textcolor{darkgold}{\bfseries المرادفات والألقاب الأصولية:} "
+                + r"\textcolor{inkblack}{" + tex_inline(syn_line) + r"}}\par\vspace{3pt}"
+            )
 
     if book_text:
         out.extend([
@@ -1005,6 +1073,27 @@ def render_term_tex(
             out.append(r"\jamisechdr{٣}{إطلاقات المصطلح:}")
             out.extend(format_usages_tex(p3, footnote_text))
 
+    if distinction:
+        out.extend([
+            r"\begin{distinctionbox}",
+            r"\textcolor{emerald}{\bfseries تحرير الفرق الدقيق:} " + tex_inline(distinction),
+            r"\end{distinctionbox}",
+        ])
+
+    if see_also:
+        ref_chips = []
+        for rid in see_also:
+            rt = strip_fn_tokens(terms_by_id[rid]["term"])
+            ref_chips.append(
+                rf"\hyperref[term-{rid}]{{\textcolor{{emerald}}{{\bfseries {tex_esc(rt)}}} "
+                rf"\textcolor{{mutedgray}}{{[{to_ar_num(rid)}، ص\;\pageref{{term-{rid}}}]}}}}"
+            )
+        out.append(
+            r"\vspace{1.5pt}\noindent{\fontsize{11.2pt}{16.8pt}\selectfont\textcolor{darkgold}{\bfseries انظر أيضاً:} "
+            + r" \textcolor{rulegray}{•} ".join(ref_chips)
+            + r"}\par"
+        )
+
     if related_issues:
         if len(related_issues) == 1:
             ref_txt = f"مسألة [{to_ar_num(related_issues[0])}]"
@@ -1022,6 +1111,93 @@ def render_term_tex(
         out.append(r"\vspace{4pt}")
 
     return "\n".join(out)
+
+
+def build_synonyms_index_tex(
+    all_terms: list[dict[str, Any]],
+    aliases: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Two-column Arabic alphabetical Synonyms, Epithets & Cross-References Index."""
+    terms_by_id = {int(t["id"]): t for t in all_terms}
+
+    def norm_key(s: str) -> str:
+        c = DIAC_RE.sub("", strip_fn_tokens(s))
+        c = re.sub(r"[\s«»\"'\(\)\[\]،؛:\.\-]+", " ", c).strip()
+        return c.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ة", "ه").replace("ى", "ي")
+
+    entries: list[tuple[str, int, str]] = []
+    seen_pairs: set[tuple[str, int]] = set()
+
+    for t in all_terms:
+        tid = int(t["id"])
+        canon_title = strip_fn_tokens(t["term"])
+        canon_norm = norm_key(canon_title)
+        for s in (t.get("synonyms") or []):
+            lbl = strip_fn_tokens(s.get("label") if isinstance(s, dict) else str(s))
+            if not lbl:
+                continue
+            nk = norm_key(lbl)
+            if not nk or nk == canon_norm or (nk, tid) in seen_pairs:
+                continue
+            seen_pairs.add((nk, tid))
+            entries.append((lbl, tid, canon_title))
+
+    for _old_id, info in (aliases or {}).items():
+        if not isinstance(info, dict) or info.get("archived"):
+            continue
+        target_id = info.get("redirectTo")
+        if target_id is None or int(target_id) not in terms_by_id:
+            continue
+        tid = int(target_id)
+        lbl = strip_fn_tokens(info.get("retiredTitle") or "")
+        canon_title = strip_fn_tokens(terms_by_id[tid]["term"])
+        nk = norm_key(lbl)
+        if not nk or nk == norm_key(canon_title) or (nk, tid) in seen_pairs:
+            continue
+        seen_pairs.add((nk, tid))
+        entries.append((lbl, tid, canon_title))
+
+    entries.sort(key=lambda item: (alpha_sort_key(item[0]), item[1]))
+    buckets: dict[str, list[tuple[str, int, str]]] = {}
+    bucket_order: list[str] = []
+    for item in entries:
+        b = alpha_bucket_letter(item[0])
+        if b not in buckets:
+            buckets[b] = []
+            bucket_order.append(b)
+        buckets[b].append(item)
+
+    out = [
+        r"\clearpage",
+        r"\setbab{كشّاف المرادفات والألقاب والإحالات الأصولية}",
+        r"\phantomsection",
+        r"\label{idx-synonyms}",
+        r"\pdfbookmark[0]{كشّاف المرادفات والألقاب والإحالات الأصولية}{bm-idx-synonyms}",
+        r"\begin{center}",
+        r"  {\titlefont\fontsize{21pt}{31pt}\selectfont\textcolor{burgundy}{كَشَّافُ المُرَادِفَاتِ وَالأَلْقَابِ وَالإِحَالَاتِ الأُصُولِيَّةِ}}\\[0.18cm]",
+        r"  {\fontsize{11pt}{16pt}\selectfont\textcolor{mutedgray}{مرتّبةً على حروف المعجم بعد تجريد «ال» التعريف (" + tex_esc(f"{len(entries)} إحالة ومرادفاً") + r")}}\\[0.22cm]",
+        r"  \begin{tikzpicture}",
+        r"    \draw[inkblack,line width=0.8pt] (0,0.06) -- (6.2,0.06);",
+        r"    \draw[burgundy,line width=1.15pt] (0,-0.06) -- (6.2,-0.06);",
+        r"  \end{tikzpicture}",
+        r"\end{center}",
+        r"\vspace{0.2cm}",
+        r"\setlength{\columnsep}{0.6cm}",
+        r"\begin{multicols}{2}",
+        r"{\fontsize{9.9pt}{15.4pt}\selectfont",
+    ]
+    for letter in bucket_order:
+        hdr = AR_LETTER_NAMES.get(letter, f"حرف {letter}")
+        out.append(rf"\alphaletterhdr{{{tex_esc(hdr)}}}")
+        for syn_lbl, tid, canon_title in buckets[letter]:
+            out.append(
+                rf"\synentry{{term-{tid}}}{{{tex_esc(syn_lbl)}}}{{{tex_esc(canon_title)}}}{{{to_ar_num(tid)}}}"
+            )
+    out.extend([
+        "}",
+        r"\end{multicols}",
+    ])
+    return out
 
 
 def build_thematic_index_tex(babs: list[tuple[int, str, str, list[dict]]]) -> list[str]:
@@ -1049,6 +1225,8 @@ def build_thematic_index_tex(babs: list[tuple[int, str, str, list[dict]]]) -> li
             tid = int(t["id"])
             title = strip_fn_tokens(t["term"])
             out.append(rf"\hspace*{{0.4cm}}\idxentry{{term-{tid}}}{{\textcolor{{darkgold}}{{[{to_ar_num(tid)}]}} {tex_esc(title)}}}{{1.2pt}}")
+    out.append(r"\idxbabentry{idx-synonyms}{كشّاف المرادفات والألقاب والإحالات الأصولية}")
+    out.append(r"\idxbabentry{idx-alpha}{الكشّاف الهجائي للمصطلحات}")
     out.append("}")
     return out
 
@@ -1101,8 +1279,10 @@ def build_full_tex(
     terms: list[dict],
     jami_terms: dict[str, dict],
     src_terms: dict[str, dict],
+    aliases: dict[str, dict],
     cover_jpg: Path,
 ) -> str:
+    terms_by_id = {int(t["id"]): t for t in terms}
     babs_map: dict[str, list[dict]] = {}
     babs_labels: dict[str, str] = {}
     bab_keys_order: list[str] = []
@@ -1153,8 +1333,8 @@ def build_full_tex(
         r"    \draw[inkblack,line width=0.8pt] (0,0.06) -- (6.5,0.06);",
         r"    \draw[burgundy,line width=1.2pt] (0,-0.06) -- (6.5,-0.06);",
         r"  \end{tikzpicture}\\[0.65cm]",
-        r"  {\fontsize{13pt}{22pt}\selectfont\textcolor{mutedgray}{يستوعب " + tex_esc(f"{len(terms)} مصطلحاً أصولياً في ١٠ أبواب وملحق ختامي") + r"\\[3pt]"
-        + tex_esc("مع توثيق المصادر في الحاشية السفلية وفهرس موضوعي وكشّاف هجائي") + r"}}",
+        r"  {\fontsize{13pt}{22pt}\selectfont\textcolor{mutedgray}{يستوعب " + tex_esc(f"{len(terms)} مصطلحاً أصولياً خالصاً في ١٠ أبواب وملحق ختامي") + r"\\[3pt]"
+        + tex_esc("مع المرادفات والفروق وتوثيق الحاشية وكشّاف المرادفات والفهارس الكاملة") + r"}}",
         r"  \vfill",
         r"  \begin{tikzpicture}",
         r"    \draw[gold,line width=0.85pt] (0,0) -- (7.5,0);",
@@ -1166,10 +1346,10 @@ def build_full_tex(
         r"\restoregeometry",
     ]
 
-    # Structured Preface
-    parts.extend(build_intro_tex(len(terms)))
+    # Structured Preface (dynamic counts)
+    parts.extend(build_intro_tex(terms, jami_terms, src_terms))
 
-    # 10 Babs + Concluding Shared Appendix (498 terms)
+    # 10 Babs + Concluding Shared Appendix (485 pure Usul terms)
     for bab_num, cat_key, cat_label, cat_terms in babs:
         parts.extend(build_bab_opener_tex(bab_num, cat_key, cat_label, cat_terms))
         for idx, t in enumerate(cat_terms):
@@ -1179,11 +1359,13 @@ def build_full_tex(
                     t,
                     jami_terms.get(tid_s),
                     src_terms.get(tid_s),
+                    terms_by_id,
                     is_last_in_bab=(idx == len(cat_terms) - 1),
                 )
             )
 
-    # End-of-book Indexes (Thematic + Alphabetical)
+    # End-of-book Indexes: Synonyms & Epithets Index -> Thematic Index -> Alphabetical Index
+    parts.extend(build_synonyms_index_tex(terms, aliases))
     parts.extend(build_thematic_index_tex(babs))
     parts.extend(build_alphabetical_index_tex(terms))
     parts.append(r"\end{document}")
@@ -1228,17 +1410,37 @@ def compile_xelatex(tex_content: str, out_pdf: Path) -> None:
 
 def main() -> int:
     t_start = time.time()
-    terms, jami_terms, src_terms = load_data()
-    print(f"Loaded {len(terms)} glossary terms, {len(jami_terms)} Jami summaries, {len(src_terms)} source rows.")
+    terms, jami_terms, src_terms, aliases = load_data()
+    print(f"Loaded {len(terms)} glossary terms, {len(jami_terms)} Jami summaries, {len(src_terms)} source rows, {len(aliases)} aliases.")
 
-    cover_jpg = generate_cover_assets(len(terms))
-    tex_src = build_full_tex(terms, jami_terms, src_terms, cover_jpg)
+    existing_cover = COVER_DIR / "cover_print.jpg"
+    if existing_cover.is_file() and "--regen-cover" not in sys.argv:
+        cover_jpg = existing_cover
+        print(f"✓ Reusing existing print cover: {cover_jpg.relative_to(REPO_ROOT)}")
+    else:
+        cover_jpg = generate_cover_assets(len(terms))
+
+    tex_src = build_full_tex(terms, jami_terms, src_terms, aliases, cover_jpg)
     compile_xelatex(tex_src, PDF_OUT_PATH)
 
     doc = pymupdf.open(str(PDF_OUT_PATH))
     total_pages = len(doc)
     toc = doc.get_toc()
     rect = doc[0].rect
+
+    # Locate exact start pages for bookmarks / quick jumps
+    toc_pages = {}
+    for _lvl, title, pg in toc:
+        if "المقدمة" in title and "intro" not in toc_pages:
+            toc_pages["intro"] = pg
+        elif "الباب الأول" in title and "firstBab" not in toc_pages:
+            toc_pages["firstBab"] = pg
+        elif "كشّاف المرادفات" in title:
+            toc_pages["synonymsIndex"] = pg
+        elif "الفهرس الموضوعي" in title:
+            toc_pages["thematicIndex"] = pg
+        elif "الكشّاف الهجائي" in title:
+            toc_pages["alphaIndex"] = pg
     doc.close()
 
     size_bytes = PDF_OUT_PATH.stat().st_size
@@ -1260,18 +1462,21 @@ def main() -> int:
         "pdfSizeBytes": size_bytes,
         "pdfSizeMB": size_mb,
         "termsCount": len(terms),
+        "coreTermsCount": sum(1 for t in terms if str(t.get("category")) != "appendix_shared"),
+        "appendixTermsCount": sum(1 for t in terms if str(t.get("category")) == "appendix_shared"),
         "jamiSummarizedCount": len(jami_terms),
         "categoriesCount": len({str(t["category"]) for t in terms}),
         "bookmarksCount": len(toc),
+        "indexPages": toc_pages,
         "pageDimensionsPt": [round(rect.width, 2), round(rect.height, 2)],
-        "engine": "XeLaTeX + polyglossia/bidi + tikz + perpage footnotes + hyperref",
+        "engine": "XeLaTeX (XeTeXgenerateactualtext=1) + polyglossia/bidi + tikz + perpage footnotes + hyperref",
     }
     MANIFEST_OUT_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(
         f"\nSUCCESS: Built {PDF_OUT_PATH}\n"
         f"  Pages: {total_pages} | Size: {size_mb:.2f} MB ({size_bytes:,} bytes) | "
-        f"Bookmarks: {len(toc)} | Total time: {time.time() - t_start:.1f}s"
+        f"Bookmarks: {len(toc)} | Index pages: {toc_pages} | Total time: {time.time() - t_start:.1f}s"
     )
     return 0
 

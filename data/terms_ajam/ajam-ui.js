@@ -416,7 +416,10 @@
     const el = document.createElement('div');
     el.id = 'ajamSiglaPopover';
     el.className = 'ajam-sigla-popover';
-    el.setAttribute('role', 'tooltip');
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'false');
+    el.setAttribute('aria-label', 'بطاقة توثيق الرمز الأصولي');
+    el.setAttribute('tabindex', '-1');
     el.setAttribute('dir', 'rtl');
     if ('popover' in HTMLElement.prototype) {
       el.setAttribute('popover', 'auto');
@@ -434,21 +437,25 @@
     `;
     document.body.appendChild(el);
 
-    el.querySelector('.ajam-sigla-pop-close').addEventListener('click', () => hideSiglaPopover());
+    el.querySelector('.ajam-sigla-pop-close').addEventListener('click', () => hideSiglaPopover(true));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') hideSiglaPopover();
+      if (e.key === 'Escape' && activeSiglaTrigger) hideSiglaPopover(true);
     });
     if (!('popover' in HTMLElement.prototype)) {
       document.addEventListener('click', (e) => {
         if (!el.hidden && !el.contains(e.target) && (!activeSiglaTrigger || !activeSiglaTrigger.contains(e.target))) {
-          hideSiglaPopover();
+          hideSiglaPopover(false);
         }
       });
     } else {
       el.addEventListener('toggle', (e) => {
         if (e.newState === 'closed' && activeSiglaTrigger) {
-          activeSiglaTrigger.setAttribute('aria-expanded', 'false');
+          const prev = activeSiglaTrigger;
+          prev.setAttribute('aria-expanded', 'false');
           activeSiglaTrigger = null;
+          if (el.contains(document.activeElement)) {
+            try { prev.focus(); } catch (err) {}
+          }
         }
       });
     }
@@ -456,8 +463,9 @@
     return el;
   }
 
-  function hideSiglaPopover() {
+  function hideSiglaPopover(restoreFocus) {
     if (!siglaPopoverEl) return;
+    const prevTrigger = activeSiglaTrigger;
     if ('popover' in HTMLElement.prototype) {
       try {
         if (siglaPopoverEl.matches(':popover-open')) siglaPopoverEl.hidePopover();
@@ -465,9 +473,12 @@
     } else {
       siglaPopoverEl.hidden = true;
     }
-    if (activeSiglaTrigger) {
-      activeSiglaTrigger.setAttribute('aria-expanded', 'false');
+    if (prevTrigger) {
+      prevTrigger.setAttribute('aria-expanded', 'false');
       activeSiglaTrigger = null;
+      if (restoreFocus) {
+        try { prevTrigger.focus(); } catch (e) {}
+      }
     }
   }
 

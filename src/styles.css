@@ -52,19 +52,19 @@
       --foreground: #2B231A;
       --muted-foreground: #5C4E3D;
       --placeholder: #8C7B65;
-      --primary: #347E78;
+      --primary: #22615C;
       --primary-accent: #469B94;
       --primary-soft: #66C2BA;
       --primary-foreground: #FFFFFF;
       --secondary: #E8D7B6;
       --secondary-foreground: #2B231A;
-      --link: #2E7A74;
+      --link: #1F5C57;
       --success: #2F7D63;
-      --warning: #9A6B1C;
+      --warning: #7A510B;
       --error: #B84237;
-      --chart-1: #2F6F7E;
-      --chart-2: #2F7D63;
-      --chart-3: #9A6518;
+      --chart-1: #2A6372;
+      --chart-2: #276B54;
+      --chart-3: #855510;
       --nizam-article-color: #276862;
       --nizam-article-bg: color-mix(in srgb, var(--primary-accent) 9%, var(--card));
       --hero-gold: #D4A347;
@@ -92,19 +92,19 @@
       --foreground: #281E14;
       --muted-foreground: #5B4A37;
       --placeholder: #8B765C;
-      --primary: #2D726C;
+      --primary: #1E5A55;
       --primary-accent: #469B94;
       --primary-soft: #66C2BA;
       --primary-foreground: #FFFDF8;
       --secondary: #DFC9A1;
       --secondary-foreground: #281E14;
-      --link: #276963;
+      --link: #1B5550;
       --success: #2A7058;
-      --warning: #926214;
+      --warning: #734A08;
       --error: #A83B31;
-      --chart-1: #2A6372;
-      --chart-2: #2A7058;
-      --chart-3: #8F5A12;
+      --chart-1: #245966;
+      --chart-2: #23614B;
+      --chart-3: #7D4D0B;
       --nizam-article-color: #235D58;
       --nizam-article-bg: color-mix(in srgb, var(--primary-accent) 10%, var(--card));
       --hero-gold: #C29134;
@@ -2024,8 +2024,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.95rem;
-      height: 1.95rem;
+      min-width: 2rem;
+      min-height: 2rem;
+      width: 2rem;
+      height: 2rem;
       padding: 0;
       border-radius: 0.5rem;
       border: 1px solid var(--border);
@@ -2036,12 +2038,17 @@
       cursor: pointer;
       transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
     }
-    .card-action-icon:hover,
+    .card-action-icon:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 9%, var(--card));
+    }
     .card-action-icon:focus-visible {
       border-color: var(--primary);
       color: var(--primary);
       background-color: color-mix(in srgb, var(--primary) 9%, var(--card));
-      outline: none;
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
     .card-action-icon:active {
       transform: scale(0.94);
@@ -5747,7 +5754,7 @@
       gap: 0.35rem;
       font-size: 0.72rem;
       font-weight: 800;
-      color: color-mix(in srgb, var(--hero-gold) 72%, var(--foreground));
+      color: color-mix(in srgb, var(--warning) 68%, var(--foreground));
       line-height: 1.4;
     }
     .ajam-panel-badges {
@@ -5878,11 +5885,12 @@
       background: var(--content);
       color: var(--foreground);
       font-size: 0.76rem;
-      outline: none;
       transition: border-color 0.15s ease;
     }
-    .ajam-filter-input:focus {
+    .ajam-filter-input:focus-visible {
       border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
     .ajam-filter-status {
       font-size: 0.7rem;
@@ -6065,11 +6073,15 @@
       vertical-align: baseline;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .ajam-cite-btn:hover,
+    .ajam-cite-btn:hover {
+      background: color-mix(in srgb, var(--primary) 16%, var(--card));
+      border-color: var(--primary);
+    }
     .ajam-cite-btn:focus-visible {
       background: color-mix(in srgb, var(--primary) 16%, var(--card));
       border-color: var(--primary);
-      outline: none;
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
     .ajam-cite-hint {
       font-size: 0.66rem;
@@ -6310,3 +6322,204 @@
         flex-wrap: wrap;
       }
     }
+
+    /* ==================== PHASE 3: GLOSSARY SYNONYMS, DISTINCTION, SEE-ALSO & ALIASES ==================== */
+    .glossary-synonyms-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.6rem;
+      background: color-mix(in srgb, var(--primary) 6%, var(--content));
+      border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--card-border));
+    }
+    .glossary-syn-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .glossary-syn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--foreground);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .glossary-syn-pill--matched {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 13%, var(--card));
+    }
+    .glossary-syn-school {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      border-inline-start: 1px solid var(--card-border);
+      padding-inline-start: 0.3rem;
+    }
+    .glossary-syn-match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--hero-gold) 18%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--warning) 42%, var(--border));
+      color: var(--warning);
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .glossary-distinction-box {
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.65rem;
+      background: color-mix(in srgb, var(--primary-accent) 9%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--card-border));
+      border-inline-start: 3.5px solid var(--primary);
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: var(--foreground);
+    }
+    .glossary-distinction-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.22rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .glossary-seealso-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--card-border);
+    }
+    .glossary-seealso-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted-foreground);
+    }
+    .glossary-seealso-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-height: 1.85rem;
+      padding: 0.2rem 0.58rem;
+      border-radius: 0.5rem;
+      background: var(--content);
+      border: 1px solid var(--border);
+      color: var(--link);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .glossary-seealso-chip:hover {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      color: var(--primary);
+    }
+    .glossary-seealso-chip:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-color: var(--primary);
+    }
+    .glossary-alias-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.8rem;
+      background: color-mix(in srgb, var(--primary-accent) 11%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+      border-inline-start: 4px solid var(--primary);
+      color: var(--foreground);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+    .glossary-alias-banner--archived {
+      background: color-mix(in srgb, var(--hero-gold) 15%, var(--card));
+      border-color: color-mix(in srgb, var(--warning) 44%, var(--border));
+      border-inline-start-color: var(--warning);
+    }
+    .glossary-alias-banner-close {
+      min-width: 2rem;
+      min-height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .glossary-alias-banner-close:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .glossary-alpha-btn {
+      min-width: 2rem;
+      min-height: 1.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.375rem;
+      border-width: 1px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .glossary-alpha-btn:focus-visible,
+    .ajam-toggle-btn:focus-visible,
+    .ajam-sigla-key-btn:focus-visible,
+    .ajam-more-btn:focus-visible,
+    .ajam-sigla-pop-close:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    @media (pointer: coarse) {
+      .card-action-icon {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: 1rem;
+      }
+      .glossary-alpha-btn {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        font-size: 0.85rem;
+      }
+      .glossary-seealso-chip,
+      .glossary-alias-banner-close,
+      .ajam-toggle-btn,
+      .ajam-sigla-pop-close {
+        min-height: 2.75rem;
+      }
+    }
+    @media (forced-colors: active) {
+      .card-action-icon:focus-visible,
+      .ajam-cite-btn:focus-visible,
+      .ajam-filter-input:focus-visible,
+      .glossary-seealso-chip:focus-visible,
+      .glossary-alpha-btn:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+    }
+

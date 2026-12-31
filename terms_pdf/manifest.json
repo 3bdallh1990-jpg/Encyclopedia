@@ -10,16 +10,25 @@
   "coverWebp": "assets/covers/jami_terms/cover.webp",
   "coverPng": "assets/covers/jami_terms/cover.png",
   "coverPrintJpg": "assets/covers/jami_terms/cover_print.jpg",
-  "pages": 746,
-  "pdfSizeBytes": 3453583,
-  "pdfSizeMB": 3.29,
-  "termsCount": 498,
-  "jamiSummarizedCount": 498,
+  "pages": 844,
+  "pdfSizeBytes": 6084392,
+  "pdfSizeMB": 5.8,
+  "termsCount": 485,
+  "coreTermsCount": 427,
+  "appendixTermsCount": 58,
+  "jamiSummarizedCount": 485,
   "categoriesCount": 11,
-  "bookmarksCount": 514,
+  "bookmarksCount": 502,
+  "indexPages": {
+    "intro": 3,
+    "firstBab": 6,
+    "synonymsIndex": 801,
+    "thematicIndex": 811,
+    "alphaIndex": 833
+  },
   "pageDimensionsPt": [
     481.89,
     680.31
   ],
-  "engine": "XeLaTeX + polyglossia/bidi + tikz + perpage footnotes + hyperref"
+  "engine": "XeLaTeX (XeTeXgenerateactualtext=1) + polyglossia/bidi + tikz + perpage footnotes + hyperref"
 }
