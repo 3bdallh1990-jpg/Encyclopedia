@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T20:08:34.957951+00:00",
+  "generatedAt": "2026-12-31T21:00:00.490081+00:00",
   "totalSourcedTerms": 417,
   "books": {
     "shamil": {
-      "totalFootnotes": 1082,
+      "totalFootnotes": 1081,
       "entriesWithFootnotes": 209,
       "totalEntries": 268
     },
@@ -13,10 +13,23 @@
       "totalEntries": 351
     },
     "nashaa": {
-      "totalFootnotes": 3859,
+      "totalFootnotes": 3854,
       "entriesWithFootnotes": 147,
       "totalEntries": 147
     }
   },
-  "totalFootnotes": 4941
+  "totalFootnotes": 4935,
+  "round2": {
+    "shamil_lexicon_ocr_fixed": 278,
+    "shamil_hamza_comma_fixed": 84,
+    "sano_lexicon_ocr_fixed": 241,
+    "nashaa_hamza_comma_fixed": 162,
+    "nashaa_lexicon_ocr_fixed": 502,
+    "nashaa_dropped_ornament_para": 113,
+    "shamil_dropped_ornament_para": 19,
+    "sano_dropped_ornament_para": 11,
+    "shamil_dropped_tail_plate": 21,
+    "sano_hamza_comma_fixed": 52,
+    "nashaa_dropped_tail_plate": 23
+  }
 }

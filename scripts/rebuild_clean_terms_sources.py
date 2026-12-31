@@ -976,10 +976,46 @@ def rebuild_entry(
     return out_entry
 
 
+def compact_footnote_parity(text: str, footnotes: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
+    """Ensure 100% 1-to-1 sequential parity between inline {{FN:1..M}} tokens and footnotes."""
+    if not footnotes:
+        return re.sub(r"\{\{FN:\d+\}\}", "", text), []
+    fn_map = {int(f["num"]): f for f in footnotes}
+    found_nums = [int(x) for x in re.findall(r"\{\{FN:(\d+)\}\}", text)]
+    ordered_fns: list[dict[str, Any]] = []
+    remap: dict[int, int] = {}
+    for n in found_nums:
+        if n in fn_map and n not in remap:
+            new_n = len(ordered_fns) + 1
+            remap[n] = new_n
+            fobj = dict(fn_map[n])
+            fobj["num"] = str(new_n)
+            ordered_fns.append(fobj)
+
+    seen_toks: set[str] = set()
+
+    def _remap_and_dedup(m: re.Match[str]) -> str:
+        old_n = int(m.group(1))
+        if old_n not in remap:
+            return ""
+        new_s = str(remap[old_n])
+        if new_s in seen_toks:
+            return ""
+        seen_toks.add(new_s)
+        return f"{{{{FN:{new_s}}}}}"
+
+    clean_text = re.sub(r"\{\{FN:(\d+)\}\}", _remap_and_dedup, text)
+    # Clean any punctuation collision across {{FN:n}} tokens after compaction
+    clean_text = re.sub(r"([،؛:])(\{\{FN:\d+\}\})\s*\.", r".\2", clean_text)
+    clean_text = re.sub(r"(\.)(\{\{FN:\d+\}\})\s*[،؛]", r".\2", clean_text)
+    clean_text = re.sub(r"([،؛:])(\{\{FN:\d+\}\})\s*[،؛:]", r"\1\2", clean_text)
+    return clean_text, ordered_fns
+
+
 def deep_clean_heading(heading: str) -> str:
     h = BIDI_CTRL_RE.sub("", str(heading or "")).translate(PERSIAN_TRANS).strip()
     h = re.sub(r"\s+(?:متانمعل|لاط|019|6170109)\b.*$", "", h).strip()
-    h = re.sub(r"[©\|#_~]+", "", h)
+    h = re.sub(r"[*<>+'\"~^|\\@$%&`©®™#_]+", "", h)
     for pat, repl in EXACT_OCR_FIXES:
         h = pat.sub(repl, h)
     h = re.sub(r"\s{2,}", " ", h).strip(" :،؛.")
@@ -990,6 +1026,7 @@ def main() -> int:
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--orig", type=str, default="", help="Optional original terms_sources.js path for deterministic boundary alignment")
+    parser.add_argument("--skip-round2", action="store_true", help="Skip Round-2 LexicalRestorer pass")
     args = parser.parse_args()
 
     print("Loading clean re-extracted JSONL pages...")
@@ -1005,8 +1042,6 @@ def main() -> int:
 
     new_terms: dict[str, dict[str, Any]] = {}
     stats = Counter()
-    fn_stats = Counter()
-    entries_with_fn = Counter()
 
     for tid, row in old_terms.items():
         new_row: dict[str, Any] = {}
@@ -1016,15 +1051,82 @@ def main() -> int:
             rebuilt = rebuild_entry(bk, row[bk], clean_by_book[bk])
             new_row[bk] = rebuilt
             stats[bk] += 1
-            n_fn = len(rebuilt.get("footnotes") or [])
-            fn_stats[bk] += n_fn
-            if n_fn > 0:
-                entries_with_fn[bk] += 1
         if new_row:
             new_terms[tid] = new_row
 
+    # Round-2 Deep Structural, Punctuation & Lexicon-Guided OCR Restoration Pass
+    r2_summary: dict[str, Any] = {}
+    if not args.skip_round2:
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        from round2_lexical_cleaner import LEXICON_PATH, LexicalRestorer, strip_diac
+
+        if LEXICON_PATH.exists():
+            print("Running Round-2 LexicalRestorer (Encyclopedia Lexicon + Hunspell-ar)...")
+            restorer = LexicalRestorer(LEXICON_PATH)
+            # Preload Hunspell in one fast batch over all unique Arabic words across all entries & footnotes
+            all_unique_words: set[str] = set()
+            for row in new_terms.values():
+                for bk in ("shamil", "sano", "nashaa"):
+                    ent = row.get(bk)
+                    if not isinstance(ent, dict):
+                        continue
+                    for w in re.findall(r"[\u0621-\u064A]{2,}", strip_diac(ent.get("text", ""))):
+                        all_unique_words.add(w)
+                    for fn in ent.get("footnotes") or []:
+                        for w in re.findall(r"[\u0621-\u064A]{2,}", strip_diac(fn.get("text", ""))):
+                            all_unique_words.add(w)
+            print(f"  Preloading Hunspell-ar on {len(all_unique_words):,} unique Arabic words...")
+            restorer.preload_hunspell(all_unique_words)
+
+            for tid, row in new_terms.items():
+                for bk in ("shamil", "sano", "nashaa"):
+                    ent = row.get(bk)
+                    if not isinstance(ent, dict):
+                        continue
+                    cleaned_body = restorer.clean_text(ent.get("text", ""), bk, is_footnote=False)
+                    fns = ent.get("footnotes") or []
+                    cleaned_fns: list[dict[str, Any]] = []
+                    for fn in fns:
+                        fn_clean = restorer.clean_text(str(fn.get("text", "")), bk, is_footnote=True)
+                        if fn_clean:
+                            fcopy = dict(fn)
+                            fcopy["text"] = fn_clean
+                            cleaned_fns.append(fcopy)
+                    cleaned_body, cleaned_fns = compact_footnote_parity(cleaned_body, cleaned_fns)
+                    ent["text"] = cleaned_body
+                    if cleaned_fns:
+                        ent["footnotes"] = cleaned_fns
+                    elif "footnotes" in ent:
+                        del ent["footnotes"]
+
+            r2_summary = {
+                "stats": dict(restorer.stats),
+                "totalLexiconAutoFixes": sum(restorer.auto_fixes.values()),
+                "uniqueLexiconAutoFixes": len(restorer.auto_fixes),
+                "topAutoFixes": restorer.auto_fixes.most_common(60),
+            }
+            r2_report_path = REPO_ROOT / "reports" / "terms_audit" / "round2_cleanup_report.json"
+            r2_report_path.parent.mkdir(parents=True, exist_ok=True)
+            r2_report_path.write_text(json.dumps(r2_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"  Round-2 stats: {dict(restorer.stats)}")
+        else:
+            print(f"[warn] {LEXICON_PATH} not found; skipping Round-2 LexicalRestorer pass.")
+
+    fn_stats = Counter()
+    entries_with_fn = Counter()
+    for row in new_terms.values():
+        for bk in ("shamil", "sano", "nashaa"):
+            ent = row.get(bk)
+            if not isinstance(ent, dict):
+                continue
+            n_fn = len(ent.get("footnotes") or [])
+            fn_stats[bk] += n_fn
+            if n_fn > 0:
+                entries_with_fn[bk] += 1
+
     src["meta"]["generatedAt"] = datetime.now(timezone.utc).isoformat()
     src["meta"]["footnotesSeparated"] = True
+    src["meta"]["round2Cleaned"] = not args.skip_round2
     src["meta"]["footnotesByBook"] = {
         bk: {"totalFootnotes": fn_stats[bk], "entriesWithFootnotes": entries_with_fn[bk], "totalEntries": stats[bk]}
         for bk in ("shamil", "sano", "nashaa")
@@ -1044,6 +1146,7 @@ def main() -> int:
         "totalSourcedTerms": len(new_terms),
         "books": src["meta"]["footnotesByBook"],
         "totalFootnotes": sum(fn_stats.values()),
+        "round2": r2_summary.get("stats", {}),
     }
     REPORT_JSON.parent.mkdir(parents=True, exist_ok=True)
     REPORT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
