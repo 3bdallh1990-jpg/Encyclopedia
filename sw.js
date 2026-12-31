@@ -1,12 +1,16 @@
-const CACHE_NAME = 'encyclopedia-v57';
+const CACHE_NAME = 'encyclopedia-v58';
 const ASSETS = [
-  '/Encyclopedia/',
-  '/Encyclopedia/index.html',
-  '/Encyclopedia/manifest.webmanifest',
-  '/Encyclopedia/favicon.ico',
-  '/Encyclopedia/apple-touch-icon.png',
-  '/Encyclopedia/assets/logo-emblem.webp',
-  '/Encyclopedia/assets/logo-full.webp'
+  './',
+  './index.html',
+  './assets/styles.min.css',
+  './suggestions-config.js',
+  './analytics-config.js',
+  './data/intro-video-ui.js',
+  './manifest.webmanifest',
+  './favicon.ico',
+  './apple-touch-icon.png',
+  './assets/logo-emblem.webp',
+  './assets/logo-full.webp'
 ];
 
 self.addEventListener('install', (e) => {
@@ -29,11 +33,21 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url || '';
   // Network-Only for large printed book PDFs and high-res covers so browser cache is never bloated
-  if (url.includes('/tatawwur_pdf/') || url.includes('/assets/covers/') || url.includes('/sharh_muwahhad_pdf/') || url.includes('/terms_pdf/')) {
+  if (
+    url.includes('/tatawwur_pdf/') ||
+    url.includes('/assets/covers/') ||
+    url.includes('/sharh_muwahhad_pdf/') ||
+    url.includes('/terms_pdf/') ||
+    url.endsWith('.pdf')
+  ) {
     e.respondWith(fetch(e.request));
     return;
   }
-  const isDynamicData =
+
+  // Lazy-loaded section data, manifests, UI modules, and compact search index: Network-First with cache fallback
+  const isLazyDataOrModule =
+    url.includes('/data/global-search-index.js') ||
+    url.includes('/data/usul-terms-data.js') ||
     url.includes('/data/issue-groups-map.js') ||
     url.includes('/data/issue_groups_map.json') ||
     url.includes('/data/section-subnav-ui.js') ||
@@ -53,7 +67,8 @@ self.addEventListener('fetch', (e) => {
     url.includes('/data/pdfjs-modal-viewer.js') ||
     url.includes('/data/terms_sources.js') ||
     url.includes('/data/terms_jami_summary.js');
-  if (e.request.mode === 'navigate' || e.request.destination === 'document' || isDynamicData) {
+
+  if (e.request.mode === 'navigate' || e.request.destination === 'document' || isLazyDataOrModule) {
     e.respondWith(
       fetch(e.request, { cache: 'no-cache' })
         .then((res) => {
@@ -67,7 +82,18 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
+
+  // Static versioned assets (CSS, icons, logos): Cache-First with network populate
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
+    caches.match(e.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(e.request).then((res) => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+        }
+        return res;
+      });
+    })
   );
 });
