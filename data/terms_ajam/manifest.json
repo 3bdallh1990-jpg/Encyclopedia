@@ -5,23 +5,23 @@
     "publisher": "مكتبة لبنان ناشرون — بيروت (1998م، مجلدان)",
     "fieldRole": "لمن أراد الاستزادة (حقل إثرائي مستقل خارج الحقول الأربعة)",
     "totalSiteTerms": 485,
-    "coveredTerms": 384,
-    "uncoveredTerms": 101,
+    "coveredTerms": 386,
+    "uncoveredTerms": 99,
     "tierACount": 317,
-    "tierBCount": 61,
+    "tierBCount": 63,
     "tierCSubRecoveredCount": 6,
-    "totalPrimaryEntries": 430,
-    "totalSubEntries": 908,
-    "totalAttachedEntries": 1338,
-    "totalQuotes": 9318,
-    "totalWords": 534367,
+    "totalPrimaryEntries": 438,
+    "totalSubEntries": 914,
+    "totalAttachedEntries": 1352,
+    "totalQuotes": 9384,
+    "totalWords": 537725,
     "trilingualCoveredTerms": 186,
     "siglaAuthorsCount": 51,
     "siglaBooksCount": 57,
     "chunksCount": 13,
-    "totalChunksSizeBytes": 5219235,
-    "totalChunksSizeMB": 4.98,
-    "generatedAt": "2026-12-31T16:45:12.169463+00:00"
+    "totalChunksSizeBytes": 5257780,
+    "totalChunksSizeMB": 5.01,
+    "generatedAt": "2026-12-31T16:57:02.607573+00:00"
   },
   "chunks": [
     {
@@ -202,9 +202,9 @@
       "file": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
       "part": null,
-      "termsCount": 38,
-      "sizeBytes": 453432,
-      "sizeKB": 442.8,
+      "termsCount": 40,
+      "sizeBytes": 465043,
+      "sizeKB": 454.1,
       "termIds": [
         155,
         156,
@@ -217,6 +217,7 @@
         164,
         165,
         166,
+        167,
         168,
         169,
         170,
@@ -225,6 +226,7 @@
         173,
         175,
         176,
+        178,
         179,
         180,
         181,
@@ -251,8 +253,8 @@
       "category": "amr_nahy",
       "part": null,
       "termsCount": 18,
-      "sizeBytes": 249505,
-      "sizeKB": 243.7,
+      "sizeBytes": 249737,
+      "sizeKB": 243.9,
       "termIds": [
         208,
         211,
@@ -279,8 +281,8 @@
       "category": "amm_takhsis",
       "part": null,
       "termsCount": 27,
-      "sizeBytes": 528261,
-      "sizeKB": 515.9,
+      "sizeBytes": 532374,
+      "sizeKB": 519.9,
       "termIds": [
         232,
         233,
@@ -316,8 +318,8 @@
       "category": "dalalat_naskh",
       "part": 1,
       "termsCount": 10,
-      "sizeBytes": 281993,
-      "sizeKB": 275.4,
+      "sizeBytes": 282249,
+      "sizeKB": 275.6,
       "termIds": [
         262,
         263,
@@ -336,8 +338,8 @@
       "category": "dalalat_naskh",
       "part": 2,
       "termsCount": 26,
-      "sizeBytes": 299155,
-      "sizeKB": 292.1,
+      "sizeBytes": 321488,
+      "sizeKB": 314.0,
       "termIds": [
         274,
         275,
@@ -3525,8 +3527,8 @@
       "totalQuotes": 51,
       "totalWords": 2863,
       "trilingual": {
-        "en": "Book (koran)",
-        "fr": "Livre (Coran)"
+        "en": "The Book (Qur'an)",
+        "fr": "Le Livre (Coran)"
       }
     },
     "156": {
@@ -3564,8 +3566,8 @@
       "totalQuotes": 6,
       "totalWords": 248,
       "trilingual": {
-        "en": "Eloquence",
-        "fr": "Eloquence"
+        "en": "Inimitability (of the Qur'an)",
+        "fr": "Inimitabilité (du Coran), éloquence inimitable"
       }
     },
     "158": null,
@@ -3582,13 +3584,14 @@
       "pdfPages": "1177–1178",
       "primaryQuotesCount": 5,
       "primaryWordsCount": 513,
-      "subEntriesCount": 2,
+      "subEntriesCount": 3,
       "subEntryTitles": [
         "قراءة",
-        "قراءة الآخذ على المحدّث"
+        "قراءة الآخذ على المحدّث",
+        "قصر القراءة"
       ],
-      "totalQuotes": 7,
-      "totalWords": 585,
+      "totalQuotes": 12,
+      "totalWords": 887,
       "trilingual": null
     },
     "160": {
@@ -3666,7 +3669,7 @@
       "pdfPages": "814–823",
       "primaryQuotesCount": 98,
       "primaryWordsCount": 4977,
-      "subEntriesCount": 16,
+      "subEntriesCount": 18,
       "subEntryTitles": [
         "سنة تشريعية",
         "سنّة تقريرية",
@@ -3683,10 +3686,12 @@
         "سنن",
         "سنن تقريرية",
         "سنن فعلية",
-        "سنن قولية"
+        "سنن قولية",
+        "سنة قولية",
+        "سنة فعلية"
       ],
-      "totalQuotes": 131,
-      "totalWords": 6755,
+      "totalQuotes": 138,
+      "totalWords": 6977,
       "trilingual": {
         "en": "Sunna (prophetic tradition)",
         "fr": "Sunna (tradition prophétique)"
@@ -3743,13 +3748,33 @@
       "pdfPages": "517–518",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 486,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 4,
-      "totalWords": 486,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "سنة تقريرية"
+      ],
+      "totalQuotes": 8,
+      "totalWords": 600,
       "trilingual": null
     },
-    "167": null,
+    "167": {
+      "chunk": "cat_adillah_muttafaq.js",
+      "category": "adillah_muttafaq",
+      "matchTier": "B",
+      "primaryTitles": [
+        "تأسّي",
+        "متابعة"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 362–363",
+      "pdfPages": "397–403",
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 93,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 2,
+      "totalWords": 93,
+      "trilingual": null
+    },
     "168": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -3777,8 +3802,8 @@
       "totalQuotes": 99,
       "totalWords": 5605,
       "trilingual": {
-        "en": "Information, attribute, predicate, (Hadith)",
-        "fr": "Information, attribut, prédicat, (Hadith)"
+        "en": "Report, statement, predicate (hadith)",
+        "fr": "Information, énoncé, prédicat (hadith)"
       }
     },
     "169": {
@@ -3867,22 +3892,23 @@
       "category": "adillah_muttafaq",
       "matchTier": "A",
       "primaryTitles": [
-        "مستفيض"
+        "مستفيض",
+        "خبر مستفيض"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1413",
       "pdfPages": "1459–1459",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 75,
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 140,
       "subEntriesCount": 1,
       "subEntryTitles": [
         "خبر مستفيض"
       ],
-      "totalQuotes": 2,
-      "totalWords": 150,
+      "totalQuotes": 3,
+      "totalWords": 215,
       "trilingual": {
-        "en": "Famous",
-        "fr": "Célébre"
+        "en": "Widespread, well-known (hadith)",
+        "fr": "Répandu, célèbre (hadith)"
       }
     },
     "174": null,
@@ -3933,7 +3959,24 @@
       }
     },
     "177": null,
-    "178": null,
+    "178": {
+      "chunk": "cat_adillah_muttafaq.js",
+      "category": "adillah_muttafaq",
+      "matchTier": "B",
+      "primaryTitles": [
+        "خبر مجهول"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 656",
+      "pdfPages": "696–697",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 58,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 58,
+      "trilingual": null
+    },
     "179": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -3974,8 +4017,8 @@
       "totalQuotes": 16,
       "totalWords": 756,
       "trilingual": {
-        "en": "Refutation or invalidation of a",
-        "fr": "Réfutation ow invalidation d'un témoignage"
+        "en": "Impugning, invalidation of a narrator or testimony",
+        "fr": "Réfutation ou invalidation d'un rapporteur ou témoignage"
       }
     },
     "181": {
@@ -4100,8 +4143,8 @@
       "totalQuotes": 11,
       "totalWords": 984,
       "trilingual": {
-        "en": "Cheating, swindle",
-        "fr": "Vol, fraude"
+        "en": "Concealment or obfuscation in transmission (tadlīs)",
+        "fr": "Dissimulation, fraude dans la chaîne de transmission (tadlīs)"
       }
     },
     "193": {
@@ -4141,8 +4184,8 @@
       "totalQuotes": 2,
       "totalWords": 71,
       "trilingual": {
-        "en": "Tradition told by a companion",
-        "fr": "Tradition prophétique rapportée"
+        "en": "Supported tradition (with an uninterrupted chain to the Prophet)",
+        "fr": "Tradition prophétique rapportée par une chaîne continue"
       }
     },
     "196": null,
@@ -4163,8 +4206,8 @@
       "totalQuotes": 1,
       "totalWords": 19,
       "trilingual": {
-        "en": "Arrested, suspended, detained, prophetic",
-        "fr": "Arrété, suspendu, détenu, tradition"
+        "en": "Stopped or halted tradition (attributed to a Companion)",
+        "fr": "Arrêté, suspendu ; tradition attribuée à un Compagnon"
       }
     },
     "198": {
@@ -4186,8 +4229,8 @@
       "totalQuotes": 22,
       "totalWords": 1292,
       "trilingual": {
-        "en": "Incompletely transmitted (tradition)",
-        "fr": "Tradition prophétique transmise"
+        "en": "Incompletely transmitted tradition (mursal)",
+        "fr": "Tradition prophétique transmise de manière incomplète (mursal)"
       }
     },
     "199": null,
@@ -4210,8 +4253,8 @@
       "totalQuotes": 9,
       "totalWords": 736,
       "trilingual": {
-        "en": "Disjoined, detached, tradition without",
-        "fr": "Disjoint, détaché, tradition prophétique"
+        "en": "Disjoined, interrupted tradition (without a continuous chain)",
+        "fr": "Disjoint, détaché ; tradition prophétique interrompue"
       }
     },
     "201": {
@@ -4231,8 +4274,8 @@
       "totalQuotes": 3,
       "totalWords": 180,
       "trilingual": {
-        "en": "Problematic prophetic tradition",
-        "fr": "Tradition prophétique, problématique"
+        "en": "Doubly-interrupted prophetic tradition (muʿḍal)",
+        "fr": "Tradition prophétique problématique à double interruption (muʿḍal)"
       }
     },
     "202": {
@@ -4275,7 +4318,7 @@
       "totalQuotes": 239,
       "totalWords": 14612,
       "trilingual": {
-        "en": "Consensus, unanimous, agreement",
+        "en": "Consensus, unanimity, unanimous agreement",
         "fr": "Consensus, unanimité, accord"
       }
     },
@@ -4841,10 +4884,12 @@
       "pdfPages": "891–893",
       "primaryQuotesCount": 12,
       "primaryWordsCount": 944,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 12,
-      "totalWords": 944,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "نكرة في سياق النفي"
+      ],
+      "totalQuotes": 15,
+      "totalWords": 1299,
       "trilingual": null
     },
     "236": {
@@ -4882,8 +4927,8 @@
       "totalQuotes": 34,
       "totalWords": 1784,
       "trilingual": {
-        "en": "All, universal -",
-        "fr": "Tout, universel"
+        "en": "Whole, all, totality",
+        "fr": "Tout, totalité, universel"
       }
     },
     "239": {
@@ -5075,8 +5120,8 @@
       "totalQuotes": 15,
       "totalWords": 885,
       "trilingual": {
-        "en": "Particulanized, specialized",
-        "fr": "Particulier, spécial"
+        "en": "Particularizer, specifier (mukhaṣṣiṣ)",
+        "fr": "Spécificateur, particularisateur (mukhaṣṣiṣ)"
       }
     },
     "248": {
@@ -5414,8 +5459,8 @@
       "totalQuotes": 98,
       "totalWords": 5758,
       "trilingual": {
-        "en": "Total, sum",
-        "fr": "Total, somme"
+        "en": "Ambivalent, unelaborated or summary expression (mujmal)",
+        "fr": "Expression globale, équivoque, non détaillée (mujmal)"
       }
     },
     "265": {
@@ -5496,8 +5541,8 @@
       "totalQuotes": 50,
       "totalWords": 2558,
       "trilingual": {
-        "en": "Evident, apparent meaning",
-        "fr": "Evident, apparent"
+        "en": "Apparent, manifest meaning (ẓāhir)",
+        "fr": "Évident, sens apparent (ẓāhir)"
       }
     },
     "268": {
@@ -5643,17 +5688,18 @@
       "category": "dalalat_naskh",
       "matchTier": "A",
       "primaryTitles": [
-        "منطوق صريح"
+        "منطوق صريح",
+        "عبارة النص"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1582",
       "pdfPages": "1628–1628",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 106,
+      "primaryQuotesCount": 12,
+      "primaryWordsCount": 556,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 2,
-      "totalWords": 106,
+      "totalQuotes": 12,
+      "totalWords": 556,
       "trilingual": null
     },
     "277": {
@@ -5697,17 +5743,18 @@
       "category": "dalalat_naskh",
       "matchTier": "A",
       "primaryTitles": [
-        "دلالة الإشارة"
+        "دلالة الإشارة",
+        "إشارة النص"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 690–691",
       "pdfPages": "730–731",
-      "primaryQuotesCount": 8,
-      "primaryWordsCount": 395,
+      "primaryQuotesCount": 18,
+      "primaryWordsCount": 918,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 8,
-      "totalWords": 395,
+      "totalQuotes": 18,
+      "totalWords": 918,
       "trilingual": null
     },
     "281": {
@@ -5737,8 +5784,8 @@
       "totalQuotes": 39,
       "totalWords": 2530,
       "trilingual": {
-        "en": "Comprehension, conception, conceived",
-        "fr": "Compréhension, conception, congu"
+        "en": "Implied meaning, comprehension, concept",
+        "fr": "Sens implicite, compréhension, conception, conçu"
       }
     },
     "282": {
@@ -5748,17 +5795,19 @@
       "primaryTitles": [
         "مفهوم الموافقة",
         "فحوى الخطاب",
-        "لحن الخطاب"
+        "لحن الخطاب",
+        "دلالة النص",
+        "معنى النص"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1517–1519",
       "pdfPages": "1563–1565",
-      "primaryQuotesCount": 16,
-      "primaryWordsCount": 1104,
+      "primaryQuotesCount": 30,
+      "primaryWordsCount": 1960,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 16,
-      "totalWords": 1104,
+      "totalQuotes": 30,
+      "totalWords": 1960,
       "trilingual": {
         "en": "Signification of the discourse",
         "fr": "Signification du discours"
@@ -5966,7 +6015,7 @@
       "pdfPages": "1643–1669",
       "primaryQuotesCount": 230,
       "primaryWordsCount": 12325,
-      "subEntriesCount": 22,
+      "subEntriesCount": 23,
       "subEntryTitles": [
         "نسخ الإجماع",
         "نسخ الإجماع للإجماع",
@@ -5989,10 +6038,11 @@
         "نسخ كلي",
         "نسخ متواتر",
         "نسخ المتواتر بالآحاد مت",
-        "نسخ المفهوم"
+        "نسخ المفهوم",
+        "تبديل (في النسخ)"
       ],
-      "totalQuotes": 259,
-      "totalWords": 13799,
+      "totalQuotes": 268,
+      "totalWords": 14119,
       "trilingual": {
         "en": "Nullification, annulment",
         "fr": "Annulation"
@@ -6017,7 +6067,7 @@
       "totalQuotes": 12,
       "totalWords": 858,
       "trilingual": {
-        "en": "Abrogating, revecatory",
+        "en": "Abrogating, revocatory",
         "fr": "Abrogatif"
       }
     },
@@ -6062,8 +6112,8 @@
       "totalQuotes": 1,
       "totalWords": 90,
       "trilingual": {
-        "en": "Beginning",
-        "fr": "Apparition, avénement"
+        "en": "Emergence of new knowledge or alteration of decree (badāʾ)",
+        "fr": "Apparition, avènement (badāʾ)"
       }
     },
     "302": {
