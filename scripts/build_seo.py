@@ -536,7 +536,7 @@ def main() -> None:
     # 1.7 Glossary (معجم المصطلحات — dynamic from USUL_TERMS & terms_pdf/manifest.json)
     pdf_manifest_path = REPO_ROOT / "terms_pdf" / "manifest.json"
     pdf_manifest = json.loads(pdf_manifest_path.read_text(encoding="utf-8")) if pdf_manifest_path.exists() else {}
-    terms_pdf_pages = int(pdf_manifest.get("pages") or 844)
+    terms_pdf_pages = int(pdf_manifest.get("pages") or 843)
     total_terms = len(terms)
     core_terms_count = sum(1 for t in terms if t.get("category") != "appendix_shared")
     appendix_terms_count = sum(1 for t in terms if t.get("category") == "appendix_shared")

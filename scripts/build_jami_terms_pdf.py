@@ -800,11 +800,11 @@ def build_tex_preamble(pdf_title: str, running_title: str) -> str:
 
 % Dotted leader line for Thematic & Alphabetical Indexes (100% prose, zero tables)
 \newcommand{{\idxentry}}[3]{{%
-  \noindent\hyperref[#1]{{\color{{inkblack}}#2}}\nobreak\hspace{{4pt}}\textcolor{{rulegray}}{{\dotfill}}\hspace{{4pt}}\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries\pageref{{#1}}}}}}\par\vspace{{#3}}%
+  {{\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000\noindent\hyperref[#1]{{\color{{inkblack}}#2}}\nobreak\hspace{{4pt}}\textcolor{{rulegray}}{{\dotfill}}\nobreak\hspace{{4pt}}\mbox{{\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries\pageref{{#1}}}}}}}}\par}}\vspace{{#3}}%
 }}
 
 \newcommand{{\synentry}}[4]{{%
-  \noindent\textbf{{\color{{inkblack}}#2}}\;\textcolor{{darkgold}}{{\LR{{$\leftarrow$}}}}\;\hyperref[#1]{{\textcolor{{burgundy}}{{انظر: #3}}\;\textcolor{{mutedgray}}{{[#4]}}}}\nobreak\hspace{{3pt}}\textcolor{{rulegray}}{{\dotfill}}\hspace{{3pt}}\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries ص\;\pageref{{#1}}}}}}\par\vspace{{1.5pt}}%
+  {{\interlinepenalty=10000\clubpenalty=10000\widowpenalty=10000\noindent\textbf{{\color{{inkblack}}#2}}\;\textcolor{{darkgold}}{{\LR{{$\leftarrow$}}}}\;\hyperref[#1]{{\textcolor{{burgundy}}{{انظر: #3}}\;\textcolor{{mutedgray}}{{[#4]}}}}\nobreak\hspace{{3pt}}\textcolor{{rulegray}}{{\dotfill}}\nobreak\hspace{{3pt}}\mbox{{\hyperref[#1]{{\textcolor{{burgundy}}{{\bfseries ص\;\pageref{{#1}}}}}}}}\par}}\vspace{{2pt}}%
 }}
 
 \newcommand{{\idxbabentry}}[2]{{%

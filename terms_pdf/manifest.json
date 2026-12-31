@@ -10,8 +10,8 @@
   "coverWebp": "assets/covers/jami_terms/cover.webp",
   "coverPng": "assets/covers/jami_terms/cover.png",
   "coverPrintJpg": "assets/covers/jami_terms/cover_print.jpg",
-  "pages": 844,
-  "pdfSizeBytes": 6084392,
+  "pages": 843,
+  "pdfSizeBytes": 6077672,
   "pdfSizeMB": 5.8,
   "termsCount": 485,
   "coreTermsCount": 427,
@@ -23,8 +23,8 @@
     "intro": 3,
     "firstBab": 6,
     "synonymsIndex": 801,
-    "thematicIndex": 811,
-    "alphaIndex": 833
+    "thematicIndex": 810,
+    "alphaIndex": 832
   },
   "pageDimensionsPt": [
     481.89,
