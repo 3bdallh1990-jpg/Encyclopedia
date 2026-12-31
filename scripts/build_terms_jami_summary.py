@@ -34,7 +34,7 @@ BATCH_DIR = Path("/tmp/jami_batches")
 PHASE6_DIR = Path("/tmp/jami_phase6")
 PHASE7_DIR = Path("/tmp/phase7")
 PHASE8_DIR = Path("/tmp/phase8")
-INDEX_HTML = REPO_ROOT / "index.html"
+USUL_TERMS_JS = REPO_ROOT / "data" / "usul-terms-data.js"
 PERSISTENT_JSON = REPO_ROOT / "reports" / "terms_audit" / "terms_jami_summary_source.json"
 OUT_JS = REPO_ROOT / "data" / "terms_jami_summary.js"
 
@@ -61,13 +61,17 @@ def load_sources_map() -> dict[str, list[str]]:
     return {str(tid): list(books.keys()) for tid, books in data["terms"].items()}
 
 
-def load_site_term_ids() -> dict[str, str]:
-    html = INDEX_HTML.read_text(encoding="utf-8")
-    m = re.search(r"const USUL_TERMS\s*=\s*(\[.*?\]);", html, re.S)
+def load_site_terms_raw() -> list[dict[str, Any]]:
+    raw = USUL_TERMS_JS.read_text(encoding="utf-8")
+    m = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", raw)
     if not m:
-        raise RuntimeError("Could not locate USUL_TERMS in index.html")
-    terms = json.loads(m.group(1))
-    return {str(t["id"]): str(t["term"]) for t in terms}
+        raise RuntimeError(f"Could not locate USUL_TERMS in {USUL_TERMS_JS}")
+    terms, _ = json.JSONDecoder().raw_decode(raw, m.end())
+    return terms
+
+
+def load_site_term_ids() -> dict[str, str]:
+    return {str(t["id"]): str(t["term"]) for t in load_site_terms_raw()}
 
 
 def main() -> int:

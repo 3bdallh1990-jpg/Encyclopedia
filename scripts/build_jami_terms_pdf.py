@@ -36,7 +36,7 @@ import pymupdf
 from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-INDEX_HTML = REPO_ROOT / "index.html"
+USUL_TERMS_JS = REPO_ROOT / "data" / "usul-terms-data.js"
 JAMI_SUMMARY_JS = REPO_ROOT / "data" / "terms_jami_summary.js"
 TERMS_SOURCES_JS = REPO_ROOT / "data" / "terms_sources.js"
 COVER_DIR = REPO_ROOT / "assets" / "covers" / "jami_terms"
@@ -197,11 +197,11 @@ def alpha_bucket_letter(term: str) -> str:
 
 
 def load_data() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    html_src = INDEX_HTML.read_text(encoding="utf-8")
-    m = re.search(r"const USUL_TERMS\s*=\s*(\[.*?\]);", html_src, re.S)
+    usul_src = USUL_TERMS_JS.read_text(encoding="utf-8")
+    m = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", usul_src)
     if not m:
-        raise RuntimeError("Could not locate USUL_TERMS in index.html")
-    terms: list[dict[str, Any]] = json.loads(m.group(1))
+        raise RuntimeError(f"Could not locate USUL_TERMS in {USUL_TERMS_JS}")
+    terms, _ = json.JSONDecoder().raw_decode(usul_src, m.end())
 
     j_raw = JAMI_SUMMARY_JS.read_text(encoding="utf-8")
     j_data = json.loads(j_raw.split("window.TERMS_JAMI_SUMMARY_DATA = ", 1)[1].rstrip(";\n"))

@@ -36,7 +36,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-INDEX_HTML = REPO_ROOT / "index.html"
+USUL_TERMS_JS = REPO_ROOT / "data" / "usul-terms-data.js"
 SOURCES_JS = REPO_ROOT / "data" / "terms_sources.js"
 SUMMARY_JSON = REPO_ROOT / "reports" / "terms_audit" / "terms_sources_build_summary.json"
 QA_LOG_JSON = REPO_ROOT / "reports" / "terms_audit" / "qa_repair_log.json"
@@ -57,11 +57,12 @@ def load_book_pages(path: Path) -> dict[int, str]:
 
 
 def load_site_terms() -> dict[str, dict]:
-    html = INDEX_HTML.read_text(encoding="utf-8")
-    m = re.search(r"const USUL_TERMS = (\[.*?\]);", html, flags=re.S)
+    raw = USUL_TERMS_JS.read_text(encoding="utf-8")
+    m = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", raw)
     if not m:
-        raise RuntimeError("Could not find USUL_TERMS in index.html")
-    return {str(t["id"]): t for t in json.loads(m.group(1))}
+        raise RuntimeError(f"Could not find USUL_TERMS in {USUL_TERMS_JS}")
+    terms, _ = json.JSONDecoder().raw_decode(raw, m.end())
+    return {str(t["id"]): t for t in terms}
 
 
 def clean_shamil_text(text: str) -> str:

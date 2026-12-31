@@ -4,32 +4,33 @@
     "author": "د. رفيق العجم",
     "publisher": "مكتبة لبنان ناشرون — بيروت (1998م، مجلدان)",
     "fieldRole": "لمن أراد الاستزادة (حقل إثرائي مستقل خارج الحقول الأربعة)",
-    "totalSiteTerms": 498,
-    "coveredTerms": 395,
-    "uncoveredTerms": 103,
-    "tierACount": 328,
+    "totalSiteTerms": 485,
+    "coveredTerms": 384,
+    "uncoveredTerms": 101,
+    "tierACount": 317,
     "tierBCount": 61,
     "tierCSubRecoveredCount": 6,
     "totalPrimaryEntries": 430,
-    "totalSubEntries": 905,
-    "totalAttachedEntries": 1335,
-    "totalQuotes": 9556,
-    "totalWords": 548985,
-    "trilingualCoveredTerms": 194,
+    "totalSubEntries": 908,
+    "totalAttachedEntries": 1338,
+    "totalQuotes": 9318,
+    "totalWords": 534367,
+    "trilingualCoveredTerms": 186,
     "siglaAuthorsCount": 51,
     "siglaBooksCount": 57,
     "chunksCount": 13,
-    "totalChunksSizeBytes": 5355345,
-    "totalChunksSizeMB": 5.11
+    "totalChunksSizeBytes": 5219235,
+    "totalChunksSizeMB": 4.98,
+    "generatedAt": "2026-12-31T16:45:12.169463+00:00"
   },
   "chunks": [
     {
       "file": "cat_muqaddimat.js",
       "category": "muqaddimat",
       "part": null,
-      "termsCount": 44,
-      "sizeBytes": 461095,
-      "sizeKB": 450.3,
+      "termsCount": 43,
+      "sizeBytes": 446044,
+      "sizeKB": 435.6,
       "termIds": [
         11,
         12,
@@ -67,7 +68,6 @@
         48,
         49,
         50,
-        51,
         52,
         53,
         54,
@@ -82,8 +82,8 @@
       "category": "lughawiyat",
       "part": null,
       "termsCount": 47,
-      "sizeBytes": 551392,
-      "sizeKB": 538.5,
+      "sizeBytes": 555670,
+      "sizeKB": 542.6,
       "termIds": [
         58,
         59,
@@ -98,7 +98,7 @@
         68,
         69,
         71,
-        72,
+        73,
         75,
         76,
         77,
@@ -113,10 +113,10 @@
         88,
         89,
         90,
+        92,
         93,
         94,
         95,
-        96,
         97,
         98,
         99,
@@ -138,9 +138,9 @@
       "file": "cat_ahkam_taklif_part1.js",
       "category": "ahkam_taklif",
       "part": 1,
-      "termsCount": 25,
-      "sizeBytes": 441280,
-      "sizeKB": 430.9,
+      "termsCount": 26,
+      "sizeBytes": 444363,
+      "sizeKB": 433.9,
       "termIds": [
         112,
         113,
@@ -166,7 +166,8 @@
         133,
         134,
         135,
-        136
+        136,
+        154
       ]
     },
     {
@@ -174,8 +175,8 @@
       "category": "ahkam_taklif",
       "part": 2,
       "termsCount": 18,
-      "sizeBytes": 517361,
-      "sizeKB": 505.2,
+      "sizeBytes": 525885,
+      "sizeKB": 513.6,
       "termIds": [
         137,
         138,
@@ -202,8 +203,8 @@
       "category": "adillah_muttafaq",
       "part": null,
       "termsCount": 38,
-      "sizeBytes": 453840,
-      "sizeKB": 443.2,
+      "sizeBytes": 453432,
+      "sizeKB": 442.8,
       "termIds": [
         155,
         156,
@@ -250,8 +251,8 @@
       "category": "amr_nahy",
       "part": null,
       "termsCount": 18,
-      "sizeBytes": 249755,
-      "sizeKB": 243.9,
+      "sizeBytes": 249505,
+      "sizeKB": 243.7,
       "termIds": [
         208,
         211,
@@ -277,16 +278,15 @@
       "file": "cat_amm_takhsis.js",
       "category": "amm_takhsis",
       "part": null,
-      "termsCount": 28,
-      "sizeBytes": 544487,
-      "sizeKB": 531.7,
+      "termsCount": 27,
+      "sizeBytes": 528261,
+      "sizeKB": 515.9,
       "termIds": [
         232,
         233,
         234,
         235,
         236,
-        237,
         238,
         239,
         240,
@@ -316,8 +316,8 @@
       "category": "dalalat_naskh",
       "part": 1,
       "termsCount": 10,
-      "sizeBytes": 282289,
-      "sizeKB": 275.7,
+      "sizeBytes": 281993,
+      "sizeKB": 275.4,
       "termIds": [
         262,
         263,
@@ -335,9 +335,9 @@
       "file": "cat_dalalat_naskh_part2.js",
       "category": "dalalat_naskh",
       "part": 2,
-      "termsCount": 29,
-      "sizeBytes": 303558,
-      "sizeKB": 296.4,
+      "termsCount": 26,
+      "sizeBytes": 299155,
+      "sizeKB": 292.1,
       "termIds": [
         274,
         275,
@@ -345,11 +345,8 @@
         277,
         278,
         279,
-        280,
         281,
         282,
-        283,
-        284,
         285,
         286,
         288,
@@ -375,8 +372,8 @@
       "category": "qiyas_jadal",
       "part": 1,
       "termsCount": 7,
-      "sizeBytes": 413020,
-      "sizeKB": 403.3,
+      "sizeBytes": 417848,
+      "sizeKB": 408.1,
       "termIds": [
         305,
         306,
@@ -391,9 +388,9 @@
       "file": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
       "part": 2,
-      "termsCount": 60,
-      "sizeBytes": 475483,
-      "sizeKB": 464.3,
+      "termsCount": 57,
+      "sizeBytes": 368965,
+      "sizeKB": 360.3,
       "termIds": [
         312,
         313,
@@ -408,10 +405,8 @@
         322,
         323,
         324,
-        325,
         326,
         327,
-        328,
         329,
         331,
         332,
@@ -422,7 +417,6 @@
         337,
         338,
         339,
-        340,
         341,
         342,
         343,
@@ -462,8 +456,8 @@
       "category": "istidlal_ijtihad",
       "part": null,
       "termsCount": 29,
-      "sizeBytes": 556613,
-      "sizeKB": 543.6,
+      "sizeBytes": 556029,
+      "sizeKB": 543.0,
       "termIds": [
         383,
         384,
@@ -500,9 +494,9 @@
       "file": "cat_appendix_shared.js",
       "category": "appendix_shared",
       "part": null,
-      "termsCount": 42,
-      "sizeBytes": 105172,
-      "sizeKB": 102.7,
+      "termsCount": 38,
+      "sizeBytes": 92085,
+      "sizeKB": 89.9,
       "termIds": [
         437,
         438,
@@ -514,7 +508,6 @@
         449,
         450,
         451,
-        452,
         453,
         454,
         455,
@@ -528,11 +521,9 @@
         470,
         473,
         475,
-        476,
         478,
         479,
         480,
-        481,
         485,
         486,
         487,
@@ -540,7 +531,6 @@
         490,
         491,
         492,
-        493,
         494,
         495,
         496,
@@ -550,6 +540,16 @@
     }
   ],
   "terms": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null,
+    "7": null,
+    "8": null,
+    "9": null,
+    "10": null,
     "11": {
       "chunk": "cat_muqaddimat.js",
       "category": "muqaddimat",
@@ -559,7 +559,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 627",
-      "pdfPages": "667",
+      "pdfPages": "667–667",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 30,
       "subEntriesCount": 0,
@@ -586,7 +586,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 85
+      "totalWords": 85,
+      "trilingual": null
     },
     "13": {
       "chunk": "cat_muqaddimat.js",
@@ -605,8 +606,8 @@
       "totalQuotes": 9,
       "totalWords": 514,
       "trilingual": {
-        "en": "Follower of the Prophet",
-        "fr": "Compagnon du Prophéte"
+        "en": "Companion of the Prophet",
+        "fr": "Compagnon du Prophète"
       }
     },
     "14": {
@@ -618,13 +619,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1588",
-      "pdfPages": "1634",
+      "pdfPages": "1634–1634",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 52,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 52
+      "totalWords": 52,
+      "trilingual": null
     },
     "15": {
       "chunk": "cat_muqaddimat.js",
@@ -635,13 +637,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1059",
-      "pdfPages": "1099",
+      "pdfPages": "1099–1099",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 83,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 83
+      "totalWords": 83,
+      "trilingual": null
     },
     "16": {
       "chunk": "cat_muqaddimat.js",
@@ -666,7 +669,8 @@
         "أصل في الأشياء الإباحة"
       ],
       "totalQuotes": 82,
-      "totalWords": 4967
+      "totalWords": 4967,
+      "trilingual": null
     },
     "17": {
       "chunk": "cat_muqaddimat.js",
@@ -685,8 +689,8 @@
       "totalQuotes": 46,
       "totalWords": 2968,
       "trilingual": {
-        "en": "Theology",
-        "fr": "Théologie ysl"
+        "en": "Islamic jurisprudence (fiqh)",
+        "fr": "Jurisprudence islamique (fiqh)"
       }
     },
     "18": {
@@ -749,7 +753,7 @@
       "category": "muqaddimat",
       "matchTier": "A",
       "primaryTitles": [
-        "أصولى"
+        "أصولي"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 211–212",
@@ -759,7 +763,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 364
+      "totalWords": 364,
+      "trilingual": null
     },
     "21": {
       "chunk": "cat_muqaddimat.js",
@@ -770,13 +775,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 684",
-      "pdfPages": "724",
+      "pdfPages": "724–724",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 52,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 52
+      "totalWords": 52,
+      "trilingual": null
     },
     "22": {
       "chunk": "cat_muqaddimat.js",
@@ -840,13 +846,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1412",
-      "pdfPages": "1458",
+      "pdfPages": "1458–1458",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 78,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 78
+      "totalWords": 78,
+      "trilingual": null
     },
     "24": {
       "chunk": "cat_muqaddimat.js",
@@ -857,14 +864,15 @@
         "مستدِّلٌ له"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1412 ؛ ج2، ص 1412",
-      "pdfPages": "1458",
+      "printedPages": "ج2، ص 1412",
+      "pdfPages": "1458–1458",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 42,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 42
+      "totalWords": 42,
+      "trilingual": null
     },
     "25": {
       "chunk": "cat_muqaddimat.js",
@@ -1021,13 +1029,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1030",
-      "pdfPages": "1070",
+      "pdfPages": "1070–1070",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 35,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 35
+      "totalWords": 35,
+      "trilingual": null
     },
     "32": {
       "chunk": "cat_muqaddimat.js",
@@ -1038,13 +1047,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1033",
-      "pdfPages": "1073",
+      "pdfPages": "1073–1073",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 19,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 19
+      "totalWords": 19,
+      "trilingual": null
     },
     "33": {
       "chunk": "cat_muqaddimat.js",
@@ -1055,14 +1065,16 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1649",
-      "pdfPages": "1695",
+      "pdfPages": "1695–1695",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 13,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 13
+      "totalWords": 13,
+      "trilingual": null
     },
+    "34": null,
     "35": {
       "chunk": "cat_muqaddimat.js",
       "category": "muqaddimat",
@@ -1072,7 +1084,7 @@
         "أضداد"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 861–862 ؛ ج1، ص 212",
+      "printedPages": "ج1، ص 861–862",
       "pdfPages": "901–902",
       "primaryQuotesCount": 7,
       "primaryWordsCount": 566,
@@ -1085,6 +1097,7 @@
         "fr": "Contraire, opposé"
       }
     },
+    "36": null,
     "37": {
       "chunk": "cat_muqaddimat.js",
       "category": "muqaddimat",
@@ -1094,13 +1107,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1322",
-      "pdfPages": "1368",
+      "pdfPages": "1368–1368",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 35,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 35
+      "totalWords": 35,
+      "trilingual": null
     },
     "38": {
       "chunk": "cat_muqaddimat.js",
@@ -1111,8 +1125,8 @@
         "متباينة"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1320 ؛ ج2، ص 1320–1321",
-      "pdfPages": "1366",
+      "printedPages": "ج2، ص 1320",
+      "pdfPages": "1366–1366",
       "primaryQuotesCount": 7,
       "primaryWordsCount": 247,
       "subEntriesCount": 0,
@@ -1133,25 +1147,28 @@
         "أخص"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 220 ؛ ج1، ص 80–81",
-      "pdfPages": "260",
+      "printedPages": "ج1، ص 220",
+      "pdfPages": "260–260",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 178,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 4,
-      "totalWords": 178
+      "totalWords": 178,
+      "trilingual": null
     },
+    "40": null,
+    "41": null,
     "42": {
       "chunk": "cat_muqaddimat.js",
       "category": "muqaddimat",
       "matchTier": "A",
       "primaryTitles": [
-        "إعتقاد"
+        "اعتقاد"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 218",
-      "pdfPages": "258",
+      "pdfPages": "258–258",
       "primaryQuotesCount": 7,
       "primaryWordsCount": 406,
       "subEntriesCount": 0,
@@ -1182,8 +1199,8 @@
       "totalQuotes": 23,
       "totalWords": 1325,
       "trilingual": {
-        "en": "Suspicion, presumption",
-        "fr": "Soupcon, présomption"
+        "en": "Preponderant probability, presumption, conjecture",
+        "fr": "Soupçon, présomption, probabilité prépondérante"
       }
     },
     "44": {
@@ -1203,8 +1220,8 @@
       "totalQuotes": 7,
       "totalWords": 469,
       "trilingual": {
-        "en": "Mistake, illusion, chimera, imagination",
-        "fr": "Faute, illusion, chimére, imagination"
+        "en": "Outweighed probability, illusion, conjecture",
+        "fr": "Probabilité faible, illusion, chimère, imagination"
       }
     },
     "45": {
@@ -1237,13 +1254,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 533",
-      "pdfPages": "573",
+      "pdfPages": "573–573",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 155,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 155
+      "totalWords": 155,
+      "trilingual": null
     },
     "47": {
       "chunk": "cat_muqaddimat.js",
@@ -1260,7 +1278,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 291
+      "totalWords": 291,
+      "trilingual": null
     },
     "48": {
       "chunk": "cat_muqaddimat.js",
@@ -1271,8 +1290,8 @@
         "نسيان"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 789 ؛ ج2، ص 1629",
-      "pdfPages": "829",
+      "printedPages": "ج1، ص 789",
+      "pdfPages": "829–829",
       "primaryQuotesCount": 11,
       "primaryWordsCount": 245,
       "subEntriesCount": 0,
@@ -1333,28 +1352,7 @@
         "fr": "Terme, définition"
       }
     },
-    "51": {
-      "chunk": "cat_muqaddimat.js",
-      "category": "muqaddimat",
-      "matchTier": "B",
-      "primaryTitles": [
-        "إطراد",
-        "طرد"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 213–214 ؛ ج1، ص 870–873",
-      "pdfPages": "253–254",
-      "primaryQuotesCount": 36,
-      "primaryWordsCount": 1595,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 36,
-      "totalWords": 1595,
-      "trilingual": {
-        "en": "Linking, inclusion, frequentness",
-        "fr": "Enchainement, inclusion, fréquence"
-      }
-    },
+    "51": null,
     "52": {
       "chunk": "cat_muqaddimat.js",
       "category": "muqaddimat",
@@ -1364,13 +1362,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 554",
-      "pdfPages": "594",
+      "pdfPages": "594–594",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 24,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 24
+      "totalWords": 24,
+      "trilingual": null
     },
     "53": {
       "chunk": "cat_muqaddimat.js",
@@ -1381,14 +1380,15 @@
         "حد تام"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 553 ؛ ج1، ص 553",
-      "pdfPages": "593",
+      "printedPages": "ج1، ص 553",
+      "pdfPages": "593–593",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 175,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 175
+      "totalWords": 175,
+      "trilingual": null
     },
     "54": {
       "chunk": "cat_muqaddimat.js",
@@ -1399,8 +1399,8 @@
         "حد ناقص"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 553 ؛ ج1، ص 554–555",
-      "pdfPages": "593",
+      "printedPages": "ج1، ص 553",
+      "pdfPages": "593–593",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 175,
       "subEntriesCount": 0,
@@ -1408,8 +1408,8 @@
       "totalQuotes": 3,
       "totalWords": 175,
       "trilingual": {
-        "en": "Deficient or minor definition",
-        "fr": "Definition déficiente ou mineure"
+        "en": "Incomplete essential definition",
+        "fr": "Définition essentielle incomplète"
       }
     },
     "55": {
@@ -1421,7 +1421,7 @@
         "رسم تام"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 553–554 ؛ ج1، ص 739",
+      "printedPages": "ج1، ص 553–554",
       "pdfPages": "593–594",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 113,
@@ -1432,8 +1432,8 @@
       "totalQuotes": 5,
       "totalWords": 377,
       "trilingual": {
-        "en": "Determination and description",
-        "fr": "Description et détermination"
+        "en": "Complete descriptive definition (rasm tāmm)",
+        "fr": "Définition descriptive complète (rasm tāmm)"
       }
     },
     "56": {
@@ -1445,7 +1445,7 @@
         "رسم ناقص"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 553–554 ؛ ج1، ص 740",
+      "printedPages": "ج1، ص 553–554",
       "pdfPages": "593–594",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 111,
@@ -1454,8 +1454,8 @@
       "totalQuotes": 2,
       "totalWords": 111,
       "trilingual": {
-        "en": "Determination and description",
-        "fr": "Description et détermination"
+        "en": "Incomplete descriptive definition (rasm nāqiṣ)",
+        "fr": "Définition descriptive incomplète (rasm nāqiṣ)"
       }
     },
     "57": {
@@ -1463,11 +1463,11 @@
       "category": "muqaddimat",
       "matchTier": "A",
       "primaryTitles": [
-        "حد لفظى"
+        "حد لفظي"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 554",
-      "pdfPages": "594",
+      "pdfPages": "594–594",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 17,
       "subEntriesCount": 0,
@@ -1477,27 +1477,6 @@
       "trilingual": {
         "en": "Term",
         "fr": "Terme"
-      }
-    },
-    "418": {
-      "chunk": "cat_muqaddimat.js",
-      "category": "muqaddimat",
-      "matchTier": "A",
-      "primaryTitles": [
-        "أمارة"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 252–256",
-      "pdfPages": "292–296",
-      "primaryQuotesCount": 32,
-      "primaryWordsCount": 2052,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 32,
-      "totalWords": 2052,
-      "trilingual": {
-        "en": "Sign",
-        "fr": "Signe"
       }
     },
     "58": {
@@ -1512,7 +1491,7 @@
       "pdfPages": "728–730",
       "primaryQuotesCount": 18,
       "primaryWordsCount": 746,
-      "subEntriesCount": 38,
+      "subEntriesCount": 39,
       "subEntryTitles": [
         "الفاظ النكرات",
         "الفاظ واضحة",
@@ -1551,10 +1530,11 @@
         "دلالة النصوص",
         "قِران",
         "قوة الوضوح",
-        "مشكل"
+        "مشكل",
+        "قواعد لغوية للاستنباط"
       ],
-      "totalQuotes": 100,
-      "totalWords": 5890,
+      "totalQuotes": 102,
+      "totalWords": 5963,
       "trilingual": {
         "en": "Signification, semantic, denotation",
         "fr": "Signification, sémantique, dénotation"
@@ -1569,14 +1549,15 @@
         "دلالة وضعية"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 702 ؛ ج1، ص 706–707",
-      "pdfPages": "742",
+      "printedPages": "ج1، ص 702",
+      "pdfPages": "742–742",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 139,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 4,
-      "totalWords": 139
+      "totalWords": 139,
+      "trilingual": null
     },
     "60": {
       "chunk": "cat_lughawiyat.js",
@@ -1619,7 +1600,8 @@
         "دلالة التضمن لاك"
       ],
       "totalQuotes": 17,
-      "totalWords": 840
+      "totalWords": 840,
+      "trilingual": null
     },
     "62": {
       "chunk": "cat_lughawiyat.js",
@@ -1639,7 +1621,8 @@
         "دلالة الالتزام"
       ],
       "totalQuotes": 11,
-      "totalWords": 777
+      "totalWords": 777,
+      "trilingual": null
     },
     "63": {
       "chunk": "cat_lughawiyat.js",
@@ -1650,13 +1633,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 696",
-      "pdfPages": "736",
+      "pdfPages": "736–736",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 46,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 46
+      "totalWords": 46,
+      "trilingual": null
     },
     "64": {
       "chunk": "cat_lughawiyat.js",
@@ -1667,8 +1651,8 @@
         "تلازم"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1546 ؛ ج1، ص 493–494",
-      "pdfPages": "1592",
+      "printedPages": "ج2، ص 1546",
+      "pdfPages": "1592–1592",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 325,
       "subEntriesCount": 0,
@@ -1689,13 +1673,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 505",
-      "pdfPages": "545",
+      "pdfPages": "545–545",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 77,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 77
+      "totalWords": 77,
+      "trilingual": null
     },
     "66": {
       "chunk": "cat_lughawiyat.js",
@@ -1727,7 +1712,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1428",
-      "pdfPages": "1474",
+      "pdfPages": "1474–1474",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 367,
       "subEntriesCount": 0,
@@ -1778,9 +1763,10 @@
       "totalWords": 1133,
       "trilingual": {
         "en": "Particular, partial",
-        "fr": "Particulier, partiei"
+        "fr": "Particulier, partiel"
       }
     },
+    "70": null,
     "71": {
       "chunk": "cat_lughawiyat.js",
       "category": "lughawiyat",
@@ -1790,7 +1776,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1321",
-      "pdfPages": "1367",
+      "pdfPages": "1367–1367",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 58,
       "subEntriesCount": 2,
@@ -1799,25 +1785,30 @@
         "ترادف خلاف الأصل"
       ],
       "totalQuotes": 9,
-      "totalWords": 579
+      "totalWords": 579,
+      "trilingual": null
     },
-    "72": {
+    "72": null,
+    "73": {
       "chunk": "cat_lughawiyat.js",
       "category": "lughawiyat",
-      "matchTier": "A",
+      "matchTier": "B",
       "primaryTitles": [
-        "تابعئئ"
+        "تأكيد",
+        "توكيد"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 361",
-      "pdfPages": "401",
-      "primaryQuotesCount": 5,
-      "primaryWordsCount": 176,
+      "printedPages": "ج1، ص 363",
+      "pdfPages": "388–389",
+      "primaryQuotesCount": 14,
+      "primaryWordsCount": 576,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 5,
-      "totalWords": 176
+      "totalQuotes": 14,
+      "totalWords": 576,
+      "trilingual": null
     },
+    "74": null,
     "75": {
       "chunk": "cat_lughawiyat.js",
       "category": "lughawiyat",
@@ -1833,7 +1824,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 25
+      "totalWords": 25,
+      "trilingual": null
     },
     "76": {
       "chunk": "cat_lughawiyat.js",
@@ -1891,9 +1883,9 @@
       "primaryWordsCount": 3462,
       "subEntriesCount": 4,
       "subEntryTitles": [
-        "إشتراك",
-        "إشتراك في الدلالة",
-        "إشتراك لفظى",
+        "اشتراك",
+        "اشتراك في الدلالة",
+        "اشتراك لفظي",
         "مشترك بين معنيين"
       ],
       "totalQuotes": 56,
@@ -1918,7 +1910,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 204
+      "totalWords": 204,
+      "trilingual": null
     },
     "80": {
       "chunk": "cat_lughawiyat.js",
@@ -1929,7 +1922,7 @@
         "حقيقة"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 593–594 ؛ ج1، ص 578–591",
+      "printedPages": "ج1، ص 593–594",
       "pdfPages": "633–634",
       "primaryQuotesCount": 119,
       "primaryWordsCount": 6279,
@@ -1961,7 +1954,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 592",
-      "pdfPages": "632",
+      "pdfPages": "632–632",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 34,
       "subEntriesCount": 1,
@@ -1969,7 +1962,8 @@
         "حقيقة عرفية لغوية"
       ],
       "totalQuotes": 3,
-      "totalWords": 165
+      "totalWords": 165,
+      "trilingual": null
     },
     "82": {
       "chunk": "cat_lughawiyat.js",
@@ -1980,13 +1974,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 592",
-      "pdfPages": "632",
+      "pdfPages": "632–632",
       "primaryQuotesCount": 7,
       "primaryWordsCount": 300,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 7,
-      "totalWords": 300
+      "totalWords": 300,
+      "trilingual": null
     },
     "83": {
       "chunk": "cat_lughawiyat.js",
@@ -2036,6 +2031,7 @@
         "fr": "Métaphore, sens figuré"
       }
     },
+    "85": null,
     "86": {
       "chunk": "cat_lughawiyat.js",
       "category": "lughawiyat",
@@ -2045,7 +2041,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1357",
-      "pdfPages": "1403",
+      "pdfPages": "1403–1403",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 108,
       "subEntriesCount": 0,
@@ -2057,6 +2053,7 @@
         "fr": "Expression métaphorique"
       }
     },
+    "87": null,
     "88": {
       "chunk": "cat_lughawiyat.js",
       "category": "lughawiyat",
@@ -2087,7 +2084,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 465",
-      "pdfPages": "505",
+      "pdfPages": "505–505",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 88,
       "subEntriesCount": 0,
@@ -2104,7 +2101,7 @@
       "category": "lughawiyat",
       "matchTier": "A",
       "primaryTitles": [
-        "إشتقاق"
+        "اشتقاق"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 184–187",
@@ -2120,22 +2117,42 @@
         "fr": "Dérivation"
       }
     },
+    "91": null,
+    "92": {
+      "chunk": "cat_lughawiyat.js",
+      "category": "lughawiyat",
+      "matchTier": "B",
+      "primaryTitles": [
+        "اشتقاق كبير"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 187",
+      "pdfPages": "227–228",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 23,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 23,
+      "trilingual": null
+    },
     "93": {
       "chunk": "cat_lughawiyat.js",
       "category": "lughawiyat",
       "matchTier": "B",
       "primaryTitles": [
-        "إشتقاق كبير"
+        "اشتقاق كبير"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 187",
-      "pdfPages": "227",
+      "pdfPages": "227–227",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 21,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 21
+      "totalWords": 21,
+      "trilingual": null
     },
     "94": {
       "chunk": "cat_lughawiyat.js",
@@ -2173,29 +2190,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 27,
-      "totalWords": 1606
+      "totalWords": 1606,
+      "trilingual": null
     },
-    "96": {
-      "chunk": "cat_lughawiyat.js",
-      "category": "lughawiyat",
-      "matchTier": "A",
-      "primaryTitles": [
-        "إلغاء"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 241",
-      "pdfPages": "281",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 45,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 45,
-      "trilingual": {
-        "en": "Abolition, abrogation, cancelling",
-        "fr": "Abolition, abrogation, résiliation"
-      }
-    },
+    "96": null,
     "97": {
       "chunk": "cat_lughawiyat.js",
       "category": "lughawiyat",
@@ -2232,7 +2230,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 18,
-      "totalWords": 1066
+      "totalWords": 1066,
+      "trilingual": null
     },
     "99": {
       "chunk": "cat_lughawiyat.js",
@@ -2249,7 +2248,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 49,
-      "totalWords": 2741
+      "totalWords": 2741,
+      "trilingual": null
     },
     "100": {
       "chunk": "cat_lughawiyat.js",
@@ -2266,7 +2266,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 20,
-      "totalWords": 1102
+      "totalWords": 1102,
+      "trilingual": null
     },
     "101": {
       "chunk": "cat_lughawiyat.js",
@@ -2298,13 +2299,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1117",
-      "pdfPages": "1163",
+      "pdfPages": "1163–1163",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 41,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 41
+      "totalWords": 41,
+      "trilingual": null
     },
     "103": {
       "chunk": "cat_lughawiyat.js",
@@ -2321,7 +2323,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 16,
-      "totalWords": 1568
+      "totalWords": 1568,
+      "trilingual": null
     },
     "104": {
       "chunk": "cat_lughawiyat.js",
@@ -2338,7 +2341,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 24,
-      "totalWords": 1810
+      "totalWords": 1810,
+      "trilingual": null
     },
     "105": {
       "chunk": "cat_lughawiyat.js",
@@ -2355,7 +2359,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 20,
-      "totalWords": 1725
+      "totalWords": 1725,
+      "trilingual": null
     },
     "106": {
       "chunk": "cat_lughawiyat.js",
@@ -2366,13 +2371,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1289",
-      "pdfPages": "1335",
+      "pdfPages": "1335–1335",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 14,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 14
+      "totalWords": 14,
+      "trilingual": null
     },
     "107": {
       "chunk": "cat_lughawiyat.js",
@@ -2389,7 +2395,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 14,
-      "totalWords": 1094
+      "totalWords": 1094,
+      "trilingual": null
     },
     "108": {
       "chunk": "cat_lughawiyat.js",
@@ -2406,7 +2413,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 12,
-      "totalWords": 675
+      "totalWords": 675,
+      "trilingual": null
     },
     "109": {
       "chunk": "cat_lughawiyat.js",
@@ -2423,7 +2431,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 12,
-      "totalWords": 612
+      "totalWords": 612,
+      "trilingual": null
     },
     "110": {
       "chunk": "cat_lughawiyat.js",
@@ -2440,7 +2449,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 716
+      "totalWords": 716,
+      "trilingual": null
     },
     "111": {
       "chunk": "cat_lughawiyat.js",
@@ -2460,7 +2470,7 @@
       "totalWords": 640,
       "trilingual": {
         "en": "But for, unless",
-        "fr": "Sans, 2 moins que"
+        "fr": "Sans, à moins que"
       }
     },
     "112": {
@@ -2473,7 +2483,7 @@
         "حكم بالحسن والقبح"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 566–572 ؛ ج2، ص 1123–1127 ؛ ج1، ص 608–609",
+      "printedPages": "ج1، ص 566–572",
       "pdfPages": "606–612",
       "primaryQuotesCount": 72,
       "primaryWordsCount": 4631,
@@ -2482,8 +2492,8 @@
       "totalQuotes": 72,
       "totalWords": 4631,
       "trilingual": {
-        "en": "Beautiful, good",
-        "fr": "Beau, bon"
+        "en": "Goodness and badness, moral beauty and ugliness",
+        "fr": "Bien et mal, beauté et laideur morales"
       }
     },
     "113": {
@@ -2501,7 +2511,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 7,
-      "totalWords": 468
+      "totalWords": 468,
+      "trilingual": null
     },
     "114": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2512,13 +2523,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 247",
-      "pdfPages": "287",
+      "pdfPages": "287–287",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 170,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 170
+      "totalWords": 170,
+      "trilingual": null
     },
     "115": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2600,7 +2612,8 @@
         "حكم وضعي"
       ],
       "totalQuotes": 240,
-      "totalWords": 12840
+      "totalWords": 12840,
+      "trilingual": null
     },
     "116": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2647,8 +2660,8 @@
       "totalQuotes": 52,
       "totalWords": 2909,
       "trilingual": {
-        "en": "Affirmation, necessity, agreement",
-        "fr": "Affirmation, nécessité, acceptance"
+        "en": "Obligation, making obligatory, affirmation",
+        "fr": "Obligation, affirmation, nécessité, acceptation"
       }
     },
     "118": {
@@ -2666,7 +2679,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 32,
-      "totalWords": 1466
+      "totalWords": 1466,
+      "trilingual": null
     },
     "119": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2677,7 +2691,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 377",
-      "pdfPages": "417",
+      "pdfPages": "417–417",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 219,
       "subEntriesCount": 1,
@@ -2706,7 +2720,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 8,
-      "totalWords": 507
+      "totalWords": 507,
+      "trilingual": null
     },
     "121": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2795,13 +2810,16 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1531",
-      "pdfPages": "1577",
+      "pdfPages": "1577–1577",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 64,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 64
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "واجب غيري"
+      ],
+      "totalQuotes": 5,
+      "totalWords": 175,
+      "trilingual": null
     },
     "125": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2812,13 +2830,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1692",
-      "pdfPages": "1738",
+      "pdfPages": "1738–1738",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 24,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 24
+      "totalWords": 24,
+      "trilingual": null
     },
     "126": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2835,7 +2854,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 497
+      "totalWords": 497,
+      "trilingual": null
     },
     "127": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2856,7 +2876,8 @@
         "واجب كفائي"
       ],
       "totalQuotes": 24,
-      "totalWords": 1711
+      "totalWords": 1711,
+      "trilingual": null
     },
     "128": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2867,7 +2888,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1078",
-      "pdfPages": "1124",
+      "pdfPages": "1124–1124",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 82,
       "subEntriesCount": 1,
@@ -2875,7 +2896,8 @@
         "واجب عيني"
       ],
       "totalQuotes": 8,
-      "totalWords": 445
+      "totalWords": 445,
+      "trilingual": null
     },
     "129": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2886,7 +2908,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1691",
-      "pdfPages": "1737",
+      "pdfPages": "1737–1737",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 125,
       "subEntriesCount": 1,
@@ -2894,7 +2916,8 @@
         "واجب تخييري"
       ],
       "totalQuotes": 5,
-      "totalWords": 221
+      "totalWords": 221,
+      "trilingual": null
     },
     "130": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -2941,8 +2964,8 @@
       "totalQuotes": 33,
       "totalWords": 1338,
       "trilingual": {
-        "en": "Judgment",
-        "fr": "Jugement"
+        "en": "Delayed or compensatory performance (qaḍāʾ)",
+        "fr": "Accomplissement différé ou rattrapage (qaḍāʾ)"
       }
     },
     "132": {
@@ -2983,7 +3006,8 @@
         "مَحْرم"
       ],
       "totalQuotes": 19,
-      "totalWords": 1163
+      "totalWords": 1163,
+      "trilingual": null
     },
     "134": {
       "chunk": "cat_ahkam_taklif_part1.js",
@@ -3013,17 +3037,18 @@
       "category": "ahkam_taklif",
       "matchTier": "A",
       "primaryTitles": [
-        "مكروه"
+        "مكروه",
+        "مكروه تنزيهًا"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1538–1542",
       "pdfPages": "1584–1588",
-      "primaryQuotesCount": 34,
-      "primaryWordsCount": 1962,
+      "primaryQuotesCount": 35,
+      "primaryWordsCount": 2007,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 34,
-      "totalWords": 1962,
+      "totalQuotes": 35,
+      "totalWords": 2007,
       "trilingual": {
         "en": "Abhorred religiously",
         "fr": "Abhorré religieusement"
@@ -3038,13 +3063,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 682",
-      "pdfPages": "722",
+      "pdfPages": "722–722",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 33,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 33
+      "totalWords": 33,
+      "trilingual": null
     },
     "137": {
       "chunk": "cat_ahkam_taklif_part2.js",
@@ -3074,17 +3100,19 @@
       "category": "ahkam_taklif",
       "matchTier": "A",
       "primaryTitles": [
-        "خطاب الوضع"
+        "خطاب الوضع",
+        "حكم وضعي"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 678–679",
       "pdfPages": "718–719",
-      "primaryQuotesCount": 5,
-      "primaryWordsCount": 300,
+      "primaryQuotesCount": 11,
+      "primaryWordsCount": 498,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 5,
-      "totalWords": 300
+      "totalQuotes": 11,
+      "totalWords": 498,
+      "trilingual": null
     },
     "139": {
       "chunk": "cat_ahkam_taklif_part2.js",
@@ -3209,7 +3237,8 @@
         "موانع"
       ],
       "totalQuotes": 17,
-      "totalWords": 859
+      "totalWords": 859,
+      "trilingual": null
     },
     "143": {
       "chunk": "cat_ahkam_taklif_part2.js",
@@ -3248,7 +3277,7 @@
         "فساد"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 337–339 ؛ ج2، ص 1090–1091",
+      "printedPages": "ج1، ص 337–339",
       "pdfPages": "377–379",
       "primaryQuotesCount": 15,
       "primaryWordsCount": 1152,
@@ -3262,8 +3291,8 @@
       "totalQuotes": 29,
       "totalWords": 1958,
       "trilingual": {
-        "en": "Falsehood, nullity",
-        "fr": "Faussetté, nullité"
+        "en": "Nullity and invalidity (vitiation)",
+        "fr": "Nullité et invalidité (viciation)"
       }
     },
     "145": {
@@ -3281,8 +3310,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 12,
-      "totalWords": 466
+      "totalWords": 466,
+      "trilingual": null
     },
+    "146": null,
     "147": {
       "chunk": "cat_ahkam_taklif_part2.js",
       "category": "ahkam_taklif",
@@ -3329,8 +3360,8 @@
       "totalQuotes": 67,
       "totalWords": 3056,
       "trilingual": {
-        "en": "Easiness, permission, authorization",
-        "fr": "Facilité, permission, antorisation"
+        "en": "Legal concession, dispensation, permission",
+        "fr": "Dispense légale, facilité, permission, autorisation"
       }
     },
     "149": {
@@ -3345,17 +3376,18 @@
       "pdfPages": "528–531",
       "primaryQuotesCount": 25,
       "primaryWordsCount": 1476,
-      "subEntriesCount": 6,
+      "subEntriesCount": 7,
       "subEntryTitles": [
         "تكليف بالفعل",
         "تكليف حالة الإكراه",
         "تكليف الغافل",
         "تكليف في خطاب الوضع",
         "تكليف ما لا يطاق",
-        "تكليف المحال"
+        "تكليف المحال",
+        "إلزام"
       ],
-      "totalQuotes": 32,
-      "totalWords": 1753,
+      "totalQuotes": 42,
+      "totalWords": 2291,
       "trilingual": {
         "en": "Obligation, charge",
         "fr": "Obligation, charge"
@@ -3370,7 +3402,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1385",
-      "pdfPages": "1431",
+      "pdfPages": "1431–1431",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 161,
       "subEntriesCount": 0,
@@ -3378,8 +3410,8 @@
       "totalQuotes": 3,
       "totalWords": 161,
       "trilingual": {
-        "en": "Aitribute, predicate",
-        "fr": "Attribut, prédicat"
+        "en": "Act or object of the legal ruling; predicate",
+        "fr": "Objet ou acte visé par la qualification juridique ; prédicat"
       }
     },
     "151": {
@@ -3415,7 +3447,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 773",
-      "pdfPages": "813",
+      "pdfPages": "813–813",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 28,
       "subEntriesCount": 0,
@@ -3436,7 +3468,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1538",
-      "pdfPages": "1584",
+      "pdfPages": "1584–1584",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 32,
       "subEntriesCount": 7,
@@ -3452,43 +3484,27 @@
       "totalQuotes": 23,
       "totalWords": 1506,
       "trilingual": {
-        "en": "Obliged",
-        "fr": "Obligé"
+        "en": "Coerced, compelled under duress",
+        "fr": "Contraint, forcé sous la contrainte"
       }
     },
-    "419": {
-      "chunk": "cat_ahkam_taklif_part2.js",
+    "154": {
+      "chunk": "cat_ahkam_taklif_part1.js",
       "category": "ahkam_taklif",
       "matchTier": "B",
       "primaryTitles": [
-        "أشياء قبل ورود الشرع"
+        "عوارض الأهلية"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 188",
-      "pdfPages": "228",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 24,
+      "printedPages": "ج1، ص 1059",
+      "pdfPages": "1099–1101",
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 70,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 24
-    },
-    "420": {
-      "chunk": "cat_ahkam_taklif_part2.js",
-      "category": "ahkam_taklif",
-      "matchTier": "A",
-      "primaryTitles": [
-        "تكليف بالمحال"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 491",
-      "pdfPages": "531",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 38,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 38
+      "totalQuotes": 2,
+      "totalWords": 70,
+      "trilingual": null
     },
     "155": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3522,13 +3538,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1239",
-      "pdfPages": "1285",
+      "pdfPages": "1285–1285",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 242,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 242
+      "totalWords": 242,
+      "trilingual": null
     },
     "157": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3551,6 +3568,7 @@
         "fr": "Eloquence"
       }
     },
+    "158": null,
     "159": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -3560,7 +3578,7 @@
         "قراءة السبعة"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1131–1132 ؛ ج2، ص 1132–1133",
+      "printedPages": "ج2، ص 1131–1132",
       "pdfPages": "1177–1178",
       "primaryQuotesCount": 5,
       "primaryWordsCount": 513,
@@ -3570,7 +3588,8 @@
         "قراءة الآخذ على المحدّث"
       ],
       "totalQuotes": 7,
-      "totalWords": 585
+      "totalWords": 585,
+      "trilingual": null
     },
     "160": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3581,13 +3600,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1133",
-      "pdfPages": "1179",
+      "pdfPages": "1179–1179",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 260,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 260
+      "totalWords": 260,
+      "trilingual": null
     },
     "161": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3625,7 +3645,7 @@
       "subEntriesCount": 2,
       "subEntryTitles": [
         "متشابه إضافي",
-        "متشابه حقيقى"
+        "متشابه حقيقي"
       ],
       "totalQuotes": 42,
       "totalWords": 1973,
@@ -3702,13 +3722,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 226",
-      "pdfPages": "266",
+      "pdfPages": "266–266",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 71,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 71
+      "totalWords": 71,
+      "trilingual": null
     },
     "166": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3725,8 +3746,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 4,
-      "totalWords": 486
+      "totalWords": 486,
+      "trilingual": null
     },
+    "167": null,
     "168": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -3776,7 +3799,8 @@
         "متواتر"
       ],
       "totalQuotes": 44,
-      "totalWords": 2339
+      "totalWords": 2339,
+      "trilingual": null
     },
     "170": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3793,7 +3817,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 193
+      "totalWords": 193,
+      "trilingual": null
     },
     "171": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3804,13 +3829,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 504",
-      "pdfPages": "544",
+      "pdfPages": "544–544",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 207,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 207
+      "totalWords": 207,
+      "trilingual": null
     },
     "172": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -3845,7 +3871,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1413",
-      "pdfPages": "1459",
+      "pdfPages": "1459–1459",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 75,
       "subEntriesCount": 1,
@@ -3859,6 +3885,7 @@
         "fr": "Célébre"
       }
     },
+    "174": null,
     "175": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -3893,7 +3920,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 861",
-      "pdfPages": "901",
+      "pdfPages": "901–901",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 171,
       "subEntriesCount": 0,
@@ -3905,6 +3932,8 @@
         "fr": "Exactitude"
       }
     },
+    "177": null,
+    "178": null,
     "179": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -3914,7 +3943,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1414",
-      "pdfPages": "1460",
+      "pdfPages": "1460–1460",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 15,
       "subEntriesCount": 0,
@@ -3979,14 +4008,17 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 465",
-      "pdfPages": "505",
+      "pdfPages": "505–505",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 57,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 57
+      "totalWords": 57,
+      "trilingual": null
     },
+    "183": null,
+    "184": null,
     "185": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -3996,13 +4028,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1570",
-      "pdfPages": "1616",
+      "pdfPages": "1616–1616",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 31,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 31
+      "totalWords": 31,
+      "trilingual": null
     },
     "186": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -4013,7 +4046,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1537",
-      "pdfPages": "1583",
+      "pdfPages": "1583–1583",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 36,
       "subEntriesCount": 0,
@@ -4034,14 +4067,19 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 9",
-      "pdfPages": "49",
+      "pdfPages": "49–49",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 216,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 216
+      "totalWords": 216,
+      "trilingual": null
     },
+    "188": null,
+    "189": null,
+    "190": null,
+    "191": null,
     "192": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -4075,15 +4113,17 @@
         "مدلّس المتون"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 417 ؛ ج2، ص 1392–1393",
-      "pdfPages": "457",
+      "printedPages": "ج1، ص 417",
+      "pdfPages": "457–457",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 61,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 61
+      "totalWords": 61,
+      "trilingual": null
     },
+    "194": null,
     "195": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -4105,6 +4145,7 @@
         "fr": "Tradition prophétique rapportée"
       }
     },
+    "196": null,
     "197": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -4114,7 +4155,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1589",
-      "pdfPages": "1635",
+      "pdfPages": "1635–1635",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 19,
       "subEntriesCount": 0,
@@ -4149,6 +4190,7 @@
         "fr": "Tradition prophétique transmise"
       }
     },
+    "199": null,
     "200": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
@@ -4181,7 +4223,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1478",
-      "pdfPages": "1524",
+      "pdfPages": "1524–1524",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 180,
       "subEntriesCount": 0,
@@ -4252,24 +4294,27 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 445
+      "totalWords": 445,
+      "trilingual": null
     },
+    "204": null,
     "205": {
       "chunk": "cat_adillah_muttafaq.js",
       "category": "adillah_muttafaq",
       "matchTier": "B",
       "primaryTitles": [
-        "إستدلال بأقل ما قيل"
+        "استدلال بأقل ما قيل"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 140",
-      "pdfPages": "180",
+      "pdfPages": "180–180",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 23,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 23
+      "totalWords": 23,
+      "trilingual": null
     },
     "206": {
       "chunk": "cat_adillah_muttafaq.js",
@@ -4286,25 +4331,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 116
+      "totalWords": 116,
+      "trilingual": null
     },
-    "421": {
-      "chunk": "cat_adillah_muttafaq.js",
-      "category": "adillah_muttafaq",
-      "matchTier": "A",
-      "primaryTitles": [
-        "إجماع أهل المدينة"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 56",
-      "pdfPages": "96",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 12,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 12
-    },
+    "207": null,
     "208": {
       "chunk": "cat_amr_nahy.js",
       "category": "amr_nahy",
@@ -4371,6 +4401,8 @@
         "fr": "Ordre, commandement, impératif"
       }
     },
+    "209": null,
+    "210": null,
     "211": {
       "chunk": "cat_amr_nahy.js",
       "category": "amr_nahy",
@@ -4380,13 +4412,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 685",
-      "pdfPages": "725",
+      "pdfPages": "725–725",
       "primaryQuotesCount": 7,
       "primaryWordsCount": 217,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 7,
-      "totalWords": 217
+      "totalWords": 217,
+      "trilingual": null
     },
     "212": {
       "chunk": "cat_amr_nahy.js",
@@ -4397,7 +4430,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 240",
-      "pdfPages": "280",
+      "pdfPages": "280–280",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 64,
       "subEntriesCount": 0,
@@ -4418,13 +4451,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 854",
-      "pdfPages": "894",
+      "pdfPages": "894–894",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 338,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 338
+      "totalWords": 338,
+      "trilingual": null
     },
     "214": {
       "chunk": "cat_amr_nahy.js",
@@ -4456,13 +4490,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 362",
-      "pdfPages": "402",
+      "pdfPages": "402–402",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 27,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 27
+      "totalWords": 27,
+      "trilingual": null
     },
     "216": {
       "chunk": "cat_amr_nahy.js",
@@ -4473,13 +4508,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 259",
-      "pdfPages": "299",
+      "pdfPages": "299–299",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 128,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 128
+      "totalWords": 128,
+      "trilingual": null
     },
     "217": {
       "chunk": "cat_amr_nahy.js",
@@ -4511,13 +4547,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 418",
-      "pdfPages": "458",
+      "pdfPages": "458–458",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 32,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 32
+      "totalWords": 32,
+      "trilingual": null
     },
     "219": {
       "chunk": "cat_amr_nahy.js",
@@ -4528,7 +4565,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 488",
-      "pdfPages": "528",
+      "pdfPages": "528–528",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 70,
       "subEntriesCount": 0,
@@ -4540,6 +4577,7 @@
         "fr": "Répétition"
       }
     },
+    "220": null,
     "221": {
       "chunk": "cat_amr_nahy.js",
       "category": "amr_nahy",
@@ -4555,8 +4593,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 391
+      "totalWords": 391,
+      "trilingual": null
     },
+    "222": null,
     "223": {
       "chunk": "cat_amr_nahy.js",
       "category": "amr_nahy",
@@ -4609,8 +4649,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 11,
-      "totalWords": 596
+      "totalWords": 596,
+      "trilingual": null
     },
+    "225": null,
     "226": {
       "chunk": "cat_amr_nahy.js",
       "category": "amr_nahy",
@@ -4620,14 +4662,16 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1668",
-      "pdfPages": "1714",
+      "pdfPages": "1714–1714",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 76,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 76
+      "totalWords": 76,
+      "trilingual": null
     },
+    "227": null,
     "228": {
       "chunk": "cat_amr_nahy.js",
       "category": "amr_nahy",
@@ -4637,13 +4681,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1667",
-      "pdfPages": "1713",
+      "pdfPages": "1713–1713",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 91,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 91
+      "totalWords": 91,
+      "trilingual": null
     },
     "229": {
       "chunk": "cat_amr_nahy.js",
@@ -4654,14 +4699,15 @@
         "قبيح لمعنى في غيره"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 564 ؛ ج2، ص 1130",
-      "pdfPages": "604",
+      "printedPages": "ج1، ص 564",
+      "pdfPages": "604–604",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 79,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 79
+      "totalWords": 79,
+      "trilingual": null
     },
     "230": {
       "chunk": "cat_amr_nahy.js",
@@ -4678,25 +4724,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 368
+      "totalWords": 368,
+      "trilingual": null
     },
-    "423": {
-      "chunk": "cat_amr_nahy.js",
-      "category": "amr_nahy",
-      "matchTier": "A",
-      "primaryTitles": [
-        "أمر بعد الحظر"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 280",
-      "pdfPages": "320",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 29,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 29
-    },
+    "231": null,
     "232": {
       "chunk": "cat_amm_takhsis.js",
       "category": "amm_takhsis",
@@ -4813,7 +4844,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 12,
-      "totalWords": 944
+      "totalWords": 944,
+      "trilingual": null
     },
     "236": {
       "chunk": "cat_amm_takhsis.js",
@@ -4824,34 +4856,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1245",
-      "pdfPages": "1291",
+      "pdfPages": "1291–1291",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 67,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 67
-    },
-    "237": {
-      "chunk": "cat_amm_takhsis.js",
-      "category": "amm_takhsis",
-      "matchTier": "A",
-      "primaryTitles": [
-        "كلي"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1240–1243",
-      "pdfPages": "1286–1289",
-      "primaryQuotesCount": 24,
-      "primaryWordsCount": 1713,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 24,
-      "totalWords": 1713,
-      "trilingual": {
-        "en": "Universal",
-        "fr": "Universel"
-      }
+      "totalWords": 67,
+      "trilingual": null
     },
     "238": {
       "chunk": "cat_amm_takhsis.js",
@@ -4889,7 +4901,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 13,
-      "totalWords": 1031
+      "totalWords": 1031,
+      "trilingual": null
     },
     "240": {
       "chunk": "cat_amm_takhsis.js",
@@ -4900,14 +4913,15 @@
         "عام مراد به الخصوص"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 913–915 ؛ ج1، ص 918",
+      "printedPages": "ج1، ص 913–915",
       "pdfPages": "953–955",
       "primaryQuotesCount": 5,
       "primaryWordsCount": 641,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 641
+      "totalWords": 641,
+      "trilingual": null
     },
     "241": {
       "chunk": "cat_amm_takhsis.js",
@@ -4918,13 +4932,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 671",
-      "pdfPages": "711",
+      "pdfPages": "711–711",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 111,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 111
+      "totalWords": 111,
+      "trilingual": null
     },
     "242": {
       "chunk": "cat_amm_takhsis.js",
@@ -4941,7 +4956,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 161
+      "totalWords": 161,
+      "trilingual": null
     },
     "243": {
       "chunk": "cat_amm_takhsis.js",
@@ -4952,13 +4968,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 524",
-      "pdfPages": "564",
+      "pdfPages": "564–564",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 197,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 4,
-      "totalWords": 197
+      "totalWords": 197,
+      "trilingual": null
     },
     "244": {
       "chunk": "cat_amm_takhsis.js",
@@ -4969,14 +4986,16 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 231",
-      "pdfPages": "271",
+      "pdfPages": "271–271",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 93,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 93
+      "totalWords": 93,
+      "trilingual": null
     },
+    "245": null,
     "246": {
       "chunk": "cat_amm_takhsis.js",
       "category": "amm_takhsis",
@@ -5075,7 +5094,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 390
+      "totalWords": 390,
+      "trilingual": null
     },
     "249": {
       "chunk": "cat_amm_takhsis.js",
@@ -5092,14 +5112,15 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 205
+      "totalWords": 205,
+      "trilingual": null
     },
     "250": {
       "chunk": "cat_amm_takhsis.js",
       "category": "amm_takhsis",
       "matchTier": "A",
       "primaryTitles": [
-        "إستثناء"
+        "استثناء"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 101–110",
@@ -5108,19 +5129,19 @@
       "primaryWordsCount": 4595,
       "subEntriesCount": 13,
       "subEntryTitles": [
-        "إستثناء بعد جمل",
-        "إستثناء بعض الجملة",
-        "إستثناء عقب الجمل",
-        "إستثناء متوسط",
-        "إستثناء مستغرق باطل",
-        "إستثناء من الإثبات",
-        "إستثناء من الجنس",
-        "إستثناء من غير الجنس",
-        "إستثناء من النفي",
-        "إستثناء وارد بعد جمل متعاطفة",
+        "استثناء بعد جمل",
+        "استثناء بعض الجملة",
+        "استثناء عقب الجمل",
+        "استثناء متوسط",
+        "استثناء مستغرق باطل",
+        "استثناء من الإثبات",
+        "استثناء من الجنس",
+        "استثناء من غير الجنس",
+        "استثناء من النفي",
+        "استثناء وارد بعد جمل متعاطفة",
         "إستثناءات",
         "إستثناءات متعدّدة",
-        "إستثناء من النكرات"
+        "استثناء من النكرات"
       ],
       "totalQuotes": 119,
       "totalWords": 6058,
@@ -5134,24 +5155,25 @@
       "category": "amm_takhsis",
       "matchTier": "A",
       "primaryTitles": [
-        "إستثناء متّصل"
+        "استثناء متّصل"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 112",
-      "pdfPages": "152",
+      "pdfPages": "152–152",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 164,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 164
+      "totalWords": 164,
+      "trilingual": null
     },
     "252": {
       "chunk": "cat_amm_takhsis.js",
       "category": "amm_takhsis",
       "matchTier": "A",
       "primaryTitles": [
-        "إستثناء منقطع"
+        "استثناء منقطع"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 114–115",
@@ -5161,14 +5183,15 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 107
+      "totalWords": 107,
+      "trilingual": null
     },
     "253": {
       "chunk": "cat_amm_takhsis.js",
       "category": "amm_takhsis",
       "matchTier": "A",
       "primaryTitles": [
-        "إستثناء مستغرق"
+        "استثناء مستغرق"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 112–113",
@@ -5178,24 +5201,26 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 52
+      "totalWords": 52,
+      "trilingual": null
     },
     "254": {
       "chunk": "cat_amm_takhsis.js",
       "category": "amm_takhsis",
       "matchTier": "A",
       "primaryTitles": [
-        "إستثناء من استثناء"
+        "استثناء من استثناء"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 113",
-      "pdfPages": "153",
+      "pdfPages": "153–153",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 77,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 77
+      "totalWords": 77,
+      "trilingual": null
     },
     "255": {
       "chunk": "cat_amm_takhsis.js",
@@ -5206,13 +5231,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 823",
-      "pdfPages": "863",
+      "pdfPages": "863–863",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 59,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 59
+      "totalWords": 59,
+      "trilingual": null
     },
     "256": {
       "chunk": "cat_amm_takhsis.js",
@@ -5250,7 +5276,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 8,
-      "totalWords": 415
+      "totalWords": 415,
+      "trilingual": null
     },
     "258": {
       "chunk": "cat_amm_takhsis.js",
@@ -5261,7 +5288,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 334",
-      "pdfPages": "374",
+      "pdfPages": "374–374",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 76,
       "subEntriesCount": 0,
@@ -5282,13 +5309,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1142",
-      "pdfPages": "1188",
+      "pdfPages": "1188–1188",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 30,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 30
+      "totalWords": 30,
+      "trilingual": null
     },
     "261": {
       "chunk": "cat_amm_takhsis.js",
@@ -5299,14 +5327,15 @@
         "عادة وعرف"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 890–891 ؛ ج1، ص 891",
+      "printedPages": "ج1، ص 890–891",
       "pdfPages": "930–931",
       "primaryQuotesCount": 5,
       "primaryWordsCount": 199,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 199
+      "totalWords": 199,
+      "trilingual": null
     },
     "262": {
       "chunk": "cat_dalalat_naskh_part1.js",
@@ -5322,7 +5351,7 @@
       "primaryWordsCount": 2935,
       "subEntriesCount": 3,
       "subEntryTitles": [
-        "مطلق حقيقى",
+        "مطلق حقيقي",
         "مطلق القدرة",
         "مطلق ومقيّد متنافيان"
       ],
@@ -5404,7 +5433,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 14,
-      "totalWords": 587
+      "totalWords": 587,
+      "trilingual": null
     },
     "266": {
       "chunk": "cat_dalalat_naskh_part1.js",
@@ -5444,7 +5474,8 @@
         "بيان وتفسير"
       ],
       "totalQuotes": 138,
-      "totalWords": 7130
+      "totalWords": 7130,
+      "trilingual": null
     },
     "267": {
       "chunk": "cat_dalalat_naskh_part1.js",
@@ -5512,7 +5543,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 151
+      "totalWords": 151,
+      "trilingual": null
     },
     "270": {
       "chunk": "cat_dalalat_naskh_part1.js",
@@ -5523,14 +5555,17 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 374",
-      "pdfPages": "414",
+      "pdfPages": "414–414",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 77,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 77
+      "totalWords": 77,
+      "trilingual": null
     },
+    "271": null,
+    "272": null,
     "273": {
       "chunk": "cat_dalalat_naskh_part1.js",
       "category": "dalalat_naskh",
@@ -5568,13 +5603,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1636",
-      "pdfPages": "1682",
+      "pdfPages": "1682–1682",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 24,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 24
+      "totalWords": 24,
+      "trilingual": null
     },
     "275": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5611,13 +5647,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1582",
-      "pdfPages": "1628",
+      "pdfPages": "1628–1628",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 106,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 106
+      "totalWords": 106,
+      "trilingual": null
     },
     "277": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5628,13 +5665,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1582",
-      "pdfPages": "1628",
+      "pdfPages": "1628–1628",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 33,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 33
+      "totalWords": 33,
+      "trilingual": null
     },
     "278": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5651,7 +5689,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 15,
-      "totalWords": 868
+      "totalWords": 868,
+      "trilingual": null
     },
     "279": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5668,25 +5707,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 8,
-      "totalWords": 395
-    },
-    "280": {
-      "chunk": "cat_dalalat_naskh_part2.js",
-      "category": "dalalat_naskh",
-      "matchTier": "B",
-      "primaryTitles": [
-        "دلالة التنبيه",
-        "دلالة الإيماء"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 698 ؛ ج1، ص 696",
-      "pdfPages": "738",
-      "primaryQuotesCount": 5,
-      "primaryWordsCount": 357,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 5,
-      "totalWords": 357
+      "totalWords": 395,
+      "trilingual": null
     },
     "281": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5724,55 +5746,23 @@
       "category": "dalalat_naskh",
       "matchTier": "A",
       "primaryTitles": [
-        "مفهوم الموافقة"
+        "مفهوم الموافقة",
+        "فحوى الخطاب",
+        "لحن الخطاب"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1517–1519",
       "pdfPages": "1563–1565",
-      "primaryQuotesCount": 11,
-      "primaryWordsCount": 873,
+      "primaryQuotesCount": 16,
+      "primaryWordsCount": 1104,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 11,
-      "totalWords": 873
-    },
-    "283": {
-      "chunk": "cat_dalalat_naskh_part2.js",
-      "category": "dalalat_naskh",
-      "matchTier": "A",
-      "primaryTitles": [
-        "فحوى الخطاب"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1073",
-      "pdfPages": "1119",
-      "primaryQuotesCount": 3,
-      "primaryWordsCount": 192,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 3,
-      "totalWords": 192,
+      "totalQuotes": 16,
+      "totalWords": 1104,
       "trilingual": {
         "en": "Signification of the discourse",
         "fr": "Signification du discours"
       }
-    },
-    "284": {
-      "chunk": "cat_dalalat_naskh_part2.js",
-      "category": "dalalat_naskh",
-      "matchTier": "A",
-      "primaryTitles": [
-        "لحن الخطاب"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1256–1257",
-      "pdfPages": "1302–1303",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 39,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 2,
-      "totalWords": 39
     },
     "285": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5793,7 +5783,8 @@
         "دليل الخطاب دالا"
       ],
       "totalQuotes": 34,
-      "totalWords": 2102
+      "totalWords": 2102,
+      "trilingual": null
     },
     "286": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5810,8 +5801,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 4,
-      "totalWords": 385
+      "totalWords": 385,
+      "trilingual": null
     },
+    "287": null,
     "288": {
       "chunk": "cat_dalalat_naskh_part2.js",
       "category": "dalalat_naskh",
@@ -5821,13 +5814,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1507",
-      "pdfPages": "1553",
+      "pdfPages": "1553–1553",
       "primaryQuotesCount": 8,
       "primaryWordsCount": 397,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 8,
-      "totalWords": 397
+      "totalWords": 397,
+      "trilingual": null
     },
     "289": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5844,7 +5838,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 10,
-      "totalWords": 452
+      "totalWords": 452,
+      "trilingual": null
     },
     "290": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5861,7 +5856,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 10,
-      "totalWords": 416
+      "totalWords": 416,
+      "trilingual": null
     },
     "291": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5878,7 +5874,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 11,
-      "totalWords": 728
+      "totalWords": 728,
+      "trilingual": null
     },
     "292": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5889,7 +5886,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 574",
-      "pdfPages": "614",
+      "pdfPages": "614–614",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 240,
       "subEntriesCount": 0,
@@ -5910,13 +5907,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 296",
-      "pdfPages": "336",
+      "pdfPages": "336–336",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 306,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 306
+      "totalWords": 306,
+      "trilingual": null
     },
     "294": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5927,13 +5925,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 575",
-      "pdfPages": "615",
+      "pdfPages": "615–615",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 60,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 60
+      "totalWords": 60,
+      "trilingual": null
     },
     "295": {
       "chunk": "cat_dalalat_naskh_part2.js",
@@ -5944,14 +5943,17 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 238",
-      "pdfPages": "278",
+      "pdfPages": "278–278",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 157,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 157
+      "totalWords": 157,
+      "trilingual": null
     },
+    "296": null,
+    "297": null,
     "298": {
       "chunk": "cat_dalalat_naskh_part2.js",
       "category": "dalalat_naskh",
@@ -6052,7 +6054,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 326",
-      "pdfPages": "366",
+      "pdfPages": "366–366",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 90,
       "subEntriesCount": 0,
@@ -6073,14 +6075,16 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1625",
-      "pdfPages": "1671",
+      "pdfPages": "1671–1671",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 94,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 94
+      "totalWords": 94,
+      "trilingual": null
     },
+    "303": null,
     "304": {
       "chunk": "cat_dalalat_naskh_part2.js",
       "category": "dalalat_naskh",
@@ -6090,48 +6094,15 @@
         "نسخ الرسم والتلاوة"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1625 ؛ ج2، ص 1626",
-      "pdfPages": "1671",
+      "printedPages": "ج2، ص 1625",
+      "pdfPages": "1671–1671",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 243,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 243
-    },
-    "425": {
-      "chunk": "cat_dalalat_naskh_part2.js",
-      "category": "dalalat_naskh",
-      "matchTier": "A",
-      "primaryTitles": [
-        "حمل المطلق على المقيّد"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 627–628",
-      "pdfPages": "667–668",
-      "primaryQuotesCount": 8,
-      "primaryWordsCount": 798,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 8,
-      "totalWords": 798
-    },
-    "426": {
-      "chunk": "cat_dalalat_naskh_part2.js",
-      "category": "dalalat_naskh",
-      "matchTier": "B",
-      "primaryTitles": [
-        "نسخ إلى بدل"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1624",
-      "pdfPages": "1670",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 195,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 2,
-      "totalWords": 195
+      "totalWords": 243,
+      "trilingual": null
     },
     "305": {
       "chunk": "cat_qiyas_jadal_part1.js",
@@ -6149,7 +6120,7 @@
       "subEntryTitles": [
         "أجزاء القياس",
         "أركان القياس",
-        "إعتراض على القياس",
+        "اعتراض على القياس",
         "إعتراضات واردة على القياس",
         "أقيسة",
         "أهلية القياس ران",
@@ -6192,7 +6163,7 @@
         "قياس في المجاز",
         "قياس في نظر الأصوليين",
         "قياس قابل كلامًا لصاحب الشريعة",
-        "قياس كلى",
+        "قياس كلي",
         "قياس المسلمين",
         "قياس المعنى",
         "قياس معنى النص",
@@ -6227,7 +6198,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 75,
-      "totalWords": 4675
+      "totalWords": 4675,
+      "trilingual": null
     },
     "307": {
       "chunk": "cat_qiyas_jadal_part1.js",
@@ -6244,7 +6216,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 52,
-      "totalWords": 2877
+      "totalWords": 2877,
+      "trilingual": null
     },
     "308": {
       "chunk": "cat_qiyas_jadal_part1.js",
@@ -6261,21 +6234,23 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 223
+      "totalWords": 223,
+      "trilingual": null
     },
     "309": {
       "chunk": "cat_qiyas_jadal_part1.js",
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "علة في القياس"
+        "علة في القياس",
+        "علة شرعية"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1007",
-      "pdfPages": "1047",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 24,
-      "subEntriesCount": 59,
+      "pdfPages": "1047–1047",
+      "primaryQuotesCount": 11,
+      "primaryWordsCount": 477,
+      "subEntriesCount": 60,
       "subEntryTitles": [
         "إبداء مناسبة العلة للحكم",
         "تعليل",
@@ -6335,10 +6310,11 @@
         "علل عقلية وشرعية",
         "علل مؤثرة",
         "علل المعانى",
-        "قول بموجب العلة"
+        "قول بموجب العلة",
+        "علة شرعية حقيقية"
       ],
-      "totalQuotes": 123,
-      "totalWords": 7485,
+      "totalQuotes": 134,
+      "totalWords": 8018,
       "trilingual": {
         "en": "Middle term",
         "fr": "Moyen terme"
@@ -6424,7 +6400,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 129
+      "totalWords": 129,
+      "trilingual": null
     },
     "314": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6441,24 +6418,28 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 186
+      "totalWords": 186,
+      "trilingual": null
     },
     "315": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "قياس الشبه"
+        "قياس الشبه",
+        "شبه"
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1202–1204",
       "pdfPages": "1248–1250",
-      "primaryQuotesCount": 13,
-      "primaryWordsCount": 880,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 13,
-      "totalWords": 880,
+      "primaryQuotesCount": 35,
+      "primaryWordsCount": 1967,
+      "subEntriesCount": 1,
+      "subEntryTitles": [
+        "شبه النص"
+      ],
+      "totalQuotes": 39,
+      "totalWords": 2356,
       "trilingual": {
         "en": "Syllogism of the similitude",
         "fr": "Syllogisme de la similitude"
@@ -6473,7 +6454,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1206",
-      "pdfPages": "1252",
+      "pdfPages": "1252–1252",
       "primaryQuotesCount": 5,
       "primaryWordsCount": 198,
       "subEntriesCount": 0,
@@ -6500,7 +6481,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 10,
-      "totalWords": 714
+      "totalWords": 714,
+      "trilingual": null
     },
     "318": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6511,13 +6493,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1197",
-      "pdfPages": "1243",
+      "pdfPages": "1243–1243",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 174,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 174
+      "totalWords": 174,
+      "trilingual": null
     },
     "319": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6528,13 +6511,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1197",
-      "pdfPages": "1243",
+      "pdfPages": "1243–1243",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 174,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 174
+      "totalWords": 174,
+      "trilingual": null
     },
     "320": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6545,13 +6529,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1206",
-      "pdfPages": "1252",
+      "pdfPages": "1252–1252",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 36,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 36
+      "totalWords": 36,
+      "trilingual": null
     },
     "321": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6568,7 +6553,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 127
+      "totalWords": 127,
+      "trilingual": null
     },
     "322": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6579,13 +6565,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1009",
-      "pdfPages": "1049",
+      "pdfPages": "1049–1049",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 14,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 14
+      "totalWords": 14,
+      "trilingual": null
     },
     "323": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6596,13 +6583,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1009",
-      "pdfPages": "1049",
+      "pdfPages": "1049–1049",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 72,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 72
+      "totalWords": 72,
+      "trilingual": null
     },
     "324": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6619,28 +6607,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 285
-    },
-    "325": {
-      "chunk": "cat_qiyas_jadal_part2.js",
-      "category": "qiyas_jadal",
-      "matchTier": "A",
-      "primaryTitles": [
-        "طرد وعكس"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 874",
-      "pdfPages": "914",
-      "primaryQuotesCount": 6,
-      "primaryWordsCount": 428,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 6,
-      "totalWords": 428,
-      "trilingual": {
-        "en": "Inherence and exclusion, all aspects",
-        "fr": "Inhérence et exclusion, tous les aspects"
-      }
+      "totalWords": 285,
+      "trilingual": null
     },
     "326": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6657,7 +6625,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 72
+      "totalWords": 72,
+      "trilingual": null
     },
     "327": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6674,28 +6643,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 15,
-      "totalWords": 1095
-    },
-    "328": {
-      "chunk": "cat_qiyas_jadal_part2.js",
-      "category": "qiyas_jadal",
-      "matchTier": "A",
-      "primaryTitles": [
-        "إجماع"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 29–55",
-      "pdfPages": "69–95",
-      "primaryQuotesCount": 212,
-      "primaryWordsCount": 12721,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 212,
-      "totalWords": 12721,
-      "trilingual": {
-        "en": "Consensus, unanimous, agreement",
-        "fr": "Consensus, unanimité, accord"
-      }
+      "totalWords": 1095,
+      "trilingual": null
     },
     "329": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6706,30 +6655,35 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1636",
-      "pdfPages": "1682",
+      "pdfPages": "1682–1682",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 23,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 23
+      "totalWords": 23,
+      "trilingual": null
     },
+    "330": null,
     "331": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "إيماء وتنبيه"
+        "إيماء وتنبيه",
+        "دلالة التنبيه",
+        "دلالة الإيماء"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 315–316",
       "pdfPages": "355–356",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 299,
+      "primaryQuotesCount": 7,
+      "primaryWordsCount": 656,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 2,
-      "totalWords": 299
+      "totalQuotes": 7,
+      "totalWords": 656,
+      "trilingual": null
     },
     "332": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6788,13 +6742,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1560",
-      "pdfPages": "1606",
+      "pdfPages": "1606–1606",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 256,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 4,
-      "totalWords": 256
+      "totalWords": 256,
+      "trilingual": null
     },
     "335": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6832,7 +6787,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 5,
-      "totalWords": 277
+      "totalWords": 277,
+      "trilingual": null
     },
     "337": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6849,7 +6805,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 7,
-      "totalWords": 430
+      "totalWords": 430,
+      "trilingual": null
     },
     "338": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6860,13 +6817,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1562",
-      "pdfPages": "1608",
+      "pdfPages": "1608–1608",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 145,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 145
+      "totalWords": 145,
+      "trilingual": null
     },
     "339": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -6878,7 +6836,7 @@
         "تحسيني"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 864–865 ؛ ج1، ص 536 ؛ ج1، ص 377–378",
+      "printedPages": "ج1، ص 864–865",
       "pdfPages": "904–905",
       "primaryQuotesCount": 9,
       "primaryWordsCount": 585,
@@ -6900,47 +6858,25 @@
         "fr": "Nécessaire"
       }
     },
-    "340": {
-      "chunk": "cat_qiyas_jadal_part2.js",
-      "category": "qiyas_jadal",
-      "matchTier": "A",
-      "primaryTitles": [
-        "شبه"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 792–794",
-      "pdfPages": "832–834",
-      "primaryQuotesCount": 22,
-      "primaryWordsCount": 1087,
-      "subEntriesCount": 1,
-      "subEntryTitles": [
-        "شبه النص"
-      ],
-      "totalQuotes": 26,
-      "totalWords": 1476,
-      "trilingual": {
-        "en": "Similitude, analogy, resemblance",
-        "fr": "Similitude, analogie, ressemblance"
-      }
-    },
     "341": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "دوران"
+        "دوران",
+        "طرد وعكس"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 717–719",
       "pdfPages": "757–759",
-      "primaryQuotesCount": 16,
-      "primaryWordsCount": 948,
+      "primaryQuotesCount": 22,
+      "primaryWordsCount": 1376,
       "subEntriesCount": 1,
       "subEntryTitles": [
         "دوران بين التخصيص والسخ وال"
       ],
-      "totalQuotes": 17,
-      "totalWords": 1060,
+      "totalQuotes": 23,
+      "totalWords": 1488,
       "trilingual": {
         "en": "Argumentation, consequence, vicious circle",
         "fr": "Argumentation, conséquence, cercle vicieux"
@@ -6997,20 +6933,21 @@
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "تنقيح المناط"
+        "تنقيح المناط",
+        "تنقيح"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 497–500",
       "pdfPages": "537–540",
-      "primaryQuotesCount": 26,
-      "primaryWordsCount": 1468,
+      "primaryQuotesCount": 28,
+      "primaryWordsCount": 1618,
       "subEntriesCount": 2,
       "subEntryTitles": [
         "تنقيح مناط الحكم",
         "مناط الحكم"
       ],
-      "totalQuotes": 33,
-      "totalWords": 1863,
+      "totalQuotes": 35,
+      "totalWords": 2013,
       "trilingual": {
         "en": "Searching for the cause, syllogism",
         "fr": "Recherche de la cause, syllogisme"
@@ -7040,6 +6977,7 @@
         "fr": "Vérification de la cause"
       }
     },
+    "346": null,
     "347": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7049,7 +6987,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 158",
-      "pdfPages": "198",
+      "pdfPages": "198–198",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 261,
       "subEntriesCount": 0,
@@ -7076,7 +7014,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 7,
-      "totalWords": 392
+      "totalWords": 392,
+      "trilingual": null
     },
     "349": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -7095,8 +7034,10 @@
         "فساد الوضع في العلل"
       ],
       "totalQuotes": 19,
-      "totalWords": 907
+      "totalWords": 907,
+      "trilingual": null
     },
+    "350": null,
     "351": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7118,6 +7059,8 @@
         "fr": "Division, répartition"
       }
     },
+    "352": null,
+    "353": null,
     "354": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7148,14 +7091,18 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1130",
-      "pdfPages": "1176",
+      "pdfPages": "1176–1176",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 21,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 21
+      "totalWords": 21,
+      "trilingual": null
     },
+    "356": null,
+    "357": null,
+    "358": null,
     "359": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7210,13 +7157,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1648",
-      "pdfPages": "1694",
+      "pdfPages": "1694–1694",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 61,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 61
+      "totalWords": 61,
+      "trilingual": null
     },
     "362": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -7238,24 +7186,27 @@
         "معارضة فى الوصف"
       ],
       "totalQuotes": 43,
-      "totalWords": 2461
+      "totalWords": 2461,
+      "trilingual": null
     },
     "363": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
       "matchTier": "B",
       "primaryTitles": [
-        "تركيب في الأصل"
+        "تركيب في الأصل",
+        "قياس المركب"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 440",
-      "pdfPages": "480",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 33,
+      "pdfPages": "480–480",
+      "primaryQuotesCount": 3,
+      "primaryWordsCount": 493,
       "subEntriesCount": 0,
       "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 33
+      "totalQuotes": 3,
+      "totalWords": 493,
+      "trilingual": null
     },
     "364": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -7272,8 +7223,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 438
+      "totalWords": 438,
+      "trilingual": null
     },
+    "365": null,
     "366": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7283,13 +7236,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1470",
-      "pdfPages": "1516",
+      "pdfPages": "1516–1516",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 143,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 143
+      "totalWords": 143,
+      "trilingual": null
     },
     "367": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -7317,18 +7271,20 @@
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "إختلاف الضابط"
+        "اختلاف الضابط"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 80",
-      "pdfPages": "120",
+      "pdfPages": "120–120",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 50,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 50
+      "totalWords": 50,
+      "trilingual": null
     },
+    "369": null,
     "370": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7395,6 +7351,8 @@
         "fr": "Polémique, dialectique"
       }
     },
+    "373": null,
+    "374": null,
     "375": {
       "chunk": "cat_qiyas_jadal_part2.js",
       "category": "qiyas_jadal",
@@ -7404,7 +7362,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 477",
-      "pdfPages": "517",
+      "pdfPages": "517–517",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 39,
       "subEntriesCount": 0,
@@ -7425,13 +7383,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 930",
-      "pdfPages": "970",
+      "pdfPages": "970–970",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 72,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 72
+      "totalWords": 72,
+      "trilingual": null
     },
     "377": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -7442,7 +7401,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 241",
-      "pdfPages": "281",
+      "pdfPages": "281–281",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 45,
       "subEntriesCount": 0,
@@ -7459,11 +7418,11 @@
       "category": "qiyas_jadal",
       "matchTier": "A",
       "primaryTitles": [
-        "إنقطاع"
+        "انقطاع"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 295",
-      "pdfPages": "335",
+      "pdfPages": "335–335",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 17,
       "subEntriesCount": 0,
@@ -7484,7 +7443,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1065",
-      "pdfPages": "1111",
+      "pdfPages": "1111–1111",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 45,
       "subEntriesCount": 0,
@@ -7526,13 +7485,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1647",
-      "pdfPages": "1693",
+      "pdfPages": "1693–1693",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 65,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 65
+      "totalWords": 65,
+      "trilingual": null
     },
     "382": {
       "chunk": "cat_qiyas_jadal_part2.js",
@@ -7549,31 +7509,15 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 124
-    },
-    "427": {
-      "chunk": "cat_qiyas_jadal_part2.js",
-      "category": "qiyas_jadal",
-      "matchTier": "B",
-      "primaryTitles": [
-        "علة مستنبطة"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 1009",
-      "pdfPages": "1049",
-      "primaryQuotesCount": 4,
-      "primaryWordsCount": 167,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 4,
-      "totalWords": 167
+      "totalWords": 124,
+      "trilingual": null
     },
     "383": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "إستدلال"
+        "استدلال"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 135–139",
@@ -7582,22 +7526,22 @@
       "primaryWordsCount": 1772,
       "subEntriesCount": 16,
       "subEntryTitles": [
-        "إستدلال باستقراء",
-        "إستدلال بإشارة النص",
-        "إستدلال بالمعنى",
-        "إستدلال بدلالة الإقتضاء",
-        "إستدلال بدلالة النص",
-        "إستدلال بعبارة النصض",
-        "إستدلال بمعيّن على عام",
-        "إستدلال بمعيّن على معيّن",
-        "إستدلال الذي ليس بقياس",
-        "إستدلال شرعي",
-        "إستدلال عقلي",
-        "إستدلال على الأحكام",
-        "إستدلال على علية الحكم",
-        "إستدلال على فساد الشيء",
-        "إستدلال مرسل",
-        "إستدلال معتبر"
+        "استدلال باستقراء",
+        "استدلال بإشارة النص",
+        "استدلال بالمعنى",
+        "استدلال بدلالة الإقتضاء",
+        "استدلال بدلالة النص",
+        "استدلال بعبارة النصض",
+        "استدلال بمعيّن على عام",
+        "استدلال بمعيّن على معيّن",
+        "استدلال الذي ليس بقياس",
+        "استدلال شرعي",
+        "استدلال عقلي",
+        "استدلال على الأحكام",
+        "استدلال على علية الحكم",
+        "استدلال على فساد الشيء",
+        "استدلال مرسل",
+        "استدلال معتبر"
       ],
       "totalQuotes": 58,
       "totalWords": 2993,
@@ -7611,7 +7555,7 @@
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "إستصحاب"
+        "استصحاب"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 143–147",
@@ -7620,23 +7564,23 @@
       "primaryWordsCount": 2062,
       "subEntriesCount": 18,
       "subEntryTitles": [
-        "إستصحاب الإباحة",
-        "إستصحاب الإجماع",
-        "إستصحاب الأصل",
-        "إستصحاب الحال",
-        "إستصحاب حال العقل",
-        "إستصحاب الحكم",
-        "إستصحاب حكم الأصل",
-        "إستصحاب الحكم الأصلي للأشياء",
+        "استصحاب الإباحة",
+        "استصحاب الإجماع",
+        "استصحاب الأصل",
+        "استصحاب الحال",
+        "استصحاب حال العقل",
+        "استصحاب الحكم",
+        "استصحاب حكم الأصل",
+        "استصحاب الحكم الأصلي للأشياء",
         "استصحاب الحكم الثابت بالإجماع",
-        "إستصحاب حكم العقل بالبراءة",
-        "إستصحاب الحكم العقلي",
-        "إستصحاب الحكم الماضي",
-        "إستصحاب الدليل",
-        "إستصحاب دليل الشرع",
-        "إستصحاب الكلي",
-        "إستصحاب ما دل الشرع على وجوده",
-        "إستصحاب الوصف",
+        "استصحاب حكم العقل بالبراءة",
+        "استصحاب الحكم العقلي",
+        "استصحاب الحكم الماضي",
+        "استصحاب الدليل",
+        "استصحاب دليل الشرع",
+        "استصحاب الكلي",
+        "استصحاب ما دل الشرع على وجوده",
+        "استصحاب الوصف",
         "مقرّمات الإستصحاب"
       ],
       "totalQuotes": 73,
@@ -7651,17 +7595,18 @@
       "category": "istidlal_ijtihad",
       "matchTier": "B",
       "primaryTitles": [
-        "إستصحاب حال الإجماع"
+        "استصحاب حال الإجماع"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 149",
-      "pdfPages": "189",
+      "pdfPages": "189–189",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 124,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 124
+      "totalWords": 124,
+      "trilingual": null
     },
     "386": {
       "chunk": "cat_istidlal_ijtihad.js",
@@ -7672,7 +7617,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 819",
-      "pdfPages": "859",
+      "pdfPages": "859–859",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 192,
       "subEntriesCount": 1,
@@ -7680,7 +7625,8 @@
         "شرائع من قبلنا"
       ],
       "totalQuotes": 5,
-      "totalWords": 578
+      "totalWords": 578,
+      "trilingual": null
     },
     "387": {
       "chunk": "cat_istidlal_ijtihad.js",
@@ -7691,7 +7637,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1154",
-      "pdfPages": "1200",
+      "pdfPages": "1200–1200",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 70,
       "subEntriesCount": 1,
@@ -7699,14 +7645,15 @@
         "مذهب الصحابى"
       ],
       "totalQuotes": 3,
-      "totalWords": 122
+      "totalWords": 122,
+      "trilingual": null
     },
     "388": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "إستحسان"
+        "استحسان"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 116–130",
@@ -7715,20 +7662,20 @@
       "primaryWordsCount": 6517,
       "subEntriesCount": 15,
       "subEntryTitles": [
-        "إستحسان الإجماع",
-        "إستحسان بالإجماع",
-        "إستحسان بالضرورة",
-        "إستحسان بالمصلحة",
-        "إستحسان ثابت بالإجماع",
-        "إستحسان ثابت بالضرورة",
-        "إستحسان ثابت بالعرف",
-        "إستحسان ثابت بالقياس الخفي",
-        "إستحسان ثابت بالمصلحة المرسلة",
-        "إستحسان ثابت بالنص",
-        "إستحسان السنّة",
-        "إستحسان الضرورة",
-        "إستحسان القياس",
-        "إستحسان قياسي",
+        "استحسان الإجماع",
+        "استحسان بالإجماع",
+        "استحسان بالضرورة",
+        "استحسان بالمصلحة",
+        "استحسان ثابت بالإجماع",
+        "استحسان ثابت بالضرورة",
+        "استحسان ثابت بالعرف",
+        "استحسان ثابت بالقياس الخفي",
+        "استحسان ثابت بالمصلحة المرسلة",
+        "استحسان ثابت بالنص",
+        "استحسان السنّة",
+        "استحسان الضرورة",
+        "استحسان القياس",
+        "استحسان قياسي",
         "قاعدة الاستحسان"
       ],
       "totalQuotes": 133,
@@ -7761,7 +7708,8 @@
         "مصلحة مرسلة"
       ],
       "totalQuotes": 68,
-      "totalWords": 4874
+      "totalWords": 4874,
+      "trilingual": null
     },
     "390": {
       "chunk": "cat_istidlal_ijtihad.js",
@@ -7782,14 +7730,15 @@
         "قاعدة الذرائع"
       ],
       "totalQuotes": 23,
-      "totalWords": 1843
+      "totalWords": 1843,
+      "trilingual": null
     },
     "391": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "إستقراء"
+        "استقراء"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 159–160",
@@ -7810,28 +7759,29 @@
       "category": "istidlal_ijtihad",
       "matchTier": "B",
       "primaryTitles": [
-        "إستقراء بالجزئي على الكلي"
+        "استقراء بالجزئي على الكلي"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 160",
-      "pdfPages": "200",
+      "pdfPages": "200–200",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 105,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 105
+      "totalWords": 105,
+      "trilingual": null
     },
     "393": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "matchTier": "B",
       "primaryTitles": [
-        "إستقراء فقهي"
+        "استقراء فقهي"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 161",
-      "pdfPages": "201",
+      "pdfPages": "201–201",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 136,
       "subEntriesCount": 0,
@@ -7852,7 +7802,7 @@
         "عادة وعرف"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 406–407 ؛ ج1، ص 891",
+      "printedPages": "ج1، ص 406–407",
       "pdfPages": "446–447",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 372,
@@ -7865,7 +7815,8 @@
         "عرف قولي ادن"
       ],
       "totalQuotes": 30,
-      "totalWords": 2062
+      "totalWords": 2062,
+      "trilingual": null
     },
     "395": {
       "chunk": "cat_istidlal_ijtihad.js",
@@ -7876,21 +7827,22 @@
         "عرف عام وخاص"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 936–937 ؛ ج1، ص 937–938",
+      "printedPages": "ج1، ص 936–937",
       "pdfPages": "976–977",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 316,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 6,
-      "totalWords": 316
+      "totalWords": 316,
+      "trilingual": null
     },
     "396": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "إجتهاد"
+        "اجتهاد"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 9–23",
@@ -7899,18 +7851,18 @@
       "primaryWordsCount": 6350,
       "subEntriesCount": 14,
       "subEntryTitles": [
-        "إجتهاد استصلاحي",
-        "إجتهاد بالرأي",
-        "إجتهاد بالرأي في النص",
-        "إجتهاد بالرأي في نطاق النص",
-        "إجتهاد بعد النبي",
-        "إجتهاد بياني",
-        "إجتهاد الرأي",
-        "إجتهاد فى الإستنباط من الألفاظ",
-        "إجتهاد قياسي",
-        "إجتهاد لا ينقض باجتهاد",
-        "إجتهاد لا ينقض بمثله",
-        "إجتهاد واقع في الشريعة",
+        "اجتهاد استصلاحي",
+        "اجتهاد بالرأي",
+        "اجتهاد بالرأي في النص",
+        "اجتهاد بالرأي في نطاق النص",
+        "اجتهاد بعد النبي",
+        "اجتهاد بياني",
+        "اجتهاد الرأي",
+        "اجتهاد فى الإستنباط من الألفاظ",
+        "اجتهاد قياسي",
+        "اجتهاد لا ينقض باجتهاد",
+        "اجتهاد لا ينقض بمثله",
+        "اجتهاد واقع في الشريعة",
         "أهل الاجتهاد",
         "مطلوب بالاجتهاد"
       ],
@@ -7930,8 +7882,8 @@
         "مجتهد"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1364 ؛ ج2، ص 1359–1363",
-      "pdfPages": "1410",
+      "printedPages": "ج2، ص 1364",
+      "pdfPages": "1410–1410",
       "primaryQuotesCount": 37,
       "primaryWordsCount": 2076,
       "subEntriesCount": 11,
@@ -7964,7 +7916,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1364",
-      "pdfPages": "1410",
+      "pdfPages": "1410–1410",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 30,
       "subEntriesCount": 1,
@@ -7972,8 +7924,14 @@
         "مجتهدون منتسبون"
       ],
       "totalQuotes": 2,
-      "totalWords": 92
+      "totalWords": 92,
+      "trilingual": null
     },
+    "399": null,
+    "400": null,
+    "401": null,
+    "402": null,
+    "403": null,
     "404": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
@@ -8007,7 +7965,7 @@
         "إفتاء"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1072–1073 ؛ ج1، ص 221",
+      "printedPages": "ج2، ص 1072–1073",
       "pdfPages": "1118–1119",
       "primaryQuotesCount": 5,
       "primaryWordsCount": 323,
@@ -8035,7 +7993,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 20,
-      "totalWords": 1033
+      "totalWords": 1033,
+      "trilingual": null
     },
     "407": {
       "chunk": "cat_istidlal_ijtihad.js",
@@ -8046,7 +8005,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1413",
-      "pdfPages": "1459",
+      "pdfPages": "1459–1459",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 24,
       "subEntriesCount": 0,
@@ -8058,6 +8017,7 @@
         "fr": "Celui qui émet des opinions légales"
       }
     },
+    "408": null,
     "409": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
@@ -8108,7 +8068,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 450",
-      "pdfPages": "490",
+      "pdfPages": "490–490",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 181,
       "subEntriesCount": 0,
@@ -8129,7 +8089,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 521",
-      "pdfPages": "561",
+      "pdfPages": "561–561",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 89,
       "subEntriesCount": 0,
@@ -8156,24 +8116,26 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 13,
-      "totalWords": 577
+      "totalWords": 577,
+      "trilingual": null
     },
     "413": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "matchTier": "B",
       "primaryTitles": [
-        "إحتمال يوجب التوقف"
+        "احتمال يوجب التوقف"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 65",
-      "pdfPages": "105",
+      "pdfPages": "105–105",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 309,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 309
+      "totalWords": 309,
+      "trilingual": null
     },
     "414": {
       "chunk": "cat_istidlal_ijtihad.js",
@@ -8219,29 +8181,188 @@
         "fr": "Préférence, donner un surplus, probabilité"
       }
     },
+    "415": null,
+    "416": null,
+    "417": null,
+    "418": {
+      "chunk": "cat_muqaddimat.js",
+      "category": "muqaddimat",
+      "matchTier": "A",
+      "primaryTitles": [
+        "أمارة"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 252–256",
+      "pdfPages": "292–296",
+      "primaryQuotesCount": 32,
+      "primaryWordsCount": 2052,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 32,
+      "totalWords": 2052,
+      "trilingual": {
+        "en": "Sign",
+        "fr": "Signe"
+      }
+    },
+    "419": {
+      "chunk": "cat_ahkam_taklif_part2.js",
+      "category": "ahkam_taklif",
+      "matchTier": "B",
+      "primaryTitles": [
+        "أشياء قبل ورود الشرع",
+        "إباحة أصلية"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 188",
+      "pdfPages": "228–228",
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 67,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 2,
+      "totalWords": 67,
+      "trilingual": null
+    },
+    "420": {
+      "chunk": "cat_ahkam_taklif_part2.js",
+      "category": "ahkam_taklif",
+      "matchTier": "A",
+      "primaryTitles": [
+        "تكليف بالمحال"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 491",
+      "pdfPages": "531–531",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 38,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 38,
+      "trilingual": null
+    },
+    "421": {
+      "chunk": "cat_adillah_muttafaq.js",
+      "category": "adillah_muttafaq",
+      "matchTier": "A",
+      "primaryTitles": [
+        "إجماع أهل المدينة"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 56",
+      "pdfPages": "96–96",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 12,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 12,
+      "trilingual": null
+    },
+    "422": null,
+    "423": {
+      "chunk": "cat_amr_nahy.js",
+      "category": "amr_nahy",
+      "matchTier": "A",
+      "primaryTitles": [
+        "أمر بعد الحظر"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 280",
+      "pdfPages": "320–320",
+      "primaryQuotesCount": 1,
+      "primaryWordsCount": 29,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 1,
+      "totalWords": 29,
+      "trilingual": null
+    },
+    "424": null,
+    "425": {
+      "chunk": "cat_dalalat_naskh_part2.js",
+      "category": "dalalat_naskh",
+      "matchTier": "A",
+      "primaryTitles": [
+        "حمل المطلق على المقيّد"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 627–628",
+      "pdfPages": "667–668",
+      "primaryQuotesCount": 8,
+      "primaryWordsCount": 798,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 8,
+      "totalWords": 798,
+      "trilingual": null
+    },
+    "426": {
+      "chunk": "cat_dalalat_naskh_part2.js",
+      "category": "dalalat_naskh",
+      "matchTier": "B",
+      "primaryTitles": [
+        "نسخ إلى بدل"
+      ],
+      "volume": 2,
+      "printedPages": "ج2، ص 1624",
+      "pdfPages": "1670–1670",
+      "primaryQuotesCount": 2,
+      "primaryWordsCount": 195,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 2,
+      "totalWords": 195,
+      "trilingual": null
+    },
+    "427": {
+      "chunk": "cat_qiyas_jadal_part2.js",
+      "category": "qiyas_jadal",
+      "matchTier": "B",
+      "primaryTitles": [
+        "علة مستنبطة"
+      ],
+      "volume": 1,
+      "printedPages": "ج1، ص 1009",
+      "pdfPages": "1049–1049",
+      "primaryQuotesCount": 4,
+      "primaryWordsCount": 167,
+      "subEntriesCount": 0,
+      "subEntryTitles": [],
+      "totalQuotes": 4,
+      "totalWords": 167,
+      "trilingual": null
+    },
+    "428": null,
     "429": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
       "matchTier": "A",
       "primaryTitles": [
-        "إستصحاب العدم الأصلي"
+        "استصحاب العدم الأصلي"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 151",
-      "pdfPages": "191",
+      "pdfPages": "191–191",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 43,
       "subEntriesCount": 5,
       "subEntryTitles": [
         "إباحة أصلية",
-        "إستصحاب البراءة الأصلية",
-        "إستصحاب العدم أو البراءة",
+        "استصحاب البراءة الأصلية",
+        "استصحاب العدم أو البراءة",
         "أصالة البراءة",
         "براءة الذمة"
       ],
       "totalQuotes": 6,
-      "totalWords": 416
+      "totalWords": 416,
+      "trilingual": null
     },
+    "430": null,
+    "431": null,
+    "432": null,
+    "433": null,
     "434": {
       "chunk": "cat_istidlal_ijtihad.js",
       "category": "istidlal_ijtihad",
@@ -8251,14 +8372,15 @@
         "ترجيح بين حدود سمعية"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 437–438 ؛ ج1، ص 438",
+      "printedPages": "ج1، ص 437–438",
       "pdfPages": "477–478",
       "primaryQuotesCount": 4,
       "primaryWordsCount": 464,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 4,
-      "totalWords": 464
+      "totalWords": 464,
+      "trilingual": null
     },
     "435": {
       "chunk": "cat_istidlal_ijtihad.js",
@@ -8269,14 +8391,16 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 438",
-      "pdfPages": "478",
+      "pdfPages": "478–478",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 260,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 260
+      "totalWords": 260,
+      "trilingual": null
     },
+    "436": null,
     "437": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8286,13 +8410,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1510",
-      "pdfPages": "1556",
+      "pdfPages": "1556–1556",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 113,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 113
+      "totalWords": 113,
+      "trilingual": null
     },
     "438": {
       "chunk": "cat_appendix_shared.js",
@@ -8303,20 +8428,21 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1517",
-      "pdfPages": "1563",
+      "pdfPages": "1563–1563",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 92,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 92
+      "totalWords": 92,
+      "trilingual": null
     },
     "439": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
       "matchTier": "A",
       "primaryTitles": [
-        "إتباع"
+        "اتباع"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 6–7",
@@ -8337,28 +8463,32 @@
       "category": "appendix_shared",
       "matchTier": "A",
       "primaryTitles": [
-        "إجتهاد تام"
+        "اجتهاد تام"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 26",
-      "pdfPages": "66",
+      "pdfPages": "66–66",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 41,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 41
+      "totalWords": 41,
+      "trilingual": null
     },
+    "441": null,
+    "442": null,
+    "443": null,
     "444": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
       "matchTier": "A",
       "primaryTitles": [
-        "إحتياط"
+        "احتياط"
       ],
       "volume": 1,
       "printedPages": "ج1، ص 66",
-      "pdfPages": "106",
+      "pdfPages": "106–106",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 77,
       "subEntriesCount": 1,
@@ -8381,7 +8511,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 66",
-      "pdfPages": "106",
+      "pdfPages": "106–106",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 32,
       "subEntriesCount": 0,
@@ -8393,6 +8523,7 @@
         "fr": "Charité, obligeance"
       }
     },
+    "446": null,
     "447": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8402,7 +8533,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 174",
-      "pdfPages": "214",
+      "pdfPages": "214–214",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 13,
       "subEntriesCount": 0,
@@ -8414,6 +8545,7 @@
         "fr": "Nom"
       }
     },
+    "448": null,
     "449": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8444,13 +8576,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 303",
-      "pdfPages": "343",
+      "pdfPages": "343–343",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 272,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 272
+      "totalWords": 272,
+      "trilingual": null
     },
     "451": {
       "chunk": "cat_appendix_shared.js",
@@ -8462,8 +8595,8 @@
         "آية علامة"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 313 ؛ ج1، ص 313 ؛ ج1، ص 313",
-      "pdfPages": "353",
+      "printedPages": "ج1، ص 313",
+      "pdfPages": "353–353",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 153,
       "subEntriesCount": 0,
@@ -8475,27 +8608,6 @@
         "fr": "Signe"
       }
     },
-    "452": {
-      "chunk": "cat_appendix_shared.js",
-      "category": "appendix_shared",
-      "matchTier": "A",
-      "primaryTitles": [
-        "تنقيح"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 497",
-      "pdfPages": "537",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 150,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 2,
-      "totalWords": 150,
-      "trilingual": {
-        "en": "Concision (with clarification)",
-        "fr": "Concision (dun discours)"
-      }
-    },
     "453": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8505,13 +8617,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 444",
-      "pdfPages": "484",
+      "pdfPages": "484–484",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 40,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 40
+      "totalWords": 40,
+      "trilingual": null
     },
     "454": {
       "chunk": "cat_appendix_shared.js",
@@ -8566,13 +8679,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 63",
-      "pdfPages": "103",
+      "pdfPages": "103–103",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 128,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 128
+      "totalWords": 128,
+      "trilingual": null
     },
     "457": {
       "chunk": "cat_appendix_shared.js",
@@ -8591,7 +8705,8 @@
         "أحكام تكليفية"
       ],
       "totalQuotes": 5,
-      "totalWords": 308
+      "totalWords": 308,
+      "trilingual": null
     },
     "458": {
       "chunk": "cat_appendix_shared.js",
@@ -8608,8 +8723,10 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 9,
-      "totalWords": 625
+      "totalWords": 625,
+      "trilingual": null
     },
+    "459": null,
     "460": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8619,13 +8736,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 772",
-      "pdfPages": "812",
+      "pdfPages": "812–812",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 93,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 93
+      "totalWords": 93,
+      "trilingual": null
     },
     "461": {
       "chunk": "cat_appendix_shared.js",
@@ -8648,6 +8766,7 @@
         "fr": "Stupidité, sottise, insolence"
       }
     },
+    "462": null,
     "463": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8657,13 +8776,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 785",
-      "pdfPages": "825",
+      "pdfPages": "825–825",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 98,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 98
+      "totalWords": 98,
+      "trilingual": null
     },
     "464": {
       "chunk": "cat_appendix_shared.js",
@@ -8674,14 +8794,19 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 785",
-      "pdfPages": "825",
+      "pdfPages": "825–825",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 98,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 98
+      "totalWords": 98,
+      "trilingual": null
     },
+    "465": null,
+    "467": null,
+    "468": null,
+    "469": null,
     "470": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8697,8 +8822,11 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 7,
-      "totalWords": 353
+      "totalWords": 353,
+      "trilingual": null
     },
+    "471": null,
+    "472": null,
     "473": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8709,15 +8837,17 @@
         "عدم التأثير في الوصف"
       ],
       "volume": 1,
-      "printedPages": "ج1، ص 930 ؛ ج1، ص 930 ؛ ج1، ص 930",
-      "pdfPages": "970",
+      "printedPages": "ج1، ص 930",
+      "pdfPages": "970–970",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 188,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 188
+      "totalWords": 188,
+      "trilingual": null
     },
+    "474": null,
     "475": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8727,7 +8857,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 944",
-      "pdfPages": "984",
+      "pdfPages": "984–984",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 27,
       "subEntriesCount": 0,
@@ -8739,25 +8869,7 @@
         "fr": "Excédent"
       }
     },
-    "476": {
-      "chunk": "cat_appendix_shared.js",
-      "category": "appendix_shared",
-      "matchTier": "A",
-      "primaryTitles": [
-        "علة شرعية"
-      ],
-      "volume": 1,
-      "printedPages": "ج1، ص 1005–1006",
-      "pdfPages": "1045–1046",
-      "primaryQuotesCount": 10,
-      "primaryWordsCount": 453,
-      "subEntriesCount": 1,
-      "subEntryTitles": [
-        "علة شرعية حقيقية"
-      ],
-      "totalQuotes": 11,
-      "totalWords": 533
-    },
+    "477": null,
     "478": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8767,13 +8879,14 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1011",
-      "pdfPages": "1051",
+      "pdfPages": "1051–1051",
       "primaryQuotesCount": 2,
       "primaryWordsCount": 89,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 89
+      "totalWords": 89,
+      "trilingual": null
     },
     "479": {
       "chunk": "cat_appendix_shared.js",
@@ -8784,7 +8897,7 @@
       ],
       "volume": 1,
       "printedPages": "ج1، ص 1059",
-      "pdfPages": "1099",
+      "pdfPages": "1099–1099",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 73,
       "subEntriesCount": 1,
@@ -8792,7 +8905,8 @@
         "عوارض مكتسبة"
       ],
       "totalQuotes": 2,
-      "totalWords": 107
+      "totalWords": 107,
+      "trilingual": null
     },
     "480": {
       "chunk": "cat_appendix_shared.js",
@@ -8815,23 +8929,9 @@
         "fr": "Pouvoir, libre arbitre, capacité"
       }
     },
-    "481": {
-      "chunk": "cat_appendix_shared.js",
-      "category": "appendix_shared",
-      "matchTier": "A",
-      "primaryTitles": [
-        "قياس المركب"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1215–1216",
-      "pdfPages": "1261–1262",
-      "primaryQuotesCount": 2,
-      "primaryWordsCount": 460,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 2,
-      "totalWords": 460
-    },
+    "482": null,
+    "483": null,
+    "484": null,
     "485": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8841,13 +8941,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1307",
-      "pdfPages": "1353",
+      "pdfPages": "1353–1353",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 31,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 31
+      "totalWords": 31,
+      "trilingual": null
     },
     "486": {
       "chunk": "cat_appendix_shared.js",
@@ -8858,7 +8959,7 @@
         "محرّم لغيره"
       ],
       "volume": 2,
-      "printedPages": "ج2، ص 1377–1378 ؛ ج2، ص 1378",
+      "printedPages": "ج2، ص 1377–1378",
       "pdfPages": "1423–1424",
       "primaryQuotesCount": 6,
       "primaryWordsCount": 335,
@@ -8880,7 +8981,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1393",
-      "pdfPages": "1439",
+      "pdfPages": "1439–1439",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 13,
       "subEntriesCount": 0,
@@ -8892,6 +8993,7 @@
         "fr": "Signifié"
       }
     },
+    "488": null,
     "489": {
       "chunk": "cat_appendix_shared.js",
       "category": "appendix_shared",
@@ -8928,7 +9030,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 2,
-      "totalWords": 63
+      "totalWords": 63,
+      "trilingual": null
     },
     "491": {
       "chunk": "cat_appendix_shared.js",
@@ -8945,7 +9048,8 @@
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 3,
-      "totalWords": 138
+      "totalWords": 138,
+      "trilingual": null
     },
     "492": {
       "chunk": "cat_appendix_shared.js",
@@ -8956,34 +9060,13 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1542",
-      "pdfPages": "1588",
+      "pdfPages": "1588–1588",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 54,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
       "totalWords": 54,
-      "trilingual": {
-        "en": "Forbidden but originaly legal",
-        "fr": "Interdit bien que légal 4 Porigine"
-      }
-    },
-    "493": {
-      "chunk": "cat_appendix_shared.js",
-      "category": "appendix_shared",
-      "matchTier": "B",
-      "primaryTitles": [
-        "مكروه تنزيهًا"
-      ],
-      "volume": 2,
-      "printedPages": "ج2، ص 1542",
-      "pdfPages": "1588",
-      "primaryQuotesCount": 1,
-      "primaryWordsCount": 45,
-      "subEntriesCount": 0,
-      "subEntryTitles": [],
-      "totalQuotes": 1,
-      "totalWords": 45,
       "trilingual": {
         "en": "Forbidden but originaly legal",
         "fr": "Interdit bien que légal 4 Porigine"
@@ -8998,7 +9081,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1586",
-      "pdfPages": "1632",
+      "pdfPages": "1632–1632",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 35,
       "subEntriesCount": 0,
@@ -9019,7 +9102,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1641",
-      "pdfPages": "1687",
+      "pdfPages": "1687–1687",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 118,
       "subEntriesCount": 0,
@@ -9040,7 +9123,7 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1676",
-      "pdfPages": "1722",
+      "pdfPages": "1722–1722",
       "primaryQuotesCount": 3,
       "primaryWordsCount": 210,
       "subEntriesCount": 0,
@@ -9061,13 +9144,14 @@
       ],
       "volume": 2,
       "printedPages": "ج2، ص 1691",
-      "pdfPages": "1737",
+      "pdfPages": "1737–1737",
       "primaryQuotesCount": 1,
       "primaryWordsCount": 72,
       "subEntriesCount": 0,
       "subEntryTitles": [],
       "totalQuotes": 1,
-      "totalWords": 72
+      "totalWords": 72,
+      "trilingual": null
     },
     "498": {
       "chunk": "cat_appendix_shared.js",

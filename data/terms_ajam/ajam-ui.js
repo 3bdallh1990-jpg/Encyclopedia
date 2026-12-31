@@ -8,75 +8,80 @@
   const INITIAL_QUOTES_LIMIT = 40;
 
   // OCR-resilient aliases mapping common OCR garbles in printed citations back to canonical sigla codes
+  // NOTE: Canonical codes in sigla.json are ALWAYS checked first so no authentic code is ever shadowed.
   const AUTHOR_OCR_ALIASES = {
-    'شف': 'شف', 'شفاء': 'شف', 'إشف': 'شف', 'لشف': 'شف',
-    'شش': 'شش', 'فش': 'شش', 'لشش': 'شش',
-    'كل': 'كل', 'ذكل': 'كل',
-    'جص': 'جص', 'لجص': 'جص', 'جضص': 'جص', 'جصس': 'جص',
-    'بص': 'بص', 'لبص': 'بص',
-    'حز': 'حز', 'حن': 'حز', 'لحز': 'حز',
-    'بج': 'بج', 'لبج': 'بج',
-    'شي': 'شي', 'لشي': 'شي',
-    'جون': 'جون', 'زجون': 'جون', 'جرن': 'جون',
-    'سر': 'سر', 'لسر': 'سر',
-    'غز': 'غز', 'غن': 'غز', 'لغز': 'غز',
-    'كلو': 'كلو', 'كلئ': 'كلو', 'لكلو': 'كلو',
-    'رز': 'رز', 'لرز': 'رز', 'زن': 'رز', 'ذرن': 'رز',
-    'قد': 'قد', 'لقد': 'قد',
-    'أمد': 'أمد', 'امد': 'أمد',
-    'حا': 'حا', 'حاء': 'حا',
-    'رم': 'رم', 'لرم': 'رم',
-    'قر': 'قر', 'لقر': 'قر',
-    'دق': 'دق', 'لدق': 'دق',
-    'نس': 'نس', 'لنس': 'نس',
-    'تي': 'تي', 'لتي': 'تي',
-    'بخ': 'بخ', 'بيخ': 'بخ', 'لبخ': 'بخ',
-    'جو': 'جو', 'لجو': 'جو',
-    'سب': 'سب', 'لسب': 'سب',
-    'اس': 'اس', 'أس': 'اس', 'إس': 'اس',
-    'نج': 'نج', 'ني': 'نج',
-    'شط': 'شط', 'لشط': 'شط',
-    'تف': 'تف', 'تفاء': 'تف',
-    'زر': 'زر', 'لزر': 'زر',
-    'أم': 'أم', 'ام': 'أم',
-    'مل': 'مل', 'لمل': 'مل',
-    'سي': 'سي', 'لسي': 'سي',
-    'بد': 'بد', 'بذ': 'بد',
-    'نص': 'نص', 'لنص': 'نص',
-    'با': 'با', 'باء': 'با',
-    'شو': 'شو', 'لشو': 'شو',
-    'عا': 'عا', 'عاء': 'عا',
-    'صد': 'صد', 'صده': 'صد',
-    'سو': 'سو', 'لسو': 'سو',
-    'خل': 'خل', 'دخل': 'خل',
-    'زه': 'زه', 'زى': 'زه',
-    'برد': 'برد', 'لبرد': 'برد',
-    'زرق': 'زرق', 'لزرق': 'زرق',
-    'دري': 'دري', 'لدري': 'دري',
-    'دوا': 'دوا', 'لدوا': 'دوا',
-    'مظ': 'مظ', 'مظا': 'مظ', 'لمظ': 'مظ',
-    'شل': 'شل', 'لشل': 'شل',
-    'عج': 'عج', 'لعج': 'عج',
-    'ما': 'ما', 'ماء': 'ما',
-    'ح': 'ح', 'وح': 'ح', 'نح': 'ح', 'رح': 'ح'
+    'شف': 'شف', 'شفاء': 'شف', 'إشف': 'شف', 'لشف': 'شف', 'دشف': 'شف', 'اشف': 'شف', 'ذشف': 'شف',
+    'شش': 'شش', 'فش': 'شش', 'لشش': 'شش', 'دشش': 'شش', 'اشش': 'شش', 'ذشش': 'شش',
+    'كل': 'كل', 'ذكل': 'كل', 'لكل': 'كل', 'دكل': 'كل', 'اكل': 'كل',
+    'جص': 'جص', 'لجص': 'جص', 'جضص': 'جص', 'جصس': 'جص', 'جصضص': 'جص', 'لجضص': 'جص', 'اجص': 'جص', 'دجص': 'جص', 'ذجص': 'جص',
+    'بص': 'بص', 'لبص': 'بص', 'دبص': 'بص', 'ابص': 'بص', 'ذبص': 'بص',
+    'حز': 'حز', 'لحز': 'حز', 'احز': 'حز', 'دحز': 'حز', 'حزن': 'حز', 'ذحز': 'حز',
+    'بج': 'بج', 'لبج': 'بج', 'دبج': 'بج', 'ابج': 'بج', 'ذبج': 'بج',
+    'شي': 'شي', 'لشي': 'شي', 'دشي': 'شي', 'اشي': 'شي', 'ذشي': 'شي',
+    'جون': 'جون', 'زجون': 'جون', 'جرن': 'جون', 'دجون': 'جون', 'اجون': 'جون', 'لجون': 'جون', 'ذجون': 'جون',
+    'سر': 'سر', 'لسر': 'سر', 'دسر': 'سر', 'اسر': 'سر', 'ذسر': 'سر',
+    'غز': 'غز', 'غن': 'غز', 'لغز': 'غز', 'غزن': 'غز', 'اغز': 'غز', 'دغز': 'غز', 'غرز': 'غز', 'ذغز': 'غز',
+    'كلو': 'كلو', 'كلئ': 'كلو', 'لكلو': 'كلو', 'كلىو': 'كلو', 'كلؤ': 'كلو', 'اكلو': 'كلو', 'دكلو': 'كلو', 'ذكلو': 'كلو',
+    'رز': 'رز', 'لرز': 'رز', 'زن': 'رز', 'ذرن': 'رز', 'درز': 'رز', 'ارز': 'رز', 'ذرز': 'رز',
+    'قد': 'قد', 'لقد': 'قد', 'دقد': 'قد', 'اقد': 'قد', 'ذقد': 'قد',
+    'أمد': 'أمد', 'امد': 'أمد', 'دامد': 'أمد', 'دأمد': 'أمد', 'اأمد': 'أمد', 'لأمد': 'أمد', 'لامد': 'أمد',
+    'حا': 'حا', 'حاء': 'حا', 'دحا': 'حا', 'احا': 'حا', 'لحا': 'حا', 'ذحا': 'حا',
+    'رم': 'رم', 'لرم': 'رم', 'درم': 'رم', 'ارم': 'رم', 'ذرم': 'رم',
+    'قر': 'قر', 'لقر': 'قر', 'دقر': 'قر', 'اقر': 'قر', 'ذقر': 'قر',
+    'دق': 'دق', 'لدق': 'دق', 'ددق': 'دق', 'ادق': 'دق', 'ذدق': 'دق',
+    'نس': 'نس', 'لنس': 'نس', 'دنس': 'نس', 'انس': 'نس', 'ذنس': 'نس',
+    'تي': 'تي', 'لتي': 'تي', 'دتي': 'تي', 'اتي': 'تي', 'ذتي': 'تي',
+    'بخ': 'بخ', 'بيخ': 'بخ', 'لبخ': 'بخ', 'دبخ': 'بخ', 'ابخ': 'بخ', 'ذبخ': 'بخ',
+    'جو': 'جو', 'لجو': 'جو', 'دجو': 'جو', 'اجو': 'جو', 'ذجو': 'جو',
+    'سب': 'سب', 'لسب': 'سب', 'دسب': 'سب', 'اسب': 'سب', 'ذسب': 'سب', 'صب': 'سب',
+    'اس': 'اس', 'أس': 'اس', 'إس': 'اس', 'داس': 'اس', 'ااس': 'اس', 'ذاس': 'اس', 'لاس': 'اس',
+    'نج': 'نج', 'ني': 'نج', 'دنج': 'نج', 'انج': 'نج', 'ذنج': 'نج', 'لنج': 'نج',
+    'شط': 'شط', 'لشط': 'شط', 'دشط': 'شط', 'اشط': 'شط', 'ذشط': 'شط', 'شطاء': 'شط',
+    'تف': 'تف', 'تفاء': 'تف', 'دتف': 'تف', 'اتف': 'تف', 'لتف': 'تف', 'ذتف': 'تف',
+    'زر': 'زر', 'لزر': 'زر', 'دزر': 'زر', 'ازر': 'زر', 'ذزر': 'زر', 'زره': 'زر', 'الزره': 'زر',
+    'أم': 'أم', 'ام': 'أم', 'دأم': 'أم', 'دام': 'أم', 'لام': 'أم', 'لأم': 'أم', 'ذأم': 'أم',
+    'مل': 'مل', 'لمل': 'مل', 'دمل': 'مل', 'امل': 'مل', 'ذمل': 'مل',
+    'سي': 'سي', 'لسي': 'سي', 'دسي': 'سي', 'اسي': 'سي', 'ذسي': 'سي',
+    'بد': 'بد', 'بذ': 'بد', 'دبد': 'بد', 'ابد': 'بد', 'لبد': 'بد', 'ذبد': 'بد',
+    'نص': 'نص', 'لنص': 'نص', 'دنص': 'نص', 'انص': 'نص', 'ذنص': 'نص',
+    'با': 'با', 'باء': 'با', 'دبا': 'با', 'ابا': 'با', 'لبا': 'با', 'ذبا': 'با',
+    'شو': 'شو', 'لشو': 'شو', 'دشو': 'شو', 'اشو': 'شو', 'ذشو': 'شو', 'الشو': 'شو',
+    'عا': 'عا', 'عاء': 'عا', 'دعا': 'عا', 'اعا': 'عا', 'لعا': 'عا', 'ذعا': 'عا',
+    'صد': 'صد', 'صده': 'صد', 'دصد': 'صد', 'اصد': 'صد', 'لصد': 'صد', 'ذصد': 'صد', 'نصد': 'صد', 'مد': 'صد',
+    'سو': 'سو', 'لسو': 'سو', 'دسو': 'سو', 'اسو': 'سو', 'ذسو': 'سو',
+    'خل': 'خل', 'دخل': 'خل', 'اخل': 'خل', 'ذخل': 'خل',
+    'زه': 'زه', 'زى': 'زه', 'دزه': 'زه', 'ازه': 'زه', 'لزه': 'زه', 'ذزه': 'زه', 'زف': 'زه', 'زء': 'زه', 'لز': 'زه',
+    'برد': 'برد', 'لبرد': 'برد', 'دبرد': 'برد', 'ابرد': 'برد', 'ذبرد': 'برد',
+    'زرق': 'زرق', 'لزرق': 'زرق', 'دزرق': 'زرق', 'ازرق': 'زرق', 'ذزرق': 'زرق',
+    'دري': 'دري', 'لدري': 'دري', 'ددري': 'دري', 'ادري': 'دري',
+    'دوا': 'دوا', 'لدوا': 'دوا', 'ددوا': 'دوا', 'ادوا': 'دوا',
+    'مظ': 'مظ', 'مظا': 'مظ', 'لمظ': 'مظ', 'دمظ': 'مظ', 'امظ': 'مظ', 'ذمظ': 'مظ', 'نظ': 'مظ', 'لظ': 'مظ',
+    'شل': 'شل', 'لشل': 'شل', 'دشل': 'شل', 'اشل': 'شل', 'ذشل': 'شل', 'نشل': 'شل',
+    'عج': 'عج', 'لعج': 'عج', 'دعج': 'عج', 'اعج': 'عج', 'ذعج': 'عج',
+    'ما': 'ما', 'ماء': 'ما', 'دما': 'ما', 'اما': 'ما', 'لما': 'ما', 'ذما': 'ما',
+    'حن': 'حن', 'دحن': 'حن', 'احن': 'حن', 'لحن': 'حن', 'ذحن': 'حن',
+    'ح': 'ح', 'وح': 'ح', 'نح': 'ح', 'رح': 'ح', 'دح': 'ح', 'اح': 'ح', 'لح': 'ح', 'ذح': 'ح',
+    'أمدى': 'أمد', 'امدى': 'أمد', 'شى': 'شي', 'نشطاء': 'شط', 'لقط': 'شط', 'شغش': 'شش', 'قش': 'شش'
   };
 
+  // Canonical book codes ('من' المنخول، 'مهس' نهاية السول، 'جه' كتاب الاجتهاد) MUST NOT be shadowed here.
   const BOOK_OCR_ALIASES = {
     'رس': 'رس', 'رسع': 'رس',
-    'ششا': 'ششا', 'ششاء': 'ششا',
-    'كف': 'كف',
-    'فص': 'فص', 'قفص': 'فص', 'قص': 'فص', 'فصش': 'فص', 'فصض': 'فص', 'قفصت': 'فص',
+    'ششا': 'ششا', 'ششاء': 'ششا', 'غششا': 'ششا', 'خشا': 'ششا', 'خشاء': 'ششا',
+    'كف': 'كف', 'كقا': 'كف', 'كفف': 'كف', 'كنا': 'كف',
+    'فص': 'فص', 'قفص': 'فص', 'قص': 'فص', 'فصش': 'فص', 'فصض': 'فص', 'فصص': 'فص', 'قفصت': 'فص', 'فقضصضش': 'فص',
     'مع': 'مع',
     'حكا': 'حكا', 'حكالاء': 'حكا', 'حكات': 'حكا',
     'حكف': 'حكف',
     'تبص': 'تبص', 'تبضص': 'تبص', 'لمع': 'لمع', 'جا': 'جا', 'جاء': 'جا',
-    'جهك': 'جهك', 'جهكث': 'جهك', 'جه': 'جهك',
+    'جهك': 'جهك', 'جهكث': 'جهك',
     'صوس': 'صوس',
-    'مس': 'مس', 'من': 'مس',
+    'مس': 'مس',
+    'من': 'من',
     'تم': 'تم',
     'مح': 'مح', 'أمح': 'مح',
     'روض': 'روض',
-    'حكم': 'حكم',
+    'حكم': 'حكم', 'حكر': 'حكم',
     'تلو': 'تلو', 'تلوت': 'تلو',
     'تحص': 'تحص',
     'نقح': 'نقح',
@@ -87,12 +92,14 @@
     'قعد': 'قعد', 'تعد': 'قعد',
     'علم': 'علم', 'علمة': 'علم',
     'عطر': 'عطر',
-    'مهد': 'مهد', 'مهذ': 'مهد', 'مهس': 'مهد',
+    'مهد': 'مهد', 'مهذ': 'مهد', 'ميد': 'مهد',
+    'مهس': 'مهس',
+    'جه': 'جه',
     'نظر': 'نظر', 'نظ': 'نظر',
-    'وفق': 'وفق', 'فقت': 'وفق', 'عصم': 'عصم',
+    'وفق': 'وفق', 'فقت': 'وفق', 'وفقت': 'وفق', 'وفئ': 'وفق', 'رفقت': 'وفق', 'عصم': 'عصم',
     'وضح': 'وضح', 'نهي': 'نهي',
-    'بحر': 'بحر', 'بيحرا': 'بحر',
-    'قرر': 'قرر',
+    'بحر': 'بحر', 'بيحرا': 'بحر', 'ببحر': 'بحر', 'ببحراء': 'بحر',
+    'قرر': 'قرر', 'فرر': 'قرر',
     'مرق': 'مرق',
     'رد': 'رد',
     'بدخ': 'بدخ',
@@ -103,17 +110,19 @@
     'أمل': 'أمل', 'امل': 'أمل',
     'حصل': 'حصل',
     'خلص': 'خلص',
-    'زهص': 'زهص',
+    'زهص': 'زهص', 'رغص': 'زهص', 'زغص': 'زهص', 'زهضص': 'زهص', 'زعضص': 'زهص', 'زص': 'زهص',
     'برص': 'برص', 'برضص': 'برص',
     'صلح': 'صلح', 'صلخ': 'صلح',
     'نهج': 'نهج',
     'دخل': 'دخل',
-    'مصف': 'مصف', 'مقف': 'مصف', 'لصف': 'مصف',
+    'مصف': 'مصف', 'مقف': 'مصف', 'لصف': 'مصف', 'ممق': 'مصف', 'ممقاء': 'مصف',
     'شلص': 'شلص',
     'أصل': 'أصل', 'اصل': 'أصل',
-    'ذر': 'ذر', 'ذرت': 'ذر', 'ذراء': 'ذر', 'قرا': 'قرا', 'فرا': 'قرا',
+    'ذر': 'ذر', 'ذرت': 'ذر', 'ذراء': 'ذر', 'اذر': 'ذر', 'ذرك': 'ذر', 'قرا': 'قرا', 'فرا': 'قرا',
     'مبا': 'مبا', 'مباء': 'مبا', 'ميا': 'مبا', 'مياء': 'مبا'
   };
+
+  const PROSE_STOP_TOKENS = new Set(['في', 'من', 'عن', 'على', 'إلى', 'الى', 'أن', 'ان', 'لا', 'ما', 'لم', 'لن', 'قد', 'أو', 'او', 'بل', 'ثم', 'هو', 'هي', 'هذا', 'هذه', 'كان']);
 
   function esc(str) {
     if (typeof window.escapeHtml === 'function') return window.escapeHtml(str);
@@ -153,39 +162,78 @@
       .trim();
   }
 
+  function lookupBookCode(bClean, sigla) {
+    if (!bClean || !sigla || !sigla.bookMap) return null;
+    // 1. Canonical sigla.bookMap ALWAYS checked first (rescues 'من', 'مهس', 'جه')
+    if (sigla.bookMap[bClean]) return bClean;
+    if (BOOK_OCR_ALIASES[bClean] && sigla.bookMap[BOOK_OCR_ALIASES[bClean]]) return BOOK_OCR_ALIASES[bClean];
+
+    // 2. Strip trailing OCR comma-hamza `ء` / elongated `اء` / `ا` and normalize alef
+    const variants = [
+      bClean.replace(/ء+$/g, ''),
+      bClean.replace(/[اء]+$/g, ''),
+      bClean.replace(/[أإآ]/g, 'ا').replace(/ء+$/g, ''),
+      bClean.replace(/[أإآ]/g, 'ا').replace(/[اء]+$/g, '')
+    ];
+    for (const v of variants) {
+      if (!v || v.length < 2) continue;
+      if (sigla.bookMap[v]) return v;
+      if (BOOK_OCR_ALIASES[v] && sigla.bookMap[BOOK_OCR_ALIASES[v]]) return BOOK_OCR_ALIASES[v];
+    }
+
+    // 3. Handle attached volume digit/letter like `فص١`, `بزدك`, `مس7`, `بحر١`
+    const base = bClean.replace(/ء+$/g, '');
+    if (base.length >= 3) {
+      for (let cut = base.length - 1; cut >= 2; cut--) {
+        const sub = base.slice(0, cut);
+        if (sigla.bookMap[sub]) return sub;
+        if (BOOK_OCR_ALIASES[sub] && sigla.bookMap[BOOK_OCR_ALIASES[sub]]) return BOOK_OCR_ALIASES[sub];
+      }
+    }
+    return null;
+  }
+
+  function lookupAuthorCode(aClean, sigla) {
+    if (!aClean || !sigla || !sigla.authorMap) return null;
+    // 1. Canonical sigla.authorMap checked first
+    if (sigla.authorMap[aClean]) return aClean;
+    if (AUTHOR_OCR_ALIASES[aClean] && sigla.authorMap[AUTHOR_OCR_ALIASES[aClean]]) return AUTHOR_OCR_ALIASES[aClean];
+
+    // 2. Strip trailing OCR comma-hamza `ء` / `اء` and normalize alef
+    const variants = [
+      aClean.replace(/ء+$/g, ''),
+      aClean.replace(/[اء]+$/g, ''),
+      aClean.replace(/[أإآ]/g, 'ا').replace(/ء+$/g, ''),
+      aClean.replace(/[أإآ]/g, 'ا').replace(/[اء]+$/g, '')
+    ];
+    for (const v of variants) {
+      if (!v) continue;
+      if (sigla.authorMap[v]) return v;
+      if (AUTHOR_OCR_ALIASES[v] && sigla.authorMap[AUTHOR_OCR_ALIASES[v]]) return AUTHOR_OCR_ALIASES[v];
+    }
+
+    // 3. Handle OCR fusing opening paren as leading ل/د/ذ/ا onto author code
+    if (/^[لدذا]/.test(aClean) && aClean.length >= 3) {
+      const rest = aClean.slice(1).replace(/[اء]+$/g, '');
+      if (sigla.authorMap[rest]) return rest;
+      if (AUTHOR_OCR_ALIASES[rest] && sigla.authorMap[AUTHOR_OCR_ALIASES[rest]]) return AUTHOR_OCR_ALIASES[rest];
+    }
+    return null;
+  }
+
   function resolveSiglaPair(rawAuthorTok, rawBookTok, sigla) {
     if (!sigla || !sigla.authorMap || !sigla.bookMap) return null;
     const aClean = cleanTokenForSigla(rawAuthorTok);
     const bClean = cleanTokenForSigla(rawBookTok);
 
-    let bookCode = BOOK_OCR_ALIASES[bClean] || (sigla.bookMap[bClean] ? bClean : null);
-    if (!bookCode && bClean.length >= 3) {
-      // Handle attached volume digit/letter like `فص١`, `بزدك`, `مس7`, `بحر١`
-      for (let cut = bClean.length - 1; cut >= 2; cut--) {
-        const sub = bClean.slice(0, cut);
-        if (BOOK_OCR_ALIASES[sub]) {
-          bookCode = BOOK_OCR_ALIASES[sub];
-          break;
-        }
-        if (sigla.bookMap[sub]) {
-          bookCode = sub;
-          break;
-        }
-      }
-    }
+    const bookCode = lookupBookCode(bClean, sigla);
+    let authorCode = lookupAuthorCode(aClean, sigla);
 
-    let authorCode = AUTHOR_OCR_ALIASES[aClean] || (sigla.authorMap[aClean] ? aClean : null);
-
-    // Disambiguate `حن` (ابن حزم vs ابن اللحام) using book code
-    if (aClean === 'حن' && bookCode === 'قعد') {
-      authorCode = 'حن';
-    }
     if (bookCode && sigla.bookMap[bookCode]) {
       const bInfo = sigla.bookMap[bookCode];
-      if (!authorCode || !sigla.authorMap[authorCode]) {
-        authorCode = bInfo.authorCode;
-      }
-      const aInfo = sigla.authorMap[bInfo.authorCode] || sigla.authorMap[authorCode];
+      // Canonical book owner takes precedence (disambiguates `حن` with `قعد` vs `حكا`)
+      const resolvedAuthorCode = bInfo.authorCode || authorCode;
+      const aInfo = sigla.authorMap[resolvedAuthorCode] || sigla.authorMap[authorCode];
       if (aInfo) {
         return {
           authorCode: bInfo.authorCode,
@@ -216,31 +264,71 @@
 
   /**
    * Splits a historical quote into `{ bodyText, rawCitation, siglaInfo }`.
-   * Recognizes standard `(كلو، تم1، 14، 2)` as well as OCR variants like `(شفء رسء 46 )١` or `لجص؛ فص 147 4)`.
+   * Recognizes standard `(كلو، تم1، 14، 2)` as well as OCR variants with `»`, trailing `ء`,
+   * stray inner parens, truncated `(غزء`, or dropped opening parens like `دشط»ء وفقتء ا 16)`.
    */
   function parseAjamQuoteCitation(quoteText, sigla) {
     const raw = String(quoteText || '').trim();
     if (!raw) return { bodyText: '', rawCitation: '', siglaInfo: null };
 
-    const tailWindow = Math.min(raw.length, 95);
+    const tailWindow = Math.min(raw.length, 125);
     const tailStart = raw.length - tailWindow;
     const tail = raw.slice(tailStart);
 
-    // Pattern 1: Parenthesized citation near the end of the quote
-    const parenMatches = [];
-    const parenRe = /[(（«]([^()（）«»]{3,70})[)）»]?[\s0-9٠-٩.,،؛:ء]*$/g;
-    let m;
-    while ((m = parenRe.exec(tail)) !== null) {
-      parenMatches.push({ index: m.index, full: m[0], inner: m[1] });
+    // Pattern 1: Scan from last opening paren `(` / `（` near the end (allowing OCR `»`, `ء`, stray inner `)`)
+    const openIdxList = [];
+    for (let i = 0; i < tail.length; i++) {
+      if (tail[i] === '(' || tail[i] === '（') openIdxList.push(i);
+    }
+    for (let k = openIdxList.length - 1; k >= 0; k--) {
+      const idx = openIdxList[k];
+      const seg = tail.slice(idx + 1).trim();
+      if (seg.length < 1 || seg.length > 98) continue;
+      const toks = seg.split(/[\s،؛,.»«_+:\-!؟'"/\\()（）*#]+/).filter(Boolean);
+      if (toks.length >= 2) {
+        const resolved = resolveSiglaPair(toks[0], toks[1], sigla)
+          || (toks.length >= 3 ? (resolveSiglaPair(toks[0], toks[2], sigla) || resolveSiglaPair(toks[1], toks[2], sigla)) : null);
+        if (resolved) {
+          const cutAt = tailStart + idx;
+          return {
+            bodyText: raw.slice(0, cutAt).trim(),
+            rawCitation: raw.slice(cutAt).trim(),
+            siglaInfo: resolved
+          };
+        }
+      }
+      // Single-token truncated citation at very end e.g. `(غزء` or `(اسء` or `(رم»`
+      if (toks.length === 1 && idx >= tail.length - 16) {
+        const aCode = lookupAuthorCode(cleanTokenForSigla(toks[0]), sigla);
+        if (aCode && sigla && sigla.authorMap && sigla.authorMap[aCode]) {
+          const aInfo = sigla.authorMap[aCode];
+          const firstBook = Object.keys(aInfo.books || {})[0] || '';
+          const cutAt = tailStart + idx;
+          return {
+            bodyText: raw.slice(0, cutAt).trim(),
+            rawCitation: raw.slice(cutAt).trim(),
+            siglaInfo: {
+              authorCode: aCode,
+              authorName: aInfo.name,
+              deathH: aInfo.deathH,
+              school: aInfo.school,
+              bookCode: firstBook,
+              bookTitle: firstBook ? aInfo.books[firstBook] : ''
+            }
+          };
+        }
+      }
     }
 
-    for (let i = parenMatches.length - 1; i >= 0; i--) {
-      const pm = parenMatches[i];
-      const toks = pm.inner.split(/[\s،؛,.»«+:\-]+/).filter(Boolean);
+    // Pattern 1b: Guillemet-wrapped citation `«كلو، تم 14»` at very end
+    const guilRe = /«([^()（）«»]{3,70})»[)）\s0-9٠-٩.,،؛:ء]*$/g;
+    let gm;
+    while ((gm = guilRe.exec(tail)) !== null) {
+      const toks = gm[1].split(/[\s،؛,.+:\-_]+/).filter(Boolean);
       if (toks.length >= 2) {
         const resolved = resolveSiglaPair(toks[0], toks[1], sigla);
         if (resolved) {
-          const cutAt = tailStart + pm.index;
+          const cutAt = tailStart + gm.index;
           return {
             bodyText: raw.slice(0, cutAt).trim(),
             rawCitation: raw.slice(cutAt).trim(),
@@ -250,25 +338,47 @@
       }
     }
 
-    // Pattern 2: OCR dropped opening paren (`(` read as `ل` or `0` or space) e.g. `لجص؛ فص 147 4)` or `ح؛ مبا 184`
-    const looseRe = /(?:^|\s)([0٠-٩]?\s*[\u0621-\u064a]{1,5})[؛،,»ء.\s]+([\u0621-\u064a]{2,6}[0-9٠-٩؟؛،,.»\s\u0621-\u064a]{0,28}[)）»]?[\s0-9٠-٩.,،؛:]*)$/;
-    const lm = tail.match(looseRe);
-    if (lm && lm.index != null) {
-      const t1 = lm[1].replace(/[0٠-٩\s]+/g, '');
-      const restToks = lm[2].split(/[\s،؛,.»«+:\-()]+/).filter(Boolean);
-      const t2 = restToks[0] || '';
-      // Require either explicit separator `؛`/`،`/`»` or a recognized book code to avoid false splits in prose
-      const hasSiglaSep = /[؛،»)]/.test(lm[0]);
-      const resolved = hasSiglaSep ? resolveSiglaPair(t1, t2, sigla) : null;
-      if (resolved && resolved.bookCode && cleanTokenForSigla(t2) !== '') {
-        const bCheck = BOOK_OCR_ALIASES[cleanTokenForSigla(t2)] || (sigla && sigla.bookMap && sigla.bookMap[cleanTokenForSigla(t2)]);
-        if (bCheck) {
-          const cutAt = tailStart + lm.index;
-          return {
-            bodyText: raw.slice(0, cutAt).trim(),
-            rawCitation: raw.slice(cutAt).trim(),
-            siglaInfo: resolved
-          };
+    // Pattern 2: OCR dropped/garbled opening paren near the end of the quote
+    const looseStart = Math.max(0, tail.length - 65);
+    const looseTail = tail.slice(looseStart);
+    const wordRe = /[^\s،؛,.»«_+:\-!؟'"/\\()（）*#]+/g;
+    const words = [];
+    let wm;
+    while ((wm = wordRe.exec(looseTail)) !== null) {
+      if (wm[0] === 'ء') continue;
+      words.push({ text: wm[0], index: wm.index });
+    }
+    for (let i = words.length - 2; i >= Math.max(0, words.length - 7); i--) {
+      const w1Clean = cleanTokenForSigla(words[i].text);
+      const w2Clean = cleanTokenForSigla(words[i + 1].text);
+      const bCode = lookupBookCode(w2Clean, sigla);
+      // Special OCR case: `لم ذراء` / `0م ذراء` / `م ذراء` -> الشريف المرتضى (ما / ذر)
+      if (bCode === 'ذر' && /^[0٠-٩ل]?م$/.test(words[i].text.replace(/[ء،؛.]/g, ''))) {
+        const afterSlice = looseTail.slice(words[i].index);
+        if (/[0-9٠-٩)）]/.test(afterSlice) && afterSlice.length <= 40) {
+          const resolved = resolveSiglaPair('ما', 'ذر', sigla);
+          if (resolved) {
+            const cutAt = tailStart + looseStart + words[i].index;
+            return { bodyText: raw.slice(0, cutAt).trim(), rawCitation: raw.slice(cutAt).trim(), siglaInfo: resolved };
+          }
+        }
+      }
+      if (PROSE_STOP_TOKENS.has(w1Clean)) continue;
+      const aCode = lookupAuthorCode(w1Clean, sigla);
+      if (aCode && bCode && sigla && sigla.bookMap && sigla.bookMap[bCode]) {
+        const bInfo = sigla.bookMap[bCode];
+        const afterSlice = looseTail.slice(words[i].index);
+        const hasCitNums = /[0-9٠-٩)）؛،»]/.test(afterSlice);
+        if (bInfo.authorCode === aCode || (hasCitNums && afterSlice.length <= 45)) {
+          const resolved = resolveSiglaPair(words[i].text, words[i + 1].text, sigla);
+          if (resolved) {
+            const cutAt = tailStart + looseStart + words[i].index;
+            return {
+              bodyText: raw.slice(0, cutAt).trim(),
+              rawCitation: raw.slice(cutAt).trim(),
+              siglaInfo: resolved
+            };
+          }
         }
       }
     }

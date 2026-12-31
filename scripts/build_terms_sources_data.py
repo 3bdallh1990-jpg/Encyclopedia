@@ -864,7 +864,7 @@ def body_confirms_term(queries: dict[str, Any], full_text: str) -> bool:
 # ---------------------------------------------------------------------------
 
 def main() -> int:
-    print("Loading site terms from index.html...")
+    print("Loading site terms from data/usul-terms-data.js...")
     site_terms = atc.load_site_terms()
     print(f"  Loaded {len(site_terms)} terms.")
 

@@ -1308,8 +1308,11 @@ TIER_B_TARGET_OVERRIDES = {
 
 def load_usul_terms():
     txt = USUL_TERMS_PATH.read_text(encoding="utf-8")
-    m = re.search(r"=\s*(\[.*\]);\s*$", txt, re.S)
-    return json.loads(m.group(1))
+    m = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", txt)
+    if not m:
+        raise RuntimeError(f"Could not locate USUL_TERMS in {USUL_TERMS_PATH}")
+    terms, _ = json.JSONDecoder().raw_decode(txt, m.end())
+    return terms
 
 
 # ---------------------------------------------------------------------------

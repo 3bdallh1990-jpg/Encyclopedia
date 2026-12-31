@@ -148,14 +148,15 @@ def audit_seo_and_indices() -> dict:
         except Exception as exc:
             issues.append(f"Invalid JSON-LD: {exc}")
 
-    # 2. Check USUL_TERMS relatedIssues are all in 1..810
-    term_match = re.search(r"^const USUL_TERMS = (\[.*?\]);$", html, re.M)
+    # 2. Check USUL_TERMS relatedIssues are all in 1..810 (loaded from data/usul-terms-data.js)
+    usul_js = (ROOT / "data/usul-terms-data.js").read_text(encoding="utf-8")
+    term_match = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", usul_js)
     terms_checked = 0
     bad_related = []
     if not term_match:
-        issues.append("USUL_TERMS not found in index.html")
+        issues.append("USUL_TERMS not found in data/usul-terms-data.js")
     else:
-        terms = json.loads(term_match.group(1))
+        terms, _ = json.JSONDecoder().raw_decode(usul_js, term_match.end())
         terms_checked = len(terms)
         for t in terms:
             for rid in t.get("relatedIssues") or []:

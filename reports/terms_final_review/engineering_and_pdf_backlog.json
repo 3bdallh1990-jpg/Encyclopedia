@@ -1,0 +1,1101 @@
+{
+  "meta": {
+    "schemaVersion": "1.0",
+    "phase": "Phase 1 — Read-Only Diagnostic Blueprint",
+    "generatedAt": "2026-12-31T16:20:48.151316+00:00",
+    "readOnlyVerified": true,
+    "repoPath": "/home/antigravity/3bdallh1990-jpg/Encyclopedia",
+    "totalTerms": 498,
+    "projectedTermsAfterT1Merges": 486
+  },
+  "executiveMetrics": {
+    "totalTerms": 498,
+    "coreTerms1to435": 435,
+    "appendixTerms436to498": 63,
+    "categoriesCount": 11,
+    "jamiSummaryCoverage": 498,
+    "jamiFromThreeBooks": 413,
+    "jamiFromShuruhTahbir": 85,
+    "termsSourcesCovered": 413,
+    "termsSourcesUncovered": 85,
+    "termsSourcesMatchedPairs": 737,
+    "termsSourcesByBookActual": {
+      "shamil": 259,
+      "sano": 332,
+      "nashaa": 146
+    },
+    "termsAjamCovered": 395,
+    "termsAjamUncovered": 103,
+    "termsAjamChunksCount": 13,
+    "termsAjamTotalQuotes": 9556,
+    "termsAjamResolvedQuotes": 7074,
+    "termsAjamResolvedPct": 74.03,
+    "termsAjamUnresolvedWithParenTail": 2283,
+    "seoCategoryPages": 11,
+    "seoCoversAll498": true,
+    "globalSearchIndexTerms": 498,
+    "brokenBuildScriptsCount": 6,
+    "wcagContrastFailuresCount": 12,
+    "pdfTotalPages": 746,
+    "pdfBookmarksTotal": 514,
+    "pdfTermsDetected": 498,
+    "pdfBookmarkAndIndexOffByOneCount": 218,
+    "pdfBookmarkAndIndexOffByOnePct": 43.78,
+    "pdfToUnicodeCorruptionPct": 47.99,
+    "pdfOrphanTermHeadings": 0,
+    "pdfOrphanSubheadings": 0,
+    "pdfNearOrphanSubheadings": 21,
+    "pdfFootnoteMarkers": 498,
+    "pdfFootnoteSequenceIssues": 0,
+    "pdfMarginOverflows": 0
+  },
+  "fiveLayerDataIntegrity": {
+    "layer1_usulTermsData": {
+      "file": "data/usul-terms-data.js",
+      "sizeBytes": 455169,
+      "gzipBytes": 89949,
+      "count": 498,
+      "idsContiguous1to498": true,
+      "duplicateIds": [],
+      "duplicateExactTitles": {},
+      "categoriesCount": 11,
+      "categoryCounts": {
+        "editorial": 12,
+        "muqaddimat": 48,
+        "lughawiyat": 54,
+        "ahkam_taklif": 45,
+        "adillah_muttafaq": 55,
+        "amr_nahy": 26,
+        "amm_takhsis": 30,
+        "dalalat_naskh": 45,
+        "qiyas_jadal": 80,
+        "istidlal_ijtihad": 40,
+        "appendix_shared": 63
+      },
+      "inconsistentCategoryLabels": {},
+      "termsWithRelatedIssues": 450,
+      "totalRelatedIssueRefs": 640,
+      "invalidRelatedIssues": [],
+      "emptyDefinitions": [],
+      "termsWithoutBookText": 63,
+      "termsWithNote": 85,
+      "sourceFieldsNonEmpty": {
+        "tahbir": 435,
+        "kawkab": 435,
+        "dhukhr": 435
+      },
+      "termsWithFnTokens": 0,
+      "status": "HEALTHY_DATA_SCHEMA_READY_FOR_EXTENSION"
+    },
+    "layer2_jamiSummary": {
+      "file": "data/terms_jami_summary.js",
+      "sizeBytes": 1132027,
+      "gzipBytes": 265002,
+      "meta": {
+        "generatedAt": "2026-12-30T16:03:32.053827+00:00",
+        "title": "الجامع للمصطلحات الأصولية",
+        "totalEntries": 498,
+        "fromThreeBooksCount": 413,
+        "fromShuruhTahbirCount": 85,
+        "singleUsageCount": 305,
+        "multiUsageCount": 193
+      },
+      "actualTotalEntries": 498,
+      "missingVsUsul": [],
+      "extraVsUsul": [],
+      "titleMismatches": [],
+      "sourcesSyncMismatchesVsTermsSources": [],
+      "actualBasisCounts": {
+        "الشروح التسعة والتحبير": 85,
+        "كتب المصطلحات الثلاثة": 413
+      },
+      "actualSingleUsage": 305,
+      "actualMultiUsage": 193,
+      "nonTemplateUsages": [],
+      "strayLatin": [],
+      "strayMarkdown": [],
+      "strayFnTokens": [],
+      "persistentSourceJsonSync": {
+        "exists": true,
+        "count": 498,
+        "contentDiffsVsJs": 0
+      },
+      "status": "HEALTHY_BUT_BUILD_SCRIPT_BROKEN"
+    },
+    "layer3_termsSources": {
+      "file": "data/terms_sources.js",
+      "sizeBytes": 3585115,
+      "gzipBytes": 966516,
+      "actualTermsWithSource": 413,
+      "actualTermsMissingAllThree": 85,
+      "actualBookDistribution": {
+        "3_books": 77,
+        "2_books": 170,
+        "1_book": 166,
+        "0_books": 85
+      },
+      "core1to435Sourced": 350,
+      "core1to435Unsourced": 85,
+      "appendix436to498Sourced": 63,
+      "appendix436to498Unsourced": 0,
+      "actualCountsByBook": {
+        "shamil": 259,
+        "sano": 332,
+        "nashaa": 146
+      },
+      "actualMatchedPairs": 737,
+      "emptyTexts": 0,
+      "missingPages": 0,
+      "metadataContradictions": {
+        "severity": "HIGH",
+        "summary": "Three conflicting generations of counters coexist inside window.TERMS_SOURCES_DATA.meta",
+        "meta.books.*.count": {
+          "shamil": 259,
+          "sano": 332,
+          "nashaa": 146,
+          "status": "ACCURATE"
+        },
+        "meta.countsByBook": {
+          "shamil": 214,
+          "sano": 275,
+          "nashaa": 126,
+          "status": "STALE_GEN2"
+        },
+        "meta.counts": {
+          "totalSiteTerms": 435,
+          "termsWithAnySource": 319,
+          "termsWith0Sources": 116,
+          "shamil": 200,
+          "sano": 250,
+          "nashaa": 128,
+          "status": "STALE_GEN1"
+        },
+        "meta.totalGlossaryTerms": {
+          "value": 435,
+          "expected": 498,
+          "status": "STALE_GEN2"
+        },
+        "meta.totalSiteTerms": {
+          "value": 498,
+          "status": "ACCURATE"
+        }
+      },
+      "status": "DATA_CLEAN_BUT_META_CONTRADICTORY_AND_BUILD_SCRIPT_BROKEN"
+    },
+    "layer4_termsAjam": {
+      "directory": "data/terms_ajam/",
+      "manifestJsonVsJsExactMatch": true,
+      "siglaJsonVsJsExactMatch": true,
+      "manifestJsBytes": 166169,
+      "manifestJsGzipBytes": 28467,
+      "siglaJsBytes": 32370,
+      "ajamUiJsBytes": 35601,
+      "chunkFilesCount": 13,
+      "totalChunksBytes": 5355345,
+      "totalChunksGzipBytes": 1428171,
+      "chunkSizes": {
+        "cat_adillah_muttafaq.js": {
+          "bytes": 453840,
+          "terms": 38
+        },
+        "cat_ahkam_taklif_part1.js": {
+          "bytes": 441280,
+          "terms": 25
+        },
+        "cat_ahkam_taklif_part2.js": {
+          "bytes": 517361,
+          "terms": 18
+        },
+        "cat_amm_takhsis.js": {
+          "bytes": 544487,
+          "terms": 28
+        },
+        "cat_amr_nahy.js": {
+          "bytes": 249755,
+          "terms": 18
+        },
+        "cat_appendix_shared.js": {
+          "bytes": 105172,
+          "terms": 42
+        },
+        "cat_dalalat_naskh_part1.js": {
+          "bytes": 282289,
+          "terms": 10
+        },
+        "cat_dalalat_naskh_part2.js": {
+          "bytes": 303558,
+          "terms": 29
+        },
+        "cat_istidlal_ijtihad.js": {
+          "bytes": 556613,
+          "terms": 29
+        },
+        "cat_lughawiyat.js": {
+          "bytes": 551392,
+          "terms": 47
+        },
+        "cat_muqaddimat.js": {
+          "bytes": 461095,
+          "terms": 44
+        },
+        "cat_qiyas_jadal_part1.js": {
+          "bytes": 413020,
+          "terms": 7
+        },
+        "cat_qiyas_jadal_part2.js": {
+          "bytes": 475483,
+          "terms": 60
+        }
+      },
+      "coveredTerms": 395,
+      "uncoveredTerms": 103,
+      "duplicateTermIdsAcrossChunks": [],
+      "chunkTermTitleMismatchesVsUsul": 0,
+      "siglaAuthorsCount": 51,
+      "siglaBooksCount": 57,
+      "siglaInternalIntegrityErrors": 0,
+      "quotesAnalysis": {
+        "totalPrimaryEntries": 430,
+        "totalSubEntries": 905,
+        "totalPrimaryQuotes": 7414,
+        "totalSubQuotes": 2142,
+        "totalQuotes": 9556,
+        "resolvedQuotes": 7074,
+        "resolvedPct": 74.03,
+        "unresolvedQuotes": 2482,
+        "unresolvedWithParenTail": 2283,
+        "rootCauses": [
+          "ajam-ui.js:231 regex `[^()（）«»]` rejects OCR-garbled comma `»` inside parenthesized citations like `(كلو» تم ...)`",
+          "ajam-ui.js:148-154 cleanTokenForSigla() does not strip trailing OCR `ء` (misread Arabic comma `،` in `غزء`, `شيء`, `جصء`)",
+          "CRITICAL MISATTRIBUTION BUG: ajam-ui.js:75 & :90 + :161 check BOOK_OCR_ALIASES BEFORE sigla.bookMap, shadowing canonical book codes `من` (المنخول للغزالي -> wrongly mapped to `مس` المستصفى) and `مهس` (نهاية السول للإسنوي -> wrongly mapped to `مهد` التمهيد)!"
+        ],
+        "unusedSiglaBooks": [
+          "لمع",
+          "من",
+          "مهس"
+        ],
+        "sampleUnresolvedTails": [
+          {
+            "termId": 13,
+            "tail": "هر حاله: أن مراده كان الندبء دون الإيجاب (جصضص» فقضصضشاء 7:7"
+          },
+          {
+            "termId": 13,
+            "tail": "عضهم: لا يجوز خلاف الصحابي إلا لصحابي مثله (جص» فصا 17777 ه)"
+          },
+          {
+            "termId": 13,
+            "tail": "ظطن» وهو إخبار الثقة بذلك» إما هوء أو غيره (كلو» تم 01170 ه)"
+          },
+          {
+            "termId": 15,
+            "tail": "ا فعلية أو إسمية ثلاثية أو رباعية إلى غير ذلك (مل» مرق 70 #»"
+          },
+          {
+            "termId": 16,
+            "tail": ": بالتوقف عليه. والآخر: بالنظر والاستدلال (جصء فقص4 6 اقل 07"
+          },
+          {
+            "termId": 16,
+            "tail": "ا عرف حكمه بلفظ تناوله أو ما عرف حكمه بنفسه (شيء جاء 01١6095"
+          },
+          {
+            "termId": 16,
+            "tail": "حدهما: من جهة النطق. والثاني من جهة الفحوى والمفهوم (شيء جاء"
+          },
+          {
+            "termId": 16,
+            "tail": " باطلًا وهذا خطأ لأن صحة القياس ليس مظنونًا بل هو مقطوع (غزء"
+          },
+          {
+            "termId": 16,
+            "tail": "م ينتفع به الناظر ولا المناظر قبل إقامة الدليل على ثبوته (غن"
+          },
+          {
+            "termId": 16,
+            "tail": "من الأصل علة سمعًا لأن كون الوصف علة حكم شرعي ووضع شرعي (غزء"
+          },
+          {
+            "termId": 16,
+            "tail": "ناسب علة بشهادة الحكم وإثباته على وفق المعنى (غز» مس؟ افر 60"
+          },
+          {
+            "termId": 16,
+            "tail": "ذكرناه من أن العلة إذا عكرت على الأصل بالتخصيص فلا تقبل (غزن"
+          }
+        ]
+      },
+      "status": "DATA_SYNCED_BUT_AJAM_UI_HAS_SIGLA_SHADOWING_AND_OCR_REGEX_BUGS"
+    },
+    "layer5_seoSearchAndScripts": {
+      "termsStaticPagesCount": 11,
+      "individualTermStaticPagesExist": false,
+      "seoCoversAll498UniqueIds": true,
+      "sitemapTotalUrls": 32,
+      "sitemapGlossaryAndTermsUrlsCount": 12,
+      "globalSearchIndex": {
+        "file": "data/global-search-index.js",
+        "sizeBytes": 415600,
+        "gzipBytes": 102047,
+        "termsCount": 498,
+        "idsContiguous1to498": true,
+        "titleMismatches": []
+      },
+      "brokenBuildScriptsReferencingIndexHtmlUsulTerms": [
+        {
+          "file": "scripts/build_jami_terms_pdf.py",
+          "line": 201,
+          "severity": "CRITICAL",
+          "impact": "Crashes with RuntimeError on rebuild"
+        },
+        {
+          "file": "scripts/build_terms_jami_summary.py",
+          "line": 66,
+          "severity": "CRITICAL",
+          "impact": "Crashes with RuntimeError on rebuild"
+        },
+        {
+          "file": "scripts/build_terms_sources_data.py",
+          "line": 867,
+          "severity": "CRITICAL",
+          "impact": "Still parses index.html instead of data/usul-terms-data.js"
+        },
+        {
+          "file": "scripts/audit_terms_coverage.py",
+          "line": 182,
+          "severity": "HIGH",
+          "impact": "Crashes with RuntimeError"
+        },
+        {
+          "file": "scripts/qa_and_repair_terms.py",
+          "line": 61,
+          "severity": "HIGH",
+          "impact": "Crashes with RuntimeError"
+        },
+        {
+          "file": "scripts/audit_site_no_legacy_numbers.py",
+          "line": 152,
+          "severity": "MEDIUM",
+          "impact": "Fails to find USUL_TERMS in index.html"
+        }
+      ],
+      "hardcoded435Audit": {
+        "totalMatches": 28,
+        "legitimateCoreCountOrHijriYearOrIssueId": [
+          "index.html:881,969 (435 core + 63 appendix = 498)",
+          "sections/glossary/index.html:8,13,18,33,104 & scripts/build_seo.py:560,562 (435 core + 63 appendix = 498)",
+          "scripts/build_jami_terms_pdf.py:19,810 (435 core + 63 appendix = 498 — NOTE: must become dynamic if terms are merged in Phase 2!)",
+          "terms/istidlal-ijtihad/index.html:396-397 (term #435)",
+          "Al-Namlah death year 1435H & CSS hex #14352F & issue 435"
+        ],
+        "staleOrNeedsDynamicCompute": [
+          "data/terms_sources.js meta.counts.totalSiteTerms=435 & meta.totalGlossaryTerms=435 (STALE)",
+          "scripts/build_terms_sources_data.py:6, scripts/audit_terms_coverage.py:6, scripts/qa_and_repair_terms.py:4 (stale docstrings referencing 435)",
+          "scripts/build_terms_jami_summary.py:6 (stale docstring referencing 319 sourced terms)",
+          "scripts/build_jami_terms_pdf.py:805-810 & index.html:881,962-969 (hardcoded 435/63/85/498/746 — must be driven by build manifest/data counts after Phase 2 merges!)"
+        ]
+      }
+    },
+    "phase2_3_engineeringBlueprint": {
+      "newUsulTermsSchemaFields": {
+        "synonyms": "string[] — المرادفات والألقاب الأصولية المعتمدة (e.g., ['الفرض', 'المحتوم', 'اللازم'])",
+        "distinctionNote": "string — تحرير الفرق الدقيق عند التقارب المصطلحي (rendered in distinct callout block when non-empty)",
+        "seeAlso": "number[] — معرفات بطاقات المصطلحات ذات الصلة التبادلية (validated subset of active canonical IDs, excluding self)",
+        "mergedFromIds": "number[] (optional) — معرفات البطاقات المدمجة في هذه البطاقة لتوثيق التتبع"
+      },
+      "safeIdAliasArchitecture": {
+        "registryFile": "data/usul-terms-data.js exports `window.USUL_TERM_ALIASES = { [oldId]: { targetId, oldTerm, reason, mode: 'merged'|'renamed' } }`",
+        "resolverFunction": "resolveTermId(rawId) with cycle guard (max depth 3) returning `{ canonicalId, wasAliased, aliasMeta }`",
+        "urlEntryPoints": [
+          "Hash: `#glossary/<id>` and `#term=<id>` (new support)",
+          "Query: `?term=<id>` (new support parsed on initial boot in index.html)",
+          "JS API: `openGlossaryTermByIdOrName()`, `jumpToGlossaryTerm()`, `openGlobalResultGlossary()`"
+        ],
+        "uxBannerOnRedirect": "Display dismissible subtle notice toast/banner inside card: «تم دمج البطاقة #OLD (الاسم القديم) في المصطلح المعتمد #NEW (الاسم الجديد)» + `history.replaceState` to canonical `#glossary/<NEW>`",
+        "seoStrategy": "Keep 11 category pages in `terms/<slug>/index.html`, add anchor `<article id=\"term-<id>\">`, add invisible/visible alias cross-reference lines (`<span class=\"term-aliases\">يُطلق عليه أيضاً: ...</span>`) and JSON-LD `alternateName` / `DefinedTermSet` schema; no 404s since individual `/terms/<id>/` static URLs do not exist yet (if ever added, emit `<meta http-equiv=\"refresh\">` + `<link rel=\"canonical\">`).",
+        "searchIndexExtension": "Extend `data/global-search-index.js` term tuple from `[id, term, catIdx, kw]` (v1) to `[id, term, catIdx, kw, synonymsStr]` (v2) plus top-level `termAliases: { oldId: targetId }` map.",
+        "downstreamDataMerging": "Atomic migration script `scripts/apply_term_merges.py` merges `terms_sources.js`, `terms_jami_summary.js`, `terms_ajam` chunks & manifest, `relatedIssues` union, re-runs `build_search_index.py`, `build_seo.py`, `build_jami_terms_pdf.py`, and bumps both `APP_BUILD_VERSION` and `sw.js` `CACHE_NAME`."
+      }
+    }
+  },
+  "concreteIdAliasesPreviewFromTrack1": {
+    "283": {
+      "redirectTo": 282,
+      "targetTitle": "مَفْهُومُ المُوَافَقَة",
+      "retiredTitle": "فَحْوَى الخِطَاب",
+      "groupId": "T1-01",
+      "phase2Batch": "2-ب",
+      "status": "pending_user_approval"
+    },
+    "284": {
+      "redirectTo": 282,
+      "targetTitle": "مَفْهُومُ المُوَافَقَة",
+      "retiredTitle": "لَحْنُ الخِطَاب",
+      "groupId": "T1-01",
+      "phase2Batch": "2-ب",
+      "status": "pending_user_approval"
+    },
+    "237": {
+      "redirectTo": 66,
+      "targetTitle": "الكُلِّيُّ",
+      "retiredTitle": "الكلي (في باب العام)",
+      "groupId": "T1-02",
+      "phase2Batch": "2-أ",
+      "status": "pending_user_approval"
+    },
+    "260": {
+      "redirectTo": 40,
+      "targetTitle": "الأَعَمُّ وَالأَخَصُّ مِنْ وَجْهٍ",
+      "retiredTitle": "العموم والخصوص من وجه",
+      "groupId": "T1-03",
+      "phase2Batch": "2-أ",
+      "status": "pending_user_approval"
+    },
+    "340": {
+      "redirectTo": 315,
+      "targetTitle": "قياس الشبه",
+      "retiredTitle": "الشبه",
+      "groupId": "T1-04",
+      "phase2Batch": "2-ج",
+      "status": "pending_user_approval"
+    },
+    "280": {
+      "redirectTo": 331,
+      "targetTitle": "الإيماء والتنبيه",
+      "retiredTitle": "دَلَالَةُ التَّنْبِيهِ وَالإِيمَاء",
+      "groupId": "T1-05",
+      "phase2Batch": "2-ج",
+      "status": "pending_user_approval"
+    },
+    "325": {
+      "redirectTo": 341,
+      "targetTitle": "الدوران",
+      "retiredTitle": "الطرد والعكس",
+      "groupId": "T1-06",
+      "phase2Batch": "2-ج",
+      "status": "pending_user_approval"
+    },
+    "328": {
+      "redirectTo": 202,
+      "targetTitle": "الإجماع",
+      "retiredTitle": "الإجماع (مسلك العلة)",
+      "groupId": "T1-07",
+      "phase2Batch": "2-ب",
+      "status": "pending_user_approval"
+    },
+    "452": {
+      "redirectTo": 344,
+      "targetTitle": "تنقيح المناط",
+      "retiredTitle": "التنقيح",
+      "groupId": "T1-08",
+      "phase2Batch": "2-ج",
+      "status": "pending_user_approval"
+    },
+    "481": {
+      "redirectTo": 363,
+      "targetTitle": "التركيب",
+      "retiredTitle": "القياس المركب",
+      "groupId": "T1-09",
+      "phase2Batch": "2-ج",
+      "status": "pending_user_approval"
+    },
+    "476": {
+      "redirectTo": 309,
+      "targetTitle": "العلة (في القياس)",
+      "retiredTitle": "العلة الشرعية",
+      "groupId": "T1-10",
+      "phase2Batch": "2-ج",
+      "status": "pending_user_approval"
+    },
+    "493": {
+      "redirectTo": 135,
+      "targetTitle": "المكروه",
+      "retiredTitle": "المكروه كراهة تنزيهية",
+      "groupId": "T1-11",
+      "phase2Batch": "2-أ",
+      "status": "pending_user_approval"
+    }
+  },
+  "uiUxSearchThemesA11yPerf": {
+    "searchAudit": {
+      "internalGlossarySearch": {
+        "location": "index.html:5269-5296 (`getFilteredGlossaryTerms`) & index.html:10095-10099 (input listener)",
+        "findings": [
+          {
+            "severity": "HIGH",
+            "issue": "No debouncing & no pre-normalized cache: rebuilds & normalizes full string concatenation for all 498 terms on EVERY keystroke (`input` event)."
+          },
+          {
+            "severity": "HIGH",
+            "issue": "Single-substring `.includes(qNorm)` only: multi-word queries out of order (e.g., 'الواجب المضيق' vs 'المضيق الواجب') fail; no token-based AND matching."
+          },
+          {
+            "severity": "HIGH",
+            "issue": "No `ال`-prefix normalization during matching: searching 'الاجتهاد' misses text containing 'اجتهاد' without 'ال' and vice versa."
+          },
+          {
+            "severity": "HIGH",
+            "issue": "Zero relevance ranking: results stay in book order; exact term title match #414 appears AFTER dozens of body-text mentions in earlier IDs!"
+          },
+          {
+            "severity": "MEDIUM",
+            "issue": "Does NOT search `TERMS_JAMI_SUMMARY_DATA` (def/meaning/usages), `synonyms`, or `TERMS_SOURCES_DATA`."
+          },
+          {
+            "severity": "MEDIUM",
+            "issue": "`normalizeArabicForSearch` (index.html:2217-2226) handles tashkeel/tatweel/hamzas/ta-marbuta/alif-maqsura/digits well, EXCEPT does not normalize `ؤ`->`و` / `ئ`->`ي` or strip punctuation/quotes (`«»` / `—`), so searching `القياس في اللغة` vs `«القياس»` can miss."
+          },
+          {
+            "severity": "LOW",
+            "issue": "`highlight()` (index.html:2228-2246) only highlights exact contiguous phrase `qRaw` (not individual tokens, and skips queries < 2 chars)."
+          }
+        ]
+      },
+      "globalSearch": {
+        "location": "index.html:8655-8830 (`getCompactSearchCache`, `renderGlobalSearchDropdown`) & scripts/build_search_index.py:187-198",
+        "findings": [
+          {
+            "severity": "HIGH",
+            "issue": "Hard cap of 5 glossary matches (`glossaryMatches.length < 5`, line 8823) in insertion order with NO relevance ranking (exact title match at ID 400 is dropped if 5 earlier terms contain the word in their 70-char `kw` snippet!)."
+          },
+          {
+            "severity": "HIGH",
+            "issue": "No synonyms indexed in `global-search-index.js` (tuple only stores `[id, term, catIdx, kw70]`)."
+          },
+          {
+            "severity": "MEDIUM",
+            "issue": "Comment at line 8820 claims '(enriched if USUL_TERMS is loaded)' but implementation NEVER reads `USUL_TERMS` when loaded — always searches only the 70-char compact `gsi.terms`."
+          },
+          {
+            "severity": "MEDIUM",
+            "issue": "`openGlossaryTermByIdOrName` (line 9445) double-decodes URI (`decodeURIComponent` after `applyHashRoute:9488` already decoded) without `try/catch`, risking `URIError` on literal `%`."
+          }
+        ]
+      }
+    },
+    "themesAndContrast": {
+      "totalFailures": 12,
+      "failures": [
+        {
+          "theme": "light",
+          "label": "Primary on --card",
+          "ratio": 4.43,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "light",
+          "label": "Primary on --content",
+          "ratio": 3.66,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "light",
+          "label": "Link on --content",
+          "ratio": 3.88,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "light",
+          "label": "Warning on tint-warning",
+          "ratio": 3.88,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "light",
+          "label": ".ajam-panel-kicker on .ajam-panel-header",
+          "ratio": 2.68,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "sepia",
+          "label": "Primary on --content",
+          "ratio": 3.9,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "sepia",
+          "label": "Link on --content",
+          "ratio": 4.43,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "sepia",
+          "label": "Warning on tint-warning",
+          "ratio": 4.16,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "sepia",
+          "label": ".ajam-panel-kicker on .ajam-panel-header",
+          "ratio": 2.9,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "dark",
+          "label": "Source badge #2 Shamil (text-white on --chart-1)",
+          "ratio": 1.96,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "dark",
+          "label": "Source badge #3 Sano (text-white on --chart-2)",
+          "ratio": 2.1,
+          "minRequired": 4.5,
+          "pass": false
+        },
+        {
+          "theme": "dark",
+          "label": "Source badge #4 Nashaa (text-white on --chart-3)",
+          "ratio": 1.84,
+          "minRequired": 4.5,
+          "pass": false
+        }
+      ],
+      "hardcodedColorsInGlossaryHtml": [
+        {
+          "line": 931,
+          "snippet": "<h3 class=\"text-sm sm:text-base font-extrabold text-[#FFF8E6] m-0 flex items-center gap-2 flex-wrap\">"
+        },
+        {
+          "line": 935,
+          "snippet": "<div class=\"text-[11px] text-[#E2CE97] mt-0.5\">مصادر الكتاب ومنهجه • إعداد: عبد الله أحمد الحريتي</div>"
+        },
+        {
+          "line": 5348,
+          "snippet": "badgeCls: 'bg-[var(--chart-1)] text-white',"
+        },
+        {
+          "line": 5355,
+          "snippet": "badgeCls: 'bg-[var(--chart-2)] text-white',"
+        },
+        {
+          "line": 5362,
+          "snippet": "badgeCls: 'bg-[var(--chart-3)] text-white',"
+        }
+      ],
+      "keyHighlights": [
+        "CRITICAL DARK THEME FAIL: Source badges #2/#3/#4 (`index.html:5348,5354,5361`) hardcode `text-white` on `bg-[var(--chart-1)]` (#7DC4D4 -> 1.96:1), `bg-[var(--chart-2)]` (#66C2BA -> 2.10:1), and `bg-[var(--chart-3)]` (#E5B95C -> 1.84:1)! Fix: use `text-[var(--primary-foreground)]` or dedicated `--chart-fg` token.",
+        "LIGHT & SEPIA FAIL: `.ajam-panel-kicker` (`src/styles.css:5750`) mixes 72% `--hero-gold` with `--foreground` on gold-tinted `--content`, yielding 2.68:1 (Light) and 2.90:1 (Sepia). Fix: darken to `var(--warning)` or `color-mix(in srgb, var(--warning) 75%, var(--foreground))`.",
+        "LIGHT & SEPIA FAIL: `--primary` on `--content` yields 3.66:1 (Light) and 3.90:1 (Sepia); `--primary` on `--card` in Light is 4.43:1 (just under 4.5:1 AA). Darkening `--primary` slightly in Light (`#2C6F69`) and Sepia (`#25625D`) fixes all AA failures.",
+        "Hardcoded hex colors in `index.html:931,935` (`text-[#FFF8E6]`, `text-[#E2CE97]`) rely on dark-navy `.jami-preface-panel-header` (`src/styles.css:4437`), which works visually but bypasses theme tokens.",
+        "Built `assets/styles.min.css` IS in sync with `src/styles.css` for `.ajam-*` and `.jami-*` classes."
+      ]
+    },
+    "usabilityAndAccessibility": {
+      "findings": [
+        {
+          "severity": "HIGH",
+          "location": "index.html:9468 (`openGlossaryTermByIdOrName`)",
+          "issue": "Jumping to term #498 sets `state.glossaryLimit = Math.max(60, idx + 12)` = renders ALL 498 cards simultaneously (~10,000+ DOM nodes), causing mobile scroll/layout jank. Fix: render a focused single-term view or windowed slice around target ID with 'عرض جميع المصطلحات' button."
+        },
+        {
+          "severity": "HIGH",
+          "location": "index.html:5328 (`glossaryAlphaBar`) & src/styles.css:2027-2028 (`.card-action-icon`)",
+          "issue": "Touch targets too small on mobile: alpha letter buttons are `w-8 h-7` (32×28px) and `.card-action-icon` buttons are `1.95rem × 1.95rem` (31.2×31.2px) — below 44×44px mobile touch guideline."
+        },
+        {
+          "severity": "MEDIUM",
+          "location": "src/styles.css:2044, 5881, 6072",
+          "issue": "`outline: none` on `:focus-visible` for `.card-action-icon`, `.ajam-cite-btn`, and `.ajam-filter-input` removes visible high-contrast keyboard focus ring."
+        },
+        {
+          "severity": "MEDIUM",
+          "location": "index.html:5506-5525 & 5581-5604",
+          "issue": "Accordion toggle buttons lack `aria-controls` linking to panel body ID; clickable header `<div>` wraps `<button>` creating nested interactive semantics."
+        },
+        {
+          "severity": "MEDIUM",
+          "location": "data/terms_ajam/ajam-ui.js:309 & :394-417",
+          "issue": "Sigla popover uses `role=\"tooltip\"` even though it contains an interactive close `<button>` (should be `role=\"dialog\"` with `aria-label` and return focus to `activeSiglaTrigger` on Escape/close)."
+        },
+        {
+          "severity": "LOW",
+          "location": "index.html:1072-1077",
+          "issue": "Results status bar (`glossaryShowingCount` / `glossaryFilteredTotal`) lacks `aria-live=\"polite\"` for screen readers when filtering."
+        },
+        {
+          "severity": "LOW",
+          "location": "index.html:10038-10055",
+          "issue": "Global `Ctrl/Cmd+K` works well, but inside Tab 7 there is no `/` shortcut to focus `#glossarySearch` and no keyboard Escape clear on `#glossarySearch`."
+        }
+      ]
+    },
+    "performanceAndPwa": {
+      "glossaryPayloadBreakdown": {
+        "usul_terms_data_js": {
+          "rawKB": 444.5,
+          "gzipKB": 87.8,
+          "loadedWhen": "Tab 7 open (eager)"
+        },
+        "terms_jami_summary_js": {
+          "rawKB": 1105.5,
+          "gzipKB": 258.8,
+          "loadedWhen": "Tab 7 open (eager via ensureTermsSourcesData)"
+        },
+        "terms_sources_js": {
+          "rawKB": 3501.1,
+          "gzipKB": 943.9,
+          "loadedWhen": "Tab 7 open (eager — 3.58 MB raw / 944 KB gzip loaded BEFORE user clicks any source!)"
+        },
+        "terms_ajam_manifest_js": {
+          "rawKB": 162.3,
+          "gzipKB": 27.8,
+          "loadedWhen": "Tab 7 open (eager)"
+        },
+        "totalTab7InitialLoad": {
+          "rawKB": 5213.4,
+          "gzipKB": 1318.3
+        },
+        "terms_ajam_onDemandPerChunk": {
+          "chunks": 13,
+          "totalRawKB": 5229.8,
+          "avgChunkRawKB": 402.3
+        }
+      },
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "location": "index.html (entire file) & sw.js",
+          "issue": "`sw.js` is NEVER registered via `navigator.serviceWorker.register('./sw.js')` anywhere in `index.html` or any JS file! PWA offline caching is dead for all new visitors."
+        },
+        {
+          "severity": "HIGH",
+          "location": "index.html:7974-7991 (`ensureTermsSourcesData`)",
+          "issue": "Eagerly downloads the monolithic 3.58 MB `data/terms_sources.js` + 1.13 MB `data/terms_jami_summary.js` (= 5.34 MB raw / 1.32 MB gzip total on Tab 7 open) even before a user opens a single source accordion! Chunking `terms_sources` by category (like `terms_ajam/cat_*.js`) or deferring `terms_sources.js` until first source panel click cuts Tab 7 initial JS by 67%."
+        },
+        {
+          "severity": "HIGH",
+          "location": "index.html:7958-7972 (`ensureGlossaryCoreData`) & :5818-5836 (`renderGlossary`)",
+          "issue": "Silent failure deadlock: if `usul-terms-data.js` fails to load, `.catch()` swallows the rejection and resolves `undefined`, leaving `#glossaryGrid` permanently frozen on 'جارٍ تحميل معجم المصطلحات...' with no error state or Retry button."
+        },
+        {
+          "severity": "MEDIUM",
+          "location": "sw.js:1,5,18,74-83 & scripts/bump_build_version.py",
+          "issue": "1) `bump_build_version.py` does NOT bump `CACHE_NAME` in `sw.js` (`encyclopedia-v59`); 2) `ASSETS` precaches `./assets/styles.min.css` without `?v=` query string (mismatches live `?v=...` URL); 3) Offline fallback `caches.match(e.request)` omits `{ ignoreSearch: true }` so version-bumped lazy scripts miss cache offline."
+        },
+        {
+          "severity": "MEDIUM",
+          "location": "index.html:7984",
+          "issue": "When `ensureTermsSourcesData()` finishes, it triggers a full `renderGlossary()` DOM replacement, resetting scroll/focus and re-hydrating any opened Ajam accordions."
+        }
+      ]
+    }
+  },
+  "pdfEditionAuditAndSynonymsIndexSpec": {
+    "file": "terms_pdf/al-jami-mustalahat.pdf",
+    "sizeBytes": 3453583,
+    "sizeMB": 3.29,
+    "pages": 746,
+    "dimensionsPt": [
+      481.89,
+      680.31
+    ],
+    "dimensionsMm": [
+      170.0,
+      240.0
+    ],
+    "manifestSync": {
+      "pagesMatch": true,
+      "bookmarksMatch": true,
+      "bookmarksTotal": 514
+    },
+    "structure": {
+      "coverPage": 1,
+      "titlePage": 2,
+      "introPages": "3-5",
+      "babOpenerPages": [
+        6,
+        25,
+        89,
+        159,
+        228,
+        309,
+        346,
+        389,
+        459,
+        573,
+        636
+      ],
+      "babOpenerCount": 11,
+      "thematicIndexStartPage": 715,
+      "thematicIndexPagesCount": 21,
+      "alphaIndexStartPage": 736,
+      "alphaIndexPagesCount": 11
+    },
+    "criticalDefects": [
+      {
+        "id": "PDF-CRIT-1",
+        "severity": "CRITICAL",
+        "title": "43.78% Off-By-One Page Number Bug in PDF Bookmarks, Thematic Index & Alphabetical Index",
+        "count": 218,
+        "outOf": 498,
+        "pct": 43.78,
+        "deltaDistribution": {
+          "1": 218
+        },
+        "thematicIndexMismatches": 218,
+        "rootCause": "scripts/build_jami_terms_pdf.py:964-967 emits `\\phantomsection\\label{term-TID}\\pdfbookmark[1]{...}` BEFORE `\\termheading`, which executes `\\safeneedspace{7.8\\baselineskip}` (`:715`) -> `\\newpage`. Every time a term breaks to a new page, its label and bookmark stay on the PREVIOUS page!",
+        "fix": "Invoke `\\safeneedspace{7.8\\baselineskip}` BEFORE `\\phantomsection\\label{term-TID}\\pdfbookmark[1]{...}` (or move label/bookmark inside `\\termheading` after `\\safeneedspace`).",
+        "sampleMismatches": [
+          {
+            "termId": 3,
+            "term": "فِي قَوْلٍ / عَلَى قَوْلٍ",
+            "bookmarkPage": 9,
+            "actualPage": 10,
+            "actualY0": 80.0,
+            "delta": 1
+          },
+          {
+            "termId": 5,
+            "term": "عَلَى الصَّحِيحِ / المَذْهَبُ",
+            "bookmarkPage": 12,
+            "actualPage": 13,
+            "actualY0": 80.7,
+            "delta": 1
+          },
+          {
+            "termId": 7,
+            "term": "الأَصْحَابُ",
+            "bookmarkPage": 15,
+            "actualPage": 16,
+            "actualY0": 81.4,
+            "delta": 1
+          },
+          {
+            "termId": 9,
+            "term": "الشَّيْخُ",
+            "bookmarkPage": 18,
+            "actualPage": 19,
+            "actualY0": 80.7,
+            "delta": 1
+          },
+          {
+            "termId": 13,
+            "term": "الصَّحْبُ",
+            "bookmarkPage": 28,
+            "actualPage": 29,
+            "actualY0": 80.7,
+            "delta": 1
+          },
+          {
+            "termId": 14,
+            "term": "مَوْضُوعُ العِلْمِ",
+            "bookmarkPage": 30,
+            "actualPage": 31,
+            "actualY0": 81.4,
+            "delta": 1
+          },
+          {
+            "termId": 15,
+            "term": "العَوَارِضُ الذَّاتِيَّةُ",
+            "bookmarkPage": 32,
+            "actualPage": 33,
+            "actualY0": 80.7,
+            "delta": 1
+          },
+          {
+            "termId": 16,
+            "term": "الأَصْلُ",
+            "bookmarkPage": 33,
+            "actualPage": 34,
+            "actualY0": 81.4,
+            "delta": 1
+          },
+          {
+            "termId": 17,
+            "term": "الفِقْهُ",
+            "bookmarkPage": 35,
+            "actualPage": 36,
+            "actualY0": 81.4,
+            "delta": 1
+          },
+          {
+            "termId": 18,
+            "term": "الفَقِيهُ",
+            "bookmarkPage": 37,
+            "actualPage": 38,
+            "actualY0": 81.4,
+            "delta": 1
+          },
+          {
+            "termId": 19,
+            "term": "أُصُولُ الفِقْهِ",
+            "bookmarkPage": 38,
+            "actualPage": 39,
+            "actualY0": 82.1,
+            "delta": 1
+          },
+          {
+            "termId": 21,
+            "term": "الدَّالُّ",
+            "bookmarkPage": 41,
+            "actualPage": 42,
+            "actualY0": 82.1,
+            "delta": 1
+          },
+          {
+            "termId": 32,
+            "term": "العِلْمُ النَّظَرِيُّ",
+            "bookmarkPage": 56,
+            "actualPage": 57,
+            "actualY0": 82.1,
+            "delta": 1
+          },
+          {
+            "termId": 33,
+            "term": "النَّقِيضَانِ",
+            "bookmarkPage": 57,
+            "actualPage": 58,
+            "actualY0": 80.7,
+            "delta": 1
+          },
+          {
+            "termId": 34,
+            "term": "الخِلَافَانِ",
+            "bookmarkPage": 58,
+            "actualPage": 59,
+            "actualY0": 79.7,
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "id": "PDF-CRIT-2",
+        "severity": "CRITICAL",
+        "title": "Broken PDF /ToUnicode CMap (47.99% Garbled Characters — Arabic Search & Copy-Paste Unusable)",
+        "corruptedPct": 47.99,
+        "sampleCorruptedChars": 10018,
+        "sampleTotalChars": 20876,
+        "rootCause": "XeLaTeX + xdvipdfmx + Amiri OpenType ligatures without `\\XeTeXgenerateactualtext=1` in preamble (`scripts/build_jami_terms_pdf.py:572-643`).",
+        "fix": "Add `\\XeTeXgenerateactualtext=1` at top of `build_tex_preamble()` (and verify with PyMuPDF text extraction test in build script)."
+      },
+      {
+        "id": "PDF-CRIT-3",
+        "severity": "CRITICAL",
+        "title": "PDF Build Script Broken After USUL_TERMS Extraction",
+        "location": "scripts/build_jami_terms_pdf.py:200-204",
+        "rootCause": "`load_data()` regexes `const USUL_TERMS = [...]` from `index.html`, which no longer exists since extraction to `data/usul-terms-data.js`.",
+        "fix": "Load `data/usul-terms-data.js` via Node or JSON slice (`window.USUL_TERMS = ...`), matching `build_seo.py` / `build_search_index.py`."
+      }
+    ],
+    "layoutAndTypographyChecks": {
+      "orphanTermHeadings": 0,
+      "orphanSubheadings": 0,
+      "nearOrphanSubheadings1LineAfter": 21,
+      "nearOrphanSubheadingsSample": [
+        {
+          "page": 22,
+          "subNum": 3,
+          "y0": 548.5,
+          "linesAfter": 1
+        },
+        {
+          "page": 47,
+          "subNum": 1,
+          "y0": 520.5,
+          "linesAfter": 1
+        },
+        {
+          "page": 72,
+          "subNum": 3,
+          "y0": 509.8,
+          "linesAfter": 1
+        },
+        {
+          "page": 101,
+          "subNum": 3,
+          "y0": 551.0,
+          "linesAfter": 1
+        },
+        {
+          "page": 106,
+          "subNum": 3,
+          "y0": 538.0,
+          "linesAfter": 1
+        },
+        {
+          "page": 115,
+          "subNum": 3,
+          "y0": 535.6,
+          "linesAfter": 1
+        },
+        {
+          "page": 210,
+          "subNum": 2,
+          "y0": 504.7,
+          "linesAfter": 1
+        },
+        {
+          "page": 216,
+          "subNum": 2,
+          "y0": 505.2,
+          "linesAfter": 1
+        },
+        {
+          "page": 218,
+          "subNum": 3,
+          "y0": 533.8,
+          "linesAfter": 1
+        },
+        {
+          "page": 246,
+          "subNum": 3,
+          "y0": 547.1,
+          "linesAfter": 1
+        }
+      ],
+      "matnquoteboxCrossPageSplits": 0,
+      "alphaIndexHeaderNearBottomCount": 1,
+      "alphaIndexHeaderNearBottomPages": [
+        741
+      ],
+      "marginOverflows": 0,
+      "footerPageNumMismatches": 0,
+      "footnotesTotalDetected": 498,
+      "footnotesPagesCount": 490,
+      "footnotesSequenceIssues": 0,
+      "introHardcodedNumbersRisk": "scripts/build_jami_terms_pdf.py:805-810 hardcodes ٤٣٥, ٦٣, ٨٥ in prose instead of computing dynamically from `terms` and `src_terms`.",
+      "pdfViewerQuickJumpsGap": "index.html:5791-5795 quickJumps only has Cover(1), Intro(3), Terms(7) — missing Thematic Index (715), Alphabetical Index (736), and future Synonyms Index."
+    },
+    "phase3SynonymsIndexDesign": {
+      "arabicTitle": "كشّاف المرادفات والألقاب والإحالات الأصولية",
+      "label": "idx-synonyms",
+      "bookmark": "bm-idx-synonyms",
+      "placement": "Immediately after «الكشّاف الهجائي للمصطلحات» at the end of the book",
+      "layout": "Two-column `multicols{2}` with `\\alphaletterhdr` letter banners (needspace 4.2\\baselineskip)",
+      "sorting": "Arabic alphabetical order via `alpha_sort_key()` ignoring tashkeel, tatweel, leading punctuation, and definite article `ال` (when len > 3), normalizing `أ/إ/آ -> ا`, `ة -> ه`, `ى -> ي`",
+      "entryFormat": "\\synentry{term-ID}{المرادف أو اللقب}{المصطلح المعتمد}{رقم البطاقة} -> renders `المرادف ← المصطلح المعتمد [رقم] .... ص` with clickable `\\hyperref[term-ID]` and accurate `\\pageref{term-ID}` (after fixing PDF-CRIT-1!)",
+      "dataIntegration": "Reads both `term.synonyms` & `term.seeAlso` from `data/usul-terms-data.js` AND merged-term aliases from `synonyms_and_merges_blueprint.json` / `window.USUL_TERM_ALIASES`, deduplicating against canonical titles."
+    }
+  },
+  "prioritizedExecutionRoadmap": {
+    "phase2_prerequisites_P0": [
+      "إصلاح السكربتات الستة المتعطلة (build_jami_terms_pdf.py, build_terms_jami_summary.py, build_terms_sources_data.py, audit_terms_coverage.py, qa_and_repair_terms.py, audit_site_no_legacy_numbers.py) لتقرأ من data/usul-terms-data.js بدل regex على index.html.",
+      "إصلاح عطل حجب رموز الكتب في data/terms_ajam/ajam-ui.js (فحص sigla.bookMap قبل BOOK_OCR_ALIASES لإنقاذ «من» المنخول و«مهس» نهاية السول) وتوسيع محلل الإحالات لدعم » وء لرفع نسبة فك الرموز من 74.03% إلى >96%.",
+      "توحيد عدادات meta في data/terms_sources.js وحذف الأجيال القديمة المتضاربة (435 / 214 / 200).",
+      "تنفيذ مخطط الحقول الجديدة (synonyms, distinctionNote, seeAlso, mergedFromIds) وخريطة window.USUL_TERM_ALIASES فور اعتماد قرارات الدمج الـ 11."
+    ],
+    "phase3_ui_search_seo_pwa_P1": [
+      "ترقية البحث الداخلي والشامل لدعم المرادفات وتجريد «الـ» ومطابقة الكلمات المتعددة وترتيب الصلة والتخزين المطبّع المسبق + إصلاح فك ترميز URI المزدوج.",
+      "معالجة إخفاقات تباين الألوان الـ 12 (WCAG AA) في الأوضاع الثلاثة (خصوصاً text-white على ألوان الشارات في الوضع الليلي 1.84–2.10:1).",
+      "تسجيل sw.js في index.html وربط CACHE_NAME بسكربت bump_build_version.py وتمرير {ignoreSearch: true} وتجزئة/تأجيل تحميل terms_sources.js (3.5 MB).",
+      "معالجة إمكانية الوصول (أهداف اللمس على الجوال، :focus-visible، aria-controls، aria-live، وتعديل نافذة العجم المنبثقة من role=tooltip إلى dialog/popover)."
+    ],
+    "phase3_pdf_edition_P0_P1": [
+      "إصلاح PDF-CRIT-1: نقل \\safeneedspace{7.8\\baselineskip} قبل \\phantomsection\\label\\pdfbookmark لتصحيح انحراف 218/498 مصطلحاً (43.78%) في الإشارات والفهارس.",
+      "إصلاح PDF-CRIT-2: إضافة \\XeTeXgenerateactualtext=1 في ديباجة XeLaTeX لإصلاح 47.99% من خريطة ToUnicode CMap واستعادة البحث والنسخ العربي داخل PDF.",
+      "إصلاح PDF-CRIT-3: تحديث أرقام المقدمة ديناميكياً (بدل الأرقام الصلبة 435/63/85) وتحديث terms_pdf/manifest.json.",
+      "إضافة «كشّاف المرادفات والألقاب والإحالات الأصولية» في نهاية الكتاب بعمودين مع ترتيب ألفبائي يجرّد «الـ» والتشكيل وربط \\pageref{term-ID} بعد تصحيح PDF-CRIT-1."
+    ]
+  }
+}

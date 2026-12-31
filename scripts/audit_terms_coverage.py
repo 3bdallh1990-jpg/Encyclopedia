@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-INDEX_HTML = REPO_ROOT / "index.html"
+USUL_TERMS_JS = REPO_ROOT / "data" / "usul-terms-data.js"
 TEXTS_DIR = REPO_ROOT / "sources" / "terms_texts"
 OUT_DIR = REPO_ROOT / "reports" / "terms_audit"
 
@@ -176,11 +176,12 @@ def fuzzy_term_match(q_norm: str, target_norm: str) -> tuple[bool, float]:
 # ---------------------------------------------------------------------------
 
 def load_site_terms() -> list[dict[str, Any]]:
-    html = INDEX_HTML.read_text(encoding="utf-8")
-    m = re.search(r"const\s+USUL_TERMS\s*=\s*(\[.*?\]);", html, re.S)
+    raw = USUL_TERMS_JS.read_text(encoding="utf-8")
+    m = re.search(r"(?:window\.|const\s+)USUL_TERMS\s*=\s*", raw)
     if not m:
-        raise RuntimeError("Could not locate `const USUL_TERMS = [...]` in index.html")
-    return json.loads(m.group(1))
+        raise RuntimeError(f"Could not locate USUL_TERMS in {USUL_TERMS_JS}")
+    terms, _ = json.JSONDecoder().raw_decode(raw, m.end())
+    return terms
 
 
 def load_book_pages(path: Path) -> dict[int, str]:
