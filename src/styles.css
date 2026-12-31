@@ -5701,3 +5701,612 @@
         flex-shrink: 0;
       }
     }
+
+    /* ==================== RAFIQ AL-AJAM INDEPENDENT ENRICHMENT SECTION («لمن أراد الاستزادة») ==================== */
+    .ajam-section-wrap {
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed color-mix(in srgb, var(--hero-gold) 45%, var(--border));
+    }
+    .ajam-panel {
+      border-radius: 0.85rem;
+      border: 1px solid color-mix(in srgb, var(--hero-gold) 40%, var(--border));
+      background: color-mix(in srgb, var(--hero-gold) 5%, var(--content));
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ajam-panel:hover {
+      border-color: color-mix(in srgb, var(--hero-gold) 70%, var(--primary));
+    }
+    .ajam-panel.is-open {
+      background: var(--card);
+      border-color: color-mix(in srgb, var(--hero-gold) 65%, var(--primary));
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--foreground) 7%, transparent);
+    }
+    .ajam-panel-header {
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--hero-gold) 10%, var(--content)), var(--content));
+    }
+    .ajam-panel-head-main {
+      flex: 1 1 220px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .ajam-panel-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: color-mix(in srgb, var(--hero-gold) 72%, var(--foreground));
+      line-height: 1.4;
+    }
+    .ajam-panel-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .ajam-head-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--foreground);
+      line-height: 1.4;
+    }
+    .ajam-head-pill--accent {
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+      color: var(--primary);
+    }
+    .ajam-head-pill--lang {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.64rem;
+      letter-spacing: 0.03em;
+      color: var(--muted-foreground);
+    }
+    .ajam-toggle-btn {
+      padding: 0.32rem 0.72rem;
+      border-radius: 0.55rem;
+      border: 1px solid color-mix(in srgb, var(--hero-gold) 55%, var(--border));
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .ajam-toggle-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .ajam-toggle-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .ajam-panel-body {
+      border-top: 1px solid var(--card-border);
+      background: var(--card);
+      padding: 0.85rem 0.95rem;
+    }
+    .ajam-loading-box {
+      padding: 1.15rem 0.75rem;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .ajam-panel-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .ajam-trilingual-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.65rem;
+      background: color-mix(in srgb, var(--primary) 6%, var(--content));
+      border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--card-border));
+      font-size: 0.74rem;
+    }
+    .ajam-tril-label {
+      font-weight: 800;
+      color: var(--muted-foreground);
+      font-size: 0.71rem;
+    }
+    .ajam-tril-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 0.45rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--foreground);
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .ajam-tril-lang {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 0.05rem 0.28rem;
+      border-radius: 0.25rem;
+      background: color-mix(in srgb, var(--primary) 12%, var(--content));
+    }
+    .ajam-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .ajam-filter-wrap {
+      flex: 1 1 240px;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .ajam-filter-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      padding: 0.42rem 0.7rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 0.76rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .ajam-filter-input:focus {
+      border-color: var(--primary);
+    }
+    .ajam-filter-status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .ajam-sigla-key-btn {
+      padding: 0.38rem 0.7rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .ajam-sigla-key-btn:hover,
+    .ajam-sigla-key-btn[aria-expanded="true"] {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .ajam-sigla-table-wrap {
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.65rem;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .ajam-sigla-table-note {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted-foreground);
+    }
+    .ajam-sigla-table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ajam-sigla-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      text-align: right;
+    }
+    .ajam-sigla-table th,
+    .ajam-sigla-table td {
+      padding: 0.36rem 0.5rem;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+    }
+    .ajam-sigla-table th {
+      font-weight: 800;
+      color: var(--muted-foreground);
+      background: color-mix(in srgb, var(--primary) 6%, var(--card));
+      white-space: nowrap;
+    }
+    .ajam-sigla-code-pill {
+      display: inline-block;
+      padding: 0.08rem 0.42rem;
+      border-radius: 0.35rem;
+      background: color-mix(in srgb, var(--primary) 12%, var(--card));
+      color: var(--primary);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .ajam-primary-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .ajam-primary-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .ajam-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .ajam-entry-head-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .ajam-entry-title-pill {
+      padding: 0.16rem 0.58rem;
+      border-radius: 0.45rem;
+      background: color-mix(in srgb, var(--primary) 12%, var(--content));
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .ajam-mini-pill {
+      padding: 0.12rem 0.46rem;
+      border-radius: 0.4rem;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      color: var(--muted-foreground);
+      font-size: 0.69rem;
+      font-weight: 700;
+    }
+    .ajam-copy-btn {
+      padding: 0.28rem 0.62rem;
+      border-radius: 0.48rem;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .ajam-copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .ajam-quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .ajam-quote-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.65rem;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-right: 3px solid color-mix(in srgb, var(--hero-gold) 55%, var(--primary));
+    }
+    .ajam-quote-num {
+      flex-shrink: 0;
+      min-inline-size: 1.45rem;
+      block-size: 1.45rem;
+      padding-inline: 0.25rem;
+      border-radius: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted-foreground);
+      font-size: 0.68rem;
+      font-weight: 800;
+      margin-top: 0.18rem;
+    }
+    .ajam-quote-body {
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: calc(0.86rem * var(--reading-font-scale, 1));
+      line-height: 1.9;
+      color: var(--foreground);
+      overflow-wrap: break-word;
+    }
+    .ajam-cite-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-inline-start: 0.35rem;
+      padding: 0.08rem 0.48rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border));
+      background: color-mix(in srgb, var(--primary) 8%, var(--card));
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.45;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .ajam-cite-btn:hover,
+    .ajam-cite-btn:focus-visible {
+      background: color-mix(in srgb, var(--primary) 16%, var(--card));
+      border-color: var(--primary);
+      outline: none;
+    }
+    .ajam-cite-hint {
+      font-size: 0.66rem;
+      color: var(--muted-foreground);
+      border-inline-start: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+      padding-inline-start: 0.3rem;
+    }
+    .ajam-cite-plain {
+      margin-inline-start: 0.3rem;
+      font-size: 0.74rem;
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+    .ajam-more-wrap {
+      text-align: center;
+      padding-top: 0.25rem;
+    }
+    .ajam-more-btn {
+      padding: 0.42rem 1rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .ajam-more-btn:hover {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .ajam-empty-filter {
+      padding: 0.85rem;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted-foreground);
+      background: var(--content);
+      border-radius: 0.6rem;
+      border: 1px dashed var(--border);
+    }
+    .ajam-subs-section {
+      margin-top: 0.35rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .ajam-subs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ajam-subs-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .ajam-subs-count-pill {
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 10%, var(--content));
+      color: var(--primary);
+      font-size: 0.69rem;
+      font-weight: 800;
+    }
+    .ajam-subs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .ajam-sub-details {
+      border-radius: 0.65rem;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      overflow: hidden;
+    }
+    .ajam-sub-details[open] {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      background: var(--card);
+    }
+    .ajam-sub-summary {
+      list-style: none;
+      padding: 0.52rem 0.72rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ajam-sub-summary::-webkit-details-marker {
+      display: none;
+    }
+    .ajam-sub-summary::before {
+      content: "▾";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      color: var(--primary);
+      transform: rotate(90deg);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    .ajam-sub-details[open] > .ajam-sub-summary::before {
+      transform: rotate(0deg);
+    }
+    .ajam-sub-title-group {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .ajam-sub-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--foreground);
+    }
+    .ajam-sub-meta-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .ajam-sub-tril {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.67rem;
+      color: var(--muted-foreground);
+    }
+    .ajam-sub-body {
+      padding: 0.65rem 0.75rem;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .ajam-sub-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .ajam-sub-cite-text {
+      font-size: 0.68rem;
+      color: var(--muted-foreground);
+    }
+    .ajam-biblio-footer {
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--card-border);
+      font-size: 0.7rem;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+    }
+    /* Shared Top-Layer Sigla Tooltip Popover */
+    .ajam-sigla-popover {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      z-index: 90;
+      width: min(340px, calc(100vw - 1.5rem));
+      padding: 0.75rem 0.85rem;
+      border-radius: 0.8rem;
+      border: 1.5px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 12px 32px color-mix(in srgb, #000 22%, transparent);
+      text-align: right;
+      line-height: 1.6;
+    }
+    .ajam-sigla-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .ajam-sigla-pop-badge {
+      padding: 0.1rem 0.48rem;
+      border-radius: 0.38rem;
+      background: color-mix(in srgb, var(--primary) 13%, var(--content));
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .ajam-sigla-pop-close {
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.35rem;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--muted-foreground);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ajam-sigla-pop-author {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--foreground);
+    }
+    .ajam-sigla-pop-meta {
+      font-size: 0.73rem;
+      color: var(--muted-foreground);
+      margin-top: 0.1rem;
+    }
+    .ajam-sigla-pop-book {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.28rem;
+      padding-top: 0.28rem;
+      border-top: 1px solid var(--card-border);
+    }
+    [data-theme="dark"] .ajam-panel {
+      background: color-mix(in srgb, var(--hero-gold) 7%, var(--card));
+    }
+    [data-theme="dark"] .ajam-panel-kicker {
+      color: var(--hero-gold);
+    }
+    @media (max-width: 639px) {
+      .ajam-panel-header {
+        padding: 0.6rem 0.7rem;
+      }
+      .ajam-panel-body {
+        padding: 0.7rem 0.65rem;
+      }
+      .ajam-quote-item {
+        padding: 0.55rem 0.6rem;
+      }
+      .ajam-cite-btn {
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+    }

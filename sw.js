@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v58';
+const CACHE_NAME = 'encyclopedia-v59';
 const ASSETS = [
   './',
   './index.html',
@@ -66,7 +66,8 @@ self.addEventListener('fetch', (e) => {
     url.includes('/data/intro-video-ui.js') ||
     url.includes('/data/pdfjs-modal-viewer.js') ||
     url.includes('/data/terms_sources.js') ||
-    url.includes('/data/terms_jami_summary.js');
+    url.includes('/data/terms_jami_summary.js') ||
+    url.includes('/data/terms_ajam/');
 
   if (e.request.mode === 'navigate' || e.request.destination === 'document' || isLazyDataOrModule) {
     e.respondWith(
