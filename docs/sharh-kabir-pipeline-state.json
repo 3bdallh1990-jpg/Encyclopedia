@@ -4,7 +4,7 @@
   "subtitle": "الشرح الموحّد",
   "branch": "feat/sharh-kabir-master-pipeline",
   "started_at": "2027-01-01T11:23:00Z",
-  "updated_at": "2027-01-01T11:38:13Z",
+  "updated_at": "2027-01-01T11:38:15Z",
   "current_phase": 3,
   "phases": {
     "phase_1_diagnosis": {
@@ -46,12 +46,13 @@
           "status": "completed",
           "issues_range": "134-228",
           "summary": "[APPLIED] Vol 2 (issues 134..228): docs=95, modified_files=1, fields_updated=1, citations=566, branches=47, errors=0",
-          "commit": "pending"
+          "commit": "3337e5f"
         },
         "vol_3": {
-          "status": "pending",
+          "status": "completed",
           "issues_range": "229-350",
-          "commit": null
+          "summary": "[APPLIED] Vol 3 (issues 229..350): docs=122, modified_files=11, fields_updated=16, citations=503, branches=47, errors=0",
+          "commit": "pending"
         },
         "vol_4": {
           "status": "pending",
@@ -108,6 +109,11 @@
       "step": "phase_3_vol_2",
       "timestamp": "2027-01-01T11:38:13Z",
       "note": "[APPLIED] Vol 2 (issues 134..228): docs=95, modified_files=1, fields_updated=1, citations=566, branches=47, errors=0"
+    },
+    {
+      "step": "phase_3_vol_3",
+      "timestamp": "2027-01-01T11:38:15Z",
+      "note": "[APPLIED] Vol 3 (issues 229..350): docs=122, modified_files=11, fields_updated=16, citations=503, branches=47, errors=0"
     }
   ]
 }
