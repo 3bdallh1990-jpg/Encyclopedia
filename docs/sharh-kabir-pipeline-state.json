@@ -4,8 +4,8 @@
   "subtitle": "الشرح الموحّد",
   "branch": "feat/sharh-kabir-master-pipeline",
   "started_at": "2027-01-01T11:23:00Z",
-  "updated_at": "2027-01-01T11:38:23Z",
-  "current_phase": 4,
+  "updated_at": "2027-01-01T11:51:33Z",
+  "current_phase": 5,
   "phases": {
     "phase_1_diagnosis": {
       "status": "completed",
@@ -76,18 +76,108 @@
           "status": "completed",
           "issues_range": "688-810 (+ outro)",
           "summary": "[APPLIED] Vol 7 (issues 688..810): docs=124, modified_files=3, fields_updated=3, citations=632, branches=52, errors=0",
-          "commit": "pending"
+          "commit": "836d6c9"
         }
       }
     },
     "phase_4_pdf_and_ui": {
-      "status": "in_progress",
-      "volumes_built": [],
-      "ui_synced": false,
-      "commit": null
+      "status": "completed",
+      "volumes_built": [
+        {
+          "vol": 1,
+          "filename": "الشرح_الموحد_المجلد_الأول.pdf",
+          "pages": 604,
+          "size_mb": 4.89,
+          "bookmarks": 192,
+          "toc_links": 103,
+          "fn_fwd": 307,
+          "fn_back": 307,
+          "broken_anchors": 0,
+          "legacy_hfn": 0
+        },
+        {
+          "vol": 2,
+          "filename": "الشرح_الموحد_المجلد_الثاني.pdf",
+          "pages": 596,
+          "size_mb": 4.78,
+          "bookmarks": 128,
+          "toc_links": 90,
+          "fn_fwd": 233,
+          "fn_back": 233,
+          "broken_anchors": 0,
+          "legacy_hfn": 0
+        },
+        {
+          "vol": 3,
+          "filename": "الشرح_الموحد_المجلد_الثالث.pdf",
+          "pages": 666,
+          "size_mb": 5.15,
+          "bookmarks": 159,
+          "toc_links": 118,
+          "fn_fwd": 248,
+          "fn_back": 248,
+          "broken_anchors": 0,
+          "legacy_hfn": 0
+        },
+        {
+          "vol": 4,
+          "filename": "الشرح_الموحد_المجلد_الرابع.pdf",
+          "pages": 663,
+          "size_mb": 5.22,
+          "bookmarks": 141,
+          "toc_links": 88,
+          "fn_fwd": 219,
+          "fn_back": 219,
+          "broken_anchors": 0,
+          "legacy_hfn": 0
+        },
+        {
+          "vol": 5,
+          "filename": "الشرح_الموحد_المجلد_الخامس.pdf",
+          "pages": 634,
+          "size_mb": 5.17,
+          "bookmarks": 171,
+          "toc_links": 86,
+          "fn_fwd": 282,
+          "fn_back": 282,
+          "broken_anchors": 0,
+          "legacy_hfn": 0
+        },
+        {
+          "vol": 6,
+          "filename": "الشرح_الموحد_المجلد_السادس.pdf",
+          "pages": 668,
+          "size_mb": 5.12,
+          "bookmarks": 152,
+          "toc_links": 129,
+          "fn_fwd": 274,
+          "fn_back": 274,
+          "broken_anchors": 0,
+          "legacy_hfn": 0
+        },
+        {
+          "vol": 7,
+          "filename": "الشرح_الموحد_المجلد_السابع.pdf",
+          "pages": 611,
+          "size_mb": 4.91,
+          "bookmarks": 167,
+          "toc_links": 121,
+          "fn_fwd": 280,
+          "fn_back": 280,
+          "broken_anchors": 0,
+          "legacy_hfn": 0
+        }
+      ],
+      "ui_synced": true,
+      "commit": null,
+      "total_pages": 4442,
+      "total_interactive_footnotes": 1843,
+      "total_bidirectional_links": 3686,
+      "broken_anchors": 0,
+      "cache_version": "20270101.1150"
     },
     "phase_5_final_qa": {
-      "status": "pending",
+      "status": "in_progress",
       "report": "docs/sharh-kabir-final-report.md",
       "commit": null
     }
@@ -138,6 +228,11 @@
       "step": "phase_3_vol_7",
       "timestamp": "2027-01-01T11:38:23Z",
       "note": "[APPLIED] Vol 7 (issues 688..810): docs=124, modified_files=3, fields_updated=3, citations=632, branches=52, errors=0"
+    },
+    {
+      "step": "phase_4_pdf_and_ui",
+      "timestamp": "2027-01-01T11:51:33Z",
+      "note": "Rebuilt all 7 interactive PDF volumes (4,442p, 1,843 two-way footnotes = 3,686 links, 0 broken anchors), rebuilt 12 JS bundles, synced UI/SEO/search index, bumped cache to v20270101.1150."
     }
   ]
 }
