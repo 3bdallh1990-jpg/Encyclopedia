@@ -642,8 +642,9 @@ def build_chapter_units(items: list[dict]) -> list[dict]:
             # Attach to Book 1 Chapter 1
             pair = (1, 1)
         elif it["kind"] == "outro":
-            # Attach to last chapter of Book 12
-            pair = (12, max(u["chapter_index"] for u in units if u["book_index"] == 12))
+            # Attach to last chapter of the final book (Book 13)
+            last_bi = max(u["book_index"] for u in units)
+            pair = (last_bi, max(u["chapter_index"] for u in units if u["book_index"] == last_bi))
         else:
             pair = (int(it["book_index"]), int(it["chapter_index"]))
 

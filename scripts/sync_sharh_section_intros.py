@@ -109,9 +109,9 @@ def validate_section_intros(manifest: dict, intros: dict) -> list[str]:
             f"Chapter count mismatch: section_intros={len(chapters_map)}, manifest={expected_chapters}"
         )
 
-    if td_found != [("1.02", "الفصل"), ("4.02", "الباب")]:
+    if td_found != [("2.01", "الفصل"), ("5.02", "الباب")]:
         errors.append(
-            f"Term definition uniqueness violated! Expected [('1.02', 'الفصل'), ('4.02', 'الباب')], got {td_found}"
+            f"Term definition uniqueness violated! Expected [('2.01', 'الفصل'), ('5.02', 'الباب')], got {td_found}"
         )
 
     return errors
@@ -166,7 +166,7 @@ def main() -> int:
     )
 
     print(
-        f"✓ Synced 12 book intros + 105 chapter intros (term_definition strictly at 1.02 & 4.02) "
+        f"✓ Synced {len(merged['books'])} book intros + {merged['total_chapters']} chapter intros (term_definition strictly at 2.01 & 5.02) "
         f"into {MANIFEST_JSON_PATH.name} and bundles/{MANIFEST_JS_PATH.name}."
     )
     return 0

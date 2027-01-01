@@ -26,7 +26,7 @@
     "running_header": "Tajawal Bold"
   },
   "cover_image": "assets/sharh_muwahhad_cover.jpg",
-  "total_books": 12,
+  "total_books": 13,
   "total_chapters": 105,
   "total_issues": 810,
   "has_intro": true,
@@ -50,11 +50,16 @@
       "books": [
         {
           "book_index": 1,
-          "title": "المقدمة المنطقية",
+          "title": "مبادئ علم أصول الفقه",
           "is_continuation": false
         },
         {
           "book_index": 2,
+          "title": "المقدمة المنطقية",
+          "is_continuation": false
+        },
+        {
+          "book_index": 3,
           "title": "مباحث اللغة والدلالة",
           "is_continuation": false
         }
@@ -81,7 +86,7 @@
       "issue_count": 95,
       "books": [
         {
-          "book_index": 3,
+          "book_index": 4,
           "title": "الأحكام الشرعية",
           "is_continuation": false
         }
@@ -108,12 +113,12 @@
       "issue_count": 122,
       "books": [
         {
-          "book_index": 4,
+          "book_index": 5,
           "title": "الأدلة المتفق عليها",
           "is_continuation": false
         },
         {
-          "book_index": 5,
+          "book_index": 6,
           "title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
           "is_continuation": false
         }
@@ -140,12 +145,12 @@
       "issue_count": 100,
       "books": [
         {
-          "book_index": 5,
+          "book_index": 6,
           "title": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
           "is_continuation": true
         },
         {
-          "book_index": 6,
+          "book_index": 7,
           "title": "الأمر والنهي والعموم والخصوص",
           "is_continuation": false
         }
@@ -172,12 +177,12 @@
       "issue_count": 122,
       "books": [
         {
-          "book_index": 7,
+          "book_index": 8,
           "title": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
           "is_continuation": false
         },
         {
-          "book_index": 8,
+          "book_index": 9,
           "title": "المنطوق والمفهوم والنسخ",
           "is_continuation": false
         }
@@ -204,17 +209,17 @@
       "issue_count": 115,
       "books": [
         {
-          "book_index": 8,
+          "book_index": 9,
           "title": "المنطوق والمفهوم والنسخ",
           "is_continuation": true
         },
         {
-          "book_index": 9,
+          "book_index": 10,
           "title": "القياس ومباحثه",
           "is_continuation": false
         },
         {
-          "book_index": 10,
+          "book_index": 11,
           "title": "قوادح العلة والجدل",
           "is_continuation": false
         }
@@ -241,17 +246,17 @@
       "issue_count": 123,
       "books": [
         {
-          "book_index": 10,
+          "book_index": 11,
           "title": "قوادح العلة والجدل",
           "is_continuation": true
         },
         {
-          "book_index": 11,
+          "book_index": 12,
           "title": "الاستدلال والاجتهاد والتقليد",
           "is_continuation": false
         },
         {
-          "book_index": 12,
+          "book_index": 13,
           "title": "ترتيب الأدلة والتعادل والتعارض والترجيح",
           "is_continuation": false
         }

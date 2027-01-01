@@ -199,7 +199,7 @@
       key: 'outro',
       kind: 'outro',
       issue_number: 811,
-      book_index: 12,
+      book_index: 13,
       book_or_bab: 'خاتمة الكتاب',
       chapter_or_fasl: 'خاتمة الكتاب',
       bundle_file: 'book_12.js',
@@ -218,9 +218,21 @@
     return true;
   }
 
-  function loadBookBundle(bookIndex) {
-    const bi = Number(bookIndex) || 1;
-    const bundleFile = `book_${String(bi).padStart(2, '0')}.js`;
+  function resolveBundleFile(bookIndexOrFile) {
+    if (typeof bookIndexOrFile === 'string' && /\.js$/i.test(bookIndexOrFile.trim())) {
+      return bookIndexOrFile.trim();
+    }
+    const bi = Number(bookIndexOrFile) || 1;
+    const mf = window.MUTAIRI_810_MANIFEST;
+    if (mf && Array.isArray(mf.books)) {
+      const hit = mf.books.find(b => Number(b.book_index) === bi);
+      if (hit && hit.bundle_file) return hit.bundle_file;
+    }
+    return `book_${String(Math.min(12, Math.max(1, bi))).padStart(2, '0')}.js`;
+  }
+
+  function loadBookBundle(bookIndexOrFile) {
+    const bundleFile = resolveBundleFile(bookIndexOrFile);
     if (BUNDLE_CACHE.get(bundleFile)) return Promise.resolve(true);
     if (BOOK_LOAD_PROMISES.has(bundleFile)) return BOOK_LOAD_PROMISES.get(bundleFile);
 
@@ -418,7 +430,8 @@
   const BOOK_ORDINALS_AR = [
     '', 'القسم الأول', 'القسم الثاني', 'القسم الثالث', 'القسم الرابع',
     'القسم الخامس', 'القسم السادس', 'القسم السابع', 'القسم الثامن',
-    'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر'
+    'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر',
+    'القسم الثالث عشر'
   ];
 
   function formatIssueCountAr(n) {
@@ -563,10 +576,10 @@
     const bookIntro = meta.book_intro;
     const chIntro = meta.chapter_intro;
     const chLabel = chapterSectionLabel(meta.chapter_or_fasl);
-    const isChapter102First = meta.chapter_key === '1.02' && meta.is_first_in_chapter;
+    const isLogicalFirst = meta.chapter_key === '2.01' && meta.is_first_in_chapter;
     const isChapter101First = meta.chapter_key === '1.01' && meta.is_first_in_chapter;
 
-    if (meta.is_first_in_book && !isChapter102First && !isChapter101First && bookIntro && Array.isArray(bookIntro.paragraphs) && bookIntro.paragraphs.length) {
+    if (meta.is_first_in_book && !isLogicalFirst && !isChapter101First && bookIntro && Array.isArray(bookIntro.paragraphs) && bookIntro.paragraphs.length) {
       blocks.push(`
         <details class="sharh-book-intro-card sharh-chapter-intro-disclosure space-y-2.5" aria-label="تمهيد القسم">
           <summary class="flex items-center gap-2 flex-wrap cursor-pointer select-none">
@@ -585,7 +598,7 @@
         const termDefParaHtml = (td && td.text)
           ? `<p class="sharh-intro-para" data-term-def="${escHtml(td.term || '')}"><strong class="text-[var(--primary)]">${escHtml(td.title || `معنى «${td.term}» لغةً واصطلاحاً`)}:</strong> ${escHtml(td.text)}</p>`
           : '';
-        const mergedParas = isChapter102First
+        const mergedParas = isLogicalFirst
           ? [
               'بعد الفراغ من مقدمة المتن ومبادئ تعريف علم أصول الفقه، يشرع المصنّف رحمه الله في المقدمة المنطقية التي تضم ستة فصولٍ تأسيسيةٍ مترابطة (الدليل والنظر، والعلم وأقسامه، وأحوال المعلوم والنسب بين الحقائق، ومراتب الإدراك الحكمي وما يقابلها، والعقل، والحدّ) لضبط الآلة المعرفية التي يُبنى عليها سائر أبواب الكتاب.',
               'ويستهلّها بهذا الفصل في بيان حقيقة «الدليل» وما يتصل به من مصطلحات الاستدلال؛ فيعرّف الدالّ والدليل لغةً وشرعاً، ويحرّر وقت حصول المطلوب بالنظر، ويبيّن معنى المستدلّ وقواعد الإسلام الأربع وإطلاقات المستدَلّ، ثم يختم الفصل بتعريف النظر والفكر وتقسيم الإدراك إلى تصوّر وتصديق تمهيداً للانتقال إلى فصل العلم.'
@@ -593,7 +606,7 @@
           : chIntro.paragraphs;
         const summaryTitleHtml = isChapter101First
           ? `<span class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">تعريف أصول الفقه</span>`
-          : `<span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(isChapter102First ? 'تمهيد' : chLabel)}</span>
+          : `<span class="px-2 py-0.5 rounded-md tint-primary border text-[var(--primary)] text-[11px] font-extrabold">${escHtml(isLogicalFirst ? 'تمهيد' : chLabel)}</span>
               <span class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">${escHtml(meta.chapter_or_fasl)}</span>`;
         blocks.push(`
           <details class="sharh-chapter-intro-card sharh-chapter-intro-disclosure space-y-3" aria-label="${escHtml(isChapter101First ? 'تعريف أصول الفقه' : chLabel)}" open>
@@ -702,10 +715,13 @@
           <div class="inline-block w-6 h-6 rounded-full border-2 border-[var(--primary)] border-t-transparent animate-spin"></div>
           <div class="text-xs font-bold text-[var(--primary)]">جارٍ تحميل بيانات المسألة...</div>
         </div>`;
-      loadBookBundle(meta.book_index).then(() => {
+      loadBookBundle(meta.bundle_file || meta.book_index).then(() => {
         renderDetailView(filtered);
         // Prefetch adjacent book silently for instant prev/next
-        if (meta.book_index < 12) loadBookBundle(meta.book_index + 1).catch(() => {});
+        const nextFile = resolveBundleFile(Number(meta.book_index) + 1);
+        if (nextFile && nextFile !== (meta.bundle_file || resolveBundleFile(meta.book_index))) {
+          loadBookBundle(nextFile).catch(() => {});
+        }
       }).catch(err => {
         detailEl.innerHTML = `<div class="p-6 text-center text-xs text-red-600 font-bold">${escHtml(err.message)}</div>`;
       });
@@ -995,7 +1011,7 @@
         uiState.bookFilter = 'all';
       }
     } else if (uiState.bookFilter !== 'all' && Number(uiState.bookFilter) !== Number(meta.book_index)) {
-      uiState.bookFilter = 'all';
+      uiState.bookFilter = Number(meta.book_index);
     }
     if (uiState.statusFilter !== 'all' && meta.sharh_status !== uiState.statusFilter) {
       uiState.statusFilter = 'all';

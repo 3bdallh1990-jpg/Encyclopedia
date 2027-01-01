@@ -328,11 +328,11 @@ def main() -> None:
         render_page_shell(
             base_url=base_url,
             rel_path="sections/roadmap/index.html",
-            title=f"مشجرات مختصر التحرير (12 باباً • 105 فصول • 810 مسائل) — {site_name}",
-            description="مشجّرات وخرائط ذهنية بصرية تفاعلية تستوعب هيكل متن مختصر التحرير لابن النجار الفتوحي كاملاً في 12 باباً و105 فصول و810 مسائل و2,227 فرعاً مع ربط مباشر بالشروح.",
+            title=f"مشجرات مختصر التحرير ({len(books)} قسماً وباباً • 105 فصول • 810 مسائل) — {site_name}",
+            description=f"مشجّرات وخرائط ذهنية بصرية تفاعلية تستوعب هيكل متن مختصر التحرير لابن النجار الفتوحي كاملاً في {len(books)} قسماً وباباً و105 فصول و810 مسائل و2,227 فرعاً مع ربط مباشر بالشروح.",
             h1="1. مشجرات مختصر التحرير التفاعلية",
-            subtitle="خرائط ذهنية بصرية هرمية تستوعب هيكل متن «مختصر التحرير» للإمام ابن النجار الفتوحي كاملاً: 12 باباً، 105 فصول، 810 مسائل [1]–[810]، و2,227 فرعاً، مع ربط مباشر بالشروح والتطور.",
-            badge="القسم الأول • 12 باباً • 105 فصول • 810 مسائل",
+            subtitle=f"خرائط ذهنية بصرية هرمية تستوعب هيكل متن «مختصر التحرير» للإمام ابن النجار الفتوحي كاملاً: {len(books)} قسماً وباباً، 105 فصول، 810 مسائل [1]–[810]، و2,227 فرعاً، مع ربط مباشر بالشروح والتطور.",
+            badge=f"القسم الأول • {len(books)} قسماً وباباً • 105 فصول • 810 مسائل",
             interactive_hash="roadmap",
             interactive_cta="افتح المشجرات التفاعلية ←",
             body_html=f'<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{roadmap_cards}</section>',
@@ -485,7 +485,7 @@ def main() -> None:
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{sharh_vols_html}</div>
             </section>
             <section class="space-y-3">
-              <h2 class="text-base sm:text-lg font-extrabold m-0">أبواب الشرح الكبير الاثنا عشر (810 مسائل)</h2>
+              <h2 class="text-base sm:text-lg font-extrabold m-0">أقسام وأبواب الشرح الكبير الثلاثة عشر (810 مسائل)</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{sharh_books_html}</div>
             </section>""",
             breadcrumbs=[("الرئيسية", f"{base_url}/"), ("الشرح الكبير على مختصر التحرير", f"{base_url}/sections/sharh/")],

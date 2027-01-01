@@ -22,7 +22,8 @@
     'القسم التاسع',
     'القسم العاشر',
     'القسم الحادي عشر',
-    'القسم الثاني عشر'
+    'القسم الثاني عشر',
+    'القسم الثالث عشر'
   ];
 
   // Per-tab persistent sub-nav UI state (collapse state, scope mode, last active book)

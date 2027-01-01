@@ -1,11 +1,11 @@
 {
   "schema": "mutairi_810_manifest_v1",
-  "generated_at": "2027-01-01T11:39:49.639330+00:00",
+  "generated_at": "2027-01-01T17:38:04.835232+00:00",
   "book_title": "مختصر التحرير في أصول الفقه على مذهب الإمام المبجل أحمد بن حنبل",
   "author": "الإمام تقي الدين محمد بن أحمد بن عبد العزيز الفتوحي الحنبلي الشهير بابن النجار (ت 972هـ)",
   "edition": "تحقيق د. عبد الرحمن بن حمود المطيري (نسخة محققة مع تفقير مسائلها وعنونتها)",
   "total_issues": 810,
-  "total_books": 12,
+  "total_books": 13,
   "total_chapters": 105,
   "status_totals": {
     "complete": 810
@@ -31,22 +31,22 @@
   "books": [
     {
       "book_index": 1,
-      "book_or_bab": "المقدمة المنطقية",
+      "book_or_bab": "مبادئ علم أصول الفقه",
       "bundle_file": "book_01.js",
       "start_issue": 1,
-      "end_issue": 41,
-      "issue_count": 41,
+      "end_issue": 12,
+      "issue_count": 12,
       "printed_pages_range": [
         21,
-        32
+        22
       ],
       "status_counts": {
-        "complete": 41
+        "complete": 12
       },
-      "chapters_count": 7,
+      "chapters_count": 1,
       "chapters": [
         {
-          "chapter_or_fasl": "مقدمة (مبادئ علم أصول الفقه)",
+          "chapter_or_fasl": "تعريف أصول الفقه",
           "start_issue": 1,
           "end_issue": 12,
           "issue_count": 12,
@@ -207,7 +207,31 @@
               "ثم يعرّف علم «أصول الفقه» من جهتين: من جهة كونه مركّباً إضافياً بتعريف «الأصل» وإطلاقاته وتعريف «الفقه» والفقيه، ثم من جهة كونه لقباً على الفنّ المخصوص وتعريف الأصولي، ويختم المقدمة ببيان غاية هذا العلم وحكم تعلّمه وأولويته على غيره والمواد الثلاث التي يستمدّ منها قواعده."
             ]
           }
-        },
+        }
+      ],
+      "section_intro": {
+        "paragraphs": [
+          "استهلّ المصنّف كتابه بهذه المقدمة لبيان المبادئ الكلّية التي يُطلب تصوّرها قبل الخوض في مسائل علم أصول الفقه، فيبدأ بتعريف موضوع كل علم وتحديد موضوع أصول الفقه خاصةً، ثم يبيّن ما يتوقّف عليه الشروع في طلب كل علم من تصوّره ومعرفة غايته.",
+          "ثم يعرّف علم «أصول الفقه» من جهتين: من جهة كونه مركّباً إضافياً بتعريف «الأصل» وإطلاقاته وتعريف «الفقه» والفقيه، ثم من جهة كونه لقباً على الفنّ المخصوص وتعريف الأصولي، ويختم المقدمة ببيان غاية هذا العلم وحكم تعلّمه وأولويته على غيره والمواد الثلاث التي يستمدّ منها قواعده."
+        ]
+      }
+    },
+    {
+      "book_index": 2,
+      "book_or_bab": "المقدمة المنطقية",
+      "bundle_file": "book_01.js",
+      "start_issue": 13,
+      "end_issue": 41,
+      "issue_count": 29,
+      "printed_pages_range": [
+        23,
+        32
+      ],
+      "status_counts": {
+        "complete": 29
+      },
+      "chapters_count": 6,
+      "chapters": [
         {
           "chapter_or_fasl": "فصل في الدليل وما يتعلق به",
           "start_issue": 13,
@@ -311,7 +335,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "1.02",
+          "chapter_key": "2.01",
           "section_intro": {
             "term_definition": {
               "term": "الفصل",
@@ -433,7 +457,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "1.03",
+          "chapter_key": "2.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -473,7 +497,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "1.04",
+          "chapter_key": "2.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -514,7 +538,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "1.05",
+          "chapter_key": "2.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -581,7 +605,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "1.06",
+          "chapter_key": "2.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -661,7 +685,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "1.07",
+          "chapter_key": "2.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -679,7 +703,7 @@
       }
     },
     {
-      "book_index": 2,
+      "book_index": 3,
       "book_or_bab": "مباحث اللغة والدلالة",
       "bundle_file": "book_02.js",
       "start_issue": 42,
@@ -891,7 +915,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "2.01",
+          "chapter_key": "3.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -957,7 +981,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "2.02",
+          "chapter_key": "3.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1070,7 +1094,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "2.03",
+          "chapter_key": "3.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1113,7 +1137,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "2.04",
+          "chapter_key": "3.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1167,7 +1191,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "2.05",
+          "chapter_key": "3.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1384,7 +1408,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "2.06",
+          "chapter_key": "3.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1460,7 +1484,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "2.07",
+          "chapter_key": "3.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1500,7 +1524,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "2.08",
+          "chapter_key": "3.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1639,7 +1663,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "2.09",
+          "chapter_key": "3.09",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1682,7 +1706,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "2.10",
+          "chapter_key": "3.10",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -1910,7 +1934,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "2.11",
+          "chapter_key": "3.11",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2025,7 +2049,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "2.12",
+          "chapter_key": "3.12",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2043,7 +2067,7 @@
       }
     },
     {
-      "book_index": 3,
+      "book_index": 4,
       "book_or_bab": "الأحكام الشرعية",
       "bundle_file": "book_03.js",
       "start_issue": 134,
@@ -2186,7 +2210,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "3.01",
+          "chapter_key": "4.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2262,7 +2286,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "3.02",
+          "chapter_key": "4.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2377,7 +2401,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "3.03",
+          "chapter_key": "4.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2560,7 +2584,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "3.04",
+          "chapter_key": "4.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2661,7 +2685,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "3.05",
+          "chapter_key": "4.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2755,7 +2779,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "3.06",
+          "chapter_key": "4.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -2858,7 +2882,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "3.07",
+          "chapter_key": "4.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -3000,7 +3024,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "3.08",
+          "chapter_key": "4.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -3236,7 +3260,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "3.09",
+          "chapter_key": "4.09",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -3385,7 +3409,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "3.10",
+          "chapter_key": "4.10",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -3403,7 +3427,7 @@
       }
     },
     {
-      "book_index": 4,
+      "book_index": 5,
       "book_or_bab": "الأدلة المتفق عليها",
       "bundle_file": "book_04.js",
       "start_issue": 229,
@@ -3437,7 +3461,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "4.01",
+          "chapter_key": "5.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -3701,7 +3725,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "4.02",
+          "chapter_key": "5.02",
           "section_intro": {
             "term_definition": {
               "term": "الباب",
@@ -3770,7 +3794,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "4.03",
+          "chapter_key": "5.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -3834,7 +3858,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "4.04",
+          "chapter_key": "5.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -3892,7 +3916,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "4.05",
+          "chapter_key": "5.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -4027,7 +4051,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "4.06",
+          "chapter_key": "5.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -4199,7 +4223,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "4.07",
+          "chapter_key": "5.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -4263,7 +4287,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "4.08",
+          "chapter_key": "5.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -4280,7 +4304,7 @@
       }
     },
     {
-      "book_index": 5,
+      "book_index": 6,
       "book_or_bab": "الأبحاث المشتركة بين الكتاب والسنة والإجماع",
       "bundle_file": "book_05.js",
       "start_issue": 288,
@@ -4390,7 +4414,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "5.01",
+          "chapter_key": "6.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -4563,7 +4587,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "5.02",
+          "chapter_key": "6.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -4688,7 +4712,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "5.03",
+          "chapter_key": "6.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -4864,7 +4888,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "5.04",
+          "chapter_key": "6.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5090,7 +5114,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "5.05",
+          "chapter_key": "6.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5154,7 +5178,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "5.06",
+          "chapter_key": "6.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5298,7 +5322,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "5.07",
+          "chapter_key": "6.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5434,7 +5458,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "5.08",
+          "chapter_key": "6.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5486,7 +5510,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "5.09",
+          "chapter_key": "6.09",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5503,7 +5527,7 @@
       }
     },
     {
-      "book_index": 6,
+      "book_index": 7,
       "book_or_bab": "الأمر والنهي والعموم والخصوص",
       "bundle_file": "book_06.js",
       "start_issue": 374,
@@ -5638,7 +5662,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "6.01",
+          "chapter_key": "7.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5790,7 +5814,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "6.02",
+          "chapter_key": "7.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -5903,7 +5927,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "6.03",
+          "chapter_key": "7.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6126,7 +6150,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "6.04",
+          "chapter_key": "7.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6206,7 +6230,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "6.05",
+          "chapter_key": "7.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6309,7 +6333,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "6.06",
+          "chapter_key": "7.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6373,7 +6397,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "6.07",
+          "chapter_key": "7.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6400,7 +6424,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "6.08",
+          "chapter_key": "7.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6571,7 +6595,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "6.09",
+          "chapter_key": "7.09",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6611,7 +6635,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "6.10",
+          "chapter_key": "7.10",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6628,7 +6652,7 @@
       }
     },
     {
-      "book_index": 7,
+      "book_index": 8,
       "book_or_bab": "التخصيص والمطلق والمقيد والمجمل والمبين والظاهر والتأويل",
       "bundle_file": "book_07.js",
       "start_issue": 451,
@@ -6873,7 +6897,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "7.01",
+          "chapter_key": "8.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -6991,7 +7015,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "7.02",
+          "chapter_key": "8.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7120,7 +7144,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "7.03",
+          "chapter_key": "8.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7173,7 +7197,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "7.04",
+          "chapter_key": "8.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7248,7 +7272,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "7.05",
+          "chapter_key": "8.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7379,7 +7403,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "7.06",
+          "chapter_key": "8.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7483,7 +7507,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "7.07",
+          "chapter_key": "8.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7673,7 +7697,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "7.08",
+          "chapter_key": "8.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7753,7 +7777,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "7.09",
+          "chapter_key": "8.09",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -7770,7 +7794,7 @@
       }
     },
     {
-      "book_index": 8,
+      "book_index": 9,
       "book_or_bab": "المنطوق والمفهوم والنسخ",
       "bundle_file": "book_08.js",
       "start_issue": 529,
@@ -8076,7 +8100,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "8.01",
+          "chapter_key": "9.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8140,7 +8164,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "8.02",
+          "chapter_key": "9.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8204,7 +8228,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "8.03",
+          "chapter_key": "9.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8379,7 +8403,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "8.04",
+          "chapter_key": "9.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8533,7 +8557,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "8.05",
+          "chapter_key": "9.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8573,7 +8597,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "8.06",
+          "chapter_key": "9.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8590,7 +8614,7 @@
       }
     },
     {
-      "book_index": 9,
+      "book_index": 10,
       "book_or_bab": "القياس ومباحثه",
       "bundle_file": "book_09.js",
       "start_issue": 586,
@@ -8686,7 +8710,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.01",
+          "chapter_key": "10.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8787,7 +8811,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.02",
+          "chapter_key": "10.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -8976,7 +9000,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.03",
+          "chapter_key": "10.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9040,7 +9064,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.04",
+          "chapter_key": "10.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9079,7 +9103,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.05",
+          "chapter_key": "10.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9106,7 +9130,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "9.06",
+          "chapter_key": "10.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9184,7 +9208,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.07",
+          "chapter_key": "10.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9273,7 +9297,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "9.08",
+          "chapter_key": "10.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9362,7 +9386,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.09",
+          "chapter_key": "10.09",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9405,7 +9429,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "9.10",
+          "chapter_key": "10.10",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9432,7 +9456,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.11",
+          "chapter_key": "10.11",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9484,7 +9508,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "9.12",
+          "chapter_key": "10.12",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9580,7 +9604,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "9.13",
+          "chapter_key": "10.13",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9721,7 +9745,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "9.14",
+          "chapter_key": "10.14",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -9739,7 +9763,7 @@
       }
     },
     {
-      "book_index": 10,
+      "book_index": 11,
       "book_or_bab": "قوادح العلة والجدل",
       "bundle_file": "book_10.js",
       "start_issue": 659,
@@ -9963,7 +9987,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "10.01",
+          "chapter_key": "11.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10027,7 +10051,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "10.02",
+          "chapter_key": "11.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10157,7 +10181,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "10.03",
+          "chapter_key": "11.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10197,7 +10221,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "10.04",
+          "chapter_key": "11.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10448,7 +10472,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "10.05",
+          "chapter_key": "11.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10466,7 +10490,7 @@
       }
     },
     {
-      "book_index": 11,
+      "book_index": 12,
       "book_or_bab": "الاستدلال والاجتهاد والتقليد",
       "bundle_file": "book_11.js",
       "start_issue": 709,
@@ -10599,7 +10623,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.01",
+          "chapter_key": "12.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10651,7 +10675,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.02",
+          "chapter_key": "12.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10678,7 +10702,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.03",
+          "chapter_key": "12.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10742,7 +10766,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.04",
+          "chapter_key": "12.04",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -10949,7 +10973,7 @@
               "merged_direction": "prev"
             }
           ],
-          "chapter_key": "11.05",
+          "chapter_key": "12.05",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11098,7 +11122,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "11.06",
+          "chapter_key": "12.06",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11126,7 +11150,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.07",
+          "chapter_key": "12.07",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11165,7 +11189,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.08",
+          "chapter_key": "12.08",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11397,7 +11421,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.09",
+          "chapter_key": "12.09",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11521,7 +11545,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.10",
+          "chapter_key": "12.10",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11585,7 +11609,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "11.11",
+          "chapter_key": "12.11",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11624,7 +11648,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "11.12",
+          "chapter_key": "12.12",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11641,7 +11665,7 @@
       }
     },
     {
-      "book_index": 12,
+      "book_index": 13,
       "book_or_bab": "ترتيب الأدلة والتعادل والتعارض والترجيح",
       "bundle_file": "book_12.js",
       "start_issue": 787,
@@ -11943,7 +11967,7 @@
               "issue_classification": "dispute_single"
             }
           ],
-          "chapter_key": "12.01",
+          "chapter_key": "13.01",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11972,7 +11996,7 @@
               "issue_classification": "dispute_branched"
             }
           ],
-          "chapter_key": "12.02",
+          "chapter_key": "13.02",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -11999,7 +12023,7 @@
               "issue_classification": "fakk_only"
             }
           ],
-          "chapter_key": "12.03",
+          "chapter_key": "13.03",
           "section_intro": {
             "term_definition": null,
             "paragraphs": [
@@ -12018,8 +12042,8 @@
   ],
   "has_section_intros": true,
   "section_intros_methodology": {
-    "fasl_definition_chapter_key": "1.02",
-    "bab_definition_chapter_key": "4.02",
+    "fasl_definition_chapter_key": "2.01",
+    "bab_definition_chapter_key": "5.02",
     "rule": "تعريف «الفصل» لغةً واصطلاحاً يُذكر مرةً واحدةً فقط عند أول فصلٍ في الكتاب (فصل في الدليل وما يتعلق به)، وتعريف «الباب» لغةً واصطلاحاً يُذكر مرةً واحدةً فقط عند أول بابٍ في الكتاب (باب في الدليل الأول القرآن)، وتُستفتح جميع الأبواب والفصول بتمهيدٍ موجزٍ يعرّف بمضمونها ومحاورها ووجه ارتباطها قبل الدخول في شرح المسائل."
   }
 }

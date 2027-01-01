@@ -96,8 +96,22 @@
     return __manifestPromise;
   }
 
-  function ensureBook(bookIdx) {
+  function bundleNumForBook(bookIdx) {
     const b = Number(bookIdx);
+    if (!Number.isFinite(b) || b <= 0) return 1;
+    const M = window.TATAWWUR_810_MANIFEST;
+    if (M && Array.isArray(M.books)) {
+      const hit = M.books.find(x => Number(x.book_index) === b);
+      if (hit && hit.file) {
+        const m = /book_(\d+)\.js/i.exec(String(hit.file));
+        if (m) return parseInt(m[1], 10);
+      }
+    }
+    return Math.min(12, Math.max(1, b));
+  }
+
+  function ensureBook(bookIdx) {
+    const b = bundleNumForBook(bookIdx);
     if (bookCache[b]) return Promise.resolve();
     if (!bookLoading[b]) {
       const pad = String(b).padStart(2, '0');
@@ -278,7 +292,13 @@
     }
 
     return idx.visibleItems.filter(it => {
-      if (st.bookFilter !== 'all' && it.b !== Number(st.bookFilter)) return false;
+      if (st.bookFilter !== 'all') {
+        if (it.kind === 'intro' || it.kind === 'outro') {
+          if (st.bookFilter !== it.kind) return false;
+        } else if (it.b !== Number(st.bookFilter)) {
+          return false;
+        }
+      }
       if (st.coverageFilter !== 'all' && it.kind === 'issue' && it.st !== st.coverageFilter) return false;
       if (st.coverageFilter === 'pending' && it.kind !== 'issue') return false;
       if (!itemMatchesPrintedVol(it, st.vol)) return false;
@@ -288,7 +308,8 @@
   }
 
   function prevNextFor(key, filtered) {
-    const list = filtered && filtered.length ? filtered : getMasterIndex().visibleItems;
+    const hasNarrowFilter = Boolean(st.q.trim() || st.coverageFilter !== 'all' || st.vol >= 0);
+    const list = (hasNarrowFilter && filtered && filtered.length) ? filtered : getMasterIndex().visibleItems;
     const i = list.findIndex(it => it.k === String(key));
     if (i < 0) return { prev: null, next: null };
     return {
@@ -415,12 +436,14 @@
     const covWrap = document.getElementById('twCoverageFilters');
     const idx = getMasterIndex();
     if (bookWrap && idx.ready) {
-      const allBtn = `<button type="button" data-tw-book="all" class="tw-cat-btn ${st.bookFilter === 'all' ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">الكل (810)</button>`;
+      const allBtn = `<button type="button" data-tw-book="all" class="tw-cat-btn ${st.bookFilter === 'all' ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">الكل (${(idx.stats && idx.stats.total_issues) || 810})</button>`;
+      const introBtn = `<button type="button" data-tw-book="intro" class="tw-cat-btn ${st.bookFilter === 'intro' ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">مقدمة المتن</button>`;
       const bookBtns = idx.books.map(b => {
         const active = st.bookFilter !== 'all' && Number(st.bookFilter) === Number(b.book_index);
         return `<button type="button" data-tw-book="${b.book_index}" class="tw-cat-btn ${active ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer" title="${esc(b.title)} ([${b.issue_start}]–[${b.issue_end}])">${esc(b.title)} (${b.total_issues})</button>`;
       }).join('');
-      bookWrap.innerHTML = allBtn + bookBtns;
+      const outroBtn = `<button type="button" data-tw-book="outro" class="tw-cat-btn ${st.bookFilter === 'outro' ? 'active-tab' : 'inactive-tab'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">خاتمة الكتاب</button>`;
+      bookWrap.innerHTML = allBtn + introBtn + bookBtns + outroBtn;
     }
     if (covWrap && idx.ready) {
       const s = idx.stats;
@@ -1099,6 +1122,13 @@
 
     st.indexVolView = false;
     st.selKey = meta.k;
+    if (meta.kind === 'intro' || meta.kind === 'outro') {
+      if (st.bookFilter !== 'all' && st.bookFilter !== meta.kind) {
+        st.bookFilter = 'all';
+      }
+    } else if (st.bookFilter !== 'all' && Number(st.bookFilter) !== Number(meta.b)) {
+      st.bookFilter = Number(meta.b);
+    }
     const activeVol = getPrintedVolForKey(meta.k);
     if (activeVol !== null) st.showcaseVol = activeVol;
 
@@ -2024,6 +2054,14 @@
         const b = e.target.closest('[data-tw-book]');
         if (!b) return;
         const val = b.getAttribute('data-tw-book');
+        if (val === 'intro' || val === 'outro') {
+          st.bookFilter = 'all';
+          st.vol = -1;
+          st.indexVolView = false;
+          syncFilterInputs();
+          selectIssueKey(val, false, false);
+          return;
+        }
         st.bookFilter = val === 'all' ? 'all' : Number(val);
         st.vol = -1;
         st.indexVolView = false;
@@ -2155,8 +2193,9 @@
     }
 
     const idx = getMasterIndex();
-    const totalBooks = idx.books.length || 12;
-    const loadedBooks = idx.books.filter(b => Array.isArray(bookCache[Number(b.book_index)])).map(b => Number(b.book_index));
+    const uniqBundles = Array.from(new Set(idx.books.map(b => bundleNumForBook(b.book_index))));
+    const totalBooks = uniqBundles.length || 12;
+    const loadedBooks = uniqBundles.filter(bn => Array.isArray(bookCache[bn]));
     const allVolsLoaded = loadedBooks.length === totalBooks;
     const items = [];
     const seen = new Set();

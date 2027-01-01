@@ -100,7 +100,7 @@ BOOK_TITLE_SUB_VOC = ""
 BOOK_TITLE_SUB_PLAIN = ""
 BOOK_AUTHOR = "عبد الله أحمد الحريتي"
 
-ALLOWED_TERM_DEF_CHAPTER_KEYS = {"1.02", "4.02"}
+ALLOWED_TERM_DEF_CHAPTER_KEYS = {"2.01", "5.02"}
 
 PILLAR_ORDINALS = [
     "أولاً",
@@ -2460,9 +2460,9 @@ def build_volume_tex(
         parts.extend(build_bab_opener_tex(opener_title, hdr_title, toc_title, ch_list))
 
         first_ch_key = str(ch_list[0].get("chapter_key") or "").strip() if ch_list else ""
-        merge_book1_ch102 = (bi == 1 and not is_cont and first_ch_key == "1.02")
+        merge_logic_first = (bi == 2 and not is_cont and first_ch_key == "2.01")
 
-        if not is_cont and ch_list and not merge_book1_ch102:
+        if not is_cont and ch_list and not merge_logic_first:
             book_intro_tex = render_section_intro_tex(
                 ch_list[0].get("book_section_intro"),
                 f"تمهيد القسم: {b_title}",
@@ -2481,7 +2481,7 @@ def build_volume_tex(
             parts.append(r"\addcontentsline{toc}{section}{" + tex_esc(ch_title) + "}")
             parts.append(rf"\begin{{{ch_box_env}}}" + tex_inline(ch_title) + rf"\end{{{ch_box_env}}}")
 
-            if merge_book1_ch102 and ch_key == "1.02":
+            if merge_logic_first and ch_key == "2.01":
                 base_ch_intro = dict(ch.get("chapter_section_intro") or {})
                 base_ch_intro["paragraphs"] = [
                     "بعد الفراغ من مقدمة المتن ومبادئ تعريف علم أصول الفقه، يشرع المصنّف رحمه الله في المقدمة المنطقية التي تضم ستة فصولٍ تأسيسيةٍ مترابطة (الدليل والنظر، والعلم وأقسامه، وأحوال المعلوم والنسب بين الحقائق، ومراتب الإدراك الحكمي وما يقابلها، والعقل، والحدّ) لضبط الآلة المعرفية التي يُبنى عليها سائر أبواب الكتاب.",
@@ -2780,7 +2780,7 @@ def compute_balanced_volume_plan(chapters: list[dict], weights: list[float], num
             "running_header": "Tajawal Bold",
         },
         "cover_image": "assets/sharh_muwahhad_cover.jpg",
-        "total_books": 12,
+        "total_books": len({ch["book_index"] for ch in chapters}),
         "total_chapters": len(chapters),
         "total_issues": 810,
         "unified_groups_total": len(active_groups),
@@ -2868,7 +2868,7 @@ def main() -> None:
     parser.add_argument("--num-volumes", type=int, default=7)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--dump-tex-dir", type=str, default="", help="Optional directory to save generated vol_XX.tex and .log files")
-    parser.add_argument("--pilot-chapters", type=str, default="", help="Comma-separated chapter_keys (e.g. 1.02,4.02) to compile a fast pilot PDF")
+    parser.add_argument("--pilot-chapters", type=str, default="", help="Comma-separated chapter_keys (e.g. 2.01,5.02) to compile a fast pilot PDF")
     parser.add_argument("--pilot-out", type=str, default="", help="Output path for pilot PDF when --pilot-chapters is set")
     args = parser.parse_args()
 

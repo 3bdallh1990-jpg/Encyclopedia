@@ -280,7 +280,7 @@
       key: 'outro',
       kind: 'outro',
       issue_number: 811,
-      book_index: 12,
+      book_index: 13,
       book_or_bab: 'خاتمة الكتاب',
       chapter_or_fasl: 'خاتمة الكتاب',
       bundle_file: 'book_12.js',
@@ -345,9 +345,16 @@
     return __bundlePromises[bundleFile];
   }
 
-  function loadMutairiMatnBundle(bookIndex) {
-    const bi = Number(bookIndex) || 1;
-    const bfile = `book_${String(bi).padStart(2, '0')}.js`;
+  function loadMutairiMatnBundle(bookIndexOrFile) {
+    let bfile = '';
+    if (typeof bookIndexOrFile === 'string' && /\.js$/i.test(bookIndexOrFile.trim())) {
+      bfile = bookIndexOrFile.trim();
+    } else {
+      const bi = Number(bookIndexOrFile) || 1;
+      const mf = window.MUTAIRI_810_MANIFEST || getManifest();
+      const hit = mf && Array.isArray(mf.books) ? mf.books.find(b => Number(b.book_index) === bi) : null;
+      bfile = (hit && hit.bundle_file) ? hit.bundle_file : `book_${String(Math.min(12, Math.max(1, bi))).padStart(2, '0')}.js`;
+    }
     const cacheKey = `m810_${bfile}`;
     if (__loadedBundles.has(cacheKey)) return Promise.resolve(true);
     if (__bundlePromises[cacheKey]) return __bundlePromises[cacheKey];
@@ -1466,7 +1473,8 @@
   const SHURUH_BOOK_ORDINALS_AR = [
     '', 'القسم الأول', 'القسم الثاني', 'القسم الثالث', 'القسم الرابع',
     'القسم الخامس', 'القسم السادس', 'القسم السابع', 'القسم الثامن',
-    'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر'
+    'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر',
+    'القسم الثالث عشر'
   ];
 
   function renderShuruhRoadmapGrid(idx) {
@@ -1932,7 +1940,7 @@
         </div>`;
       Promise.all([
         needShuruh ? loadBookBundle(meta.bundle_file) : Promise.resolve(),
-        needMatn ? loadMutairiMatnBundle(meta.book_index) : Promise.resolve()
+        needMatn ? loadMutairiMatnBundle(meta.bundle_file || meta.book_index) : Promise.resolve()
       ]).then(() => {
         shuruhState.loadingBookFile = null;
         shuruhState.chunkError = null;
@@ -2383,7 +2391,7 @@
         shuruhState.coverageFilter = 'all';
       }
     } else if (shuruhState.bookFilter !== 'all' && Number(shuruhState.bookFilter) !== Number(meta.book_index)) {
-      shuruhState.bookFilter = 'all';
+      shuruhState.bookFilter = Number(meta.book_index);
     }
     if (shuruhState.coverageFilter !== 'all' && meta.status !== shuruhState.coverageFilter) {
       shuruhState.coverageFilter = 'all';

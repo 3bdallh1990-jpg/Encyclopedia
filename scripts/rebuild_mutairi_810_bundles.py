@@ -23,19 +23,21 @@ OUT_ISSUES_DIR = OUT_ROOT / "issues"
 OUT_BUNDLES_DIR = OUT_ROOT / "bundles"
 INTROS_PATH = OUT_ROOT / "section_intros.json"
 
+# (book_index, start_issue, end_issue, physical_bundle_num)
 BATCHES = [
-    (1, 1, 41),
-    (2, 42, 133),
-    (3, 134, 228),
-    (4, 229, 287),
-    (5, 288, 373),
-    (6, 374, 450),
-    (7, 451, 528),
-    (8, 529, 585),
-    (9, 586, 658),
-    (10, 659, 708),
-    (11, 709, 786),
-    (12, 787, 810),
+    (1, 1, 12, 1),
+    (2, 13, 41, 1),
+    (3, 42, 133, 2),
+    (4, 134, 228, 3),
+    (5, 229, 287, 4),
+    (6, 288, 373, 5),
+    (7, 374, 450, 6),
+    (8, 451, 528, 7),
+    (9, 529, 585, 8),
+    (10, 586, 658, 9),
+    (11, 659, 708, 10),
+    (12, 709, 786, 11),
+    (13, 787, 810, 12),
 ]
 
 
@@ -57,10 +59,16 @@ def main() -> int:
 
     books_manifest = []
     status_totals = Counter()
+    bundles_by_num: dict[int, dict] = {}
+    bundle_meta_by_num: dict[int, dict] = {}
 
-    for bi, lo, hi in BATCHES:
-        bundle_data = {}
-        if bi == 1:
+    for bi, lo, hi, bundle_num in BATCHES:
+        bundle_data = bundles_by_num.setdefault(bundle_num, {})
+        bmeta = bundle_meta_by_num.setdefault(bundle_num, {"titles": [], "lo": lo, "hi": hi})
+        bmeta["lo"] = min(bmeta["lo"], lo)
+        bmeta["hi"] = max(bmeta["hi"], hi)
+
+        if bundle_num == 1 and "intro" not in bundle_data:
             bundle_data["intro"] = intro_obj
         chapters: list[dict] = []
         book_title = ""
@@ -108,19 +116,13 @@ def main() -> int:
                     issue_meta[opt_key] = issue_obj[opt_key]
             ch["issues"].append(issue_meta)
 
-        if bi == 12:
+        if book_title and book_title not in bmeta["titles"]:
+            bmeta["titles"].append(book_title)
+
+        if bundle_num == 12:
             bundle_data["outro"] = outro_obj
 
-        bundle_file = f"book_{bi:02d}.js"
-        js_body = (
-            f"/* حزمة الكتاب ({bi}): {book_title} — المسائل [{lo}] إلى [{hi}] */\n"
-            f"window.MUTAIRI_810_DATA = window.MUTAIRI_810_DATA || {{}};\n"
-            f"Object.assign(window.MUTAIRI_810_DATA, "
-            + json.dumps(bundle_data, ensure_ascii=False, separators=(",", ":"))
-            + ");\n"
-        )
-        (OUT_BUNDLES_DIR / bundle_file).write_text(js_body, encoding="utf-8")
-
+        bundle_file = f"book_{bundle_num:02d}.js"
         books_manifest.append({
             "book_index": bi,
             "book_or_bab": book_title,
@@ -133,6 +135,19 @@ def main() -> int:
             "chapters_count": len(chapters),
             "chapters": chapters,
         })
+
+    for bundle_num in sorted(bundles_by_num):
+        bundle_file = f"book_{bundle_num:02d}.js"
+        bmeta = bundle_meta_by_num[bundle_num]
+        titles_label = " + ".join(bmeta["titles"])
+        js_body = (
+            f"/* حزمة الكتاب ({bundle_num}): {titles_label} — المسائل [{bmeta['lo']}] إلى [{bmeta['hi']}] */\n"
+            f"window.MUTAIRI_810_DATA = window.MUTAIRI_810_DATA || {{}};\n"
+            f"Object.assign(window.MUTAIRI_810_DATA, "
+            + json.dumps(bundles_by_num[bundle_num], ensure_ascii=False, separators=(",", ":"))
+            + ");\n"
+        )
+        (OUT_BUNDLES_DIR / bundle_file).write_text(js_body, encoding="utf-8")
 
     manifest = {
         "schema": "mutairi_810_manifest_v1",
@@ -169,7 +184,7 @@ def main() -> int:
         + ";\n",
         encoding="utf-8",
     )
-    print(f"✓ Rebuilt all 12 book bundles + books_manifest.json + manifest.js (status={dict(status_totals)}, section_intros=117 OK)")
+    print(f"✓ Rebuilt all {len(bundles_by_num)} book bundles ({len(books_manifest)} sections, {manifest['total_chapters']} chapters) + books_manifest.json + manifest.js (status={dict(status_totals)})")
     return 0
 
 
