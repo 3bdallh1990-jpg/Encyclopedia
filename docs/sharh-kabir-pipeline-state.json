@@ -1,0 +1,63 @@
+{
+  "pipeline": "sharh-kabir-master-pipeline",
+  "title": "الشرح الكبير على مختصر التحرير",
+  "subtitle": "الشرح الموحّد",
+  "branch": "feat/sharh-kabir-master-pipeline",
+  "started_at": "2027-01-01T11:23:00Z",
+  "updated_at": "2027-01-01T11:33:30Z",
+  "current_phase": 2,
+  "phases": {
+    "phase_1_diagnosis": {
+      "status": "completed",
+      "report": "docs/sharh-kabir-phase1-diagnosis.md",
+      "findings_summary": {
+        "total_docs_audited": 812,
+        "total_citations": 4241,
+        "active_unified_groups": 159,
+        "agreed_adillah_outside_branches": 0,
+        "mana_far_in_json": 0,
+        "term_def_split_boxes": ["1.02", "4.02"],
+        "opinion_qualifier_cleanup_targets": 25,
+        "broken_pdf_footnote_links": 1843,
+        "pdf_footnote_back_links": 0,
+        "seo_zero_issue_count_bug": true
+      },
+      "commit": "pending_commit"
+    },
+    "phase_2_pilot": {
+      "status": "in_progress",
+      "sample_chapters": ["1.02", "4.02"],
+      "commit": null
+    },
+    "phase_3_editorial_batches": {
+      "status": "pending",
+      "volumes": {
+        "vol_1": { "status": "pending", "issues_range": "1-133", "commit": null },
+        "vol_2": { "status": "pending", "issues_range": "134-228", "commit": null },
+        "vol_3": { "status": "pending", "issues_range": "229-350", "commit": null },
+        "vol_4": { "status": "pending", "issues_range": "351-450", "commit": null },
+        "vol_5": { "status": "pending", "issues_range": "451-572", "commit": null },
+        "vol_6": { "status": "pending", "issues_range": "573-687", "commit": null },
+        "vol_7": { "status": "pending", "issues_range": "688-810", "commit": null }
+      }
+    },
+    "phase_4_pdf_and_ui": {
+      "status": "pending",
+      "volumes_built": [],
+      "ui_synced": false,
+      "commit": null
+    },
+    "phase_5_final_qa": {
+      "status": "pending",
+      "report": "docs/sharh-kabir-final-report.md",
+      "commit": null
+    }
+  },
+  "checkpoints": [
+    {
+      "step": "phase_1_diagnosis",
+      "timestamp": "2027-01-01T11:33:30Z",
+      "note": "Completed 3-lens forensic audit across 812 docs, UI/SEO, and all 7 PDF volumes (4,354p); toolchain (XeLaTeX + Amiri + Aref Ruqaa + Tajawal + PyMuPDF) verified."
+    }
+  ]
+}
