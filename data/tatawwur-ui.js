@@ -672,7 +672,7 @@
             ${x.mutairi_marginal_title && x.mutairi_marginal_title !== x.title ? `<div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">العنوان الجانبي:</strong> ${esc(x.mutairi_marginal_title)}</div>` : ''}
           </div>
           <div class="flex items-center gap-1.5 flex-wrap shrink-0 self-end sm:self-start text-xs">
-            <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الكبير (الموحّد) ←</a>
+            <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الكبير ←</a>
             <a href="#shuruh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition whitespace-nowrap">الشروح التسعة ←</a>
           </div>
         </div>
@@ -712,7 +712,7 @@
               أُدرجت هذه المسألة في موضعها الدقيق بنصها المشكول وعنوانها الجانبي، تمهيداً لإفراد شواهدها التاريخية من المصادر الحنبلية الـ ٢٤ وتحليلها الرباعي المستقل دون دمجها مع غيرها.
             </p>
             <div class="flex items-center gap-2 flex-wrap pt-1 text-xs">
-              <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">عرض المسألة في الشرح الكبير (الشرح الموحّد)</a>
+              <a href="#sharh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('sharh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition">عرض المسألة في الشرح الكبير على مختصر التحرير</a>
               <a href="#shuruh/${esc(key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('shuruh/${esc(key)}');return false;}" class="px-3 py-2 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition">عرض المسألة في الشروح التسعة</a>
             </div>
           </div>
@@ -815,7 +815,7 @@
               ${ax.matn ? `<div class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-3 py-2 text-xs sm:text-sm matn-text font-semibold text-[var(--foreground)] leading-relaxed" style="white-space:pre-wrap">${fmtQuranHtml(ax.matn)}</div>` : ''}
               ${axEntries.length
                 ? `<div class="space-y-2">${axEntries.map((e, idxInAx) => renderEntryCard(e, idxInAx + 1, false)).join('')}</div>`
-                : `<div class="rounded-lg bg-[var(--card)]/70 border border-dashed border-[var(--card-border)] px-3 py-2.5 text-xs text-[var(--muted-foreground)] prose-ar">شواهد هذا المحور التراثية واردةٌ متصلةً في سياق المحاور السابقة أعلاه (دون بترٍ لكلام الأئمة)، ويمكن مطالعة شرحه المفصّل في قسمَي «الشرح الكبير (الشرح الموحّد)» و«الشروح التسعة».</div>`}
+                : `<div class="rounded-lg bg-[var(--card)]/70 border border-dashed border-[var(--card-border)] px-3 py-2.5 text-xs text-[var(--muted-foreground)] prose-ar">شواهد هذا المحور التراثية واردةٌ متصلةً في سياق المحاور السابقة أعلاه (دون بترٍ لكلام الأئمة)، ويمكن مطالعة شرحه المفصّل في قسمَي «الشرح الكبير على مختصر التحرير» و«الشروح التسعة».</div>`}
             </div>
           `;
         }).join('');

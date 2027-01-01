@@ -42,16 +42,15 @@ CALLIGRAPHY_PNG = OUT_DIR / "title_thuluth_gold.png"
 # ---------------------------------------------------------------------------
 # Book Title Configuration (Single Source of Truth)
 # ---------------------------------------------------------------------------
-# Official main title: «الشرح الكبير على مختصر التحرير»
-# Subtitle underneath: «الشرح الموحّد»
+# Official sole title: «الشرح الكبير على مختصر التحرير»
 BOOK_TITLE_USE_MAIN = True
 BOOK_TITLE_MAIN_LINE1_VOC = "الشَّرْحُ الكَبِيرُ"
 BOOK_TITLE_MAIN_LINE2_VOC = "عَلَى مُخْتَصَرِ التَّحْرِيرِ"
 BOOK_TITLE_MAIN_VOC = "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ"
 BOOK_TITLE_MAIN_PLAIN = "الشرح الكبير على مختصر التحرير"
 BOOK_TITLE_CONJUNCTION = ""
-BOOK_TITLE_SUB_VOC = "الشَّرْحُ المُوَحَّدُ"
-BOOK_TITLE_SUB_PLAIN = "الشرح الموحّد"
+BOOK_TITLE_SUB_VOC = ""
+BOOK_TITLE_SUB_PLAIN = ""
 BOOK_AUTHOR = "عبد الله أحمد الحريتي"
 
 AMIRI_REG = pathlib.Path("/usr/share/fonts/opentype/fonts-hosny-amiri/Amiri-Regular.ttf")
@@ -297,11 +296,11 @@ def _build_cover_svg_layer() -> str:
     <!-- Left & right side finials -->
     <polygon points="-66.8,0 -62.5,-2.7 -60.0,0 -62.5,2.7" fill="#E4C678"/>
     <polygon points="66.8,0 62.5,-2.7 60.0,0 62.5,2.7" fill="#E4C678"/>
-    <!-- Ornamental fine gold hairline with central diamond separating main title and subtitle -->
-    <line x1="-38" y1="11.0" x2="-4.8" y2="11.0" stroke="url(#goldH)" stroke-width="0.48" opacity="0.88"/>
-    <line x1="4.8" y1="11.0" x2="38" y2="11.0" stroke="url(#goldH)" stroke-width="0.48" opacity="0.88"/>
-    <polygon points="0,8.7 3.4,11.0 0,13.3 -3.4,11.0" fill="#EED58B"/>
-    <circle cx="0" cy="11.0" r="0.7" fill="#0F2A25"/>
+    <!-- Subtle ornamental gold flourish below main title inside medallion -->
+    <line x1="-28" y1="21.5" x2="-4.2" y2="21.5" stroke="url(#goldH)" stroke-width="0.48" opacity="0.88"/>
+    <line x1="4.2" y1="21.5" x2="28" y2="21.5" stroke="url(#goldH)" stroke-width="0.48" opacity="0.88"/>
+    <polygon points="0,19.4 3.2,21.5 0,23.6 -3.2,21.5" fill="#EED58B"/>
+    <circle cx="0" cy="21.5" r="0.65" fill="#0F2A25"/>
   </g>
 
   <!-- Serene Chamfered-Corner Volume Cartouche (centered at y = 160) -->
@@ -350,8 +349,7 @@ def build_cover_html(vol_spec: dict, callig_b64: str) -> str:
     medallion_title_html = f"""    <div class="medallion-main-wrap">
       <div class="medallion-main-l1">{html.escape(BOOK_TITLE_MAIN_LINE1_VOC)}</div>
       <div class="medallion-main-l2">{html.escape(BOOK_TITLE_MAIN_LINE2_VOC)}</div>
-    </div>
-    <div class="medallion-sub">{html.escape(BOOK_TITLE_SUB_VOC)}</div>"""
+    </div>"""
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -411,39 +409,28 @@ def build_cover_html(vol_spec: dict, callig_b64: str) -> str:
     letter-spacing: 0.2px;
   }}
 
-  /* Official Main Title + Subtitle inside Arched Medallion */
+  /* Official Sole Main Title centered gracefully inside Arched Medallion */
   .medallion-main-wrap {{
     position: absolute;
-    top: 53.0mm;
-    left: 24.0mm;
-    width: 118.4mm;
+    top: 57.5mm;
+    left: 22.0mm;
+    width: 122.4mm;
     text-align: center;
   }}
   .medallion-main-l1 {{
-    font-size: 28.5pt;
+    font-size: 31.5pt;
     font-weight: 700;
-    line-height: 1.26;
+    line-height: 1.24;
     color: #F6E2A4;
     text-shadow: 0 0.5mm 1.1mm rgba(2, 10, 8, 0.78);
   }}
   .medallion-main-l2 {{
-    font-size: 20pt;
+    font-size: 22pt;
     font-weight: 700;
-    line-height: 1.36;
-    margin-top: 1.6mm;
+    line-height: 1.34;
+    margin-top: 2.6mm;
     color: #F2DA96;
     text-shadow: 0 0.45mm 0.95mm rgba(2, 10, 8, 0.76);
-  }}
-  .medallion-sub {{
-    position: absolute;
-    top: 91.2mm;
-    left: 0;
-    width: 166.4mm;
-    text-align: center;
-    font-size: 16pt;
-    font-weight: 700;
-    color: #FAF0D1;
-    text-shadow: 0 0.35mm 0.8mm rgba(2, 10, 8, 0.75);
   }}
 
   /* Quiet descriptive line beneath the medallion */

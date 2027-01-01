@@ -247,5 +247,19 @@
       "note": "All 5 phases completed and verified with 0 errors across 812 docs, UI/SEO, and 7 interactive PDF volumes (4,442p, 3,686 two-way footnote links, 0 broken anchors)."
     }
   ],
-  "status": "completed"
+  "status": "completed",
+  "sole_title_unification": {
+    "completed": true,
+    "approved_title": "الشرح الكبير على مختصر التحرير",
+    "legacy_subtitle_removed": true,
+    "legacy_pdfs_deleted": 7,
+    "new_pdfs_generated": 7,
+    "total_pages": 4442,
+    "two_way_footnote_links": 3686,
+    "broken_anchors": 0,
+    "site_legacy_hits": 0,
+    "pdf_legacy_hits": 0,
+    "site_audit_gates": "6/6 PASS",
+    "playwright_e2e": "PASS"
+  }
 }
