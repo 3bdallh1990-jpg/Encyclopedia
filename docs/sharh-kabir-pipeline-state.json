@@ -4,8 +4,8 @@
   "subtitle": "الشرح الموحّد",
   "branch": "feat/sharh-kabir-master-pipeline",
   "started_at": "2027-01-01T11:23:00Z",
-  "updated_at": "2027-01-01T11:38:21Z",
-  "current_phase": 3,
+  "updated_at": "2027-01-01T11:38:23Z",
+  "current_phase": 4,
   "phases": {
     "phase_1_diagnosis": {
       "status": "completed",
@@ -34,7 +34,7 @@
       "commit": "5ee2224"
     },
     "phase_3_editorial_batches": {
-      "status": "in_progress",
+      "status": "completed",
       "volumes": {
         "vol_1": {
           "status": "completed",
@@ -70,17 +70,18 @@
           "status": "completed",
           "issues_range": "573-687",
           "summary": "[APPLIED] Vol 6 (issues 573..687): docs=115, modified_files=0, fields_updated=0, citations=590, branches=56, errors=0",
-          "commit": "pending"
+          "commit": "d821a9e"
         },
         "vol_7": {
-          "status": "pending",
-          "issues_range": "688-810",
-          "commit": null
+          "status": "completed",
+          "issues_range": "688-810 (+ outro)",
+          "summary": "[APPLIED] Vol 7 (issues 688..810): docs=124, modified_files=3, fields_updated=3, citations=632, branches=52, errors=0",
+          "commit": "pending"
         }
       }
     },
     "phase_4_pdf_and_ui": {
-      "status": "pending",
+      "status": "in_progress",
       "volumes_built": [],
       "ui_synced": false,
       "commit": null
@@ -132,6 +133,11 @@
       "step": "phase_3_vol_6",
       "timestamp": "2027-01-01T11:38:21Z",
       "note": "[APPLIED] Vol 6 (issues 573..687): docs=115, modified_files=0, fields_updated=0, citations=590, branches=56, errors=0"
+    },
+    {
+      "step": "phase_3_vol_7",
+      "timestamp": "2027-01-01T11:38:23Z",
+      "note": "[APPLIED] Vol 7 (issues 688..810): docs=124, modified_files=3, fields_updated=3, citations=632, branches=52, errors=0"
     }
   ]
 }
