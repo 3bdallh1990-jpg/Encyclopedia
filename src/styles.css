@@ -2919,6 +2919,60 @@
       aspect-ratio: 16 / 9;
       margin-inline: auto;
     }
+    .iv-video-el {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #FAF6EE;
+      z-index: 1;
+    }
+    .iv-poster-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: blur(2px) saturate(1.04);
+      transform: scale(1.03);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .iv-loading-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(250, 246, 238, 0.94);
+      border: 1px solid rgba(212, 163, 71, 0.65);
+      color: #2B231A;
+      font-size: 0.72rem;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(43, 35, 26, 0.14);
+      pointer-events: none;
+    }
+    .iv-loading-badge.hidden {
+      display: none;
+    }
+    .iv-spinner {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(70, 155, 148, 0.28);
+      border-top-color: #347E78;
+      animation: ivSpin 0.75s linear infinite;
+    }
+    @keyframes ivSpin {
+      to { transform: rotate(360deg); }
+    }
     .iv-layer {
       position: absolute;
       inset: 0;
@@ -3125,6 +3179,10 @@
       justify-content: center;
       padding: 1rem;
     }
+    .iv-center-overlay.hidden,
+    .iv-poster-overlay.hidden {
+      display: none !important;
+    }
     .iv-poster-overlay {
       z-index: 9;
       background: radial-gradient(ellipse 80% 74% at 50% 50%, rgba(250, 246, 238, 0.78), rgba(246, 237, 224, 0.34));
@@ -3315,7 +3373,18 @@
       background: rgba(70, 155, 148, 0.2);
       overflow: hidden;
     }
+    .iv-progress-buffered {
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      background: rgba(70, 155, 148, 0.34);
+      border-radius: 999px;
+      pointer-events: none;
+      transition: width 0.2s linear;
+    }
     .iv-progress-fill {
+      position: relative;
+      z-index: 1;
       height: 100%;
       background: linear-gradient(90deg, #469B94, #66C2BA, #D4A347);
       border-radius: 999px;
@@ -3485,20 +3554,15 @@
       outline: 2px solid #469B94;
       outline-offset: 3px;
     }
-    /* 6 Chapter Quick-Jump Pills */
+    /* 10 Chapter Quick-Jump Pills (Intro + Sections 1–8 + Outro) */
     .iv-chapters-strip {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
-    @media (min-width: 640px) {
+    @media (min-width: 768px) {
       .iv-chapters-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    @media (min-width: 1024px) {
-      .iv-chapters-strip {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
     .iv-chap-pill {

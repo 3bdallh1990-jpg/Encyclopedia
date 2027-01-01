@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v20261231.2230';
+const CACHE_NAME = 'encyclopedia-v20270101.1059';
 const ASSETS = [
   './',
   './index.html',
@@ -32,13 +32,15 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url || '';
-  // Network-Only for large printed book PDFs and high-res covers so browser cache is never bloated
+  // Network-Only for large printed book PDFs, streaming MP4 video (Range 206), and high-res covers so browser cache is never bloated
   if (
     url.includes('/tatawwur_pdf/') ||
     url.includes('/assets/covers/') ||
+    url.includes('/assets/intro-video/') ||
     url.includes('/sharh_muwahhad_pdf/') ||
     url.includes('/terms_pdf/') ||
-    url.endsWith('.pdf')
+    url.endsWith('.pdf') ||
+    url.endsWith('.mp4')
   ) {
     e.respondWith(fetch(e.request));
     return;
