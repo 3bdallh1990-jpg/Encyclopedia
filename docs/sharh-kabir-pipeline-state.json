@@ -4,7 +4,7 @@
   "subtitle": "الشرح الموحّد",
   "branch": "feat/sharh-kabir-master-pipeline",
   "started_at": "2027-01-01T11:23:00Z",
-  "updated_at": "2027-01-01T11:37:30Z",
+  "updated_at": "2027-01-01T11:38:12Z",
   "current_phase": 3,
   "phases": {
     "phase_1_diagnosis": {
@@ -14,7 +14,10 @@
     },
     "phase_2_pilot": {
       "status": "completed",
-      "sample_chapters": ["1.02", "4.02"],
+      "sample_chapters": [
+        "1.02",
+        "4.02"
+      ],
       "pilot_results": {
         "pages": 139,
         "bookmarks": 44,
@@ -22,21 +25,53 @@
         "return_footnote_links": 66,
         "broken_anchors": 0,
         "legacy_hfootnote_links": 0,
-        "merged_intro_verified_visually": ["1.02", "4.02"],
+        "merged_intro_verified_visually": [
+          "1.02",
+          "4.02"
+        ],
         "dry_run_all_7_vols_errors": 0
       },
-      "commit": "pending_commit"
+      "commit": "5ee2224"
     },
     "phase_3_editorial_batches": {
       "status": "in_progress",
       "volumes": {
-        "vol_1": { "status": "pending", "issues_range": "1-133", "commit": null },
-        "vol_2": { "status": "pending", "issues_range": "134-228", "commit": null },
-        "vol_3": { "status": "pending", "issues_range": "229-350", "commit": null },
-        "vol_4": { "status": "pending", "issues_range": "351-450", "commit": null },
-        "vol_5": { "status": "pending", "issues_range": "451-572", "commit": null },
-        "vol_6": { "status": "pending", "issues_range": "573-687", "commit": null },
-        "vol_7": { "status": "pending", "issues_range": "688-810", "commit": null }
+        "vol_1": {
+          "status": "completed",
+          "issues_range": "1-133 (+ intro)",
+          "summary": "[APPLIED] Vol 1 (issues 1..133): docs=134, modified_files=5, fields_updated=8, citations=728, branches=46, errors=0",
+          "commit": "pending"
+        },
+        "vol_2": {
+          "status": "pending",
+          "issues_range": "134-228",
+          "commit": null
+        },
+        "vol_3": {
+          "status": "pending",
+          "issues_range": "229-350",
+          "commit": null
+        },
+        "vol_4": {
+          "status": "pending",
+          "issues_range": "351-450",
+          "commit": null
+        },
+        "vol_5": {
+          "status": "pending",
+          "issues_range": "451-572",
+          "commit": null
+        },
+        "vol_6": {
+          "status": "pending",
+          "issues_range": "573-687",
+          "commit": null
+        },
+        "vol_7": {
+          "status": "pending",
+          "issues_range": "688-810",
+          "commit": null
+        }
       }
     },
     "phase_4_pdf_and_ui": {
@@ -62,6 +97,11 @@
       "step": "phase_2_pilot",
       "timestamp": "2027-01-01T11:37:30Z",
       "note": "Upgraded export_sharh_muwahhad_pdf.py (bidirectional interactive footnotes fnref<->fn, merged term_definition+intro, orphan protection, ActualText), built polish_sharh_kabir_batches.py, and verified 139p pilot PDF (66/66 two-way links, 0 broken anchors) visually & programmatically."
+    },
+    {
+      "step": "phase_3_vol_1",
+      "timestamp": "2027-01-01T11:38:12Z",
+      "note": "[APPLIED] Vol 1 (issues 1..133): docs=134, modified_files=5, fields_updated=8, citations=728, branches=46, errors=0"
     }
   ]
 }
