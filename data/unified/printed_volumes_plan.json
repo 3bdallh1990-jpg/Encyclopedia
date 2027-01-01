@@ -5,9 +5,9 @@
   "book_title": "الشَّرْحُ الكَبِيرُ عَلَى مُخْتَصَرِ التَّحْرِيرِ",
   "book_title_plain": "الشرح الكبير على مختصر التحرير",
   "book_conjunction": "",
-  "book_subtitle": "الشَّرْحُ المُوَحَّدُ",
-  "book_subtitle_plain": "الشرح الموحّد",
-  "book_full_title": "الشرح الكبير على مختصر التحرير (الشرح الموحّد)",
+  "book_subtitle": "",
+  "book_subtitle_plain": "",
+  "book_full_title": "الشرح الكبير على مختصر التحرير",
   "author": "عبد الله أحمد الحريتي",
   "page_size_cm": "17x24",
   "margins_cm": {
@@ -37,7 +37,7 @@
       "vol": 1,
       "vol_label_vocalized": "المُجَلَّدُ الأَوَّلُ",
       "vol_label_plain": "المجلد الأول",
-      "filename": "الشرح_الموحد_المجلد_الأول.pdf",
+      "filename": "الشرح_الكبير_على_مختصر_التحرير_المجلد_الأول.pdf",
       "has_introduction": true,
       "has_matn_intro": true,
       "has_outro": false,
@@ -60,8 +60,8 @@
         }
       ],
       "estimated_pages": 631,
-      "actual_pages": 595,
-      "file_size_mb": 3.45,
+      "actual_pages": 604,
+      "file_size_mb": 4.86,
       "bookmarks_count": 192,
       "unified_groups_count": 36
     },
@@ -69,7 +69,7 @@
       "vol": 2,
       "vol_label_vocalized": "المُجَلَّدُ الثَّانِي",
       "vol_label_plain": "المجلد الثاني",
-      "filename": "الشرح_الموحد_المجلد_الثاني.pdf",
+      "filename": "الشرح_الكبير_على_مختصر_التحرير_المجلد_الثاني.pdf",
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
@@ -87,8 +87,8 @@
         }
       ],
       "estimated_pages": 631,
-      "actual_pages": 586,
-      "file_size_mb": 3.33,
+      "actual_pages": 596,
+      "file_size_mb": 4.76,
       "bookmarks_count": 128,
       "unified_groups_count": 19
     },
@@ -96,7 +96,7 @@
       "vol": 3,
       "vol_label_vocalized": "المُجَلَّدُ الثَّالِثُ",
       "vol_label_plain": "المجلد الثالث",
-      "filename": "الشرح_الموحد_المجلد_الثالث.pdf",
+      "filename": "الشرح_الكبير_على_مختصر_التحرير_المجلد_الثالث.pdf",
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
@@ -119,8 +119,8 @@
         }
       ],
       "estimated_pages": 707,
-      "actual_pages": 656,
-      "file_size_mb": 3.57,
+      "actual_pages": 666,
+      "file_size_mb": 5.12,
       "bookmarks_count": 159,
       "unified_groups_count": 18
     },
@@ -128,7 +128,7 @@
       "vol": 4,
       "vol_label_vocalized": "المُجَلَّدُ الرَّابِعُ",
       "vol_label_plain": "المجلد الرابع",
-      "filename": "الشرح_الموحد_المجلد_الرابع.pdf",
+      "filename": "الشرح_الكبير_على_مختصر_التحرير_المجلد_الرابع.pdf",
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
@@ -151,8 +151,8 @@
         }
       ],
       "estimated_pages": 706,
-      "actual_pages": 651,
-      "file_size_mb": 3.62,
+      "actual_pages": 663,
+      "file_size_mb": 5.19,
       "bookmarks_count": 141,
       "unified_groups_count": 23
     },
@@ -160,7 +160,7 @@
       "vol": 5,
       "vol_label_vocalized": "المُجَلَّدُ الخَامِسُ",
       "vol_label_plain": "المجلد الخامس",
-      "filename": "الشرح_الموحد_المجلد_الخامس.pdf",
+      "filename": "الشرح_الكبير_على_مختصر_التحرير_المجلد_الخامس.pdf",
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
@@ -183,8 +183,8 @@
         }
       ],
       "estimated_pages": 679,
-      "actual_pages": 614,
-      "file_size_mb": 3.59,
+      "actual_pages": 634,
+      "file_size_mb": 5.15,
       "bookmarks_count": 171,
       "unified_groups_count": 31
     },
@@ -192,7 +192,7 @@
       "vol": 6,
       "vol_label_vocalized": "المُجَلَّدُ السَّادِسُ",
       "vol_label_plain": "المجلد السادس",
-      "filename": "الشرح_الموحد_المجلد_السادس.pdf",
+      "filename": "الشرح_الكبير_على_مختصر_التحرير_المجلد_السادس.pdf",
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": false,
@@ -220,8 +220,8 @@
         }
       ],
       "estimated_pages": 708,
-      "actual_pages": 653,
-      "file_size_mb": 3.56,
+      "actual_pages": 668,
+      "file_size_mb": 5.1,
       "bookmarks_count": 152,
       "unified_groups_count": 12
     },
@@ -229,7 +229,7 @@
       "vol": 7,
       "vol_label_vocalized": "المُجَلَّدُ السَّابِعُ",
       "vol_label_plain": "المجلد السابع",
-      "filename": "الشرح_الموحد_المجلد_السابع.pdf",
+      "filename": "الشرح_الكبير_على_مختصر_التحرير_المجلد_السابع.pdf",
       "has_introduction": false,
       "has_matn_intro": false,
       "has_outro": true,
@@ -257,12 +257,12 @@
         }
       ],
       "estimated_pages": 657,
-      "actual_pages": 599,
-      "file_size_mb": 3.44,
+      "actual_pages": 611,
+      "file_size_mb": 4.88,
       "bookmarks_count": 167,
       "unified_groups_count": 20
     }
   ],
-  "total_actual_pages": 4354,
+  "total_actual_pages": 4442,
   "unified_groups_total": 159
 }

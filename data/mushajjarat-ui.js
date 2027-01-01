@@ -4,7 +4,7 @@
  * - تفرّع هرمي واضح (متن مختصر التحرير -> الأبواب الـ 12 -> الفصول الـ 105 -> المسائل [1]–[810] مع 2,227 فرعاً)
  * - منحنيات بيزييه (SVG Cubic Bezier) ملونة حسب كل باب وفصل
  * - طيّ وتوسيع الفروع، تكبير وتصغير وتحريك سلس (Zoom & Pan + Pinch)، وبحث فوري داخل المشجرة
- * - ربط مباشر لكل مسألة بـ «الشرح الموحّد» و«الشروح التسعة» و«تطور المسائل الأصولية»
+ * - ربط مباشر لكل مسألة بـ «الشرح الكبير على مختصر التحرير» و«الشروح التسعة» و«تطور المسائل الأصولية»
  * ========================================================================== */
 (function () {
   'use strict';
@@ -452,7 +452,7 @@
           </div>
           <div class="mj-issue-title">${esc(node.title)}</div>
           <div class="mj-node-links">
-            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" title="فتح في الشرح الكبير على مختصر التحرير (الشرح الموحّد)">الشرح الكبير ←</button>
+            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" title="فتح في الشرح الكبير على مختصر التحرير">الشرح الكبير ←</button>
             <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${node.issueId}" title="فتح في الشروح التسعة">التسعة ←</button>
             <button type="button" class="mj-mini-link" data-mj-jump-tatawwur="${node.issueId}" title="فتح في تطور المسائل">التطور ←</button>
           </div>
@@ -682,7 +682,7 @@
             type="button"
             data-mj-jump-sharh="${esc(node.issueId)}"
             class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-          >فتح في الشرح الكبير (الشرح الموحّد) ←</button>
+          >فتح في الشرح الكبير على مختصر التحرير ←</button>
           <button
             type="button"
             data-mj-jump-shuruh="${esc(node.issueId)}"
@@ -705,7 +705,7 @@
       `;
     } else if (node.type === 'section' && node.chapterKey) {
       actionsHtml = `
-        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">انقر على أي مسألة متفرعة للانتقال إلى الشرح الكبير (الشرح الموحّد) أو الشروح التسعة أو تطور المسائل</span>
+        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">انقر على أي مسألة متفرعة للانتقال إلى الشرح الكبير على مختصر التحرير أو الشروح التسعة أو تطور المسائل</span>
       `;
     } else {
       actionsHtml = `

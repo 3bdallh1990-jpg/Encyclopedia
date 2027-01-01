@@ -1,5 +1,5 @@
 /* ============================================================================
- * الشرح الموحّد — واجهة التسلسل الصافي [1]–[810] + مقدمة المتن وخاتمة الكتاب
+ * الشرح الكبير على مختصر التحرير — التسلسل الصافي [1]–[810] + مقدمة المتن وخاتمة الكتاب
  * مبنية حصراً على data/mutairi_810/bundles/manifest.js وحزم الكتب الـ 12
  * ============================================================================ */
 (function () {
@@ -582,11 +582,8 @@
     if (chIntro && Array.isArray(chIntro.paragraphs) && chIntro.paragraphs.length) {
       if (meta.is_first_in_chapter) {
         const td = chIntro.term_definition;
-        const termDefHtml = (td && td.text)
-          ? `<div class="sharh-term-def-box space-y-1" data-term-def="${escHtml(td.term || '')}">
-               <div class="text-xs sm:text-sm font-extrabold text-[var(--primary)]">${escHtml(td.title || `معنى «${td.term}» لغةً واصطلاحاً`)}</div>
-               <p class="sharh-intro-para text-sm sm:text-[15px]">${escHtml(td.text)}</p>
-             </div>`
+        const termDefParaHtml = (td && td.text)
+          ? `<p class="sharh-intro-para" data-term-def="${escHtml(td.term || '')}"><strong class="text-[var(--primary)]">${escHtml(td.title || `معنى «${td.term}» لغةً واصطلاحاً`)}:</strong> ${escHtml(td.text)}</p>`
           : '';
         const mergedParas = isChapter102First
           ? [
@@ -603,11 +600,9 @@
             <summary class="flex items-center gap-2 flex-wrap cursor-pointer select-none">
               ${summaryTitleHtml}
             </summary>
-            <div class="mt-2.5 space-y-3">
-              ${termDefHtml}
-              <div class="space-y-2 prose-ar">
-                ${mergedParas.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
-              </div>
+            <div class="mt-2.5 space-y-2 prose-ar">
+              ${termDefParaHtml}
+              ${mergedParas.map(p => `<p class="sharh-intro-para">${escHtml(p)}</p>`).join('')}
             </div>
           </details>`);
       } else {
@@ -742,7 +737,7 @@
             <span class="text-xs font-extrabold text-[var(--primary)]">مسألة موحّدة مقسّمة إلى ${grp.axes.length} محاور مترابطة</span>
             <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">جميع نصوص المسائل محفوظة حرفياً دون اختصار</span>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية محاور الشرح الكبير على مختصر التحرير (الشرح الموحّد)">
+          <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية محاور الشرح الكبير على مختصر التحرير">
             <button type="button" data-sharh-axis-filter="all" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer ${curAx === 'all' ? 'active-tab' : 'inactive-tab'}">جميع المحاور (${grp.axes.length})</button>
             ${grp.axes.map(ax => `
               <button type="button" data-sharh-axis-filter="${ax.axis_index}" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition cursor-pointer ${curAx === Number(ax.axis_index) ? 'active-tab' : 'inactive-tab'}">

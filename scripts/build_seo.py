@@ -415,12 +415,50 @@ def main() -> None:
     )
     add_url("sections/nizam", "0.9", "monthly")
 
-    # 1.4 Sharh (الشرح الكبير / الموحّد — 810/810)
+    # 1.4 Sharh (الشرح الكبير على مختصر التحرير — 810/810)
+    sharh_plan_path = REPO_ROOT / "data" / "mutairi_810" / "printed_volumes_plan.json"
+    sharh_total_pages = 4442
+    sharh_volumes = []
+    if sharh_plan_path.exists():
+        try:
+            sharh_plan = json.loads(sharh_plan_path.read_text(encoding="utf-8"))
+            sharh_total_pages = int(sharh_plan.get("total_actual_pages") or sharh_total_pages)
+            sharh_volumes = sharh_plan.get("volumes") or []
+        except Exception:
+            pass
+    sharh_pages_fmt = f"{sharh_total_pages:,}"
+
+    SHARH_DOWNLOAD_NAMES = {
+        1: "الشرح_الكبير_على_مختصر_التحرير_المجلد_الأول.pdf",
+        2: "الشرح_الكبير_على_مختصر_التحرير_المجلد_الثاني.pdf",
+        3: "الشرح_الكبير_على_مختصر_التحرير_المجلد_الثالث.pdf",
+        4: "الشرح_الكبير_على_مختصر_التحرير_المجلد_الرابع.pdf",
+        5: "الشرح_الكبير_على_مختصر_التحرير_المجلد_الخامس.pdf",
+        6: "الشرح_الكبير_على_مختصر_التحرير_المجلد_السادس.pdf",
+        7: "الشرح_الكبير_على_مختصر_التحرير_المجلد_السابع.pdf",
+    }
+
+    sharh_vols_html = "\n".join(
+        f"""<article class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--primary)]">{esc(v.get('vol_label_plain') or f"المجلد {v['vol']}")}</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">{v.get('actual_pages', 0)} صفحة • {v.get('file_size_mb', 0):.2f} م.ب</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">{esc(' • '.join(('تتمة ' + bk['title']) if bk.get('is_continuation') else bk['title'] for bk in (v.get('books') or [])))}</p>
+          <div class="flex flex-wrap gap-2 text-xs pt-1">
+            <a href="../../sharh_muwahhad_pdf/{esc(SHARH_DOWNLOAD_NAMES.get(int(v['vol']), v['filename']))}" target="_blank" rel="noopener" class="text-[var(--primary)] font-bold hover:underline">عرض / تصفح PDF ↗</a>
+            <span class="text-[var(--border)]">|</span>
+            <a href="../../sharh_muwahhad_pdf/{esc(SHARH_DOWNLOAD_NAMES.get(int(v['vol']), v['filename']))}" download="{esc(SHARH_DOWNLOAD_NAMES.get(int(v['vol']), v['filename']))}" class="text-[var(--link)] font-bold hover:underline">تحميل PDF ↓</a>
+          </div>
+        </article>"""
+        for v in sharh_volumes
+    )
+
     sharh_books_html = "\n".join(
         f"""<article class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-[var(--primary)]">الباب {b['book_index']}</span>
-            <span class="text-[11px] text-[var(--muted-foreground)]">[{b['start_issue']}]–[{b['end_issue']}] ({b.get('total_issues', 0)} مسألة)</span>
+            <span class="text-[11px] text-[var(--muted-foreground)]">{b.get('issue_count', b.get('total_issues', 0))} مسألة</span>
           </div>
           <h2 class="text-sm sm:text-base font-bold m-0">{esc(b.get('book_or_bab') or '')}</h2>
           <div class="flex flex-wrap gap-2 text-xs pt-1">
@@ -435,18 +473,22 @@ def main() -> None:
         render_page_shell(
             base_url=base_url,
             rel_path="sections/sharh/index.html",
-            title=f"الشرح الكبير على مختصر التحرير — الشرح الموحّد (مكتمل 810/810 مسائل • 7 مجلدات PDF) — {site_name}",
-            description="الشرح الكبير الموحّد على متن مختصر التحرير لابن النجار الفتوحي: 810/810 مسائل مشروحة بالكامل على المنهجية السداسية مع المقدمة والخاتمة، ونسخة طباعية محققة في 7 مجلدات PDF (4,354 صفحة).",
-            h1="4. الشرح الكبير على مختصر التحرير (الشرح الموحّد)",
-            subtitle="شرح أصولي محرّر ومكتمل بالكامل (810/810 مسائل + مقدمة المتن وخاتمة الكتاب) وفق المنهجية السداسية المنضبطة (فك العبارة، الأقوال، الأدلة والمناقشات، سبب الخلاف، ثمرته، القيود والشروط)، مع طبعة محقّقة في 7 مجلدات PDF بإجمالي 4,354 صفحة.",
-            badge="القسم الرابع • مكتمل 810/810 • 7 مجلدات PDF (4,354 ص)",
+            title=f"الشرح الكبير على مختصر التحرير (مكتمل 810/810 مسائل • 7 مجلدات PDF) — {site_name}",
+            description=f"الشرح الكبير على مختصر التحرير على متن مختصر التحرير لابن النجار الفتوحي: 810/810 مسائل مشروحة بالكامل على المنهجية السداسية مع المقدمة والخاتمة، ونسخة طباعية تفاعلية محققة في 7 مجلدات PDF ({sharh_pages_fmt} صفحة).",
+            h1="4. الشرح الكبير على مختصر التحرير",
+            subtitle=f"شرح أصولي محرّر ومكتمل بالكامل (810/810 مسائل + مقدمة المتن وخاتمة الكتاب) وفق المنهجية السداسية المنضبطة (فك العبارة، الأقوال، الأدلة والمناقشات، سبب الخلاف، ثمرته، القيود والشروط)، مع طبعة محقّقة تفاعلية الحواشي في 7 مجلدات PDF بإجمالي {sharh_pages_fmt} صفحة.",
+            badge=f"القسم الرابع • مكتمل 810/810 • 7 مجلدات PDF ({sharh_pages_fmt} ص)",
             interactive_hash="sharh",
             interactive_cta="افتح الشرح الكبير التفاعلي ←",
             body_html=f"""<section class="space-y-3">
+              <h2 class="text-base sm:text-lg font-extrabold m-0">المكتبة المطبوعة: المجلدات السبعة التفاعلية (PDF — {sharh_pages_fmt} صفحة)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{sharh_vols_html}</div>
+            </section>
+            <section class="space-y-3">
               <h2 class="text-base sm:text-lg font-extrabold m-0">أبواب الشرح الكبير الاثنا عشر (810 مسائل)</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{sharh_books_html}</div>
             </section>""",
-            breadcrumbs=[("الرئيسية", f"{base_url}/"), ("الشرح الكبير (الموحّد)", f"{base_url}/sections/sharh/")],
+            breadcrumbs=[("الرئيسية", f"{base_url}/"), ("الشرح الكبير على مختصر التحرير", f"{base_url}/sections/sharh/")],
             build_ver=build_ver,
             site_name=site_name,
             author=author,
@@ -648,7 +690,7 @@ def main() -> None:
                     f"""<li class="p-2.5 rounded-lg bg-[var(--content)]/60 border border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs">
                       <span><strong class="text-[var(--primary)]">[{num}]</strong> {esc(ititle)}</span>
                       <span class="flex items-center gap-2 shrink-0 font-semibold">
-                        <a href="../../index.html#sharh/{num}" class="text-[var(--link)] hover:underline">الشرح الموحّد</a>
+                        <a href="../../index.html#sharh/{num}" class="text-[var(--link)] hover:underline">الشرح الكبير</a>
                         <span class="text-[var(--border)]">|</span>
                         <a href="../../index.html#shuruh/{num}" class="text-[var(--chart-1)] hover:underline">الشروح التسعة</a>
                         <span class="text-[var(--border)]">|</span>
@@ -663,23 +705,24 @@ def main() -> None:
                 </section>"""
             )
 
+        b_issue_cnt = b.get("issue_count", b.get("total_issues", 0))
         rel_p = f"masail/book-{bi:02d}/index.html"
         write_page(
             rel_p,
             render_page_shell(
                 base_url=base_url,
                 rel_path=rel_p,
-                title=f"الباب {bi}: {b_title} — المسائل [{s_iss}]–[{e_iss}] — {site_name}",
-                description=f"فهرس مسائل الباب {bi} ({b_title}) من متن مختصر التحرير: المسائل [{s_iss}]–[{e_iss}] بروابط مباشرة إلى الشرح الكبير الموحّد والشروح التسعة وتطور المسائل الأصولية.",
+                title=f"الباب {bi}: {b_title} — {site_name}",
+                description=f"فهرس مسائل الباب {bi} ({b_title}) من متن مختصر التحرير ({b_issue_cnt} مسألة) بروابط مباشرة إلى الشرح الكبير على مختصر التحرير والشروح التسعة وتطور المسائل الأصولية.",
                 h1=f"الباب {bi}: {b_title}",
-                subtitle=f"فهرس مفهرس لجميع مسائل هذا الباب [{s_iss}]–[{e_iss}] ({b.get('total_issues', 0)} مسألة في {len(b.get('chapters', []))} فصول)، مع دخول مباشر لكل مسألة في الشرح الموحّد والشروح التسعة وتطور المسائل.",
-                badge=f"مسائل مختصر التحرير • [{s_iss}]–[{e_iss}]",
+                subtitle=f"فهرس مفهرس لجميع مسائل هذا الباب ({b_issue_cnt} مسألة في {len(b.get('chapters', []))} فصول)، مع دخول مباشر لكل مسألة في الشرح الكبير على مختصر التحرير والشروح التسعة وتطور المسائل.",
+                badge=f"مسائل مختصر التحرير • {b_issue_cnt} مسألة",
                 interactive_hash=f"sharh/{s_iss}",
-                interactive_cta=f"اقرأ الباب {bi} في الشرح الموحّد ←",
+                interactive_cta=f"اقرأ الباب {bi} في الشرح الكبير ←",
                 body_html="\n".join(chapters_blocks),
                 breadcrumbs=[
                     ("الرئيسية", f"{base_url}/"),
-                    ("الشرح الكبير (الموحّد)", f"{base_url}/sections/sharh/"),
+                    ("الشرح الكبير على مختصر التحرير", f"{base_url}/sections/sharh/"),
                     (f"الباب {bi}: {b_title}", f"{base_url}/masail/book-{bi:02d}/"),
                 ],
                 build_ver=build_ver,

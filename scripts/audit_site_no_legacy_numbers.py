@@ -181,7 +181,9 @@ def audit_seo_and_indices() -> dict:
     else:
         tm = json.loads(tm_path.read_text(encoding="utf-8"))
         pdf_pages = int(tm.get("pages", 0))
-        expected_total_20 = 4354 + 6855 + pdf_pages
+        sharh_plan_p = ROOT / "data/mutairi_810/printed_volumes_plan.json"
+        sharh_pages = int(json.loads(sharh_plan_p.read_text(encoding="utf-8")).get("total_actual_pages", 4442)) if sharh_plan_p.exists() else 4442
+        expected_total_20 = sharh_pages + 6855 + pdf_pages
         expected_total_str = f"{expected_total_20:,}"
         if int(tm.get("termsCount", 0)) != terms_checked:
             issues.append(f"terms_pdf/manifest.json termsCount={tm.get('termsCount')} != {terms_checked}")

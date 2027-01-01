@@ -2022,7 +2022,7 @@
       const axisFilterBar = isGrouped ? `
         <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/65 p-3 space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-xs font-extrabold text-[var(--primary)]">محاور المسألة الموحّدة (متسقة مع تطور المسائل والشرح الكبير / الموحّد):</span>
+            <span class="text-xs font-extrabold text-[var(--primary)]">محاور المسألة الموحّدة (متسقة مع تطور المسائل والشرح الكبير على مختصر التحرير):</span>
             <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">جميع المقاطع والحواشي محفوظة حرفياً</span>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="تصفية الشروح التسعة حسب المحور">
@@ -2076,7 +2076,7 @@
           </div>
           <div class="flex flex-col items-end gap-2 shrink-0 self-end sm:self-start">
             <div class="flex items-center gap-1.5 flex-wrap text-xs">
-              <a href="#sharh/${esc(meta.key)}" onclick="if(typeof window.openMutairi810Issue==='function'){window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true });return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الكبير (الموحّد) ←</a>
+              <a href="#sharh/${esc(meta.key)}" onclick="if(typeof window.openMutairi810Issue==='function'){window.openMutairi810Issue('${esc(meta.key)}', { resetFilters: true });return false;}" class="px-2.5 py-1.5 rounded-lg tint-primary border text-[var(--primary)] font-bold hover:opacity-90 transition whitespace-nowrap">الشرح الكبير ←</a>
               <a href="#tatawwur/${esc(meta.key)}" onclick="if(typeof window.applyHashRoute==='function'){window.applyHashRoute('tatawwur/${esc(meta.key)}');return false;}" class="px-2.5 py-1.5 rounded-lg tint-chart1 border text-[var(--chart-1)] font-bold hover:opacity-90 transition whitespace-nowrap">تطور المسألة ←</a>
             </div>
             <div class="card-actions-group" aria-label="إجراءات المسألة">
