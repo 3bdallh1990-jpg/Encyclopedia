@@ -1,18 +1,18 @@
 {
-  "batch": "batch_16",
-  "total_pages_processed": 800,
+  "batch": "batch_17",
+  "total_pages_processed": 850,
   "page_range": [
     1,
-    800
+    850
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 789
+    "vision_verified": 839
   },
   "total_sections": 61,
-  "total_footnotes": 6581,
-  "cross_page_continuations_merged": 215,
+  "total_footnotes": 7014,
+  "cross_page_continuations_merged": 230,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -354,15 +354,15 @@
       {
         "section_id": "qaida_59",
         "title": "القاعدة التاسعة والخمسون: العبيد يدخلون في مطلق الخطاب إلا أن يدل دليل على إخراجهم",
-        "branches_found": 6,
+        "branches_found": 33,
         "first_num": 1,
-        "last_num": 6,
+        "last_num": 33,
         "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 92,
+    "quran_quotes_found": 99,
     "quran_issues_count": 0,
     "issues": []
   },
@@ -739,7 +739,7 @@
         "snippet": "كتاب الفنون : لأبي الوفاء علي بن عقيل : (ت ٥١٣هـ)، وهو كتاب كبير جداً، ذُكر أنه كتبه في أربعمائة مجل"
       }
     ],
-    "pages_with_oov_tokens": 647
+    "pages_with_oov_tokens": 697
   },
   "visual_review_queue": [
     44,
