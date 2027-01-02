@@ -363,7 +363,7 @@
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 39,
-    "surface_defects_count": 2,
+    "surface_defects_count": 1,
     "ngram_anomalies": [
       {
         "pdf_page": 8,
@@ -648,12 +648,6 @@
         "type": "stray_ascii",
         "match": "@",
         "snippet": "٣٣٨١\nE-MAIL: alrushd@suhuf.net.sa\nwww.alr"
-      },
-      {
-        "pdf_page": 120,
-        "loc": "section:intro_13:matn",
-        "type": "unbalanced_guillemets",
-        "snippet": "open=4, close=3"
       }
     ],
     "pages_with_oov_tokens": 148

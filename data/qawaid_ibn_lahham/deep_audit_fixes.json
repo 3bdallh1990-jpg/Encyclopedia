@@ -1,6 +1,6 @@
 {
   "audit_pass": "deep_second_pass_audit",
-  "total_fixes_applied": 25,
+  "total_fixes_applied": 27,
   "source_pdf_known_gap": {
     "pages": [
       498,
@@ -50,7 +50,8 @@
       "before": "continues_to_next=True",
       "after": "continues_to_next=False",
       "note": "وضعت مطبوعة الرشد علامة (=) سهواً في هامش ص 9 بعد تمام الحاشية (شرح المنتهى ١/ ٤٧٤.)، وص 10 تبدأ بحاشية جديدة مستقلة.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 497,
@@ -60,7 +61,8 @@
       "before": "وقوله ﷺ: «جعلت الأرض كلّها لنا مسجداً،",
       "after": "وقوله ﷺ: «جعلت الأرض كلّها لنا مسجداً، ...» [تنبيه: انقطع الكلام هنا لبياض الصفحات ٤٩٨–٥٠٠ في النسخة المصوّرة من طبعة الرشد].",
       "note": "الصفحات 498–500 في ملف PDF المصور من طبعة الرشد بيضاء تماماً (آخر القاعدة 37 في نهاية القسم الأول)، فوثّق الانقطاع بتنبيه تحقيقي صريح.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 497,
@@ -70,7 +72,8 @@
       "before": "ورواه عبد الرزاق في المصنف في كتاب",
       "after": "ورواه عبد الرزاق في المصنف في كتاب... [تنبيه: انقطعت الحاشية هنا لبياض الصفحات ٤٩٨–٥٠٠ في النسخة المصوّرة من طبعة الرشد].",
       "note": "تنتهي الحاشية 11 في ص 497 بعلامة (=) ولكن الصفحات 498–500 بيضاء في ملف PDF المصدر، ففُصل الامتداد ووثّق الانقطاع.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 28,
@@ -80,7 +83,8 @@
       "before": "٨ - ومنها: لو غاب عن مطلقته",
       "after": "٢٨ - ومنها [في مطبوعة الرشد: ٨ - ومنها]: لو غاب عن مطلقته",
       "note": "سقط رقم العشرات (٢) من رقم المسألة ٢٨ في مطبوعة الرشد فطُبعت (٨ - ومنها) بين المسألتين ٢٧ و٢٩.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 24,
@@ -90,7 +94,8 @@
       "before": "الحنظلي الكرمائي،",
       "after": "الحنظلي الكرماني [في مطبوعة الرشد: الكرمائي]،",
       "note": "تصحيف مطبعي في مطبوعة الرشد لاسم حرب بن إسماعيل الكرماني، أُثبت الصواب ونُبّه على رسم المطبوعة.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 440,
@@ -100,7 +105,8 @@
       "before": "أنّ هذ يدلّ على الترتيب.",
       "after": "أنّ هذا [في مطبوعة الرشد: هذ] يدلّ على الترتيب.",
       "note": "سقطت ألف «هذا» في مطبوعة الرشد فطُبعت «هذ»، أُثبت الصواب ونُبّه على رسم المطبوعة.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 692,
@@ -110,7 +116,8 @@
       "before": "أنه أنه قصد أسهل:",
       "after": "أنه [في مطبوعة الرشد: أنه أنه] قصد أسهل:",
       "note": "تكرار مطبعي لكلمة «أنه» في مطبوعة الرشد، صُوّب مع التنبيه.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 884,
@@ -120,7 +127,8 @@
       "before": "فوجدنا مراخيض قد بنيت",
       "after": "فوجدنا مراحيض [في مطبوعة الرشد: مراخيض] قد بنيت",
       "note": "تصحيف مطبعي في متن مطبوعة الرشد (مراخيض بالخاء)، مع ورودها صحيحة في الحاشية (٨) من الصفحة نفسها (مراحيض بالحاء).",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 986,
@@ -130,7 +138,8 @@
       "before": "وأبو العباس[[fn:4]]][[fn:5]] وذكره في التمهيد:",
       "after": "وأبو العباس[[fn:4]][[fn:5]] وذكره في التمهيد:",
       "note": "وضعت مطبوعة الرشد معقوفة إغلاق وحيدة في ص 986 لبيان نهاية سقط من (س) بدأ في ص 979 دون معقوفة افتتاح، فأُزيلت المعقوفة اليتيمة ووُثّق ذلك في الحاشية (٥).",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 986,
@@ -140,7 +149,8 @@
       "before": "كما سبق في ص (٥٩٧).",
       "after": "كما سبق في ص (٩٧٩) [في مطبوعة الرشد: ٥٩٧، كما وُضعت في المتن هنا معقوفة إغلاق بلا افتتاح].",
       "note": "تصويب الإحالة الداخلية المقلوبة في مطبوعة الرشد من (٥٩٧) إلى (٩٧٩) مع توثيق المعقوفة اليتيمة.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 9,
@@ -150,7 +160,8 @@
       "before": "الأعلام ٥/ ١٤٧.",
       "after": "الأعلام ٥/ ١٤٧).",
       "note": "سقط قوس الإغلاق في آخر حاشية (١) ص 9 في مطبوعة الرشد، فأُغلق القوس المفتوح قبل «طبقات الحنابلة».",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 60,
@@ -160,7 +171,8 @@
       "before": "شذرات الذهب ١٤١/٢.",
       "after": "شذرات الذهب ١٤١/٢).",
       "note": "سقط قوس الإغلاق في آخر حاشية (٤) ص 60 في مطبوعة الرشد، فأُغلق القوس المفتوح قبل «الفهرست».",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 81,
@@ -170,7 +182,8 @@
       "before": "رقم (١١٢٠): (وسئل عن طلاق الصبي؟ قال: إذا عقل، جاز طلاقه».",
       "after": "رقم (١١٢٠): «وسئل عن طلاق الصبي؟ قال: إذا عقل، جاز طلاقه».",
       "note": "فتحت مطبوعة الرشد الاقتباس بقوس هلالي وأغلقته بقوس اقتباس، فُوِّحدت علامتا الاقتباس «...».",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 151,
@@ -180,7 +193,8 @@
       "before": "\nتاريخ بغداد ٣/ ٤٠٥،",
       "after": "\n(تاريخ بغداد ٣/ ٤٠٥،",
       "note": "سقط قوس الافتتاح قبل مصادر الترجمة في حاشية (١) ص 151 بمطبوعة الرشد، فأُعيد فتحه ليطابق قوس الإغلاق.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 158,
@@ -190,7 +204,8 @@
       "before": "رقم (١٥٥٤): حدثنا قال:",
       "after": "رقم (١٥٥٤): (حدثنا قال:",
       "note": "سقط قوس الافتتاح قبل نص الرواية في حاشية (١٠) ص 158 بمطبوعة الرشد، فأُعيد فتحه ليطابق قوس الإغلاق.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 161,
@@ -200,7 +215,8 @@
       "before": "مخطوطة جامعة الإمام: فصل: ومن شروط الإكراه",
       "after": "مخطوطة جامعة الإمام: (فصل: ومن شروط الإكراه",
       "note": "سقط قوس الافتتاح قبل النص المنقول من المخطوطة في حاشية (٦) ص 161 بمطبوعة الرشد، فأُعيد فتحه ليطابق قوس الإغلاق.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 283,
@@ -210,7 +226,8 @@
       "before": "وعبد الرزاق في المصنف ٢٣٦/٤، ٢٣٧ رقم ٧٦٢٨، ٧٦٣٠).",
       "after": "وعبد الرزاق في المصنف ٢٣٦/٤، ٢٣٧ رقم (٧٦٢٨، ٧٦٣٠).",
       "note": "سقط قوس الافتتاح قبل رقمي الحديث في حاشية (٦) ص 283 بمطبوعة الرشد.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 397,
@@ -220,7 +237,8 @@
       "before": "وشرح الكوكب المنير ٢٢٤/١ - ٢٥).",
       "after": "وشرح الكوكب المنير ٢٢٤/١ - ٢٢٥.",
       "note": "ورد قوس إغلاق زائد وسقط رقم المئات في ٢٢٥ في آخر حاشية (٧) ص 397 بمطبوعة الرشد.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 542,
@@ -230,7 +248,8 @@
       "before": "وشرح التلويح على التوضيح: ١/ ١٥٠)،",
       "after": "وشرح التلويح على التوضيح: (١/ ١٥٠)،",
       "note": "سقط قوس الافتتاح قبل الجزء والصفحة في حاشية (١) ص 542 بمطبوعة الرشد.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 726,
@@ -240,7 +259,8 @@
       "before": "ابن أصرم المزني: (هو أحمد بن أصرم",
       "after": "ابن أصرم المزني: هو أحمد بن أصرم",
       "note": "ورد قوس افتتاح زائد قبل بداية الترجمة في حاشية (٦) ص 726 بمطبوعة الرشد بلا إغلاق مقابل.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 853,
@@ -250,7 +270,8 @@
       "before": "والإنصاف: ١١/ ٤٦)،",
       "after": "والإنصاف: (١١/ ٤٦)،",
       "note": "سقط قوس الافتتاح قبل (١١/ ٤٦) في حاشية (١) ص 853 بمطبوعة الرشد.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 853,
@@ -260,7 +281,8 @@
       "before": "وشرح الزركشي: ٥/ ٥٠٤)،",
       "after": "وشرح الزركشي: (٥/ ٥٠٤)،",
       "note": "سقط قوس الافتتاح قبل (٥/ ٥٠٤) في حاشية (٢) ص 853 بمطبوعة الرشد.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 955,
@@ -270,7 +292,8 @@
       "before": "وانظر) : الإحكام :",
       "after": "وانظر : الإحكام :",
       "note": "ورد قوس إغلاق زائد بعد «وانظر» في حاشية (٤) ص 955 بمطبوعة الرشد.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 1274,
@@ -280,7 +303,8 @@
       "before": "- أبو علي النجّاد (الحسين بن عبدالله النجّاد (الحسين بن عبدالله النجّاد الصغير).",
       "after": "- أبو علي النجّاد (الحسين بن عبدالله النجّاد الصغير) [تكرّر في مطبوعة الرشد عبارة «الحسين بن عبدالله النجّاد» مع قوس غير مغلق].",
       "note": "تكرار مطبعي مع قوس غير مغلق في فهرس الأعلام ص 1274 بمطبوعة الرشد، صُوّب مع التنبيه.",
-      "visually_verified_on_rushd_png": true
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
     },
     {
       "pdf_page": 1328,
@@ -290,7 +314,54 @@
       "before": "٣٢٩ - المحرر في الفقه: (لمجد الدين أبي البركات ابن تيمية، دار الكتاب العربي.",
       "after": "٣٢٩ - المحرر في الفقه: (لمجد الدين أبي البركات ابن تيمية، دار الكتاب العربي).",
       "note": "سقط قوس الإغلاق في بطاقة المرجع ٣٢٩ في فهرس المراجع ص 1328 بمطبوعة الرشد.",
+      "visually_verified_on_rushd_png": true,
+      "book_part": "main_text"
+    },
+    {
+      "book_part": "study_intro",
+      "pdf_page": 67,
+      "printed_page": 67,
+      "location": "matn",
+      "category": "unbalanced_paren_rushd_typo",
+      "before": "وتقع في (٣٧٢) صفحة).",
+      "after": "وتقع في (٣٧٢) صفحة.",
+      "note": "ورد قوس إغلاق زائد ) بعد كلمة «صفحة» في ص 67 من قسم الدراسة بمطبوعة الرشد، فأُزيل لتحقيق توازن الأقواس.",
       "visually_verified_on_rushd_png": true
+    },
+    {
+      "book_part": "study_intro",
+      "pdf_page": 126,
+      "printed_page": 126,
+      "location": "matn",
+      "category": "unbalanced_guillemet_rushd_typo",
+      "before": "هكذا جزم به طائفة من الأصحاب.",
+      "after": "هكذا جزم به طائفة من الأصحاب».",
+      "note": "سقط قوس إغلاق الاقتباس » في نهاية النقل الأول من المسألة 15 ص 126 من قسم الدراسة بمطبوعة الرشد، فأُغلق قبل بداية النقل الثاني.",
+      "visually_verified_on_rushd_png": true
+    }
+  ],
+  "main_book_fixes_count": 25,
+  "study_intro_fixes_count": 2,
+  "study_intro_verified_items": [
+    {
+      "page": 1,
+      "reason": "صفحة عنوان الغلاف (201 حرفاً، منخفضة الكثافة بطبيعتها)"
+    },
+    {
+      "page": 2,
+      "reason": "صفحة الحقوق تضم البريد الإلكتروني والموقع الرسمي لمكتبة الرشد بحروف لاتينية أصلية (E-MAIL / www.alrushd.com)"
+    },
+    {
+      "page": 77,
+      "reason": "لوحة عنوان الفصل الثاني المؤطرة (الكتاب: كتاب القواعد)، مطابقة للوحة الفصل الأول ص 21"
+    },
+    {
+      "page": 120,
+      "reason": "عبارة «تحقيقها مسألة مسألة» تكرار بلاغي صحيح"
+    },
+    {
+      "page": 31,
+      "reason": "عبارة «تربية خاصة لكي يقوموا» فصيحة صحيحة"
     }
   ]
 }

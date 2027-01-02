@@ -33,8 +33,10 @@ from quran_verse_restorer import QuranVerseRestorer  # noqa: E402
 
 DATA_DIR = REPO_ROOT / "data" / "qawaid_ibn_lahham"
 RAW_JSONL = DATA_DIR / "raw_pages.jsonl"
+INTRO_JSONL = DATA_DIR / "intro_raw_pages.jsonl"
 FULL_JSON = DATA_DIR / "qawaid_rushd_full.json"
 PDF_PATH = Path("/tmp/qawaid_lahham/qawaid_ibn_lahham.pdf")
+INTRO_PDF_PATH = Path("/tmp/qawaid_lahham/muqaddima_qawaid_ibn_lahham.pdf")
 QURAN_JSON = Path("/tmp/quran_6236.json")
 LM_JSON = Path("/tmp/enc_ngram_lm.json")
 LEX_JSON = Path("/tmp/enc_arabic_lexicon.json")
@@ -61,9 +63,9 @@ def norm_lex(w: str) -> str:
     return w.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
 
 
-def load_raw_pages() -> list[dict[str, Any]]:
+def load_raw_pages(path: Path = RAW_JSONL) -> list[dict[str, Any]]:
     pages = []
-    for line in RAW_JSONL.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line:
             pages.append(json.loads(line))
@@ -92,9 +94,9 @@ def build_quran_lookup() -> tuple[list[tuple[str, int, int, str]], dict[str, lis
     return ayahs, trigram_idx
 
 
-def audit_1_omission_and_continuity(pages: list[dict[str, Any]]) -> dict[str, Any]:
+def audit_1_omission_and_continuity(pages: list[dict[str, Any]], pdf_path: Path = PDF_PATH, is_study_intro: bool = False) -> dict[str, Any]:
     """Audit 1: Compare PDF image ink/line density against extracted text + check page boundary continuity."""
-    doc = pymupdf.open(PDF_PATH)
+    doc = pymupdf.open(pdf_path)
     low_density_suspects: list[dict[str, Any]] = []
     skipped_text_suspects: list[dict[str, Any]] = []
     continuity_suspects: list[dict[str, Any]] = []
@@ -664,11 +666,96 @@ def audit_6_footnotes_and_ordering(pages: list[dict[str, Any]]) -> dict[str, Any
     }
 
 
+def audit_study_intro() -> dict[str, Any]:
+    """Run all 6 deep audit axes on study_intro (intro_raw_pages.jsonl, 166 pages)."""
+    intro_pages = load_raw_pages(INTRO_JSONL)
+    print(f"\nLoaded {len(intro_pages)} pages from {INTRO_JSONL.name}. Running 6 deep audits on study_intro...", flush=True)
+
+    a1 = audit_1_omission_and_continuity(intro_pages, pdf_path=INTRO_PDF_PATH, is_study_intro=True)
+    # Exclude intentional manuscript plate pages ([لوحة مخطوطة: ...]) from low-density suspects
+    plate_pages = {int(p["pdf_page"]) for p in intro_pages if "[لوحة مخطوطة:" in (p.get("matn_text") or "")}
+    a1["low_density_suspects"] = [x for x in a1["low_density_suspects"] if x["pdf_page"] not in plate_pages]
+    a1["low_density_suspects_count"] = len(a1["low_density_suspects"])
+    a1["manuscript_plate_pages_count"] = len(plate_pages)
+    print(
+        f"[Intro Audit 1] Skipped-text: {a1['skipped_text_suspects_count']} | Low-density: {a1['low_density_suspects_count']} "
+        f"(plates={len(plate_pages)}) | Fn-truncation: {a1['footnote_truncation_suspects_count']} | Continuity: {a1['continuity_suspects_count']}",
+        flush=True,
+    )
+
+    a2 = audit_2_quran_comprehensive(intro_pages)
+    print(
+        f"[Intro Audit 2] Ornate issues: {a2['ornate_issues_count']} | Unpaired ﴿/﴾: {a2['unpaired_ornate_count']} "
+        f"| Unbracketed Quran candidates: {a2['unbracketed_quran_candidates_count']}",
+        flush=True,
+    )
+
+    a3 = audit_3_brackets_and_symbols(intro_pages)
+    # Also compute section-level & merged-footnote balances on study_intro in qawaid_rushd_full.json
+    full_book = json.loads(FULL_JSON.read_text(encoding="utf-8"))
+    intro_secs = [s for s in full_book.get("sections", []) if s.get("book_part") == "study_intro"]
+    sec_imb: list[dict[str, Any]] = []
+    fn_imb: list[dict[str, Any]] = []
+    for sec in intro_secs:
+        m = re.sub(r"\[\[fn:[^\]]+\]\]", "", "\n".join(p["text"] for p in sec.get("paragraphs", [])))
+        for o, c in [("(", ")"), ("[", "]"), ("﴿", "﴾"), ("«", "»")]:
+            if m.count(o) != m.count(c):
+                sec_imb.append({"section_id": sec["id"], "pair": o + c, "open": m.count(o), "close": m.count(c)})
+        for fid, fn in (sec.get("footnotes") or {}).items():
+            t = fn.get("text") or ""
+            for o, c in [("(", ")"), ("[", "]"), ("﴿", "﴾"), ("«", "»")]:
+                if t.count(o) != t.count(c):
+                    fn_imb.append({"printed_page": fn.get("printed_page"), "fn_id": fid, "pair": o + c, "open": t.count(o), "close": t.count(c), "snippet": t[:120]})
+    a3["section_level_imbalances"] = sec_imb
+    a3["merged_footnote_imbalances"] = fn_imb
+    print(
+        f"[Intro Audit 3] Broken [[fn:]]: {a3['broken_fn_tags_count']} | Leftover '=': {a3['leftover_equals_count']} "
+        f"| Sec-level imb: {len(sec_imb)} | Merged-fn imb: {len(fn_imb)} | Quotes: {a3['unbalanced_double_quotes_count']} "
+        f"| Stray ASCII: {a3['stray_ascii_count']}",
+        flush=True,
+    )
+
+    a4 = audit_4_words_and_linguistics(intro_pages)
+    print(
+        f"[Intro Audit 4] Glued words: {a4['glued_words_count']} | Adjacent dups: {a4['adjacent_duplicates_count']} "
+        f"| N-gram confusions: {a4['ngram_confusions_count']}",
+        flush=True,
+    )
+
+    a5_intro = {
+        "total_study_intro_sections": len(intro_secs),
+        "expected_study_intro_sections": 17,
+        "section_ids": [s["id"] for s in intro_secs],
+        "total_footnotes": sum(len(s.get("footnotes") or {}) for s in intro_secs),
+    }
+    print(
+        f"[Intro Audit 5] Sections: {a5_intro['total_study_intro_sections']}/17 | Footnotes: {a5_intro['total_footnotes']}",
+        flush=True,
+    )
+
+    a6 = audit_6_footnotes_and_ordering(intro_pages)
+    print(
+        f"[Intro Audit 6] Parity errors: {a6['parity_errors_count']} | Order errors: {a6['order_errors_count']} "
+        f"| Duplicate fn nums: {a6['duplicate_fn_num_errors_count']}",
+        flush=True,
+    )
+
+    return {
+        "total_pages_audited": len(intro_pages),
+        "audit_1_omission_and_continuity": a1,
+        "audit_2_quran_comprehensive": a2,
+        "audit_3_brackets_and_symbols": a3,
+        "audit_4_words_and_linguistics": a4,
+        "audit_5_structure": a5_intro,
+        "audit_6_footnotes_and_ordering": a6,
+    }
+
+
 def main() -> None:
-    pages = load_raw_pages()
+    pages = load_raw_pages(RAW_JSONL)
     print(f"Loaded {len(pages)} pages from {RAW_JSONL.name}. Running 6 deep audits...", flush=True)
 
-    a1 = audit_1_omission_and_continuity(pages)
+    a1 = audit_1_omission_and_continuity(pages, pdf_path=PDF_PATH, is_study_intro=False)
     print(
         f"[Audit 1] Skipped-text: {a1['skipped_text_suspects_count']} | Low-density: {a1['low_density_suspects_count']} "
         f"| Fn-truncation: {a1['footnote_truncation_suspects_count']} | Continuity: {a1['continuity_suspects_count']}",
@@ -712,17 +799,22 @@ def main() -> None:
         flush=True,
     )
 
+    intro_report = audit_study_intro() if INTRO_JSONL.exists() and INTRO_PDF_PATH.exists() else None
+
     report = {
-        "total_pages_audited": len(pages),
+        "total_pages_audited": len(pages) + (intro_report["total_pages_audited"] if intro_report else 0),
+        "main_book_pages_audited": len(pages),
+        "study_intro_pages_audited": intro_report["total_pages_audited"] if intro_report else 0,
         "audit_1_omission_and_continuity": a1,
         "audit_2_quran_comprehensive": a2,
         "audit_3_brackets_and_symbols": a3,
         "audit_4_words_and_linguistics": a4,
         "audit_5_structure_and_sequences": a5,
         "audit_6_footnotes_and_ordering": a6,
+        "study_intro_audit": intro_report,
     }
     OUT_REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nSaved full deep audit report -> {OUT_REPORT}", flush=True)
+    print(f"\nSaved full deep audit report (1,578 pp.) -> {OUT_REPORT}", flush=True)
 
 
 if __name__ == "__main__":

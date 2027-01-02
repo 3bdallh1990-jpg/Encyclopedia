@@ -55,8 +55,19 @@ TEX_ESCAPE_MAP = {
     "~": r"\textasciitilde{}",
 }
 
-# Exact verified Maktabat al-Rushd Volume Boundaries
+PLATE_RE = re.compile(r"^\[لوحة مخطوطة:\s*(.+?)\]$")
+LATIN_RUN_RE = re.compile(r"([A-Za-z][A-Za-z0-9@._:/\- ]*[A-Za-z0-9])")
+
+# Exact verified Maktabat al-Rushd Volume & Study-Intro Boundaries (1,578 pp. total)
 VOLUME_DEFS = [
+    {
+        "vol_key": "vol0_study_intro",
+        "label": "مقدمة التحقيق والدراسة",
+        "subtitle": "ترجمة ابن اللحّام ودراسة الكتاب ووصف النسخ الخطية ولوحاتها ومنهج التحقيق",
+        "pages_label": "صفحات قسم الدراسة: ١ – ١٦٦",
+        "editor": "دراسة وتحقيق: د. عايض بن عبد الله الشهراني وناصر بن عثمان الغامدي",
+        "start_section_id": "intro_01",
+    },
     {
         "vol_key": "vol1",
         "label": "المجلد الأول",
@@ -98,14 +109,22 @@ def to_ar_num(val: int | str) -> str:
 
 
 def tex_esc(text: str) -> str:
-    """Escape LaTeX special characters and normalize to Eastern Arabic digits for clean RTL."""
+    """Escape LaTeX special characters, wrap Latin runs in \\LR{}, and normalize Arabic digits."""
     s = str(text or "")
     s = s.replace("\r\n", "\n").replace("\r", "\n")
     s = s.replace("\u200f", "").replace("\u200e", "").replace("\ufeff", "")
-    # Prevent TeX ligatures like -- or --- breaking Arabic dashes unexpectedly
-    s = "".join(TEX_ESCAPE_MAP.get(ch, ch) for ch in s)
-    s = s.translate(AR_DIGITS)
-    return s
+    # Preserve Latin runs (e.g., E-MAIL / www.alrushd.com on copyright p. 2) in LTR
+    parts = LATIN_RUN_RE.split(s)
+    out: list[str] = []
+    for idx, seg in enumerate(parts):
+        if not seg:
+            continue
+        esc = "".join(TEX_ESCAPE_MAP.get(ch, ch) for ch in seg)
+        if idx % 2 == 1:
+            out.append(r"\LR{" + esc + r"}")
+        else:
+            out.append(esc.translate(AR_DIGITS))
+    return "".join(out)
 
 
 def bookmark_esc(text: str) -> str:
@@ -240,10 +259,11 @@ def build_tex_preamble(total_sections: int, total_footnotes: int) -> str:
 \emergencystretch=2.5em
 \tolerance=1600
 
-% Semantic Inline Helpers (Strictly RTL, non-breaking page badge)
+% Semantic Inline Helpers (Strictly RTL, non-breaking page badges)
 \newcommand{{\quran}}[1]{{{{\quranfont #1}}}}
 \newcommand{{\ednote}}[1]{{{{\fontsize{{10.5pt}}{{16pt}}\selectfont\textcolor{{edblue}}{{#1}}}}}}
 \newcommand{{\rushdpage}}[1]{{\mbox{{\textcolor{{rushdbadge}}{{\fontsize{{9.2pt}}{{12pt}}\selectfont\bfseries [ص\hspace{{2pt}}#1]}}}}\hspace{{3.5pt}}}}
+\newcommand{{\intropage}}[1]{{\mbox{{\textcolor{{edblue}}{{\fontsize{{9.2pt}}{{12pt}}\selectfont\bfseries [دراسة ص\hspace{{2pt}}#1]}}}}\hspace{{3.5pt}}}}
 \newcommand{{\fnsep}}{{\textsuperscript{{\hspace{{1.2pt}}}}}}
 
 % True-RTL Bottom-of-Page Footnotes with Right-Aligned Gold Rule & Per-Page (١) Numbering
@@ -263,7 +283,7 @@ def build_tex_preamble(total_sections: int, total_footnotes: int) -> str:
 \makeatother
 
 % Running Headers (Twin Burgundy + Black Rules, True RTL)
-\newcommand{{\currentsec}}{{مقدمة المؤلف}}
+\newcommand{{\currentsec}}{{مقدمة التحقيق والدراسة}}
 \newcommand{{\setcurrentsec}}[1]{{\gdef\currentsec{{#1}}}}
 \newcommand{{\bookrunningtitle}}{{القواعد والفوائد الأصولية لابن اللحام — طبعة مكتبة الرشد}}
 
@@ -323,6 +343,23 @@ def build_tex_preamble(total_sections: int, total_footnotes: int) -> str:
   breakable=false
 }}
 
+% Manuscript Plate Box (True RTL Ornamental Card for [لوحة مخطوطة: ...])
+\newtcolorbox{{platebox}}{{
+  enhanced,
+  colback=cream,
+  colframe=gold,
+  boxrule=0.8pt,
+  borderline={{0.4pt}}{{2.5pt}}{{softgold}},
+  arc=3pt,
+  top=11pt,
+  bottom=11pt,
+  right=14pt,
+  left=14pt,
+  before skip=9pt,
+  after skip=9pt,
+  breakable=false
+}}
+
 % Subheading Command (Anti-Orphan)
 \newcommand{{\qsubheading}}[1]{{%
   \par\needspace{{3.2\baselineskip}}%
@@ -366,7 +403,7 @@ def build_tex_preamble(total_sections: int, total_footnotes: int) -> str:
   \clearpage
 }}
 
-% Section Header Macro (Qaida / Fasl / Fawaid / Index)
+% Section Header Macro (Study Intro / Qaida / Fasl / Fawaid / Index)
 \newcommand{{\qsectionheader}}[4]{{%
   \par\needspace{{5.2\baselineskip}}%
   \phantomsection
@@ -400,25 +437,25 @@ def build_tex_preamble(total_sections: int, total_footnotes: int) -> str:
     draw=burgundy,
     line width=1.6pt,
     fill=cream,
-    inner sep=18pt,
+    inner sep=12pt,
     text width=11.4cm,
     align=center,
     rounded corners=3pt
   ] (cover) {{%
     \setRTL
-    {{\titlefont\fontsize{{13pt}}{{20pt}}\selectfont\textcolor{{gold}}{{موسوعة الأصول الحنبلية}}}}\\[6pt]
-    {{\color{{gold}}\rule{{6.5cm}}{{0.7pt}}}}\\[18pt]
-    {{\titlefont\bfseries\fontsize{{26pt}}{{38pt}}\selectfont\textcolor{{burgundy}}{{الْقَوَاعِدُ وَالْفَوَائِدُ الأُصُولِيَّةُ}}}}\\[6pt]
-    {{\titlefont\bfseries\fontsize{{16.5pt}}{{26pt}}\selectfont\textcolor{{darkburgundy}}{{وَمَا يَتَعَلَّقُ بِهَا مِنَ الأَحْكَامِ الْفَرْعِيَّةِ}}}}\\[16pt]
-    {{\fontsize{{13pt}}{{20pt}}\selectfont\textcolor{{inkblack}}{{تأليف الإمام الأصولي الفقيه}}}}\\[4pt]
-    {{\titlefont\bfseries\fontsize{{15pt}}{{24pt}}\selectfont\textcolor{{inkblack}}{{أبي الحسن علاء الدين علي بن محمد بن عباس البعلي الحنبلي}}}}\\[4pt]
-    {{\fontsize{{12.5pt}}{{20pt}}\selectfont\textcolor{{mutedgray}}{{المعروف بابن اللحّام (ت ٨٠٣هـ)}}}}\\[16pt]
-    {{\color{{gold}}\rule{{8.0cm}}{{0.6pt}}}}\\[12pt]
-    {{\titlefont\bfseries\fontsize{{14.5pt}}{{22pt}}\selectfont\textcolor{{burgundy}}{{نسخة المراجعة الشاملة — المسحة الثانية المدقَّقة}}}}\\[8pt]
-    {{\fontsize{{11.6pt}}{{18pt}}\selectfont\textcolor{{mutedgray}}{{معتمدة حصرياً على طبعة مكتبة الرشد – الرياض (ط١، ١٤٢٣هـ / ٢٠٠٢م)}}}}\\[4pt]
-    {{\fontsize{{11.0pt}}{{17pt}}\selectfont\textcolor{{mutedgray}}{{تحقيق: د. عايض بن عبد الله الشهراني \mbox{{(ق١–٣٧)}} وناصر بن عثمان الغامدي \mbox{{(ق٣٨–آخر الكتاب)}}}}}}\\[14pt]
-    {{\fontsize{{10.5pt}}{{16pt}}\selectfont\textcolor{{rushdbadge}}{{تضم كامل الكتاب: ١٬٤١٢ صفحة مطبوعة • {to_ar_num(total_sections)} قسماً وقاعدة وفهرساً • {to_ar_num(total_footnotes)} حاشية مربوطة}}}}\\[12pt]
-    {{\fontsize{{11pt}}{{18pt}}\selectfont\textcolor{{gold}}{{١٤٤٨هـ / ٢٠٢٧م}}}}
+    {{\titlefont\fontsize{{13pt}}{{19pt}}\selectfont\textcolor{{gold}}{{موسوعة الأصول الحنبلية}}}}\\[5pt]
+    {{\color{{gold}}\rule{{6.5cm}}{{0.7pt}}}}\\[12pt]
+    {{\titlefont\bfseries\fontsize{{25pt}}{{36pt}}\selectfont\textcolor{{burgundy}}{{الْقَوَاعِدُ وَالْفَوَائِدُ الأُصُولِيَّةُ}}}}\\[5pt]
+    {{\titlefont\bfseries\fontsize{{16pt}}{{24pt}}\selectfont\textcolor{{darkburgundy}}{{وَمَا يَتَعَلَّقُ بِهَا مِنَ الأَحْكَامِ الْفَرْعِيَّةِ}}}}\\[12pt]
+    {{\fontsize{{12.5pt}}{{19pt}}\selectfont\textcolor{{inkblack}}{{تأليف الإمام الأصولي الفقيه}}}}\\[3pt]
+    {{\titlefont\bfseries\fontsize{{14.8pt}}{{23pt}}\selectfont\textcolor{{inkblack}}{{أبي الحسن علاء الدين علي بن محمد بن عباس البعلي الحنبلي}}}}\\[3pt]
+    {{\fontsize{{12pt}}{{19pt}}\selectfont\textcolor{{mutedgray}}{{المعروف بابن اللحّام (ت ٨٠٣هـ)}}}}\\[12pt]
+    {{\color{{gold}}\rule{{8.0cm}}{{0.6pt}}}}\\[10pt]
+    {{\titlefont\bfseries\fontsize{{14pt}}{{21pt}}\selectfont\textcolor{{burgundy}}{{نسخة المراجعة الشاملة — الكتاب كاملاً مع قسم الدراسة}}}}\\[6pt]
+    {{\fontsize{{11.4pt}}{{18pt}}\selectfont\textcolor{{mutedgray}}{{معتمدة حصرياً على طبعة مكتبة الرشد – الرياض (ط١، ١٤٢٣هـ / ٢٠٠٢م)}}}}\\[3pt]
+    {{\fontsize{{10.8pt}}{{17pt}}\selectfont\textcolor{{mutedgray}}{{تحقيق: د. عايض بن عبد الله الشهراني \mbox{{(ق١–٣٧)}} وناصر بن عثمان الغامدي \mbox{{(ق٣٨–آخر الكتاب)}}}}}}\\[10pt]
+    {{\fontsize{{10.2pt}}{{16pt}}\selectfont\textcolor{{rushdbadge}}{{كامل الطبعة: ١٬٥٧٨ صفحة (١٦٦ دراسة + ١٬٤١٢ متناً وفهارس) • {to_ar_num(total_sections)} قسماً • {to_ar_num(total_footnotes)} حاشية}}}}\\[10pt]
+    {{\fontsize{{11pt}}{{17pt}}\selectfont\textcolor{{gold}}{{١٤٤٨هـ / ٢٠٢٧م}}}}
   }};
   \draw[gold,line width=0.7pt,rounded corners=2pt]
     ([xshift=-5pt,yshift=5pt]cover.north west) rectangle ([xshift=5pt,yshift=-5pt]cover.south east);
@@ -434,15 +471,15 @@ def build_tex_preamble(total_sections: int, total_footnotes: int) -> str:
 \setcurrentsec{{بطاقة التوثيق ومنهج المراجعة}}
 \begin{{qaidaheaderbox}}
 \setRTL
-\noindent{{\titlefont\bfseries\fontsize{{15pt}}{{23pt}}\selectfont\textcolor{{burgundy}}{{بطاقة التوثيق ومنهج المسحة الثانية للمراجعة}}}}
+\noindent{{\titlefont\bfseries\fontsize{{15pt}}{{23pt}}\selectfont\textcolor{{burgundy}}{{بطاقة التوثيق ومنهج المسحة الثانية الشاملة (١٬٥٧٨ صفحة)}}}}
 \end{{qaidaheaderbox}}
 \vspace{{4pt}}
-\noindent أُعدّت هذه النسخة للمراجعة العلمية الشاملة ومقابلة النص المفرّغ على مطبوعة مكتبة الرشد (الطبعة الأولى ١٤٢٣هـ) مباشرةً؛ وقد روعي في إخراجها الآتي:
+\noindent أُعدّت هذه النسخة للمراجعة العلمية الشاملة لكامل طبعة مكتبة الرشد (الطبعة الأولى ١٤٢٣هـ) بقسمَيها: \textbf{{مقدمة التحقيق والدراسة (١٦٦ صفحة، ١٧ مبحثاً، ٢٠٣ حواشٍ)}}، و\textbf{{متن القواعد والفوائد والفهارس العامة (١٬٤١٢ صفحة، ٨٥ قسماً، ٩٬٤١٤ حاشية)}}؛ وقد روعي في إخراجها الآتي:
 \begin{{itemize}}
-  \item \textbf{{المطابقة الحرفية لطبعة الرشد:}} أُبقي النص مطابقاً حرفياً لمطبوعة مكتبة الرشد دون تداخل مع طبعة أخرى، مع التنبيه داخل معقوفتين \ednote{{[في مطبوعة الرشد: ...]}} عند تصويب أي خطأ مطبعي وقع في أصل المطبوعة.
-  \item \textbf{{إبراز أرقام صفحات المطبوعة:}} يظهر رقم الصفحة المطبوعة في طبعة الرشد بصيغة \rushdpage{{١}} عند مطلع كل صفحة داخل المتن لتيسير المقابلة المباشرة.
+  \item \textbf{{المطابقة الحرفية لطبعة الرشد:}} أُبقي النص مطابقاً حرفياً لمطبوعة مكتبة الرشد دون تداخل مع طبعة أخرى، مع التنبيه داخل معقوفتين \ednote{{[في مطبوعة الرشد: ...]}} عند تصويب أي خطأ مطبعي وقع في أصل المطبوعة (٢٧ تصويباً وتنبيهاً موثقاً بالرؤية المباشرة).
+  \item \textbf{{إبراز أرقام صفحات المطبوعة:}} يظهر رقم الصفحة في قسم الدراسة بصيغة \intropage{{١}}، وفي متن الكتاب والفهارس بصيغة \rushdpage{{١}} عند مطلع كل صفحة لتيسير المقابلة المباشرة ومنع أي التباس بين الترقيمين.
   \item \textbf{{الحواشي المربوطة أسفل الصفحات:}} أُدمجت الحواشي الممتدة عبر الصفحات (علامة =) دمجاً تاماً، ورُبطت جميع الحواشي ({to_ar_num(total_footnotes)} حاشية) في مواضعها من المتن لتظهر أسفل كل صفحة بترقيم مستقل لكل صفحة.
-  \item \textbf{{تنبيه بياض النسخة المصوّرة:}} رصدت المسحة الثانية أن الصفحات \textbf{{٤٩٨–٥٠٠}} (نهاية القاعدة ٣٧ في آخر المجلد الثاني) بيضاء تماماً في النسخة المصوّرة المصدرية، ووُثّق ذلك بتنبيه صريح في موضعه من ص ٤٩٧ متناً وحاشية.
+  \item \textbf{{لوحات المخطوطات وتنبيه بياض المصدر:}} عُرضت بطاقات لوحات المخطوطات العشرين في ملحق قسم الدراسة داخل إطارات مستقلة، كما وُثّق بياض الصفحات \textbf{{٤٩٨–٥٠٠}} (آخر القاعدة ٣٧ في النسخة المصوّرة) بتنبيه صريح في ص ٤٩٧ متناً وحاشية.
 \end{{itemize}}
 \clearpage
 
@@ -453,18 +490,21 @@ def build_tex_preamble(total_sections: int, total_footnotes: int) -> str:
 """
 
 
-def render_section_body_tex(sec: dict[str, Any], is_index: bool) -> list[str]:
+def render_section_body_tex(sec: dict[str, Any], is_index: bool, is_study_intro: bool = False) -> list[str]:
     lines: list[str] = []
     sec_id = sec["id"]
     title = sec["title"]
     short_hdr = title[:55] + ("..." if len(title) > 55 else "")
     pp = sec.get("printed_pages") or []
+    pp_prefix = "قسم الدراسة (طبعة الرشد)" if is_study_intro else "طبعة الرشد"
     pp_label = ""
     if pp:
         if len(pp) == 1:
-            pp_label = f"طبعة الرشد: ص {to_ar_num(pp[0])}"
+            pp_label = f"{pp_prefix}: ص {to_ar_num(pp[0])}"
         else:
-            pp_label = f"طبعة الرشد: ص {to_ar_num(pp[0])} – {to_ar_num(pp[-1])}"
+            pp_label = f"{pp_prefix}: ص {to_ar_num(pp[0])} – {to_ar_num(pp[-1])}"
+
+    page_cmd = r"\intropage" if is_study_intro else r"\rushdpage"
 
     lines.append(
         r"\qsectionheader{"
@@ -493,17 +533,48 @@ def render_section_body_tex(sec: dict[str, Any], is_index: bool) -> list[str]:
         blocks = [b.strip() for b in re.split(r"\n\s*\n", raw_text) if b.strip()]
         badge_emitted = False
 
-        for blk in blocks:
+        for blk_idx, blk in enumerate(blocks):
             # Handle single-line separator "* * *"
             if re.fullmatch(r"[\*\sـ\-]+", blk) and "*" in blk:
                 lines.append(r"\par\begin{center}\textcolor{gold}{* \quad * \quad *}\end{center}\par")
+                continue
+
+            # Keep manuscript plate lead-in heading glued to its platebox
+            next_is_plate = (blk_idx + 1 < len(blocks)) and bool(PLATE_RE.match(blocks[blk_idx + 1]))
+            if next_is_plate:
+                badge = (page_cmd + r"{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
+                badge_emitted = True
+                joined_blk = " ".join(sl.strip() for sl in blk.splitlines() if sl.strip())
+                lines.append(
+                    r"\par\needspace{7.5\baselineskip}\noindent"
+                    + badge
+                    + r"{\bfseries\textcolor{darkburgundy}{"
+                    + style_tex_runs(tex_esc(joined_blk))
+                    + r"}}\par\nopagebreak[4]"
+                )
+                continue
+
+            # Handle manuscript plate caption block: [لوحة مخطوطة: ...]
+            m_plate = PLATE_RE.match(blk)
+            if m_plate:
+                caption = m_plate.group(1).strip()
+                badge = (page_cmd + r"{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
+                badge_emitted = True
+                lines.append(
+                    r"\begin{platebox}\setRTL\centering"
+                    r"{\titlefont\bfseries\fontsize{11.5pt}{18pt}\selectfont\textcolor{burgundy}{لوحة مخطوطة}}\\[4pt]"
+                    + badge
+                    + r"{\fontsize{12.2pt}{19pt}\selectfont\textcolor{inkblack}{"
+                    + style_tex_runs(tex_esc(caption))
+                    + r"}}\end{platebox}\par"
+                )
                 continue
 
             sublines = [sl.strip() for sl in blk.splitlines() if sl.strip()]
             if is_index:
                 # Render index lines cleanly without indent, RTL flush right
                 for sl in sublines:
-                    badge = (r"\rushdpage{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
+                    badge = (page_cmd + r"{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
                     badge_emitted = True
                     rendered = render_paragraph_tex(sl, footnotes_map, used_fn_ids)
                     lines.append(r"\noindent " + badge + rendered + r"\par")
@@ -512,22 +583,21 @@ def render_section_body_tex(sec: dict[str, Any], is_index: bool) -> list[str]:
             # Regular matn paragraph(s)
             if len(sublines) == 1 and is_subheading_line(sublines[0]):
                 clean_sub = FN_TAG_RE.sub("", sublines[0]).strip()
-                # If the subheading itself has footnotes, render as bold paragraph instead of \qsubheading to avoid \footnote inside macro issues
                 if FN_TAG_RE.search(sublines[0]):
-                    badge = (r"\rushdpage{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
+                    badge = (page_cmd + r"{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
                     badge_emitted = True
                     rendered = render_paragraph_tex(sublines[0], footnotes_map, used_fn_ids)
                     lines.append(r"\par\needspace{3.2\baselineskip}\noindent{\bfseries\color{darkburgundy}" + badge + rendered + r"}\par\nopagebreak[4]")
                 else:
                     if not badge_emitted:
-                        lines.append(r"\par\noindent\rushdpage{" + to_ar_num(pno) + r"}\nopagebreak[4]")
+                        lines.append(r"\par\noindent" + page_cmd + r"{" + to_ar_num(pno) + r"}\nopagebreak[4]")
                         badge_emitted = True
                     lines.append(r"\qsubheading{" + style_tex_runs(tex_esc(clean_sub)) + r"}")
                 continue
 
             # Standard flowing paragraph (join internal single newlines with space)
             joined_blk = " ".join(sublines)
-            badge = (r"\rushdpage{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
+            badge = (page_cmd + r"{" + to_ar_num(pno) + r"}") if not badge_emitted else ""
             badge_emitted = True
             rendered = render_paragraph_tex(joined_blk, footnotes_map, used_fn_ids)
             lines.append(badge + rendered + "\n")
@@ -560,7 +630,8 @@ def generate_latex_and_pdf(sections: list[dict[str, Any]], out_dir: Path, skip_p
                 + r"}"
             )
         is_index = sec.get("book_part") == "general_indices" or sec.get("type") == "index"
-        tex_parts.extend(render_section_body_tex(sec, is_index=is_index))
+        is_study_intro = sec.get("book_part") == "study_intro"
+        tex_parts.extend(render_section_body_tex(sec, is_index=is_index, is_study_intro=is_study_intro))
 
     tex_parts.append("\n\\end{document}\n")
     tex_path = out_dir / "qawaid_ibn_lahham_review.tex"
@@ -632,8 +703,9 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
         )
 
         is_index = sec.get("book_part") == "general_indices" or sec.get("type") == "index"
+        is_study_intro = sec.get("book_part") == "study_intro"
         footnotes_map = sec.get("footnotes") or {}
-        sec_cls = "book-section index-section" if is_index else "book-section"
+        sec_cls = "book-section index-section" if is_index else ("book-section intro-section" if is_study_intro else "book-section")
         sec_parts = [
             f'<article class="{sec_cls}" id="{sec_id}">',
             f'<header class="sec-hdr"><h2>{html_lib.escape(title)}</h2><span class="sec-pp">{pp_span}</span></header>',
@@ -657,11 +729,16 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
                 label = "*" if isinstance(n, int) and n >= 900 else to_ar_num(n)
                 return f'<a class="fn-ref" href="#fn-{fid}" id="ref-{fid}" title="الانتقال إلى الحاشية">({label})</a>'
 
-            # Render paragraphs while preserving [[fn:...]] replacements
             para_blocks = [b.strip() for b in re.split(r"\n\s*\n", raw_text) if b.strip()]
             rendered_blocks: list[str] = []
             for blk in para_blocks:
-                # Split by FN tags, escape text segments, reassemble
+                m_plate = PLATE_RE.match(blk)
+                if m_plate:
+                    cap = style_html_text(m_plate.group(1).strip())
+                    rendered_blocks.append(
+                        f'<div class="plate-card"><div class="plate-title">لوحة مخطوطة</div><div class="plate-caption">{cap}</div></div>'
+                    )
+                    continue
                 segs: list[str] = []
                 pos = 0
                 for m in FN_TAG_RE.finditer(blk):
@@ -673,7 +750,6 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
                 cls = "sub-heading" if (not is_index and is_subheading_line(blk)) else "matn-p"
                 rendered_blocks.append(f'<p class="{cls}">{html_blk}</p>')
 
-            # Build per-page footnotes box directly underneath this Rushd page
             fn_box = ""
             if page_fn_ids:
                 seen: set[str] = set()
@@ -693,9 +769,12 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
                     )
                 fn_box = f'<aside class="page-footnotes">{"".join(fn_items)}</aside>'
 
+            dom_id = f"intro-p-{pno}" if is_study_intro else f"rushd-p-{pno}"
+            ribbon = f"قسم الدراسة (مكتبة الرشد) — ص {to_ar_num(pno)}" if is_study_intro else f"طبعة مكتبة الرشد — ص {to_ar_num(pno)}"
+            ribbon_cls = "page-ribbon intro-ribbon" if is_study_intro else "page-ribbon"
             sec_parts.append(
-                f'<div class="rushd-page-block" id="rushd-p-{pno}" data-page="{pno}">'
-                f'<div class="page-ribbon">طبعة مكتبة الرشد — ص {to_ar_num(pno)}</div>'
+                f'<div class="rushd-page-block" id="{dom_id}" data-page="{pno}">'
+                f'<div class="{ribbon_cls}">{ribbon}</div>'
                 f'<div class="page-matn">{"".join(rendered_blocks)}</div>'
                 f'{fn_box}'
                 f'</div>'
@@ -709,7 +788,7 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>القواعد والفوائد الأصولية لابن اللحام — نسخة المراجعة الشاملة</title>
+<title>القواعد والفوائد الأصولية لابن اللحام — نسخة المراجعة الشاملة (١٬٥٧٨ صفحة)</title>
 <style>
   :root {{
     --burgundy: #6B1426;
@@ -736,8 +815,8 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
     font-size: 19px;
   }}
   .sidebar {{
-    width: 320px;
-    flex: 0 0 320px;
+    width: 330px;
+    flex: 0 0 330px;
     background: var(--cream);
     border-left: 2px solid var(--border);
     height: 100vh;
@@ -764,21 +843,22 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
     gap: 8px;
   }}
   .sb-row {{ display: flex; gap: 6px; }}
-  .sb-tools input {{
-    flex: 1;
-    padding: 6px 10px;
+  .sb-tools input, .sb-tools select {{
+    padding: 6px 8px;
     border: 1px solid #CBBBA0;
     border-radius: 6px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     direction: rtl;
+    background: #fff;
   }}
+  .sb-tools input {{ flex: 1; min-width: 0; }}
   .sb-tools button {{
     background: var(--burgundy);
     color: #fff;
     border: none;
     border-radius: 6px;
-    padding: 6px 12px;
+    padding: 6px 11px;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
@@ -827,7 +907,7 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
     box-shadow: 0 2px 10px rgba(0,0,0,0.04);
   }}
   .audit-banner h2 {{ margin: 0 0 6px; color: var(--burgundy); font-size: 22px; }}
-  .audit-stats {{ display: flex; flex-wrap: wrap; gap: 12px; font-size: 15px; color: var(--muted); }}
+  .audit-stats {{ display: flex; flex-wrap: wrap; gap: 10px; font-size: 15px; color: var(--muted); }}
   .audit-stats span {{ background: var(--cream); padding: 3px 10px; border-radius: 4px; border: 1px solid var(--border); }}
   .vol-divider {{
     background: var(--cream);
@@ -877,6 +957,23 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
     padding: 1px 9px;
     margin-bottom: 8px;
   }}
+  .intro-ribbon {{
+    color: var(--edblue);
+    background: #EEF5FA;
+    border-color: #C3D8E6;
+  }}
+  .plate-card {{
+    background: var(--cream);
+    border: 1.5px solid var(--gold);
+    outline: 1px solid #E5D4B3;
+    outline-offset: -5px;
+    border-radius: 8px;
+    text-align: center;
+    padding: 16px 20px;
+    margin: 12px 0;
+  }}
+  .plate-title {{ color: var(--burgundy); font-weight: 700; font-size: 16px; margin-bottom: 4px; }}
+  .plate-caption {{ color: var(--ink); font-size: 18px; }}
   .matn-p {{ margin: 0 0 10px; text-align: justify; }}
   .sub-heading {{ margin: 12px 0 8px; font-weight: 700; color: var(--dark-burgundy); font-size: 20px; }}
   .index-section .matn-p {{ font-size: 16.5px; line-height: 1.75; margin-bottom: 4px; }}
@@ -915,14 +1012,18 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
 <aside class="sidebar">
   <div class="sb-head">
     <h1>القواعد والفوائد الأصولية</h1>
-    <p>ابن اللحام الحنبلي • طبعة مكتبة الرشد (نسخة المراجعة)</p>
+    <p>ابن اللحام الحنبلي • كامل طبعة مكتبة الرشد (١٬٥٧٨ ص)</p>
   </div>
   <div class="sb-tools">
     <div class="sb-row">
-      <input type="number" id="jumpPage" min="1" max="1412" placeholder="رقم صفحة الرشد (1–1412)">
+      <select id="jumpPart" aria-label="اختر القسم">
+        <option value="rushd-p-">المتن (١–١٤١٢)</option>
+        <option value="intro-p-">الدراسة (١–١٦٦)</option>
+      </select>
+      <input type="number" id="jumpPage" min="1" max="1412" placeholder="رقم الصفحة">
       <button onclick="jumpToRushdPage()">انتقال</button>
     </div>
-    <input type="search" id="tocFilter" placeholder="تصفية الفهرس (القاعدة / الفهرس)..." oninput="filterToc()">
+    <input type="search" id="tocFilter" placeholder="تصفية الفهرس (الدراسة / القاعدة / الفهرس)..." oninput="filterToc()">
   </div>
   <nav class="toc-list" id="tocList">
     {"".join(toc_html)}
@@ -931,10 +1032,10 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
 
 <main>
   <section class="audit-banner">
-    <h2>نسخة المراجعة الشاملة — المسحة الثانية المدقَّقة</h2>
+    <h2>نسخة المراجعة الشاملة — كامل طبعة مكتبة الرشد (١٬٥٧٨ صفحة)</h2>
     <div class="audit-stats">
-      <span>١٬٤١٢ صفحة مطبوعة (طبعة مكتبة الرشد)</span>
-      <span>٦٦ قاعدة + ٣ فوائد + ١٣ فهرساً</span>
+      <span>١٦٦ ص دراسة + ١٬٤١٢ ص متناً وفهارس</span>
+      <span>{to_ar_num(len(sections))} قسماً (١٧ دراسة + ٦٦ قاعدة + ٣ فوائد + ١٣ فهرساً)</span>
       <span>{to_ar_num(total_footnotes)} حاشية مربوطة</span>
       <span>{to_ar_num(total_fixes)} تصويباً وتنبيهاً بصرياً</span>
       <span>٠ تباين حواشٍ • ٠ أخطاء آيات • ٠ أقواس مفتوحة</span>
@@ -946,14 +1047,15 @@ def generate_html_review(sections: list[dict[str, Any]], fixes_data: dict[str, A
 <script>
 function jumpToRushdPage() {{
   const val = document.getElementById('jumpPage').value.trim();
+  const prefix = document.getElementById('jumpPart').value;
   if (!val) return;
-  const el = document.getElementById('rushd-p-' + parseInt(val, 10));
+  const el = document.getElementById(prefix + parseInt(val, 10));
   if (el) {{
     el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
     el.classList.add('flash-highlight');
     setTimeout(() => el.classList.remove('flash-highlight'), 2200);
   }} else {{
-    alert('الصفحة ' + val + ' صفحة فاصلة/بيضاء في مطبوعة الرشد.');
+    alert('الصفحة ' + val + ' صفحة فاصلة أو بيضاء في هذا القسم من مطبوعة الرشد.');
   }}
 }}
 document.getElementById('jumpPage').addEventListener('keydown', (e) => {{
@@ -989,8 +1091,11 @@ def main() -> None:
     book = json.loads(FULL_JSON_PATH.read_text(encoding="utf-8"))
     fixes_data = json.loads(FIXES_JSON_PATH.read_text(encoding="utf-8")) if FIXES_JSON_PATH.exists() else {}
 
-    # Select all 1,412-page main_text + general_indices sections
-    sections = [s for s in book.get("sections", []) if s.get("book_part") in ("main_text", "general_indices")]
+    # Select ALL 1,578 pages: study_intro (17) + main_text (72) + general_indices (13) = 102 sections
+    sections = [
+        s for s in book.get("sections", [])
+        if s.get("book_part") in ("study_intro", "main_text", "general_indices")
+    ]
     if args.max_sections > 0:
         sections = sections[: args.max_sections]
 
