@@ -15,8 +15,8 @@
     "quran_issues_count": 0
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 70,
-    "surface_defects_count": 61
+    "ngram_anomalies_count": 69,
+    "surface_defects_count": 60
   },
   "manifest": {
     "edition_total_pdf_pages": 1578,
@@ -803,28 +803,7 @@
             "branches_found": 68,
             "first_num": 1,
             "last_num": 68,
-            "sequence_gaps": [
-              {
-                "prev": [
-                  28,
-                  27
-                ],
-                "curr": [
-                  28,
-                  8
-                ]
-              },
-              {
-                "prev": [
-                  28,
-                  8
-                ],
-                "curr": [
-                  29,
-                  29
-                ]
-              }
-            ]
+            "sequence_gaps": []
           },
           {
             "section_id": "qaida_02",
@@ -1249,8 +1228,8 @@
         "issues": []
       },
       "gate3_ngram_and_lexical_audit": {
-        "ngram_anomalies_count": 31,
-        "surface_defects_count": 59,
+        "ngram_anomalies_count": 30,
+        "surface_defects_count": 58,
         "ngram_anomalies": [
           {
             "pdf_page": 266,
@@ -1267,15 +1246,6 @@
             "kind": "stray_single_char",
             "word": "ب",
             "context": "لأنه مجزوم ب"
-          },
-          {
-            "pdf_page": 440,
-            "loc": "matn",
-            "kind": "ngram_confusion",
-            "word": "هذ",
-            "suggest": "هذا",
-            "gain": 10.95,
-            "context": "لولده أن هذ يدل على"
           },
           {
             "pdf_page": 474,
@@ -1502,12 +1472,6 @@
             "snippet": "وبهذا فسّره ابن قدامة كما في المغني ٦/ ٥٢٨، قال: «وقوله: إذا وافق الحق، يعني إذا أوصى بوصية يصح مثله"
           },
           {
-            "pdf_page": 81,
-            "loc": "fn:p81_7",
-            "type": "unbalanced_guillemets",
-            "snippet": "الذي في مسائل أحمد لابن هانىء ١/ ٢٣٠ رقم (١١٢٠): (وسئل عن طلاق الصبي؟ قال: إذا عقل، جاز طلاقه»."
-          },
-          {
             "pdf_page": 92,
             "loc": "fn:p92_2",
             "type": "unbalanced_guillemets",
@@ -1565,7 +1529,7 @@
             "pdf_page": 494,
             "loc": "section:qaida_37:matn",
             "type": "unbalanced_guillemets",
-            "snippet": "open=6, close=4"
+            "snippet": "open=6, close=5"
           },
           {
             "pdf_page": 514,
@@ -1839,7 +1803,6 @@
         57,
         67,
         71,
-        81,
         92,
         121,
         132,
@@ -1850,7 +1813,6 @@
         315,
         357,
         403,
-        440,
         458,
         474,
         494,
