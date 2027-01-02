@@ -1,18 +1,18 @@
 {
-  "batch": "batch_06",
-  "total_pages_processed": 300,
+  "batch": "batch_07",
+  "total_pages_processed": 350,
   "page_range": [
     1,
-    300
+    350
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 289
+    "vision_verified": 339
   },
-  "total_sections": 17,
-  "total_footnotes": 2890,
-  "cross_page_continuations_merged": 89,
+  "total_sections": 19,
+  "total_footnotes": 3450,
+  "cross_page_continuations_merged": 96,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -151,9 +151,25 @@
       {
         "section_id": "qaida_16",
         "title": "[ال]مسألة [السادسة عشرة]",
-        "branches_found": 25,
+        "branches_found": 56,
         "first_num": 1,
-        "last_num": 25,
+        "last_num": 56,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_17",
+        "title": "[ال]قاعدة [السابعة عشرة]",
+        "branches_found": 36,
+        "first_num": 1,
+        "last_num": 36,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_18",
+        "title": "[ال]قاعدة [الثامنة عشرة]",
+        "branches_found": 6,
+        "first_num": 1,
+        "last_num": 6,
         "sequence_gaps": []
       }
     ]
@@ -164,8 +180,8 @@
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 1,
-    "surface_defects_count": 10,
+    "ngram_anomalies_count": 2,
+    "surface_defects_count": 11,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -175,6 +191,13 @@
         "suggest": "الكلي",
         "gain": 3.22,
         "context": "إليه باللجام لكي تقف"
+      },
+      {
+        "pdf_page": 310,
+        "loc": "fn:p310_2",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "لأنه مجزوم ب"
       }
     ],
     "surface_defects": [
@@ -237,9 +260,15 @@
         "loc": "fn:p197_6",
         "type": "unbalanced_guillemets",
         "snippet": "قال ابن فارس : «الجيم والهاء واللام أصلان، أحدهما : خلاف العلم، والآخر : الخفة وخلاف الطمأنينة. انظر"
+      },
+      {
+        "pdf_page": 315,
+        "loc": "section:qaida_17:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=27, close=26"
       }
     ],
-    "pages_with_oov_tokens": 288
+    "pages_with_oov_tokens": 335
   },
   "visual_review_queue": [
     44,
@@ -252,7 +281,9 @@
     132,
     150,
     197,
-    266
+    266,
+    310,
+    315
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
