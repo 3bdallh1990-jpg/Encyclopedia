@@ -1,18 +1,18 @@
 {
-  "batch": "batch_14",
-  "total_pages_processed": 700,
+  "batch": "batch_15",
+  "total_pages_processed": 750,
   "page_range": [
     1,
-    700
+    750
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 689
+    "vision_verified": 739
   },
-  "total_sections": 52,
-  "total_footnotes": 6019,
-  "cross_page_continuations_merged": 195,
+  "total_sections": 56,
+  "total_footnotes": 6297,
+  "cross_page_continuations_merged": 205,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -310,17 +310,41 @@
         "first_num": 1,
         "last_num": 1,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_52",
+        "title": "القاعدة الثانية والخمسون",
+        "branches_found": 9,
+        "first_num": 1,
+        "last_num": 9,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_53",
+        "title": "القاعدة الثالثة والخمسون",
+        "branches_found": 7,
+        "first_num": 1,
+        "last_num": 7,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_54",
+        "title": "القاعدة الرابعة والخمسون: النكرة في سياق النفي تعم",
+        "branches_found": 2,
+        "first_num": 1,
+        "last_num": 2,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 86,
+    "quran_quotes_found": 90,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 23,
-    "surface_defects_count": 27,
+    "ngram_anomalies_count": 24,
+    "surface_defects_count": 31,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -486,6 +510,15 @@
         "kind": "stray_single_char",
         "word": "ب",
         "context": "المعبر عنه ب"
+      },
+      {
+        "pdf_page": 737,
+        "loc": "fn:p737_4",
+        "kind": "ngram_confusion",
+        "word": "كن",
+        "suggest": "كل",
+        "gain": 4.19,
+        "context": "الذكور بنات كن أو بنين"
       }
     ],
     "surface_defects": [
@@ -650,9 +683,33 @@
         "loc": "fn:p675_7",
         "type": "unbalanced_guillemets",
         "snippet": "ابن الرفعة: هو أحمد بن محمد بن علي الأنصاري البخاري المصري الشافعي اشتهر بابن الرفعة، ولقبه نجم الدي"
+      },
+      {
+        "pdf_page": 702,
+        "loc": "fn:p702_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "الواضح لابن عقيل: (٢/ل ٤٤ ـ ب).\nوانظر: المسودة: ص (٧٦).\nو «انظر: البحر المحيط: (٢/٤٥٥) قال: «وهذا من"
+      },
+      {
+        "pdf_page": 705,
+        "loc": "fn:p705_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "الخاص في اللغة: المنفرد، مأخوذ من خصصته بكذا، «إذا جعلته له دون غيره، واختص فلان بالأمر، إذا انفرد ب"
+      },
+      {
+        "pdf_page": 719,
+        "loc": "fn:p719_1",
+        "type": "unbalanced_guillemets",
+        "snippet": "في (ظ): «يجوز."
+      },
+      {
+        "pdf_page": 738,
+        "loc": "fn:p738_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "قال في المغني: (٦/ ٢١٦)، بعد تقرير استحباب الوقف على الأقارب قال: «إذا ثبت هذا فإنه في ظاهر كلام أحم"
       }
     ],
-    "pages_with_oov_tokens": 579
+    "pages_with_oov_tokens": 614
   },
   "visual_review_queue": [
     44,
@@ -691,7 +748,12 @@
     654,
     660,
     665,
-    675
+    675,
+    702,
+    705,
+    719,
+    737,
+    738
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
