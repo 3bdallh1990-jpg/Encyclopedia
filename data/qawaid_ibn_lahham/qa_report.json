@@ -1,18 +1,18 @@
 {
-  "batch": "batch_07",
-  "total_pages_processed": 350,
+  "batch": "batch_08",
+  "total_pages_processed": 400,
   "page_range": [
     1,
-    350
+    400
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 339
+    "vision_verified": 389
   },
-  "total_sections": 19,
-  "total_footnotes": 3450,
-  "cross_page_continuations_merged": 96,
+  "total_sections": 25,
+  "total_footnotes": 3945,
+  "cross_page_continuations_merged": 111,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -171,17 +171,41 @@
         "first_num": 1,
         "last_num": 6,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_21",
+        "title": "[الـ]قاعدة [الحادية والعشرون]",
+        "branches_found": 5,
+        "first_num": 1,
+        "last_num": 5,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_23",
+        "title": "[الـ]قاعدة [الثالثة والعشرون]",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_24",
+        "title": "[الـ]قاعدة [الرابعة والعشرون]",
+        "branches_found": 1,
+        "first_num": 1,
+        "last_num": 1,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 12,
+    "quran_quotes_found": 19,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 2,
-    "surface_defects_count": 11,
+    "surface_defects_count": 12,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -266,9 +290,15 @@
         "loc": "section:qaida_17:matn",
         "type": "unbalanced_guillemets",
         "snippet": "open=27, close=26"
+      },
+      {
+        "pdf_page": 357,
+        "loc": "section:qaida_20:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=15, close=14"
       }
     ],
-    "pages_with_oov_tokens": 335
+    "pages_with_oov_tokens": 380
   },
   "visual_review_queue": [
     44,
@@ -283,7 +313,8 @@
     197,
     266,
     310,
-    315
+    315,
+    357
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
