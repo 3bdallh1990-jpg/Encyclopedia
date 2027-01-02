@@ -1,13 +1,30 @@
 window.UNIFIED_SHARH_V2_MANIFEST = {
   "pipelineVersion": "2.0.0-track1-six-pillars",
-  "generatedAt": "2026-12-27T22:22:27.263925+00:00",
+  "generatedAt": "2027-01-02T14:12:16.237178+00:00",
   "completedParentIssues": 150,
   "totalParentIssues": 150,
   "activeParentIssues": 135,
-  "completedSubIssues": 576,
-  "totalSubIssues": 576,
-  "activeSubIssues": 491,
+  "completedSubIssues": 577,
+  "totalSubIssues": 577,
+  "activeSubIssues": 492,
   "mergedSubIssuesCount": 85,
+  "fullyMergedParents": [
+    52,
+    53,
+    59,
+    66,
+    68,
+    98,
+    99,
+    100,
+    101,
+    106,
+    107,
+    116,
+    120,
+    143,
+    144
+  ],
   "waves": [
     {
       "id": "wave1_muqaddimat_lugha",
@@ -20,7 +37,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 15,
       "completedSubIssues": 73,
       "activeSubIssues": 72,
-      "sizeBytes": 1524068
+      "sizeBytes": 1598591
     },
     {
       "id": "wave2_ahkam",
@@ -33,7 +50,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 17,
       "completedSubIssues": 62,
       "activeSubIssues": 62,
-      "sizeBytes": 1356523
+      "sizeBytes": 1372483
     },
     {
       "id": "wave3_adillah",
@@ -46,7 +63,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 20,
       "completedSubIssues": 92,
       "activeSubIssues": 73,
-      "sizeBytes": 1824704
+      "sizeBytes": 1846275
     },
     {
       "id": "wave4_amr_nahy_aam",
@@ -59,7 +76,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 28,
       "completedSubIssues": 109,
       "activeSubIssues": 88,
-      "sizeBytes": 2233551
+      "sizeBytes": 2259608
     },
     {
       "id": "wave5_dalalat_naskh",
@@ -72,7 +89,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 16,
       "completedSubIssues": 82,
       "activeSubIssues": 58,
-      "sizeBytes": 1588958
+      "sizeBytes": 1607855
     },
     {
       "id": "wave6_qiyas",
@@ -85,7 +102,7 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "activeIssues": 19,
       "completedSubIssues": 78,
       "activeSubIssues": 69,
-      "sizeBytes": 1518326
+      "sizeBytes": 1536210
     },
     {
       "id": "wave7_istidlal_ijtihad",
@@ -96,9 +113,9 @@ window.UNIFIED_SHARH_V2_MANIFEST = {
       "completedIssues": 22,
       "totalIssues": 22,
       "activeIssues": 20,
-      "completedSubIssues": 80,
-      "activeSubIssues": 69,
-      "sizeBytes": 1389639
+      "completedSubIssues": 81,
+      "activeSubIssues": 70,
+      "sizeBytes": 1422004
     }
   ]
 };

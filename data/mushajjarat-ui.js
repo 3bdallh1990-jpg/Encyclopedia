@@ -1,10 +1,10 @@
 /* ==========================================================================
  * أولاً: مشجّرات «مختصر التحرير» التفاعلية (Interactive Hierarchical Mindmaps)
- * نظام تشجير أصولي بصري تفاعلي مبني على التسلسل الصافي [1]–[810] والتبويب الحرفي:
- * - تفرّع هرمي واضح (متن مختصر التحرير -> الأقسام الـ 13 -> الفصول الـ 105 -> المسائل [1]–[810] مع 2,227 فرعاً)
+ * نظام تشجير أصولي بصري تفاعلي مبني على التسلسل الصافي [1]–[810] والتبويب الحرفي والدموجات الموحّدة:
+ * - تفرّع هرمي واضح (متن مختصر التحرير -> مقدمة مبادئ الأصول + الأقسام الـ 12 -> الفصول الـ 105 -> المجموعات الموحّدة والمسائل [1]–[810] مع 2,227 فرعاً)
  * - منحنيات بيزييه (SVG Cubic Bezier) ملونة حسب كل باب وفصل
  * - طيّ وتوسيع الفروع، تكبير وتصغير وتحريك سلس (Zoom & Pan + Pinch)، وبحث فوري داخل المشجرة
- * - ربط مباشر لكل مسألة بـ «الشرح الكبير على مختصر التحرير» و«الشروح التسعة» و«تطور المسائل الأصولية»
+ * - ربط مباشر لكل مسألة ومجموعة موحّدة بـ «الشرح الكبير على مختصر التحرير» و«الشروح التسعة» و«تطور المسائل الأصولية»
  * ========================================================================== */
 (function () {
   'use strict';
@@ -99,100 +99,252 @@
     return arCount(n, 'فرع', 'فرع واحد', 'فرعان', 'فروع', 'فرعاً');
   }
 
+  function fmtGroups(n) {
+    return arCount(n, 'مجموعة موحّدة', 'مجموعة موحّدة واحدة', 'مجموعتان موحّدتان', 'مجموعات موحّدة', 'مجموعة موحّدة');
+  }
+
+  function fmtAxes(n) {
+    return arCount(n, 'محور', 'محور واحد', 'محوران', 'محاور', 'محوراً');
+  }
+
+  function fmtUnits(n) {
+    return arCount(n, 'وحدة', 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة');
+  }
+
   function getBooksManifest() {
     const m = window.MUTAIRI_810_MANIFEST;
     return (m && Array.isArray(m.books)) ? m.books : [];
   }
 
+  function getIssueGroupsIndex() {
+    const raw = window.ISSUE_GROUPS_MAP;
+    const groups = (raw && Array.isArray(raw.groups))
+      ? raw.groups.filter(g => g && g.status === 'active' && Array.isArray(g.issue_numbers) && g.issue_numbers.length > 0)
+      : [];
+    const byIssue = new Map();
+    const byId = new Map();
+    for (const g of groups) {
+      byId.set(g.group_id, g);
+      for (const n of g.issue_numbers) {
+        byIssue.set(Number(n), g);
+      }
+    }
+    return { groups, byIssue, byId };
+  }
+
+  function countBookUnifiedStats(bookObj, groupsIdx) {
+    const chaps = Array.isArray(bookObj && bookObj.chapters) ? bookObj.chapters : [];
+    const seenGroups = new Set();
+    let unitCount = 0;
+    for (const ch of chaps) {
+      const seenInCh = new Set();
+      for (const iss of (ch.issues || [])) {
+        const num = Number(iss.issue_number);
+        const grp = groupsIdx.byIssue.get(num);
+        if (grp) {
+          seenGroups.add(grp.group_id);
+          if (!seenInCh.has(grp.group_id)) {
+            seenInCh.add(grp.group_id);
+            unitCount++;
+          }
+        } else {
+          unitCount++;
+        }
+      }
+    }
+    return { groupCount: seenGroups.size, unitCount };
+  }
+
   function getChapterDefs() {
     const books = getBooksManifest();
+    const groupsIdx = getIssueGroupsIndex();
     const totalIssues = books.reduce((s, b) => s + Number(b.issue_count || 0), 0) || 810;
     const totalChapters = books.reduce((s, b) => s + ((b.chapters && b.chapters.length) || 0), 0) || 105;
     const totalBranches = books.reduce((s, b) => s + (b.chapters || []).reduce((cs, ch) => cs + (ch.issues || []).reduce((is, x) => is + Number(x.sub_items_count || 0), 0), 0), 0);
+    const totalGroups = groupsIdx.groups.length;
 
     const BOOK_ORD_AR = [
       '', 'القسم الأول', 'القسم الثاني', 'القسم الثالث', 'القسم الرابع',
       'القسم الخامس', 'القسم السادس', 'القسم السابع', 'القسم الثامن',
-      'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر',
-      'القسم الثالث عشر'
+      'القسم التاسع', 'القسم العاشر', 'القسم الحادي عشر', 'القسم الثاني عشر'
     ];
+    let totalUnits = 0;
+    const bookDefs = [];
+
+    books.forEach((b, idx) => {
+      const bi = Number(b.book_index || idx + 1);
+      const isIntroBook = bi === 1 && String(b.book_or_bab || '').includes('مبادئ علم أصول الفقه');
+      const chCount = (b.chapters || []).length;
+      const issCount = Number(b.issue_count || 0);
+      const brCount = (b.chapters || []).reduce((cs, ch) => cs + (ch.issues || []).reduce((is, x) => is + Number(x.sub_items_count || 0), 0), 0);
+      const uStats = countBookUnifiedStats(b, groupsIdx);
+      totalUnits += uStats.unitCount;
+
+      const ordLabel = isIntroBook
+        ? 'مقدمة'
+        : (BOOK_ORD_AR[bi - 1] || `القسم ${bi - 1}`);
+      const displayTitle = isIntroBook
+        ? 'مقدمة (مبادئ علم أصول الفقه)'
+        : b.book_or_bab;
+      const pillLabel = isIntroBook
+        ? 'مقدمة (مبادئ علم أصول الفقه)'
+        : b.book_or_bab;
+      const subSummary = `${fmtChapters(chCount)} • ${fmtIssues(issCount)}` + (uStats.groupCount > 0 ? ` • ${fmtGroups(uStats.groupCount)}` : '');
+
+      bookDefs.push({
+        key: `book_${bi}`,
+        shortLabel: pillLabel,
+        num: ordLabel,
+        title: displayTitle,
+        subtitle: subSummary,
+        isIntroBook,
+        accent: SECTION_PALETTE[idx % SECTION_PALETTE.length],
+        bookIndex: bi,
+        bookObj: b,
+        issueCount: issCount,
+        chapterCount: chCount,
+        branchCount: brCount,
+        groupCount: uStats.groupCount,
+        unitCount: uStats.unitCount
+      });
+    });
+
     const defs = [{
       key: 'all',
       shortLabel: 'المشجرة الجامعة',
       num: 'المتن كاملاً',
       title: 'متن «مختصر التحرير» لابن النجار الفتوحي',
-      subtitle: 'المشجرة الأصولية الجامعة للأقسام الثلاثة عشر والفصول المئة والخمسة',
+      subtitle: 'المشجرة الأصولية الجامعة لمقدمة مبادئ الأصول والأقسام الاثني عشر والفصول المئة والخمسة (محدّثة بالدموجات الموحّدة)',
       accent: '#347E78',
       bookIndex: null,
       issueCount: totalIssues,
       chapterCount: totalChapters,
-      branchCount: totalBranches
-    }];
+      branchCount: totalBranches,
+      groupCount: totalGroups,
+      unitCount: totalUnits
+    }].concat(bookDefs);
 
-    books.forEach((b, idx) => {
-      const bi = Number(b.book_index || idx + 1);
-      const chCount = (b.chapters || []).length;
-      const brCount = (b.chapters || []).reduce((cs, ch) => cs + (ch.issues || []).reduce((is, x) => is + Number(x.sub_items_count || 0), 0), 0);
-      defs.push({
-        key: `book_${bi}`,
-        shortLabel: b.book_or_bab,
-        num: BOOK_ORD_AR[bi] || `القسم ${bi}`,
-        title: b.book_or_bab,
-        subtitle: fmtChapters(chCount),
-        accent: SECTION_PALETTE[idx % SECTION_PALETTE.length],
-        bookIndex: bi,
-        bookObj: b,
-        issueCount: Number(b.issue_count || 0),
-        chapterCount: chCount,
-        branchCount: brCount
-      });
-    });
     return defs;
   }
 
   function buildBookSectionNodes(bookObj, accentBase, baseBreadcrumb, baseLevel) {
     const chaps = Array.isArray(bookObj.chapters) ? bookObj.chapters : [];
     const bi = Number(bookObj.book_index || 1);
+    const groupsIdx = getIssueGroupsIndex();
+
     return chaps.map((ch, cIdx) => {
       const accent = chaps.length > 1
         ? SECTION_PALETTE[(bi + cIdx) % SECTION_PALETTE.length]
         : accentBase;
       const secBread = [...baseBreadcrumb, ch.chapter_or_fasl];
       const issues = Array.isArray(ch.issues) ? ch.issues : [];
-      const issueNodes = issues.map(iss => {
+      const issByNum = new Map(issues.map(x => [Number(x.issue_number), x]));
+      const renderedGroups = new Set();
+      const childNodes = [];
+      let chGroupCount = 0;
+
+      for (const iss of issues) {
         const num = Number(iss.issue_number);
-        const brCnt = Number(iss.sub_items_count || 0);
-        return {
-          id: `iss_${num}`,
-          type: 'issue',
-          level: baseLevel + 1,
-          accent,
-          issueId: num,
-          badge: '',
-          pageBadge: '',
-          title: iss.title || iss.mutairi_marginal_title || `مسألة`,
-          fullTitle: iss.title || '',
-          marginal: iss.mutairi_marginal_title || '',
-          branchCount: brCnt,
-          status: iss.sharh_status || 'complete',
-          matn: iss.mutairi_marginal_title ? `العنوان الجانبي: ${iss.mutairi_marginal_title}` : '',
-          breadcrumb: [...secBread, iss.title || 'مسألة'],
-          children: []
-        };
-      });
-      const brTotal = issueNodes.reduce((s, n) => s + (n.branchCount || 0), 0);
+        const grp = groupsIdx.byIssue.get(num);
+
+        if (grp) {
+          if (renderedGroups.has(grp.group_id)) continue;
+          renderedGroups.add(grp.group_id);
+          chGroupCount++;
+
+          const memberNumsInCh = (grp.issue_numbers || []).map(Number).filter(n => issByNum.has(n));
+          const axesList = Array.isArray(grp.axes) ? grp.axes : [];
+          const axisByIssue = new Map();
+          axesList.forEach(ax => {
+            (ax.issues || []).forEach(n => axisByIssue.set(Number(n), ax));
+          });
+
+          const groupBread = [...secBread, grp.title];
+          const memberNodes = memberNumsInCh.map(mNum => {
+            const mIss = issByNum.get(mNum);
+            const ax = axisByIssue.get(mNum);
+            const axLabel = ax ? `المحور ${ax.axis_index}: ${ax.title}` : '';
+            const mBread = ax ? [...groupBread, axLabel, mIss.title || `مسألة ${mNum}`] : [...groupBread, mIss.title || `مسألة ${mNum}`];
+            return {
+              id: `iss_${mNum}`,
+              type: 'issue',
+              level: baseLevel + 2,
+              accent,
+              issueId: mNum,
+              badge: `[${mNum}]`,
+              axisTag: ax ? `المحور ${ax.axis_index}` : '',
+              pageBadge: '',
+              title: mIss.title || mIss.mutairi_marginal_title || `مسألة ${mNum}`,
+              fullTitle: mIss.title || '',
+              marginal: mIss.mutairi_marginal_title || '',
+              branchCount: Number(mIss.sub_items_count || 0),
+              status: mIss.sharh_status || 'complete',
+              matn: axLabel
+                ? `${axLabel}${mIss.mutairi_marginal_title ? ` • العنوان الجانبي: ${mIss.mutairi_marginal_title}` : ''}`
+                : (mIss.mutairi_marginal_title ? `العنوان الجانبي: ${mIss.mutairi_marginal_title}` : ''),
+              breadcrumb: mBread,
+              children: []
+            };
+          });
+
+          const grpBranchTotal = memberNodes.reduce((s, n) => s + (n.branchCount || 0), 0);
+          childNodes.push({
+            id: `grp_${grp.group_id}`,
+            type: 'group',
+            level: baseLevel + 1,
+            accent,
+            issueId: String(grp.primary_key || grp.primary_issue || memberNumsInCh[0] || num),
+            groupId: grp.group_id,
+            badge: grp.display_range || `[${memberNumsInCh[0]}–${memberNumsInCh[memberNumsInCh.length - 1]}]`,
+            axesCount: axesList.length,
+            issueCount: memberNodes.length,
+            memberIssues: memberNumsInCh,
+            title: grp.short_title || grp.title,
+            fullTitle: grp.title,
+            marginal: grp.mutairi_marginal_title || '',
+            branchCount: grpBranchTotal,
+            status: 'complete',
+            matn: `مسألة موحّدة تضم ${fmtIssues(memberNodes.length)} في ${fmtAxes(axesList.length)} (${grp.display_range || ''}) — انقر (+) لاستعراض المسائل المدمجة`,
+            breadcrumb: groupBread,
+            children: memberNodes
+          });
+        } else {
+          const brCnt = Number(iss.sub_items_count || 0);
+          childNodes.push({
+            id: `iss_${num}`,
+            type: 'issue',
+            level: baseLevel + 1,
+            accent,
+            issueId: num,
+            badge: `[${num}]`,
+            pageBadge: '',
+            title: iss.title || iss.mutairi_marginal_title || `مسألة ${num}`,
+            fullTitle: iss.title || '',
+            marginal: iss.mutairi_marginal_title || '',
+            branchCount: brCnt,
+            status: iss.sharh_status || 'complete',
+            matn: iss.mutairi_marginal_title ? `العنوان الجانبي: ${iss.mutairi_marginal_title}` : '',
+            breadcrumb: [...secBread, iss.title || `مسألة ${num}`],
+            children: []
+          });
+        }
+      }
+
+      const brTotal = issues.reduce((s, x) => s + Number(x.sub_items_count || 0), 0);
       return {
         id: `sec_b${bi}_c${cIdx + 1}`,
         type: 'section',
         level: baseLevel,
         accent,
-        tag: '',
+        tag: chGroupCount > 0 ? `${fmtUnits(childNodes.length)} (${fmtGroups(chGroupCount)})` : '',
         title: ch.chapter_or_fasl,
-        issueCount: issueNodes.length,
+        issueCount: issues.length,
+        unitCount: childNodes.length,
+        groupCount: chGroupCount,
         branchCount: brTotal,
         chapterKey: `book_${bi}`,
         breadcrumb: secBread,
-        children: issueNodes
+        children: childNodes
       };
     });
   }
@@ -203,7 +355,8 @@
 
     if (def.key === 'all') {
       const chapNodes = defs.slice(1).map(bDef => {
-        const chapBread = [def.title, bDef.title];
+        const breadLabel = bDef.isIntroBook ? bDef.title : `${bDef.num}: ${bDef.title}`;
+        const chapBread = [def.title, breadLabel];
         const secNodes = buildBookSectionNodes(bDef.bookObj, bDef.accent, chapBread, 2);
         return {
           id: `chap_${bDef.key}`,
@@ -214,10 +367,13 @@
           title: bDef.title,
           shortLabel: bDef.shortLabel,
           subtitle: bDef.subtitle,
+          isIntroBook: bDef.isIntroBook,
           chapterKey: bDef.key,
           issueCount: bDef.issueCount,
           chapterCount: bDef.chapterCount,
           branchCount: bDef.branchCount,
+          groupCount: bDef.groupCount,
+          unitCount: bDef.unitCount,
           breadcrumb: chapBread,
           children: secNodes
         };
@@ -234,12 +390,15 @@
         chapterCount: def.chapterCount,
         issueCount: def.issueCount,
         branchCount: def.branchCount,
+        groupCount: def.groupCount,
+        unitCount: def.unitCount,
         breadcrumb: [def.title],
         children: chapNodes
       };
     }
 
-    const secNodes = buildBookSectionNodes(def.bookObj, def.accent, [def.title], 1);
+    const rootBreadLabel = def.isIntroBook ? def.title : `${def.num}: ${def.title}`;
+    const secNodes = buildBookSectionNodes(def.bookObj, def.accent, ['متن «مختصر التحرير»', rootBreadLabel], 1);
     return {
       id: `root_${def.key}`,
       type: 'root',
@@ -248,11 +407,14 @@
       kicker: def.num,
       title: def.title,
       subtitle: def.subtitle,
+      isIntroBook: def.isIntroBook,
       chapterKey: def.key,
       chapterCount: def.chapterCount,
       issueCount: def.issueCount,
       branchCount: def.branchCount,
-      breadcrumb: [def.title],
+      groupCount: def.groupCount,
+      unitCount: def.unitCount,
+      breadcrumb: ['متن «مختصر التحرير»', rootBreadLabel],
       children: secNodes
     };
   }
@@ -414,6 +576,7 @@
           ${node.subtitle ? `<div class="text-[11px] text-[var(--muted-foreground)] mt-1 leading-relaxed">${esc(node.subtitle)}</div>` : ''}
           <div class="mj-root-meta">
             ${node.chapterCount ? `<span class="mj-root-pill">${fmtChapters(node.chapterCount)}</span>` : ''}
+            ${node.groupCount ? `<span class="mj-root-pill">${fmtGroups(node.groupCount)}</span>` : ''}
             <span class="mj-root-pill">${fmtIssues(node.issueCount)}</span>
             ${node.branchCount ? `<span class="mj-root-pill">${fmtBranches(node.branchCount)}</span>` : ''}
           </div>
@@ -424,11 +587,12 @@
         <div class="mj-card mj-card--section${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
           <div class="mj-sec-head">
             <span class="mj-sec-tag">${esc(node.tag)}</span>
-            <span class="mj-sec-count">${fmtIssues(node.issueCount)}</span>
+            <span class="mj-sec-count">${fmtChapters(node.chapterCount)} • ${fmtIssues(node.issueCount)}</span>
           </div>
           <div class="mj-sec-title">${esc(node.shortLabel || node.title)}</div>
+          ${node.groupCount ? `<div class="text-[10px] font-semibold text-[var(--muted-foreground)] mt-1">${fmtUnits(node.unitCount)} (${fmtGroups(node.groupCount)})</div>` : ''}
           <div class="mj-node-links">
-            <button type="button" class="mj-mini-link" data-mj-focus-chapter="${esc(node.chapterKey)}" title="إفراد مشجرة هذا الباب">إفراد المشجرة ←</button>
+            <button type="button" class="mj-mini-link" data-mj-focus-chapter="${esc(node.chapterKey)}" title="إفراد مشجرة هذا القسم">إفراد المشجرة ←</button>
           </div>
         </div>
       `;
@@ -436,16 +600,34 @@
       cardHtml = `
         <div class="mj-card mj-card--section${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
           <div class="mj-sec-head">
-            <span class="mj-sec-tag">${esc(node.tag)}</span>
+            <span class="mj-sec-tag">${esc(node.tag || fmtUnits(node.unitCount || node.issueCount))}</span>
             <span class="mj-sec-count">${fmtIssues(node.issueCount)}</span>
           </div>
           <div class="mj-sec-title">${esc(node.title)}</div>
         </div>
       `;
+    } else if (node.type === 'group') {
+      const axBadge = node.axesCount ? `<span class="mj-sec-count">${fmtAxes(node.axesCount)} • ${fmtIssues(node.issueCount)}</span>` : `<span class="mj-sec-count">${fmtIssues(node.issueCount)}</span>`;
+      cardHtml = `
+        <div class="mj-card mj-card--issue mj-card--group${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
+          <div class="mj-issue-top">
+            <span class="mj-num-badge">موحّدة ${esc(node.badge)}</span>
+            ${axBadge}
+          </div>
+          <div class="mj-issue-title">${esc(node.title)}</div>
+          <div class="mj-node-links">
+            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${esc(node.issueId)}" title="فتح في الشرح الكبير على مختصر التحرير">الشرح الكبير ←</button>
+            <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${esc(node.issueId)}" title="فتح في الشروح التسعة">التسعة ←</button>
+            <button type="button" class="mj-mini-link" data-mj-jump-tatawwur="${esc(node.issueId)}" title="فتح في تطور المسائل">التطور ←</button>
+          </div>
+        </div>
+      `;
     } else {
-      const brBadge = node.branchCount
-        ? `<span class="mj-sec-count">${fmtBranches(node.branchCount)}</span>`
-        : (node.pageBadge ? `<span class="mj-sec-count">${esc(node.pageBadge)}</span>` : '');
+      const brBadge = node.axisTag
+        ? `<span class="mj-sec-count">${esc(node.axisTag)}</span>`
+        : (node.branchCount
+          ? `<span class="mj-sec-count">${fmtBranches(node.branchCount)}</span>`
+          : (node.pageBadge ? `<span class="mj-sec-count">${esc(node.pageBadge)}</span>` : ''));
       cardHtml = `
         <div class="mj-card mj-card--issue${clsExtra}" data-mj-node="${esc(node.id)}" style="${accentStyle}" role="button" tabindex="0">
           <div class="mj-issue-top">
@@ -454,9 +636,9 @@
           </div>
           <div class="mj-issue-title">${esc(node.title)}</div>
           <div class="mj-node-links">
-            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${node.issueId}" title="فتح في الشرح الكبير على مختصر التحرير">الشرح الكبير ←</button>
-            <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${node.issueId}" title="فتح في الشروح التسعة">التسعة ←</button>
-            <button type="button" class="mj-mini-link" data-mj-jump-tatawwur="${node.issueId}" title="فتح في تطور المسائل">التطور ←</button>
+            <button type="button" class="mj-mini-link" data-mj-jump-sharh="${esc(node.issueId)}" title="فتح في الشرح الكبير على مختصر التحرير">الشرح الكبير ←</button>
+            <button type="button" class="mj-mini-link mj-mini-link--shuruh" data-mj-jump-shuruh="${esc(node.issueId)}" title="فتح في الشروح التسعة">التسعة ←</button>
+            <button type="button" class="mj-mini-link" data-mj-jump-tatawwur="${esc(node.issueId)}" title="فتح في تطور المسائل">التطور ←</button>
           </div>
         </div>
       `;
@@ -673,11 +855,11 @@
     }
 
     const breadcrumbHtml = (node.breadcrumb || []).map((b, i) =>
-      `${i > 0 ? '<span class="opacity-45 mx-1">←</span>' : ''}<span>${esc(b)}</span>`
+      `${i > 0 ? '<span class="opacity-45 mx-1" aria-hidden="true">←</span>' : ''}<span>${esc(b)}</span>`
     ).join('');
 
     let actionsHtml = '';
-    if (node.type === 'issue' || node.type === 'sub') {
+    if (node.type === 'issue' || node.type === 'sub' || node.type === 'group') {
       actionsHtml = `
         <div class="flex items-center gap-2 flex-wrap">
           <button
@@ -703,15 +885,17 @@
           type="button"
           data-mj-focus-chapter="${esc(node.chapterKey)}"
           class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer"
-        >عرض مشجرة هذا الباب مفردةً ←</button>
+        >${node.isIntroBook ? 'عرض مشجرة المقدمة مفردةً ←' : 'عرض مشجرة هذا القسم مفردةً ←'}</button>
       `;
     } else if (node.type === 'section' && node.chapterKey) {
+      const secStats = `${fmtUnits(node.unitCount || node.issueCount)} • ${fmtIssues(node.issueCount)}` + (node.groupCount ? ` (${fmtGroups(node.groupCount)})` : '');
       actionsHtml = `
-        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">انقر على أي مسألة متفرعة للانتقال إلى الشرح الكبير على مختصر التحرير أو الشروح التسعة أو تطور المسائل</span>
+        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">${esc(secStats)} — انقر على أي وحدة أو مسألة متفرعة للانتقال إلى الشروح أو التطور</span>
       `;
     } else {
+      const rootStats = node.subtitle || 'اسحب اللوحة للتحريك • انقر (+) لتوسيع الفروع • انقر أي مسألة للمعاينة والانتقال';
       actionsHtml = `
-        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">اسحب اللوحة للتحريك • انقر (+) لتوسيع الفروع • انقر أي مسألة للمعاينة والانتقال</span>
+        <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">${esc(rootStats)}</span>
       `;
     }
 
@@ -722,7 +906,7 @@
     el.innerHTML = `
       <div class="mj-inspector-row">
         <div class="space-y-0.5 min-w-0 flex-1">
-          <div class="text-[11px] text-[var(--muted-foreground)] font-semibold leading-snug">${breadcrumbHtml}</div>
+          <nav aria-label="مسار التنقل في المشجرة" class="text-[11px] text-[var(--muted-foreground)] font-semibold leading-snug">${breadcrumbHtml}</nav>
           <div class="text-xs sm:text-sm font-extrabold text-[var(--foreground)] leading-snug">${esc(node.fullTitle || node.title)}</div>
         </div>
         ${actionsHtml}

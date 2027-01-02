@@ -377,9 +377,8 @@ def tex_inline(s: str, matn_text: str = "", highlight_matn_quotes: bool = False)
             before_raw = "".join(segs[max(0, idx - 2):idx])
             before_plain = DIAC_RE.sub("", before_raw).strip()
             is_non_matn = bool(NON_MATN_CUE_RE.search(before_plain))
-            is_matn_cue = (not is_non_matn) and bool(MATN_CUE_RE.search(before_plain))
             is_lemma = (not is_non_matn) and is_actual_matn_lemma(inner, norm_matn, matn_tokens)
-            if is_matn_cue or is_lemma:
+            if is_lemma:
                 out.append(r"\matnquote{" + _format_with_quran(seg, use_nb=False) + "}")
             else:
                 out.append(_format_with_quran(seg, use_nb=True))
@@ -1542,7 +1541,7 @@ def _render_six_pillars_tex(
         p1_title = "فكُّ العبارة وتحرير محل النزاع" if tahrir_paras else "فكُّ العبارة"
         out.append(next_elemh(p1_title))
 
-        show_fakk_subh = bool(tahrir_paras or agreed_adillah)
+        show_fakk_subh = bool(tahrir_paras)
         has_later_text_for_fns = bool(
             tahrir_paras or agreed_adillah or branches
             or aqwal_list or full_muatamad or active_adillah
@@ -1920,17 +1919,37 @@ def render_unified_group_810_tex(
         out.append(r"\begin{groupaxisbox}" + tex_inline(ax_hdr) + r"\end{groupaxisbox}")
 
         norm_ax_title = normalize_for_matn_match(ax_title)
-        for m_pos, m_num in enumerate(ax_issues):
+        grp_issue_set = set(members_by_num.keys())
+        visible_ax_issues = [
+            n for n in ax_issues
+            if not members_by_num[n].get("merged_inline_into_parent")
+        ]
+        for n in ax_issues:
+            if members_by_num[n].get("merged_inline_into_parent"):
+                rendered_nums.add(n)
+
+        for m_pos, m_num in enumerate(visible_ax_issues):
             rendered_nums.add(m_num)
             iss = members_by_num[m_num]
             m_title = str(iss.get("title") or "").strip()
             m_pg_tex = format_pages_tag_tex(iss.get("printed_pages") or [])
             classification = str(iss.get("issue_classification") or "").strip()
-            merged_with_title = str(iss.get("merged_with_title") or "").strip()
-            matn_raw = str(iss.get("matn_text") or "").strip()
+            merged_target = int(iss.get("merged_with_issue") or 0)
+            is_same_group_sibling = merged_target > 0 and merged_target in grp_issue_set
+            merged_with_title = "" if is_same_group_sibling else str(iss.get("merged_with_title") or "").strip()
+            inline_children = [
+                members_by_num[c_num]
+                for c_num in ax_issues
+                if members_by_num[c_num].get("merged_inline_into_parent")
+                and int(members_by_num[c_num].get("merged_with_issue") or 0) == m_num
+            ]
+            matn_parts = [str(iss.get("matn_text") or "").strip()] + [
+                str(ch_iss.get("matn_text") or "").strip() for ch_iss in inline_children
+            ]
+            matn_raw = "\n".join(p for p in matn_parts if p)
 
             norm_m_title = normalize_for_matn_match(m_title)
-            show_member_hdr = (len(ax_issues) > 1) or (norm_m_title and norm_m_title != norm_ax_title)
+            show_member_hdr = (len(visible_ax_issues) > 1) or (norm_m_title and norm_m_title != norm_ax_title)
             if show_member_hdr and m_title:
                 m_meta = (
                     r" {\fontsize{9.8pt}{14pt}\selectfont\textcolor{mutedgray}{" + m_pg_tex + r"}}"
@@ -2027,9 +2046,13 @@ def render_matn_intro_three_sections_tex(
     )
     fakk_1, fakk_2 = fakk_all[:split_fakk_idx], fakk_all[split_fakk_idx:]
 
-    sec1_q_idxs = {0, 1, 2, 3, 4, 5, 6, 7, 10}
-    quyud_1 = [q for idx, q in enumerate(quyud) if idx in sec1_q_idxs]
-    quyud_2 = [q for idx, q in enumerate(quyud) if idx not in sec1_q_idxs]
+    if any(isinstance(q, dict) and q.get("section") in (1, 2) for q in quyud):
+        quyud_1 = [q for q in quyud if isinstance(q, dict) and q.get("section") != 2]
+        quyud_2 = [q for q in quyud if isinstance(q, dict) and q.get("section") == 2]
+    else:
+        sec1_q_idxs = {0, 1, 2, 3, 4, 5, 6, 7, 10}
+        quyud_1 = [q for idx, q in enumerate(quyud) if idx in sec1_q_idxs]
+        quyud_2 = [q for idx, q in enumerate(quyud) if idx not in sec1_q_idxs]
 
     structured_branches = el.get("branches")
     if isinstance(structured_branches, list) and structured_branches:

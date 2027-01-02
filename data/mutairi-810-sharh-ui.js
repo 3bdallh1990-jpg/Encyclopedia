@@ -548,22 +548,22 @@
     if (meta.kind === 'intro') {
       return `
         <div class="space-y-3">
-          <section class="sharh-book-intro-card space-y-3" aria-label="المقدمة">
+          <section class="sharh-book-intro-card space-y-3" aria-label="أقسام شرح مقدمة المتن الثلاثة">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-extrabold">المقدمة</span>
               <h4 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">أقسام شرح مقدمة المتن الثلاثة</h4>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1">
-                <div class="font-extrabold text-[var(--primary)]">أ. البسملة والحمدلة وما يتعلق بهما</div>
+              <button type="button" onclick="const el=document.getElementById('intro-sec-1');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" class="text-right p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+                <div class="font-extrabold text-[var(--primary)]">١. البسملة والحمدلة ↓</div>
                 <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">الاستفتاح بالبسملة والدعاء، والحمد والشكر، والصلاة والسلام على النبي ﷺ وآله وصحبه، وأما بعد.</p>
-              </div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1">
-                <div class="font-extrabold text-[var(--primary)]">ب. مختصر التحرير واصطلاحه</div>
+              </button>
+              <button type="button" onclick="const el=document.getElementById('intro-sec-2');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" class="text-right p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+                <div class="font-extrabold text-[var(--primary)]">٢. مختصر التحرير ومصطلحاته ↓</div>
                 <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">التعريف بأصل المختصر ومنهج الانتقاء، وضبط اصطلاح «في وجه» و«في/على قول»، ومقصد الاختصار والدعاء.</p>
-              </div>
+              </button>
               <button type="button" onclick="window.openMutairi810Issue('1')" class="text-right p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
-                <div class="font-extrabold text-[var(--primary)]">ج. تعريف أصول الفقه ←</div>
+                <div class="font-extrabold text-[var(--primary)]">٣. مقدمة وتعريف أصول الفقه ←</div>
                 <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">موضوع العلم، وتعريف «الأصل» و«الفقه» و«أصول الفقه» لقباً و«الأصولي»، وغايته وحكم تعلّمه واستمداده.</p>
               </button>
             </div>
@@ -764,20 +764,32 @@
         </div>
       `;
 
+      const grpIssueSet = new Set((grp.issue_numbers || []).map(Number));
       const visibleAxes = curAx === 'all' ? grp.axes : grp.axes.filter(ax => Number(ax.axis_index) === curAx);
       const axesHtml = visibleAxes.map(ax => {
-        const membersHtml = (ax.issues || []).map(num => {
+        const axIssueNums = (ax.issues || []).filter(num => {
+          const mRec = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[String(num)];
+          return Boolean(mRec && !mRec.merged_inline_into_parent);
+        });
+        const membersHtml = axIssueNums.map(num => {
           const mRec = window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[String(num)];
           if (!mRec) return '';
+          const mergedTargetNum = Number(mRec.merged_with_issue || 0);
+          const isSameGroupSibling = mergedTargetNum > 0 && grpIssueSet.has(mergedTargetNum);
+          const inlineMergedChildren = (ax.issues || [])
+            .map(cid => window.MUTAIRI_810_DATA && window.MUTAIRI_810_DATA[String(cid)])
+            .filter(cRec => cRec && cRec.merged_inline_into_parent && Number(cRec.merged_with_issue) === Number(num));
+          const baseMatn = mRec.matn_text || mRec.text || (mRec.elements && mRec.elements.fakk_wa_surah && mRec.elements.fakk_wa_surah.matn) || '';
+          const combinedMatn = [baseMatn].concat(inlineMergedChildren.map(c => c.matn_text || '')).map(s => String(s || '').trim()).filter(Boolean).join('\n');
           const unitForRenderer = {
             id: `[${num}]`,
             issue_number: num,
             section_kind: 'issue',
             issue_classification: mRec.issue_classification || null,
-            merged_with_issue: mRec.merged_with_issue || null,
-            merged_with_title: mRec.merged_with_title || null,
-            merged_direction: mRec.merged_direction || null,
-            matn: mRec.matn_text || mRec.text || (mRec.elements && mRec.elements.fakk_wa_surah && mRec.elements.fakk_wa_surah.matn) || '',
+            merged_with_issue: isSameGroupSibling ? null : (mRec.merged_with_issue || null),
+            merged_with_title: isSameGroupSibling ? null : (mRec.merged_with_title || null),
+            merged_direction: isSameGroupSibling ? null : (mRec.merged_direction || null),
+            matn: combinedMatn,
             elements: mRec.elements || {},
             documentation: mRec.documentation || { citations: [] },
             footnotes: mRec.footnotes || [],
@@ -814,6 +826,102 @@
       }).join('');
 
       bodyHtml = axisFilterBar + axesHtml;
+    } else if (meta.kind === 'intro') {
+      const partsList = Array.isArray(loaded.parts) ? loaded.parts : [];
+      const elAll = loaded.elements || {};
+      const fwsAll = elAll.fakk_wa_surah || {};
+      const fakkParas = String(fwsAll.fakk_al_ibarah || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+      let splitIdx = fakkParas.findIndex(p => p.includes('«فَهَذَا»') || p.includes('«فهذا»'));
+      if (splitIdx < 0) splitIdx = Math.min(15, fakkParas.length);
+      const matnSec1 = (partsList[0] && partsList[0].text) ? String(partsList[0].text).trim() : '';
+      const matnSec2 = partsList.slice(1).map(p => String(p.text || '').trim()).filter(Boolean).join('\n');
+      const allQuyud = Array.isArray(elAll.quyud_wa_shurut) ? elAll.quyud_wa_shurut : [];
+      const quyudSec1 = allQuyud.filter(x => x && x.section !== 2);
+      const quyudSec2 = allQuyud.filter(x => x && x.section === 2);
+
+      const unitSec1 = {
+        id: 'مقدمة المتن — القسم الأول',
+        issue_number: null,
+        section_kind: 'intro',
+        issue_classification: 'dispute_branched',
+        matn: matnSec1,
+        elements: {
+          fakk_wa_surah: { matn: matnSec1, fakk_al_ibarah: fakkParas.slice(0, splitIdx).join('\n\n'), tahrir_mahall_al_niza: '', amthilah: [] },
+          branches: Array.isArray(elAll.branches) ? elAll.branches : [],
+          aqwal_al_ulama: { muatamad: '', aqwal: [] },
+          adillah_wa_munaqashah: [],
+          sabab_al_khilaf: { found_in_sources: false, summary: '', reasons: [] },
+          thamarat_al_khilaf: { summary: '', fruits: [] },
+          quyud_wa_shurut: quyudSec1
+        },
+        documentation: loaded.documentation || { citations: [] },
+        footnotes: loaded.footnotes || []
+      };
+      const unitSec2 = {
+        id: 'مقدمة المتن — القسم الثاني',
+        issue_number: null,
+        section_kind: 'intro',
+        issue_classification: 'fakk_only',
+        matn: matnSec2,
+        elements: {
+          fakk_wa_surah: { matn: matnSec2, fakk_al_ibarah: fakkParas.slice(splitIdx).join('\n\n'), tahrir_mahall_al_niza: '', amthilah: [] },
+          aqwal_al_ulama: { muatamad: '', aqwal: [] },
+          adillah_wa_munaqashah: [],
+          sabab_al_khilaf: { found_in_sources: false, summary: '', reasons: [] },
+          thamarat_al_khilaf: { summary: '', fruits: [] },
+          quyud_wa_shurut: quyudSec2
+        },
+        documentation: { citations: [] },
+        footnotes: loaded.footnotes || []
+      };
+
+      const renderBody = (u) => (typeof window.renderSixPillarsUnifiedBody === 'function')
+        ? window.renderSixPillarsUnifiedBody(u, q, false)
+        : `<div class="p-4 text-xs">جارٍ تهيئة عارض الشرح...</div>`;
+
+      bodyHtml = `
+        <section id="intro-sec-1" class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/35 p-3.5 sm:p-5 space-y-4 scroll-mt-24">
+          <div class="flex items-center gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">القسم الأول</span>
+            <h4 class="text-sm sm:text-lg font-extrabold text-[var(--foreground)] m-0">البسملة والحمدلة وما يتعلق بهما</h4>
+          </div>
+          ${renderBody(unitSec1)}
+        </section>
+
+        <section id="intro-sec-2" class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/35 p-3.5 sm:p-5 space-y-4 scroll-mt-24">
+          <div class="flex items-center gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">القسم الثاني</span>
+            <h4 class="text-sm sm:text-lg font-extrabold text-[var(--foreground)] m-0">مختصر التحرير ومصطلحاته</h4>
+          </div>
+          ${renderBody(unitSec2)}
+        </section>
+
+        <section id="intro-sec-3" class="rounded-xl border border-[var(--card-border)] bg-[var(--content)]/35 p-3.5 sm:p-5 space-y-3.5 scroll-mt-24">
+          <div class="flex items-center justify-between gap-2 flex-wrap border-b border-[var(--card-border)] pb-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">القسم الثالث</span>
+              <h4 class="text-sm sm:text-lg font-extrabold text-[var(--foreground)] m-0">مقدمة وتعريف أصول الفقه</h4>
+            </div>
+            <button type="button" onclick="window.openMutairi810Book(1)" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer">فتح القسم كاملاً ←</button>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] prose-ar m-0 leading-relaxed">
+            يتناول هذا القسم المبادئ التأسيسية لعلم أصول الفقه (١٢ مسألة مستقلة مرتّبة في ثلاث وحدات متكاملة): موضوع العلم، وتعريف «الأصل» و«الفقه» و«أصول الفقه» لقباً و«الأصولي»، ثم غاية العلم وحكم تعلّمه واستمداده.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <button type="button" onclick="window.openMutairi810Issue('1')" class="text-right p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+              <div class="font-extrabold text-[var(--primary)]">١. موضوع العلم وتعريف أصول الفقه والأصولي ←</div>
+              <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">موضوع كل علم وموضوع الأصول، وتعريف الأصل والفقه والفقيه وأصول الفقه لقباً والأصولي.</p>
+            </button>
+            <button type="button" onclick="window.openMutairi810Issue('10')" class="text-right p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+              <div class="font-extrabold text-[var(--primary)]">٢. غاية أصول الفقه وحكم تعلّمه ←</div>
+              <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">معرفة أحكام الله والعمل بها، وحكم تعلّمه فرض كفاية، وأولوية تقديمه على الفقه.</p>
+            </button>
+            <button type="button" onclick="window.openMutairi810Issue('12')" class="text-right p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1">
+              <div class="font-extrabold text-[var(--primary)]">٣. استمداد علم أصول الفقه ←</div>
+              <p class="m-0 text-[var(--muted-foreground)] leading-relaxed">استمداده من أصول الدين، واللغة العربية، وتصوّر الأحكام الشرعية.</p>
+            </button>
+          </div>
+        </section>`;
     } else if (loaded.sharh_status === 'pending_sharh') {
       const matn = String(loaded.matn_text || '').trim();
       const formattedPendingMatn = (typeof window.renderFormattedMatnHtml === 'function')

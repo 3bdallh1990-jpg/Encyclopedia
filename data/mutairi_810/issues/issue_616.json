@@ -44,7 +44,7 @@
     },
     "adillah_wa_munaqashah": [
       {
-        "opinion_label": "القول الأول",
+        "opinion_label": "أدلة القول الأول",
         "proofs": [
           {
             "proof_title": "ثبوت الحكم تعبداً وتفرّع العلة على حكم الأصل",
@@ -55,7 +55,7 @@
         ]
       },
       {
-        "opinion_label": "القول الثاني",
+        "opinion_label": "أدلة القول الثاني",
         "proofs": [
           {
             "proof_title": "تساوي الأصل والفرع في سبب التشريع",

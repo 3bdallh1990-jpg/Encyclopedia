@@ -51,7 +51,7 @@
     },
     "adillah_wa_munaqashah": [
       {
-        "opinion_label": "القول الأول",
+        "opinion_label": "أدلة القول الأول",
         "proofs": [
           {
             "proof_title": "تعارض وجهي التخفيف عن النسخ وظاهر إطلاق الخطاب",
@@ -62,7 +62,7 @@
         ]
       },
       {
-        "opinion_label": "القول الثاني",
+        "opinion_label": "أدلة القول الثاني",
         "proofs": [
           {
             "proof_title": "العمل بتحقيق المناط وربط الحكم بسببه",
@@ -73,7 +73,7 @@
         ]
       },
       {
-        "opinion_label": "القول الثالث",
+        "opinion_label": "أدلة القول الثالث",
         "proofs": [
           {
             "proof_title": "وجوب إبقاء الخطاب المطلق على إطلاقه",
