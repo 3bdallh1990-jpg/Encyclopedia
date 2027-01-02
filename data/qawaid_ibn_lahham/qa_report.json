@@ -1,18 +1,18 @@
 {
-  "batch": "batch_13",
-  "total_pages_processed": 650,
+  "batch": "batch_14",
+  "total_pages_processed": 700,
   "page_range": [
     1,
-    650
+    700
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 639
+    "vision_verified": 689
   },
-  "total_sections": 48,
-  "total_footnotes": 5705,
-  "cross_page_continuations_merged": 176,
+  "total_sections": 52,
+  "total_footnotes": 6019,
+  "cross_page_continuations_merged": 195,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -282,21 +282,45 @@
       {
         "section_id": "qaida_47",
         "title": "القاعدة السابعة والأربعون",
-        "branches_found": 2,
+        "branches_found": 7,
         "first_num": 1,
-        "last_num": 2,
+        "last_num": 7,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_48",
+        "title": "القاعدة الثامنة والأربعون",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_49",
+        "title": "القاعدة التاسعة والأربعون",
+        "branches_found": 5,
+        "first_num": 1,
+        "last_num": 5,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_50",
+        "title": "القاعدة الخمسون",
+        "branches_found": 1,
+        "first_num": 1,
+        "last_num": 1,
         "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 84,
+    "quran_quotes_found": 86,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 18,
-    "surface_defects_count": 25,
+    "ngram_anomalies_count": 23,
+    "surface_defects_count": 27,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -427,6 +451,41 @@
         "kind": "stray_single_char",
         "word": "ن",
         "context": "م ي ن"
+      },
+      {
+        "pdf_page": 654,
+        "loc": "fn:p654_7",
+        "kind": "stray_single_char",
+        "word": "س",
+        "context": "س ك ظ"
+      },
+      {
+        "pdf_page": 654,
+        "loc": "fn:p654_7",
+        "kind": "stray_single_char",
+        "word": "ك",
+        "context": "س ك ظ"
+      },
+      {
+        "pdf_page": 654,
+        "loc": "fn:p654_7",
+        "kind": "stray_single_char",
+        "word": "ظ",
+        "context": "س ك ظ"
+      },
+      {
+        "pdf_page": 660,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المعبر عنه ب"
+      },
+      {
+        "pdf_page": 660,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المعبر عنه ب"
       }
     ],
     "surface_defects": [
@@ -579,9 +638,21 @@
         "loc": "fn:p616_1",
         "type": "unbalanced_guillemets",
         "snippet": "الذي اختاره أبو الحسين في كتابه المعتمد: (١/١٦١) في هذه المسألة هو قول الوقف حيث قال في آخر المسألة:"
+      },
+      {
+        "pdf_page": 665,
+        "loc": "fn:p665_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "ذكر علماء المذهب: «أن من كان له شهوة ويخاف على نفسه الوقوع في المحظور فإنه يلزمه النكاح، لأنه يجب عل"
+      },
+      {
+        "pdf_page": 675,
+        "loc": "fn:p675_7",
+        "type": "unbalanced_guillemets",
+        "snippet": "ابن الرفعة: هو أحمد بن محمد بن علي الأنصاري البخاري المصري الشافعي اشتهر بابن الرفعة، ولقبه نجم الدي"
       }
     ],
-    "pages_with_oov_tokens": 548
+    "pages_with_oov_tokens": 579
   },
   "visual_review_queue": [
     44,
@@ -616,7 +687,11 @@
     614,
     616,
     623,
-    635
+    635,
+    654,
+    660,
+    665,
+    675
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
