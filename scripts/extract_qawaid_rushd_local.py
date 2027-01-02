@@ -535,7 +535,18 @@ def build_and_audit_book(
 
         # Check stray unconverted (١) or (1) inside matn (skip backmatter/study index tables)
         if sec_type not in ("index", "intro_index"):
-            stray_parens = re.findall(r"\(\s*[٠-٩0-9]{1,2}\s*\)", matn)
+            max_page_fn = max(
+                (int(fn["num"]) for fn in page_fns if 0 < int(fn["num"]) < 900),
+                default=0,
+            )
+            stray_parens = []
+            for m_sp in re.finditer(r"\(\s*([٠-٩0-9]{1,2})\s*\)", matn):
+                val = int(m_sp.group(1).translate(DIGIT_TO_ASCII))
+                before = matn[max(0, m_sp.start() - 18) : m_sp.start()]
+                if re.search(r"[:：]\s*$|(?:رقم|نمرة|سنة|بـ|الورقة|ورقة|صفحة|لوحة|اللوحة|قاعدة|عدد)\s*$", before):
+                    continue
+                if max_page_fn > 0 and 1 <= val <= max_page_fn:
+                    stray_parens.append(m_sp.group(0))
             if stray_parens:
                 unconverted_markers.append(
                     {"pdf_page": p["pdf_page"], "printed_page": printed_p, "markers": stray_parens}

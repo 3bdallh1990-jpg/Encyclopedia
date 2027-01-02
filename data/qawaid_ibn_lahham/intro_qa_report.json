@@ -1,18 +1,18 @@
 {
-  "batch": "pages_1_45",
+  "batch": "pages_1_90",
   "book_part": "study_intro",
-  "total_pages_processed": 45,
+  "total_pages_processed": 90,
   "page_range": [
     1,
-    45
+    90
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
-    "vision_verified": 45
+    "vision_verified": 90
   },
-  "total_sections": 4,
-  "total_footnotes": 60,
-  "cross_page_continuations_merged": 1,
+  "total_sections": 7,
+  "total_footnotes": 163,
+  "cross_page_continuations_merged": 2,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -92,9 +92,9 @@
       {
         "section_id": "intro_04",
         "title": "الفصل الأول — المبحث الأول: عصر المؤلف",
-        "branches_found": 7,
+        "branches_found": 15,
         "first_num": 1,
-        "last_num": 4,
+        "last_num": 8,
         "sequence_gaps": [
           {
             "prev": [
@@ -105,8 +105,65 @@
               38,
               1
             ]
+          },
+          {
+            "prev": [
+              39,
+              4
+            ],
+            "curr": [
+              46,
+              1
+            ]
           }
         ]
+      },
+      {
+        "section_id": "intro_05",
+        "title": "الفصل الأول — المبحث الثاني: حياة المؤلف",
+        "branches_found": 21,
+        "first_num": 1,
+        "last_num": 4,
+        "sequence_gaps": [
+          {
+            "prev": [
+              56,
+              5
+            ],
+            "curr": [
+              57,
+              1
+            ]
+          },
+          {
+            "prev": [
+              58,
+              2
+            ],
+            "curr": [
+              59,
+              1
+            ]
+          },
+          {
+            "prev": [
+              63,
+              10
+            ],
+            "curr": [
+              64,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "intro_06",
+        "title": "الفصل الثاني — المبحث الأول: وصف مخطوطات الكتاب، وبيان أماكنها",
+        "branches_found": 8,
+        "first_num": 1,
+        "last_num": 8,
+        "sequence_gaps": []
       }
     ]
   },
@@ -116,7 +173,7 @@
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 7,
+    "ngram_anomalies_count": 20,
     "surface_defects_count": 1,
     "ngram_anomalies": [
       {
@@ -169,6 +226,97 @@
         "kind": "stray_single_char",
         "word": "د",
         "context": "د التفسير وعلوم"
+      },
+      {
+        "pdf_page": 66,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "وقام بتحقيقه د"
+      },
+      {
+        "pdf_page": 79,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "رمزنا لها ب"
+      },
+      {
+        "pdf_page": 79,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "رمزنا لها ب"
+      },
+      {
+        "pdf_page": 79,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "رمزنا لها ب"
+      },
+      {
+        "pdf_page": 79,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "رمزنا لها ب"
+      },
+      {
+        "pdf_page": 79,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "رمزنا لها ب"
+      },
+      {
+        "pdf_page": 79,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 81,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "وفاة المؤلف ب"
+      },
+      {
+        "pdf_page": 82,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 84,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 87,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 89,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "ب وكتب على"
+      },
+      {
+        "pdf_page": 90,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "د أما على"
       }
     ],
     "surface_defects": [
@@ -180,14 +328,22 @@
         "snippet": "٣٣٨١\nE-MAIL: alrushd@suhuf.net.sa\nwww.alr"
       }
     ],
-    "pages_with_oov_tokens": 40
+    "pages_with_oov_tokens": 83
   },
   "visual_review_queue": [
     2,
     8,
     31,
     32,
-    43
+    43,
+    66,
+    79,
+    81,
+    82,
+    84,
+    87,
+    89,
+    90
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
