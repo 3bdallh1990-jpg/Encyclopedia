@@ -416,11 +416,14 @@ def build_and_audit_book(
     pages: list[dict[str, Any]],
     source_title: str,
     batch_label: str | None = None,
+    part: str = "main",
 ) -> tuple[dict[str, Any], str, dict[str, Any]]:
     """
-    يدمج الحواشي الممتدة عبر الصفحات، ويربط [[fn:p{page}_{N}]]،
+    يدمج الحواشي الممتدة عبر الصفحات، ويربط [[fn:p{page}_{N}]] (أو [[fn:intro_p{page}_{N}]] لمقدمة التحقيق)،
     ويشغّل بوابات التدقيق الأربع (تطابق الحواشي + القرآن الكريم + N-gram/المعجم + تسلسل الصفحات والفروع).
     """
+    is_study_intro = part == "study_intro"
+    fn_prefix = "intro_p" if is_study_intro else "p"
     pages = sorted(copy.deepcopy(pages), key=lambda x: int(x["pdf_page"]))
 
     # --- الخطوة أ: دمج الحواشي الممتدة عبر الصفحات (=) ---
@@ -461,57 +464,77 @@ def build_and_audit_book(
 
     # --- الخطوة ب: تجميع الأقسام والقواعد وربط الحواشي التفاعلية ---
     sections: list[dict[str, Any]] = []
-    current_section: dict[str, Any] = {
-        "id": "intro",
-        "type": "intro_author",
-        "number": 0,
-        "title": "مقدمة المؤلف",
-        "printed_pages": [],
-        "paragraphs": [],
-        "footnotes": {},
-    }
+    intro_sec_counter = 0
+    if is_study_intro:
+        current_section: dict[str, Any] | None = None
+    else:
+        current_section = {
+            "id": "intro",
+            "book_part": "main_text",
+            "type": "intro_author",
+            "number": 0,
+            "title": "مقدمة المؤلف",
+            "printed_pages": [],
+            "paragraphs": [],
+            "footnotes": {},
+        }
 
     footnote_mismatches: list[dict[str, Any]] = []
     unconverted_markers: list[dict[str, Any]] = []
     total_footnotes = 0
 
     for p in pages:
-        sec_type = p.get("section_type", "qaida")
+        sec_type = p.get("section_type", "intro_editor" if is_study_intro else "qaida")
         if sec_type == "front_matter":
             continue
 
         printed_p = p.get("printed_page") or p["pdf_page"]
 
-        if p.get("starts_new_qaida") or (
-            sec_type == "fawaid" and current_section["type"] != "fawaid"
-        ):
-            if current_section["paragraphs"]:
+        should_start_new = (
+            current_section is None
+            or p.get("starts_new_qaida")
+            or (not is_study_intro and sec_type == "fawaid" and current_section["type"] != "fawaid")
+        )
+        if should_start_new:
+            if current_section is not None and current_section["paragraphs"]:
                 sections.append(current_section)
             q_num = p.get("new_qaida_number")
-            q_title = p.get("new_qaida_title") or (
-                f"القاعدة {q_num}"
-                if q_num
-                else ("الفوائد الملحقة بآخر القواعد" if sec_type == "fawaid" else "قسم")
-            )
-            sec_id = f"qaida_{q_num:02d}" if q_num else f"{sec_type}_{printed_p}"
+            if is_study_intro:
+                intro_sec_counter += 1
+                num_val = int(q_num) if q_num is not None else intro_sec_counter
+                sec_id = f"intro_{num_val:02d}"
+                q_title = p.get("new_qaida_title") or f"مبحث الدراسة {num_val}"
+                bpart = "study_intro"
+                sec_num = num_val
+            else:
+                q_title = p.get("new_qaida_title") or (
+                    f"القاعدة {q_num}"
+                    if q_num
+                    else ("الفوائد الملحقة بآخر القواعد" if sec_type == "fawaid" else "قسم")
+                )
+                sec_id = f"qaida_{q_num:02d}" if q_num else f"{sec_type}_{printed_p}"
+                bpart = "general_indices" if sec_type == "index" else "main_text"
+                sec_num = q_num
             current_section = {
                 "id": sec_id,
+                "book_part": bpart,
                 "type": sec_type,
-                "number": q_num,
+                "number": sec_num,
                 "title": q_title,
                 "printed_pages": [],
                 "paragraphs": [],
                 "footnotes": {},
             }
 
+        assert current_section is not None
         if printed_p not in current_section["printed_pages"]:
             current_section["printed_pages"].append(printed_p)
 
         matn = p.get("matn_text", "").strip()
         page_fns = p.get("footnotes", [])
 
-        # Check stray unconverted (١) or (1) inside matn (skip backmatter index tables)
-        if sec_type != "index":
+        # Check stray unconverted (١) or (1) inside matn (skip backmatter/study index tables)
+        if sec_type not in ("index", "intro_index"):
             stray_parens = re.findall(r"\(\s*[٠-٩0-9]{1,2}\s*\)", matn)
             if stray_parens:
                 unconverted_markers.append(
@@ -521,7 +544,7 @@ def build_and_audit_book(
         fn_map_on_page: dict[int, str] = {}
         for fn in page_fns:
             n = int(fn["num"])
-            gid = f"p{printed_p}_{n}"
+            gid = f"{fn_prefix}{printed_p}_{n}"
             fn_map_on_page[n] = gid
             current_section["footnotes"][gid] = {
                 "id": gid,
@@ -536,7 +559,7 @@ def build_and_audit_book(
         def replace_marker(match: re.Match) -> str:
             n = int(match.group(1))
             referenced_nums.add(n)
-            gid = fn_map_on_page.get(n, f"p{printed_p}_{n}_MISSING")
+            gid = fn_map_on_page.get(n, f"{fn_prefix}{printed_p}_{n}_MISSING")
             return f"[[fn:{gid}]]"
 
         linked_matn = re.sub(r"\[\[fn:(\d+)\]\]", replace_marker, matn)
@@ -563,7 +586,7 @@ def build_and_audit_book(
                 }
             )
 
-    if current_section["paragraphs"]:
+    if current_section is not None and current_section["paragraphs"]:
         sections.append(current_section)
 
     # --- الخطوة ج: تشغيل بوابات التدقيق الصارمة من المستودع ---
@@ -579,7 +602,7 @@ def build_and_audit_book(
     branch_sequence_checks: list[dict[str, Any]] = []
 
     for sec in sections:
-        is_index_sec = sec.get("type") == "index"
+        is_index_sec = sec.get("type") in ("index", "intro_index")
         # Track numbered branches (`١ - ...`, `٣٤ - ...`, ...) inside each Qaida
         if not is_index_sec:
             branch_nums: list[tuple[int, int]] = []
@@ -730,16 +753,29 @@ def build_and_audit_book(
 
     book_json = {
         "meta": {
-            "title": "القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية",
+            "title": (
+                "مقدمة التحقيق وقسم الدراسة — القواعد والفوائد الأصولية لابن اللحام"
+                if is_study_intro
+                else "القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية"
+            ),
+            "book_part": "study_intro" if is_study_intro else "main_and_indices",
             "author": "أبو الحسن علاء الدين علي بن محمد بن عباس البعلي الحنبلي المعروف بابن اللحام (ت 803هـ)",
             "edition": "مكتبة الرشد – الرياض، الطبعة الأولى، 1423هـ / 2002م",
-            "editors": "د. عايض بن عبد الله الشهراني (ق1–ق37)، وناصر بن عثمان الغامدي (ق38–آخر الكتاب)",
+            "editors": (
+                "د. عايض بن عبد الله بن عبد العزيز آل عزيز الشهراني (قسم الدراسة والتحقيق ق1–ق37)"
+                if is_study_intro
+                else "د. عايض بن عبد الله الشهراني (ق1–ق37)، وناصر بن عثمان الغامدي (ق38–آخر الكتاب)"
+            ),
             "source_file": source_title,
             "pipeline": "local_geometric_extraction_with_vision_verification",
             "total_pages_processed": len(pages),
             "total_sections": len(sections),
             "total_footnotes": total_footnotes,
-            "interactive_marker_syntax": "[[fn:p{printed_page}_{num}]]",
+            "interactive_marker_syntax": (
+                "[[fn:intro_p{printed_page}_{num}]]"
+                if is_study_intro
+                else "[[fn:p{printed_page}_{num}]]"
+            ),
         },
         "sections": sections,
     }
@@ -767,6 +803,7 @@ def build_and_audit_book(
 
     qa_report: dict[str, Any] = {
         "batch": batch_label or f"pages_{min(pdf_nums)}_{max(pdf_nums)}" if pdf_nums else "empty",
+        "book_part": "study_intro" if is_study_intro else "main_and_indices",
         "total_pages_processed": len(pages),
         "page_range": [min(pdf_nums), max(pdf_nums)] if pdf_nums else [],
         "missing_pdf_pages_in_range": missing_pdf_pages,
@@ -802,6 +839,210 @@ def build_and_audit_book(
     return book_json, "\n".join(md_lines), qa_report
 
 
+def build_unified_book(
+    intro_pages: list[dict[str, Any]],
+    main_pages: list[dict[str, Any]],
+    intro_source: str,
+    main_source: str,
+) -> tuple[dict[str, Any], str, dict[str, Any], dict[str, Any], str, dict[str, Any]]:
+    """
+    يبني النسخة الموحدة الكاملة للكتاب (مقدمة التحقيق والدراسة + المتن المحقق + الفهارس العامة)
+    بمعرفات حواشٍ غير متصادمة ([[fn:intro_p...]] للمقدمة و[[fn:p...]] للمتن) وفهرس manifest علوي.
+    """
+    intro_json, intro_md, intro_qa = build_and_audit_book(
+        intro_pages, intro_source, batch_label="study_intro_complete", part="study_intro"
+    )
+    main_json, _main_md, main_qa = build_and_audit_book(
+        main_pages, main_source, batch_label="main_and_indices_complete", part="main"
+    )
+
+    intro_secs = intro_json["sections"]
+    main_text_secs = [s for s in main_json["sections"] if s.get("book_part") == "main_text"]
+    index_secs = [s for s in main_json["sections"] if s.get("book_part") == "general_indices"]
+    all_sections = intro_secs + main_text_secs + index_secs
+
+    # Guarantee zero footnote ID collisions across all sections
+    seen_fn_ids: set[str] = set()
+    collisions: list[str] = []
+    for sec in all_sections:
+        for gid in sec["footnotes"]:
+            if gid in seen_fn_ids:
+                collisions.append(gid)
+            seen_fn_ids.add(gid)
+
+    def _part_manifest(
+        part_name: str,
+        label_ar: str,
+        secs: list[dict[str, Any]],
+        pdf_pages_count: int,
+        pdf_range: list[int],
+        source_file: str,
+        marker_syntax: str,
+    ) -> dict[str, Any]:
+        fn_cnt = sum(len(s["footnotes"]) for s in secs)
+        all_pp = [p for s in secs for p in s["printed_pages"]]
+        return {
+            "book_part": part_name,
+            "title_ar": label_ar,
+            "source_file": source_file,
+            "pdf_pages_count": pdf_pages_count,
+            "pdf_page_range": pdf_range,
+            "printed_page_range": [min(all_pp), max(all_pp)] if all_pp else [],
+            "sections_count": len(secs),
+            "section_id_range": [secs[0]["id"], secs[-1]["id"]] if secs else [],
+            "footnotes_count": fn_cnt,
+            "interactive_marker_syntax": marker_syntax,
+        }
+
+    main_text_pdf_count = sum(1 for p in main_pages if int(p["pdf_page"]) <= 1202)
+    indices_pdf_count = sum(1 for p in main_pages if int(p["pdf_page"]) > 1202)
+
+    manifest = {
+        "edition_total_pdf_pages": len(intro_pages) + len(main_pages),
+        "total_sections": len(all_sections),
+        "total_footnotes": intro_qa["total_footnotes"] + main_qa["total_footnotes"],
+        "footnote_id_collisions": len(collisions),
+        "parts": [
+            _part_manifest(
+                "study_intro",
+                "القسم الدراسي ومقدمة التحقيق ومنهجه",
+                intro_secs,
+                len(intro_pages),
+                [1, len(intro_pages)],
+                intro_source,
+                "[[fn:intro_p{printed_page}_{num}]]",
+            ),
+            _part_manifest(
+                "main_text",
+                "القسم التحقيقي (مقدمة المؤلف + القواعد 1–66 + الفوائد الثلاث)",
+                main_text_secs,
+                main_text_pdf_count,
+                [1, 1202],
+                main_source,
+                "[[fn:p{printed_page}_{num}]]",
+            ),
+            _part_manifest(
+                "general_indices",
+                "الفهارس العامة (أ–ي)",
+                index_secs,
+                indices_pdf_count,
+                [1203, 1412],
+                main_source,
+                "none",
+            ),
+        ],
+    }
+
+    unified_json = {
+        "meta": {
+            "title": "القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية (طبعة مكتبة الرشد كاملة: الدراسة والتحقيق والفهارس)",
+            "author": "أبو الحسن علاء الدين علي بن محمد بن عباس البعلي الحنبلي المعروف بابن اللحام (ت 803هـ)",
+            "edition": "مكتبة الرشد – الرياض، الطبعة الأولى، 1423هـ / 2002م",
+            "editors": "د. عايض بن عبد الله الشهراني (قسم الدراسة وق1–ق37)، وناصر بن عثمان الغامدي (ق38–آخر الكتاب)",
+            "source_files": [intro_source, main_source],
+            "pipeline": "local_geometric_extraction_with_vision_verification",
+            "total_pages_processed": len(intro_pages) + len(main_pages),
+            "total_sections": len(all_sections),
+            "total_footnotes": intro_qa["total_footnotes"] + main_qa["total_footnotes"],
+            "interactive_marker_syntax": {
+                "study_intro": "[[fn:intro_p{printed_page}_{num}]]",
+                "main_text": "[[fn:p{printed_page}_{num}]]",
+            },
+        },
+        "manifest": manifest,
+        "sections": all_sections,
+    }
+
+    # Unified Markdown with clear part dividers
+    part_headers = {
+        "study_intro": "# أولاً: مقدمة التحقيق وقسم الدراسة",
+        "main_text": "# ثانياً: القسم التحقيقي — متن كتاب القواعد والفوائد الأصولية",
+        "general_indices": "# ثالثاً: الفهارس العامة",
+    }
+    md_lines = [
+        f"# {unified_json['meta']['title']}",
+        f"**المؤلف:** {unified_json['meta']['author']}  ",
+        f"**الطبعة المعتمدة:** {unified_json['meta']['edition']}  ",
+        f"**التحقيق:** {unified_json['meta']['editors']}  ",
+        f"**إجمالي الصفحات:** {unified_json['meta']['total_pages_processed']} صفحة "
+        f"({len(intro_pages)} دراسة + {main_text_pdf_count} متن وحواشٍ + {indices_pdf_count} فهارس)  ",
+        f"**إجمالي الأقسام:** {len(all_sections)} قسماً | **إجمالي الحواشي التفاعلية:** {unified_json['meta']['total_footnotes']} حاشية\n",
+        "---\n",
+    ]
+    current_part = None
+    for sec in all_sections:
+        bp = sec.get("book_part")
+        if bp != current_part:
+            current_part = bp
+            md_lines.append(f"{part_headers.get(bp, bp)}\n")
+        md_lines.append(f"## {sec['title']}\n")
+        for para in sec["paragraphs"]:
+            md_lines.append(f"*(ص {para['printed_page']})* {para['text']}\n")
+        if sec["footnotes"]:
+            md_lines.append("### الحواشي:")
+            for gid, fn in sec["footnotes"].items():
+                md_lines.append(
+                    f"- **[{gid}]** *(ص {fn['printed_page']}، حاشية {fn['num_in_page']})*: {fn['text']}"
+                )
+            md_lines.append("")
+        md_lines.append("---\n")
+
+    unified_qa: dict[str, Any] = {
+        "batch": "unified_complete_rushd_edition",
+        "total_pages_processed": len(intro_pages) + len(main_pages),
+        "total_sections": len(all_sections),
+        "total_footnotes": intro_qa["total_footnotes"] + main_qa["total_footnotes"],
+        "cross_page_continuations_merged": (
+            intro_qa["cross_page_continuations_merged"]
+            + main_qa["cross_page_continuations_merged"]
+        ),
+        "orphan_continuations_count": (
+            len(intro_qa["orphan_continuations"]) + len(main_qa["orphan_continuations"])
+        ),
+        "footnote_id_collisions": len(collisions),
+        "gate1_footnote_parity": {
+            "pages_with_footnote_mismatch": (
+                intro_qa["gate1_footnote_parity"]["pages_with_footnote_mismatch"]
+                + main_qa["gate1_footnote_parity"]["pages_with_footnote_mismatch"]
+            ),
+            "unconverted_markers_count": (
+                intro_qa["gate1_footnote_parity"]["unconverted_markers_count"]
+                + main_qa["gate1_footnote_parity"]["unconverted_markers_count"]
+            ),
+        },
+        "gate2_quran_audit": {
+            "quran_quotes_found": (
+                intro_qa["gate2_quran_audit"]["quran_quotes_found"]
+                + main_qa["gate2_quran_audit"]["quran_quotes_found"]
+            ),
+            "quran_issues_count": (
+                intro_qa["gate2_quran_audit"]["quran_issues_count"]
+                + main_qa["gate2_quran_audit"]["quran_issues_count"]
+            ),
+        },
+        "gate3_ngram_and_lexical_audit": {
+            "ngram_anomalies_count": (
+                intro_qa["gate3_ngram_and_lexical_audit"]["ngram_anomalies_count"]
+                + main_qa["gate3_ngram_and_lexical_audit"]["ngram_anomalies_count"]
+            ),
+            "surface_defects_count": (
+                intro_qa["gate3_ngram_and_lexical_audit"]["surface_defects_count"]
+                + main_qa["gate3_ngram_and_lexical_audit"]["surface_defects_count"]
+            ),
+        },
+        "manifest": manifest,
+        "parts_qa": {
+            "study_intro": intro_qa,
+            "main_and_indices": main_qa,
+        },
+        "pages_with_footnote_mismatch": (
+            intro_qa["pages_with_footnote_mismatch"] + main_qa["pages_with_footnote_mismatch"]
+        ),
+        "issues": intro_qa["issues"] + main_qa["issues"],
+    }
+    return unified_json, "\n".join(md_lines), unified_qa, intro_json, intro_md, intro_qa
+
+
 def load_checkpoint(jsonl_path: Path) -> dict[int, dict[str, Any]]:
     done: dict[int, dict[str, Any]] = {}
     if jsonl_path.exists():
@@ -827,6 +1068,17 @@ def main() -> None:
         description="المسار المحلي الهندسي لتفريغ وتدقيق كتاب القواعد لابن اللحام (طبعة مكتبة الرشد)."
     )
     parser.add_argument("--pdf", required=True, help="مسار ملف PDF لطبعة مكتبة الرشد.")
+    parser.add_argument(
+        "--intro-pdf",
+        default="/tmp/qawaid_lahham/muqaddima_qawaid_ibn_lahham.pdf",
+        help="مسار ملف PDF لمقدمة التحقيق (يُستخدم مع --part unified).",
+    )
+    parser.add_argument(
+        "--part",
+        choices=["main", "study_intro", "unified"],
+        default="main",
+        help="الجزء المستهدف: main (المتن والفهارس) أو study_intro (مقدمة التحقيق 166 ص) أو unified (النسخة الموحدة 1,578 ص).",
+    )
     parser.add_argument("--out-dir", default="data/qawaid_ibn_lahham", help="مجلد المخرجات.")
     parser.add_argument("--start-page", type=int, default=1, help="بداية الدفعة (1-indexed).")
     parser.add_argument("--end-page", type=int, default=50, help="نهاية الدفعة (0 = نهاية الملف).")
@@ -836,7 +1088,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild-only",
         action="store_true",
-        help="إعادة بناء JSON وMarkdown وتقارير بوابات التدقيق فقط من raw_pages.jsonl.",
+        help="إعادة بناء JSON وMarkdown وتقارير بوابات التدقيق فقط من ملف raw_pages.jsonl.",
     )
     parser.add_argument(
         "--render-review-dir",
@@ -846,14 +1098,52 @@ def main() -> None:
     parser.add_argument(
         "--merge-verified-dir",
         default="",
-        help="دمج ملفات JSON المدققة بصرياً (Vision) في مجلد داخل raw_pages.jsonl قبل البناء والتدقيق.",
+        help="دمج ملفات JSON المدققة بصرياً (Vision) في مجلد داخل ملف checkpoint قبل البناء والتدقيق.",
     )
     args = parser.parse_args()
 
     pdf_path = Path(args.pdf)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    jsonl_path = out_dir / "raw_pages.jsonl"
+
+    if args.part == "unified":
+        intro_done = load_checkpoint(out_dir / "intro_raw_pages.jsonl")
+        main_done = load_checkpoint(out_dir / "raw_pages.jsonl")
+        unified_json, unified_md, unified_qa, intro_json, intro_md, intro_qa = build_unified_book(
+            list(intro_done.values()),
+            list(main_done.values()),
+            Path(args.intro_pdf).name,
+            pdf_path.name,
+        )
+        (out_dir / "qawaid_rushd_intro.json").write_text(
+            json.dumps(intro_json, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        (out_dir / "qawaid_rushd_intro.md").write_text(intro_md, encoding="utf-8")
+        (out_dir / "intro_qa_report.json").write_text(
+            json.dumps(intro_qa, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        (out_dir / "qawaid_rushd_full.json").write_text(
+            json.dumps(unified_json, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        (out_dir / "qawaid_rushd_full.md").write_text(unified_md, encoding="utf-8")
+        (out_dir / "qa_report.json").write_text(
+            json.dumps(unified_qa, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print("\n=== UNIFIED QA SUMMARY ===")
+        print(f"- Total PDF pages: {unified_qa['total_pages_processed']} (intro={len(intro_done)}, main+idx={len(main_done)})")
+        print(f"- Total sections: {unified_qa['total_sections']} | Total footnotes: {unified_qa['total_footnotes']}")
+        print(f"- Footnote ID collisions: {unified_qa['footnote_id_collisions']}")
+        print(f"- Cross-page continuations merged: {unified_qa['cross_page_continuations_merged']} (orphans={unified_qa['orphan_continuations_count']})")
+        print(f"- Gate 1 footnote mismatches: {unified_qa['gate1_footnote_parity']['pages_with_footnote_mismatch']} | unconverted: {unified_qa['gate1_footnote_parity']['unconverted_markers_count']}")
+        print(f"- Gate 2 Qur'an issues: {unified_qa['gate2_quran_audit']['quran_issues_count']} (quotes verified: {unified_qa['gate2_quran_audit']['quran_quotes_found']})")
+        print(f"- Gate 3 N-gram anomalies: {unified_qa['gate3_ngram_and_lexical_audit']['ngram_anomalies_count']} | Surface defects: {unified_qa['gate3_ngram_and_lexical_audit']['surface_defects_count']}")
+        return
+
+    is_study_intro = args.part == "study_intro"
+    jsonl_path = out_dir / ("intro_raw_pages.jsonl" if is_study_intro else "raw_pages.jsonl")
+    out_json_name = "qawaid_rushd_intro.json" if is_study_intro else "qawaid_rushd_full.json"
+    out_md_name = "qawaid_rushd_intro.md" if is_study_intro else "qawaid_rushd_full.md"
+    out_qa_name = "intro_qa_report.json" if is_study_intro else "qa_report.json"
 
     done_pages = load_checkpoint(jsonl_path)
 
@@ -866,14 +1156,13 @@ def main() -> None:
                 items = [items]
             for rec in items:
                 pno = int(rec["pdf_page"])
-                # Preserve existing geometry metadata if present
                 if pno in done_pages and "geometry" in done_pages[pno] and "geometry" not in rec:
                     rec["geometry"] = done_pages[pno]["geometry"]
                 rec.setdefault("source_method", "vision_verified")
                 done_pages[pno] = rec
                 merged_cnt += 1
         save_checkpoint(jsonl_path, done_pages)
-        print(f"[merge-verified] Merged {merged_cnt} vision-verified pages from {vdir}", flush=True)
+        print(f"[merge-verified] Merged {merged_cnt} vision-verified pages from {vdir} -> {jsonl_path.name}", flush=True)
 
     if not args.rebuild_only:
         if not pdf_path.exists():
@@ -915,14 +1204,14 @@ def main() -> None:
 
     all_pages = list(done_pages.values())
     book_json, book_md, qa_report = build_and_audit_book(
-        all_pages, pdf_path.name, batch_label=args.batch_name or None
+        all_pages, pdf_path.name, batch_label=args.batch_name or None, part=args.part
     )
 
-    (out_dir / "qawaid_rushd_full.json").write_text(
+    (out_dir / out_json_name).write_text(
         json.dumps(book_json, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    (out_dir / "qawaid_rushd_full.md").write_text(book_md, encoding="utf-8")
-    (out_dir / "qa_report.json").write_text(
+    (out_dir / out_md_name).write_text(book_md, encoding="utf-8")
+    (out_dir / out_qa_name).write_text(
         json.dumps(qa_report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     if args.batch_name:
@@ -930,7 +1219,7 @@ def main() -> None:
             json.dumps(qa_report, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
-    print("\n=== QA SUMMARY ===")
+    print(f"\n=== QA SUMMARY ({args.part}) ===")
     print(f"- Pages processed: {qa_report['total_pages_processed']} {qa_report['page_range']}")
     print(f"- Sections: {qa_report['total_sections']} | Footnotes: {qa_report['total_footnotes']}")
     print(f"- Cross-page continuations merged: {qa_report['cross_page_continuations_merged']}")

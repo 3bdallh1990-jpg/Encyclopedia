@@ -1,0 +1,194 @@
+{
+  "batch": "pages_1_45",
+  "book_part": "study_intro",
+  "total_pages_processed": 45,
+  "page_range": [
+    1,
+    45
+  ],
+  "missing_pdf_pages_in_range": [],
+  "source_methods": {
+    "vision_verified": 45
+  },
+  "total_sections": 4,
+  "total_footnotes": 60,
+  "cross_page_continuations_merged": 1,
+  "orphan_continuations": [],
+  "gate1_footnote_parity": {
+    "pages_with_footnote_mismatch": 0,
+    "unconverted_markers_count": 0,
+    "mismatches": [],
+    "unconverted_markers": [],
+    "branch_sequence_checks": [
+      {
+        "section_id": "intro_03",
+        "title": "المقدمة",
+        "branches_found": 25,
+        "first_num": 1,
+        "last_num": 4,
+        "sequence_gaps": [
+          {
+            "prev": [
+              11,
+              4
+            ],
+            "curr": [
+              11,
+              1
+            ]
+          },
+          {
+            "prev": [
+              12,
+              4
+            ],
+            "curr": [
+              12,
+              1
+            ]
+          },
+          {
+            "prev": [
+              12,
+              2
+            ],
+            "curr": [
+              13,
+              5
+            ]
+          },
+          {
+            "prev": [
+              15,
+              9
+            ],
+            "curr": [
+              15,
+              1
+            ]
+          },
+          {
+            "prev": [
+              16,
+              4
+            ],
+            "curr": [
+              16,
+              1
+            ]
+          },
+          {
+            "prev": [
+              16,
+              2
+            ],
+            "curr": [
+              16,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "intro_04",
+        "title": "الفصل الأول — المبحث الأول: عصر المؤلف",
+        "branches_found": 7,
+        "first_num": 1,
+        "last_num": 4,
+        "sequence_gaps": [
+          {
+            "prev": [
+              27,
+              3
+            ],
+            "curr": [
+              38,
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "gate2_quran_audit": {
+    "quran_quotes_found": 0,
+    "quran_issues_count": 0,
+    "issues": []
+  },
+  "gate3_ngram_and_lexical_audit": {
+    "ngram_anomalies_count": 7,
+    "surface_defects_count": 1,
+    "ngram_anomalies": [
+      {
+        "pdf_page": 8,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "الحنبلي المشهور ب"
+      },
+      {
+        "pdf_page": 8,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "ب كتاب تخريج"
+      },
+      {
+        "pdf_page": 8,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "د كتاب التمهيد"
+      },
+      {
+        "pdf_page": 31,
+        "loc": "matn",
+        "kind": "ngram_confusion",
+        "word": "لكي",
+        "suggest": "الكلي",
+        "gain": 3.22,
+        "context": "تربية خاصة لكي يقوموا بمهام"
+      },
+      {
+        "pdf_page": 32,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "والوظائف ويعرفون ب"
+      },
+      {
+        "pdf_page": 43,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "ب علم الفقه"
+      },
+      {
+        "pdf_page": 43,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "د التفسير وعلوم"
+      }
+    ],
+    "surface_defects": [
+      {
+        "pdf_page": 2,
+        "loc": "matn",
+        "type": "stray_ascii",
+        "match": "@",
+        "snippet": "٣٣٨١\nE-MAIL: alrushd@suhuf.net.sa\nwww.alr"
+      }
+    ],
+    "pages_with_oov_tokens": 40
+  },
+  "visual_review_queue": [
+    2,
+    8,
+    31,
+    32,
+    43
+  ],
+  "pages_with_footnote_mismatch": 0,
+  "issues": []
+}
