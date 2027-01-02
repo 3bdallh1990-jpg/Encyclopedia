@@ -1,18 +1,18 @@
 {
-  "batch": "batch_12",
-  "total_pages_processed": 600,
+  "batch": "batch_13",
+  "total_pages_processed": 650,
   "page_range": [
     1,
-    600
+    650
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 589
+    "vision_verified": 639
   },
-  "total_sections": 46,
-  "total_footnotes": 5400,
-  "cross_page_continuations_merged": 156,
+  "total_sections": 48,
+  "total_footnotes": 5705,
+  "cross_page_continuations_merged": 176,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -259,17 +259,44 @@
         "first_num": 1,
         "last_num": 6,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_46",
+        "title": "القاعدة السادسة والأربعون",
+        "branches_found": 5,
+        "first_num": 1,
+        "last_num": 1,
+        "sequence_gaps": [
+          {
+            "prev": [
+              629,
+              4
+            ],
+            "curr": [
+              636,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "qaida_47",
+        "title": "القاعدة السابعة والأربعون",
+        "branches_found": 2,
+        "first_num": 1,
+        "last_num": 2,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 82,
+    "quran_quotes_found": 84,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 11,
-    "surface_defects_count": 22,
+    "ngram_anomalies_count": 18,
+    "surface_defects_count": 25,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -351,6 +378,55 @@
         "kind": "stray_single_char",
         "word": "د",
         "context": "ظ س د"
+      },
+      {
+        "pdf_page": 623,
+        "loc": "fn:p623_4",
+        "kind": "stray_single_char",
+        "word": "س",
+        "context": "س د ك"
+      },
+      {
+        "pdf_page": 623,
+        "loc": "fn:p623_4",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "س د ك"
+      },
+      {
+        "pdf_page": 623,
+        "loc": "fn:p623_4",
+        "kind": "stray_single_char",
+        "word": "ك",
+        "context": "س د ك"
+      },
+      {
+        "pdf_page": 635,
+        "loc": "fn:p635_3",
+        "kind": "stray_single_char",
+        "word": "ي",
+        "context": "م ي ن"
+      },
+      {
+        "pdf_page": 635,
+        "loc": "fn:p635_3",
+        "kind": "stray_single_char",
+        "word": "ن",
+        "context": "م ي ن"
+      },
+      {
+        "pdf_page": 635,
+        "loc": "fn:p635_3",
+        "kind": "stray_single_char",
+        "word": "ي",
+        "context": "م ي ن"
+      },
+      {
+        "pdf_page": 635,
+        "loc": "fn:p635_3",
+        "kind": "stray_single_char",
+        "word": "ن",
+        "context": "م ي ن"
       }
     ],
     "surface_defects": [
@@ -485,9 +561,27 @@
         "loc": "fn:p591_5",
         "type": "unbalanced_guillemets",
         "snippet": "هو بهذا اللفظ من حديث المغيرة بن شعبة رضي الله عنه: «أنه خطب امرأة فقال النبي ﷺ: «انظر إليها، فهو أح"
+      },
+      {
+        "pdf_page": 605,
+        "loc": "section:qaida_46:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=5, close=4"
+      },
+      {
+        "pdf_page": 614,
+        "loc": "fn:p614_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "قبل الخوض في مسألة: تكرار لفظ الأمر. ينبغي أن نحرر محل النزاع في المسألة وهو ما فعله كثير من العلماء"
+      },
+      {
+        "pdf_page": 616,
+        "loc": "fn:p616_1",
+        "type": "unbalanced_guillemets",
+        "snippet": "الذي اختاره أبو الحسين في كتابه المعتمد: (١/١٦١) في هذه المسألة هو قول الوقف حيث قال في آخر المسألة:"
       }
     ],
-    "pages_with_oov_tokens": 521
+    "pages_with_oov_tokens": 548
   },
   "visual_review_queue": [
     44,
@@ -517,7 +611,12 @@
     560,
     578,
     582,
-    591
+    591,
+    605,
+    614,
+    616,
+    623,
+    635
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
