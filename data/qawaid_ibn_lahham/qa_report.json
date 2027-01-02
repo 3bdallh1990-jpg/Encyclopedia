@@ -1,18 +1,18 @@
 {
-  "batch": "batch_17",
-  "total_pages_processed": 850,
+  "batch": "batch_18",
+  "total_pages_processed": 900,
   "page_range": [
     1,
-    850
+    900
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 839
+    "vision_verified": 889
   },
-  "total_sections": 61,
-  "total_footnotes": 7014,
-  "cross_page_continuations_merged": 230,
+  "total_sections": 63,
+  "total_footnotes": 7350,
+  "cross_page_continuations_merged": 245,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -354,21 +354,48 @@
       {
         "section_id": "qaida_59",
         "title": "القاعدة التاسعة والخمسون: العبيد يدخلون في مطلق الخطاب إلا أن يدل دليل على إخراجهم",
-        "branches_found": 33,
+        "branches_found": 43,
         "first_num": 1,
-        "last_num": 33,
+        "last_num": 3,
+        "sequence_gaps": [
+          {
+            "prev": [
+              864,
+              40
+            ],
+            "curr": [
+              864,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "qaida_871",
+        "title": "فوائد أصولية في العام",
+        "branches_found": 8,
+        "first_num": 1,
+        "last_num": 8,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_60",
+        "title": "القاعدة الستون: ألفاظ الجموع المنكرة، كمسلمين ومشركين، لا يفيد العموم في إحدى الروايتين عن الإمام أحمد",
+        "branches_found": 2,
+        "first_num": 1,
+        "last_num": 2,
         "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 99,
+    "quran_quotes_found": 111,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 24,
-    "surface_defects_count": 32,
+    "ngram_anomalies_count": 27,
+    "surface_defects_count": 35,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -543,6 +570,27 @@
         "suggest": "كل",
         "gain": 4.19,
         "context": "الذكور بنات كن أو بنين"
+      },
+      {
+        "pdf_page": 882,
+        "loc": "fn:p882_2",
+        "kind": "stray_single_char",
+        "word": "ك",
+        "context": "ك س ظ"
+      },
+      {
+        "pdf_page": 882,
+        "loc": "fn:p882_2",
+        "kind": "stray_single_char",
+        "word": "س",
+        "context": "ك س ظ"
+      },
+      {
+        "pdf_page": 882,
+        "loc": "fn:p882_2",
+        "kind": "stray_single_char",
+        "word": "ظ",
+        "context": "ك س ظ"
       }
     ],
     "surface_defects": [
@@ -737,9 +785,27 @@
         "loc": "fn:p779_5",
         "type": "unbalanced_guillemets",
         "snippet": "كتاب الفنون : لأبي الوفاء علي بن عقيل : (ت ٥١٣هـ)، وهو كتاب كبير جداً، ذُكر أنه كتبه في أربعمائة مجل"
+      },
+      {
+        "pdf_page": 871,
+        "loc": "section:qaida_871:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=9, close=8"
+      },
+      {
+        "pdf_page": 881,
+        "loc": "fn:p881_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "التسهيل لابن مالك مع شرح أبي حيان: (٣/ ٣٥٠) حيث قال: في باب حروف العطف عند كلامه عن الواو: «ويجوز أن"
+      },
+      {
+        "pdf_page": 884,
+        "loc": "fn:p884_8",
+        "type": "unbalanced_guillemets",
+        "snippet": "أخرجه من حديث أبي أيوب الأنصاري: أن النبي ﷺ قال: «إذا أتيتم الغائط فلا تستقبلوا القبلة ولا تستدبروها"
       }
     ],
-    "pages_with_oov_tokens": 697
+    "pages_with_oov_tokens": 737
   },
   "visual_review_queue": [
     44,
@@ -784,7 +850,11 @@
     719,
     737,
     738,
-    779
+    779,
+    871,
+    881,
+    882,
+    884
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
