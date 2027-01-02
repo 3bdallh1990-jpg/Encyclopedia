@@ -198,7 +198,7 @@ def audit_seo_and_indices() -> dict:
     if xy_samples:
         issues.append(f"Found {len(xy_samples)} legacy X.Y sampleSubissues in tahbir-aalam-masadir-data.js")
 
-    # 4. Check Mutairi books_manifest alignment (12 books, 105 chapters, 810 issues, 2,227 branches)
+    # 4. Check Mutairi books_manifest alignment (13 sections: intro + 12 books, 105 chapters, 810 issues, 2,227 branches)
     bm = json.loads((ROOT / "data/mutairi_810/books_manifest.json").read_text(encoding="utf-8"))
     books = bm.get("books", [])
     total_chapters = sum(len(b.get("chapters", [])) for b in books)
@@ -209,7 +209,7 @@ def audit_seo_and_indices() -> dict:
         for ch in b.get("chapters", [])
         for iss in ch.get("issues", [])
     )
-    if len(books) != 12 or total_chapters != 105 or total_issues != 810 or total_branches != 2227:
+    if len(books) != 13 or total_chapters != 105 or total_issues != 810 or total_branches != 2227:
         issues.append(
             f"Manifest count mismatch: books={len(books)}, chapters={total_chapters}, "
             f"issues={total_issues}, branches={total_branches}"

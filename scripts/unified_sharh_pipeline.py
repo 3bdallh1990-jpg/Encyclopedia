@@ -897,6 +897,7 @@ def cmd_compile_all(strict_all: bool = False, strict_adillah: bool = False) -> N
     active_subs_count = 0
     all_sub_ids: set[str] = set()
     alias_map: dict[str, str] = {}
+    fully_merged_parents: list[int] = []
 
     for wave_id, wave_label, s_id, e_id in WAVES:
         wave_map = {}
@@ -937,6 +938,8 @@ def cmd_compile_all(strict_all: bool = False, strict_adillah: bool = False) -> N
             if parent_active_subs > 0:
                 wave_active_parent_count += 1
                 active_issues_count += 1
+            elif len(subs) > 0:
+                fully_merged_parents.append(iid)
             wave_active_sub_count += parent_active_subs
             active_subs_count += parent_active_subs
 
@@ -988,6 +991,7 @@ def cmd_compile_all(strict_all: bool = False, strict_adillah: bool = False) -> N
         "totalSubIssues": total_subs_done,
         "activeSubIssues": active_subs_count,
         "mergedSubIssuesCount": len(alias_map),
+        "fullyMergedParents": sorted(fully_merged_parents),
         "waves": manifest_waves,
     }
     manifest_js = BUNDLES_DIR / "manifest.js"

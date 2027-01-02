@@ -1,6 +1,6 @@
 {
   "schema": "mutairi_810_manifest_v1",
-  "generated_at": "2027-01-01T17:38:04.835232+00:00",
+  "generated_at": "2027-01-02T14:11:10.287479+00:00",
   "book_title": "مختصر التحرير في أصول الفقه على مذهب الإمام المبجل أحمد بن حنبل",
   "author": "الإمام تقي الدين محمد بن أحمد بن عبد العزيز الفتوحي الحنبلي الشهير بابن النجار (ت 972هـ)",
   "edition": "تحقيق د. عبد الرحمن بن حمود المطيري (نسخة محققة مع تفقير مسائلها وعنونتها)",
@@ -137,7 +137,7 @@
             },
             {
               "issue_number": 8,
-              "title": "تعريف «أصول الفقه» علمًا (لقبًا)",
+              "title": "تعريف «أصول الفقه» علمًا (لقبًا) وتعريف «الأصولي»",
               "mutairi_marginal_title": "تعريف أصول الفقه علمًا",
               "printed_pages": [
                 22
@@ -159,7 +159,7 @@
               "sub_items_count": 0,
               "issue_classification": "merged_context",
               "merged_with_issue": 8,
-              "merged_with_title": "تعريف «أصول الفقه» علمًا (لقبًا)",
+              "merged_with_title": "تعريف «أصول الفقه» علمًا (لقبًا) وتعريف «الأصولي»",
               "merged_direction": "prev"
             },
             {
@@ -5151,7 +5151,7 @@
               "sharh_status": "complete",
               "sharh_status_label": "مشروح بالكامل",
               "sub_items_count": 0,
-              "issue_classification": "fakk_only"
+              "issue_classification": "dispute_branched"
             },
             {
               "issue_number": 349,
