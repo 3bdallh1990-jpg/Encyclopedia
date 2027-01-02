@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تخريج الفروع من الفروع — قسم التخريج — موسوعة الأصول الحنبلية</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hanbali_usul_theme_v1');
+        document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'sepia' || t === 'dark') ? t : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./takhrij.css" />
+</head>
+<body>
+  <header class="tk-topbar">
+    <div class="tk-topbar-inner">
+      <a href="../index.html" class="tk-brand">
+        <span class="tk-emblem">
+          <img src="../assets/logo-emblem.webp" alt="موسوعة الأصول الحنبلية" width="32" height="32" />
+        </span>
+        <span class="tk-brand-title">موسوعة الأصول الحنبلية</span>
+      </a>
+      <div class="tk-actions">
+        <button type="button" id="themeToggleBtn" class="tk-btn tk-btn--icon" aria-label="تبديل نمط العرض">☀️</button>
+        <a href="./index.html" class="tk-btn">قسم التخريج →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="tk-hero">
+    <div class="tk-hero-inner">
+      <nav class="tk-breadcrumb" aria-label="مسار التصفح">
+        <a href="../index.html">الرئيسة</a>
+        <span aria-hidden="true">/</span>
+        <a href="./index.html">التخريج</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">تخريج الفروع من الفروع</span>
+      </nav>
+      <h1>تخريج الفروع من الفروع</h1>
+      <div class="tk-divider" aria-hidden="true"><span>◆</span></div>
+      <p class="tk-hero-sub">مسلك إلحاق المسائل الفقهية بنظائرها المنصوصة وتقرير الوجوه المخرَّجة في المذهب الحنبلي.</p>
+    </div>
+  </section>
+
+  <main class="tk-main">
+    <section class="tk-soon-box" aria-label="حالة القسم">
+      <span class="tk-badge tk-badge--soon">قريباً</span>
+      <h2>هذا القسم قيد الإعداد العلمي</h2>
+      <p>
+        يجري العمل على تهيئة وتوثيق مواد ومصنفات «تخريج الفروع من الفروع» وفق منهجية الموسوعة في الضبط والتحقيق، وستُتاح فور اكتمالها بإذن الله.
+      </p>
+      <a href="./index.html" class="tk-btn tk-btn--primary">العودة إلى قسم التخريج →</a>
+    </section>
+  </main>
+
+  <footer class="tk-footer">
+    موسوعة الأصول الحنبلية — قسم التخريج
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggleBtn');
+      var order = ['light', 'sepia', 'dark'];
+      var icons = { light: '☀️', sepia: '📜', dark: '🌙' };
+      function sync() { btn.textContent = icons[document.documentElement.getAttribute('data-theme') || 'light'] || '☀️'; }
+      sync();
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = order[(order.indexOf(cur) + 1) % order.length];
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('hanbali_usul_theme_v1', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
