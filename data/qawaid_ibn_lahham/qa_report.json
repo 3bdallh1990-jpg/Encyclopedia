@@ -1,18 +1,18 @@
 {
-  "batch": "batch_22",
-  "total_pages_processed": 1100,
+  "batch": "batch_23",
+  "total_pages_processed": 1150,
   "page_range": [
     1,
-    1100
+    1150
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 1089
+    "vision_verified": 1139
   },
-  "total_sections": 68,
-  "total_footnotes": 8715,
-  "cross_page_continuations_merged": 323,
+  "total_sections": 69,
+  "total_footnotes": 9038,
+  "cross_page_continuations_merged": 350,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -424,21 +424,32 @@
       {
         "section_id": "qaida_65",
         "title": "القاعدة الخامسة والستون: المفهوم",
-        "branches_found": 1,
+        "branches_found": 9,
         "first_num": 1,
-        "last_num": 1,
-        "sequence_gaps": []
+        "last_num": 4,
+        "sequence_gaps": [
+          {
+            "prev": [
+              1110,
+              5
+            ],
+            "curr": [
+              1115,
+              1
+            ]
+          }
+        ]
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 167,
+    "quran_quotes_found": 180,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 31,
-    "surface_defects_count": 51,
+    "surface_defects_count": 55,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -970,9 +981,33 @@
         "loc": "fn:p1067_4",
         "type": "unbalanced_guillemets",
         "snippet": "ذكر الحافظ ابن حجر في التلخيص: (٩/ ١٥٢)، مطبوع مع المجموع للنووي: أن هذه الزيادة انفرد بها ابن أبي ل"
+      },
+      {
+        "pdf_page": 1102,
+        "loc": "fn:p1102_9",
+        "type": "unbalanced_guillemets",
+        "snippet": "أخرجه من حديث ابن عباس رضي الله عنه: «أن النبي ﷺ قال: «الثيب أحق بنفسها من وليها، والبكر تستأذن في ن"
+      },
+      {
+        "pdf_page": 1104,
+        "loc": "fn:p1104_1",
+        "type": "unbalanced_guillemets",
+        "snippet": "هذا هو: الصحيح عن إمام الحرمين، وقد سبق أن المؤلف نسب إليه: أنه لا يقول بمفهوم الصفة، والصحيح عنه ال"
+      },
+      {
+        "pdf_page": 1116,
+        "loc": "fn:p1116_6",
+        "type": "unbalanced_guillemets",
+        "snippet": "في (ك، ظ): فتعين»."
+      },
+      {
+        "pdf_page": 1142,
+        "loc": "fn:p1142_3",
+        "type": "unbalanced_guillemets",
+        "snippet": "المحصول: (٤٤٩/٤). وانظر: «زوائد الأصول للإسنوي: ص (٤٠٣)، والتمهيد: ص (٤٩٩)."
       }
     ],
-    "pages_with_oov_tokens": 902
+    "pages_with_oov_tokens": 940
   },
   "visual_review_queue": [
     44,
@@ -1038,7 +1073,11 @@
     1017,
     1044,
     1059,
-    1067
+    1067,
+    1102,
+    1104,
+    1116,
+    1142
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
