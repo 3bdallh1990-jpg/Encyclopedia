@@ -1,18 +1,18 @@
 {
-  "batch": "pages_1_90",
+  "batch": "pages_1_135",
   "book_part": "study_intro",
-  "total_pages_processed": 90,
+  "total_pages_processed": 135,
   "page_range": [
     1,
-    90
+    135
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
-    "vision_verified": 90
+    "vision_verified": 135
   },
-  "total_sections": 7,
-  "total_footnotes": 163,
-  "cross_page_continuations_merged": 2,
+  "total_sections": 15,
+  "total_footnotes": 203,
+  "cross_page_continuations_merged": 3,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -164,6 +164,187 @@
         "first_num": 1,
         "last_num": 8,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "intro_08",
+        "title": "الفصل الثاني — المبحث الثالث: تحقيق نسبته إلى المؤلف",
+        "branches_found": 2,
+        "first_num": 1,
+        "last_num": 2,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "intro_09",
+        "title": "الفصل الثاني — المبحث الرابع: منهج المؤلف في الكتاب",
+        "branches_found": 23,
+        "first_num": 1,
+        "last_num": 23,
+        "sequence_gaps": [
+          {
+            "prev": [
+              104,
+              21
+            ],
+            "curr": [
+              104,
+              23
+            ]
+          },
+          {
+            "prev": [
+              104,
+              23
+            ],
+            "curr": [
+              105,
+              23
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "intro_11",
+        "title": "الفصل الثاني — المبحث السادس: مصادر المؤلف في هذا الكتاب",
+        "branches_found": 141,
+        "first_num": 1,
+        "last_num": 2,
+        "sequence_gaps": [
+          {
+            "prev": [
+              108,
+              2
+            ],
+            "curr": [
+              108,
+              1
+            ]
+          },
+          {
+            "prev": [
+              108,
+              16
+            ],
+            "curr": [
+              108,
+              1
+            ]
+          },
+          {
+            "prev": [
+              111,
+              73
+            ],
+            "curr": [
+              111,
+              1
+            ]
+          },
+          {
+            "prev": [
+              112,
+              37
+            ],
+            "curr": [
+              112,
+              1
+            ]
+          },
+          {
+            "prev": [
+              112,
+              1
+            ],
+            "curr": [
+              112,
+              1
+            ]
+          },
+          {
+            "prev": [
+              112,
+              1
+            ],
+            "curr": [
+              113,
+              1
+            ]
+          },
+          {
+            "prev": [
+              113,
+              8
+            ],
+            "curr": [
+              113,
+              1
+            ]
+          },
+          {
+            "prev": [
+              113,
+              1
+            ],
+            "curr": [
+              113,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "intro_12",
+        "title": "الفصل الثاني — المبحث السابع: الكتب التي استفاد مؤلفوها من كتاب القواعد",
+        "branches_found": 7,
+        "first_num": 1,
+        "last_num": 7,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "intro_13",
+        "title": "الفصل الثاني — المبحث الثامن: تقويم الكتاب",
+        "branches_found": 31,
+        "first_num": 1,
+        "last_num": 16,
+        "sequence_gaps": [
+          {
+            "prev": [
+              123,
+              15
+            ],
+            "curr": [
+              123,
+              1
+            ]
+          },
+          {
+            "prev": [
+              124,
+              5
+            ],
+            "curr": [
+              124,
+              7
+            ]
+          },
+          {
+            "prev": [
+              124,
+              7
+            ],
+            "curr": [
+              124,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "intro_14",
+        "title": "الفصل الثاني — المبحث التاسع: بيان بعض مصطلحات الحنابلة التي استخدمها المؤلف",
+        "branches_found": 9,
+        "first_num": 1,
+        "last_num": 9,
+        "sequence_gaps": []
       }
     ]
   },
@@ -173,8 +354,8 @@
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 20,
-    "surface_defects_count": 1,
+    "ngram_anomalies_count": 28,
+    "surface_defects_count": 2,
     "ngram_anomalies": [
       {
         "pdf_page": 8,
@@ -317,6 +498,62 @@
         "kind": "stray_single_char",
         "word": "د",
         "context": "د أما على"
+      },
+      {
+        "pdf_page": 92,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ك",
+        "context": "ك ظ ع"
+      },
+      {
+        "pdf_page": 92,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ظ",
+        "context": "ك ظ ع"
+      },
+      {
+        "pdf_page": 92,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ع",
+        "context": "ك ظ ع"
+      },
+      {
+        "pdf_page": 93,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "أما تسميته ب"
+      },
+      {
+        "pdf_page": 94,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "ب العليمي في"
+      },
+      {
+        "pdf_page": 94,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "د وابن العماد"
+      },
+      {
+        "pdf_page": 120,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "ب كتاب تخريج"
+      },
+      {
+        "pdf_page": 120,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "د كتاب التمهيد"
       }
     ],
     "surface_defects": [
@@ -326,9 +563,15 @@
         "type": "stray_ascii",
         "match": "@",
         "snippet": "٣٣٨١\nE-MAIL: alrushd@suhuf.net.sa\nwww.alr"
+      },
+      {
+        "pdf_page": 120,
+        "loc": "section:intro_13:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=4, close=3"
       }
     ],
-    "pages_with_oov_tokens": 83
+    "pages_with_oov_tokens": 123
   },
   "visual_review_queue": [
     2,
@@ -343,7 +586,11 @@
     84,
     87,
     89,
-    90
+    90,
+    92,
+    93,
+    94,
+    120
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
