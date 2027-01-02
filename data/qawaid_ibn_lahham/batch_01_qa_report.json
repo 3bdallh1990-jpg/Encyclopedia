@@ -1,0 +1,77 @@
+{
+  "batch": "batch_01",
+  "total_pages_processed": 50,
+  "page_range": [
+    1,
+    50
+  ],
+  "missing_pdf_pages_in_range": [],
+  "source_methods": {
+    "verified_initial_sample": 11,
+    "vision_verified": 39
+  },
+  "total_sections": 3,
+  "total_footnotes": 448,
+  "cross_page_continuations_merged": 15,
+  "orphan_continuations": [],
+  "gate1_footnote_parity": {
+    "pages_with_footnote_mismatch": 0,
+    "unconverted_markers_count": 0,
+    "mismatches": [],
+    "unconverted_markers": [],
+    "branch_sequence_checks": [
+      {
+        "section_id": "qaida_01",
+        "title": "[ال] قاعدة [الأولى]",
+        "branches_found": 68,
+        "first_num": 1,
+        "last_num": 68,
+        "sequence_gaps": [
+          {
+            "prev": [
+              28,
+              27
+            ],
+            "curr": [
+              28,
+              8
+            ]
+          },
+          {
+            "prev": [
+              28,
+              8
+            ],
+            "curr": [
+              29,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "qaida_02",
+        "title": "[ال]قاعدة [الثانية]",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      }
+    ]
+  },
+  "gate2_quran_audit": {
+    "quran_quotes_found": 3,
+    "quran_issues_count": 0,
+    "issues": []
+  },
+  "gate3_ngram_and_lexical_audit": {
+    "ngram_anomalies_count": 0,
+    "surface_defects_count": 0,
+    "ngram_anomalies": [],
+    "surface_defects": [],
+    "pages_with_oov_tokens": 49
+  },
+  "visual_review_queue": [],
+  "pages_with_footnote_mismatch": 0,
+  "issues": []
+}
