@@ -510,12 +510,13 @@ def build_and_audit_book(
         matn = p.get("matn_text", "").strip()
         page_fns = p.get("footnotes", [])
 
-        # Check stray unconverted (١) or (1) inside matn
-        stray_parens = re.findall(r"\(\s*[٠-٩0-9]{1,2}\s*\)", matn)
-        if stray_parens:
-            unconverted_markers.append(
-                {"pdf_page": p["pdf_page"], "printed_page": printed_p, "markers": stray_parens}
-            )
+        # Check stray unconverted (١) or (1) inside matn (skip backmatter index tables)
+        if sec_type != "index":
+            stray_parens = re.findall(r"\(\s*[٠-٩0-9]{1,2}\s*\)", matn)
+            if stray_parens:
+                unconverted_markers.append(
+                    {"pdf_page": p["pdf_page"], "printed_page": printed_p, "markers": stray_parens}
+                )
 
         fn_map_on_page: dict[int, str] = {}
         for fn in page_fns:
@@ -578,45 +579,47 @@ def build_and_audit_book(
     branch_sequence_checks: list[dict[str, Any]] = []
 
     for sec in sections:
+        is_index_sec = sec.get("type") == "index"
         # Track numbered branches (`١ - ...`, `٣٤ - ...`, ...) inside each Qaida
-        branch_nums: list[tuple[int, int]] = []
-        for para in sec["paragraphs"]:
-            pno = para["pdf_page"]
-            txt = para["text"]
-            for m_br in re.finditer(r"(?:^|\n)\s*([٠-٩0-9]{1,3})\s*[-–—]\s*\S", txt):
-                branch_nums.append((pno, int(m_br.group(1).translate(DIGIT_TO_ASCII))))
-        if branch_nums:
-            gaps = []
-            for i in range(1, len(branch_nums)):
-                prev_p, prev_n = branch_nums[i - 1]
-                cur_p, cur_n = branch_nums[i]
-                if cur_n != prev_n + 1:
-                    gaps.append(
-                        {"prev": [prev_p, prev_n], "curr": [cur_p, cur_n]}
-                    )
-            branch_sequence_checks.append(
-                {
-                    "section_id": sec["id"],
-                    "title": sec["title"],
-                    "branches_found": len(branch_nums),
-                    "first_num": branch_nums[0][1],
-                    "last_num": branch_nums[-1][1],
-                    "sequence_gaps": gaps,
-                }
-            )
+        if not is_index_sec:
+            branch_nums: list[tuple[int, int]] = []
+            for para in sec["paragraphs"]:
+                pno = para["pdf_page"]
+                txt = para["text"]
+                for m_br in re.finditer(r"(?:^|\n)\s*([٠-٩0-9]{1,3})\s*[-–—]\s*\S", txt):
+                    branch_nums.append((pno, int(m_br.group(1).translate(DIGIT_TO_ASCII))))
+            if branch_nums:
+                gaps = []
+                for i in range(1, len(branch_nums)):
+                    prev_p, prev_n = branch_nums[i - 1]
+                    cur_p, cur_n = branch_nums[i]
+                    if cur_n != prev_n + 1:
+                        gaps.append(
+                            {"prev": [prev_p, prev_n], "curr": [cur_p, cur_n]}
+                        )
+                branch_sequence_checks.append(
+                    {
+                        "section_id": sec["id"],
+                        "title": sec["title"],
+                        "branches_found": len(branch_nums),
+                        "first_num": branch_nums[0][1],
+                        "last_num": branch_nums[-1][1],
+                        "sequence_gaps": gaps,
+                    }
+                )
 
-        # Check guillemets «...» balance across the entire section's continuous Matn
-        sec_matn_full = "\n".join(para["text"] for para in sec["paragraphs"])
-        sec_matn_no_q = re.sub(r"﴿[^﴾]+﴾", " ", sec_matn_full)
-        if sec_matn_no_q.count("«") != sec_matn_no_q.count("»"):
-            surface_defects.append(
-                {
-                    "pdf_page": sec["paragraphs"][0]["pdf_page"],
-                    "loc": f"section:{sec['id']}:matn",
-                    "type": "unbalanced_guillemets",
-                    "snippet": f"open={sec_matn_no_q.count('«')}, close={sec_matn_no_q.count('»')}",
-                }
-            )
+            # Check guillemets «...» balance across the entire section's continuous Matn
+            sec_matn_full = "\n".join(para["text"] for para in sec["paragraphs"])
+            sec_matn_no_q = re.sub(r"﴿[^﴾]+﴾", " ", sec_matn_full)
+            if sec_matn_no_q.count("«") != sec_matn_no_q.count("»"):
+                surface_defects.append(
+                    {
+                        "pdf_page": sec["paragraphs"][0]["pdf_page"],
+                        "loc": f"section:{sec['id']}:matn",
+                        "type": "unbalanced_guillemets",
+                        "snippet": f"open={sec_matn_no_q.count('«')}, close={sec_matn_no_q.count('»')}",
+                    }
+                )
 
         # Audit paragraphs & footnotes with Gates 2 and 3
         blocks: list[tuple[int, str, str]] = [
@@ -628,37 +631,41 @@ def build_and_audit_book(
         for pno, loc, blk in blocks:
             clean_blk = re.sub(r"\[\[fn:[^\]]+\]\]", "", blk)
 
-            # Gate 2: Noble Qur'an Mus'haf audit
-            q_hits = re.findall(r"﴿[^﴾]+﴾", clean_blk)
-            quran_quotes_verified += len(q_hits)
-            for qerr in q_restorer.audit_text(clean_blk):
-                quran_issues.append({"pdf_page": pno, "loc": loc, **qerr})
+            # Gate 2: Noble Qur'an Mus'haf audit (skip ellipsized backmatter index quotes)
+            if not is_index_sec:
+                q_hits = re.findall(r"﴿[^﴾]+﴾", clean_blk)
+                quran_quotes_verified += len(q_hits)
+                for qerr in q_restorer.audit_text(clean_blk):
+                    quran_issues.append({"pdf_page": pno, "loc": loc, **qerr})
 
-            # Gate 3A: Contextual N-gram LM anomalies
-            for anom in lm.scan_contextual_anomalies(clean_blk):
-                if anom["kind"] == "stray_single_char":
-                    w = anom["word"]
-                    # Ignore legitimate manuscript sigla `(ك)`, `(د)`, `(س)`, `(ظ)` and list letters `(أ)`, `(ب)`, `(جـ)`
-                    if re.search(rf"[\(\[]\s*{re.escape(w)}\s*[\)\]]", clean_blk):
-                        continue
-                    # Ignore legitimate scholarly abbreviations: `د/`, `كـ`, `ت 803`, `ط 1`, manuscript folio `ق ١٢ أ/ب`, shelfmark `٥٧٦ ف`
-                    if w == "د" and re.search(r"(?:^|\s)د\s*/", clean_blk):
-                        continue
-                    if w == "ك" and re.search(r"(?:^|\s)كـ", clean_blk):
-                        continue
-                    if w in ("ت", "ط", "ق", "ب", "ح", "ل") and re.search(rf"(?:^|\s|\[){re.escape(w)}\s*[\(\[]?[٠-٩0-9]", clean_blk):
-                        continue
-                    if w in ("أ", "ب") and re.search(r"(?:^|\s|\()ق\s*[٠-٩0-9]+|[٠-٩0-9]+\s*[أب](?:\s|[\،\.\)\-]|$)", clean_blk):
-                        continue
-                    if w == "ف" and re.search(r"[٠-٩0-9]+\s*ف(?:\s|[\،\.\)]|$)", clean_blk):
-                        continue
-                ngram_anomalies.append({"pdf_page": pno, "loc": loc, **anom})
+            # Gate 3A: Contextual N-gram LM anomalies (skip tabular backmatter indices)
+            if not is_index_sec:
+                for anom in lm.scan_contextual_anomalies(clean_blk):
+                    if anom["kind"] == "stray_single_char":
+                        w = anom["word"]
+                        # Ignore legitimate manuscript sigla `(ك)`, `(د)`, `(س)`, `(ظ)` and list letters `(أ)`, `(ب)`, `(جـ)`
+                        if re.search(rf"[\(\[]\s*{re.escape(w)}\s*[\)\]]", clean_blk):
+                            continue
+                        # Ignore legitimate scholarly abbreviations: `د/`, `كـ`, `ت 803`, `ط 1`, manuscript folio `ق ١٢ أ/ب`, shelfmark `٥٧٦ ف`
+                        if w == "د" and re.search(r"(?:^|\s)د\s*/", clean_blk):
+                            continue
+                        if w == "ك" and re.search(r"(?:^|\s)كـ", clean_blk):
+                            continue
+                        if w in ("ت", "ط", "ق", "ب", "ح", "ل") and re.search(rf"(?:^|\s|\[){re.escape(w)}\s*[\(\[]?[٠-٩0-9]", clean_blk):
+                            continue
+                        if w in ("أ", "ب") and re.search(r"(?:^|\s|\()ق\s*[٠-٩0-9]+|[٠-٩0-9]+\s*[أب](?:\s|[\،\.\)\-]|$)", clean_blk):
+                            continue
+                        if w == "ف" and re.search(r"[٠-٩0-9]+\s*ف(?:\s|[\،\.\)]|$)", clean_blk):
+                            continue
+                    ngram_anomalies.append({"pdf_page": pno, "loc": loc, **anom})
 
             # Gate 3B: Surface OCR corruption patterns (strip Quran spans, '* * *' dividers, leading '* ' bullets, and Part 2 '(*)' folio markers)
             no_q = re.sub(r"﴿[^﴾]+﴾", " ", clean_blk)
             no_q = re.sub(r"(?m)^\s*\*\s*\*\s*\*\s*$", "", no_q)
             no_q = re.sub(r"(?m)^\s*\*\s+", "", no_q)
             no_q = re.sub(r"\(\*{1,3}\)", "", no_q)
+            if is_index_sec:
+                no_q = no_q.replace("|", " ")
             for m_asc in STRAY_ASCII_RE.finditer(no_q):
                 surface_defects.append(
                     {
