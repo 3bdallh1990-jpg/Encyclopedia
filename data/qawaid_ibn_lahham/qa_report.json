@@ -1,18 +1,18 @@
 {
-  "batch": "batch_08",
-  "total_pages_processed": 400,
+  "batch": "batch_09",
+  "total_pages_processed": 450,
   "page_range": [
     1,
-    400
+    450
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 389
+    "vision_verified": 439
   },
-  "total_sections": 25,
-  "total_footnotes": 3945,
-  "cross_page_continuations_merged": 111,
+  "total_sections": 31,
+  "total_footnotes": 4440,
+  "cross_page_continuations_merged": 123,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -191,6 +191,22 @@
       {
         "section_id": "qaida_24",
         "title": "[الـ]قاعدة [الرابعة والعشرون]",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_29",
+        "title": "[القاعدة التاسعة والعشرون]: الواو العاطفة، هل تفيد الترتيب أم لا؟",
+        "branches_found": 10,
+        "first_num": 1,
+        "last_num": 10,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_30",
+        "title": "[الـ]قاعدة [الثلاثون]",
         "branches_found": 1,
         "first_num": 1,
         "last_num": 1,
@@ -199,13 +215,13 @@
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 19,
+    "quran_quotes_found": 37,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 2,
-    "surface_defects_count": 12,
+    "ngram_anomalies_count": 3,
+    "surface_defects_count": 13,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -222,6 +238,15 @@
         "kind": "stray_single_char",
         "word": "ب",
         "context": "لأنه مجزوم ب"
+      },
+      {
+        "pdf_page": 440,
+        "loc": "matn",
+        "kind": "ngram_confusion",
+        "word": "هذ",
+        "suggest": "هذا",
+        "gain": 10.95,
+        "context": "لولده أن هذ يدل على"
       }
     ],
     "surface_defects": [
@@ -296,9 +321,15 @@
         "loc": "section:qaida_20:matn",
         "type": "unbalanced_guillemets",
         "snippet": "open=15, close=14"
+      },
+      {
+        "pdf_page": 403,
+        "loc": "section:qaida_25:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=5, close=4"
       }
     ],
-    "pages_with_oov_tokens": 380
+    "pages_with_oov_tokens": 422
   },
   "visual_review_queue": [
     44,
@@ -314,7 +345,9 @@
     266,
     310,
     315,
-    357
+    357,
+    403,
+    440
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
