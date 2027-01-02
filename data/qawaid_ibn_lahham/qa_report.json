@@ -1,18 +1,18 @@
 {
-  "batch": "batch_21",
-  "total_pages_processed": 1050,
+  "batch": "batch_22",
+  "total_pages_processed": 1100,
   "page_range": [
     1,
-    1050
+    1100
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 1039
+    "vision_verified": 1089
   },
-  "total_sections": 66,
-  "total_footnotes": 8403,
-  "cross_page_continuations_merged": 303,
+  "total_sections": 68,
+  "total_footnotes": 8715,
+  "cross_page_continuations_merged": 323,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -416,21 +416,29 @@
       {
         "section_id": "qaida_63",
         "title": "القاعدة الثالثة والستون: إذا بطل الخصوص هل يبطل العموم؟",
-        "branches_found": 16,
+        "branches_found": 22,
         "first_num": 1,
-        "last_num": 16,
+        "last_num": 22,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_65",
+        "title": "القاعدة الخامسة والستون: المفهوم",
+        "branches_found": 1,
+        "first_num": 1,
+        "last_num": 1,
         "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 148,
+    "quran_quotes_found": 167,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 27,
-    "surface_defects_count": 50,
+    "ngram_anomalies_count": 31,
+    "surface_defects_count": 51,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -626,6 +634,34 @@
         "kind": "stray_single_char",
         "word": "ظ",
         "context": "ك س ظ"
+      },
+      {
+        "pdf_page": 1059,
+        "loc": "fn:p1059_1",
+        "kind": "stray_single_char",
+        "word": "ط",
+        "context": "ط ل ق"
+      },
+      {
+        "pdf_page": 1059,
+        "loc": "fn:p1059_1",
+        "kind": "stray_single_char",
+        "word": "ل",
+        "context": "ط ل ق"
+      },
+      {
+        "pdf_page": 1059,
+        "loc": "fn:p1059_4",
+        "kind": "stray_single_char",
+        "word": "ي",
+        "context": "ق ي د"
+      },
+      {
+        "pdf_page": 1059,
+        "loc": "fn:p1059_4",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "ق ي د"
       }
     ],
     "surface_defects": [
@@ -928,9 +964,15 @@
         "loc": "fn:p1044_2",
         "type": "unbalanced_guillemets",
         "snippet": "في (ظ): «كلمة «التضحية» شطب عليها."
+      },
+      {
+        "pdf_page": 1067,
+        "loc": "fn:p1067_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "ذكر الحافظ ابن حجر في التلخيص: (٩/ ١٥٢)، مطبوع مع المجموع للنووي: أن هذه الزيادة انفرد بها ابن أبي ل"
       }
     ],
-    "pages_with_oov_tokens": 867
+    "pages_with_oov_tokens": 902
   },
   "visual_review_queue": [
     44,
@@ -994,7 +1036,9 @@
     1000,
     1008,
     1017,
-    1044
+    1044,
+    1059,
+    1067
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
