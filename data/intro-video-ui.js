@@ -923,13 +923,9 @@
     `).join('');
 
     mount.innerHTML = `
-      <div class="iv-header">
+      <div class="iv-header iv-header--compact">
         <h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)] m-0">جولة شاملة في موسوعة الأصول الحنبلية</h2>
-        <div class="flex items-center justify-center gap-2 flex-wrap text-[11px] text-[var(--muted-foreground)] font-semibold">
-          <span>فيديو تعريفي 2.5D • بدون موسيقى • نص مصاحب اختياري</span>
-          <a href="${DRIVE_WEB_URL}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary)] font-bold transition whitespace-nowrap">نسخة الويب والجوال (Drive) ↗</a>
-          <a href="${DRIVE_HD_URL}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary)] font-bold transition whitespace-nowrap">النسخة الكاملة 1080p (Drive) ↗</a>
-        </div>
+        <span class="iv-header-pill">${totalFmt} • بدون موسيقى</span>
       </div>
 
       <div id="ivPlayerShell" class="iv-player-shell" tabindex="0">
@@ -1036,9 +1032,41 @@
         </div>
       </div>
 
-      <div class="iv-chapters-strip" role="navigation" aria-label="فصول الفيديو التعريفي">
-        ${chapterPillsHtml}
-      </div>
+      <details id="ivChaptersDisclosure" class="iv-chapters-disclosure">
+        <summary class="iv-chapters-toggle">
+          <span class="iv-chapters-toggle-main">
+            <span class="iv-chapters-toggle-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </span>
+            <span class="iv-chapters-toggle-title">فصول وتفاصيل الفيديو التعريفي</span>
+          </span>
+          <span class="iv-chapters-toggle-meta">
+            <span class="iv-chapters-count-pill">10 فصول</span>
+            <svg class="iv-chapters-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </summary>
+        <div class="iv-chapters-panel">
+          <div class="iv-chapters-strip" role="navigation" aria-label="فصول الفيديو التعريفي">
+            ${chapterPillsHtml}
+          </div>
+          <div class="iv-details-footer">
+            <span class="iv-details-note">فيديو تعريفي 2.5D • تعليق عربي فصيح بدون موسيقى • نص مصاحب اختياري (CC)</span>
+            <div class="iv-details-links">
+              <a href="${DRIVE_WEB_URL}" target="_blank" rel="noopener noreferrer" class="iv-drive-link">نسخة الويب والجوال (Drive) ↗</a>
+              <a href="${DRIVE_HD_URL}" target="_blank" rel="noopener noreferrer" class="iv-drive-link">النسخة الكاملة 1080p (Drive) ↗</a>
+            </div>
+          </div>
+        </div>
+      </details>
     `;
 
     videoEl = document.getElementById('ivVideoEl');
