@@ -1,18 +1,18 @@
 {
-  "batch": "batch_02",
-  "total_pages_processed": 100,
+  "batch": "batch_03",
+  "total_pages_processed": 150,
   "page_range": [
     1,
-    100
+    150
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 89
+    "vision_verified": 139
   },
-  "total_sections": 4,
-  "total_footnotes": 957,
-  "cross_page_continuations_merged": 29,
+  "total_sections": 7,
+  "total_footnotes": 1427,
+  "cross_page_continuations_merged": 50,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -60,9 +60,25 @@
       {
         "section_id": "qaida_03",
         "title": "[ال]قاعدة [الثالثة]",
-        "branches_found": 9,
+        "branches_found": 24,
         "first_num": 1,
-        "last_num": 9,
+        "last_num": 24,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_04",
+        "title": "[ال]قاعدة [الرابعة]",
+        "branches_found": 6,
+        "first_num": 1,
+        "last_num": 6,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_06",
+        "title": "[ال]قاعدة [السادسة]",
+        "branches_found": 17,
+        "first_num": 1,
+        "last_num": 17,
         "sequence_gaps": []
       }
     ]
@@ -74,7 +90,7 @@
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 0,
-    "surface_defects_count": 6,
+    "surface_defects_count": 9,
     "ngram_anomalies": [],
     "surface_defects": [
       {
@@ -112,9 +128,27 @@
         "loc": "fn:p92_2",
         "type": "unbalanced_guillemets",
         "snippet": "انظر: النكت والفوائد السنية ٢/ ٢٨٤، الإنصاف ١٢/ ٣٨.\nوذكر القاضي في الروايتين والوجهين ٣/ ٩٠: أنّ حنب"
+      },
+      {
+        "pdf_page": 121,
+        "loc": "section:qaida_05:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=19, close=18"
+      },
+      {
+        "pdf_page": 132,
+        "loc": "section:qaida_06:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=13, close=12"
+      },
+      {
+        "pdf_page": 150,
+        "loc": "fn:p150_11",
+        "type": "unbalanced_guillemets",
+        "snippet": "الذي وجدته في مسائل أحمد من رواية عبد الله ٣/ ١٢٠١ رقم (١٦٥٨) ما نصه: «... سئل أبي عن رجل قال لجاريت"
       }
     ],
-    "pages_with_oov_tokens": 98
+    "pages_with_oov_tokens": 146
   },
   "visual_review_queue": [
     44,
@@ -122,7 +156,10 @@
     67,
     71,
     81,
-    92
+    92,
+    121,
+    132,
+    150
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []

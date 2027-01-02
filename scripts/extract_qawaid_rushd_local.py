@@ -648,14 +648,15 @@ def build_and_audit_book(
                         continue
                     if w in ("ت", "ط", "ق", "ب", "ح") and re.search(rf"(?:^|\s){re.escape(w)}\s*[\(\[]?[٠-٩0-9]", clean_blk):
                         continue
-                    if w in ("أ", "ب") and re.search(r"(?:^|\s|\()ق\s*[٠-٩0-9]+", clean_blk):
+                    if w in ("أ", "ب") and re.search(r"(?:^|\s|\()ق\s*[٠-٩0-9]+|[٠-٩0-9]+\s*[أب](?:\s|[\،\.\)\-]|$)", clean_blk):
                         continue
                     if w == "ف" and re.search(r"[٠-٩0-9]+\s*ف(?:\s|[\،\.\)]|$)", clean_blk):
                         continue
                 ngram_anomalies.append({"pdf_page": pno, "loc": loc, **anom})
 
-            # Gate 3B: Surface OCR corruption patterns (strip Quran spans first)
+            # Gate 3B: Surface OCR corruption patterns (strip Quran spans and '* * *' section dividers first)
             no_q = re.sub(r"﴿[^﴾]+﴾", " ", clean_blk)
+            no_q = re.sub(r"(?m)^\s*\*\s*\*\s*\*\s*$", "", no_q)
             for m_asc in STRAY_ASCII_RE.finditer(no_q):
                 surface_defects.append(
                     {
