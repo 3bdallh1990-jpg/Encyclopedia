@@ -1,18 +1,18 @@
 {
-  "batch": "batch_15",
-  "total_pages_processed": 750,
+  "batch": "batch_16",
+  "total_pages_processed": 800,
   "page_range": [
     1,
-    750
+    800
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 739
+    "vision_verified": 789
   },
-  "total_sections": 56,
-  "total_footnotes": 6297,
-  "cross_page_continuations_merged": 205,
+  "total_sections": 61,
+  "total_footnotes": 6581,
+  "cross_page_continuations_merged": 215,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -334,17 +334,41 @@
         "first_num": 1,
         "last_num": 2,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_57",
+        "title": "القاعدة السابعة والخمسون: المتكلم من الخلق يدخل في عموم خطابه",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_58",
+        "title": "القاعدة الثامنة والخمسون: المخاطَب - بفتح الطاء - هل يدخل في العمومات الواقعة معه؟",
+        "branches_found": 9,
+        "first_num": 1,
+        "last_num": 9,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_59",
+        "title": "القاعدة التاسعة والخمسون: العبيد يدخلون في مطلق الخطاب إلا أن يدل دليل على إخراجهم",
+        "branches_found": 6,
+        "first_num": 1,
+        "last_num": 6,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 90,
+    "quran_quotes_found": 92,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 24,
-    "surface_defects_count": 31,
+    "surface_defects_count": 32,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -707,9 +731,15 @@
         "loc": "fn:p738_4",
         "type": "unbalanced_guillemets",
         "snippet": "قال في المغني: (٦/ ٢١٦)، بعد تقرير استحباب الوقف على الأقارب قال: «إذا ثبت هذا فإنه في ظاهر كلام أحم"
+      },
+      {
+        "pdf_page": 779,
+        "loc": "fn:p779_5",
+        "type": "unbalanced_guillemets",
+        "snippet": "كتاب الفنون : لأبي الوفاء علي بن عقيل : (ت ٥١٣هـ)، وهو كتاب كبير جداً، ذُكر أنه كتبه في أربعمائة مجل"
       }
     ],
-    "pages_with_oov_tokens": 614
+    "pages_with_oov_tokens": 647
   },
   "visual_review_queue": [
     44,
@@ -753,7 +783,8 @@
     705,
     719,
     737,
-    738
+    738,
+    779
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
