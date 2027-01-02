@@ -1,18 +1,18 @@
 {
-  "batch": "batch_11",
-  "total_pages_processed": 550,
+  "batch": "batch_12",
+  "total_pages_processed": 600,
   "page_range": [
     1,
-    550
+    600
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 539
+    "vision_verified": 589
   },
-  "total_sections": 44,
-  "total_footnotes": 5104,
-  "cross_page_continuations_merged": 141,
+  "total_sections": 46,
+  "total_footnotes": 5400,
+  "cross_page_continuations_merged": 156,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -243,17 +243,33 @@
         "first_num": 1,
         "last_num": 1,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_43",
+        "title": "القاعدة الثالثة والأربعون",
+        "branches_found": 7,
+        "first_num": 1,
+        "last_num": 7,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_44",
+        "title": "القاعدة الرابعة والأربعون",
+        "branches_found": 6,
+        "first_num": 1,
+        "last_num": 6,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 74,
+    "quran_quotes_found": 82,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 7,
-    "surface_defects_count": 19,
+    "ngram_anomalies_count": 11,
+    "surface_defects_count": 22,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -307,6 +323,34 @@
         "kind": "stray_single_char",
         "word": "ظ",
         "context": "د ك ظ"
+      },
+      {
+        "pdf_page": 560,
+        "loc": "fn:p560_5",
+        "kind": "stray_single_char",
+        "word": "ت",
+        "context": "خلف البغدادي ت"
+      },
+      {
+        "pdf_page": 591,
+        "loc": "fn:p591_9",
+        "kind": "stray_single_char",
+        "word": "ظ",
+        "context": "ظ س د"
+      },
+      {
+        "pdf_page": 591,
+        "loc": "fn:p591_9",
+        "kind": "stray_single_char",
+        "word": "س",
+        "context": "ظ س د"
+      },
+      {
+        "pdf_page": 591,
+        "loc": "fn:p591_9",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "ظ س د"
       }
     ],
     "surface_defects": [
@@ -423,9 +467,27 @@
         "loc": "fn:p546_4",
         "type": "unbalanced_guillemets",
         "snippet": "في (د، ظ): «بحاكي."
+      },
+      {
+        "pdf_page": 578,
+        "loc": "fn:p578_8",
+        "type": "unbalanced_guillemets",
+        "snippet": "في (س): وهو اختيار»."
+      },
+      {
+        "pdf_page": 582,
+        "loc": "fn:p582_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "وذلك فيما أخرجه مسلم: (٢/٦٧٢)، برقم: (١٠٦) كتاب الجنائز - باب استئذان النبي ﷺ ربه في زيارة قبر أمه -"
+      },
+      {
+        "pdf_page": 591,
+        "loc": "fn:p591_5",
+        "type": "unbalanced_guillemets",
+        "snippet": "هو بهذا اللفظ من حديث المغيرة بن شعبة رضي الله عنه: «أنه خطب امرأة فقال النبي ﷺ: «انظر إليها، فهو أح"
       }
     ],
-    "pages_with_oov_tokens": 485
+    "pages_with_oov_tokens": 521
   },
   "visual_review_queue": [
     44,
@@ -451,7 +513,11 @@
     514,
     536,
     537,
-    546
+    546,
+    560,
+    578,
+    582,
+    591
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
