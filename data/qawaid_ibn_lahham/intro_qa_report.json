@@ -1,16 +1,16 @@
 {
-  "batch": "pages_1_135",
+  "batch": "pages_1_166",
   "book_part": "study_intro",
-  "total_pages_processed": 135,
+  "total_pages_processed": 166,
   "page_range": [
     1,
-    135
+    166
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
-    "vision_verified": 135
+    "vision_verified": 166
   },
-  "total_sections": 15,
+  "total_sections": 17,
   "total_footnotes": 203,
   "cross_page_continuations_merged": 3,
   "orphan_continuations": [],
@@ -345,16 +345,24 @@
         "first_num": 1,
         "last_num": 9,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "intro_17",
+        "title": "القسم التحقيقي — أولاً: منهجنا في تحقيق الكتاب",
+        "branches_found": 22,
+        "first_num": 1,
+        "last_num": 22,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 0,
+    "quran_quotes_found": 1,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
-    "ngram_anomalies_count": 28,
+    "ngram_anomalies_count": 39,
     "surface_defects_count": 2,
     "ngram_anomalies": [
       {
@@ -554,6 +562,83 @@
         "kind": "stray_single_char",
         "word": "د",
         "context": "د كتاب التمهيد"
+      },
+      {
+        "pdf_page": 161,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 161,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "ب نسخة المكتبة"
+      },
+      {
+        "pdf_page": 161,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 161,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 161,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "المرموز لها ب"
+      },
+      {
+        "pdf_page": 163,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ب",
+        "context": "ب فهرس الأحاديث"
+      },
+      {
+        "pdf_page": 163,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "د",
+        "context": "د فهرس المسائل"
+      },
+      {
+        "pdf_page": 163,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ز",
+        "context": "ز فهرس الكتب"
+      },
+      {
+        "pdf_page": 163,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ح",
+        "context": "ح فهرس الفرق"
+      },
+      {
+        "pdf_page": 163,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ط",
+        "context": "ط فهرس المراجع"
+      },
+      {
+        "pdf_page": 163,
+        "loc": "matn",
+        "kind": "stray_single_char",
+        "word": "ي",
+        "context": "ي فهرس الموضوعات"
       }
     ],
     "surface_defects": [
@@ -571,7 +656,7 @@
         "snippet": "open=4, close=3"
       }
     ],
-    "pages_with_oov_tokens": 123
+    "pages_with_oov_tokens": 148
   },
   "visual_review_queue": [
     2,
@@ -590,7 +675,9 @@
     92,
     93,
     94,
-    120
+    120,
+    161,
+    163
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
