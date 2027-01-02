@@ -1,18 +1,18 @@
 {
-  "batch": "batch_20",
-  "total_pages_processed": 1000,
+  "batch": "batch_21",
+  "total_pages_processed": 1050,
   "page_range": [
     1,
-    1000
+    1050
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 989
+    "vision_verified": 1039
   },
-  "total_sections": 65,
-  "total_footnotes": 8053,
-  "cross_page_continuations_merged": 285,
+  "total_sections": 66,
+  "total_footnotes": 8403,
+  "cross_page_continuations_merged": 303,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -397,9 +397,9 @@
       {
         "section_id": "qaida_62",
         "title": "القاعدة الثانية والستون: الاستثناء",
-        "branches_found": 12,
+        "branches_found": 13,
         "first_num": 1,
-        "last_num": 3,
+        "last_num": 4,
         "sequence_gaps": [
           {
             "prev": [
@@ -412,6 +412,14 @@
             ]
           }
         ]
+      },
+      {
+        "section_id": "qaida_63",
+        "title": "القاعدة الثالثة والستون: إذا بطل الخصوص هل يبطل العموم؟",
+        "branches_found": 16,
+        "first_num": 1,
+        "last_num": 16,
+        "sequence_gaps": []
       }
     ]
   },
@@ -422,7 +430,7 @@
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 27,
-    "surface_defects_count": 47,
+    "surface_defects_count": 50,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -865,7 +873,7 @@
         "pdf_page": 935,
         "loc": "section:qaida_62:matn",
         "type": "unbalanced_guillemets",
-        "snippet": "open=52, close=51"
+        "snippet": "open=76, close=73"
       },
       {
         "pdf_page": 961,
@@ -902,9 +910,27 @@
         "loc": "fn:p1000_8",
         "type": "unbalanced_guillemets",
         "snippet": "في (س، ظ): بالواو»."
+      },
+      {
+        "pdf_page": 1008,
+        "loc": "fn:p1008_7",
+        "type": "unbalanced_guillemets",
+        "snippet": "أخرجه من حديث ابن عمر رضي الله عنهما قال: قال رسول الله ﷺ: «من حلف على يمين فقال: إن شاء الله فقد اس"
+      },
+      {
+        "pdf_page": 1017,
+        "loc": "fn:p1017_5",
+        "type": "unbalanced_guillemets",
+        "snippet": "نص على ذلك كثير من الفقهاء والأصوليين كما جاء في الحديث عن أبي موسى الأشعري رضي الله عنه: «أن رسول ا"
+      },
+      {
+        "pdf_page": 1044,
+        "loc": "fn:p1044_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "في (ظ): «كلمة «التضحية» شطب عليها."
       }
     ],
-    "pages_with_oov_tokens": 823
+    "pages_with_oov_tokens": 867
   },
   "visual_review_queue": [
     44,
@@ -965,7 +991,10 @@
     980,
     989,
     997,
-    1000
+    1000,
+    1008,
+    1017,
+    1044
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
