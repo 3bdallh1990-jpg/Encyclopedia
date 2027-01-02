@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>القواعد والفوائد الأصولية لابن اللحام — القارئ النصي التفاعلي — موسوعة الأصول الحنبلية</title>
-  <meta name="description" content="القارئ النصي التفاعلي الكامل لكتاب القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية لابن اللحام الحنبلي (طبعة مكتبة الرشد: مقدمة التحقيق والدراسة + 66 قاعدة وفوائدها + 13 فهرساً + 9,617 حاشية تفاعلية)." />
+  <title>القواعد والفوائد الأصولية لابن اللحّام — القارئ النصي التفاعلي — موسوعة الأصول الحنبلية</title>
+  <meta name="description" content="القارئ النصي التفاعلي النقي لكتاب القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية لابن اللحّام الحنبلي (ت 803هـ) مرتّباً موضوعياً على أبواب مختصر التحرير، مع حواشٍ تفاعلية منبثقة مرقّمة تسلسلياً." />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <script>
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./takhrij.css" />
+  <link rel="stylesheet" href="./takhrij.css?v=20270102.1100" />
 </head>
 <body>
   <!-- Compact Single-Row Sticky Top Bar -->
@@ -33,7 +33,7 @@
           <span aria-hidden="true">☰</span>
           <span>الفهرس والبحث</span>
         </button>
-        <span class="tk-brand-title tk-brand-title--reader" title="القواعد والفوائد الأصولية لابن اللحام">القواعد والفوائد الأصولية</span>
+        <span class="tk-brand-title tk-brand-title--reader" title="القواعد والفوائد الأصولية لابن اللحّام">القواعد والفوائد الأصولية</span>
       </div>
       <div class="tk-actions">
         <button type="button" id="fontDownBtn" class="tk-btn tk-btn--icon" title="تصغير الخط" aria-label="تصغير الخط">أ-</button>
@@ -55,7 +55,7 @@
 
       <div class="tk-drawer-tools">
         <div class="tk-input-row">
-          <input type="search" id="bookSearchInput" class="tk-input" placeholder="ابحث في الدراسة والمتن والحواشي والفهارس..." aria-label="بحث داخل الكتاب" />
+          <input type="search" id="bookSearchInput" class="tk-input" placeholder="ابحث في متن ابن اللحّام والحواشي..." aria-label="بحث داخل الكتاب" />
           <button type="button" id="bookSearchBtn" class="tk-btn tk-btn--primary">بحث</button>
         </div>
 
@@ -64,32 +64,30 @@
           <button type="button" id="qaidaJumpBtn" class="tk-btn">انتقال</button>
         </div>
 
-        <div class="tk-tabs" role="tablist" aria-label="أقسام الكتاب">
-          <button type="button" class="tk-tab" role="tab" data-part="study_intro" aria-selected="false">الدراسة (١٧)</button>
-          <button type="button" class="tk-tab" role="tab" data-part="main_text" aria-selected="true">القواعد (٧٢)</button>
-          <button type="button" class="tk-tab" role="tab" data-part="general_indices" aria-selected="false">الفهارس (١٣)</button>
+        <div class="tk-tabs" role="tablist" aria-label="طريقة عرض فهرس الكتاب">
+          <button type="button" class="tk-tab" role="tab" data-view="thematic" aria-selected="true">التقسيم الموضوعي (مختصر التحرير)</button>
+          <button type="button" class="tk-tab" role="tab" data-view="numerical" aria-selected="false">الترتيب الرقمي (١–٦٦)</button>
         </div>
       </div>
 
       <div id="drawerStatus" style="display:none; padding:0.45rem 0.9rem; font-size:0.8rem; color:var(--muted-foreground); border-bottom:1px solid var(--card-border);"></div>
-      <nav id="drawerList" class="tk-drawer-list" aria-label="قائمة الأقسام ونتائج البحث"></nav>
+      <nav id="drawerList" class="tk-drawer-list" aria-label="فهرس الأبواب والقواعد ونتائج البحث"></nav>
     </div>
   </dialog>
 
-  <!-- Interactive Footnote Popup Dialog (Native Modal Dialog with Light-Dismiss) -->
+  <!-- Interactive Footnote Popup Dialog (Popup-Only Footnotes • Native Light-Dismiss) -->
   <dialog id="fnDialog" class="tk-fn-dialog" closedby="any" aria-labelledby="fnDialogTitle">
     <div class="tk-fn-dialog-head">
       <h3 id="fnDialogTitle">حاشية</h3>
       <button type="button" id="closeFnDialogBtn" class="tk-btn tk-btn--icon" aria-label="إغلاق الحاشية">✕</button>
     </div>
     <div id="fnDialogBody" class="tk-fn-dialog-body"></div>
-    <div class="tk-fn-dialog-foot">
-      <button type="button" id="fnDialogJumpBottom" class="tk-btn">عرضها ضمن حواشي القسم ↓</button>
+    <div class="tk-fn-dialog-foot" style="justify-content:flex-end;">
       <button type="button" id="fnDialogCloseFoot" class="tk-btn tk-btn--primary">إغلاق</button>
     </div>
   </dialog>
 
-  <!-- Serene Reading Surface -->
+  <!-- Serene Pure-Matn Reading Surface -->
   <main class="rd-shell">
     <nav class="tk-breadcrumb" style="justify-content:flex-start; margin-bottom:0.85rem;" aria-label="مسار التصفح">
       <a href="../index.html">الرئيسة</a>
@@ -118,7 +116,7 @@
   </main>
 
   <footer class="tk-footer">
-    القواعد والفوائد الأصولية لابن اللحّام (ت ٨٠٣هـ) — طبعة مكتبة الرشد (١٤٢٣هـ) • نص تفاعلي كامل (١٬٥٧٨ صفحة • ١٠٢ قسم • ٩٬٦١٧ حاشية)
+    القواعد والفوائد الأصولية لابن اللحّام الحنبلي (ت ٨٠٣هـ) • ٦٦ قاعدة وفوائدها مرتّبة موضوعياً على أبواب مختصر التحرير
   </footer>
 
   <script>
@@ -154,18 +152,15 @@
       }
 
       function styleTextPlain(escaped) {
-        var s = escaped.replace(/(﴿[^﴿﴾]+﴾)/g, '<span class="rd-quran">$1</span>');
-        s = s.replace(/(\[(?:تنبيه|في مطبوعة الرشد|تكرّر في مطبوعة الرشد)[^\]]*\])/g, '<span class="rd-ednote">$1</span>');
-        return s;
+        return escaped.replace(/(﴿[^﴿﴾]+﴾)/g, '<span class="rd-quran">$1</span>');
       }
 
-      var SUBHEAD_RE = /^(?:مسألة|فصل|تنبيه|تتمة|فرع|فائدة|المسألة\s+(?:الأولى|الثانية|الثالثة|الرابعة|الخامسة)|حرف\s+\S+|\(حرف\s+\S+\)|أولاً\s*[:\-]|ثانياً\s*[:\-]|ثالثاً\s*[:\-]|رابعاً\s*[:\-]|خامساً\s*[:\-]|المبحث\s+\S+)/;
-      var PLATE_RE = /^\[لوحة مخطوطة:\s*(.+?)\]$/;
-      var FN_TAG_RE = /\[\[fn:([^\]]+)\]\]/g;
+      var SUBHEAD_RE = /^(?:مسألة|فصل|تنبيه|تتمة|فرع|فائدة|فوائد\s+أصولية|المسألة\s+(?:الأولى|الثانية|الثالثة|الرابعة|الخامسة)|أولاً\s*[:\-]|ثانياً\s*[:\-]|ثالثاً\s*[:\-]|رابعاً\s*[:\-]|خامساً\s*[:\-])/;
+      var FN_TAG_RE = /\[\[fn:(\d+)\]\]/g;
 
       function isSubheading(blk) {
         var clean = blk.replace(FN_TAG_RE, '').trim();
-        return clean.length > 0 && clean.length <= 130 && SUBHEAD_RE.test(clean);
+        return clean.length > 0 && clean.length <= 120 && SUBHEAD_RE.test(clean);
       }
 
       // Mandatory Safari fallback for <dialog closedby="any"> light-dismiss
@@ -223,13 +218,13 @@
       // State
       var manifest = null;
       var sectionById = Object.create(null);
+      var themeById = Object.create(null);
       var chunkCache = Object.create(null);
       var searchIndex = null;
       var searchLoadingPromise = null;
       var activeSectionId = null;
-      var activeDrawerPart = 'main_text';
+      var activeOrderView = 'thematic'; // التقسيم الموضوعي (مختصر التحرير) هو الافتراضي الرئيس
       var activeChunk = null;
-      var activePopupFnId = null;
 
       // DOM elements
       var readerArticle = document.getElementById('readerArticle');
@@ -247,12 +242,11 @@
       var bookSearchBtn = document.getElementById('bookSearchBtn');
       var qaidaJumpInput = document.getElementById('qaidaJumpInput');
       var qaidaJumpBtn = document.getElementById('qaidaJumpBtn');
-      var partTabs = Array.prototype.slice.call(document.querySelectorAll('.tk-tab[data-part]'));
+      var viewTabs = Array.prototype.slice.call(document.querySelectorAll('.tk-tab[data-view]'));
 
       var fnDialog = document.getElementById('fnDialog');
       var fnDialogTitle = document.getElementById('fnDialogTitle');
       var fnDialogBody = document.getElementById('fnDialogBody');
-      var fnDialogJumpBottom = document.getElementById('fnDialogJumpBottom');
       var closeFnDialogBtn = document.getElementById('closeFnDialogBtn');
       var fnDialogCloseFoot = document.getElementById('fnDialogCloseFoot');
 
@@ -282,14 +276,10 @@
       openDrawerBtn.addEventListener('click', openDrawer);
       closeDrawerBtn.addEventListener('click', closeDrawer);
 
-      function openFootnotePopup(fid) {
-        if (!activeChunk || !activeChunk.footnotes || !activeChunk.footnotes[fid]) return;
-        var fn = activeChunk.footnotes[fid];
-        activePopupFnId = fid;
-        var n = fn.num_in_page;
-        var lbl = (typeof n === 'number' && n >= 900) ? '*' : toArNum(n);
-        var pPrefix = activeChunk.book_part === 'study_intro' ? 'دراسة ص ' : 'ص ';
-        fnDialogTitle.textContent = 'حاشية (' + lbl + ') — طبعة الرشد (' + pPrefix + toArNum(fn.printed_page) + ')';
+      function openFootnotePopup(seqNum) {
+        if (!activeChunk || !activeChunk.footnotes || !activeChunk.footnotes[seqNum]) return;
+        var fn = activeChunk.footnotes[seqNum];
+        fnDialogTitle.textContent = 'حاشية (' + toArNum(fn.num) + ')';
         fnDialogBody.innerHTML = styleTextPlain(escapeHtml(fn.text)).replace(/\n/g, '<br>');
         if (!fnDialog.open) {
           if (typeof fnDialog.showModal === 'function') fnDialog.showModal();
@@ -305,45 +295,59 @@
       }
       closeFnDialogBtn.addEventListener('click', closeFootnotePopup);
       fnDialogCloseFoot.addEventListener('click', closeFootnotePopup);
-      fnDialogJumpBottom.addEventListener('click', function () {
-        var fid = activePopupFnId;
-        closeFootnotePopup();
-        if (!fid) return;
-        var item = document.getElementById('fn-item-' + fid);
-        if (item) {
-          item.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          item.classList.add('is-flash');
-          setTimeout(function () { item.classList.remove('is-flash'); }, 2200);
-        }
-      });
 
       function renderTocList() {
         if (!manifest) return;
         drawerStatus.style.display = 'none';
-        var secs = manifest.sections.filter(function (s) { return s.book_part === activeDrawerPart; });
-        var html = secs.map(function (s) {
+
+        if (activeOrderView === 'thematic') {
+          var activeThemeId = (activeChunk && activeChunk.theme_id) || (manifest.themes[0] && manifest.themes[0].id);
+          var html = manifest.themes.map(function (th) {
+            var isOpen = (th.id === activeThemeId) ? ' open' : '';
+            var itemsHtml = th.section_ids.map(function (sid) {
+              var s = sectionById[sid];
+              if (!s) return '';
+              var isActive = s.id === activeSectionId;
+              return '<button type="button" class="tk-toc-btn' + (isActive ? ' is-active' : '') + '" data-sec-id="' + escapeHtml(s.id) + '">'
+                + '<span>' + escapeHtml(s.title) + '</span>'
+                + '</button>';
+            }).join('');
+            return '<details class="tk-theme-group"' + isOpen + ' data-theme-id="' + escapeHtml(th.id) + '">'
+              + '<summary class="tk-theme-summary">'
+              + '<span class="tk-theme-head-main">'
+              + '<span class="tk-theme-num">' + toArNum(th.order) + '</span>'
+              + '<span class="tk-theme-name">' + escapeHtml(th.title) + '</span>'
+              + '</span>'
+              + '<span class="tk-theme-count">' + toArNum(th.section_count) + '</span>'
+              + '</summary>'
+              + '<div class="tk-theme-items">' + itemsHtml + '</div>'
+              + '</details>';
+          }).join('');
+          drawerList.innerHTML = html;
+          return;
+        }
+
+        // الترتيب الرقمي الثانوي للقواعد (١–٦٦)
+        var numHtml = manifest.numerical_order_ids.map(function (sid) {
+          var s = sectionById[sid];
+          if (!s) return '';
           var isActive = s.id === activeSectionId;
-          var pRange = s.pages_start != null
-            ? (s.pages_end && s.pages_end !== s.pages_start
-              ? 'ص ' + toArNum(s.pages_start) + '–' + toArNum(s.pages_end)
-              : 'ص ' + toArNum(s.pages_start))
-            : '';
           return '<button type="button" class="tk-toc-btn' + (isActive ? ' is-active' : '') + '" data-sec-id="' + escapeHtml(s.id) + '">'
             + '<span>' + escapeHtml(s.title) + '</span>'
-            + '<span class="tk-toc-pp">' + escapeHtml(pRange) + '</span>'
             + '</button>';
         }).join('');
-        drawerList.innerHTML = html;
+        drawerList.innerHTML = numHtml;
       }
 
-      partTabs.forEach(function (tab) {
+      viewTabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          activeDrawerPart = tab.getAttribute('data-part');
-          partTabs.forEach(function (t) {
+          activeOrderView = tab.getAttribute('data-view');
+          viewTabs.forEach(function (t) {
             t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
           });
           bookSearchInput.value = '';
           renderTocList();
+          if (activeChunk) updatePager(activeChunk);
         });
       });
 
@@ -368,12 +372,12 @@
       qaidaJumpBtn.addEventListener('click', jumpToQaida);
       qaidaJumpInput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') jumpToQaida(); });
 
-      // Lazy-loaded Full-Book Search
+      // Lazy-loaded Full-Book Search (Pure Matn + Footnotes)
       function ensureSearchIndex() {
         if (searchIndex) return Promise.resolve(searchIndex);
         if (!searchLoadingPromise) {
           drawerStatus.style.display = 'block';
-          drawerStatus.textContent = 'جاري تحميل فهرس البحث (١٬٥٧٨ صفحة)...';
+          drawerStatus.textContent = 'جاري تحميل فهرس البحث...';
           searchLoadingPromise = fetch(CHUNKS_BASE + 'search_index.json')
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(function (data) { searchIndex = data; return data; });
@@ -421,13 +425,19 @@
               }
             }
             if (where) {
-              hits.push({ id: e.id, bp: e.bp, title: e.t, where: where, snip: snip });
+              var thObj = themeById[e.th];
+              hits.push({
+                id: e.id,
+                themeTitle: thObj ? thObj.title : '',
+                title: e.t,
+                where: where,
+                snip: snip
+              });
             }
           }
-          var partNames = { study_intro: 'الدراسة', main_text: 'المتن', general_indices: 'الفهارس' };
           drawerStatus.style.display = 'block';
           drawerStatus.textContent = hits.length
-            ? ('عُثر على ' + toArNum(hits.length) + ' نتيجة في الدراسة والمتن والحواشي والفهارس:')
+            ? ('عُثر على ' + toArNum(hits.length) + ' نتيجة في المتن والحواشي:')
             : 'لم يُعثر على نتائج مطابقة.';
 
           if (!hits.length) {
@@ -438,7 +448,8 @@
           drawerList.innerHTML = hits.map(function (h) {
             var safeSnip = escapeHtml(h.snip).split(safeQ).join('<mark>' + safeQ + '</mark>');
             return '<button type="button" class="tk-search-hit" data-sec-id="' + escapeHtml(h.id) + '">'
-              + '<span class="tk-search-hit-title">' + escapeHtml(h.title) + ' — <small>(' + escapeHtml(partNames[h.bp] || '') + ' • ' + escapeHtml(h.where) + ')</small></span>'
+              + '<span class="tk-search-hit-title">' + escapeHtml(h.title) + ' — <small>(' + escapeHtml(h.where) + ')</small></span>'
+              + (h.themeTitle ? '<span style="font-size:0.74rem; color:var(--warning); font-weight:600;">' + escapeHtml(h.themeTitle) + '</span>' : '')
               + '<span class="tk-search-hit-snip">' + safeSnip + '</span>'
               + '</button>';
           }).join('');
@@ -451,25 +462,34 @@
       bookSearchBtn.addEventListener('click', runBookSearch);
       bookSearchInput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') runBookSearch(); });
 
-      // Render a loaded section chunk into the serene reading surface
+      function updatePager(chunk) {
+        var prevId = activeOrderView === 'thematic' ? chunk.prev_thematic_id : chunk.prev_numerical_id;
+        var nextId = activeOrderView === 'thematic' ? chunk.next_thematic_id : chunk.next_numerical_id;
+
+        if (prevId && sectionById[prevId]) {
+          prevBtn.disabled = false;
+          prevBtn.dataset.targetId = prevId;
+          prevTitle.textContent = sectionById[prevId].title;
+        } else {
+          prevBtn.disabled = true;
+          prevBtn.dataset.targetId = '';
+          prevTitle.textContent = 'بداية الكتاب';
+        }
+        if (nextId && sectionById[nextId]) {
+          nextBtn.disabled = false;
+          nextBtn.dataset.targetId = nextId;
+          nextTitle.textContent = sectionById[nextId].title;
+        } else {
+          nextBtn.disabled = true;
+          nextBtn.dataset.targetId = '';
+          nextTitle.textContent = 'نهاية الكتاب';
+        }
+      }
+
+      // Render Pure-Matn Section (NO [ص X], NO manuscript [...], NO bottom footnote dump)
       function renderSection(chunk) {
         activeChunk = chunk;
         activeSectionId = chunk.id;
-        activeDrawerPart = chunk.book_part;
-        partTabs.forEach(function (t) {
-          t.setAttribute('aria-selected', t.getAttribute('data-part') === activeDrawerPart ? 'true' : 'false');
-        });
-
-        var isIntro = chunk.book_part === 'study_intro';
-        var isIndex = chunk.book_part === 'general_indices' || chunk.type === 'index';
-        var pp = chunk.printed_pages || [];
-        var ppPrefix = isIntro ? 'قسم الدراسة (طبعة الرشد): ص ' : 'طبعة مكتبة الرشد: ص ';
-        var ppText = pp.length > 1
-          ? (ppPrefix + toArNum(pp[0]) + ' – ' + toArNum(pp[pp.length - 1]))
-          : (pp.length === 1 ? (ppPrefix + toArNum(pp[0])) : '');
-
-        var fnOrder = [];
-        var fnSeen = Object.create(null);
 
         function renderRichBlock(text) {
           var out = [];
@@ -480,17 +500,12 @@
             if (m.index > lastIdx) {
               out.push(styleTextPlain(escapeHtml(text.slice(lastIdx, m.index))).replace(/\n/g, '<br>'));
             }
-            var fid = m[1];
-            var fnObj = chunk.footnotes && chunk.footnotes[fid];
+            var seqNum = m[1];
+            var fnObj = chunk.footnotes && chunk.footnotes[seqNum];
             if (fnObj) {
-              if (!fnSeen[fid]) {
-                fnSeen[fid] = true;
-                fnOrder.push(fid);
-              }
-              var n = fnObj.num_in_page;
-              var lbl = (typeof n === 'number' && n >= 900) ? '*' : toArNum(n);
+              var lbl = toArNum(fnObj.num);
               out.push(
-                '<button type="button" class="rd-fn-ref" id="fn-ref-' + escapeHtml(fid) + '" data-fn-id="' + escapeHtml(fid) + '" title="عرض الحاشية (' + escapeHtml(lbl) + ')">(' + escapeHtml(lbl) + ')</button>'
+                '<button type="button" class="rd-fn-ref" data-fn-id="' + escapeHtml(seqNum) + '" title="عرض الحاشية (' + escapeHtml(lbl) + ')">(' + escapeHtml(lbl) + ')</button>'
               );
             }
             lastIdx = FN_TAG_RE.lastIndex;
@@ -502,125 +517,36 @@
         }
 
         var bodyParts = [];
-        (chunk.paragraphs || []).forEach(function (paraObj) {
-          var pno = paraObj.printed_page;
-          var raw = String(paraObj.text || '').trim();
-          if (!raw) return;
-          var blocks = raw.split(/\n\s*\n/).map(function (b) { return b.trim(); }).filter(Boolean);
-          var badgeShown = false;
-
-          blocks.forEach(function (blk) {
-            if (/^[\*\sـ\-]+$/.test(blk) && blk.indexOf('*') !== -1) {
-              bodyParts.push('<div class="rd-ornament" aria-hidden="true">* * *</div>');
-              return;
-            }
-            var mPlate = PLATE_RE.exec(blk);
-            if (mPlate) {
-              var pBadge = (!badgeShown && pno != null)
-                ? '<span class="rd-page-marker rd-page-marker--intro">[دراسة ص ' + toArNum(pno) + ']</span> '
-                : '';
-              badgeShown = true;
-              bodyParts.push(
-                '<div class="rd-plate-card">'
-                + '<div class="rd-plate-label">لوحة مخطوطة</div>'
-                + '<div class="rd-plate-caption">' + pBadge + styleTextPlain(escapeHtml(mPlate[1].trim())) + '</div>'
-                + '</div>'
-              );
-              return;
-            }
-
-            var marker = '';
-            if (!badgeShown && pno != null) {
-              marker = isIntro
-                ? '<span class="rd-page-marker rd-page-marker--intro">[دراسة ص ' + toArNum(pno) + ']</span>'
-                : '<span class="rd-page-marker">[ص ' + toArNum(pno) + ']</span>';
-              badgeShown = true;
-            }
-
-            if (!isIndex && isSubheading(blk)) {
-              bodyParts.push('<h2 class="rd-subheading">' + marker + renderRichBlock(blk) + '</h2>');
-            } else {
-              bodyParts.push('<p class="rd-para">' + marker + renderRichBlock(blk) + '</p>');
-            }
-          });
+        (chunk.paragraphs || []).forEach(function (blk) {
+          var s = String(blk || '').trim();
+          if (!s) return;
+          if (/^[\*\sـ\-]+$/.test(s) && s.indexOf('*') !== -1) {
+            bodyParts.push('<div class="rd-ornament" aria-hidden="true">* * *</div>');
+            return;
+          }
+          if (isSubheading(s)) {
+            bodyParts.push('<h2 class="rd-subheading">' + renderRichBlock(s) + '</h2>');
+          } else {
+            bodyParts.push('<p class="rd-para">' + renderRichBlock(s) + '</p>');
+          }
         });
-
-        // Append any footnotes in section dict not already pushed (safety guard)
-        if (chunk.footnotes) {
-          Object.keys(chunk.footnotes).forEach(function (fid) {
-            if (!fnSeen[fid]) {
-              fnSeen[fid] = true;
-              fnOrder.push(fid);
-            }
-          });
-        }
-
-        var fnSectionHtml = '';
-        if (fnOrder.length > 0) {
-          var pTagPrefix = isIntro ? 'دراسة ص ' : 'ص ';
-          var itemsHtml = fnOrder.map(function (fid) {
-            var fnObj = chunk.footnotes[fid];
-            var n = fnObj.num_in_page;
-            var lbl = (typeof n === 'number' && n >= 900) ? '*' : toArNum(n);
-            return '<div class="rd-fn-item" id="fn-item-' + escapeHtml(fid) + '">'
-              + '<button type="button" class="rd-fn-back" data-back-fn="' + escapeHtml(fid) + '" title="العودة لموضع الإحالة في المتن">↑ (' + escapeHtml(lbl) + ')</button>'
-              + '<span class="rd-fn-page-tag">[' + pTagPrefix + toArNum(fnObj.printed_page) + ']</span>'
-              + '<span>' + styleTextPlain(escapeHtml(fnObj.text)).replace(/\n/g, '<br>') + '</span>'
-              + '</div>';
-          }).join('');
-          fnSectionHtml = '<section class="rd-footnotes" aria-label="حواشي القسم">'
-            + '<h3 class="rd-footnotes-title">حواشي هذا القسم (' + toArNum(fnOrder.length) + ' حاشية)</h3>'
-            + '<div class="rd-fn-list">' + itemsHtml + '</div>'
-            + '</section>';
-        }
 
         readerArticle.innerHTML =
           '<header class="rd-section-header">'
-          + '<div class="rd-part-tag">' + escapeHtml(chunk.part_label) + '</div>'
+          + '<div class="rd-part-tag">الباب ' + toArNum(chunk.theme_order) + ': ' + escapeHtml(chunk.theme_title) + '</div>'
           + '<h1 class="rd-section-title">' + escapeHtml(chunk.title) + '</h1>'
-          + (ppText ? '<div class="rd-section-pages">' + escapeHtml(ppText) + '</div>' : '')
           + '</header>'
-          + '<div class="rd-body' + (isIndex ? ' rd-body--index' : '') + '">' + bodyParts.join('') + '</div>'
-          + fnSectionHtml;
+          + '<div class="rd-body">' + bodyParts.join('') + '</div>';
 
-        // Update Prev / Next buttons
-        if (chunk.prev_id && sectionById[chunk.prev_id]) {
-          prevBtn.disabled = false;
-          prevBtn.dataset.targetId = chunk.prev_id;
-          prevTitle.textContent = sectionById[chunk.prev_id].title;
-        } else {
-          prevBtn.disabled = true;
-          prevBtn.dataset.targetId = '';
-          prevTitle.textContent = 'بداية الكتاب';
-        }
-        if (chunk.next_id && sectionById[chunk.next_id]) {
-          nextBtn.disabled = false;
-          nextBtn.dataset.targetId = chunk.next_id;
-          nextTitle.textContent = sectionById[chunk.next_id].title;
-        } else {
-          nextBtn.disabled = true;
-          nextBtn.dataset.targetId = '';
-          nextTitle.textContent = 'نهاية الكتاب';
-        }
-
-        try { localStorage.setItem('qawaid_lahham_last_sec_v1', chunk.id); } catch (e) {}
+        updatePager(chunk);
+        try { localStorage.setItem('qawaid_lahham_last_sec_v2', chunk.id); } catch (e) {}
       }
 
-      // Click delegation inside readerArticle for interactive footnotes & back-jump
+      // Click delegation inside readerArticle for popup-only interactive footnotes
       readerArticle.addEventListener('click', function (ev) {
         var fnBtn = ev.target.closest('[data-fn-id]');
         if (fnBtn) {
           openFootnotePopup(fnBtn.getAttribute('data-fn-id'));
-          return;
-        }
-        var backBtn = ev.target.closest('[data-back-fn]');
-        if (backBtn) {
-          var fid = backBtn.getAttribute('data-back-fn');
-          var refEl = document.getElementById('fn-ref-' + fid);
-          if (refEl) {
-            refEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            refEl.focus();
-          }
         }
       });
 
@@ -663,15 +589,16 @@
         }
       });
 
-      // Bootstrap manifest (~35 KB)
+      // Bootstrap lightweight manifest (~29 KB)
       fetch(CHUNKS_BASE + 'manifest.json')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (m) {
           manifest = m;
           m.sections.forEach(function (s) { sectionById[s.id] = s; });
+          m.themes.forEach(function (th) { themeById[th.id] = th; });
           var hashId = window.location.hash.replace(/^#/, '');
           var savedId = '';
-          try { savedId = localStorage.getItem('qawaid_lahham_last_sec_v1') || ''; } catch (e) {}
+          try { savedId = localStorage.getItem('qawaid_lahham_last_sec_v2') || ''; } catch (e) {}
           var startId = (hashId && sectionById[hashId]) ? hashId : ((savedId && sectionById[savedId]) ? savedId : 'intro');
           loadSection(startId, { updateHash: false });
         })

@@ -832,17 +832,17 @@ dialog.tk-fn-dialog::backdrop {
 
 .tk-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.35rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
 }
 
 .tk-tab {
-  padding: 0.35rem 0.4rem;
-  border-radius: 0.5rem;
+  padding: 0.42rem 0.45rem;
+  border-radius: 0.55rem;
   border: 1px solid var(--card-border);
   background: var(--paper);
   color: var(--muted-foreground);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-align: center;
 }
@@ -856,10 +856,84 @@ dialog.tk-fn-dialog::backdrop {
 .tk-drawer-list {
   flex: 1;
   overflow-y: auto;
-  padding: 0.6rem 0.7rem 1.5rem;
+  padding: 0.65rem 0.7rem 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.45rem;
+}
+
+.tk-theme-group {
+  border: 1px solid var(--card-border);
+  border-radius: 0.72rem;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.tk-theme-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.58rem 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: color-mix(in srgb, var(--content) 55%, var(--card));
+  border-bottom: 1px solid transparent;
+  user-select: none;
+}
+
+.tk-theme-summary::-webkit-details-marker { display: none; }
+
+.tk-theme-group[open] > .tk-theme-summary {
+  border-bottom-color: var(--card-border);
+}
+
+.tk-theme-head-main {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tk-theme-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--primary) 14%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tk-theme-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.45;
+}
+
+.tk-theme-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 0.08rem 0.48rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tk-theme-items {
+  padding: 0.35rem 0.4rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
 }
 
 .tk-toc-btn {
@@ -868,10 +942,11 @@ dialog.tk-fn-dialog::backdrop {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.55rem;
+  padding: 0.46rem 0.6rem;
+  border-radius: 0.5rem;
   text-align: right;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
   color: var(--foreground);
   border: 1px solid transparent;
 }
