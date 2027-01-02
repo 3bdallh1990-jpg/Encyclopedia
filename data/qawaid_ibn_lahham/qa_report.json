@@ -1,18 +1,18 @@
 {
-  "batch": "batch_04",
-  "total_pages_processed": 200,
+  "batch": "batch_05",
+  "total_pages_processed": 250,
   "page_range": [
     1,
-    200
+    250
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 189
+    "vision_verified": 239
   },
-  "total_sections": 9,
-  "total_footnotes": 1892,
-  "cross_page_continuations_merged": 65,
+  "total_sections": 14,
+  "total_footnotes": 2349,
+  "cross_page_continuations_merged": 78,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -92,6 +92,30 @@
       {
         "section_id": "qaida_08",
         "title": "[الـ]قاعدة [الثامنة]",
+        "branches_found": 22,
+        "first_num": 1,
+        "last_num": 22,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_09",
+        "title": "[الـ]قاعدة [التاسعة]",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_10",
+        "title": "[الـ]قاعدة [العاشرة]",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_12",
+        "title": "[الـ]قاعدة [الثانية عشرة]",
         "branches_found": 2,
         "first_num": 1,
         "last_num": 2,
@@ -100,7 +124,7 @@
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 5,
+    "quran_quotes_found": 12,
     "quran_issues_count": 0,
     "issues": []
   },
@@ -170,7 +194,7 @@
         "snippet": "قال ابن فارس : «الجيم والهاء واللام أصلان، أحدهما : خلاف العلم، والآخر : الخفة وخلاف الطمأنينة. انظر"
       }
     ],
-    "pages_with_oov_tokens": 195
+    "pages_with_oov_tokens": 238
   },
   "visual_review_queue": [
     44,

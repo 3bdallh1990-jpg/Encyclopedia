@@ -654,9 +654,10 @@ def build_and_audit_book(
                         continue
                 ngram_anomalies.append({"pdf_page": pno, "loc": loc, **anom})
 
-            # Gate 3B: Surface OCR corruption patterns (strip Quran spans and '* * *' section dividers first)
+            # Gate 3B: Surface OCR corruption patterns (strip Quran spans, '* * *' dividers, and leading '* ' bullets first)
             no_q = re.sub(r"﴿[^﴾]+﴾", " ", clean_blk)
             no_q = re.sub(r"(?m)^\s*\*\s*\*\s*\*\s*$", "", no_q)
+            no_q = re.sub(r"(?m)^\s*\*\s+", "", no_q)
             for m_asc in STRAY_ASCII_RE.finditer(no_q):
                 surface_defects.append(
                     {
