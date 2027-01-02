@@ -1,18 +1,18 @@
 {
-  "batch": "batch_18",
-  "total_pages_processed": 900,
+  "batch": "batch_19",
+  "total_pages_processed": 950,
   "page_range": [
     1,
-    900
+    950
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 889
+    "vision_verified": 939
   },
-  "total_sections": 63,
-  "total_footnotes": 7350,
-  "cross_page_continuations_merged": 245,
+  "total_sections": 65,
+  "total_footnotes": 7670,
+  "cross_page_continuations_merged": 271,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -385,17 +385,33 @@
         "first_num": 1,
         "last_num": 2,
         "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_61",
+        "title": "القاعدة الحادية والستون: هل العبرة بعموم اللفظ أو بخصوص السبب؟",
+        "branches_found": 3,
+        "first_num": 1,
+        "last_num": 3,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_62",
+        "title": "القاعدة الثانية والستون: الاستثناء",
+        "branches_found": 2,
+        "first_num": 1,
+        "last_num": 2,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 111,
+    "quran_quotes_found": 128,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 27,
-    "surface_defects_count": 35,
+    "surface_defects_count": 40,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -803,9 +819,39 @@
         "loc": "fn:p884_8",
         "type": "unbalanced_guillemets",
         "snippet": "أخرجه من حديث أبي أيوب الأنصاري: أن النبي ﷺ قال: «إذا أتيتم الغائط فلا تستقبلوا القبلة ولا تستدبروها"
+      },
+      {
+        "pdf_page": 901,
+        "loc": "fn:p901_1",
+        "type": "unbalanced_guillemets",
+        "snippet": "في (ك): ثلاث»."
+      },
+      {
+        "pdf_page": 908,
+        "loc": "fn:p908_11",
+        "type": "unbalanced_guillemets",
+        "snippet": "حديث عبد بن زمعة ورد من رواية عائشة رضي الله عنها قالت: كان عتبة بن أبي وقاص عهد إلى أخيه سعد بن أبي"
+      },
+      {
+        "pdf_page": 917,
+        "loc": "fn:p917_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "أخرجه من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «لا يلدغ المؤمن من جحر مرتين».\nالبخاري: ("
+      },
+      {
+        "pdf_page": 918,
+        "loc": "fn:p918_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "سبب الحديث: أنه لما أسر أبو عزة الجمحي الشاعر ببدر، وشكا عائلة وفقراً، فمنّ عليه رسول الله ﷺ وأطلقه "
+      },
+      {
+        "pdf_page": 924,
+        "loc": "fn:p924_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "هذا أثر رواه مالك في الموطأ عن «زيد بن أسلم: أنه كان الربا في الجاهلية أن يكون للرجل على الرجل الحق "
       }
     ],
-    "pages_with_oov_tokens": 737
+    "pages_with_oov_tokens": 777
   },
   "visual_review_queue": [
     44,
@@ -854,7 +900,12 @@
     871,
     881,
     882,
-    884
+    884,
+    901,
+    908,
+    917,
+    918,
+    924
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
