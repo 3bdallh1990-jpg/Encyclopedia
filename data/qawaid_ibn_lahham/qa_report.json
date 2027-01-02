@@ -1,18 +1,18 @@
 {
-  "batch": "batch_19",
-  "total_pages_processed": 950,
+  "batch": "batch_20",
+  "total_pages_processed": 1000,
   "page_range": [
     1,
-    950
+    1000
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 939
+    "vision_verified": 989
   },
   "total_sections": 65,
-  "total_footnotes": 7670,
-  "cross_page_continuations_merged": 271,
+  "total_footnotes": 8053,
+  "cross_page_continuations_merged": 285,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -397,21 +397,32 @@
       {
         "section_id": "qaida_62",
         "title": "القاعدة الثانية والستون: الاستثناء",
-        "branches_found": 2,
+        "branches_found": 12,
         "first_num": 1,
-        "last_num": 2,
-        "sequence_gaps": []
+        "last_num": 3,
+        "sequence_gaps": [
+          {
+            "prev": [
+              973,
+              9
+            ],
+            "curr": [
+              999,
+              1
+            ]
+          }
+        ]
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 128,
+    "quran_quotes_found": 148,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 27,
-    "surface_defects_count": 40,
+    "surface_defects_count": 47,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -849,9 +860,51 @@
         "loc": "fn:p924_2",
         "type": "unbalanced_guillemets",
         "snippet": "هذا أثر رواه مالك في الموطأ عن «زيد بن أسلم: أنه كان الربا في الجاهلية أن يكون للرجل على الرجل الحق "
+      },
+      {
+        "pdf_page": 935,
+        "loc": "section:qaida_62:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=52, close=51"
+      },
+      {
+        "pdf_page": 961,
+        "loc": "fn:p961_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "الزجاج: هو إبراهيم بن السّريّ بن سهل الزجاج، أبو إسحاق، النحوي اللغوي، كان من أهل الفضل والدين، حسن "
+      },
+      {
+        "pdf_page": 978,
+        "loc": "fn:p978_1",
+        "type": "unbalanced_guillemets",
+        "snippet": "المرتضى: هو علي بن الحسين بن موسى بن محمد بن إبراهيم بن موسى الكاظم بن جعفر الصادق بن محمد الباقر بن"
+      },
+      {
+        "pdf_page": 980,
+        "loc": "fn:p980_8",
+        "type": "unbalanced_guillemets",
+        "snippet": "قرر أبو يعلى وأبو الخطاب: أن الاستثناء في هذه الصورة صحيح، وأنه يقع بالمطلقة بهذه الصيغة طلقتان. انظ"
+      },
+      {
+        "pdf_page": 989,
+        "loc": "fn:p989_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "ما ذكره المصنف من أن الرجل إذا قال لزوجته التي لم يدخل بها: «إن دخلت الدار فأنت طالق، فطالق، فطالق، "
+      },
+      {
+        "pdf_page": 997,
+        "loc": "fn:p997_3",
+        "type": "unbalanced_guillemets",
+        "snippet": "اختلف العلماء في نقل الاتفاق أو الاختلاف في مسألة: «الاستثناء من الاثبات نفي» على قولين:\nفالجمهور: ن"
+      },
+      {
+        "pdf_page": 1000,
+        "loc": "fn:p1000_8",
+        "type": "unbalanced_guillemets",
+        "snippet": "في (س، ظ): بالواو»."
       }
     ],
-    "pages_with_oov_tokens": 777
+    "pages_with_oov_tokens": 823
   },
   "visual_review_queue": [
     44,
@@ -905,7 +958,14 @@
     908,
     917,
     918,
-    924
+    924,
+    935,
+    961,
+    978,
+    980,
+    989,
+    997,
+    1000
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
