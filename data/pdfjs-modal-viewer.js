@@ -53,11 +53,31 @@
       .replace(/'/g, '&#39;');
   }
 
+  const SITE_ROOT_URL = (() => {
+    try {
+      const cs = document.currentScript;
+      if (cs && cs.src) {
+        return new URL('../', cs.src).href;
+      }
+    } catch (_) {}
+    return '';
+  })();
+
+  function resolveSiteAsset(relPath) {
+    const clean = String(relPath || '').replace(/^\.\//, '');
+    if (SITE_ROOT_URL) {
+      try {
+        return new URL(clean, SITE_ROOT_URL).href;
+      } catch (_) {}
+    }
+    return './' + clean;
+  }
+
   function ensurePdfJsLoaded() {
+    const workerUrl = appendVersionParam(resolveSiteAsset('assets/vendor/pdfjs/pdf.worker.min.js'));
     if (window.pdfjsLib) {
       if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-          appendVersionParam('./assets/vendor/pdfjs/pdf.worker.min.js');
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
       }
       return Promise.resolve(window.pdfjsLib);
     }
@@ -65,7 +85,7 @@
 
     pdfjsLoadPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = appendVersionParam('./assets/vendor/pdfjs/pdf.min.js');
+      script.src = appendVersionParam(resolveSiteAsset('assets/vendor/pdfjs/pdf.min.js'));
       script.async = true;
       script.onload = () => {
         if (!window.pdfjsLib) {
@@ -73,8 +93,7 @@
           reject(new Error('PDF.js library did not initialize.'));
           return;
         }
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-          appendVersionParam('./assets/vendor/pdfjs/pdf.worker.min.js');
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
         resolve(window.pdfjsLib);
       };
       script.onerror = () => {

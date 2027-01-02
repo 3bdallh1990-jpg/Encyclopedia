@@ -8,6 +8,7 @@
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <script>
+    window.APP_BUILD_VERSION = '20270102.1313';
     (function () {
       try {
         var t = localStorage.getItem('hanbali_usul_theme_v1');
@@ -22,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./takhrij.css?v=20270102.1117" />
+  <link rel="stylesheet" href="./takhrij.css?v=20270102.1313" />
+  <script defer src="../data/pdfjs-modal-viewer.js?v=20270102.1313"></script>
 </head>
 <body>
   <!-- Compact Single-Row Sticky Top Bar -->
@@ -31,15 +33,21 @@
       <div class="tk-brand">
         <button type="button" id="openDrawerBtn" class="tk-btn tk-btn--primary" aria-haspopup="dialog" aria-controls="tocDrawer" aria-expanded="false">
           <span aria-hidden="true">☰</span>
-          <span>الفهرس والبحث</span>
+          <span>الفهرس<span class="tk-drawer-btn-ext"> والبحث</span></span>
         </button>
-        <span class="tk-brand-title tk-brand-title--reader" title="القواعد والفوائد الأصولية لابن اللحّام">القواعد والفوائد الأصولية</span>
+        <span class="tk-brand-title tk-brand-title--reader" title="ترتيب قواعد ابن اللحّام — القواعد والفوائد الأصولية">ترتيب قواعد ابن اللحام</span>
       </div>
       <div class="tk-actions">
         <button type="button" id="fontDownBtn" class="tk-btn tk-btn--icon" title="تصغير الخط" aria-label="تصغير الخط">أ-</button>
         <button type="button" id="fontUpBtn" class="tk-btn tk-btn--icon" title="تكبير الخط" aria-label="تكبير الخط">أ+</button>
         <button type="button" id="themeToggleBtn" class="tk-btn tk-btn--icon" title="تبديل نمط القراءة" aria-label="تبديل نمط القراءة">☀️</button>
-        <span id="gdriveSlot"></span>
+        <button type="button" id="readerPdfPreviewBtn" class="tk-btn tk-btn--pdf" title="معاينة نسخة الكتاب PDF داخل الموقع (٥١٢ صفحة • ٣.٢٥ م.ب)" aria-label="معاينة نسخة الكتاب PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>PDF</span>
+        </button>
+        <a id="readerPdfDownloadBtn" class="tk-btn tk-btn--icon" href="../exports/tartib_qawaid_ibn_lahham.pdf?v=20270102.1313" download="ترتيب قواعد ابن اللحام - موسوعة الأصول الحنبلية.pdf" title="تحميل نسخة الكتاب PDF (٣.٢٥ م.ب)" aria-label="تحميل نسخة الكتاب PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
         <a href="./furu-min-usul.html" class="tk-btn" title="العودة إلى تخريج الفروع من الأصول">العودة →</a>
       </div>
     </div>
@@ -101,15 +109,27 @@
 
   <!-- Serene Pure-Matn Reading Surface -->
   <main class="rd-shell">
-    <nav class="tk-breadcrumb" style="justify-content:flex-start; margin-bottom:0.85rem;" aria-label="مسار التصفح">
+    <nav class="tk-breadcrumb" style="justify-content:flex-start; margin-bottom:0.65rem;" aria-label="مسار التصفح">
       <a href="../index.html">الرئيسة</a>
       <span aria-hidden="true">/</span>
       <a href="./index.html">التخريج</a>
       <span aria-hidden="true">/</span>
       <a href="./furu-min-usul.html">تخريج الفروع من الأصول</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">القواعد والفوائد الأصولية</span>
+      <span aria-current="page">ترتيب قواعد ابن اللحام</span>
     </nav>
+
+    <details class="rd-method-note">
+      <summary class="rd-method-summary">
+        <span>منهج الهوامش في هذه النسخة (موحّد مع نسخة الـ PDF)</span>
+        <span class="rd-method-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="rd-method-body">
+        <p>
+          اقتصرت الحواشي التفاعلية في هذه النسخة (بما يطابق نسخة الكتاب PDF) على توثيق النصوص والآيات وتخريج الأحاديث باقتضاب، وفكّ الكنى المشتركة عند اللبس، وبيان الصحيح المعتمد في المذهب، والاكتفاء بكتابين أو ثلاثة من أمهات أصول الحنابلة وكتب المتأخرين المعتمدة في الفقه؛ مع الاستغناء عن تعريفات المصطلحات وتراجم الأعلام بما هو مخدوم في قسمَي <a href="../index.html#glossary">المصطلحات</a> و<a href="../index.html#aalam">الأعلام والمصادر</a> في الموسوعة. ومن أراد التوسع في فروق النسخ الخطية واستيعاب الحواشي المطوّلة فليرجع إلى أصل الكتاب المطبوع.
+        </p>
+      </div>
+    </details>
 
     <article id="readerArticle" class="rd-paper" aria-live="polite">
       <p style="text-align:center; color:var(--muted-foreground); padding:2rem 0;">جاري تحميل القسم...</p>
@@ -128,17 +148,16 @@
   </main>
 
   <footer class="tk-footer">
-    القواعد والفوائد الأصولية لابن اللحّام الحنبلي (ت ٨٠٣هـ) • ٦٦ قاعدة وفوائدها مرتّبة موضوعياً على أبواب مختصر التحرير
+    ترتيب قواعد ابن اللحام (ت ٨٠٣هـ) • ٦٦ قاعدة وفوائدها مرتّبة موضوعياً على أبواب مختصر التحرير — موسوعة الأصول الحنبلية
   </footer>
 
   <script>
-    // متغير اختياري لرابط جوجل درايف الخارجي فقط (لا يُعرض أي ملف PDF محلي نهائياً)
-    const GDRIVE_URL = "";
     const CHUNKS_BASE = "../data/qawaid_ibn_lahham/web_chunks/";
 
     (function () {
       'use strict';
 
+      var V_SUFFIX = window.APP_BUILD_VERSION ? ('?v=' + encodeURIComponent(window.APP_BUILD_VERSION)) : '';
       var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
       function toArNum(val) {
         return String(val == null ? '' : val).replace(/[0-9]/g, function (d) { return AR_DIGITS[Number(d)]; });
@@ -189,16 +208,36 @@
         });
       }
 
-      // Optional Google Drive external link (never renders any local PDF link)
-      if (GDRIVE_URL) {
-        var gSlot = document.getElementById('gdriveSlot');
-        var gLink = document.createElement('a');
-        gLink.href = GDRIVE_URL;
-        gLink.target = '_blank';
-        gLink.rel = 'noopener noreferrer';
-        gLink.className = 'tk-btn';
-        gLink.textContent = 'Google Drive ↗';
-        gSlot.appendChild(gLink);
+      // Quick-access PDF preview modal (unified Encyclopedia PDF.js viewer)
+      var TARTIB_LAHHAM_PDF = {
+        title: 'ترتيب قواعد ابن اللحام',
+        pdfPath: '../exports/tartib_qawaid_ibn_lahham.pdf',
+        downloadName: 'ترتيب قواعد ابن اللحام - موسوعة الأصول الحنبلية.pdf',
+        metaText: '٥١٢ صفحة • PDF ٣.٢٥ م.ب • ٦٦ قاعدة وفوائدها على أبواب مختصر التحرير • إعداد: عبد الله أحمد الحريتي',
+        quickJumps: [
+          { label: 'الغلاف', page: 1 },
+          { label: 'مقدمة العمل', page: 3 },
+          { label: 'الباب الأول', page: 5 },
+          { label: 'فهرس الموضوعات', page: 507 }
+        ]
+      };
+      var readerPdfPreviewBtn = document.getElementById('readerPdfPreviewBtn');
+      if (readerPdfPreviewBtn) {
+        readerPdfPreviewBtn.addEventListener('click', function () {
+          var pdfHref = TARTIB_LAHHAM_PDF.pdfPath + V_SUFFIX;
+          if (typeof window.openEncyclopediaPdfViewer === 'function') {
+            window.openEncyclopediaPdfViewer({
+              url: pdfHref,
+              title: TARTIB_LAHHAM_PDF.title,
+              downloadName: TARTIB_LAHHAM_PDF.downloadName,
+              metaText: TARTIB_LAHHAM_PDF.metaText,
+              initialPage: 1,
+              quickJumps: TARTIB_LAHHAM_PDF.quickJumps
+            });
+            return;
+          }
+          window.open(pdfHref, '_blank', 'noopener');
+        });
       }
 
       // Theme & Font Scale Controls
@@ -479,7 +518,7 @@
         if (!searchLoadingPromise) {
           drawerStatus.style.display = 'block';
           drawerStatus.textContent = 'جاري تحميل فهرس البحث...';
-          searchLoadingPromise = fetch(CHUNKS_BASE + 'search_index.json')
+          searchLoadingPromise = fetch(CHUNKS_BASE + 'search_index.json' + V_SUFFIX)
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(function (data) { searchIndex = data; return data; });
         }
@@ -673,7 +712,7 @@
           return;
         }
         readerArticle.innerHTML = '<p style="text-align:center; color:var(--muted-foreground); padding:2rem 0;">جاري تحميل «' + escapeHtml(meta.title) + '»...</p>';
-        fetch(CHUNKS_BASE + meta.chunk_file)
+        fetch(CHUNKS_BASE + meta.chunk_file + V_SUFFIX)
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (chunk) {
             chunkCache[meta.id] = chunk;
@@ -693,7 +732,7 @@
       });
 
       // Bootstrap lightweight manifest (~29 KB)
-      fetch(CHUNKS_BASE + 'manifest.json')
+      fetch(CHUNKS_BASE + 'manifest.json' + V_SUFFIX)
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (m) {
           manifest = m;

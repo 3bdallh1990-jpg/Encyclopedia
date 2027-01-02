@@ -257,15 +257,20 @@ def purify_block_text(text: str, extra_footnotes: Dict[str, dict], sec_id: str, 
     """ينقّي نص الفقرة من معقوفات النسخ الخطية والتنبيهات المطبوعة مع إبقاء وسوم الحواشي والآيات."""
     s = text
 
-    # 1) نقل التنبيهات التحريرية الخمسة إلى حواشٍ تفاعلية
+    # 1) معالجة التنبيهات التحريرية الخمسة: حذف تنبيهات الطباعة الأربعة واستبقاء تنبيه بياض القاعدة ٣٧ الجوهري
     for needle, note_text in EDITORIAL_TO_FOOTNOTE:
         if needle in s:
-            ed_counter[0] += 1
-            ed_id = f"ed_{sec_id}_{ed_counter[0]}"
-            extra_footnotes[ed_id] = {"text": note_text}
-            # أزل المسافة الزائدة قبل الملاحظة وأرفق الحاشية مباشرة
-            s = s.replace(" " + needle, f"[[fn:{ed_id}]]")
-            s = s.replace(needle, f"[[fn:{ed_id}]]")
+            if "بياض" in needle or "بياض" in note_text:
+                ed_counter[0] += 1
+                ed_id = f"ed_{sec_id}_{ed_counter[0]}"
+                extra_footnotes[ed_id] = {
+                    "text": "تنبيه: انقطع الكلام في هذا الموضع لبياض ثلاث صفحات في النسخة المصوّرة من الأصل المطبوع."
+                }
+                s = s.replace(" " + needle, f"[[fn:{ed_id}]]")
+                s = s.replace(needle, f"[[fn:{ed_id}]]")
+            else:
+                s = s.replace(" " + needle, "")
+                s = s.replace(needle, "")
 
     # 2) معالجة تقطيع الكلمة مثل [الـ][[fn:p194_1]]قاعدة أو [و][[fn:p258_3]]أما
     s = MIDWORD_BRACKET_FN_RE.sub(r"\1\3\2", s)
@@ -299,7 +304,8 @@ def purify_block_text(text: str, extra_footnotes: Dict[str, dict], sec_id: str, 
 
     # 5) تنظيف المسافات الزائدة حول علامات الترقيم ووسوم الحواشي دون الإضرار بالأسطر الجديدة
     s = re.sub(r"[ \t]{2,}", " ", s)
-    s = re.sub(r"[ \t]+([،؛\.\!\؟:])", r"\1", s)
+    s = re.sub(r"[ \t]+([،؛\.\!\؟:»\)])", r"\1", s)
+    s = re.sub(r"([«\(])[ \t]+", r"\1", s)
     s = re.sub(r"[ \t]+(\[\[fn:)", r"\1", s)
     return s.strip()
 
@@ -307,8 +313,11 @@ def purify_block_text(text: str, extra_footnotes: Dict[str, dict], sec_id: str, 
 def merge_and_renumber_section(sec: dict, clean_title: str) -> Tuple[List[str], Dict[str, dict]]:
     """
     يدمج فقرات الصفحات المنفصلة في فقرات قرائية طبيعية خالية من فواصل [ص X]،
-    ويعيد ترقيم جميع الحواشي تسلسلياً متصلاً (1، 2، 3...) داخل القسم.
+    ويطبّق محرك التصفية والاختصار الموحّد للحواشي، ثم يعيد ترقيم الحواشي المتبقية
+    تسلسلياً متصلاً (1، 2، 3...) داخل القسم مع تنظيف المسافات حول علامات الترقيم.
     """
+    from qawaid_footnotes_cleaner import filter_and_condense_footnote
+
     orig_fns: Dict[str, dict] = sec.get("footnotes", {}) or {}
     extra_fns: Dict[str, dict] = {}
     ed_counter = [0]
@@ -339,21 +348,54 @@ def merge_and_renumber_section(sec: dict, clean_title: str) -> Tuple[List[str], 
 
             merged_blocks.append(clean_blk)
 
-    # إزالة السطر الافتتاحي الصرف المكرر للعنوان قبل الترقيم فقط إذا خلا تماماً من أي حاشية
-    if merged_blocks and not FN_TAG_RE.search(merged_blocks[0]):
-        fp = merged_blocks[0].strip()
-        if fp == clean_title or (
-            len(fp) <= 45
-            and re.match(r"^(?:القاعدة|المسألة)\s+\S+(?:\s+\S+){0,3}$", fp)
-            and ":" not in fp
-        ):
-            merged_blocks.pop(0)
-
-    # إعادة ترقيم الحواشي تسلسلياً (1، 2، 3...) حسب ترتيب ظهورها الفعلي في القسم
-    all_source_fns = {}
+    # تصفية واختصار الحواشي بالمحرك الموحّد قبل إعادة الترقيم
+    all_source_fns: Dict[str, dict] = {}
     all_source_fns.update(orig_fns)
     all_source_fns.update(extra_fns)
 
+    filtered_source_fns: Dict[str, str] = {}
+    for fid, fobj in all_source_fns.items():
+        condensed = filter_and_condense_footnote(str(fobj.get("text", "")))
+        if condensed:
+            filtered_source_fns[fid] = condensed
+
+    # إزالة أرقام الحواشي المحذوفة وتنظيف المسافات حول علامات الترقيم في كل سطر
+    cleaned_blocks: List[str] = []
+    for blk in merged_blocks:
+        lines_out: List[str] = []
+        for ln in blk.splitlines():
+            ln_clean = FN_TAG_RE.sub(
+                lambda m: m.group(0) if m.group(1) in filtered_source_fns else "",
+                ln,
+            )
+            ln_clean = re.sub(r"[ \t]{2,}", " ", ln_clean)
+            ln_clean = re.sub(r"[ \t]+([،؛\.\!\؟:»\)])", r"\1", ln_clean)
+            ln_clean = re.sub(r"([«\(])[ \t]+", r"\1", ln_clean)
+            ln_clean = re.sub(r"[ \t]+(\[\[fn:)", r"\1", ln_clean)
+            ln_clean = ln_clean.strip()
+            if ln_clean:
+                lines_out.append(ln_clean)
+        if lines_out:
+            cleaned_blocks.append("\n".join(lines_out))
+
+    # إزالة السطر الافتتاحي الصرف المكرر للعنوان بعد التصفية (مثل «القاعدة الثانية»)
+    if cleaned_blocks:
+        first_lines = cleaned_blocks[0].splitlines()
+        fp0 = FN_TAG_RE.sub("", first_lines[0]).strip()
+        if not FN_TAG_RE.search(first_lines[0]) and (
+            fp0 == clean_title
+            or (
+                len(fp0) <= 45
+                and re.match(r"^(?:القاعدة|المسألة)\s+\S+(?:\s+\S+){0,3}$", fp0)
+                and ":" not in fp0
+            )
+        ):
+            if len(first_lines) > 1:
+                cleaned_blocks[0] = "\n".join(first_lines[1:]).strip()
+            else:
+                cleaned_blocks.pop(0)
+
+    # إعادة ترقيم الحواشي المتبقية تسلسلياً (1، 2، 3...) حسب ترتيب ظهورها الفعلي في القسم
     old_to_seq: Dict[str, int] = {}
     seq_footnotes: Dict[str, dict] = {}
     next_num = 1
@@ -361,14 +403,13 @@ def merge_and_renumber_section(sec: dict, clean_title: str) -> Tuple[List[str], 
     def _renumber_match(m: re.Match) -> str:
         nonlocal next_num
         old_id = m.group(1)
-        fn_obj = all_source_fns.get(old_id)
-        if not fn_obj:
+        fn_text = filtered_source_fns.get(old_id)
+        if not fn_text:
             return ""
         if old_id not in old_to_seq:
             seq_num = next_num
             next_num += 1
             old_to_seq[old_id] = seq_num
-            fn_text = str(fn_obj.get("text", "")).strip()
             seq_footnotes[str(seq_num)] = {
                 "num": seq_num,
                 "text": fn_text,
@@ -376,7 +417,7 @@ def merge_and_renumber_section(sec: dict, clean_title: str) -> Tuple[List[str], 
         return f"[[fn:{old_to_seq[old_id]}]]"
 
     final_blocks: List[str] = []
-    for blk in merged_blocks:
+    for blk in cleaned_blocks:
         rewritten = FN_TAG_RE.sub(_renumber_match, blk).strip()
         if rewritten:
             final_blocks.append(rewritten)

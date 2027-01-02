@@ -1,4 +1,4 @@
-const CACHE_NAME = 'encyclopedia-v20270102.1117';
+const CACHE_NAME = 'encyclopedia-v20270102.1313';
 const ASSETS = [
   './',
   './index.html',
@@ -44,6 +44,7 @@ self.addEventListener('fetch', (e) => {
     url.includes('/assets/intro-video/') ||
     url.includes('/sharh_muwahhad_pdf/') ||
     url.includes('/terms_pdf/') ||
+    url.includes('/exports/') ||
     pathname.endsWith('.pdf') ||
     pathname.endsWith('.mp4')
   ) {
@@ -75,7 +76,8 @@ self.addEventListener('fetch', (e) => {
     url.includes('/data/terms_sources.js') ||
     url.includes('/data/terms_sources/') ||
     url.includes('/data/terms_jami_summary.js') ||
-    url.includes('/data/terms_ajam/');
+    url.includes('/data/terms_ajam/') ||
+    url.includes('/data/qawaid_ibn_lahham/web_chunks/');
 
   const isVersionedStylesheet =
     url.includes('/assets/styles.min.css') ||

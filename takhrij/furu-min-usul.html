@@ -8,6 +8,7 @@
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <script>
+    window.APP_BUILD_VERSION = '20270102.1313';
     (function () {
       try {
         var t = localStorage.getItem('hanbali_usul_theme_v1');
@@ -18,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./takhrij.css?v=20270102.1117" />
+  <link rel="stylesheet" href="./takhrij.css?v=20270102.1313" />
+  <script defer src="../data/pdfjs-modal-viewer.js?v=20270102.1313"></script>
 </head>
 <body>
   <header class="tk-topbar">
@@ -54,48 +56,126 @@
   </section>
 
   <main class="tk-main">
-    <article class="tk-book-card">
-      <div class="tk-card-top">
-        <span class="tk-badge tk-badge--live">قارئ نصي تفاعلي نقي</span>
-        <span class="tk-chip">مرتّب موضوعياً على أبواب مختصر التحرير</span>
-      </div>
+    <article class="tk-book-card tk-book-card--showcase" aria-label="كتاب ترتيب قواعد ابن اللحام">
+      <!-- Featured Printed & Interactive Book Showcase (Royal Burgundy Edition) -->
+      <div class="tk-pdf-showcase">
+        <div class="tk-pdf-showcase-inner">
+          <div class="tk-3d-scene">
+            <button
+              type="button"
+              id="tartibLahhamCoverBtn"
+              onclick="openTartibLahhamPdfViewer(1)"
+              class="tk-3d-book"
+              title="معاينة كتاب «ترتيب قواعد ابن اللحام» في العارض المدمج"
+              aria-label="معاينة غلاف وكتاب ترتيب قواعد ابن اللحام بصيغة PDF"
+            >
+              <div class="tk-3d-book-front">
+                <picture>
+                  <source srcset="../assets/covers/tartib_qawaid_lahham/cover.webp?v=20270102.1313" type="image/webp" />
+                  <img
+                    src="../assets/covers/tartib_qawaid_lahham/cover.png?v=20270102.1313"
+                    alt="غلاف كتاب ترتيب قواعد ابن اللحام — موسوعة الأصول الحنبلية"
+                    width="680"
+                    height="960"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="tk-3d-book-spine" aria-hidden="true">
+                <span class="tk-3d-book-spine-title">ترتيب قواعد ابن اللحام</span>
+                <span class="tk-3d-book-spine-num">١</span>
+                <span class="tk-3d-book-spine-title">الحريتي</span>
+              </div>
+              <div class="tk-3d-book-pages" aria-hidden="true"></div>
+            </button>
+            <div class="tk-3d-shadow" aria-hidden="true"></div>
+          </div>
 
-      <h2 class="tk-book-title">
-        القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية
-      </h2>
+          <div class="tk-showcase-info">
+            <div class="tk-showcase-badges">
+              <span class="tk-showcase-chip">
+                <span aria-hidden="true">📕</span>
+                <span>النسخة المعتمدة • قارئ تفاعلي وكتاب مطبوع (PDF)</span>
+              </span>
+              <span class="tk-showcase-eyebrow">طبعة تراثية (١٧ × ٢٤ سم)</span>
+            </div>
 
-      <p class="tk-book-author">
-        تأليف الإمام أبي الحسن علاء الدين علي بن محمد بن عباس البعلي الحنبلي المعروف بابن اللحّام (ت ٨٠٣هـ)
-      </p>
+            <h2 class="tk-showcase-title">ترتيب قواعد ابن اللحام</h2>
 
-      <p style="margin:0; font-size:0.93rem; color:var(--muted-foreground); line-height:1.9;">
-        متن ابن اللحّام الأصيل كاملاً ومنقّىً من زوائد الطباعة وأقواس المقابلات؛ يضم مقدمة المؤلف والقواعد الأصولية الست والستين والفصول والفوائد الملحقة، مصنّفةً تصنيفاً موضوعياً دقيقاً على ترتيب أبواب «مختصر التحرير» مع حواشٍ تفاعلية منبثقة مرقّمة تسلسلياً لكل قاعدة.
-      </p>
+            <p class="tk-showcase-subtitle">
+              القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية — للإمام ابن اللحّام البعلي الحنبلي (ت ٨٠٣هـ)
+            </p>
 
-      <div class="tk-meta-chips">
-        <span class="tk-chip">٩ أبواب موضوعية (مختصر التحرير)</span>
-        <span class="tk-chip">٦٦ قاعدة + فصول وفوائد ملحقة</span>
-        <span class="tk-chip">٩٬٤١٩ حاشية تفاعلية منبثقة</span>
-        <span class="tk-chip">بحث فوري داخل المتن والحواشي</span>
-      </div>
+            <p class="tk-showcase-scope">
+              متن ابن اللحّام منقّىً من شواغل الطباعة وأقواس المقابلات، مرتّباً موضوعياً على الأبواب التسعة لمتن «مختصر التحرير» (ستاً وستين قاعدةً أصوليةً مع فصولها وفوائدها الملحقة)، ومخدماً بحواشٍ علمية مختصرة موحّدة المنهج بين النسخة التفاعلية والنسخة المطبوعة.
+            </p>
 
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:0.85rem; border-top:1px solid var(--card-border);">
-        <a href="./qawaid-ibn-lahham.html#intro" class="tk-btn tk-btn--primary" style="padding:0.55rem 1.25rem; font-size:0.94rem;">
-          بدء القراءة من المقدمة ←
-        </a>
-        <div id="gdriveSlot"></div>
-      </div>
+            <div class="tk-showcase-stats">
+              <span><strong>٥١٢</strong> صفحة</span>
+              <span aria-hidden="true">•</span>
+              <span>الحجم: PDF <strong>٣.٢٥ م.ب</strong></span>
+              <span aria-hidden="true">•</span>
+              <span><strong>٩</strong> أبواب موضوعية</span>
+              <span aria-hidden="true">•</span>
+              <span><strong id="footnotesCountStat">٤٬٨٢١</strong> حاشية مختصرة</span>
+              <span aria-hidden="true">•</span>
+              <span>إعداد: <strong>عبد الله أحمد الحريتي</strong></span>
+            </div>
 
-      <!-- القائمة الموضوعية للأبواب التسعة وقواعد كل باب (Accordion) -->
-      <section class="tk-book-accordion-wrap" aria-label="الأقسام الموضوعية وقواعد كتاب القواعد والفوائد الأصولية">
-        <div class="tk-book-accordion-head">
-          <h3 class="tk-book-accordion-title">أبواب الكتاب الموضوعية (على ترتيب مختصر التحرير)</h3>
-          <span class="tk-book-accordion-sub">اضغط على أي باب لاستعراض قواعده والانتقال إليها مباشرة</span>
+            <div class="tk-showcase-actions">
+              <a href="./qawaid-ibn-lahham.html#intro" class="tk-feat-btn-primary">
+                <span>القراءة النصية التفاعلية ←</span>
+              </a>
+              <button
+                type="button"
+                id="tartibLahhamPreviewBtn"
+                onclick="openTartibLahhamPdfViewer(1)"
+                class="tk-feat-btn-secondary"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>معاينة الكتاب (PDF)</span>
+              </button>
+              <a
+                id="tartibLahhamDownloadBtn"
+                class="tk-feat-btn-secondary"
+                href="../exports/tartib_qawaid_ibn_lahham.pdf?v=20270102.1313"
+                download="ترتيب قواعد ابن اللحام - موسوعة الأصول الحنبلية.pdf"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>تحميل PDF</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div id="bookThematicAccordion" class="tk-book-accordion">
-          <p style="margin:0; font-size:0.86rem; color:var(--muted-foreground);">جاري تحميل الأبواب والقواعد...</p>
+      </div>
+
+      <div class="tk-book-body-pad">
+        <div class="tk-policy-callout">
+          <strong>منهج الحواشي الموحّد بين النسختين:</strong>
+          اقتصرت الحواشي في القارئ التفاعلي وفي نسخة الـ PDF على توثيق النصوص والآيات وتخريج الأحاديث باقتضاب، وفكّ الكنى المشتركة عند اللبس في كلمات معدودة، وبيان الصحيح المعتمد في المذهب، والاكتفاء بكتابين أو ثلاثة من أمهات أصول الحنابلة وكتب المتأخرين المعتمدة في الفقه (كشرح منتهى الإرادات وكشاف القناع والإنصاف)؛ مع الاستغناء عن الحدود والمصطلحات وتراجم الأعلام بما هو مخدوم في قسمَي <a href="../index.html#glossary">المصطلحات</a> و<a href="../index.html#aalam">الأعلام والمصادر</a> في الموسوعة. ومن أراد التوسع في فروق النسخ الخطية واستيعاب الحواشي المطوّلة فليرجع إلى أصل الكتاب المطبوع.
         </div>
-      </section>
+
+        <div class="tk-meta-chips" style="margin-top:0;">
+          <span class="tk-chip">٩ أبواب موضوعية (مختصر التحرير)</span>
+          <span class="tk-chip">٦٦ قاعدة + فصول وفوائد ملحقة</span>
+          <span class="tk-chip" id="footnotesCountChip">٤٬٨٢١ حاشية علمية مختصرة</span>
+          <span class="tk-chip">٥١٢ صفحة • PDF ٣.٢٥ م.ب</span>
+          <span class="tk-chip">بحث فوري داخل المتن والحواشي</span>
+        </div>
+
+        <!-- القائمة الموضوعية للأبواب التسعة وقواعد كل باب (Accordion) -->
+        <section class="tk-book-accordion-wrap" aria-label="الأقسام الموضوعية وقواعد كتاب القواعد والفوائد الأصولية">
+          <div class="tk-book-accordion-head">
+            <h3 class="tk-book-accordion-title">أبواب الكتاب الموضوعية (على ترتيب مختصر التحرير)</h3>
+            <span class="tk-book-accordion-sub">اضغط على أي باب لاستعراض قواعده والانتقال إليها مباشرة</span>
+          </div>
+          <div id="bookThematicAccordion" class="tk-book-accordion">
+            <p style="margin:0; font-size:0.86rem; color:var(--muted-foreground);">جاري تحميل الأبواب والقواعد...</p>
+          </div>
+        </section>
+      </div>
     </article>
   </main>
 
@@ -104,12 +184,16 @@
   </footer>
 
   <script>
-    // متغير اختياري لرابط جوجل درايف الخارجي فقط (لا يُعرض أي زر PDF محلي نهائياً)
-    const GDRIVE_URL = "";
     (function () {
+      'use strict';
+
       var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
       function toArNum(val) {
         return String(val == null ? '' : val).replace(/[0-9]/g, function (d) { return AR_DIGITS[Number(d)]; });
+      }
+      function fmtArInt(n) {
+        var s = Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+        return toArNum(s);
       }
       function escapeHtml(str) {
         return String(str == null ? '' : str)
@@ -123,16 +207,35 @@
         return toArNum(n) + ' قاعدة/قسماً';
       }
 
-      if (GDRIVE_URL) {
-        var slot = document.getElementById('gdriveSlot');
-        var link = document.createElement('a');
-        link.href = GDRIVE_URL;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.className = 'tk-btn';
-        link.textContent = 'التحميل عبر Google Drive ↗';
-        slot.appendChild(link);
-      }
+      var TARTIB_LAHHAM_PDF = {
+        title: 'ترتيب قواعد ابن اللحام',
+        pdfPath: '../exports/tartib_qawaid_ibn_lahham.pdf',
+        downloadName: 'ترتيب قواعد ابن اللحام - موسوعة الأصول الحنبلية.pdf',
+        metaText: '٥١٢ صفحة • PDF ٣.٢٥ م.ب • ٦٦ قاعدة وفوائدها على أبواب مختصر التحرير • إعداد: عبد الله أحمد الحريتي',
+        quickJumps: [
+          { label: 'الغلاف', page: 1 },
+          { label: 'مقدمة العمل', page: 3 },
+          { label: 'الباب الأول', page: 5 },
+          { label: 'فهرس الموضوعات', page: 507 }
+        ]
+      };
+
+      window.openTartibLahhamPdfViewer = function (initialPage) {
+        var vQuery = window.APP_BUILD_VERSION ? ('?v=' + encodeURIComponent(window.APP_BUILD_VERSION)) : '';
+        var pdfHref = TARTIB_LAHHAM_PDF.pdfPath + vQuery;
+        if (typeof window.openEncyclopediaPdfViewer === 'function') {
+          window.openEncyclopediaPdfViewer({
+            url: pdfHref,
+            title: TARTIB_LAHHAM_PDF.title,
+            downloadName: TARTIB_LAHHAM_PDF.downloadName,
+            metaText: TARTIB_LAHHAM_PDF.metaText,
+            initialPage: initialPage || 1,
+            quickJumps: TARTIB_LAHHAM_PDF.quickJumps
+          });
+          return;
+        }
+        window.open(pdfHref, '_blank', 'noopener');
+      };
 
       var btn = document.getElementById('themeToggleBtn');
       var order = ['light', 'sepia', 'dark'];
@@ -147,11 +250,20 @@
         sync();
       });
 
-      // بناء قائمة الأبواب الموضوعية التسعة وقواعدها من manifest.json الخفيف
+      // بناء قائمة الأبواب الموضوعية التسعة وقواعدها من manifest.json الخفيف ومزامنة عدّاد الحواشي
       var accHost = document.getElementById('bookThematicAccordion');
-      fetch('../data/qawaid_ibn_lahham/web_chunks/manifest.json')
+      var vSuffix = window.APP_BUILD_VERSION ? ('?v=' + encodeURIComponent(window.APP_BUILD_VERSION)) : '';
+      fetch('../data/qawaid_ibn_lahham/web_chunks/manifest.json' + vSuffix)
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (m) {
+          if (m && m.meta && typeof m.meta.total_footnotes === 'number') {
+            var fnFormatted = fmtArInt(m.meta.total_footnotes);
+            var chipEl = document.getElementById('footnotesCountChip');
+            var statEl = document.getElementById('footnotesCountStat');
+            if (chipEl) chipEl.textContent = fnFormatted + ' حاشية علمية مختصرة';
+            if (statEl) statEl.textContent = fnFormatted;
+          }
+
           var secMap = Object.create(null);
           (m.sections || []).forEach(function (s) { secMap[s.id] = s; });
 
@@ -186,3 +298,4 @@
   </script>
 </body>
 </html>
+
