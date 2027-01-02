@@ -153,14 +153,15 @@ def render_page_shell(
 
     nav_links = [
         ("الرئيسية", f"{rel_root}index.html"),
-        ("1. المشجرات", f"{rel_root}sections/roadmap/"),
-        ("2. النظم الصغير", f"{rel_root}sections/haqiba/"),
-        ("3. نظام الأصول", f"{rel_root}sections/nizam/"),
-        ("4. الشرح الكبير", f"{rel_root}sections/sharh/"),
-        ("5. الشروح التسعة", f"{rel_root}sections/shuruh/"),
-        ("6. تطور المسائل", f"{rel_root}sections/tatawwur/"),
-        ("7. المصطلحات", f"{rel_root}sections/glossary/"),
-        ("8. الأعلام والمصادر", f"{rel_root}sections/aalam/"),
+        ("المشجرات", f"{rel_root}sections/roadmap/"),
+        ("النظم الصغير", f"{rel_root}sections/haqiba/"),
+        ("نظام الأصول", f"{rel_root}sections/nizam/"),
+        ("الشرح الكبير", f"{rel_root}sections/sharh/"),
+        ("الشروح التسعة", f"{rel_root}sections/shuruh/"),
+        ("التخريج", f"{rel_root}takhrij/index.html"),
+        ("تطور المسائل", f"{rel_root}sections/tatawwur/"),
+        ("المصطلحات", f"{rel_root}sections/glossary/"),
+        ("الأعلام والمصادر", f"{rel_root}sections/aalam/"),
     ]
     nav_html = "\n".join(
         f'<a href="{esc(href)}" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] hover:text-[var(--primary)] text-xs font-semibold transition">{esc(lbl)}</a>'

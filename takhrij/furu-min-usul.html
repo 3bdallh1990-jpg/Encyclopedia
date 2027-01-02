@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تخريج الفروع من الأصول — قسم التخريج — موسوعة الأصول الحنبلية</title>
-  <meta name="description" content="قسم تخريج الفروع من الأصول في موسوعة الأصول الحنبلية: كتاب القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية لابن اللحام الحنبلي (طبعة مكتبة الرشد، نص تفاعلي كامل)." />
+  <meta name="description" content="قسم تخريج الفروع من الأصول في موسوعة الأصول الحنبلية: كتاب القواعد والفوائد الأصولية وما يتعلق بها من الأحكام الفرعية لابن اللحّام الحنبلي، مرتّباً موضوعياً على أبواب مختصر التحرير." />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <script>
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./takhrij.css?v=20270102.1100" />
+  <link rel="stylesheet" href="./takhrij.css?v=20270102.1117" />
 </head>
 <body>
   <header class="tk-topbar">
@@ -80,11 +80,22 @@
       </div>
 
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:0.85rem; border-top:1px solid var(--card-border);">
-        <a href="./qawaid-ibn-lahham.html" class="tk-btn tk-btn--primary" style="padding:0.55rem 1.25rem; font-size:0.94rem;">
-          فتح القارئ النصي التفاعلي ←
+        <a href="./qawaid-ibn-lahham.html#intro" class="tk-btn tk-btn--primary" style="padding:0.55rem 1.25rem; font-size:0.94rem;">
+          بدء القراءة من المقدمة ←
         </a>
         <div id="gdriveSlot"></div>
       </div>
+
+      <!-- القائمة الموضوعية للأبواب التسعة وقواعد كل باب (Accordion) -->
+      <section class="tk-book-accordion-wrap" aria-label="الأقسام الموضوعية وقواعد كتاب القواعد والفوائد الأصولية">
+        <div class="tk-book-accordion-head">
+          <h3 class="tk-book-accordion-title">أبواب الكتاب الموضوعية (على ترتيب مختصر التحرير)</h3>
+          <span class="tk-book-accordion-sub">اضغط على أي باب لاستعراض قواعده والانتقال إليها مباشرة</span>
+        </div>
+        <div id="bookThematicAccordion" class="tk-book-accordion">
+          <p style="margin:0; font-size:0.86rem; color:var(--muted-foreground);">جاري تحميل الأبواب والقواعد...</p>
+        </div>
+      </section>
     </article>
   </main>
 
@@ -96,6 +107,22 @@
     // متغير اختياري لرابط جوجل درايف الخارجي فقط (لا يُعرض أي زر PDF محلي نهائياً)
     const GDRIVE_URL = "";
     (function () {
+      var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      function toArNum(val) {
+        return String(val == null ? '' : val).replace(/[0-9]/g, function (d) { return AR_DIGITS[Number(d)]; });
+      }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function countLabel(n) {
+        if (n === 1) return 'قسم واحد';
+        if (n === 2) return 'قسمان';
+        if (n >= 3 && n <= 10) return toArNum(n) + ' قواعد/أقسام';
+        return toArNum(n) + ' قاعدة/قسماً';
+      }
+
       if (GDRIVE_URL) {
         var slot = document.getElementById('gdriveSlot');
         var link = document.createElement('a');
@@ -106,6 +133,7 @@
         link.textContent = 'التحميل عبر Google Drive ↗';
         slot.appendChild(link);
       }
+
       var btn = document.getElementById('themeToggleBtn');
       var order = ['light', 'sepia', 'dark'];
       var icons = { light: '☀️', sepia: '📜', dark: '🌙' };
@@ -118,6 +146,42 @@
         try { localStorage.setItem('hanbali_usul_theme_v1', next); } catch (e) {}
         sync();
       });
+
+      // بناء قائمة الأبواب الموضوعية التسعة وقواعدها من manifest.json الخفيف
+      var accHost = document.getElementById('bookThematicAccordion');
+      fetch('../data/qawaid_ibn_lahham/web_chunks/manifest.json')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (m) {
+          var secMap = Object.create(null);
+          (m.sections || []).forEach(function (s) { secMap[s.id] = s; });
+
+          accHost.innerHTML = (m.themes || []).map(function (th, idx) {
+            var linksHtml = (th.section_ids || []).map(function (sid) {
+              var s = secMap[sid];
+              if (!s) return '';
+              return '<a class="tk-acc-link" href="./qawaid-ibn-lahham.html#' + escapeHtml(s.id) + '">'
+                + '<span>' + escapeHtml(s.title) + '</span>'
+                + '<span class="tk-acc-link-arrow" aria-hidden="true">←</span>'
+                + '</a>';
+            }).join('');
+
+            return '<details class="tk-acc-item"' + (idx === 0 ? ' open' : '') + ' data-theme-id="' + escapeHtml(th.id) + '">'
+              + '<summary class="tk-acc-summary">'
+              + '<span class="tk-acc-main">'
+              + '<span class="tk-acc-title">' + escapeHtml(th.title) + '</span>'
+              + '</span>'
+              + '<span class="tk-acc-meta">'
+              + '<span class="tk-theme-count">' + countLabel(th.section_count) + '</span>'
+              + '<span class="tk-acc-chev" aria-hidden="true">▾</span>'
+              + '</span>'
+              + '</summary>'
+              + '<div class="tk-acc-links">' + linksHtml + '</div>'
+              + '</details>';
+          }).join('');
+        })
+        .catch(function () {
+          accHost.innerHTML = '<p style="margin:0; font-size:0.86rem; color:var(--muted-foreground);">يمكنك استعراض كافة الأبواب والقواعد من داخل القارئ التفاعلي.</p>';
+        });
     })();
   </script>
 </body>

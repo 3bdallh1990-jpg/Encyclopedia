@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./takhrij.css?v=20270102.1100" />
+  <link rel="stylesheet" href="./takhrij.css?v=20270102.1117" />
 </head>
 <body>
   <!-- Compact Single-Row Sticky Top Bar -->
@@ -44,6 +44,18 @@
       </div>
     </div>
   </header>
+
+  <!-- Sticky Dual-Tier Hierarchical Book Bar (Row 1: 9 Thematic Chapters | Row 2: Active Chapter Qaidas) -->
+  <nav id="stickyBookBar" class="rd-book-bar" aria-label="التنقل الهرمي بين أبواب وقواعد الكتاب">
+    <div class="rd-ribbon-row">
+      <span class="rd-ribbon-label">الأبواب:</span>
+      <div id="themeRibbon" class="rd-ribbon-scroll" role="tablist" aria-label="الأقسام الموضوعية التسعة"></div>
+    </div>
+    <div class="rd-ribbon-row">
+      <span class="rd-ribbon-label">القواعد:</span>
+      <div id="qaidaRibbon" class="rd-ribbon-scroll" aria-label="قواعد القسم المختار"></div>
+    </div>
+  </nav>
 
   <!-- Collapsible Slide-Out TOC & Search Drawer (Native Modal Dialog with Light-Dismiss) -->
   <dialog id="tocDrawer" class="tk-drawer" closedby="any" aria-labelledby="tocDrawerTitle">
@@ -228,10 +240,99 @@
 
       // DOM elements
       var readerArticle = document.getElementById('readerArticle');
+      var themeRibbon = document.getElementById('themeRibbon');
+      var qaidaRibbon = document.getElementById('qaidaRibbon');
       var prevBtn = document.getElementById('prevSectionBtn');
       var nextBtn = document.getElementById('nextSectionBtn');
       var prevTitle = document.getElementById('prevSectionTitle');
       var nextTitle = document.getElementById('nextSectionTitle');
+
+      var renderedRibbonThemeId = null;
+
+      function renderThemeRibbon(activeThemeId) {
+        if (!manifest || !themeRibbon) return;
+        themeRibbon.innerHTML = manifest.themes.map(function (th) {
+          var active = th.id === activeThemeId;
+          return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" '
+            + 'class="rd-pill rd-pill--theme' + (active ? ' is-active' : '') + '" '
+            + 'data-ribbon-theme="' + escapeHtml(th.id) + '">'
+            + '<span>' + escapeHtml(th.title) + '</span>'
+            + '<span class="rd-pill-cnt">(' + toArNum(th.section_count) + ')</span>'
+            + '</button>';
+        }).join('');
+      }
+
+      function renderQaidaRibbon(themeId, currentSecId) {
+        if (!manifest || !qaidaRibbon) return;
+        var th = themeById[themeId];
+        if (!th) return;
+        renderedRibbonThemeId = themeId;
+        qaidaRibbon.innerHTML = (th.section_ids || []).map(function (sid) {
+          var s = sectionById[sid];
+          if (!s) return '';
+          var active = s.id === currentSecId;
+          return '<button type="button" class="rd-pill rd-pill--qaida' + (active ? ' is-active' : '') + '" '
+            + 'data-ribbon-sec="' + escapeHtml(s.id) + '" title="' + escapeHtml(s.title) + '">'
+            + escapeHtml(s.title)
+            + '</button>';
+        }).join('');
+      }
+
+      function syncBookBar(themeId, secId) {
+        if (!manifest) return;
+        // تحديث تمييز الشريط الأول (الأقسام الموضوعية)
+        var tBtns = themeRibbon.querySelectorAll('[data-ribbon-theme]');
+        if (!tBtns.length) {
+          renderThemeRibbon(themeId);
+        } else {
+          tBtns.forEach(function (b) {
+            var on = b.getAttribute('data-ribbon-theme') === themeId;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+        }
+
+        // تحديث الشريط الثاني (قواعد القسم المختار)
+        if (renderedRibbonThemeId !== themeId) {
+          renderQaidaRibbon(themeId, secId);
+        } else {
+          qaidaRibbon.querySelectorAll('[data-ribbon-sec]').forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-ribbon-sec') === secId);
+          });
+        }
+
+        var activeT = themeRibbon.querySelector('.is-active');
+        if (activeT && activeT.scrollIntoView) {
+          activeT.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+        var activeQ = qaidaRibbon.querySelector('.is-active');
+        if (activeQ && activeQ.scrollIntoView) {
+          activeQ.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+
+      themeRibbon.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-ribbon-theme]');
+        if (!btn) return;
+        var tid = btn.getAttribute('data-ribbon-theme');
+        var th = themeById[tid];
+        if (!th || !th.section_ids || !th.section_ids.length) return;
+        // إذا كان القارئ خارج هذا القسم، ننتقل لأول قاعدة فيه مع إظهار جميع قواعده في الشريط الثاني فوراً
+        if (!activeChunk || activeChunk.theme_id !== tid) {
+          loadSection(th.section_ids[0], { updateHash: true });
+        } else {
+          syncBookBar(tid, activeSectionId);
+        }
+      });
+
+      qaidaRibbon.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-ribbon-sec]');
+        if (!btn) return;
+        var sid = btn.getAttribute('data-ribbon-sec');
+        if (sid && sid !== activeSectionId) {
+          loadSection(sid, { updateHash: true });
+        }
+      });
 
       var tocDrawer = document.getElementById('tocDrawer');
       var openDrawerBtn = document.getElementById('openDrawerBtn');
@@ -539,6 +640,7 @@
           + '<div class="rd-body">' + bodyParts.join('') + '</div>';
 
         updatePager(chunk);
+        syncBookBar(chunk.theme_id, chunk.id);
         try { localStorage.setItem('qawaid_lahham_last_sec_v2', chunk.id); } catch (e) {}
       }
 
@@ -561,6 +663,7 @@
         var options = opts || {};
         var meta = sectionById[sectionId] || sectionById['intro'] || manifest.sections[0];
         if (!meta) return;
+        syncBookBar(meta.theme_id, meta.id);
         if (options.updateHash && window.location.hash !== '#' + meta.id) {
           history.replaceState(null, '', '#' + meta.id);
         }
