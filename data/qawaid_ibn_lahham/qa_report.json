@@ -1,18 +1,18 @@
 {
-  "batch": "batch_23",
-  "total_pages_processed": 1150,
+  "batch": "batch_24",
+  "total_pages_processed": 1202,
   "page_range": [
     1,
-    1150
+    1202
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 1139
+    "vision_verified": 1191
   },
-  "total_sections": 69,
-  "total_footnotes": 9038,
-  "cross_page_continuations_merged": 350,
+  "total_sections": 72,
+  "total_footnotes": 9414,
+  "cross_page_continuations_merged": 372,
   "orphan_continuations": [],
   "gate1_footnote_parity": {
     "pages_with_footnote_mismatch": 0,
@@ -439,17 +439,41 @@
             ]
           }
         ]
+      },
+      {
+        "section_id": "fawaid_1161",
+        "title": "الفائدة الأولى: القائف هل هو كحاكم أو شاهد؟",
+        "branches_found": 1,
+        "first_num": 1,
+        "last_num": 1,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "fawaid_1165",
+        "title": "الفائدة الثانية: إذا غصب جارية، ووطئها عالماً بالتحريم",
+        "branches_found": 1,
+        "first_num": 2,
+        "last_num": 2,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "fawaid_1190",
+        "title": "الفائدة الثالثة: مسألة الظفر",
+        "branches_found": 1,
+        "first_num": 3,
+        "last_num": 3,
+        "sequence_gaps": []
       }
     ]
   },
   "gate2_quran_audit": {
-    "quran_quotes_found": 180,
+    "quran_quotes_found": 187,
     "quran_issues_count": 0,
     "issues": []
   },
   "gate3_ngram_and_lexical_audit": {
     "ngram_anomalies_count": 31,
-    "surface_defects_count": 55,
+    "surface_defects_count": 59,
     "ngram_anomalies": [
       {
         "pdf_page": 266,
@@ -1005,9 +1029,33 @@
         "loc": "fn:p1142_3",
         "type": "unbalanced_guillemets",
         "snippet": "المحصول: (٤٤٩/٤). وانظر: «زوائد الأصول للإسنوي: ص (٤٠٣)، والتمهيد: ص (٤٩٩)."
+      },
+      {
+        "pdf_page": 1151,
+        "loc": "fn:p1151_6",
+        "type": "unbalanced_guillemets",
+        "snippet": "انظر: إعلام الموقعين: (١٢٢/٤، ١٢٣).\n- وقد فرق بين مسألة الاحتجاج بقول الصحابي، ومسألة تقليده: بعض ال"
+      },
+      {
+        "pdf_page": 1153,
+        "loc": "fn:p1153_1",
+        "type": "unbalanced_guillemets",
+        "snippet": "أثر أسد أورده صاحب المغني: (٣٠٥/٢) قال: رواه سعيد حدثنا فرج بن فضالة عن أسد ابن وداعة قال: لما حضر غ"
+      },
+      {
+        "pdf_page": 1179,
+        "loc": "fn:p1179_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "هذه الحالات التي ذكرها المؤلف فيما لو كان المشتري: لا يعلم بالغصب، كما ذكره ابن قدامة في المغني: (٤١"
+      },
+      {
+        "pdf_page": 1198,
+        "loc": "fn:p1198_4",
+        "type": "unbalanced_guillemets",
+        "snippet": "هذا تفريع على القول المشهور عن مالك: بجواز مسألة الظفر، فإذا ظفر الإنسان بمال ظالمه فهل يشترط لجواز "
       }
     ],
-    "pages_with_oov_tokens": 940
+    "pages_with_oov_tokens": 986
   },
   "visual_review_queue": [
     44,
@@ -1077,7 +1125,11 @@
     1102,
     1104,
     1116,
-    1142
+    1142,
+    1151,
+    1153,
+    1179,
+    1198
   ],
   "pages_with_footnote_mismatch": 0,
   "issues": []
