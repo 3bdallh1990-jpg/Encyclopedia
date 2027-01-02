@@ -646,7 +646,7 @@ def build_and_audit_book(
                         continue
                     if w == "ك" and re.search(r"(?:^|\s)كـ", clean_blk):
                         continue
-                    if w in ("ت", "ط", "ق", "ب") and re.search(rf"(?:^|\s){re.escape(w)}\s*[٠-٩0-9]", clean_blk):
+                    if w in ("ت", "ط", "ق", "ب", "ح") and re.search(rf"(?:^|\s){re.escape(w)}\s*[\(\[]?[٠-٩0-9]", clean_blk):
                         continue
                     if w in ("أ", "ب") and re.search(r"(?:^|\s|\()ق\s*[٠-٩0-9]+", clean_blk):
                         continue

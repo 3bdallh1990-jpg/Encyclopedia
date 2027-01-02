@@ -1,0 +1,129 @@
+{
+  "batch": "batch_02",
+  "total_pages_processed": 100,
+  "page_range": [
+    1,
+    100
+  ],
+  "missing_pdf_pages_in_range": [],
+  "source_methods": {
+    "verified_initial_sample": 11,
+    "vision_verified": 89
+  },
+  "total_sections": 4,
+  "total_footnotes": 957,
+  "cross_page_continuations_merged": 29,
+  "orphan_continuations": [],
+  "gate1_footnote_parity": {
+    "pages_with_footnote_mismatch": 0,
+    "unconverted_markers_count": 0,
+    "mismatches": [],
+    "unconverted_markers": [],
+    "branch_sequence_checks": [
+      {
+        "section_id": "qaida_01",
+        "title": "[ال] قاعدة [الأولى]",
+        "branches_found": 68,
+        "first_num": 1,
+        "last_num": 68,
+        "sequence_gaps": [
+          {
+            "prev": [
+              28,
+              27
+            ],
+            "curr": [
+              28,
+              8
+            ]
+          },
+          {
+            "prev": [
+              28,
+              8
+            ],
+            "curr": [
+              29,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "section_id": "qaida_02",
+        "title": "[ال]قاعدة [الثانية]",
+        "branches_found": 36,
+        "first_num": 1,
+        "last_num": 36,
+        "sequence_gaps": []
+      },
+      {
+        "section_id": "qaida_03",
+        "title": "[ال]قاعدة [الثالثة]",
+        "branches_found": 9,
+        "first_num": 1,
+        "last_num": 9,
+        "sequence_gaps": []
+      }
+    ]
+  },
+  "gate2_quran_audit": {
+    "quran_quotes_found": 3,
+    "quran_issues_count": 0,
+    "issues": []
+  },
+  "gate3_ngram_and_lexical_audit": {
+    "ngram_anomalies_count": 0,
+    "surface_defects_count": 6,
+    "ngram_anomalies": [],
+    "surface_defects": [
+      {
+        "pdf_page": 44,
+        "loc": "section:qaida_02:matn",
+        "type": "unbalanced_guillemets",
+        "snippet": "open=69, close=72"
+      },
+      {
+        "pdf_page": 57,
+        "loc": "fn:p57_11",
+        "type": "unbalanced_guillemets",
+        "snippet": "قال المرداوي: «الصحيح من المذهب يلزم الصبي كفارة بوطئه في الحيض. وانظر المسألة في: المغني ٣٥٢/١، الش"
+      },
+      {
+        "pdf_page": 67,
+        "loc": "fn:p67_7",
+        "type": "unbalanced_guillemets",
+        "snippet": "روى مالك في الموطأ ٥٨٤/٢ في كتاب الوصية، باب جواز وصية الصغير والضعيف والمصاب والسفيه، عن عبد الله ب"
+      },
+      {
+        "pdf_page": 71,
+        "loc": "fn:p71_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "وبهذا فسّره ابن قدامة كما في المغني ٦/ ٥٢٨، قال: «وقوله: إذا وافق الحق، يعني إذا أوصى بوصية يصح مثله"
+      },
+      {
+        "pdf_page": 81,
+        "loc": "fn:p81_7",
+        "type": "unbalanced_guillemets",
+        "snippet": "الذي في مسائل أحمد لابن هانىء ١/ ٢٣٠ رقم (١١٢٠): (وسئل عن طلاق الصبي؟ قال: إذا عقل، جاز طلاقه»."
+      },
+      {
+        "pdf_page": 92,
+        "loc": "fn:p92_2",
+        "type": "unbalanced_guillemets",
+        "snippet": "انظر: النكت والفوائد السنية ٢/ ٢٨٤، الإنصاف ١٢/ ٣٨.\nوذكر القاضي في الروايتين والوجهين ٣/ ٩٠: أنّ حنب"
+      }
+    ],
+    "pages_with_oov_tokens": 98
+  },
+  "visual_review_queue": [
+    44,
+    57,
+    67,
+    71,
+    81,
+    92
+  ],
+  "pages_with_footnote_mismatch": 0,
+  "issues": []
+}
