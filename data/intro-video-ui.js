@@ -1036,7 +1036,7 @@
         <summary class="iv-chapters-toggle">
           <span class="iv-chapters-toggle-main">
             <span class="iv-chapters-toggle-icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="8" y1="6" x2="21" y2="6"></line>
                 <line x1="8" y1="12" x2="21" y2="12"></line>
                 <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -1045,10 +1045,12 @@
                 <line x1="3" y1="18" x2="3.01" y2="18"></line>
               </svg>
             </span>
-            <span class="iv-chapters-toggle-title">فصول وتفاصيل الفيديو التعريفي</span>
-          </span>
-          <span class="iv-chapters-toggle-meta">
+            <span class="iv-chapters-toggle-title">فصول الفيديو التعريفي</span>
             <span class="iv-chapters-count-pill">10 فصول</span>
+          </span>
+          <span class="iv-chapters-toggle-action">
+            <span class="iv-chapters-action-label iv-chapters-action-open">عرض الفصول</span>
+            <span class="iv-chapters-action-label iv-chapters-action-close">إخفاء الفصول</span>
             <svg class="iv-chapters-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>

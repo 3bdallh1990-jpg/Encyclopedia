@@ -1,8 +1,9 @@
-const CACHE_NAME = 'encyclopedia-v20270102.0935';
+const CACHE_NAME = 'encyclopedia-v20270102.1007';
 const ASSETS = [
   './',
   './index.html',
   './assets/styles.min.css',
+  './assets/home-gateway.css',
   './suggestions-config.js',
   './analytics-config.js',
   './data/intro-video-ui.js',
@@ -76,7 +77,11 @@ self.addEventListener('fetch', (e) => {
     url.includes('/data/terms_jami_summary.js') ||
     url.includes('/data/terms_ajam/');
 
-  if (e.request.mode === 'navigate' || e.request.destination === 'document' || isLazyDataOrModule) {
+  const isVersionedStylesheet =
+    url.includes('/assets/styles.min.css') ||
+    pathname.endsWith('.css');
+
+  if (e.request.mode === 'navigate' || e.request.destination === 'document' || isLazyDataOrModule || isVersionedStylesheet) {
     e.respondWith(
       fetch(e.request, { cache: 'no-cache' })
         .then((res) => {
@@ -91,9 +96,9 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Static versioned assets (CSS, icons, logos): Cache-First with network populate
+  // Static versioned assets (icons, logos): Cache-First respecting ?v= version query strings
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((cached) => {
+    caches.match(e.request).then((cached) => {
       if (cached) return cached;
       return fetch(e.request).then((res) => {
         if (res && res.ok && res.type === 'basic') {
