@@ -1,14 +1,14 @@
 {
-  "batch": "batch_28",
-  "total_pages_processed": 1400,
+  "batch": "batch_29",
+  "total_pages_processed": 1412,
   "page_range": [
     1,
-    1400
+    1412
   ],
   "missing_pdf_pages_in_range": [],
   "source_methods": {
     "verified_initial_sample": 11,
-    "vision_verified": 1389
+    "vision_verified": 1401
   },
   "total_sections": 85,
   "total_footnotes": 9414,
@@ -1055,7 +1055,7 @@
         "snippet": "هذا تفريع على القول المشهور عن مالك: بجواز مسألة الظفر، فإذا ظفر الإنسان بمال ظالمه فهل يشترط لجواز "
       }
     ],
-    "pages_with_oov_tokens": 1164
+    "pages_with_oov_tokens": 1167
   },
   "visual_review_queue": [
     44,
